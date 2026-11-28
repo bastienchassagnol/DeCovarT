@@ -60,23 +60,24 @@
 #'
 #' Solves \eqn{\min_{w\ge 0}\lVert y-\mu w\rVert_2^2}, then
 #' \eqn{c=\mathbf{1}^{\top}w} and \eqn{p=w/c}. This is the quadratic
-#' programme of DeconRNASeq with a free scale. Supports are enumerated,
-#' which is exact for the modest \eqn{J} of a cell-type panel.
+#' programme of DeconRNASeq with a free scale. Supports are enumerated
+#' up to 12 types; beyond, the Lawson-Hanson active-set algorithm.
 #'
 #' @noRd
 .nnls_free_scale <- function(mean_signature_matrix, y, tol = 1e-8) {
   y <- as.numeric(y)
   n_types <- ncol(mean_signature_matrix)
+  # Up to 12 types the 2^J supports are enumerated (unchanged results);
+  # above, 2^J least-squares fits are too many and the Lawson-Hanson
+  # active-set algorithm returns the same optimum.
   if (n_types > 12L) {
-    stop(
-      "The free-scale start enumerates supports and is limited ",
-      "to 12 cell types.",
-      call. = FALSE
-    )
+    best <- .nnls_lawson_hanson(mean_signature_matrix, y, tol = tol)
+    n_masks <- 1
+  } else {
+    best <- rep(0, n_types)
+    n_masks <- 2^n_types
   }
-  best <- rep(0, n_types)
   best_sse <- sum(y * y)
-  n_masks <- 2^n_types
   for (mask in seq_len(n_masks - 1L)) {
     active <- as.logical(intToBits(mask)[seq_len(n_types)])
     coef <- stats::lm.fit(
@@ -105,6 +106,41 @@
   }
   names(p) <- colnames(mean_signature_matrix)
   list(weights = best, ols_scale = total, p = p)
+}
+
+#' Lawson-Hanson nonnegative least squares
+#'
+#' Active-set algorithm of Lawson and Hanson (1974, ch. 23): exact NNLS
+#' optimum of \eqn{\min_{w\ge 0}\lVert y-\mu w\rVert_2^2} in at most a few
+#' times \eqn{J} least-squares fits.
+#'
+#' @noRd
+.nnls_lawson_hanson <- function(a, y, tol = 1e-8, max_iter = 30L * ncol(a)) {
+  n <- ncol(a)
+  w <- rep(0, n)
+  passive <- rep(FALSE, n)
+  for (iter in seq_len(max_iter)) {
+    grad <- drop(crossprod(a, y - a %*% w))
+    if (all(passive) || max(grad[!passive]) <= tol) {
+      break
+    }
+    passive[which.max(ifelse(passive, -Inf, grad))] <- TRUE
+    repeat {
+      z <- rep(0, n)
+      z[passive] <- stats::lm.fit(a[, passive, drop = FALSE], y)$coefficients
+      z[is.na(z)] <- 0
+      if (all(z[passive] > tol)) {
+        w <- z
+        break
+      }
+      neg <- passive & z <= tol
+      alpha <- min(w[neg] / (w[neg] - z[neg]))
+      w <- w + alpha * (z - w)
+      passive <- passive & w > tol
+      w[!passive] <- 0
+    }
+  }
+  pmax(w, 0)
 }
 
 #' Closed-form scales at a fixed composition
