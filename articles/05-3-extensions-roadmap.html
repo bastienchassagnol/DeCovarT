@@ -109,7 +109,7 @@
       <img src="../logo.svg" class="logo" alt=""><h1>5.3 DeCovarT extensions roadmap: lineages, covariates, modalities and beyond</h1>
 
       <p class="author">Bastien Chassagnol</p>
-      <p class="date">27 Nov 2026</p>
+      <p class="date">28 Nov 2026</p>
 
       <small class="dont-index">Source: <a href="https://github.com/bastienchassagnol/DeCovarT/blob/main/vignettes/05-3-extensions-roadmap.qmd" class="external-link"><code>vignettes/05-3-extensions-roadmap.qmd</code></a></small>
       <div class="d-none name"><code></code></div>
@@ -228,6 +228,7 @@ Table 1: Extensions and the part of the model each one changes.
 </section></section><section class="section level2"><h2 id="sec-hierarchical-deconvolution">Lineage-aware hierarchical deconvolution<a class="anchor" aria-label="anchor" href="#sec-hierarchical-deconvolution"></a>
 </h2>
 <p>Flat deconvolution treats every cell type as a sibling on one simplex. <strong>Hierarchical</strong> methods instead estimate proportions at several granularities linked by a cell-type tree: broad compartments first, then closely related subtypes whose mean signatures are collinear at the leaf level.</p>
+<p><span class="light-content" style="color: #7a1f1f;border-radius: 0.2rem; padding: 0 0.2rem 0 0.2rem;background-color: #f4c7c3;">TODO (Pijuan-Sala proof of concept, 2026-11-27): the embryo atlases (37 and 88 labels) are aggregated to the Suppinger annotation before deconvolution. Implement a MuSiC-style recursive, tree-guided deconvolution (lineage, then Suppinger-level class, then atlas label) so that the atlas resolution is not discarded; see DeCovarT_reproducibility, chapter 01, <code>#sec-pijuan-windows</code> and <code>#fig-pijuan-kinship-metro</code>.</span></p>
 <p>We reuse the DeCovarT set-up from the <a href="../article/main.pdf">article</a>: gene <span class="math inline">g=1,\ldots,G</span>; cell type or tree node <span class="math inline">j</span>; sample <span class="math inline">i=1,\ldots,N</span> (independence across <span class="math inline">i</span>). Slices follow the usual dot notation (<span class="math inline">\boldsymbol{\mu}_{\cdot j}</span>, <span class="math inline">\boldsymbol{y}_{\cdot i}</span>).</p>
 <ul>
 <li>
@@ -319,36 +320,36 @@ Table 2: Lineage-aware bulk mRNA deconvolution: constraint regime, enforcing eq
 <div class="cell-output-display">
 <script src="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.js"></script><script>
       // Create table-specific functions using external factory
-      const tableFns_3gdxkglivoirfqrp6uts = TinyTable.createTableFunctions("tinytable_3gdxkglivoirfqrp6uts");
+      const tableFns_g767y34eijgvntw388i4 = TinyTable.createTableFunctions("tinytable_g767y34eijgvntw388i4");
       // tinytable span after
       window.addEventListener('load', function () {
           var cellsToStyle = [
             // tinytable style arrays after
-          { positions: [ { i: '7', j: 2 }, { i: '7', j: 3 }, { i: '7', j: 4 } ], css_id: 'tinytable_css_3jtadi5n8f01qsoaot6v',},
-          { positions: [ { i: '1', j: 2 }, { i: '2', j: 2 }, { i: '3', j: 2 }, { i: '4', j: 2 }, { i: '5', j: 2 }, { i: '6', j: 2 }, { i: '1', j: 3 }, { i: '2', j: 3 }, { i: '3', j: 3 }, { i: '4', j: 3 }, { i: '5', j: 3 }, { i: '6', j: 3 }, { i: '1', j: 4 }, { i: '2', j: 4 }, { i: '3', j: 4 }, { i: '4', j: 4 }, { i: '5', j: 4 }, { i: '6', j: 4 } ], css_id: 'tinytable_css_922wc9u7af57wnxa38yc',},
-          { positions: [ { i: '0', j: 2 }, { i: '0', j: 3 }, { i: '0', j: 4 } ], css_id: 'tinytable_css_gapktu43pvry7rzd6wy8',},
-          { positions: [ { i: '7', j: 1 } ], css_id: 'tinytable_css_2zidbk1qe02bswvob05m',},
-          { positions: [ { i: '0', j: 1 } ], css_id: 'tinytable_css_eg6i0ebnqwlbsikqgu01',},
+          { positions: [ { i: '7', j: 2 }, { i: '7', j: 3 }, { i: '7', j: 4 } ], css_id: 'tinytable_css_7ynrv9b211g47o3g83qy',},
+          { positions: [ { i: '1', j: 2 }, { i: '2', j: 2 }, { i: '3', j: 2 }, { i: '4', j: 2 }, { i: '5', j: 2 }, { i: '6', j: 2 }, { i: '1', j: 3 }, { i: '2', j: 3 }, { i: '3', j: 3 }, { i: '4', j: 3 }, { i: '5', j: 3 }, { i: '6', j: 3 }, { i: '1', j: 4 }, { i: '2', j: 4 }, { i: '3', j: 4 }, { i: '4', j: 4 }, { i: '5', j: 4 }, { i: '6', j: 4 } ], css_id: 'tinytable_css_4f4b4hn9cvv6w3161gt4',},
+          { positions: [ { i: '0', j: 2 }, { i: '0', j: 3 }, { i: '0', j: 4 } ], css_id: 'tinytable_css_ey5x2094v6ku9w3bc9al',},
+          { positions: [ { i: '7', j: 1 } ], css_id: 'tinytable_css_1iqiz34qxojcngt005qh',},
+          { positions: [ { i: '0', j: 1 } ], css_id: 'tinytable_css_m6xa69g9lljislusdfsy',},
           ];
 
           // Loop over the arrays to style the cells
           cellsToStyle.forEach(function (group) {
               group.positions.forEach(function (cell) {
-                  tableFns_3gdxkglivoirfqrp6uts.styleCell(cell.i, cell.j, group.css_id);
+                  tableFns_g767y34eijgvntw388i4.styleCell(cell.i, cell.j, group.css_id);
               });
           });
       });
     </script><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.css">
 <style>
     /* tinytable css entries after */
-    #tinytable_3gdxkglivoirfqrp6uts td.tinytable_css_3jtadi5n8f01qsoaot6v, #tinytable_3gdxkglivoirfqrp6uts th.tinytable_css_3jtadi5n8f01qsoaot6v {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
-    #tinytable_3gdxkglivoirfqrp6uts td.tinytable_css_922wc9u7af57wnxa38yc, #tinytable_3gdxkglivoirfqrp6uts th.tinytable_css_922wc9u7af57wnxa38yc { text-align: left }
-    #tinytable_3gdxkglivoirfqrp6uts td.tinytable_css_gapktu43pvry7rzd6wy8, #tinytable_3gdxkglivoirfqrp6uts th.tinytable_css_gapktu43pvry7rzd6wy8 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
-    #tinytable_3gdxkglivoirfqrp6uts td.tinytable_css_2zidbk1qe02bswvob05m, #tinytable_3gdxkglivoirfqrp6uts th.tinytable_css_2zidbk1qe02bswvob05m {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
-    #tinytable_3gdxkglivoirfqrp6uts td.tinytable_css_eg6i0ebnqwlbsikqgu01, #tinytable_3gdxkglivoirfqrp6uts th.tinytable_css_eg6i0ebnqwlbsikqgu01 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
+    #tinytable_g767y34eijgvntw388i4 td.tinytable_css_7ynrv9b211g47o3g83qy, #tinytable_g767y34eijgvntw388i4 th.tinytable_css_7ynrv9b211g47o3g83qy {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
+    #tinytable_g767y34eijgvntw388i4 td.tinytable_css_4f4b4hn9cvv6w3161gt4, #tinytable_g767y34eijgvntw388i4 th.tinytable_css_4f4b4hn9cvv6w3161gt4 { text-align: left }
+    #tinytable_g767y34eijgvntw388i4 td.tinytable_css_ey5x2094v6ku9w3bc9al, #tinytable_g767y34eijgvntw388i4 th.tinytable_css_ey5x2094v6ku9w3bc9al {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
+    #tinytable_g767y34eijgvntw388i4 td.tinytable_css_1iqiz34qxojcngt005qh, #tinytable_g767y34eijgvntw388i4 th.tinytable_css_1iqiz34qxojcngt005qh {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
+    #tinytable_g767y34eijgvntw388i4 td.tinytable_css_m6xa69g9lljislusdfsy, #tinytable_g767y34eijgvntw388i4 th.tinytable_css_m6xa69g9lljislusdfsy {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
     </style>
 <div class="container">
-      <table class="table tinytable" id="tinytable_3gdxkglivoirfqrp6uts" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
+      <table class="table tinytable" id="tinytable_g767y34eijgvntw388i4" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
 <thead><tr>
 <th scope="col" data-row="0" data-col="1">method</th>
                 <th scope="col" data-row="0" data-col="2">constraint</th>
@@ -431,6 +432,7 @@ Table 2: Lineage-aware bulk mRNA deconvolution: constraint regime, enforcing eq
 <div style="page-break-after: always;"></div>
 </section><section class="section level2"><h2 id="sec-semi-reference">Incomplete references<a class="anchor" aria-label="anchor" href="#sec-semi-reference"></a>
 </h2>
+<p><span class="light-content" style="color: #7a1f1f;border-radius: 0.2rem; padding: 0 0.2rem 0 0.2rem;background-color: #f4c7c3;">TODO (Pijuan-Sala proof of concept, 2026-11-27): an embryo reference is incomplete for gastruloid bulks in both directions: it lacks the gastruloid pluripotency states (no embryo counterpart) and carries classes gastruloids lack (blood, extra-embryonic, neural). Compare (a) dropping them (“knowledge” reference), (b) keeping them as spill-over classes, (c) an unknown component as below, and (d) aligning the reference to the gastruloid frame (count-level NB shift, or a shared-loading factor model with a reference-specific latent shift); brief in DeCovarT_reproducibility, <code>2026-11-27-reference-alignment-strategies.qmd</code>.</span></p>
 <p>Closed-reference DeCovarT assumes every abundant type appears as a column of <span class="math inline">\boldsymbol{\mu}</span>. An unrepresented population contributes a structured gene vector <span class="math inline">\boldsymbol{u}_{i}</span>, not a scalar intercept:</p>
 <p><span id="eq-unknown-component"><span class="math display">
 \boldsymbol{y}_{\cdot i}

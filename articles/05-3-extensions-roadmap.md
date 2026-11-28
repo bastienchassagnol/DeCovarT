@@ -76,6 +76,14 @@ granularities linked by a cell-type tree: broad compartments first, then
 closely related subtypes whose mean signatures are collinear at the leaf
 level.
 
+TODO (Pijuan-Sala proof of concept, 2026-11-27): the embryo atlases (37
+and 88 labels) are aggregated to the Suppinger annotation before
+deconvolution. Implement a MuSiC-style recursive, tree-guided
+deconvolution (lineage, then Suppinger-level class, then atlas label) so
+that the atlas resolution is not discarded; see
+DeCovarT_reproducibility, chapter 01, `#sec-pijuan-windows` and
+`#fig-pijuan-kinship-metro`.
+
 We reuse the DeCovarT set-up from the
 [article](https://bastienchassagnol.github.io/DeCovarT/article/main.pdf):
 gene g=1,\ldots,G; cell type or tree node j; sample i=1,\ldots,N
@@ -266,6 +274,17 @@ leaves \hat{\boldsymbol{p}} unchanged in exact arithmetic; column-wise
 not.
 
 ## Incomplete references
+
+TODO (Pijuan-Sala proof of concept, 2026-11-27): an embryo reference is
+incomplete for gastruloid bulks in both directions: it lacks the
+gastruloid pluripotency states (no embryo counterpart) and carries
+classes gastruloids lack (blood, extra-embryonic, neural). Compare (a)
+dropping them (“knowledge” reference), (b) keeping them as spill-over
+classes, (c) an unknown component as below, and (d) aligning the
+reference to the gastruloid frame (count-level NB shift, or a
+shared-loading factor model with a reference-specific latent shift);
+brief in DeCovarT_reproducibility,
+`2026-11-27-reference-alignment-strategies.qmd`.
 
 Closed-reference DeCovarT assumes every abundant type appears as a
 column of \boldsymbol{\mu}. An unrepresented population contributes a
