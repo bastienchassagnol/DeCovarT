@@ -1652,10 +1652,10 @@ ou à faire autoriser avant toute publication.}
 
 La couche de comptage et l'erreur d'estimation de la référence ne sont pas
 prévues à court terme, mais se prêtent à des analyses de sensibilité
-([livre, chapitre 6](https://bastienchassagnol.github.io/DeCovarT_reproducibility/06-sensitivity-misspecification.html#sec-sensitivity)) :
+([livre, chapitre 7](https://bastienchassagnol.github.io/DeCovarT_reproducibility/07-sensitivity-misspecification.html#sec-sensitivity)) :
 
 - `scDesign3`
-  ([réglages pour GSE229513](https://bastienchassagnol.github.io/DeCovarT_reproducibility/06-sensitivity-misspecification.html#sec-sens-scdesign3))
+  ([réglages pour GSE229513](https://bastienchassagnol.github.io/DeCovarT_reproducibility/07-sensitivity-misspecification.html#sec-sens-scdesign3))
   simule des cellules à marges binomiales négatives ajustées sur les vraies
   données, liées par une copule gaussienne : on garde les marges (donc les
   vrais moments d'ordre 1 et 2 de chaque gène) tout en jouant sur le niveau

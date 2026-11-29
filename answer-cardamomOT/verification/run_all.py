@@ -140,6 +140,7 @@ GROUPS = {
     "V43": "PLN linear-moment export at the two ends of the size bracket",
     "V44": "Library-normalised signatures estimate transcript fractions",
     "V45": "Bulk depth per cell",
+    "V51": "Two groups of bulk samples: estimands, MANOVA, Welch and the centred log-ratio",
 }
 
 

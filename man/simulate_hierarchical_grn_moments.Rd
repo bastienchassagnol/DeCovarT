@@ -99,7 +99,7 @@ rarely shares one network across types); pass a length-\eqn{J}
 \code{adjacency} list / array for hybrid designs.
 }
 \examples{
-set.seed(42)
+withr::local_seed(42)
 moments <- simulate_hierarchical_grn_moments(
   n_genes = 40L,
   n_celltypes = 3L,

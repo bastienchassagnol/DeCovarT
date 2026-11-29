@@ -37,7 +37,7 @@ histogram similarity \eqn{\int\min(f_j,f_\ell)} and therefore
 \insertCite{nielsenGuaranteedDeterministicBounds2018}{DeCovarT}.
 }
 \examples{
-set.seed(1)
+withr::local_seed(1)
 theta <- list(
   p = c(0.5, 0.5),
   mu = cbind(c(0, 0), c(3, 0)),

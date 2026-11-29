@@ -54,7 +54,7 @@ Cholesky factors, and log-density MAP comparisons (\code{n_mc}
 draws per component; default 10,000).
 }
 \examples{
-set.seed(1)
+withr::local_seed(1)
 theta <- list(
   p = c(0.5, 0.5),
   mu = cbind(c(0, 0), c(3, 0)),

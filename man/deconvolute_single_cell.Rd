@@ -121,7 +121,7 @@ mu <- matrix(
 sigma <- array(0, c(4, 4, 2), dimnames = list(genes, genes, cts))
 sigma[,, 1] <- diag(0.05, 4)
 sigma[,, 2] <- diag(0.05, 4)
-set.seed(1)
+withr::local_seed(1)
 sim <- simulate_bulk_from_cells(
   mu,
   sigma,

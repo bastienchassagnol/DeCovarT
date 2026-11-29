@@ -1,6 +1,6 @@
 {
   "meta": {
-    "date": "2026-11-27",
+    "date": "2026-11-28",
     "sympy": "1.14.0",
     "numpy": "2.5.4",
     "python": "3.13.12"
@@ -373,8 +373,8 @@
       "claim": "With the mean estimated, $\\operatorname{rank}\\bm V=\\operatorname{rank}\\bm X_c\\le\\min(C-1,G)$, with equality for data in general position; $\\bm V\\succ0$ needs $C\\ge G+1$",
       "kind": "exact",
       "status": "pass",
-      "detail": "$G=3$, symbolic data: $\\det\\bm V\\equiv0$ at $C=3$; at $C=4$, $\\det\\bm V$ is a non-zero polynomial (value $\\frac{1545049}{36864}$ at a rational point); exact ranks at rational points for $C=2,\\dots,6$: 1, 2, 3, 3, 3",
-      "detail_full": "det V (G=3, C=3, symbolic) == 0: True; det V (G=3, C=4) at a rational point = 1545049/36864; rank(I - 11'/5) = 4: True; ranks of V (= ranks of X_c) for C=2..6: {2: 1, 3: 2, 4: 3, 5: 3, 6: 3}",
+      "detail": "$G=3$, symbolic data: $\\det\\bm V\\equiv0$ at $C=3$; at $C=4$, $\\det\\bm V$ is a non-zero polynomial (value $\\frac{12823561}{82944}$ at a rational point); exact ranks at rational points for $C=2,\\dots,6$: 1, 2, 3, 3, 3",
+      "detail_full": "det V (G=3, C=3, symbolic) == 0: True; det V (G=3, C=4) at a rational point = 12823561/82944; rank(I - 11'/5) = 4: True; ranks of V (= ranks of X_c) for C=2..6: {2: 1, 3: 2, 4: 3, 5: 3, 6: 3}",
       "tex_line": "298, 319, 642",
       "script": "verification/sympy/check_V10_empirical_covariance_rank.py",
       "qmd_lines": [
@@ -1985,6 +1985,7 @@
       "detail_full": "minus the second derivative of the expected log-likelihood at $p_1^\\star$; 10 random rational models per law; largest residual $0$",
       "script": "verification/sympy/check_V49_bivariate_single_cell.py",
       "qmd_lines": [
+        "02-2:642",
         "R3-bivariate:144"
       ]
     },
@@ -1998,6 +1999,7 @@
       "detail_full": "symbolic in $p_1,\\varrho$; residuals $0$",
       "script": "verification/sympy/check_V49_bivariate_single_cell.py",
       "qmd_lines": [
+        "02-2:703",
         "R3-bivariate:160"
       ]
     },
@@ -2203,6 +2205,177 @@
       "script": "verification/sympy/check_V50_deseq2_shrinkage.py",
       "qmd_lines": [
         "retour_figure_1_and_4:832"
+      ]
+    },
+    {
+      "id": "V51a",
+      "claim": "$\\mathbf{L}=(\\mathbf{0}\\;\\mathbf{I}_{J-1})$ has rank $J-1$",
+      "kind": "exact",
+      "status": "pass",
+      "detail": "$J=3,\\ldots,6$",
+      "detail_full": "$J=3,\\ldots,6$",
+      "tex_line": "qmd",
+      "script": "verification/sympy/check_V51_group_inference.py",
+      "qmd_lines": [
+        "02-2:642",
+        "R3-bivariate:144"
+      ]
+    },
+    {
+      "id": "V51b",
+      "claim": "$\\mathbf{J}_{\\psi}=\\mathbf{S}(\\bm p)\\mathbf{V}$, $\\mathbf{1}^\\top\\mathbf{J}_{\\psi}=\\mathbf{0}$ and $\\mathbf{J}_{\\psi}\\bm U\\mathbf{J}_{\\psi}^\\top$ has rank $J-1$",
+      "kind": "exact",
+      "status": "pass",
+      "detail": "$J=3$, symbolic $\\bm z$; rank 2 at a rational point",
+      "detail_full": "$J=3$, symbolic $\\bm z$; rank 2 at a rational point",
+      "tex_line": "qmd",
+      "script": "verification/sympy/check_V51_group_inference.py",
+      "qmd_lines": [
+        "02-2:703",
+        "R3-bivariate:160"
+      ]
+    },
+    {
+      "id": "V51c",
+      "claim": "Expected information block $I_{p_jp_k}=\\frac{c^2}{\\phi}\\tilde{\\bm\\mu}_j^\\top\\bm W\\tilde{\\bm\\mu}_k+\\frac12\\operatorname{tr}(\\bm W\\bm\\Sigma_{W,j}\\bm W\\bm\\Sigma_{W,k})$",
+      "kind": "exact",
+      "status": "pass",
+      "detail": "$G=2$, $J=2$ (direction $\\bm e_1-\\bm e_2$), rational point, Gaussian moments",
+      "detail_full": "$G=2$, $J=2$ (direction $\\bm e_1-\\bm e_2$), rational point, Gaussian moments",
+      "tex_line": "qmd",
+      "script": "verification/sympy/check_V51_group_inference.py",
+      "qmd_lines": [
+        "02-2:699"
+      ]
+    },
+    {
+      "id": "V51d",
+      "claim": "Schur complement $\\bm A-\\bm B\\bm D^{-1}\\bm B^\\top$ is the inverse of the top-left block of the inverse",
+      "kind": "exact",
+      "status": "pass",
+      "detail": "2 x 2 blocks, symbolic",
+      "detail_full": "2 x 2 blocks, symbolic",
+      "tex_line": "qmd",
+      "script": "verification/sympy/check_V51_group_inference.py",
+      "qmd_lines": [
+        "02-2:703"
+      ]
+    },
+    {
+      "id": "V51e",
+      "claim": "$Z\\sim\\mathcal N(m,\\xi)$, $Y\\mid Z\\sim\\mathcal N(Z,u)$ gives $Y\\sim\\mathcal N(m,\\xi+u)$",
+      "kind": "exact",
+      "status": "pass",
+      "detail": "characteristic functions, 1-D",
+      "detail_full": "characteristic functions, 1-D",
+      "tex_line": "qmd",
+      "script": "verification/sympy/check_V51_group_inference.py",
+      "qmd_lines": [
+        "02-2:556"
+      ]
+    },
+    {
+      "id": "V51f",
+      "claim": "Two groups: $\\mathbf{E}^{-1}\\mathbf{H}$ has one non-zero eigenvalue $\\ell$; Pillai, Wilks, Hotelling--Lawley and Roy are monotone functions of $\\ell$ (one $F$ test)",
+      "kind": "exact",
+      "status": "pass",
+      "detail": "$p=2$, symbolic",
+      "detail_full": "$p=2$, symbolic",
+      "tex_line": "qmd",
+      "script": "verification/sympy/check_V51_group_inference.py",
+      "qmd_lines": [
+        "02-2:617"
+      ]
+    },
+    {
+      "id": "V51g",
+      "claim": "$E\\{\\mathbf V^\\top\\mathbf S(\\bm p)\\mathbf V\\}$ is positive definite, so $\\bm b\\mapsto\\mathbf V^\\top\\bm\\pi(\\bm b)$ is injective",
+      "kind": "numeric",
+      "status": "pass",
+      "detail": "J = 3, 5; 20 random points each; smallest eigenvalue 0.000951",
+      "detail_full": "J = 3, 5; 20 random points each; smallest eigenvalue 0.000951",
+      "tex_line": "qmd",
+      "script": "verification/sympy/check_V51_group_inference.py",
+      "qmd_lines": [
+        "02-2:491"
+      ]
+    },
+    {
+      "id": "V51h",
+      "claim": "Welch--Satterthwaite degrees of freedom from matching two moments",
+      "kind": "exact",
+      "status": "pass",
+      "detail": "scaled chi-square, symbolic",
+      "detail_full": "scaled chi-square, symbolic",
+      "tex_line": "qmd",
+      "script": "verification/sympy/check_V51_group_inference.py",
+      "qmd_lines": [
+        "02-2:674"
+      ]
+    },
+    {
+      "id": "V51i",
+      "claim": "$\\operatorname{Var}(\\hat\\vartheta_j)=\\sum_d\\{\\tau_d^2/N_d+N_d^{-2}\\sum_i C_{i,jj}\\}$",
+      "kind": "exact",
+      "status": "pass",
+      "detail": "$N_0=N_1=3$, independent layers",
+      "detail_full": "$N_0=N_1=3$, independent layers",
+      "tex_line": "qmd",
+      "script": "verification/sympy/check_V51_group_inference.py",
+      "qmd_lines": [
+        "02-2:681"
+      ]
+    },
+    {
+      "id": "V51j",
+      "claim": "Pivot coordinate $\\bm u_j^\\top\\bm\\rho=\\sqrt{J/(J-1)}\\operatorname{clr}_j(\\bm p)$",
+      "kind": "exact",
+      "status": "pass",
+      "detail": "$J=3,4,5$, every $j$, symbolic $\\log\\bm p$",
+      "detail_full": "$J=3,4,5$, every $j$, symbolic $\\log\\bm p$",
+      "tex_line": "qmd",
+      "script": "verification/sympy/check_V51_group_inference.py",
+      "qmd_lines": [
+        "02-2:510"
+      ]
+    },
+    {
+      "id": "V51k",
+      "claim": "The $J\\times J$ covariance of $\\operatorname{clr}(\\bm p)$ has rank $J-1$",
+      "kind": "exact",
+      "status": "pass",
+      "detail": "$J=3,4,5$, random full-rank covariance of $\\log\\bm p$",
+      "detail_full": "$J=3,4,5$, random full-rank covariance of $\\log\\bm p$",
+      "tex_line": "qmd",
+      "script": "verification/sympy/check_V51_group_inference.py",
+      "qmd_lines": [
+        "02-2:784"
+      ]
+    },
+    {
+      "id": "V51l",
+      "claim": "The nine early-minus-standard differences of $3+3$ samples span dimension 5",
+      "kind": "exact",
+      "status": "pass",
+      "detail": "rank 5 in R^6",
+      "detail_full": "rank 5 in R^6",
+      "tex_line": "qmd",
+      "script": "verification/sympy/check_V51_group_inference.py",
+      "qmd_lines": [
+        "02-2:775"
+      ]
+    },
+    {
+      "id": "V51m",
+      "claim": "$\\binom63=20$ allocations; smallest symmetric two-sided permutation p-value $2/20$",
+      "kind": "exact",
+      "status": "pass",
+      "detail": "combinatorial",
+      "detail_full": "combinatorial",
+      "tex_line": "qmd",
+      "script": "verification/sympy/check_V51_group_inference.py",
+      "qmd_lines": [
+        "02-2:828"
       ]
     }
   ]

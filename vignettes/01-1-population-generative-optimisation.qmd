@@ -544,6 +544,24 @@ The compositional background is chapter 4 of
 *Modelling and Analysis of Compositional Data*
 [@CoordinateRepresentation2015], cited below by page.
 
+::: {.highlight}
+**TODO: the local quadratic, before the charts.**
+
+[Munshi, *The optimisation problem*](https://dipakmunshi87.github.io/ML_Stat_Notes/optimisation.html#p1),
+the opening of
+[*Optimisation, from first principles to deep learning*](https://dipakmunshi87.github.io/ML_Stat_Notes/optimisation.html).
+Near any point a smooth objective is a quadratic: the gradient is the
+slope, the Hessian the curvature. A stationary point is a minimum
+when the Hessian is positive definite, and under convexity every
+stationary point is global. The condition number of the Hessian is
+how stretched that bowl is, and it sets the speed of gradient
+descent. The score and Hessian of this section are that local picture
+on the simplex. Equality and inequality constraints are deferred
+there to the Lagrange and KKT chapter; the ILR chart removes them, so
+the stationary equation is solved in $\boldsymbol{\rho}$ with no
+multiplier.
+:::
+
 ## Notation for compositions and charts {#sec-simplex-notation}
 
 | Symbol | Meaning |
@@ -1907,7 +1925,7 @@ left to the inference vignette and to
 
 {{< pagebreak >}}
 
-# Structure-aware covariance backends {#sec-structure-backends}
+# Structure-aware covariance backends {#sec-structure-backends .appendix .unnumbered}
 
 Every solver call factorises
 $\boldsymbol{\Sigma}(\boldsymbol{p})=\sum_j p_j^{2}\boldsymbol{\Sigma}_j$.
@@ -1932,7 +1950,7 @@ return exactly the quantities the objective, score and Hessian need. They
 expose *operations*, never a materialised dense precision: a sparse or
 Woodbury solve must not be silently undone by a dense `chol2inv`.
 
-## Decision tree {#sec-backend-decision}
+## Decision tree {#sec-backend-decision .appendix .unnumbered}
 
 Structure is supplied explicitly, never inferred from floating-point
 near-zeros, so a numerical near-zero is never mistaken for an exact
@@ -1992,14 +2010,16 @@ Each refinement is exact, not approximate:
 # Experimental: source the backends after loading the package.
 source("scripts/experimental/covariance_backends.R")
 # Declare structure explicitly, then use the operator interface.
-cov <- new_decovart_covariance(Sigma, structure = "diag_lowrank",
-  diagonal = D, loadings = U, core = C)
-ld <- sigma_logdet(cov, p)            # log det Sigma(p)
-z  <- sigma_solve(cov, p, residual)   # Sigma(p)^{-1} r, no dense inverse
-q  <- sigma_quadform(cov, p, residual)
+cov <- new_decovart_covariance(Sigma,
+  structure = "diag_lowrank",
+  diagonal = D, loadings = U, core = C
+)
+ld <- sigma_logdet(cov, p) # log det Sigma(p)
+z <- sigma_solve(cov, p, residual) # Sigma(p)^{-1} r, no dense inverse
+q <- sigma_quadform(cov, p, residual)
 ```
 
-## Computational complexity {#sec-backend-complexity}
+## Computational complexity {#sec-backend-complexity .appendix .unnumbered}
 
 For a dense symmetric positive-definite $G\times G$ matrix the Cholesky
 factorisation costs about $G^{3}/3$ flops before the cheaper triangular

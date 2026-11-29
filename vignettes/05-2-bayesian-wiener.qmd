@@ -189,6 +189,31 @@ two types compete to explain the same residual, so overestimating one
 profile forces the other down. Any approximation that drops those
 blocks will be overconfident about each profile.
 
+::: {.highlight}
+**TODO: the same gain as a free field, then as a filter in time.**
+
+[Munshi, *The Wiener filter*](https://dipakmunshi87.github.io/ML_Stat_Notes/bayesian-physics/#wiener),
+chapter 26 of
+[*The physics of Bayesian inference*](https://dipakmunshi87.github.io/ML_Stat_Notes/index.html).
+For a Gaussian signal in Gaussian noise the posterior mean is
+$m=S(S+N)^{-1}d$, the classical field of the data read as a source,
+and the posterior covariance is the propagator
+$D=(S^{-1}+N^{-1})^{-1}$. @eq-map-blup and @eq-bw-postcov are that
+pair, with signal covariance $p_{ji}^{2}\boldsymbol{\Sigma}_j$. The
+filter is the posterior mean only while signal and noise stay
+Gaussian and the measurement stays linear; it remains the best linear
+estimator when the signal does not. A posterior mean shrinks toward
+the prior mean wherever the bulk is weak, so a purified profile is
+smoother than a draw from @eq-bw-postcov.
+
+[The Kalman filter](https://dipakmunshi87.github.io/ML_Stat_Notes/kalman_filters.html)
+is the same conditioning written in time: predict, then update with
+gain $K=P^{-}H^{\top}(HP^{-}H^{\top}+R)^{-1}$. A constant gain is the
+Wiener filter. One bulk column is one update. A series of bulks would
+be the recursion, and the Rauch–Tung–Striebel smoother would revise an
+earlier profile once later samples are in.
+:::
+
 {{< pagebreak >}}
 
 # Expectation–maximisation for the DeCovarT estimate {#sec-bw-em}

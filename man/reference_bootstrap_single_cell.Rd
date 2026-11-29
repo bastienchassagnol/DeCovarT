@@ -67,7 +67,7 @@ relabeling, so the draw would not be a source of uncertainty. That
 check remains \code{\link[=equivariance_check_decovart]{equivariance_check_decovart()}} for the population model.
 }
 \examples{
-set.seed(1)
+withr::local_seed(1)
 mu <- cbind(ct1 = c(2, 2, 0.2, 0.2), ct2 = c(0.2, 0.2, 3, 3))
 sigma <- array(rep(diag(0.05, 4), 2), c(4, 4, 2))
 refs <- lapply(seq_len(2), function(j) {

@@ -52,7 +52,7 @@ multimodality.
 }
 \examples{
 starting_simplex(3L)
-set.seed(1)
+withr::local_seed(1)
 starting_simplex(3L, "dirichlet")
 }
 \seealso{

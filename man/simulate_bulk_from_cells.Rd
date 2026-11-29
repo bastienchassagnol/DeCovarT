@@ -38,7 +38,8 @@ bulk captures twice as much transcript per cell. Recycled to
 Ignored when \code{p} already has one column per sample, unless it
 matches that number.}
 
-\item{seed}{Optional seed, passed to \code{\link[=set.seed]{set.seed()}} before the draws.}
+\item{seed}{Optional seed. Draws then use \code{\link[withr:local_seed]{withr::local_seed()}}, which
+restores the RNG on exit.}
 }
 \value{
 A list with \code{Y} (\eqn{G\times N}), nominal \code{p}, realised
@@ -78,7 +79,7 @@ mu <- matrix(
 sigma <- array(0, c(4, 4, 2), dimnames = list(genes, genes, cts))
 sigma[,, 1] <- diag(0.05, 4)
 sigma[,, 2] <- diag(0.05, 4)
-set.seed(1)
+withr::local_seed(1)
 sim <- simulate_bulk_from_cells(
   mu,
   sigma,

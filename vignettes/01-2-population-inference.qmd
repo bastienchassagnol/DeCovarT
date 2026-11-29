@@ -1303,6 +1303,27 @@ two scales concentrated out. `confint_decovart(method = "firth")` and
 `confint_single_cell(method = "firth")` report a Wald interval at the
 penalised estimate, and map it through the inverse chart as well.
 
+::: {.highlight}
+**TODO: curvature of the Fisher metric.**
+
+[Munshi, *Information geometry*, slide 4](https://dipakmunshi87.github.io/ML_Stat_Notes/bayesian-physics/#geometry/4),
+in
+[*The physics of Bayesian inference*](https://dipakmunshi87.github.io/ML_Stat_Notes/index.html).
+The Fisher matrix is a metric, and Chentsov's theorem makes it the
+only one, up to scale, that a sufficient statistic leaves unchanged.
+Distance in it counts how many standard deviations separate two
+models. On a flat space some coordinates make the posterior Gaussian,
+and a Fisher forecast is then reliable; strong curvature means no
+chart does that. A singular metric is the geometric form of a
+degeneracy. The Firth penalty $\tfrac12\log\det I$ is the log-volume
+of this metric (the volume element itself is on
+[slide 2](https://dipakmunshi87.github.io/ML_Stat_Notes/bayesian-physics/#geometry/2)).
+A Gaussian whose mean and covariance both depend on
+$\boldsymbol{\vartheta}$ is a curved family, which is why the Jeffreys
+penalty does not cancel the $O(N^{-1})$ bias. The collapse of
+$\det I$ on a face is the singular-metric case.
+:::
+
 ## The sandwich for a misspecified convolution {#sec-sandwich}
 
 If the Gaussian convolution is wrong in its variance, for example

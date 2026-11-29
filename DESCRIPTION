@@ -25,6 +25,7 @@ Imports:
     ggplot2 (>= 3.5.0),
     marqLevAlg,
     MASS,
+    parallel,
     purrr,
     Rdpack (>= 0.7),
     rlang,

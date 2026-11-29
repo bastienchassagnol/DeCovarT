@@ -71,7 +71,7 @@ mu <- matrix(c(2, 0.2, 0.2, 2, 0.2, 3, 0.2, 3), nrow = 4)
 colnames(mu) <- c("ct1", "ct2")
 sigma <- array(rep(diag(0.05, 4), 2), c(4, 4, 2))
 y <- 20 * drop(mu \%*\% c(0.7, 0.3)) + c(0.3, -0.2, 0.1, -0.1)
-set.seed(1)
+withr::local_seed(1)
 bootstrap_single_cell(y, mu, sigma, n_boot = 5)$interval
 }
 \seealso{

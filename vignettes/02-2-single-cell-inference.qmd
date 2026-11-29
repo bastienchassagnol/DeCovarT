@@ -16,6 +16,7 @@ knitr:
 bibliography:
   - ../inst/packages.bib
   - ../inst/REFERENCES.bib
+  - ../inst/zotero_import_pending.bib
 link-citations: true
 crossref:
   eq-prefix: "Eq."
@@ -52,7 +53,10 @@ reuses, is the
    @sec-sc-reml the calibration for few genes.
 5. @sec-sc-nuisance gives the intervals for the scales,
    @sec-sc-tests the likelihood-ratio tests and the boundary, and
-   @sec-sc-limits what none of these intervals covers.
+   @sec-sc-groups the comparison of two groups of bulk samples: an
+   omnibus test, then one two-sided contrast per type.
+6. @sec-sc-limits says what none of these intervals covers, and
+   @sec-sc-groups-avoid lists the group procedures not to use.
 :::
 
 ::: {.callout-note collapse="true"}
@@ -391,7 +395,325 @@ zero. There the ILR coordinates, the Wald covariances and the Wald and
 ILR intervals are undefined (`NA`); the profile interval and the
 boundary test are the procedures that remain valid.
 
-[TODO (reply to Elias, 2026-11-20): an omnibus likelihood-ratio test of a composition change between groups of bulk samples, followed by per-type post hoc tests.]{.highlight}
+
+{{< pagebreak >}}
+
+# Comparing two groups of bulk samples {#sec-sc-groups}
+
+The intervals above describe one bulk sample. A treatment effect is a
+statement about several gastruloids. This section builds an omnibus test
+of a composition change between two groups of bulk samples, then one
+two-sided test and one marginal interval per cell type, from the fits of
+[`deconvolute_single_cell()`](../reference/deconvolute_single_cell.html).
+There is no multiplicity adjustment: each per-type interval answers its
+own question. The application, early-Wnt against standard-Wnt mouse
+gastruloids at three time points, is in the
+[reproducibility book](https://bastienchassagnol.github.io/DeCovarT_reproducibility/05-early-wnt-inference.html).
+
+## Design and target {#sec-sc-groups-design}
+
+Each time point is analysed on its own: the reference, the gene panel and
+the shrinkage level change with time, so time is not a covariate. At one
+time, bulk sample $i=1,\ldots,N$ carries the indicator
+
+$$
+D_i=\mathbb{I}(\text{bulk } i \text{ is treated})
+=\begin{cases}1&\text{treated arm (early Wnt)},\\0&\text{reference arm (standard Wnt)},\end{cases}
+\qquad N_d=\#\{i:D_i=d\},
+$$ {#eq-sc-groups-indicator}
+
+so that an intercept is the reference-arm mean and a slope is the
+treated-minus-reference difference. The independent unit is the bulk
+sample, one gastruloid (or one pool), not a gene and not a cell. The $G$
+genes sharpen each $\hat{\boldsymbol{p}}_{\cdot i}$
+(@sec-sc-small-dispersion) but add no replicate: with $N_0=N_1=3$ the
+between-sample degrees of freedom are those of six observations.
+
+Each composition is a draw from an arm-specific law,
+$\boldsymbol{p}_{\cdot i}\mid D_i=d\sim\mathcal{P}_d$, and the target is
+the difference of arm means. Inference is conditional on the reference:
+$\tilde{\boldsymbol{\mu}}$, $\boldsymbol{\Sigma}_{W,j}$ and the shrinkage
+level $\lambda$ are plug-in quantities, as everywhere in this vignette
+except the reference bootstrap.
+
+## Two estimands {#sec-sc-groups-estimands}
+
+Write $\boldsymbol{\pi}_d=E(\boldsymbol{p}_{\cdot i}\mid D_i=d)$ for the
+arithmetic mean composition of arm $d$. The two candidate estimands are
+
+$$
+\boldsymbol{\vartheta}=\boldsymbol{\pi}_1-\boldsymbol{\pi}_0,
+\qquad
+\boldsymbol{\beta}_1=E(\boldsymbol{\rho}_i\mid D_i=1)-E(\boldsymbol{\rho}_i\mid D_i=0),
+$$ {#eq-sc-groups-estimands}
+
+with $\boldsymbol{\rho}_i=\mathbf{V}^{\top}\log\boldsymbol{p}_{\cdot i}$
+the ILR coordinates. $\mathbf{1}^{\top}\boldsymbol{\vartheta}=0$, so
+$\boldsymbol{\vartheta}$ has $J-1$ free components, as many as
+$\boldsymbol{\beta}_1$.
+
+| | $\boldsymbol{\vartheta}$, mean proportions | $\boldsymbol{\beta}_1$, mean ILR coordinates |
+|:--|:--|:--|
+| Unit | percentage points of cells | log-ratios between balances of types |
+| Per-type reading | absolute: type $j$ gains $\vartheta_j$ | relative to the other types |
+| Geometry | closed: one gain is another's loss | Euclidean (Aitchison) |
+| A type at zero | allowed | undefined |
+| Heteroscedastic arms | unaffected | null differs from $\boldsymbol{\vartheta}=\mathbf{0}$ |
+
+: The two estimands of a composition change. {#tbl-sc-groups-estimands}
+
+Under the logistic-normal law
+$\boldsymbol{\rho}_i\mid D_i=d\sim\mathcal{N}_{J-1}(\boldsymbol{\beta}_0+\boldsymbol{\beta}_1d,\boldsymbol{\Xi}_d)$
+[@aitchisonLogisticnormalDistributionsProperties1980, pp. 261–272],
+
+$$
+\boldsymbol{\pi}_d=\int\boldsymbol{\psi}(\boldsymbol{z})\,
+\varphi_{J-1}(\boldsymbol{z};\boldsymbol{\beta}_0+\boldsymbol{\beta}_1d,\boldsymbol{\Xi}_d)\,d\boldsymbol{z}
+\neq\boldsymbol{\psi}(\boldsymbol{\beta}_0+\boldsymbol{\beta}_1d)
+$$ {#eq-sc-groups-mean}
+
+as soon as $\boldsymbol{\Xi}_d\neq\mathbf{0}$, because $\boldsymbol{\psi}$
+is not linear (Jensen's inequality). An interval for
+$\boldsymbol{\beta}_1$ mapped through $\boldsymbol{\psi}$ is therefore not
+an interval for $\boldsymbol{\vartheta}$, even with the same data and the
+same model.
+
+The two global nulls coincide when the arms share one covariance.
+$\Phi(\boldsymbol{b})=E\log\sum_je^{(\mathbf{V}(\boldsymbol{b}+\boldsymbol{\varepsilon}))_j}$,
+$\boldsymbol{\varepsilon}\sim\mathcal{N}(\mathbf{0},\boldsymbol{\Xi})$, has
+gradient $\mathbf{V}^{\top}\boldsymbol{\pi}(\boldsymbol{b})$ and Hessian
+$E\{\mathbf{V}^{\top}\mathbf{S}(\boldsymbol{p})\mathbf{V}\}$, positive
+definite because $\mathbf{S}(\boldsymbol{p})=\operatorname{diag}(\boldsymbol{p})-\boldsymbol{p}\boldsymbol{p}^{\top}$
+has kernel $\operatorname{span}(\mathbf{1})$ and
+$\mathbf{V}^{\top}\mathbf{1}=\mathbf{0}$. A strictly convex function has an
+injective gradient, so with $\boldsymbol{\Xi}_0=\boldsymbol{\Xi}_1$,
+$\boldsymbol{\vartheta}=\mathbf{0}$ if and only if
+$\boldsymbol{\beta}_1=\mathbf{0}$.
+<!-- chk: V51g -->
+With $\boldsymbol{\Xi}_0\neq\boldsymbol{\Xi}_1$ the two nulls differ: two
+arms can share their mean log-ratios and still differ in mean
+proportions. The same convexity makes $\boldsymbol{b}\mapsto\boldsymbol{\pi}(\boldsymbol{b})$
+invertible by Newton's method, which is how the proportion null is
+imposed when the covariances differ.
+
+A per-type ILR contrast does not escape the relative reading. Rotating
+$\mathbf{V}$ so that its first column is
+$\boldsymbol{u}_j\propto\mathbf{V}^{\top}(\boldsymbol{e}_j-\mathbf{1}/J)$
+gives the pivot coordinate of type $j$
+[@fiserovaInterpretationOrthonormalCoordinates2011, pp. 455–468], and
+
+$$
+\boldsymbol{u}_j^{\top}\boldsymbol{\rho}=\sqrt{\tfrac{J}{J-1}}\,
+\operatorname{clr}_j(\boldsymbol{p})
+=\sqrt{\tfrac{J}{J-1}}\Bigl\{\log p_j-\tfrac1J\textstyle\sum_\ell\log p_\ell\Bigr\}.
+$$ {#eq-sc-groups-pivot}
+
+<!-- chk: V51j -->
+A pivot contrast is a rescaled centred log-ratio contrast: it can be
+positive while $p_j$ falls, if the other types fall faster. The benefit of
+the ILR chart is a full-rank omnibus in $J-1$ coordinates, not an absolute
+per-type effect; only $\vartheta_j$ has that reading.
+
+An additive log-ratio $\log(p_j/p_r)$ against a reference type $r$ reads
+as an odds ratio and would be the natural per-type scale if one type kept
+its share across arms. On the gastruloid estimates no type does (the
+[book](https://bastienchassagnol.github.io/DeCovarT_reproducibility/05-early-wnt-inference.html#sec-ewnt-design)
+gives the numbers), so it stays a remark.
+
+## Strategies for the omnibus test {#sec-sc-groups-strategies}
+
+The two-level model separates the two sources of variation:
+
+$$
+\boldsymbol{\rho}_i\mid D_i\sim\mathcal{N}_{J-1}\bigl(\boldsymbol{\beta}_0+\boldsymbol{\beta}_1D_i,\;\boldsymbol{\Xi}_{D_i}\bigr),
+\qquad
+\hat{\boldsymbol{\rho}}_i\mid\boldsymbol{\rho}_i\approx\mathcal{N}_{J-1}\bigl(\boldsymbol{\rho}_i,\;\boldsymbol{U}_i\bigr),
+\qquad
+\boldsymbol{U}_i=\widehat{\operatorname{Var}}(\hat{\boldsymbol{\rho}}_i),
+$$ {#eq-sc-groups-model}
+
+where $\boldsymbol{\Xi}_d$ is the between-gastruloid covariance of arm
+$d$ and $\boldsymbol{U}_i$ is `vcov_rho` of @eq-sc-vcov. Three strategies
+differ in what they do with $\boldsymbol{U}_i$.
+
+1. **Plug-in.** $\boldsymbol{U}_i=\mathbf{0}$: $\hat{\boldsymbol{\rho}}_i$
+   is treated as observed. The between-sample spread absorbs the
+   deconvolution error, with no way to tell the two apart.
+2. **Propagated.** $\boldsymbol{U}_i$ enters once. It is the inverse of a
+   Schur complement (@eq-sc-schur), so the estimation of $c_i$ and
+   $\phi_i$ is already in it; adding a variance for $c_i$, $\phi_i$, or for
+   $a_i=\phi_i/c_i$ and $n_i=c_i^2/\phi_i$, counts it twice.
+3. **Ignored.** The proportions $\hat{\boldsymbol{p}}_{\cdot i}$ are
+   compared directly, for example with a Welch test per type
+   (@sec-sc-groups-glh). Their spread mixes both sources.
+
+**Marginalising $\boldsymbol{\rho}_i$.** With the Gaussian measurement
+layer of @eq-sc-groups-model,
+
+$$
+\hat{\boldsymbol{\rho}}_i\sim\mathcal{N}_{J-1}\bigl(\boldsymbol{\beta}_0+\boldsymbol{\beta}_1D_i,\;\boldsymbol{\Xi}_{D_i}+\boldsymbol{U}_i\bigr).
+$$ {#eq-sc-groups-gaussian}
+
+<!-- chk: V51e -->
+This closed form assumes a quadratic profile log-likelihood around
+$\hat{\boldsymbol{\rho}}_i$, the regime of @sec-sc-small-dispersion. The
+exact alternative integrates the profile likelihood of each bulk itself,
+
+$$
+L_i(\boldsymbol{\beta},\boldsymbol{\Xi})=\int
+\exp\bigl\{\ell^{\ast}_i(\boldsymbol{\rho})-\ell^{\ast}_i(\hat{\boldsymbol{\rho}}_i)\bigr\}\,
+\varphi_{J-1}(\boldsymbol{\rho};\boldsymbol{\beta}_0+\boldsymbol{\beta}_1D_i,\boldsymbol{\Xi}_{D_i})\,d\boldsymbol{\rho},
+$$ {#eq-sc-groups-integrated}
+
+an integrated profile likelihood: $\ell^{\ast}_i$ is not a density in
+$\boldsymbol{\rho}$, so @eq-sc-groups-integrated is a pseudo-likelihood.
+It needs numerical integration in $J-1$ dimensions: Laplace's method at the
+mode of the integrand [@tierneyAccurateApproximationsPosterior1986,
+pp. 82–86], adaptive Gauss–Hermite quadrature
+[@pinheiroApproximationsLogLikelihoodFunction1995, pp. 12–35], or
+quasi-Monte Carlo importance sampling. Fixing the nodes
+$\boldsymbol{\rho}_{ik}$ once per bulk turns @eq-sc-groups-integrated into
+a weighted sum, $\sum_k\omega_{ik}\varphi(\boldsymbol{\rho}_{ik};\cdot)$, so
+$\ell^{\ast}_i$ is evaluated once per node and never inside the
+second-stage optimiser. The arm means @eq-sc-groups-mean are also
+fixed-node sums. On a face of the simplex the profile likelihood is flat
+along the face direction: $\hat{\boldsymbol{\rho}}_i$ is at infinity and
+$\boldsymbol{U}_i$ does not exist, so @eq-sc-groups-gaussian is undefined,
+while @eq-sc-groups-integrated stays finite because $\varphi$ decays.
+Such a bulk needs a broad proposal for its nodes rather than one built
+from $\boldsymbol{U}_i$. The logistic-normal law itself puts no mass on a
+face: a type that is truly absent in an arm needs a zero-augmented model.
+
+**The between-sample covariance.** Within one arm of three samples the
+centred empirical covariance has rank at most $N_d-1=2$; pooled over two
+arms, at most $N-2=4$. An unrestricted $\boldsymbol{\Xi}_d$ is not
+estimable for $J-1>2$. Three structures are used, from one to $J-1$
+parameters: $\tau^2\mathbf{I}$, $\tau_d^2\mathbf{I}$ (one per arm), and a
+common diagonal. With $\tau^2\mathbf{I}$ the two nulls of
+@sec-sc-groups-estimands coincide; with $\tau_d^2\mathbf{I}$ they do not.
+
+**Reference laws.** The likelihood-ratio statistic
+$T_{\mathrm{LR}}=2\{\ell(\hat{\boldsymbol{\theta}})-\ell(\hat{\boldsymbol{\theta}}_0)\}$
+is referred to $\chi^2_{J-1}$ by Wilks' theorem
+[@wilksLargeSampleDistributionLikelihood1938, pp. 60–62], a limit in the number of
+samples, not of genes. Classical MANOVA on $\hat{\boldsymbol{\rho}}_i$
+(plug-in, homoscedastic Gaussian errors) offers four statistics built from
+the eigenvalues of $\mathbf{E}^{-1}\mathbf{H}$, with $\mathbf{H}$ and
+$\mathbf{E}$ the hypothesis and error cross-product matrices:
+
+| Statistic | Measures | Usual strength |
+|:--|:--|:--|
+| Pillai's trace | between-group share of the total variation | most robust to unequal covariances |
+| Wilks' $\Lambda$ | share of variation not explained by groups | classical benchmark when assumptions hold |
+| Hotelling–Lawley trace | sum of between/within ratios | power when the effect lies on one direction |
+| Roy's largest root | the largest ratio only | most powerful on one direction, liberal otherwise |
+
+: The four MANOVA statistics. {#tbl-sc-groups-manova}
+
+With two groups $\mathbf{H}$ has rank one, so the four statistics are
+monotone functions of Hotelling's
+$T^2=\frac{N_0N_1}{N}\bar{\boldsymbol{\delta}}^{\top}\mathbf{S}_{\mathrm{pooled}}^{-1}\bar{\boldsymbol{\delta}}$
+[@hotellingGeneralizationStudentsRatio1931, pp. 360–378] and give one
+exact $F_{J-1,\,N-J}$ p-value.
+<!-- chk: V51f -->
+Pillai's robustness buys nothing in a two-arm design, Box's test of equal
+covariances cannot be computed with rank-two arm covariances, and with
+$J-1=4$ and $N=6$ the reference law is $F_{4,1}$. Heteroscedastic
+alternatives calibrate the statistic by resampling: the bootstrap MANOVA
+of @konietschkeParametricNonparametricBootstrap2015 [pp. 291–301], or a
+parametric bootstrap under the fitted null with Monte Carlo p-value
+$(1+\#\{T_b\ge T\})/(B+1)$ [@northNoteCalculationEmpirical2002, p. 439].
+The parametric bootstrap is either conditional (summary level: draw
+$\hat{\boldsymbol{\rho}}_i^{(b)}$ from @eq-sc-groups-gaussian with
+$\boldsymbol{U}_i$ fixed) or full (draw bulks from the fitted single-cell
+model, refit each one). Neither is consistent when the true composition
+sits on a face [@andrewsInconsistencyBootstrapWhen2000, pp. 399–405].
+
+## General linear hypothesis and per-type contrasts {#sec-sc-groups-glh}
+
+Stack $\boldsymbol{\theta}=(\boldsymbol{\beta}_0^{\top},\boldsymbol{\beta}_1^{\top})^{\top}\in\mathbb{R}^{2(J-1)}$.
+The ILR global null is linear,
+
+$$
+H_0:\mathbf{L}\boldsymbol{\theta}=\mathbf{0},\qquad
+\mathbf{L}=\begin{pmatrix}\mathbf{0}_{(J-1)\times(J-1)}&\mathbf{I}_{J-1}\end{pmatrix},
+\qquad\operatorname{rank}\mathbf{L}=J-1,
+$$ {#eq-sc-groups-glh}
+
+<!-- chk: V51a -->
+with Wald statistic
+$T_{\mathrm{W}}=(\mathbf{L}\hat{\boldsymbol{\theta}})^{\top}\{\mathbf{L}\widehat{\operatorname{Var}}(\hat{\boldsymbol{\theta}})\mathbf{L}^{\top}\}^{-1}\mathbf{L}\hat{\boldsymbol{\theta}}$
+and the likelihood-ratio statistic of @sec-sc-groups-strategies
+[@agrestiFoundationsLinearGeneralized2015, Sect. 4.3]. Writing all $J$
+equalities $\pi_{1j}=\pi_{0j}$ adds one redundant row: the proportion null
+has $J-1$ independent constraints,
+$H_0:\mathbf{V}^{\top}(\boldsymbol{\pi}_1-\boldsymbol{\pi}_0)=\mathbf{0}$,
+nonlinear in $(\boldsymbol{\beta}_0,\boldsymbol{\beta}_1,\boldsymbol{\Xi}_0,\boldsymbol{\Xi}_1)$.
+
+For type $j$, $H_{0j}:\vartheta_j=0$ against $\vartheta_j\neq0$, with three
+routes to a 95 % marginal interval and a two-sided p-value.
+
+1. **Delta method.** $h_j(\boldsymbol{\theta})=\pi_{1j}-\pi_{0j}$ and
+   $\widehat{\operatorname{Var}}(\hat\vartheta_j)=\nabla h_j^{\top}\widehat{\operatorname{Var}}(\hat{\boldsymbol{\theta}})\nabla h_j$.
+   Cheap, symmetric, and calibrated by a normal limit that six samples do
+   not reach; a diagnostic.
+2. **Profile inversion.** Fix $\vartheta_j=v$, refit the other parameters
+   (the constraint is solved along the pivot direction $\boldsymbol{u}_j$,
+   along which $p_j$ increases strictly), and keep the $v$ whose deviance
+   stays below $\chi^2_{1;0.95}$ (@sec-sc-intervals). The interval respects
+   $\vartheta_j\in(-1,1)$; its calibration can be checked by a bootstrap.
+3. **Welch test on the proportions.** $\hat\vartheta_j=\bar p_{1j}-\bar p_{0j}$,
+   $\widehat{\operatorname{se}}^2=s_{1j}^2/N_1+s_{0j}^2/N_0$ and
+
+   $$
+   \nu_j=\frac{\bigl(s_{1j}^2/N_1+s_{0j}^2/N_0\bigr)^2}
+   {\frac{(s_{1j}^2/N_1)^2}{N_1-1}+\frac{(s_{0j}^2/N_0)^2}{N_0-1}}
+   $$ {#eq-sc-groups-welch}
+
+   degrees of freedom [@welchGeneralizationStudentsProblem1947, pp. 28–35;
+   @satterthwaiteApproximateDistributionEstimates1946, pp. 110–114].
+   <!-- chk: V51h -->
+   It assumes Gaussian proportions with unequal variances. The empirical
+   variance $s_{dj}^2$ already holds both biological and deconvolution
+   variation, so no Fisher variance is added to it. Splitting the two,
+   $\hat\tau_{dj}^2=\max\{0,s_{dj}^2-N_d^{-1}\sum_{i:D_i=d}\widehat{\operatorname{Var}}(\hat p_{ji})\}$
+   and
+   $\widehat{\operatorname{Var}}(\hat\vartheta_j)=\sum_d\{\hat\tau_{dj}^2/N_d+N_d^{-2}\sum_{i:D_i=d}\widehat{\operatorname{Var}}(\hat p_{ji})\}$,
+   <!-- chk: V51i -->
+   subtracts two noisy numbers when $N_d=3$; the two-level model does the
+   same split by likelihood.
+
+A Monte Carlo alternative to routes 1 and 2 is the percentile interval of
+a parametric bootstrap from the full fit, with the p-value that inverts it,
+$\min\{1,2\min(\#\{\vartheta_j^{(b)}\le0\}+1,\#\{\vartheta_j^{(b)}\ge0\}+1)/(B+1)\}$,
+so that interval and p-value agree.
+
+The $\boldsymbol{U}_i$ used throughout are observed information. The
+expected counterpart follows from the Gaussian information formula applied
+to @eq-sc-model: the block missing from @eq-sc-information is
+
+$$
+I_{p_jp_k}=\frac{c^2}{\phi}\tilde{\boldsymbol{\mu}}_{\cdot j}^{\top}\boldsymbol{W}\tilde{\boldsymbol{\mu}}_{\cdot k}
++\frac12\operatorname{tr}\bigl(\boldsymbol{W}\boldsymbol{\Sigma}_{W,j}\boldsymbol{W}\boldsymbol{\Sigma}_{W,k}\bigr),
+$$ {#eq-sc-groups-ipp}
+
+<!-- chk: V51c -->
+and $I_{\boldsymbol{\rho}\boldsymbol{\rho}}=\mathbf{J}_{\boldsymbol{\psi}}^{\top}I_{\boldsymbol{p}\boldsymbol{p}}\mathbf{J}_{\boldsymbol{\psi}}$,
+$I_{\boldsymbol{\rho}\boldsymbol{\eta}}=\mathbf{J}_{\boldsymbol{\psi}}^{\top}I_{\boldsymbol{p}\boldsymbol{\eta}}$
+before the Schur complement @eq-sc-schur.
+<!-- chk: V51b, V51d -->
+
+## Functions {#sec-sc-groups-functions}
+
+| Step | Function |
+|:--|:--|
+| per-bulk $\hat{\boldsymbol{\rho}}_i$, $\boldsymbol{U}_i$ | `deconvolute_single_cell()` (`rho`, `vcov_rho`) |
+| arm means @eq-sc-groups-mean | `mean_composition_logistic_normal()`, `standard_normal_nodes()` |
+| two-level fit, Gaussian or integrated marginal | `fit_composition_groups()`, `integration_nodes_single_cell()` |
+| omnibus test, $\chi^2$ or bootstrap | `test_composition_groups()` |
+| per-type contrasts | `contrast_composition_groups()` |
+
+: Functions of the group comparison. {#tbl-sc-groups-functions}
 
 
 {{< pagebreak >}}
@@ -424,8 +746,110 @@ boundary test are the procedures that remain valid.
 | no trust in the asymptotics | parametric bootstrap | `bootstrap_single_cell()` |
 | uncertainty of the reference | reference bootstrap | `reference_bootstrap_single_cell()` |
 | capture ratio and number of cells | log-scale Wald or REML chi-square | `confint_single_cell()$nuisance` |
+| did the composition change between two arms? | likelihood-ratio test of the two-level model | `test_composition_groups()` |
+| which types changed, and by how much? | per-type contrast of mean proportions | `contrast_composition_groups()` |
 
 : Which single-cell procedure answers which question. {#tbl-sc-recap}
+
+
+{{< pagebreak >}}
+
+# Group procedures to avoid {#sec-sc-groups-avoid .appendix .unnumbered}
+
+Each procedure below has been proposed for a composition change between
+arms with few replicates. Each answers another question, or answers this
+one with a wrong calibration.
+
+::: {.callout-warning}
+## Centred log-ratio contrasts with a replicate bootstrap
+
+The contrast $\overline{\operatorname{clr}}_{1j}-\overline{\operatorname{clr}}_{0j}$,
+with $\operatorname{clr}_j(oldsymbol{p})=\log(p_j+arepsilon)-J^{-1}\sum_\ell\log(p_\ell+arepsilon)$,
+and a percentile bootstrap of the replicates within each arm, makes a good
+picture and a poor test.
+
+1. The $N_0N_1=9$ early-minus-standard pairwise differences come from six
+   samples: they span a space of dimension $N-1=5$, so they are not nine
+   observations, and their range is not an interval.
+   <!-- chk: V51l -->
+2. A bootstrap of three values per arm has ten distinct resamples per arm;
+   its percentile interval has no claim to 95 % coverage.
+3. It treats $\hat{oldsymbol{p}}_{\cdot i}$ as exact and drops
+   $oldsymbol{U}_i$, so deconvolution error and biological variation are
+   not separated.
+4. $\sum_j\operatorname{clr}_j=0$, so the $J	imes J$ covariance of the
+   centred log-ratios has rank $J-1$ and cannot be inverted for a
+   multivariate test; the ILR coordinates remove the redundant direction.
+   <!-- chk: V51k -->
+5. The pseudo-count changes the estimand,
+   $\log(p_j+arepsilon)-\overline{\log(oldsymbol{p}+arepsilon)}
+eq\operatorname{clr}_j(oldsymbol{p})$,
+   most for rare types and for exact zeros.
+
+A centred log-ratio contrast is also relative (@eq-sc-groups-pivot): a
+type can come out "up" because the others went down, with its own share
+unchanged or lower.
+:::
+
+::: {.callout-warning}
+## Chi-square independence test on pooled pseudo-counts
+
+Turning $\hat{oldsymbol{p}}_{\cdot i}$ into counts $N_i\hat{oldsymbol{p}}_{\cdot i}$
+and testing independence in the $2	imes J$ table of arm by type
+[@agrestiCategoricalDataAnalysis2013, Sect. 3.2], or fitting the
+equivalent log-linear or multinomial-logit model, invents the total $N_i$:
+the p-value shrinks without limit as $N_i$ grows. Pooling the three
+gastruloids of an arm replaces biological replication by cells, a
+pseudo-replication. Bulk RNA-seq observes no cell counts.
+:::
+
+::: {.callout-warning}
+## scCODA and voomCLR on deconvolution estimates
+
+scCODA [@buttnerScCODABayesianModel2021, p. 1] and voomCLR
+[@assefaAssessingDifferentialCell2024, abstract] model observed cell-type counts of
+single-cell experiments, with low sample sizes in mind. Their likelihoods
+and variance models are those of counts; fed with estimated fractions they
+inherit the invented totals of the previous callout and ignore
+$oldsymbol{U}_i$. They are references for the design question, not
+tools for DeCovarT output.
+:::
+
+::: {.callout-warning}
+## Exact permutation with three samples per arm
+
+There are $inom{6}{3}=20$ allocations of the labels; a symmetric
+two-sided permutation test has smallest p-value $2/20=0.1$ and cannot
+reject at 5 %. Its exactness also needs equal laws under the null, which
+unequal arm variances break.
+<!-- chk: V51m -->
+:::
+
+::: {.callout-warning}
+## Unconstrained arm covariances and classical MANOVA
+
+An arm of three samples has a covariance of rank at most two. A model with
+two unrestricted $oldsymbol{\Xi}_d$, or a MANOVA that needs one
+covariance per arm, is not estimable once $J-1>2$; any apparent arm-specific
+correlation is set by the penalty or the prior, not by the data.
+:::
+
+::: {.callout-warning}
+## Wilks' chi-square justified by the number of genes
+
+The genes sharpen each per-sample estimate; they are not replicates of the
+treatment effect. A $\chi^2_{J-1}$ reference for six samples is an
+approximation to check by simulation or to replace by a bootstrap.
+:::
+
+::: {.callout-warning}
+## Variance counted twice
+
+Adding the per-sample Fisher variances to the empirical variance of
+$\hat{oldsymbol{p}}_{\cdot i}$, or adding a variance for $c_i$ and
+$\phi_i$ to $oldsymbol{U}_i$, counts the deconvolution error twice
+(@sec-sc-groups-strategies).
+:::
 
 
 {{< pagebreak >}}
