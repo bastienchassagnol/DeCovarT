@@ -461,15 +461,15 @@ test_that("isometric_logistic stays finite for extreme ILR coordinates", {
   expect_equal(sum(p), 1, tolerance = 1e-12)
 })
 
-#' @srrstats {G5.9b} `multistart_decovart()` sequences several
+#' @srrstats {G5.9b} `multistart_population()` sequences several
 #'   Dirichlet starts; spread of attained log-likelihoods is recorded.
-test_that("multistart_decovart explores several starts", {
+test_that("multistart_population explores several starts", {
   setup <- .inference_setup()
   y <- drop(setup$signature %*% c(0.45, 0.35, 0.20))
 
   restarts <- withr::with_seed(
     3L,
-    multistart_decovart(
+    multistart_population(
       y = y,
       mean_signature_matrix = setup$signature,
       Sigma = setup$Sigma,
@@ -484,13 +484,13 @@ test_that("multistart_decovart explores several starts", {
   expect_equal(sum(restarts$coefficients), 1, tolerance = 1e-6)
 })
 
-test_that("multistart_decovart takes a user first start and keeps the best fit", {
+test_that("multistart_population takes a user first start and keeps the best fit", {
   setup <- .inference_setup()
   y <- drop(setup$signature %*% c(0.45, 0.35, 0.20))
 
   restarts <- withr::with_seed(
     4L,
-    multistart_decovart(
+    multistart_population(
       y = y,
       mean_signature_matrix = setup$signature,
       Sigma = setup$Sigma,
@@ -505,7 +505,7 @@ test_that("multistart_decovart takes a user first start and keeps the best fit",
   expect_equal(restarts$loglik, max(restarts$logliks, na.rm = TRUE))
   expect_equal(restarts$fit$coefficients, restarts$coefficients)
   expect_error(
-    multistart_decovart(
+    multistart_population(
       y,
       setup$signature,
       setup$Sigma,
@@ -558,7 +558,7 @@ test_that("L-BFGS-B on the closure reaches a face and is stationary there", {
   expect_null(fit$z)
   score <- gradient_loglik_unconstrained(fit$coefficients, y, mu, sigma)
   expect_lt(kkt_residual(fit$coefficients, score), 1e-3)
-  face <- restricted_mle_decovart(y, mu, sigma, fixed = c(ct3 = 0))
+  face <- restricted_mle_population(y, mu, sigma, fixed = c(ct3 = 0))
   expect_equal(fit$loglik, face$loglik, tolerance = 1e-6)
 })
 

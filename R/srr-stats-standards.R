@@ -141,17 +141,17 @@ NULL
 #'
 #' @srrstats {RE1.3} Gene rownames of \(Y\) and \(\mu\) identify genes;
 #'   colnames of \(Y\) identify samples; colnames of \(\mu\) identify
-#'   cell types. `fit_decovart()` keeps those dimnames on `coef()`,
+#'   cell types. `fit_population()` keeps those dimnames on `coef()`,
 #'   `fitted()` and `residuals()`. `deconvolute_ratios()` labels
 #'   proportion columns from \(\mu\).
 #'
 #' @srrstats {RE1.4} Distributional assumptions (multivariate Gaussian,
 #'   positive-definite Sigma, simplex-constrained proportions) documented in
-#'   `?fit_decovart`, `?deconvolute_ratios` and vignettes.
+#'   `?fit_population`, `?deconvolute_ratios` and vignettes.
 #'
 #' RE2 - Regression: pre-processing
 #'
-#' @srrstats {RE2.0} ILR reparametrisation documented in `?fit_decovart`,
+#' @srrstats {RE2.0} ILR reparametrisation documented in `?fit_population`,
 #'   `?isometric_logistic`, and the population generative article on the
 #'   package site.
 #'
@@ -183,14 +183,14 @@ NULL
 #'   `suppressWarnings()`.
 #'
 #' @srrstats {RE3.2} Default `epsilon = 1e-4`, `itmax = 200` documented
-#'   in `?fit_decovart` (optim-style).
+#'   in `?fit_population` (optim-style).
 #'
-#' @srrstats {RE3.3} Both knobs are explicit arguments of `fit_decovart()`
+#' @srrstats {RE3.3} Both knobs are explicit arguments of `fit_population()`
 #'   and of the three native solvers.
 #'
 #' RE4 - Regression: return objects
 #'
-#' @srrstats {RE4.0} `fit_decovart()` returns class `decovart_fit` with
+#' @srrstats {RE4.0} `fit_population()` returns class `decovart_fit` with
 #'   proportions, log-likelihood, Fisher `vcov`, and convergence.
 #'   `deconvolute_ratios()` returns a three-block benchmark list
 #'   (regression, Monte Carlo, optimisation) across algorithms.
@@ -198,12 +198,12 @@ NULL
 #' @srrstats {RE4.2} `coef(fit)` is \(\hat{\boldsymbol{P}}\) (\(J\times N\)).
 #'
 #' @srrstats {RE4.3} `confint(fit)` is the ILR delta-method Wald interval.
-#'   `confint_profile_decovart()` adds reparametrisation-invariant profile
-#'   likelihood-ratio intervals, and `lrt_decovart()` the boundary
+#'   `confint_profile_population()` adds reparametrisation-invariant profile
+#'   likelihood-ratio intervals, and `lrt_population()` the boundary
 #'   (chi-bar-square) calibration required when a null proportion is zero.
-#'   `bootstrap_decovart()` and `reference_bootstrap_decovart()` supply
+#'   `bootstrap_population()` and `reference_bootstrap_population()` supply
 #'   Monte Carlo and reference-sample calibrations that do not rely on
-#'   Wilks' theorem. `reference_bootstrap_decovart()` resamples donors
+#'   Wilks' theorem. `reference_bootstrap_population()` resamples donors
 #'   (default) or cells within each labelled cell type, or redraws
 #'   compositions from a Dirichlet law; it does not permute genes or
 #'   cell-type names.
@@ -219,7 +219,7 @@ NULL
 #'   `$diagnostics` adds `boundary_diagnostics()`: the ILR score norm,
 #'   the largest Hessian eigenvalue, `near_boundary` and `local_maximum`.
 #'   With `n_starts > 0`, `$convergence` also carries `loglik_range` and
-#'   `multimodal` from `multistart_decovart()`, because the realised
+#'   `multimodal` from `multistart_population()`, because the realised
 #'   log-likelihood is not globally concave and numerical convergence
 #'   therefore does not certify a global optimum.
 #'
@@ -292,7 +292,7 @@ NULL
 #'   \mathcal{N}_G(\boldsymbol{\mu}\boldsymbol{p},
 #'   \sum_j p_j^{2}\boldsymbol{\Sigma}_j)\) is justified in Chassagnol,
 #'   Nuel and Becht (2023) <doi:10.48550/arXiv.2309.09557> and documented
-#'   in `?fit_decovart`, `?loglik_multivariate`, and the use-cases vignette.
+#'   in `?fit_population`, `?loglik_multivariate`, and the use-cases vignette.
 #'
 #' @srrstats {PD3.0} Log-likelihood, score and Hessian of the Gaussian
 #'   convolution are analytic (ILR reparametrisation); numeric finite
@@ -302,7 +302,7 @@ NULL
 #'   fitting.
 #'
 #' @srrstats {PD3.2} Optimiser controls (`method`, `epsilon`, `itmax`, and
-#'   solver-specific knobs) are explicit arguments of `fit_decovart()` /
+#'   solver-specific knobs) are explicit arguments of `fit_population()` /
 #'   `deconvolute_ratios()`; defaults are documented in the help pages.
 #'
 #' @srrstats {PD3.3} `decovart_fit$convergence` stores algorithm name,
@@ -415,7 +415,7 @@ NULL
 #' @srrstatsNA {PD2.0} Distributions are not represented via a general
 #'   distribution package (`distr`, `distributional`, …). DeCovarT uses one
 #'   fixed multivariate Gaussian convolution (PD1.0), implemented analytically
-#'   in `loglik_multivariate()` / `fit_decovart()`.
+#'   in `loglik_multivariate()` / `fit_population()`.
 #' @srrstatsNA {PD3.1} Operations do not take a distribution name as an
 #'   argument: the generative law is fixed as MVN (see PD1.0 / PD2.0).
 #' @srrstatsNA {PD3.4} Fitting does not numerically integrate densities;

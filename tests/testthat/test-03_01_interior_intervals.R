@@ -1,13 +1,13 @@
 # Interior intervals: expected Fisher information (Wald) and
 # profile-likelihood intervals.
 #
-#' @srrstats {RE4.3} Profile intervals (`confint_profile_decovart()`) are
+#' @srrstats {RE4.3} Profile intervals (`confint_profile_population()`) are
 #'   exercised below; Wald intervals in test-02_03_population_decovart_fit.R.
 
 test_that("expected Fisher information equals the mean of -Hessian", {
   setup <- .inference_setup()
   p <- c(0.5, 0.3, 0.2)
-  information <- expected_fisher_unconstrained(p, setup$signature, setup$Sigma)
+  information <- expected_fisher_population(p, setup$signature, setup$Sigma)
 
   draws <- withr::with_seed(
     42L,
@@ -43,7 +43,7 @@ test_that("restricted fits on p_j = c peak at the unrestricted MLE", {
   profile <- vapply(
     c(0.05, 0.2, 0.5),
     function(value) {
-      restricted_mle_decovart(
+      restricted_mle_population(
         y,
         setup$signature,
         setup$Sigma,
@@ -56,7 +56,7 @@ test_that("restricted fits on p_j = c peak at the unrestricted MLE", {
   expect_length(profile, 3L)
   expect_identical(which.max(profile), 2L)
   expect_error(
-    restricted_mle_decovart(y, setup$signature, setup$Sigma, fixed = c(0.2)),
+    restricted_mle_population(y, setup$signature, setup$Sigma, fixed = c(0.2)),
     "named by columns"
   )
 })
@@ -73,7 +73,7 @@ test_that("profile intervals bracket the estimate and stay on the simplex", {
     )$Y
   )
 
-  interval <- confint_profile_decovart(
+  interval <- confint_profile_population(
     y = replicates,
     mean_signature_matrix = setup$signature,
     Sigma = setup$Sigma

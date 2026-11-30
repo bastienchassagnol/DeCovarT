@@ -1,17 +1,25 @@
 ---
-description: Extract scientific content (text and figures) from PDFs, Office files and Quarto sources on a token budget
-globs: "**/*.{pdf,docx,pptx,doc,ppt,xlsx,odt,rtf,epub},**/.firecrawl/**"
+description: Literature search and reviews (narrative, scoping, systematic), Zotero item creation, and extraction of scientific content (text and figures) from PDFs, Office files and Quarto sources on a token budget
+globs: "**/*.{pdf,docx,pptx,doc,ppt,xlsx,odt,rtf,epub},**/.firecrawl/**,**/review/**"
 alwaysApply: false
 paths:
   - "**/*.{pdf,docx,pptx,doc,ppt,xlsx,odt,rtf,epub}"
   - "**/.firecrawl/**"
+  - "**/review/**"
 ---
-# Scientific document extraction (.qmd, .pdf)
+# Literature search and document extraction
 
-Use this rule when the task is to read, summarise, index, or mine a Quarto
-source or a PDF (article, preprint, thesis, book, report, slide export) for
-its scientific content. Keep both the **text** and the **figures**. Combine it
-with the Firecrawl skills named below; this rule decides which one to call.
+Use this rule when the task is to:
+
+- search the literature, from a quick lookup to a systematic review
+  (Literature search, Systematic and scoping reviews);
+- add papers to Zotero (Zotero item creation);
+- read, summarise, index, or mine a Quarto source or a PDF (article,
+  preprint, thesis, book, report, slide export) for its scientific content,
+  keeping both the **text** and the **figures**.
+
+Combine it with the Firecrawl skills named below; this rule decides which one
+to call. Citation keys and `.bib` curation: `documentation-bibliography`.
 
 ## Step 0 — Get Markdown on disk
 
@@ -212,7 +220,7 @@ Then, by hand:
 
 Keep `caption` verbatim. `description` and `finding` are model output and are
 marked so (`description_by`). Reuse of a figure outside the extraction follows
-the figure-sources rule (licence check first).
+the scientific-figures rule (licence check first).
 
 ## content.md: scientific content
 
@@ -230,7 +238,64 @@ Extract, in this order, each item with a page or section anchor:
 Distinguish quotation (in quotes, with page) from paraphrase. Never fill a
 gap with a plausible number. Write "not reported" instead.
 
-## Literature context
+## Literature search
+
+Sources, in order; stop when the question is answered:
+
+1. The user's Zotero library (`zotc keys list`, or the read-only
+   `zotero.sqlite`): what is already curated.
+2. Firecrawl's research index (`firecrawl-research-index` skill): semantic
+   search, references and citers, in-body checks.
+3. Keyless open APIs: OpenAlex, Europe PMC, Crossref, Semantic Scholar
+   (rate-limited without a free key), arXiv and bioRxiv.
+
+Rules:
+
+- Log every query: database, exact string, filters, date run, hit count.
+- Queries never quote unpublished text, patient data or identifiers.
+- Cite only records returned in the session; tag anything from model memory
+  `[Not from search — verify]`.
+- Index metadata is a lead, not a citation: the `.bib` entry comes from
+  Zotero (`documentation-bibliography`).
+
+## Systematic and scoping reviews
+
+Follow [PRISMA 2020](https://www.prisma-statement.org/) (PRISMA-ScR for
+scoping reviews); keep every artefact in `review/` under git.
+
+1. **Protocol** before searching: question (PICO or PCC), eligibility
+   criteria, databases, outcomes, risk-of-bias tool, synthesis plan. Register
+   it (PROSPERO, OSF) when the review is to be published.
+2. **Search:** one query per database, translated to its syntax; save the
+   exact strings and run dates (`review/searches.csv`).
+3. **Deduplicate** on DOI, then on normalised title + year + first author;
+   keep the merge log.
+4. **Screen** titles and abstracts, then full texts, against the criteria;
+   record the exclusion reason for every full text
+   (`review/screening.csv`). Two reviewers for a publishable review; the
+   agent may propose but never decides final inclusion alone.
+5. **Link** multiple reports of one study to a single study ID.
+6. **Extract** with a piloted form (this rule's `content.md` order) and
+   assess risk of bias with the tool named in the protocol (RoB 2,
+   ROBINS-I, QUADAS-2, ...).
+7. **Reconcile counts** into the PRISMA flow table: identified, duplicates
+   removed, screened, excluded with reasons, included. Every number must
+   match the logs.
+8. **Synthesis:** narrative or meta-analysis (R `metafor` or `meta`, per the
+   `statistical-modelling` rule); report heterogeneity and certainty.
+
+## Zotero item creation
+
+- Keys and collections of existing items: `zotc` (dry run by default).
+- New items from DOIs: `scripts/curate_bibliography/zotero_add.py` (uv
+  project, pyzotero): reads a `doi,collection_key` CSV, skips DOIs already in
+  the library (read-only `zotero.sqlite`), resolves metadata from Crossref,
+  then OpenAlex, then bioRxiv, adds a citation key, and posts in batches of
+  50 with a per-item check. Dry run unless `--write`.
+- Credentials stay in `~/.zotc/` (chmod 600). Verify each created item;
+  retry only failures.
+
+## Paper context
 
 - `firecrawl research search-papers "<title or DOI>"` to find the record,
   `inspect-paper <id>` for canonical metadata, `related-papers <id> --intent

@@ -339,7 +339,7 @@ gradient_loglik_constrained <- function(
 #' \boldsymbol{\Sigma}(\boldsymbol{p}))} cancels the determinant and
 #' residual traces, leaving exactly
 #' \eqn{\mathbb{E}[-\mathbf{H}]=I(\boldsymbol{p})} of
-#' [expected_fisher_unconstrained()].
+#' [expected_fisher_population()].
 #'
 #' @inheritParams loglik_multivariate
 #'
@@ -354,7 +354,7 @@ gradient_loglik_constrained <- function(
 #' hessian_loglik_unconstrained(p, y, mu, Sigma)
 #' @export
 hessian_loglik_unconstrained <- function(p, y, mean_signature_matrix, Sigma) {
-  blocks <- .information_blocks(p, mean_signature_matrix, Sigma)
+  blocks <- .information_blocks_population(p, mean_signature_matrix, Sigma)
   w <- drop(blocks$precision %*% (y - mean_signature_matrix %*% p))
   # Column j of s is Sigma_j Omega r, column j of u is Omega Sigma_j Omega r.
   s <- matrix(
@@ -380,7 +380,7 @@ hessian_loglik_unconstrained <- function(p, y, mean_signature_matrix, Sigma) {
 #' Mean and covariance blocks of the expected information
 #'
 #' Shared by [hessian_loglik_unconstrained()],
-#' [expected_fisher_unconstrained()] and the scenario descriptors:
+#' [expected_fisher_population()] and the scenario descriptors:
 #' `mean` is \eqn{\boldsymbol{\mu}^{\mathsf{T}}\boldsymbol{\Omega}
 #' \boldsymbol{\mu}}, `cov` is \eqn{2p_jp_k\,\mathrm{Tr}(\boldsymbol{\Omega}
 #' \boldsymbol{\Sigma}_j\boldsymbol{\Omega}\boldsymbol{\Sigma}_k)},
@@ -388,7 +388,7 @@ hessian_loglik_unconstrained <- function(p, y, mean_signature_matrix, Sigma) {
 #' and `precision` is \eqn{\boldsymbol{\Omega}(\boldsymbol{p})}.
 #'
 #' @noRd
-.information_blocks <- function(p, mean_signature_matrix, Sigma) {
+.information_blocks_population <- function(p, mean_signature_matrix, Sigma) {
   omega <- .sigma_p_factorisation(p, Sigma)$inverse
   n_celltypes <- length(p)
   omega_sigma <- lapply(seq_len(n_celltypes), function(j) omega %*% Sigma[,, j])
@@ -466,7 +466,7 @@ hessian_loglik_constrained <- function(
 #' The convolution log-likelihood is not globally concave, so the start
 #' can change which basin the solver enters. Draw several independent
 #' Dirichlet starts (different RNG streams or
-#' [multistart_decovart()]) rather than a single draw when probing
+#' [multistart_population()]) rather than a single draw when probing
 #' multimodality.
 #'
 #' @param n_celltypes Integer \eqn{J}.
@@ -496,7 +496,7 @@ hessian_loglik_constrained <- function(
 #' withr::local_seed(1)
 #' starting_simplex(3L, "dirichlet")
 #' @export
-#' @seealso [multistart_decovart()], [deconvolute_ratios_deconrnaseq()]
+#' @seealso [multistart_population()], [deconvolute_ratios_deconrnaseq()]
 starting_simplex <- function(
   n_celltypes,
   initial_p = NULL,
@@ -597,7 +597,7 @@ starting_simplex <- function(
 #'   `logliks`, `multimodal`, `best_start` (index of the best start, 1
 #'   for the first) and `fit` (the full solver output of the best start).
 #'
-#' @seealso [boundary_diagnostics()], [fit_decovart()]
+#' @seealso [boundary_diagnostics()], [fit_population()]
 #' @family decovart_inference
 #' @export
 #' @examples
@@ -606,10 +606,10 @@ starting_simplex <- function(
 #' Sigma <- array(c(diag(3), diag(3)), dim = c(3, 3, 2))
 #' y <- drop(mu %*% c(0.6, 0.4))
 #' withr::local_seed(1)
-#' multistart_decovart(y, mu, Sigma, n_starts = 3L)$multimodal
+#' multistart_population(y, mu, Sigma, n_starts = 3L)$multimodal
 #' # First start supplied by the user, e.g. another method's estimate
-#' multistart_decovart(y, mu, Sigma, n_starts = 2L, initial_p = c(0.5, 0.5))$loglik
-multistart_decovart <- function(
+#' multistart_population(y, mu, Sigma, n_starts = 2L, initial_p = c(0.5, 0.5))$loglik
+multistart_population <- function(
   y,
   mean_signature_matrix,
   Sigma,
@@ -793,7 +793,7 @@ multistart_decovart <- function(
 #'   `initial_p = "dirichlet"` (default `1`: uniform on the simplex;
 #'   \eqn{\alpha>1} centre-biased; \eqn{\alpha<1} face-biased).
 #'   Independent draws are independent restarts; use
-#'   [multistart_decovart()] to sequence several.
+#'   [multistart_population()] to sequence several.
 #'
 #' @return Named numeric vector \eqn{\hat{\boldsymbol{p}}} on the simplex
 #'   (ILR methods), or that list when `return_model = TRUE`.
@@ -918,7 +918,7 @@ deconvolute_ratios_simulated_annealing <- function(
 #'   the simplex. `epsilon` is the relative reduction of the log-likelihood
 #'   at which the solver stops (`factr = epsilon / .Machine$double.eps`).
 #'   Wald standard errors use the ILR expected-Fisher map
-#'   [vcov_ilr_delta()] and are undefined on a face.
+#'   [vcov_ilr_population()] and are undefined on a face.
 #' @export
 deconvolute_ratios_L_BFGS_B <- function(
   y,

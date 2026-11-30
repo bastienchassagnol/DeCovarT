@@ -1,0 +1,312 @@
+---
+title: "4.4 Gene networks with a target overlap"
+description: "Sparse precision networks per cell type, scaled to a target MixSim overlap."
+author: "Bastien Chassagnol"
+date: last-modified
+date-format: "D MMM YYYY"
+vignette: >
+  %\VignetteIndexEntry{4.4 Gene networks with a target overlap}
+  %\VignetteEngine{quarto::html}
+  %\VignetteEncoding{UTF-8}
+knitr:
+  opts_chunk:
+    collapse: true
+    comment: '#>'
+bibliography:
+  - ../inst/packages.bib
+  - ../inst/REFERENCES.bib
+link-citations: true
+crossref:
+  eq-prefix: "Eq."
+  tbl-prefix: "Table"
+  sec-prefix: "Sec."
+format:
+  html:
+    embed-resources: true
+    toc: true
+    filters:
+      - callouty-theorem
+callouty-theorem:
+  thm:
+    override-title: false
+    callout:
+      type: note
+      appearance: default
+      icon: true
+  prp:
+    override-title: false
+    callout:
+      type: note
+      appearance: default
+      icon: true
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", message = FALSE, warning = FALSE)
+```
+
+::: callout-note
+## Scope
+
+This vignette builds cell-type covariances from sparse gene networks: a
+graph skeleton per type, signed partial correlations, a positive-definite
+precision, and a global covariance scale chosen to reach a target MixSim
+average overlap $\bar\varpi$ ([4.2](04-2-distances-overlap-metrics.html#sec-fig03-scale)).
+It was part of [4.1](04-1-synthetic-scenarios.html). The network-driven
+scenario of the single-cell perspective
+([S7](S7-single-cell-network-driven.html)) and the population scenario
+of §2.3 use it. The matched core experiment controls the covariance
+share of the Fisher information instead
+([4.3](04-3-covariance-structures.html#sec-cs-fcov)): the overlap mixes
+the information of the means and of the covariances, so the core
+records it as a secondary descriptor. No sparse-precision estimator
+(graphical lasso or other) is used, as truth or as estimator.
+:::
+
+::: {.callout-note collapse="true"}
+## Notation used in this vignette
+
+A symbol absent from these groups is defined in this vignette, with one
+meaning. The full table is the [notation article](notation.html).
+
+{{< embed notation.qmd#notation-indices >}}
+
+{{< embed notation.qmd#notation-biological >}}
+
+{{< embed notation.qmd#notation-overlap >}}
+:::
+
+# Undirected Gaussian Markov network generation {#sec-ggm-networks}
+
+$$
+\mathcal{G} \longrightarrow W(\mathcal{G}) \longrightarrow \Omega \succ 0
+\longrightarrow \boldsymbol{x}_{\cdot c} \sim \mathcal{N}_G(\boldsymbol{\mu}_{\cdot j},\Omega^{-1})
+$$ {#eq-ggm-pipeline}
+
+Here $\mathcal{G}$ is an **undirected** graph on the $G$ genes, not the gene count. $W(\mathcal{G})$ is a symmetric weighted matrix with the same off-diagonal support, $\Omega$ a strictly positive-definite precision, and $\boldsymbol{x}_{\cdot c}$ a cell profile. This section covers **undirected** Gaussian Markov / precision-graph simulation only. `generate_random_network_skeleton()` draws $\mathcal{G}$; `build_normalised_precision()` completes it to $\Omega\succ 0$ by an affine spectral shift; `build_covariance_array_from_precision()` maps each slice $\boldsymbol{\Sigma}_j=\boldsymbol{\Omega}_j^{-1}$ (cell types need not share one network).
+
+::: {.content-hidden}
+```{.tikz}
+%%| filename: fig-ggm-pipeline
+\begin{tikzpicture}[node distance=14mm]
+\node[fixed] (G) {$\mathcal{G}$};
+\node[det, right=14mm of G] (W) {$W(\mathcal{G})$};
+\node[det, right=14mm of W] (O) {$\boldsymbol{\Omega}$};
+\node[latent, right=14mm of O] (X) {$\boldsymbol{X}_i$};
+\node[fixed, above=10mm of X] (mu) {$\boldsymbol{\mu}_i$};
+\node[obs, right=14mm of X] (Y) {$\boldsymbol{Y}_i$};
+\node[note, below=2mm of G] {graph};
+\node[note, below=2mm of W] {signed weights};
+\node[note, below=2mm of O] {$\boldsymbol{\Omega}\succ 0$};
+\node[note, below=2mm of X] (nx) {$\mathcal{N}_p(\boldsymbol{\mu}_i,\boldsymbol{\Omega}^{-1})$};
+\node[note, below=2mm of Y] (ny) {optional counts};
+\draw[dependency] (G) -- (W); \draw[dependency] (W) -- (O); \draw[dependency] (O) -- (X);
+\draw[dependency] (mu) -- (X); \draw[dashededge] (X) -- (Y);
+\plate{pi}{(mu)(X)(Y)(nx)(ny)}{$i=1,\ldots,n$}
+\end{tikzpicture}
+```
+:::
+
+![Undirected simulation pipeline from topology to observations (optional observation layer dashed).](figures/tikz/fig-ggm-pipeline.svg){#fig-ggm-pipeline fig-alt="Graphical model. A fixed graph script-G determines signed weights W(script-G), which determine the positive-definite precision Omega. Inside a plate over i = 1 to n, Omega and a fixed mean mu_i generate the latent Gaussian profile X_i, which optionally generates observed counts Y_i through a dashed arrow."}
+
+## Graph structure generators
+
+$$
+\varrho_{gh\mid -\{g,h\}}
+=
+-\frac{\Omega_{gh}}{\sqrt{\Omega_{gg}\Omega_{hh}}}
+$$ {#eq-partial-cor}
+
+@tbl-topologies compares the main **undirected** topology families used in GGM benchmarks, with R entry points. @fig-topologies sketches the six families most often used in random-like network structure generation.
+
+| Structure | Definition and controls | R entry points | Advantages | Limitations |
+|---------------|---------------|---------------|---------------|---------------|
+| **Erdős–Rényi** | Each edge present independently with probability $q$; $q=d_{\mathrm{avg}}/(p-1)$ targets average degree | `huge::huge.generator(graph="random")` [@R-huge]; `BDgraph::graph.sim(graph="random")` [@R-BDgraph]; DeCovarT `graph_model = "erdos_renyi"` | Exact sparsity control in expectation; few nuisance parameters | Narrow degree distribution; little modular organisation |
+| **Band / AR** | Edge $j$–$k$ if $1\le\lvert j-k\rvert\le b$ | `huge.generator(graph="band")` [@R-huge]; `BDgraph::bdgraph.sim(graph="AR(1)")` / `"AR(2)"` [@R-BDgraph] | Local dependence and controlled max degree | Artificial gene ordering; no hubs or modules |
+| **Hub / star** | $g$ groups; one centre linked to remaining members | `huge.generator(graph="hub")` [@R-huge]; `graph.sim(graph="hub")` / `"star"` [@R-BDgraph]; DeCovarT `graph_model = "hub"` | Stress-tests high-degree regulators | Pure stars omit cross-talk |
+| **Scale-free** | Preferential attachment (e.g. Barabási–Albert with $m$ edges per new node) | `huge.generator(graph="scale-free")` [@R-huge]; DeCovarT `graph_model = "scale_free"` | Heterogeneous degrees | Weak modularity under plain BA growth |
+| **Cluster / SBM** | Within-block edge probability exceeds between-block [@hollandStochasticBlockmodelsFirst1983] | `huge.generator(graph="cluster")` [@R-huge]; DeCovarT `graph_model = "stochastic_block_model"` | Pathway / module structure | Equal blocks can be unrealistically regular |
+| **Small-world / lattice / circle** | High clustering with short paths, or fixed neighbourhoods [@wattsCollectiveDynamicsSmallworld1998] | DeCovarT `graph_model = "small_world"` (Watts–Strogatz); `BDgraph::graph.sim(graph="smallworld")` [@R-BDgraph] | Local modules and spatial organisation | Narrow degrees; needs a defensible ordering |
+
+: Topology families for undirected GGM simulation (R-focused). {#tbl-topologies}
+
+
+![Six undirected topology families used in GGM simulation: Erdős–Rényi, Barabási–Albert (preferential attachment / scale-free), stochastic block (cluster), band / AR, star / hub, and small-world (Watts–Strogatz).](figures/fig_network_topologies_six.png){#fig-topologies}
+
+Not every topology is equally useful as a **gene-regulatory** prior. The three simulation studies in @tbl-studies, together with classical network biology, suggest the following reading.
+
+| Family | Biological reading | Why it matters for DeCovarT |
+|----------------|-----------------------|----------------------------------|
+| **Star / hub** | Master-regulator TF with many targets; one-to-many signalling | Stress-tests recovery of a few high-degree hubs that dominate partial correlations [@wuEstimatingHeterogeneousGene2022; @federicoStructureLearningGene2023] |
+| **Scale-free (BA)** | Preferential attachment produces a heavy-tailed degree distribution and several hubs [@barabasiEmergenceScalingRandom1999] | Standard high-dimensional GGM stress test used by SILGGM via `huge` [@zhangSILGGMExtensivePackage2018]; useful for testing degree heterogeneity, but not a default empirical model of gene regulation |
+| **Cluster / SBM** | Co-regulated modules / pathways with dense within-block links [@hollandStochasticBlockmodelsFirst1983] | Matches pathway organisation; BLGGM’s global block partition is SBM-like before finer within-block motifs [@wuEstimatingHeterogeneousGene2022] |
+| **Small-world** | High local clustering with short paths (ring + shortcuts) [@wattsCollectiveDynamicsSmallworld1998] | Local co-expression neighbourhoods plus long-range regulatory shortcuts; useful when modularity is soft rather than hard blocks [@federicoStructureLearningGene2023] |
+| **Band / AR** | Ordered local dependence only | Useful numerical control, but gene indices rarely encode a natural order—limited biological fidelity [@zhangSILGGMExtensivePackage2018] |
+| **Erdős–Rényi** | Homogeneous random wiring | Null / baseline sparsity; little pathway or hub structure [@zhangSILGGMExtensivePackage2018] |
+
+: Biological interpretability of undirected topology families. {#tbl-topology-biology}
+
+::: {#nte-scale-free .callout-note}
+## The scale-free hypothesis: a useful stress test, not a biological default
+
+The phrase *scale-free network* usually means that the degree distribution follows a power law, $\Pr(K=k)\propto k^{-\alpha}$, at least above a lower cut-off. This statistical statement is distinct from the Barabási–Albert (BA) growth mechanism. Preferential attachment can generate a power law, but observing a heavy-tailed degree distribution does not establish preferential attachment; other mechanisms can produce similar tails, and variants of preferential attachment need not produce a pure power law [@lima-mendezPowerfulLawPower2009; @broidoScalefreeNetworksAre2019].
+
+Whether biological networks are scale-free has therefore remained contested. Early claims often relied on approximately straight log–log degree plots. Such plots are not goodness-of-fit tests: binning, the plotting scale, a small number of hubs, and incomplete or biased sampling can all make non-power-law distributions appear linear. The underlying graph representation matters as well. For example, pool metabolites can become artificial hubs in metabolic graphs, while protein-interaction networks depend strongly on the assay and sampling scheme [@lima-mendezPowerfulLawPower2009]. A power law should instead be fitted to the discrete degree data, tested for plausibility, and compared on the same support with alternatives such as log-normal, exponential, stretched-exponential, and power-law-with-cut-off distributions.
+
+The evidence is not uniformly negative. Using adjacency-spectrum distributions rather than degree alone, Takahashi and colleagues classified eight protein–protein interaction networks as scale-free [@takahashiDiscriminatingDifferentClasses2012]. This was a relative model-selection result: BA-like networks fitted better than the two candidate alternatives, Erdős–Rényi and Watts–Strogatz networks. It did not show that a power law was an adequate absolute model, that preferential attachment generated the observed networks, or that unobserved interactions would preserve the classification. The authors explicitly noted both the restricted candidate set and possible sampling artefacts.
+
+A broader test of 928 real-world network data sets reached a more cautious conclusion [@broidoScalefreeNetworksAre2019]. Across all domains, only 4% met the strongest scale-free criterion, whereas a log-normal distribution fitted as well as or better than a power law for 88% of degree distributions. Among the biological networks, 63% showed neither direct nor indirect evidence of scale-free structure, although 6% met the strongest criterion, principally metabolic networks. These proportions depend on the network corpus and the operational definition of scale-freeness, but they reject a universal scale-free law rather than excluding scale-free structure from every biological system.
+:::
+
+@tbl-studies summarises how recent simulation studies combine topology, precision construction, and mean / observation models.
+
+| Source | Graph structures | Precision construction | Mean / observation | Purpose |
+|---------------|---------------|---------------|---------------|---------------|
+| PLNnetwork [@chiquetVariationalInferenceSparse2018] | Erdős–Rényi, preferential attachment, affiliation | $\Omega = v\mathbf{A}_{\mathcal{G}} + \operatorname{diag}(\lvert\lambda_{\min}(v\mathbf{A}_{\mathcal{G}})\rvert + u)$ (their paper writes $vG$ for the adjacency) | Latent log-abundance $XB$; compositional / multinomial counts | Count-network estimators under compositionality |
+| SILGGM [@zhangSILGGMExtensivePackage2018] | Band, hub, Erdős–Rényi, scale-free via `huge` | Package covariance / precision simulation | Centred Gaussian; focus on precision entries | Large-$p$ inferential and computational stress tests |
+| BLGGM [@wuEstimatingHeterogeneousGene2022] | Block mixtures of dense, circle, star, signed modules | Module matrices with structured signed off-diagonals | Cell-type-specific $\mu_k$, $\Omega_k$; expression-dependent dropout | Joint clustering, heterogeneous networks, zero inflation |
+
+: Literature survey of undirected graph → precision → observation designs. {#tbl-studies}
+
+Several conclusions follow.
+
+1.  **Band** is not intrinsically a random-graph model: its support is usually deterministic once the bandwidth is fixed. Hub constructions are often partly deterministic as well. Erdős–Rényi, preferential attachment, and stochastic block models are genuinely stochastic.
+2.  A positive off-diagonal entry in $\Omega$ encodes a **negative** partial correlation (@eq-partial-cor). Uniformly positive precision weights therefore induce uniformly negative edgewise partial correlations; random or signed biological weights are needed when activation-like and inhibition-like associations matter.
+3.  **BLGGM is a two-scale hybrid** [@wuEstimatingHeterogeneousGene2022], shown in @fig-blggm-two-pronged:
+    - **Global partition.** Genes are assigned to blocks (a stochastic-block–like cut); between-block edges are sparse.
+    - **Local motifs.** Inside each block the topology can be a dense clique, a circle, a star / hub, or a signed dense module, so distinct blocks can stand for distinct regulatory regimes (co-expression programmes, cyclic motifs, master-regulator hubs). Signs may differ across modules or cell types.
+
+    The construction remains fully undirected, but it is richer than a flat Erdős–Rényi draw. DeCovarT’s exported generators currently expose the three families most useful as standalone benchmarks: `scale_free`, `stochastic_block_model`, and `small_world`.
+
+![Two-pronged BLGGM-style topology: a global stochastic-block partition of genes, then a local motif (dense module, star, or circle) inside each block [@wuEstimatingHeterogeneousGene2022].](figures/fig_blggm_two_pronged.png){#fig-blggm-two-pronged width=90%}
+
+
+## Weight design and random signs
+
+Topology generators return a binary undirected support $E$. **Signs and magnitudes** are a separate design layer $W(\mathcal{G})$ in @eq-ggm-pipeline: they are assigned *after* (or jointly with) the skeleton, then completed to an SPD precision. Remember that
+
+$$
+\operatorname{sign}(\varrho_{gh\mid -\{g,h\}})
+=
+-\operatorname{sign}(\Omega_{jk})
+$$ {#eq-sign-flip}
+
+see @eq-partial-cor, so a positive precision weight is an inhibitory partial correlation. @tbl-weights contrasts three standard undirected strategies.
+
+| Approach | What is randomised | How $\Omega$ is obtained | When to use |
+|------------------|------------------|------------------|------------------|
+| **i.i.d. edge signs** | For each $\{j,k\}\in E$, draw $s_{jk}\in\{-1,+1\}$ (e.g. fair coin or $\mathbb{P}(+)=\pi$) and magnitude $m_{jk}>0$; set $W_{jk}=W_{kj}=s_{jk}m_{jk}$ | Support-preserving SPD map of $W$ (spectral shift, diagonal dominance, …) | Simple signed ER / hub / SBM benchmarks; explicit control of the inhibitory fraction |
+| **Partial-correlation scaling** | Fill a symmetric matrix $P$ with $P_{gh}=0$ off $E$ and $P_{gh}\in(-1,1)$ (signed) on $E$; ensure $\operatorname{sr}(P)<1$ | $\Omega = A^{1/2}(I-P)A^{1/2}$ (@eq-partial-scale) | Direct control of partial-correlation signs and strengths |
+| **G-Wishart** (`BDgraph::rgwish()`) | Continuous random $\Omega$ on the fixed graph zeros | $\Omega\sim W_{\mathcal{G}}(b,D)$ already SPD [@R-BDgraph; @BDgraph2019] | Heterogeneous random weights without hand-tuned magnitudes; Bayesian-style replicates |
+
+: Three undirected strategies for signed / random edge weights after a fixed skeleton. {#tbl-weights}
+
+### i.i.d. signs on a fixed skeleton
+
+Draw $\mathcal{G}$ (ER, band, hub, …). Independently for each undirected edge,
+
+$$
+W_{jk}=W_{kj}=s_{jk}\,m_{jk},
+\qquad
+s_{jk}\in\{-1,+1\},
+\quad m_{jk}>0,
+$$ {#eq-iid-signs}
+
+then apply a support-preserving SPD completion (next section). Uniform positive loadings $W=v\mathbf{A}_{\mathcal{G}}$ (adjacency of $\mathcal{G}$) are the special case $s_{jk}\equiv +1$ used by PLN-style and many `huge` simulations [@chiquetVariationalInferenceSparse2018]—all partial correlations then share the same sign. DeCovarT uses i.i.d. signs with inhibitory fraction `prop_inhibitory` and magnitude $v$ (`precision_scale`) baked into $\boldsymbol{W}$ before the spectral SPD completion.
+
+### Partial-correlation scaling and why $I-P$
+
+In a Gaussian Markov model the **matrix of partial correlations** (with ones on the diagonal) relates to the precision by a diagonal congruence. Write the off-diagonal partial correlations as a symmetric matrix $P$ with
+
+$$
+P_{gg}=0,
+\qquad
+P_{gh}
+=
+\begin{cases}
+\varrho_{gh\mid -\{g,h\}} & \{g,h\}\in E,\\
+0 & \{g,h\}\notin E,
+\end{cases}
+$$ {#eq-R-support}
+
+and choose magnitudes so that the spectral radius satisfies $\operatorname{sr}(P)<1$. Then
+
+$$
+\Omega
+=
+A^{1/2}(I-P)A^{1/2}
+$$ {#eq-partial-scale}
+
+for a positive diagonal $A$ (often $A=I$ after standardising margins). $P$ is this partial-correlation matrix, not a donor count, and $\varrho$ is a partial correlation, not an ILR coordinate.
+
+### G-Wishart draws on a fixed graph
+
+Given adjacency $\mathcal{G}$, `BDgraph::rgwish()` samples $\Omega\sim W_{\mathcal{G}}(b,D)$ already positive definite and with $\Omega_{jk}=0$ whenever $(j,k)\notin E$ [@R-BDgraph; @BDgraph2019]. Signs and magnitudes arise from the continuous distribution rather than from an explicit coin-flip layer. This is the most “automatic” signed-weight generator once the skeleton is fixed; the trade-off is less direct control of the inhibitory fraction than @eq-iid-signs or @eq-partial-scale.
+
+## Positive-definiteness strategies
+
+@tbl-pd contrasts constructions that turn a weighted support $W$ (or a partial-correlation design) into $\Omega\succ 0$. DeCovarT’s `build_normalised_precision()` implements the uniform spectral shift below, with diagonal cushion $u$ (`precision_shift`):
+
+$$
+\boldsymbol{\Omega}
+=
+\boldsymbol{W}
++
+\bigl(
+  \lvert\lambda_{\min}(\boldsymbol{W})\rvert + u
+\bigr)
+\mathbf{I}.
+$$
+
+| Construction | Formula | Support preserved? | Role |
+|---------------|---------------|:--------------:|---------------|
+| Spectral / PLN loading | $\Omega=W+(\lvert\lambda_{\min}(W)\rvert+u)I$ | Yes | DeCovarT default; same affine shift as `huge` / PLN [@chiquetVariationalInferenceSparse2018] |
+| Partial-correlation scaling | $\Omega=A^{1/2}(I-P)A^{1/2}$, $\operatorname{sr}(P)<1$ | Yes | Signs and strengths set on the partial-correlation scale (@eq-partial-scale) |
+| Graph Laplacian / M-matrix | $\Omega=L_{\mathcal{G}}+\varepsilon I$ | Yes | Off-diagonals non-positive ⇒ all edgewise partial correlations positive |
+| G-Wishart | $\Omega\sim W_{\mathcal{G}}(b,D)$ | Yes | Heterogeneous random weights; `BDgraph::rgwish()` [@R-BDgraph] |
+
+: Support-preserving maps from a weighted graph to $\Omega\succ 0$. Eigenvalue clipping (reconstruct $Q\Lambda_{\mathrm{clip}}Q^{\top}$) fills structural zeros, so it is omitted from the generative truth; nearest-PD projections are repair tools, not support-preserving simulators. {#tbl-pd}
+
+### Why the uniform spectral shift is attractive
+
+If $W=Q\Lambda Q^{\top}$, then (@eq-spectral-shift)
+
+$$
+W+cI = Q(\Lambda+cI)Q^{\top}.
+$$ {#eq-spectral-shift}
+
+Every eigenvalue increases by $c$, while every off-diagonal of $W$ is unchanged, so the edge set
+
+$$
+E=\{(j,k):j<k,\ \Omega_{jk}\neq 0\}
+$$ {#eq-edge-set}
+
+is identical before and after loading—and **signs of** $W$ are preserved.
+
+The floor $\varepsilon$ also controls the condition number
+
+$$
+\kappa(\Omega)=\frac{\lambda_{\max}(\Omega)}{\lambda_{\min}(\Omega)}.
+$$ {#eq-omega-kappa}
+
+Large loading yields a well-conditioned but weakly dependent network; loading only slightly above $-\lambda_{\min}$ strengthens dependence but can make estimation fragile. Benchmarks should report partial-correlation distributions and $\kappa(\Omega)$, not only the adjacency.
+
+If a Cholesky factor of $\boldsymbol{\Omega}$ still fails after this loading, `build_normalised_precision()` repeats the same affine shift with a larger $u$ until $\boldsymbol{\Omega}\succ 0$ strictly. If $\boldsymbol{\Sigma}=\boldsymbol{\Omega}^{-1}$ then fails to factor—typical of hub graphs with a tiny $u$—`simulate_hierarchical_grn_moments()` (and `build_covariance_array_from_precision()`) increases that same diagonal loading on $\boldsymbol{\Omega}$ until both matrices are strictly positive definite. Off-diagonal support and signs of $W$ are unchanged.
+
+## Cell-type covariances: `build_covariance_array_from_precision()`
+
+By default each cell type has its own precision (and thus covariance),
+
+$$
+\boldsymbol{\Sigma}_j
+=
+\boldsymbol{\Omega}_j^{-1},
+\qquad
+j=1,\ldots,J,
+$$
+
+stacked as an array in $\mathcal{M}_{G\times G\times J}$. Shared networks remain available by supplying the same adjacency (or the same graph model seed path) for every type.
+
+{{< pagebreak >}}
+
+# References

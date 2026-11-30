@@ -12,8 +12,8 @@
 #' Maximises the DeCovarT log-likelihood, summed over the replicate bulk
 #' columns of `y`, over the closed simplex, while holding a (possibly empty)
 #' subset of coordinates at prescribed values. It is the fitting engine of
-#' [lrt_decovart()], [confint_profile_decovart()], [bootstrap_decovart()]
-#' and [reference_bootstrap_decovart()]. Writing \eqn{A} for the
+#' [lrt_population()], [confint_profile_population()], [bootstrap_population()]
+#' and [reference_bootstrap_population()]. Writing \eqn{A} for the
 #' constrained index set and \eqn{s=\sum_{j\in A}c_j}, the free block is
 #' reparametrised as
 #' \deqn{
@@ -28,7 +28,7 @@
 #' The constrained coordinates are *substituted*
 #' rather than pushed through a logarithm, so a null such as
 #' \eqn{p_j=0} is representable exactly: this is what makes boundary
-#' likelihood-ratio tests computable (see [lrt_decovart()]).
+#' likelihood-ratio tests computable (see [lrt_population()]).
 #'
 #' @details
 #' Zero mass on \eqn{A} keeps
@@ -60,7 +60,7 @@
 #' @return A list with `coefficients` (the fitted \eqn{J} vector),
 #'   `loglik` (summed over the columns of `y`), `fixed`, and `convergence`.
 #'
-#' @seealso [lrt_decovart()], [confint_profile_decovart()],
+#' @seealso [lrt_population()], [confint_profile_population()],
 #'   [loglik_multivariate()]
 #' @family decovart_inference
 #' @keywords internal
@@ -70,8 +70,8 @@
 #' colnames(mu) <- paste0("ct", 1:3)
 #' Sigma <- array(c(diag(2), diag(2), diag(2)), dim = c(2, 2, 3))
 #' y <- drop(mu %*% c(0.5, 0.5, 0))
-#' restricted_mle_decovart(y, mu, Sigma, fixed = c(ct3 = 0))$coefficients
-restricted_mle_decovart <- function(
+#' restricted_mle_population(y, mu, Sigma, fixed = c(ct3 = 0))$coefficients
+restricted_mle_population <- function(
   y,
   mean_signature_matrix,
   Sigma,
@@ -111,7 +111,7 @@ restricted_mle_decovart <- function(
   if (length(fixed) == 0L) {
     face <- which(interior$coefficients < 1e-3)
     if (length(face) > 0L && length(face) < n_celltypes) {
-      on_face <- restricted_mle_decovart(
+      on_face <- restricted_mle_population(
         y,
         mean_signature_matrix,
         Sigma,
@@ -158,7 +158,7 @@ restricted_mle_decovart <- function(
 #' approximation; Self and Liang also exhibit a nuisance-parameter
 #' configuration whose limit is **not** a chi-square mixture. Supply
 #' `weights` explicitly, or calibrate by simulation with
-#' [bootstrap_decovart()], whenever \eqn{q>1} and the constrained
+#' [bootstrap_population()], whenever \eqn{q>1} and the constrained
 #' cell types share signal.
 #'
 #' @param statistic Numeric vector of observed likelihood-ratio
@@ -190,7 +190,7 @@ restricted_mle_decovart <- function(
 #'
 #' \insertRef{wilksLargeSampleDistributionLikelihood1938}{DeCovarT}
 #'
-#' @seealso [lrt_decovart()]
+#' @seealso [lrt_population()]
 #' @family decovart_inference
 #' @export
 #' @examples
@@ -281,7 +281,7 @@ chi_bar_square_pvalue <- function(
 #'   \bigr\},
 #' }
 #' where \eqn{\hat{\boldsymbol{p}}^{(0)}} is the restricted MLE of
-#' [restricted_mle_decovart()]. Unlike the Wald interval of
+#' [restricted_mle_population()]. Unlike the Wald interval of
 #' [confint.decovart_fit()], \eqn{D} is invariant under the additive
 #' log-ratio reparametrisation, because a smooth bijection leaves
 #' likelihood ratios unchanged.
@@ -306,7 +306,7 @@ chi_bar_square_pvalue <- function(
 #' coordinates on faces); override with `n_boundary`. The binomial weights
 #' of [chi_bar_square_pvalue()] are exact for orthogonal constraints; for
 #' several correlated faces they approximate the weights of the tangent
-#' cone, and [bootstrap_decovart()] with `null_value` gives a calibration
+#' cone, and [bootstrap_population()] with `null_value` gives a calibration
 #' that does not rely on them.
 #'
 #' **Replication.** Both calibrations are *population* statements: they
@@ -315,9 +315,9 @@ chi_bar_square_pvalue <- function(
 #' (genes are dependent through \eqn{\boldsymbol{\Sigma}(\boldsymbol{p})},
 #' and adding bulk samples with distinct compositions adds parameters as
 #' fast as observations). Pass several replicate columns in `y`, or
-#' calibrate by [bootstrap_decovart()].
+#' calibrate by [bootstrap_population()].
 #'
-#' @inheritParams restricted_mle_decovart
+#' @inheritParams restricted_mle_population
 #' @param null_value Numeric vector of hypothesised ratios named by cell
 #'   types, e.g. `c(celltype_2 = 0)`.
 #' @param n_boundary Optional integer override for the number of active
@@ -335,8 +335,8 @@ chi_bar_square_pvalue <- function(
 #'
 #' \insertRef{selfAsymptoticPropertiesMaximum1987}{DeCovarT}
 #'
-#' @seealso [chi_bar_square_pvalue()], [confint_profile_decovart()],
-#'   [bootstrap_decovart()]
+#' @seealso [chi_bar_square_pvalue()], [confint_profile_population()],
+#'   [bootstrap_population()]
 #' @family decovart_inference
 #' @export
 #' @examples
@@ -344,8 +344,8 @@ chi_bar_square_pvalue <- function(
 #' colnames(mu) <- paste0("ct", 1:3)
 #' Sigma <- array(c(diag(2), diag(2), diag(2)), dim = c(2, 2, 3))
 #' y <- drop(mu %*% c(0.5, 0.5, 0))
-#' lrt_decovart(y, mu, Sigma, null_value = c(ct3 = 0))
-lrt_decovart <- function(
+#' lrt_population(y, mu, Sigma, null_value = c(ct3 = 0))
+lrt_population <- function(
   y,
   mean_signature_matrix,
   Sigma,
@@ -355,14 +355,14 @@ lrt_decovart <- function(
   epsilon = 10^-8,
   itmax = 500L
 ) {
-  full <- restricted_mle_decovart(
+  full <- restricted_mle_population(
     y,
     mean_signature_matrix,
     Sigma,
     epsilon = epsilon,
     itmax = itmax
   )
-  null <- restricted_mle_decovart(
+  null <- restricted_mle_population(
     y,
     mean_signature_matrix,
     Sigma,
@@ -381,7 +381,7 @@ lrt_decovart <- function(
       signif(gap, 3),
       " log-likelihood units, which points to a failed unrestricted ",
       "optimisation rather than a boundary optimum. Retry with a larger ",
-      "`itmax` or screen starts with multistart_decovart().",
+      "`itmax` or screen starts with multistart_population().",
       call. = FALSE
     )
   }
@@ -447,8 +447,8 @@ lrt_decovart <- function(
 #' \eqn{\min_j\hat{p}_j\ll 1} is not evidence of optimiser failure: the
 #' solver may be correctly approaching a genuine boundary optimum. It *is*
 #' evidence that interior Wald intervals should be replaced by the profile
-#' or boundary-calibrated tests of [lrt_decovart()] and
-#' [confint_profile_decovart()].
+#' or boundary-calibrated tests of [lrt_population()] and
+#' [confint_profile_population()].
 #'
 #' @inheritParams loglik_multivariate
 #' @param p Estimated proportions of length \eqn{J}.
@@ -459,7 +459,7 @@ lrt_decovart <- function(
 #'
 #' @return A one-row data frame of diagnostics.
 #'
-#' @seealso [fit_decovart()], [lrt_decovart()]
+#' @seealso [fit_population()], [lrt_population()]
 #' @family decovart_inference
 #' @keywords internal
 #' @export

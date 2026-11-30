@@ -1,0 +1,335 @@
+---
+title: "§2.3 Matched core: single-cell and population laws (G = 20, J = 3)"
+description: "Twenty genes, three types: the same means and compositions under the single-cell and the population covariance laws, with the covariance share of the Fisher information set by design and the number of cells varied."
+subtitle: "Full script: `scripts/fig07_matched_core.R`"
+author: "Bastien Chassagnol"
+date: last-modified
+date-format: "D MMM YYYY"
+vignette: >
+  %\VignetteIndexEntry{§2.3 Matched core: single-cell and population laws}
+  %\VignetteEngine{quarto::html}
+  %\VignetteEncoding{UTF-8}
+knitr:
+  opts_chunk:
+    collapse: true
+    comment: "#>"
+bibliography:
+  - ../inst/packages.bib
+  - ../inst/REFERENCES.bib
+link-citations: true
+crossref:
+  eq-prefix: "Eq."
+  tbl-prefix: "Table"
+  fig-prefix: "Fig."
+  sec-prefix: "Sec."
+format:
+  html:
+    embed-resources: true
+    toc: true
+    toc-depth: 3
+execute:
+  echo: true
+  eval: false
+  warning: false
+---
+
+```{r}
+#| label: setup
+#| eval: false
+library(DeCovarT)
+```
+
+The [bivariate single-cell toy](R3-bivariate-single-cell.html) showed,
+with two genes, that the single-cell covariance law carries less
+information about the composition than the population law. This
+experiment asks the same question at the size of
+[§2.3](R2-covariance-driven.html), twenty genes and three types, and
+adds the factor that separates the two laws on real bulks: the number of
+cells $n$. Under the single-cell law the information in the means grows
+with $n$ and the information in the covariances does not
+([2.1](02-1-single-cell-generative-optimisation.html#sec-bridge-fisher)).
+The covariance share of the information, and with it any advantage of a
+covariance-aware fit, should therefore fall as $n$ grows. The population
+law has no $n$, and its share stays where the design puts it.
+
+The design holds everything else fixed. The means and compositions are
+those of [§2.3](R2-covariance-driven.html). The per-cell covariances are
+built so that the covariance share $f_{\mathrm{cov}}$ of the Fisher
+information hits a target at $n_0=100$ cells, by the fixed-mean-information
+construction of
+[4.3](04-3-covariance-structures.html#sec-cs-fcov). The same covariances
+are then reused at $n=10^3$ and $10^4$. Both laws are fitted on bulks
+built from the same standard-normal draws. Construction, benchmark and
+figures live in one script, `scripts/fig07_matched_core.R` (seed
+`20261130`).
+
+::: {.callout-note}
+## Status
+
+Design and code are complete; a smoke run (12 scenarios, 10 bulks each)
+passes. The full run and the Results below are pending.
+:::
+
+# Generative model {#sec-mc-generative}
+
+## Single-cell arm
+
+Bulk $i$ sums exactly $m_j=np_j^\star$ cells of type $j$, each drawn from
+$\mathcal N_G(\tilde{\boldsymbol\mu}_{\cdot j},\boldsymbol\Sigma_{W,j})$, so
+
+$$
+\boldsymbol y_i\sim\mathcal N_G\bigl(n\tilde{\boldsymbol\mu}\boldsymbol p^\star,\;
+n\,\boldsymbol S_W(\boldsymbol p^\star)\bigr),
+\qquad
+\boldsymbol S_W(\boldsymbol p)=\sum_jp_j\boldsymbol\Sigma_{W,j},
+$$ {#eq-mc-single-cell}
+
+with known scales $c=\phi=n$ (no platform scale, $a=1$). The bulk per cell
+$\boldsymbol z_i=\boldsymbol y_i/n$ has covariance
+$\boldsymbol S_W(\boldsymbol p^\star)/n$. The cell counts are fixed by
+the largest-remainder rule (`fixed_cell_counts()`); no multinomial draw
+is made, and the target of every bulk is the design composition.
+
+## Population arm
+
+The purified-profile covariances are anchored to the per-cell ones at
+$n_0$ and the barycentre $\boldsymbol p_0=\mathbf 1/J$:
+
+$$
+\boldsymbol\Sigma_{B,j}=\frac{\boldsymbol\Sigma_{W,j}}{n_0\,p_{0j}},
+\qquad
+\boldsymbol y_i\sim\mathcal N_G\bigl(\tilde{\boldsymbol\mu}\boldsymbol p^\star,\;
+\boldsymbol S_B(\boldsymbol p^\star)\bigr),
+\qquad
+\boldsymbol S_B(\boldsymbol p)=\sum_jp_j^2\boldsymbol\Sigma_{B,j}.
+$$ {#eq-mc-population}
+
+At $\boldsymbol p_0$ the two laws give the same bulk covariance,
+$\boldsymbol S_B(\boldsymbol p_0)=\boldsymbol S_W(\boldsymbol p_0)/n_0$, and
+their derivatives in $\boldsymbol p$ differ by a factor 2
+(<!-- chk: V52a -->ledger V52a). The population arm does not depend on $n$:
+it is one experiment per covariance and composition, drawn on the same
+standard-normal matrices as the single-cell arm at every $n$.
+
+## Means and compositions
+
+- Means: the mean signature of [§2.3](R2-covariance-driven.html)
+  ($G=20$, $J=3$, Gram cosines 0.9 between types 1 and 2 and 0.1 with
+  type 3, mean scale 10, non-negative, seed `20260807`).
+- Compositions: the three Shannon entropies of §2.3 (1, 0.5 and 0.1),
+  rounded to whole cell counts out of 100, so that they are exact at
+  every $n$: balanced $(0.34,0.33,0.33)$, moderately unbalanced
+  $(0.84,0.08,0.08)$ and highly unbalanced $(0.98,0.01,0.01)$.
+
+## Covariances with a target information share {#sec-mc-covariances}
+
+The per-cell covariances follow
+[4.3](04-3-covariance-structures.html#eq-cs-perturb):
+
+$$
+\boldsymbol\Sigma_{W,j}(t)=\kappa\Bigl(\boldsymbol S+t\sum_{q=1}^{2}a_{jq}\mathbf E_q\Bigr),
+\qquad \boldsymbol p_0^{\top}\boldsymbol a_q=0 .
+$$ {#eq-mc-perturb}
+
+- $\boldsymbol S$ is the average over the three types of a factor
+  covariance (`generate_factor_covariances()`: a size direction
+  $\tilde{\boldsymbol\mu}_{\cdot j}/\lVert\tilde{\boldsymbol\mu}_{\cdot j}\rVert$,
+  two biological factors at 60° and an isotropic residual,
+  [4.3](04-3-covariance-structures.html#sec-cs-factor)).
+- $Q=2=J-1$ modes $\mathbf E_q=\boldsymbol S^{1/2}\mathbf H_q\boldsymbol S^{1/2}$,
+  with $\mathbf H_q$ symmetric, traceless and of unit Frobenius norm
+  (`fcov_modes()`). Five draws of the modes give five covariance
+  realisations.
+- For each realisation and target $f^\star$, $t$ solves
+  [4.3, Eq. tstar](04-3-covariance-structures.html#eq-cs-tstar) at
+  $n_0=100$ and $\boldsymbol p_0$ under the single-cell law. $S_W(\boldsymbol p_0)$
+  does not depend on $t$, so the mean information at $\boldsymbol p_0$ is
+  the same for every target.
+- $\kappa$ is the smallest scale at which $f^\star=0.5$ sits at $0.7\,t_{\max}$
+  for every realisation. The mean information scales as $1/\kappa$ and the
+  covariance information does not depend on $\kappa$
+  ([4.3](04-3-covariance-structures.html#eq-cs-fmax)), so a share of 0.5 at
+  $n_0$ needs per-cell noise far above the mean differences: $\kappa=4208$,
+  and $t/t_{\max}$ at $f^\star=0.5$ is between 0.62 and 0.70.
+
+The calibration is done once, at $n_0$. At $n=10^3$ and $10^4$ the same
+covariances give a smaller share: at $\boldsymbol p_0$, the mean information
+is multiplied by $n/n_0$ and the share becomes
+
+$$
+f_{\mathrm{cov}}(n)=\frac{f^\star}{f^\star+(1-f^\star)\,n/n_0}.
+$$ {#eq-mc-share-n}
+
+(<!-- chk: V52f -->ledger V52f). A target of 0.5 at $n_0$ gives $1/11\approx0.091$ at $10^3$ and
+$1/101\approx0.0099$ at $10^4$. The experiment measures this fall, at
+cell counts that reach those of real bulks. Away from
+$\boldsymbol p_0$ the realised share is computed by `fisher_split()` and
+reported per scenario. Under the population law the share does not move
+with $n$ and is larger: at the balanced composition it goes from 0.007
+($f^\star=0$) to 0.80 ($f^\star=0.5$), and at the two unbalanced
+compositions it is above 0.93 for every target, because the weights
+$p_j^2$ make $\boldsymbol S_B(\boldsymbol p)$ small and its derivative large
+(medians over the five realisations, computed from the design before any
+simulation).
+
+## Common random numbers
+
+One $G\times N$ standard-normal matrix $\boldsymbol\varepsilon$ is drawn per
+(realisation, composition) and mapped through the Cholesky factor of every
+law, $n$ and $f^\star$: $\boldsymbol z=\tilde{\boldsymbol\mu}\boldsymbol p^\star+
+\boldsymbol L\boldsymbol\varepsilon$. Differences between arms, cell counts
+and targets are then paired, and their Monte Carlo error is small. At
+$n=n_0$ and $\boldsymbol p^\star=\boldsymbol p_0$ the two arms see the same
+bulks. The reference panels of the competitors have their own seeds.
+
+# Factorial design {#sec-mc-design}
+
+| Factor | Levels |
+|---|---|
+| Target share $f^\star$ (at $n_0$, $\boldsymbol p_0$) | 0, 0.05, 0.10, 0.25, 0.50 |
+| Cells per bulk $n$ (single cell) | $10^2$, $10^3$, $10^4$ |
+| Composition | balanced, moderately, highly unbalanced |
+| Covariance realisation | 5 draws of the modes |
+| Scenarios | single cell $5\times3\times3\times5=225$; population $5\times3\times5=75$ |
+| Bulks per scenario | $N=1000$ |
+
+: Factorial design of the matched core. {#tbl-mc-design}
+
+Recorded per scenario: the realised share $f_{\mathrm{cov}}$ (tangent
+trace at $\boldsymbol p^\star$, under the arm's law and $n$), the share along
+the hard contrast $p_1-p_2$, the trace of the tangent information, and the
+`MixSim` average overlap of the component laws at the bulk scale,
+$\mathcal N(\tilde{\boldsymbol\mu}_{\cdot j},\boldsymbol\Sigma_{W,j}/n)$ or
+$\mathcal N(\tilde{\boldsymbol\mu}_{\cdot j},\boldsymbol\Sigma_{B,j})$. The
+overlap is a secondary descriptor
+([4.3](04-3-covariance-structures.html#sec-cs-fcov)).
+
+# Methods {#sec-mc-methods}
+
+Every method of an arm fits the same bulks, with the true means and
+covariances. The estimators are nested
+([2.1](02-1-single-cell-generative-optimisation.html#sec-bridge-baselines)):
+a gap between two adjacent rows of @tbl-mc-methods measures one piece of
+information.
+
+| Method | Covariance used | What it adds |
+|---|---|---|
+| `lsei`, NNLS, RLM, CIBERSORT | none | mean only |
+| WLS (barycentre, oracle) | $\operatorname{diag}\boldsymbol V(\boldsymbol p_f)$, frozen | gene weights |
+| GLS (barycentre, oracle) | $\boldsymbol V(\boldsymbol p_f)$, frozen | gene correlations |
+| Diagonal likelihood | $\operatorname{diag}\boldsymbol\Sigma_j$, varying with $\boldsymbol p$ | variance derivative |
+| DeCovarT (Newton–Raphson, L-BFGS-B, Firth) | $\boldsymbol V(\boldsymbol p)$ | full covariance derivative |
+| DECALS, DWLS, DeMixSC, ReDeconv | true moments, own weighting | competitors, bulk per cell |
+| MEAD, RNA-Sieve, SCDC, BayesPrism, MuSiC | reference panel of 200 cells per type | competitors, counts |
+
+: Methods of the matched core. $\boldsymbol V$ is the arm's law, frozen at
+$\boldsymbol p_f$, the barycentre or the true composition (oracle).
+{#tbl-mc-methods}
+
+- `lsei`, WLS and GLS read the bulk per cell $\boldsymbol y/c$; NNLS, RLM
+  and CIBERSORT renormalise and need no scale.
+- The difference DeCovarT minus GLS (oracle) isolates the information in
+  $\partial\boldsymbol V/\partial p_j$: both use the same covariance at the
+  true composition, and only DeCovarT lets it vary.
+- Competitors run on realisation 1 and the first 200 bulks of each
+  scenario. The reference-based methods need non-negative counts: every
+  gene is shifted by $s_g=\max_j\lceil4\sigma_{gj}-\mu_{gj}\rceil$ (zero if
+  negative) and rounded, cells $\boldsymbol x+\boldsymbol s$ and bulks
+  $\boldsymbol y+c\,\boldsymbol s$. With $\sum_jp_j=1$ the shifted means
+  $\tilde{\boldsymbol\mu}+\boldsymbol s\mathbf 1^{\top}$ keep the bulk model
+  exact; the rounding and the residual truncation at zero change the law,
+  and the shift dilutes the relative differences that count models use.
+  MuSiC and MEAD receive four pseudo-individuals per type
+  (`pseudo_individuals()`).
+
+## Inference {#sec-mc-inference}
+
+- Wald, ILR, likelihood-ratio (profile) and oracle intervals for
+  Newton–Raphson; Wald and ILR for L-BFGS-B and Firth
+  ([2.2](02-2-single-cell-inference.html)).
+- Parametric bootstrap at fixed parameters, $B=999$, Newton–Raphson,
+  single-cell arm, realisation 1, $f^\star\in\{0,0.5\}$, every $n$, the
+  balanced and highly unbalanced compositions (12 scenarios)
+  ([2.2](02-2-single-cell-inference.html#sec-sc-fixed-parameter-bootstrap)).
+- Boundary tests of absent types ($p_3=0$; $p_2=p_3=0$) are checked by
+  the unit tests of the package, not simulated here.
+
+## Pre-specified expectations {#sec-mc-expectations}
+
+Written before the full run:
+
+1. Under the single-cell law, the realised share at $\boldsymbol p_0$
+   follows @eq-mc-share-n; at the other compositions it also falls with
+   $n$. Under the population law it does not depend on $n$, and it is
+   positive at $f^\star=0$, where the single-cell share is zero.
+2. At $f^\star=0$ the single-cell covariances are equal: DeCovarT and GLS
+   (oracle) have the same expected information, and their RMSE
+   difference is zero up to Monte Carlo error.
+3. The RMSE difference DeCovarT minus GLS (oracle) becomes negative as the
+   realised share grows, and shrinks towards zero with $n$ at a fixed
+   target.
+4. At equal overlap, the RMSE of DeCovarT decreases with the realised
+   share.
+
+## Run size
+
+```{r}
+#| label: run
+# Smoke run (12 scenarios, 10 bulks, one worker, output/fig07_smoke/):
+#   FIG07_SMOKE=1 Rscript scripts/fig07_matched_core.R
+# Full run (44 workers; install the package first):
+#   bash scripts/run_figure_benchmarks.sh fig07
+# Figures only, from output/fig07/fig07_benchmark.rds:
+#   FIG07_POSTPROCESS_ONLY=1 Rscript scripts/fig07_matched_core.R
+# Numbers quoted in the Results:
+#   Rscript scripts/fig07_summary_numbers.R
+```
+
+# Results {#sec-mc-results}
+
+::: {.callout-warning}
+## Pending
+
+The full run has not been made. The three figures below are drawn by
+`render_matched_core_figures()` from `output/fig07/fig07_benchmark.rds`
+and copied to `vignettes/figures/fig07/`.
+:::
+
+![Share of the Fisher information of the contrast $p_1-p_2$ carried by the covariance (orange) and by the means (blue), realisation 1, at the true composition. Columns: single-cell law at $n=10^2,10^3,10^4$, and the population law; rows: composition; x axis: calibration target $f^\star$ at $n_0=100$ and the barycentre.](figures/fig07/fig07a_information_share.svg){#fig-mc-information fig-alt="Grid of 100 percent stacked bars. For the single-cell law the orange covariance share shrinks from the n = 100 column to the n = 10,000 column at every target; the population column keeps a covariance share, positive even at target zero."}
+
+![RMSE of DeCovarT (Newton–Raphson) minus RMSE of GLS frozen at the true composition, against the realised covariance share, with $\pm2$ Monte Carlo standard errors (paired delta method). Grey lines join the five targets of one covariance realisation. Columns: law and $n$; rows: composition.](figures/fig07/fig07b_delta_rmse.svg){#fig-mc-delta fig-alt="Points with error bars of the RMSE difference against the covariance share, one grey line per covariance realisation, in a grid of law and cell count by composition, with a horizontal reference line at zero."}
+
+![RMSE of DeCovarT (Newton–Raphson) against the `MixSim` overlap of the component laws at the bulk scale, both on log scales, coloured by the realised covariance share; filled circles: single-cell law, open triangles: population law. One panel per composition.](figures/fig07/fig07c_rmse_overlap.svg){#fig-mc-overlap fig-alt="Scatter of RMSE against overlap on log scales in three panels by composition, points coloured by covariance share on a viridis scale, circles for the single-cell law and triangles for the population law."}
+
+# Caveats {#sec-mc-caveats}
+
+- A sum of Gaussian cells is Gaussian at any $n$; the count conversion
+  used for the reference-based competitors is the only departure from
+  that law.
+- A share of 0.5 at $n_0=100$ needs a per-cell variance about $4\times10^3$
+  times the base factor covariance. The trace of the tangent information
+  at $n_0$ is then between 3.5 and 10, a Cramér–Rao standard deviation of
+  the order of 0.5 per contrast, and many estimates will sit on a face of
+  the simplex at $n=10^2$. At $n=10^4$ the trace is about 350 and the
+  `MixSim` overlap of the component laws at the bulk scale is below
+  $10^{-5}$.
+- Every fit reads the true moments and the true scales. Estimated
+  references are the subject of the reference-estimation experiment
+  (§2.6, in preparation); unknown scales and technical factors are a
+  perspective of [Appendix S7](S7-single-cell-network-driven.html#sec-s7-stress).
+
+## See also
+
+- Population scenario with gene networks: [§2.3](R2-covariance-driven.html)
+- Two genes, two types, single-cell law: [§2.4](R3-bivariate-single-cell.html)
+- The two laws and their information:
+  [2.1](02-1-single-cell-generative-optimisation.html#sec-fisher-bridge)
+- Covariance structures and the target-share construction:
+  [4.3](04-3-covariance-structures.html)
+- Hierarchical bridge between the laws (perspective):
+  [Appendix S9](S9-hierarchical-bridge-scenario.html)
+
+## References
+
+::: {#refs}
+:::

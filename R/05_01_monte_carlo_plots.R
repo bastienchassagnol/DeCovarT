@@ -659,7 +659,7 @@ plot_mc_raincloud <- function(
 #' intervals for the coverage *rate*, not for \eqn{p_j}. Bias is
 #' referenced at 0; coverage at 0.95; SE/SD (`se_sd_ratio`, mean model
 #' SE / empirical SD) at 1. Interior Wald SEs come from
-#' [vcov_ilr_delta()]. Pairwise algorithm contrasts
+#' [vcov_ilr_population()]. Pairwise algorithm contrasts
 #' (MAE differences versus a reference solver on the same Monte Carlo
 #' replicates) can be read from the raincloud of paired errors; they do
 #' not need a second bootstrap.
@@ -698,7 +698,7 @@ plot_mc_raincloud <- function(
 #' }
 #' @export
 #' @seealso [plot_mc_raincloud()], [coverage_mc_interval()],
-#'   [vcov_ilr_delta()], [theme_decovart_facets()]
+#'   [vcov_ilr_population()], [theme_decovart_facets()]
 #' @references
 #' \insertAllCited{}
 plot_mc_forest <- function(

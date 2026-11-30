@@ -74,7 +74,7 @@ docs
 
 # Bib enrichment tooling / backups
 scripts/curate_bibliography/.venv/
-scripts/benchmark_metrics/python/.venv/
+inst/python/.venv/
 *.bib.bak
 scripts/curate_bibliography/bib-enrichment.json
 # Ad-hoc Zotero collection exports (merge into inst/REFERENCES.bib)
@@ -153,3 +153,4 @@ review-decovart-bastien-elias-marielle-anais/**
 !review-decovart-bastien-elias-marielle-anais/retour_figure_1_and_4.pdf
 !review-decovart-bastien-elias-marielle-anais/answer_elias*
 luque_villaonga.pdf
+inst/python/__pycache__/

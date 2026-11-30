@@ -6,9 +6,9 @@
 #' Simulate a bulk sample as a sum of single cells
 #'
 #' @description
-#' Draws cell counts
-#' \eqn{m_{\cdot i}\sim Multinomial(n_i,p_{\cdot i})},
-#' then the exact Gaussian sum of those cells,
+#' Sets the cell counts deterministically, \eqn{m_{ji}=n_ip_{ji}}, rounded
+#' by the largest-remainder rule ([fixed_cell_counts()]), then draws the
+#' exact Gaussian sum of those cells,
 #' \eqn{T_{ji}\sim N(m_{ji}\mu_{\cdot j},m_{ji}\Sigma_{W,j})},
 #' and scales the total by the platform factor:
 #' \eqn{\boldsymbol{y}_{\cdot i}=a_i\sum_j\boldsymbol{T}_{ji}}.
@@ -21,8 +21,11 @@
 #'
 #' Pass the cellular moments (`generative_mean`, `generative_sigma`
 #' from [rescale_single_cell_moments()]), not a library-normalised
-#' reference. The returned estimand is the realised cell fraction
-#' \eqn{\boldsymbol{m}_{\cdot i}/n_i}.
+#' reference. The returned estimand is the cell fraction
+#' \eqn{\boldsymbol{m}_{\cdot i}/n_i}: it equals \eqn{\boldsymbol p} when
+#' \eqn{n_i\boldsymbol p} is integer, and differs from it only by the
+#' deterministic rounding otherwise. No composition is drawn: repeated
+#' bulks differ through the expression of the cells only.
 #'
 #' @param mean_signature_matrix Per-cell means
 #'   \eqn{\tilde{\boldsymbol{\mu}}} (\eqn{G\times J}).
@@ -32,8 +35,8 @@
 #'   matrix. Each column must sum to 1.
 #' @param n_cells Cells per bulk sample, \eqn{n_i}. Recycled to \eqn{N};
 #'   pass one value per sample for bulks of different sizes.
-#'   The multinomial size is the rounded value; the fitted
-#'   \eqn{\hat n} need not be an integer.
+#'   It is rounded to an integer; the fitted \eqn{\hat n} need not be
+#'   an integer.
 #' @param platform_scale Capture scale \eqn{a_i}. Use `1` when the bulk
 #'   and the single-cell platform share their scale, and `2` when the
 #'   bulk captures twice as much transcript per cell. Recycled to
@@ -44,8 +47,8 @@
 #' @param seed Optional seed. Draws then use [withr::local_seed()], which
 #'   restores the RNG on exit.
 #'
-#' @return A list with `Y` (\eqn{G\times N}), nominal `p`, realised
-#'   `p_realised` (\eqn{\boldsymbol{m}/n}), `counts` (\eqn{\boldsymbol{m}}),
+#' @return A list with `Y` (\eqn{G\times N}), nominal `p`,
+#'   `p_realised` (\eqn{\boldsymbol{m}/n}, after rounding), `counts` (\eqn{\boldsymbol{m}}),
 #'   transcript fractions `q`, `cell_size` \eqn{S_j=\mathbf{1}^{\top}
 #'   \tilde{\boldsymbol{\mu}}_{\cdot j}}, `platform_scale` \eqn{a},
 #'   `n_cells` \eqn{n}, `mean_scale` \eqn{c=an} and `variance_scale`
@@ -180,11 +183,7 @@ simulate_bulk_from_cells <- function(
   # N(count_j mu_j, count_j Sigma_j), drawn as count_j mu_j + sqrt(count_j) z R.
   roots <- lapply(seq_len(n_types), function(j) .covariance_root(Sigma[,, j]))
   for (i in seq_len(n_samples)) {
-    counts[, i] <- as.integer(stats::rmultinom(
-      1L,
-      n_draw[[i]],
-      p[, i]
-    ))
+    counts[, i] <- fixed_cell_counts(n_draw[[i]], p[, i])
     total <- rep(0, n_genes)
     for (j in seq_len(n_types)) {
       count_j <- counts[[j, i]]
@@ -236,4 +235,42 @@ simulate_bulk_from_cells <- function(
     )
   }
   x
+}
+
+#' Deterministic cell counts of a bulk sample
+#'
+#' Allocates \eqn{n} cells to the cell types in proportion to
+#' \eqn{\boldsymbol p} by the largest-remainder rule: each type receives
+#' \eqn{\lfloor np_j\rfloor} cells, and the remaining cells go to the
+#' types with the largest fractional parts. The counts sum to \eqn{n} and
+#' equal \eqn{n\boldsymbol p} exactly when those products are integers. No
+#' randomness is involved, so a simulation that uses these counts varies
+#' the expression of the cells, not the composition.
+#'
+#' @param n Number of cells, a positive integer.
+#' @param p Composition of length \eqn{J}, nonnegative, summing to one.
+#' @return Integer vector of length \eqn{J}, named as `p`.
+#' @examples
+#' fixed_cell_counts(1000, c(0.85, 0.15))
+#' fixed_cell_counts(10, c(1, 1, 1) / 3)
+#' @export
+#' @seealso [simulate_bulk_from_cells()]
+fixed_cell_counts <- function(n, p) {
+  n <- as.integer(round(n))
+  if (length(n) != 1L || is.na(n) || n < 1L) {
+    stop("`n` must be a positive integer.", call. = FALSE)
+  }
+  p <- as.numeric(p)
+  if (any(!is.finite(p)) || any(p < 0) || abs(sum(p) - 1) > 1e-6) {
+    stop("`p` must be a nonnegative composition summing to 1.", call. = FALSE)
+  }
+  raw <- n * p / sum(p)
+  counts <- floor(raw + 1e-9)
+  left <- n - sum(counts)
+  if (left > 0L) {
+    order_rest <- order(raw - counts, decreasing = TRUE)
+    take <- order_rest[seq_len(left)]
+    counts[take] <- counts[take] + 1
+  }
+  stats::setNames(as.integer(counts), names(p))
 }

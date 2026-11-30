@@ -21,7 +21,7 @@
 #'   \eqn{\hat{\boldsymbol{y}}=\boldsymbol{\mu}\hat{\boldsymbol{p}}} with
 #'   \eqn{\boldsymbol{y}}.
 #' @param se Optional standard errors matching `estimated_p`.
-#'   Convolution-likelihood solvers fill these from [vcov_ilr_delta()]
+#'   Convolution-likelihood solvers fill these from [vcov_ilr_population()]
 #'   (expected Fisher information pulled back through the ILR chart).
 #'   Mean-only solvers (NNLS, LSEI) leave them missing.
 #' @param elapsed,memory_bytes,kkt_residual Optional per-sample runtime
@@ -290,7 +290,7 @@ compute_benchmark_metrics <- function(
 #'   \boldsymbol{\Sigma}(\boldsymbol{p})
 #' )}.
 #'
-#' @inheritParams fit_decovart
+#' @inheritParams fit_population
 #' @param true_ratios Optional ground-truth proportions: a length-\eqn{J}
 #'   numeric vector (recycled over samples) or a numeric matrix
 #'   \eqn{J\times N} (or \eqn{N\times J}).
@@ -584,7 +584,7 @@ deconvolute_ratios <- function(
         deconvolute_ratios_L_BFGS_B,
         deconvolute_ratios_gradient_descent,
         deconvolute_ratios_simulated_annealing,
-        fit_firth_decovart,
+        fit_firth_population,
         deconvolute_single_cell,
         fit_firth_single_cell
       ),

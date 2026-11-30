@@ -299,7 +299,7 @@ lsei_plug_in <- function(y, mean_signature_matrix, mean_scale) {
 #' A copy of `single_cell_likelihood(n, n)` whose generator sums exactly
 #' m_j = n p_j cells: y ~ N(n mu p, n S_W(p)), the target is the design p
 #' and the scales are c = phi = n in every bulk. The multinomial generator
-#' of `simulate_bulk_from_cells()` (used by fig06) is not called.
+#' of `simulate_bulk_from_cells()` is not called.
 fixed_count_single_cell_likelihood <- function(n_cells = FIG05_N_CELLS) {
   likelihood <- single_cell_likelihood(n_cells, n_cells)
   likelihood$simulate <- function(mean, Sigma, theta, n) {

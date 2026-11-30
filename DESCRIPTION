@@ -1,6 +1,6 @@
 Package: DeCovarT
 Title: Covariance-Aware Deconvolution of Bulk Transcriptomic Samples
-Version: 2.7.0
+Version: 3.0.0
 Authors@R:
     person("Bastien", "Chassagnol", , "bastien_chassagnol@laposte.net", role = c("aut", "cre", "cph"),
            comment = c(ORCID = "0000-0002-8955-2391"))
@@ -34,6 +34,8 @@ Imports:
     tidyr,
     withr
 Suggests:
+    BayesPrism,
+    Biobase,
     circlize,
     ComplexHeatmap,
     compositions,
@@ -57,30 +59,45 @@ Suggests:
     limSolve,
     litedown,
     mclust,
+    MEAD,
     Metrics,
     MixSim,
+    MuSiC,
     mvtnorm,
     nnls,
     numDeriv,
     patchwork,
-    pkgload,
     pkgdown,
+    pkgload,
     plotly,
     png,
     ps,
-    qrng,
-    quarto,
     qqplotr,
+    qrng,
+    quadprog,
+    quarto,
     reactable (>= 0.4.4),
     readr,
+    Rfast,
     rgl,
     rmarkdown,
+    S4Vectors,
+    SCDC,
+    SingleCellExperiment,
     spelling,
     stringr,
+    SummarizedExperiment,
     svglite,
     testthat (>= 3.0.0),
     tinytable (>= 0.15.0),
+    vashr,
     viridis
+Remotes:
+    github::meichendong/SCDC,
+    github::Danko-Lab/BayesPrism/BayesPrism,
+    github::xuranw/MuSiC,
+    github::DongyueXie/MEAD,
+    github::mengyin/vashr
 VignetteBuilder:
     knitr,
     quarto

@@ -1,0 +1,390 @@
+---
+title: "4.3 Covariance structures and the covariance share of the Fisher information"
+description: "Cell-type covariances with a prescribed geometry, and covariances that target the share of the information carried by the covariance."
+author: "Bastien Chassagnol"
+date: last-modified
+date-format: "D MMM YYYY"
+vignette: >
+  %\VignetteIndexEntry{4.3 Covariance structures and the covariance share of the Fisher information}
+  %\VignetteEngine{quarto::html}
+  %\VignetteEncoding{UTF-8}
+knitr:
+  opts_chunk:
+    collapse: true
+    comment: "#>"
+    eval: false
+bibliography:
+  - ../inst/packages.bib
+  - ../inst/REFERENCES.bib
+link-citations: true
+crossref:
+  eq-prefix: "Eq."
+  tbl-prefix: "Table"
+  sec-prefix: "Sec."
+format:
+  html:
+    embed-resources: true
+    toc: true
+---
+
+::: callout-note
+## Scope
+
+The simulations of this package need cell-type covariances whose
+geometry is set by design, not inherited from a random graph. This
+vignette gives the generators of the matched core experiment
+([§2.3](R2-matched-core.html)) and of the reference-estimation
+experiment ([§2.5](R4-reference-estimation.html)):
+
+1. @sec-cs-laws states the two bulk laws the covariances enter;
+2. @sec-cs-gpcm builds covariances from a volume, a shape and an
+   orientation, the parametrisation of model-based clustering;
+3. @sec-cs-block groups genes into modules;
+4. @sec-cs-factor adds a size-like direction and a low-rank biological
+   subspace, with prescribed principal angles between cell types;
+5. @sec-cs-fcov perturbs the covariances so that the share of the Fisher
+   information carried by the covariance reaches a target, with the
+   mean information held fixed.
+
+Mean profiles are in [4.1](04-1-synthetic-scenarios.html#sec-lr-block-mu),
+covariances from sparse gene networks in [4.4](04-4-network-overlap.html),
+and the estimation of a covariance from reference cells in
+[3.2](03-2-covariance-network-estimation.html).
+:::
+
+::: {.callout-note collapse="true"}
+## Notation used in this vignette
+
+A symbol absent from these groups is defined in this vignette, with one
+meaning. The full table is the [notation article](notation.html).
+
+{{< embed notation.qmd#notation-indices >}}
+
+{{< embed notation.qmd#notation-ratios >}}
+
+{{< embed notation.qmd#notation-biological >}}
+
+{{< embed notation.qmd#notation-technical >}}
+:::
+
+# Two covariance laws {#sec-cs-laws}
+
+A covariance generator returns one $G\times G$ matrix per cell type. The
+bulk law decides how they combine. A purified profile per type, drawn
+once and mixed, gives the population (quadratic) law; a sum of
+$m_j=np_j$ independent cells per type, divided by the number of cells
+$n$, gives the single-cell (linear) law:
+
+$$
+\boldsymbol V_{\mathrm{pop}}(\boldsymbol p)=\boldsymbol S_B(\boldsymbol p)
+=\sum_jp_j^2\boldsymbol\Sigma_{B,j},
+\qquad
+\boldsymbol V_{\mathrm{sc}}(\boldsymbol p)=\frac1n\boldsymbol S_W(\boldsymbol p)
+=\frac1n\sum_jp_j\boldsymbol\Sigma_{W,j}.
+$$ {#eq-cs-laws}
+
+::: {#nte-gaussian-convolution .callout-note}
+## Why the population covariance is $\sum_j p_j^{2}\boldsymbol{\Sigma}_j$
+
+If each latent profile is $\boldsymbol{x}_{\cdot j}\sim\mathcal{N}_{G}(\boldsymbol{\mu}_{\cdot j},\boldsymbol{\Sigma}_j)$ independently, the bulk $\boldsymbol{y}=\sum_j p_j\boldsymbol{x}_{\cdot j}$ is an affine image of a stacked Gaussian vector. Affine images of multivariate Gaussians remain Gaussian, with mean $\boldsymbol{\mu}\boldsymbol{p}$ and covariance $\sum_j p_j^{2}\boldsymbol{\Sigma}_j$ (the $p_j^{2}$ factor is the square of the linear coefficient, not a mixture-weight identity). That is the conditional law of the article and of `simulate_bulk_mixture()`. A sum of $m_j$ independent cells of covariance $\boldsymbol\Sigma_{W,j}$ has covariance $m_j\boldsymbol\Sigma_{W,j}$ instead, linear in the count; divided by $n$ twice (mean per cell) it gives $\boldsymbol V_{\mathrm{sc}}$. The bridge between the two laws is in [2.1](02-1-single-cell-generative-optimisation.html#sec-fisher-bridge).
+:::
+
+Both laws are drawn with a Cholesky factor: with $\boldsymbol V=\boldsymbol
+L\boldsymbol L^{\top}$ and $\boldsymbol\varepsilon\sim\mathcal N_G(\boldsymbol
+0,\mathbf I)$, $\boldsymbol\mu\boldsymbol p+\boldsymbol L\boldsymbol\varepsilon$
+has the required law (the affine-image property above). One
+$\boldsymbol\varepsilon$ fed to the factors of both laws gives a pair of
+bulks on common random numbers, with the correct marginal law for each.
+
+# Volume, shape and orientation {#sec-cs-gpcm}
+
+Every covariance has the eigendecomposition
+$\boldsymbol\Sigma_j=\lambda_j\mathbf D_j\mathbf A_j\mathbf D_j^{\top}$, with
+volume $\lambda_j=|\boldsymbol\Sigma_j|^{1/G}$ (the geometric mean of the
+eigenvalues), shape $\mathbf A_j$ (diagonal, determinant one, the relative
+eigenvalues) and orientation $\mathbf D_j$ (orthogonal, the eigenvectors).
+Celeux and Govaert built the parsimonious families of Gaussian
+model-based clustering on that decomposition: each of the three parts is
+equal across groups (E), variable (V), or the identity (I).
+[TODO-cite: Celeux & Govaert 1995, Pattern Recognition 28(5):781–793, doi:10.1016/0031-3203(94)00125-6; not in inst/REFERENCES.bib.]{.highlight}
+The same letters label the `mclust` models [@R-mclust].
+
+| Geometry | Families |
+|---|---|
+| Spherical | EII, VII |
+| Diagonal | EEI, VEI, EVI, VVI |
+| Ellipsoidal | EEE, EVE, VEE, VVE, EEV, VEV, EVV, VVV |
+
+: The fourteen volume–shape–orientation families. {#tbl-cs-gpcm}
+
+`generate_gpcm_covariances()` draws five of them, one per question.
+
+| Family | What differs between types | Role in the simulations |
+|---|---|---|
+| VII | volume only, spherical | negative control: no correlation, isotropic noise |
+| VVI | volume and gene variances | independent genes with type-specific variances |
+| EEE | nothing | one covariance for every type |
+| EEV | orientation only | main hypothesis: same spectrum, rotated gene programmes |
+| VVE | volume and shape, same orientation | counterpoint to EEV |
+
+: Families drawn by `generate_gpcm_covariances()`. {#tbl-cs-families}
+
+EEE has a special status. With $\boldsymbol\Sigma_{W,j}=\boldsymbol\Sigma$ for
+every type, the single-cell covariance $\boldsymbol S_W(\boldsymbol p)=\boldsymbol\Sigma$
+does not depend on the composition, and the covariance part of the
+single-cell information is zero; the population law still carries
+covariance information away from the barycentre
+([2.1](02-1-single-cell-generative-optimisation.html#sec-fisher-bridge)).
+EEV isolates the hypothesis that cell types differ by the orientation of
+their gene programmes while volume and shape stay comparable. That
+hypothesis is plausible; the simulations test it, they do not assume it.
+
+```{r}
+#| label: ex-gpcm
+eev <- generate_gpcm_covariances("EEV", n_genes = 20, n_celltypes = 3, seed = 1)
+# Same eigenvalues, different eigenvectors.
+apply(eev$sigma, 3, function(s) round(eigen(s)$values[1:3], 3))
+```
+
+# Gene modules {#sec-cs-block}
+
+`generate_block_covariance()` groups the genes of each type into modules:
+genes of one module share a correlation, genes of different modules are
+uncorrelated. Module membership is drawn per type, so two types with the
+same block sizes and correlation couple different genes. A module is the
+simplest stand-in for a pathway; a known module is also where a
+structured penalty would apply a lower penalty when the covariance is
+estimated ([3.2](03-2-covariance-network-estimation.html#sec-cov-structured)).
+
+# Size direction and low-rank biological subspace {#sec-cs-factor}
+
+## Generator
+
+A cell of type $j$ is the mean plus a size-like factor, a low-rank
+biological factor and an isotropic residual:
+
+$$
+\boldsymbol x_c=\tilde{\boldsymbol\mu}_{\cdot j}+\tau\boldsymbol u_jt_c
++\mathbf U_j\boldsymbol\Lambda^{1/2}\boldsymbol z_c+\boldsymbol\varepsilon_c,
+\qquad
+t_c\sim\mathcal N(0,1),\ \boldsymbol z_c\sim\mathcal N_d(\boldsymbol 0,\mathbf I),\
+\boldsymbol\varepsilon_c\sim\mathcal N_G(\boldsymbol 0,\sigma^2\mathbf I),
+$$ {#eq-cs-factor-cell}
+
+so that
+
+$$
+\boldsymbol\Sigma_{W,j}=\tau^2\boldsymbol u_j\boldsymbol u_j^{\top}
++\mathbf U_j\boldsymbol\Lambda\mathbf U_j^{\top}+\sigma^2\mathbf I,
+\qquad
+\boldsymbol u_j=\tilde{\boldsymbol\mu}_{\cdot j}/\lVert\tilde{\boldsymbol\mu}_{\cdot j}\rVert .
+$$ {#eq-cs-factor}
+
+- The size direction is the mean profile itself. A cell-wide factor
+  (cell size, cycle phase, capture) moves every gene in proportion to its
+  mean, which is the rank-one extrinsic term of the count covariance
+  ([3.3](03-3-measurement-expression-models.html#eq-count-covariance)).
+  Adding a technical rank-one factor and, separately, a multiplicative
+  size process would count that variation twice.
+- The biological subspace $\mathbf U_j$ ($G\times d$, $d=2$ by default)
+  is orthogonal to every size direction. That is a convention that makes
+  the three parts of @eq-cs-factor identifiable in the simulation; it is
+  not a statement about biology.
+- `generate_factor_covariances()` returns the three parts separately,
+  so their contribution to the Fisher information and to the estimation
+  error can be read one by one.
+
+Probabilistic principal component analysis is the special case
+$\tau=0$, $\mathbf U_j\boldsymbol\Lambda\mathbf U_j^{\top}=\mathbf W\mathbf W^{\top}$
+with a spherical residual; factor analysis replaces $\sigma^2\mathbf I$ by
+a diagonal of uniquenesses (Murphy 2022, sect. 20.2.1–20.2.2; Tipping
+and Bishop 1999).
+[TODO-cite: Murphy 2022, Probabilistic Machine Learning: An Introduction, MIT Press, ISBN 9780262046824; Tipping & Bishop 1999, JRSS-B 61(3):611–622, doi:10.1111/1467-9868.00196. Neither is in inst/REFERENCES.bib.]{.highlight}
+
+## Principal angles between types {#sec-cs-angles}
+
+The orientation of the biological subspace of type $j$ relative to type 1
+is set by its principal angles. With $\mathbf Q$ orthonormal and
+orthogonal to $\mathbf U_1$ (and to the size directions),
+
+$$
+\mathbf U_j=\mathbf U_1\mathbf C+\mathbf Q\mathbf S,
+\qquad
+\mathbf C=\operatorname{diag}(\cos\theta_k),\ \mathbf S=\operatorname{diag}(\sin\theta_k),
+$$ {#eq-cs-rotate}
+
+has orthonormal columns and principal angles exactly $\theta_k$ to
+$\mathbf U_1$ (`rotate_subspace()`, checked by `principal_angles()`).
+Spectrum, trace and determinant of the biological part are unchanged, so
+the angle moves the orientation only, as in the EEV family. The
+simulations use $\theta\in\{30^\circ,60^\circ,90^\circ\}$. An angle of
+$0^\circ$ is excluded: the two subspaces would coincide, and with equal
+spectra the biological parts of the types would be identical.
+
+## Identifiability of the factors {#sec-cs-identifiability}
+
+The loadings of a factor model are not identified: for any orthogonal
+$\mathbf R$, $\mathbf W\mathbf R$ gives the same covariance
+$\mathbf W\mathbf W^{\top}+\boldsymbol\Psi$. A $G\times d$ factor model
+therefore has $G+Gd-d(d-1)/2$ identifiable parameters, not $G+Gd$; the
+usual remedies are orthonormal loadings ordered by eigenvalue, a lower
+triangular loading matrix with a positive diagonal, sparsity priors,
+rotation criteria such as varimax, or non-Gaussian latent factors
+(Murphy 2022, sect. 20.2.4 and its footnote 3).
+
+Two consequences for this package:
+
+- The simulations score covariances and subspaces, never loadings. The
+  Frobenius error of $\hat{\boldsymbol\Sigma}$ and the principal angles
+  between estimated and true subspaces are invariant to $\mathbf R$
+  (`covariance_error()`).
+- Fitting the factor model with free loadings is exploratory: it finds a
+  subspace, not the true axes. Fixing the loading pattern from prior
+  knowledge, a confirmatory use, removes the rotation but needs that
+  knowledge; `estimate_covariance_factor(structure = "fixed_loadings")`
+  covers the case where the loadings are known and only the
+  uniquenesses are estimated. This distinction is ours; the textbook
+  chapter above does not use the terms exploratory and confirmatory.
+
+# A target covariance share of the information {#sec-cs-fcov}
+
+## Why not the overlap
+
+The MixSim average overlap $\bar\varpi$ measures how hard it is to tell
+the cell types apart from one cell, and predicts the error of every
+method ([4.2](04-2-distances-overlap-metrics.html)). It mixes the
+information of the means and of the covariances, so it cannot say why a
+covariance-aware fit would beat a mean-only fit. The tangent Fisher
+information separates them
+([4.1](04-1-synthetic-scenarios.html#nte-desc-fisher)):
+
+$$
+\mathbf I_T=\mathbf I_T^{\mathrm{mean}}+\mathbf I_T^{\mathrm{cov}},
+\qquad
+f_{\mathrm{cov}}=\frac{\operatorname{tr}\mathbf I_T^{\mathrm{cov}}}{\operatorname{tr}\mathbf I_T},
+$$ {#eq-cs-fcov}
+
+with $\mathbf I_T=\mathbf B^{\top}\mathbf I\mathbf B$ for an orthonormal
+basis $\mathbf B$ of the contrasts ($\mathbf B^{\top}\mathbf 1=\boldsymbol 0$).
+The matched core experiment sets $f_{\mathrm{cov}}$ by design and records
+$\bar\varpi$ as a secondary descriptor. `fisher_split()` returns both parts
+under either law.
+
+## Construction at fixed mean information
+
+Fix an anchor composition $\boldsymbol p_0$ in the interior of the simplex,
+a base covariance $\boldsymbol S$, symmetric modes $\mathbf E_q$ and
+loadings $\boldsymbol a_q\in\mathbb R^J$ with $\boldsymbol p_0^{\top}\boldsymbol
+a_q=0$, $q=1,\ldots,Q$:
+
+$$
+\boldsymbol\Sigma_{W,j}(t)=\boldsymbol S+t\sum_{q=1}^Qa_{jq}\mathbf E_q .
+$$ {#eq-cs-perturb}
+
+Then $\boldsymbol S_W(\boldsymbol p_0)=\boldsymbol S+t\sum_q(\boldsymbol p_0^{\top}\boldsymbol
+a_q)\mathbf E_q=\boldsymbol S$ for every $t$ (<!-- chk: V48h -->ledger V48h), so
+the whole tangent mean information
+$\mathbf I_T^{\mathrm{mean}}=n\mathbf B^{\top}\tilde{\boldsymbol\mu}^{\top}\boldsymbol
+S^{-1}\tilde{\boldsymbol\mu}\mathbf B$ is fixed at $\boldsymbol p_0$, while,
+with whitened modes $\mathbf H_q=\boldsymbol S^{-1/2}\mathbf E_q\boldsymbol S^{-1/2}$,
+$\mathbf A=[\boldsymbol a_1,\ldots,\boldsymbol a_Q]$ and the Gram
+$\mathbf G_E(q,r)=\operatorname{tr}(\mathbf H_q\mathbf H_r)$,
+
+$$
+\mathbf I_T^{\mathrm{cov}}(t)=\frac{t^2}2\,(\mathbf B^{\top}\mathbf A)\,\mathbf G_E\,(\mathbf B^{\top}\mathbf A)^{\top}
+$$ {#eq-cs-multimode}
+
+grows as $t^2$ (<!-- chk: V48j -->ledger V48j). With $Q\ge J-1$, $\mathbf B^{\top}\mathbf A$
+of full rank and linearly independent $\mathbf H_q$, every contrast
+receives covariance information. Writing
+$M=\operatorname{tr}\mathbf I_T^{\mathrm{mean}}$ and
+$K=\operatorname{tr}\mathbf I_T^{\mathrm{cov}}(1)$,
+$f_{\mathrm{cov}}(t)=t^2K/(M+t^2K)$ and a target $f^\star\in[0,1)$ is
+reached at
+
+$$
+t^\star=\sqrt{\frac{f^\star M}{(1-f^\star)K}}
+$$ {#eq-cs-tstar}
+
+(<!-- chk: V48i -->ledger V48i). Every $\boldsymbol\Sigma_{W,j}(t)$ is positive
+definite if and only if $1+t\lambda_k(\mathbf B_j)>0$ for all $k$, with
+$\mathbf B_j=\sum_qa_{jq}\mathbf H_q$; for $t\ge0$ the admissible range is
+$t<t_{\max}=\min_j\{-1/\lambda_{\min}(\mathbf B_j)\}$ over the types with a
+negative eigenvalue. A target is used only when $t^\star\le0.85\,t_{\max}$,
+because the conditioning of the covariances degrades near the boundary.
+
+`fcov_modes()` draws modes with $\operatorname{tr}\mathbf H_q=0$ and
+$\lVert\mathbf H_q\rVert_F=1$, and loadings in the orthogonal complement of
+$\boldsymbol p_0$. The zero trace has a second use: when the scales $c$ and
+$\phi$ are estimated rather than known, the cross information
+$I_{p_j\phi}=\operatorname{tr}(\boldsymbol S^{-1}\boldsymbol\Sigma_{W,j})/(2\phi)$
+does not depend on $t$, so the covariance information is not lost to the
+Schur complement of the scales. `perturb_covariances_fcov()` returns the
+covariances at $t^\star$, $t_{\max}$, the achieved share, $M$ and $K$.
+
+```{r}
+#| label: ex-fcov
+gram <- matrix(c(1, 0.9, 0.1, 0.9, 1, 0.1, 0.1, 0.1, 1), 3)
+mu <- generate_mean_signature_matrix(20, 3, mean_scale = 10, target_gram = gram,
+  nonnegative = TRUE, seed = 1)
+s <- generate_factor_covariances(mu, angle = 60, seed = 2)$total[, , 1]
+p0 <- rep(1, 3) / 3
+out <- perturb_covariances_fcov(5000 * s, mu, p0, target = 0.25,
+  n_cells = 100, seed = 3)
+c(t = out$t, t_max = out$t_max, f_cov = out$f_cov)
+fisher_split(p0, mu, out$sigma, law = "single_cell", n_cells = 100)$f_cov
+```
+
+## The number of cells caps the reachable share
+
+$\mathbf I_T^{\mathrm{mean}}$ is proportional to the number of cells $n$
+while $\mathbf I_T^{\mathrm{cov}}$ does not depend on it
+([2.1](02-1-single-cell-generative-optimisation.html#sec-fisher-bridge)).
+The admissible range does not depend on $n$ or on the scale of
+$\boldsymbol S$ either (the modes are whitened by $\boldsymbol S$). The largest
+reachable share is therefore
+
+$$
+f_{\max}(n)=\frac{K\,(0.85\,t_{\max})^2}{n\,M_1+K\,(0.85\,t_{\max})^2},
+\qquad M=nM_1,
+$$ {#eq-cs-fmax}
+
+which falls as $n$ grows. Inflating $\boldsymbol S$ by a factor $s$ divides
+$M_1$ by $s$ and leaves $K$ and $t_{\max}$ unchanged: the per-cell noise
+level is the knob that makes a share reachable. With fixed per-cell
+covariances, increasing $n$ makes the means more precise and lowers the
+share the covariance can carry; that is the regime of real bulks, where
+$n$ is in the thousands.
+
+## Anchored population covariances
+
+The matched core compares both laws on the same covariances. Setting
+$\boldsymbol\Sigma_{B,j}=\boldsymbol\Sigma_{W,j}/(np_{0j})$ gives
+
+$$
+\boldsymbol V_{\mathrm{pop}}(\boldsymbol p_0)=\sum_jp_{0j}^2\frac{\boldsymbol\Sigma_{W,j}}{np_{0j}}
+=\frac1n\boldsymbol S_W(\boldsymbol p_0)=\boldsymbol V_{\mathrm{sc}}(\boldsymbol p_0),
+$$ {#eq-cs-anchor}
+
+so both laws have the same covariance, hence the same mean information,
+at the anchor, for every $t$. Their derivatives differ by a factor two at
+$\boldsymbol p_0$, $\partial\boldsymbol V_{\mathrm{pop}}/\partial p_j=2\boldsymbol\Sigma_{W,j}/n$
+against $\boldsymbol\Sigma_{W,j}/n$, so the population law carries four
+times the covariance information at the anchor
+(<!-- chk: V52a -->ledger V52a). No fixed $\boldsymbol\Sigma_{W,j}$ makes a linear
+function of $\boldsymbol p$ equal a quadratic one on the whole simplex.
+
+# Which family for which question
+
+| Question | Generator |
+|---|---|
+| Is the gain of a covariance-aware fit driven by the covariance share of the information? | @sec-cs-fcov on a factor base |
+| Does a rotation of gene programmes, at equal spectrum, carry information? | EEV, or @sec-cs-factor with $\theta$ |
+| What does a covariance estimator lose on a given structure? | the eight families of the reference-estimation experiment: VII, VVI, EEE, EEV, VVE, modules, low-rank plus isotropic, low-rank plus size direction |
+| How do sparse gene networks behave? | [4.4](04-4-network-overlap.html) |
+
+: Generators by question. {#tbl-cs-questions}
+
+{{< pagebreak >}}
+
+# References

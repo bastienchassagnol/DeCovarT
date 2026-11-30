@@ -26,8 +26,8 @@ matrix. Each column must sum to 1.}
 
 \item{n_cells}{Cells per bulk sample, \eqn{n_i}. Recycled to \eqn{N};
 pass one value per sample for bulks of different sizes.
-The multinomial size is the rounded value; the fitted
-\eqn{\hat n} need not be an integer.}
+It is rounded to an integer; the fitted \eqn{\hat n} need not be
+an integer.}
 
 \item{platform_scale}{Capture scale \eqn{a_i}. Use \code{1} when the bulk
 and the single-cell platform share their scale, and \code{2} when the
@@ -42,17 +42,17 @@ matches that number.}
 restores the RNG on exit.}
 }
 \value{
-A list with \code{Y} (\eqn{G\times N}), nominal \code{p}, realised
-\code{p_realised} (\eqn{\boldsymbol{m}/n}), \code{counts} (\eqn{\boldsymbol{m}}),
+A list with \code{Y} (\eqn{G\times N}), nominal \code{p},
+\code{p_realised} (\eqn{\boldsymbol{m}/n}, after rounding), \code{counts} (\eqn{\boldsymbol{m}}),
 transcript fractions \code{q}, \code{cell_size} \eqn{S_j=\mathbf{1}^{\top}
   \tilde{\boldsymbol{\mu}}_{\cdot j}}, \code{platform_scale} \eqn{a},
 \code{n_cells} \eqn{n}, \code{mean_scale} \eqn{c=an} and \code{variance_scale}
 \eqn{\phi=a^{2}n}.
 }
 \description{
-Draws cell counts
-\eqn{m_{\cdot i}\sim Multinomial(n_i,p_{\cdot i})},
-then the exact Gaussian sum of those cells,
+Sets the cell counts deterministically, \eqn{m_{ji}=n_ip_{ji}}, rounded
+by the largest-remainder rule (\code{\link[=fixed_cell_counts]{fixed_cell_counts()}}), then draws the
+exact Gaussian sum of those cells,
 \eqn{T_{ji}\sim N(m_{ji}\mu_{\cdot j},m_{ji}\Sigma_{W,j})},
 and scales the total by the platform factor:
 \eqn{\boldsymbol{y}_{\cdot i}=a_i\sum_j\boldsymbol{T}_{ji}}.
@@ -65,8 +65,11 @@ convolution, whose covariance is weighted by \eqn{p_j^2}.
 
 Pass the cellular moments (\code{generative_mean}, \code{generative_sigma}
 from \code{\link[=rescale_single_cell_moments]{rescale_single_cell_moments()}}), not a library-normalised
-reference. The returned estimand is the realised cell fraction
-\eqn{\boldsymbol{m}_{\cdot i}/n_i}.
+reference. The returned estimand is the cell fraction
+\eqn{\boldsymbol{m}_{\cdot i}/n_i}: it equals \eqn{\boldsymbol p} when
+\eqn{n_i\boldsymbol p} is integer, and differs from it only by the
+deterministic rounding otherwise. No composition is drawn: repeated
+bulks differ through the expression of the cells only.
 }
 \examples{
 genes <- paste0("g", 1:4)

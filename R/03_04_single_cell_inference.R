@@ -2,7 +2,7 @@
 # profile log-likelihood (the Schur complement that removes c and phi).
 # The two scales use the other Schur complement. The default map from
 # the ILR coordinate to the simplex is the same inverse chart as
-# confint_decovart(). Higher-order and sandwich corrections for a
+# confint_population(). Higher-order and sandwich corrections for a
 # plug-in covariance are not implemented.
 # See vignette("01-2-population-inference") and
 # vignette("02-1-single-cell-generative-optimisation") and
@@ -37,14 +37,14 @@
 #' [deconvolute_single_cell()]. With `fixed`, the free block is an ILR
 #' chart of the remaining face, so a coordinate can be held at zero, and
 #' it is fitted by Newton-Raphson on the profile log-likelihood with the
-#' PORT trust region of [stats::nlminb()], as [restricted_mle_decovart()].
+#' PORT trust region of [stats::nlminb()], as [restricted_mle_population()].
 #'
 #' With `mean_scale` and `variance_scale`, the scales are known and held
 #' at those values under both the full and the restricted fit, so the
 #' model needs only \eqn{G\ge J} genes.
 #'
 #' @inheritParams deconvolute_single_cell
-#' @param fixed Named ratios held fixed, as in [restricted_mle_decovart()].
+#' @param fixed Named ratios held fixed, as in [restricted_mle_population()].
 #'
 #' @return A list with `coefficients` (the fitted composition), `loglik`,
 #'   `fixed` and `convergence`.
@@ -419,13 +419,13 @@ confint_profile_single_cell <- function(
 #'
 #' @inheritParams restricted_mle_single_cell
 #' @param null_value Named hypothesised ratios.
-#' @param n_boundary,boundary_tol As in [lrt_decovart()].
+#' @param n_boundary,boundary_tol As in [lrt_population()].
 #' @param mean_scale,variance_scale Optional known scales, held under both
 #'   hypotheses (see [restricted_mle_single_cell()]).
 #'
-#' @return A one-row data frame, as for [lrt_decovart()].
+#' @return A one-row data frame, as for [lrt_population()].
 #'
-#' @seealso [confint_profile_single_cell()], [lrt_decovart()]
+#' @seealso [confint_profile_single_cell()], [lrt_population()]
 #' @family decovart_inference
 #' @export
 #' @examples
@@ -529,7 +529,7 @@ lrt_single_cell <- function(
 #' @return A list with `coefficients`, `rho`, `loglik`, `penalty`,
 #'   `penalised_loglik`, `mean_scale`, `variance_scale` and `convergence`.
 #'
-#' @seealso [confint_single_cell()], [fit_firth_decovart()]
+#' @seealso [confint_single_cell()], [fit_firth_population()]
 #' @family decovart_inference
 #' @export
 #' @examples
@@ -703,7 +703,7 @@ fit_firth_single_cell <- function(
 #'   `variance_scale` (\eqn{\phi}), `platform_scale_a`
 #'   (\eqn{a=\phi/c}) and `cell_count_n` (\eqn{n=c^{2}/\phi}).
 #'
-#' @seealso [confint_single_cell()], [bootstrap_decovart()]
+#' @seealso [confint_single_cell()], [bootstrap_population()]
 #' @family decovart_inference
 #' @export
 #' @examples
@@ -818,7 +818,7 @@ bootstrap_single_cell <- function(
 #' Shuffling cell-type names is not a reference bootstrap. It does not
 #' redraw cells or donors, and the likelihood is equivariant under a
 #' relabeling, so the draw would not be a source of uncertainty. That
-#' check remains [equivariance_check_decovart()] for the population model.
+#' check remains [equivariance_check_population()] for the population model.
 #'
 #' @inheritParams bootstrap_single_cell
 #' @param reference_profiles Named list of gene-by-cell (or
@@ -837,7 +837,7 @@ bootstrap_single_cell <- function(
 #'   `scales` and `scale_interval` also carry the derived rows
 #'   `platform_scale_a` and `cell_count_n`.
 #'
-#' @seealso [reference_bootstrap_decovart()], [confint_single_cell()]
+#' @seealso [reference_bootstrap_population()], [confint_single_cell()]
 #' @family decovart_inference
 #' @export
 #' @examples
@@ -1024,7 +1024,7 @@ reference_bootstrap_single_cell <- function(
 #'   `interval` and `nuisance`. Bootstrap results also include the
 #'   replicate matrices.
 #'
-#' @seealso [vcov_single_cell()], [confint_decovart()], [lrt_single_cell()]
+#' @seealso [vcov_single_cell()], [confint_population()], [lrt_single_cell()]
 #' @family decovart_inference
 #' @export
 #' @examples

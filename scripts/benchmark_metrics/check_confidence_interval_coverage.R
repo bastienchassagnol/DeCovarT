@@ -69,7 +69,7 @@ check_population_information <- function(n_celltypes, p, n_draws = 4000L) {
     })
   ) /
     n_draws
-  expected <- expected_fisher_unconstrained(p, mu, sigma)
+  expected <- expected_fisher_population(p, mu, sigma)
   data.frame(
     check = sprintf("population I(p), J = %d", n_celltypes),
     max_relative_error = max(abs(observed - expected)) / max(abs(expected)),
@@ -165,7 +165,7 @@ population_coverage <- function(n_celltypes, p, n_columns = 5L) {
       rbind,
       lapply(methods, function(method) {
         fit <- tryCatch(
-          suppressWarnings(confint_decovart(
+          suppressWarnings(confint_population(
             y,
             mu,
             sigma,
@@ -286,7 +286,7 @@ bootstrap_spot_check <- function() {
   rows <- lapply(seq_len(n_rep_boot), function(r) {
     withr::with_seed(seed + r, {
       y <- simulate_bulk_mixture(mu, sigma, p = p, n = 5L)$Y
-      parametric <- confint_decovart(
+      parametric <- confint_population(
         y,
         mu,
         sigma,
@@ -299,7 +299,7 @@ bootstrap_spot_check <- function() {
         t(MASS::mvrnorm(n_cells_ref, mu[, j], sigma[,, j]))
       })
       names(refs) <- names(p)
-      reference <- confint_decovart(
+      reference <- confint_population(
         y,
         method = "reference",
         reference_profiles = refs,
@@ -343,7 +343,7 @@ boundary_size <- function() {
       y <- withr::with_seed(seed + r, {
         simulate_bulk_mixture(mu, sigma, p = case$p, n = 5L)$Y
       })
-      suppressWarnings(lrt_decovart(y, mu, sigma, null_value = case$null))
+      suppressWarnings(lrt_population(y, mu, sigma, null_value = case$null))
     })
     p_values <- vapply(tests, function(t) t$p_value, numeric(1))
     data.frame(

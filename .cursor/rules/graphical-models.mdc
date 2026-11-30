@@ -13,7 +13,8 @@ library ([tikz-bayesnet](https://github.com/jluttine/tikz-bayesnet)), for every
 generative DAG in LaTeX and Quarto. One shared preamble; same node styles in PDF
 and SVG. Workflows (pipelines, decision paths) stay **Mermaid**. Primary **causal
 DAG** figures use causal-inference notation when causality is the subject, not
-this generative template.
+this generative template. Pipelines whose steps carry model notation reuse the
+shared preamble below; other schematics follow the `scientific-figures` rule.
 
 **Terminology:** PGM / directed graphical model; plate = indexed repetition, not
 automatic independence — nested plates and the sampling design decide dependence.

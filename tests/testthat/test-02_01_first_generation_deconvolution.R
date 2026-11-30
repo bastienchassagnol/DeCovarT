@@ -101,3 +101,39 @@ test_that("First-generation deconvolution solvers return a valid simplex", {
   )
   .expect_valid_simplex(estimated_cibersort, true_p, "cibersort")
 })
+
+test_that("frozen GLS matches the closed-form constrained GLS when interior", {
+  mu <- generate_mean_signature_matrix(8, 3, seed = 1, nonnegative = TRUE)
+  v <- generate_gpcm_covariances("EEE", 8, 1, seed = 2)$sigma[,, 1]
+  y <- drop(mu %*% c(0.5, 0.3, 0.2)) +
+    drop(crossprod(chol(v), withr::with_seed(3, rnorm(8))))
+  w <- solve(v)
+  a <- crossprod(mu, w %*% mu)
+  b <- crossprod(mu, w %*% y)
+  ones <- rep(1, 3)
+  lambda <- (sum(solve(a, b)) - 1) / sum(solve(a, ones))
+  closed <- drop(solve(a, b - lambda * ones))
+  skip_if(any(closed <= 0), "closed form not interior for this draw")
+  expect_equal(
+    unname(deconvolute_ratios_gls(y, mu, v)),
+    unname(closed),
+    tolerance = 1e-6
+  )
+  # WLS keeps the diagonal only.
+  expect_equal(
+    deconvolute_ratios_wls(y, mu, v),
+    deconvolute_ratios_gls(y, mu, diag(diag(v)))
+  )
+})
+
+test_that("an array covariance is frozen at the given composition and law", {
+  mu <- generate_mean_signature_matrix(6, 2, seed = 1, nonnegative = TRUE)
+  s <- generate_gpcm_covariances("VVE", 6, 2, seed = 2)$sigma
+  y <- drop(mu %*% c(0.6, 0.4))
+  p0 <- c(0.5, 0.5)
+  expect_equal(
+    deconvolute_ratios_gls(y, mu, s, p_frozen = p0, law = "single_cell"),
+    deconvolute_ratios_gls(y, mu, 0.5 * (s[,, 1] + s[,, 2]))
+  )
+  expect_error(deconvolute_ratios_gls(y, mu, s), "p_frozen")
+})

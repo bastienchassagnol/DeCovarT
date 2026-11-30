@@ -53,13 +53,13 @@
 #' @param scaled Deprecated. `TRUE` (log2 mixing) always errors.
 #' @param n_starts Number of additional random Dirichlet starts per
 #'   sample. With `n_starts > 0` the best log-likelihood is kept and
-#'   [multistart_decovart()] records the spread of attained optima, the
+#'   [multistart_population()] records the spread of attained optima, the
 #'   only direct probe of multimodality (the realised log-likelihood is
 #'   not globally concave).
 #' @param boundary_tol Threshold on \eqn{\min_j\hat{p}_j} below which a
 #'   sample is flagged `near_boundary` by [boundary_diagnostics()]. Wald
 #'   intervals are unreliable there; prefer
-#'   [confint_profile_decovart()] or [lrt_decovart()].
+#'   [confint_profile_population()] or [lrt_population()].
 #'
 #' @details
 #' **Standardisation.** CIBERSORT requires non-negative expression, no
@@ -116,7 +116,7 @@
 #'   "extdata", "toy_deconvolution.rds",
 #'   package = "DeCovarT"
 #' ))
-#' fit <- fit_decovart(
+#' fit <- fit_population(
 #'   signature_matrix = toy$signature_matrix,
 #'   bulk_expression = toy$bulk_expression,
 #'   Sigma = toy$Sigma,
@@ -171,10 +171,10 @@
 #' @family decovart_fit
 #' @seealso [deconvolute_ratios()],
 #'   [deconvolute_ratios_Marquardt_Levenberg()],
-#'   [expected_fisher_unconstrained()], [vcov_ilr_delta()],
+#'   [expected_fisher_population()], [vcov_ilr_population()],
 #'   [coef.decovart_fit()], [vcov.decovart_fit()],
-#'   [confint.decovart_fit()], [confint_decovart()]
-fit_decovart <- function(
+#'   [confint.decovart_fit()], [confint_population()]
+fit_population <- function(
   signature_matrix,
   bulk_expression,
   true_ratios = NULL,
@@ -246,7 +246,7 @@ fit_decovart <- function(
     )
     convergence[[i]] <- fit_i$convergence
     if (n_starts > 0L) {
-      restarts <- multistart_decovart(
+      restarts <- multistart_population(
         y = y_i,
         mean_signature_matrix = mu,
         Sigma = sigma_arr,
@@ -264,7 +264,7 @@ fit_decovart <- function(
     }
     coef_mat[, i] <- fit_i$coefficients
     loglik[[i]] <- fit_i$loglik
-    vcov_list[[i]] <- vcov_ilr_delta(
+    vcov_list[[i]] <- vcov_ilr_population(
       fit_i$coefficients,
       mu,
       sigma_arr
@@ -287,8 +287,8 @@ fit_decovart <- function(
       "Estimated proportions reach a simplex face in sample(s) ",
       toString(names(diagnostics)[near_boundary]),
       ". This may be a genuine boundary optimum, but ILR Wald intervals ",
-      "are then undefined; use confint_profile_decovart() or ",
-      "lrt_decovart().",
+      "are then undefined; use confint_profile_population() or ",
+      "lrt_population().",
       call. = FALSE
     )
   }
@@ -321,7 +321,7 @@ fit_decovart <- function(
   )
 }
 
-#' @rdname fit_decovart
+#' @rdname fit_population
 #' @param x,object A `decovart_fit`.
 #' @param ... Passed to [graphics::plot()] (plot method) or ignored.
 #' @export
@@ -346,7 +346,7 @@ print.decovart_fit <- function(x, ...) {
   invisible(x)
 }
 
-#' @rdname fit_decovart
+#' @rdname fit_population
 #' @export
 #' @method summary decovart_fit
 summary.decovart_fit <- function(object, ...) {
@@ -386,7 +386,7 @@ summary.decovart_fit <- function(object, ...) {
   )
 }
 
-#' @rdname fit_decovart
+#' @rdname fit_population
 #' @export
 #' @method print summary.decovart_fit
 print.summary.decovart_fit <- function(x, ...) {
@@ -416,7 +416,7 @@ print.summary.decovart_fit <- function(x, ...) {
   invisible(x)
 }
 
-#' @rdname fit_decovart
+#' @rdname fit_population
 #' @export
 #' @family decovart_fit
 #' @method coef decovart_fit
@@ -424,7 +424,7 @@ coef.decovart_fit <- function(object, ...) {
   object$coefficients
 }
 
-#' @rdname fit_decovart
+#' @rdname fit_population
 #' @export
 #' @family decovart_fit
 #' @method fitted decovart_fit
@@ -432,7 +432,7 @@ fitted.decovart_fit <- function(object, ...) {
   object$fitted.values
 }
 
-#' @rdname fit_decovart
+#' @rdname fit_population
 #' @export
 #' @family decovart_fit
 #' @method residuals decovart_fit
@@ -440,7 +440,7 @@ residuals.decovart_fit <- function(object, ...) {
   object$residuals
 }
 
-#' @rdname fit_decovart
+#' @rdname fit_population
 #' @export
 #' @family decovart_fit
 #' @method vcov decovart_fit
@@ -451,7 +451,7 @@ vcov.decovart_fit <- function(object, ...) {
   object$vcov
 }
 
-#' @rdname fit_decovart
+#' @rdname fit_population
 #' @export
 #' @family decovart_fit
 #' @method nobs decovart_fit
@@ -463,16 +463,16 @@ nobs.decovart_fit <- function(object, ...) {
   n
 }
 
-#' @rdname fit_decovart
+#' @rdname fit_population
 #' @param parm Kept for compatibility with [stats::confint()]; all
 #'   simplex coordinates are always returned (subsetting by `parm` is
 #'   not implemented). Removing this formal would break the S3 method
 #'   contract with the generic.
 #' @param level Confidence level \eqn{1-\alpha} (default `0.95`). Wald
 #'   intervals use asymptotic normality of the MLE with standard errors
-#'   from [vcov_ilr_delta()] /
-#'   [expected_fisher_unconstrained()] (see Details of [fit_decovart()]
-#'   and of [vcov_ilr_delta()]):
+#'   from [vcov_ilr_population()] /
+#'   [expected_fisher_population()] (see Details of [fit_population()]
+#'   and of [vcov_ilr_population()]):
 #'   \eqn{\hat{p}_j \pm z_{1-\alpha/2}\,\mathrm{SE}_j}.
 #' @export
 #' @family decovart_fit
@@ -503,7 +503,7 @@ confint.decovart_fit <- function(object, parm, level = 0.95, ...) {
   out
 }
 
-#' @rdname fit_decovart
+#' @rdname fit_population
 #' @export
 #' @family decovart_fit
 #' @method plot decovart_fit

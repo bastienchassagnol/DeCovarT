@@ -1,6 +1,4 @@
-# Benchmark artefacts shared by scripts/fig02_bivariate_toy.R,
-# scripts/fig03_variance_covariance_driven.R and
-# scripts/fig06_single_cell_hierarchical.R.
+# Benchmark artefacts shared by the figure scripts scripts/figXX_*.R.
 #
 # Every figure keeps two files in output/figXX/:
 # * figXX_benchmark.rds: list(meta, config, theta_true, descriptors,

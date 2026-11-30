@@ -959,7 +959,7 @@ vcov_single_cell <- function(
 #'   starts from that fit. Newton is sensitive to its start: from the
 #'   least-squares start it can stop early at a lower likelihood, while a
 #'   warm start from L-BFGS-B polishes that optimum with second-order
-#'   steps. [multistart_decovart()] with
+#'   steps. [multistart_population()] with
 #'   `solver = deconvolute_single_cell` refits from several starts.
 #' @param mean_scale,variance_scale Optional fixed scales. Supply both
 #'   or neither.

@@ -42,7 +42,7 @@ unchanged. Taking expectations under
 \boldsymbol{\Sigma}(\boldsymbol{p}))} cancels the determinant and
 residual traces, leaving exactly
 \eqn{\mathbb{E}[-\mathbf{H}]=I(\boldsymbol{p})} of
-\code{\link[=expected_fisher_unconstrained]{expected_fisher_unconstrained()}}.
+\code{\link[=expected_fisher_population]{expected_fisher_population()}}.
 }
 \examples{
 mu <- matrix(c(20, 22, 22, 20), 2)

@@ -262,9 +262,9 @@ Wall-clock cost of $\boldsymbol{\Sigma}(\boldsymbol{p})^{-1}\boldsymbol{v}$ as a
 ### Constrained MLE solvers: cost, feasibility, and gradient checks {#sec-s2-solver-panels}
 
 Covariance inversion is one callback. The MLE loop repeats that callback
-until a convergence test fires. `fit_decovart()` exposes three second-order
+until a convergence test fires. `fit_population()` exposes three second-order
 or quasi-Newton paths
-([`fit_decovart()`](../reference/fit_decovart.html)): Newton--Raphson /
+([`fit_population()`](../reference/fit_population.html)): Newton--Raphson /
 `nlminb` in ILR coordinates (the default), Marquardt--Levenberg via
 `marqLevAlg` [@R-marqLevAlg; @commengesNewtonLikeAlgorithmLikelihood2006],
 and box-constrained L-BFGS-B in $\boldsymbol{p}$ via `stats::optim()`. The projected gradient

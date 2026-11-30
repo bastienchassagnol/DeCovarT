@@ -108,361 +108,14 @@ meaning. The full table is the [notation article](notation.html).
 Equations quoted from a paper are translated into these indices; only
 @tbl-notation-map keeps each paper's own symbols.
 
-# Measurement and expression models for single-cell counts {#sec-measurement}
+# Measurement and expression models {#sec-measurement}
 
-A reference profile is a moment of a latent biological quantity, but
-it is estimated from counts produced by a sampling protocol. Sarkar and
-Stephens separate the two: a **measurement model** $p(\boldsymbol{x}\mid\boldsymbol{\lambda})$
-describes the protocol given the true expression, an **expression
-model** $p(\boldsymbol{\lambda})$ describes the biology, and the
-observation model $p(\boldsymbol{x})$ is their composition
-[@sarkarSeparatingMeasurementExpression2021]. Fang and Pachter add that
-the cell-level scale factor is itself a product of a biological and a
-technical term [@fangExtrinsicBiologicalStochasticity2025]. Both papers
-index genes by $j$ and cells by $i$; below, gene is $g$ and cell is
-$c$, so that $j$ remains the cell type.
-
-::: {.content-hidden}
-```{.tikz}
-%%| filename: fig-dag-measurement
-\begin{tikzpicture}[node distance=10mm and 12mm]
-\node[latent] (lam) {$\boldsymbol{\lambda}_{\cdot c}$};
-\node[latent, left=12mm of lam] (sbio) {$s^{\mathrm{bio}}_c$};
-\node[det, below=10mm of lam] (m) {$\boldsymbol{m}_{\cdot c}$};
-\node[latent, left=12mm of m] (stech) {$s^{\mathrm{tech}}_c$};
-\node[obs, below=10mm of m] (x) {$\boldsymbol{x}_{\cdot c}$};
-\node[fixed, above=10mm of lam] (mu) {$\tilde{\boldsymbol{\mu}}_{\cdot j}$};
-\node[fixed, right=8mm of mu] (Sig) {$\boldsymbol{\Sigma}^{\lambda}_{j}$};
-\node[note, right=2mm of lam] (nl) {$\sim F_j(\tilde{\boldsymbol{\mu}}_{\cdot j},\boldsymbol{\Sigma}^{\lambda}_j)$};
-\node[note, right=2mm of m] (nm) {$=s^{\mathrm{bio}}_c\boldsymbol{\lambda}_{\cdot c}$};
-\node[note, below=2mm of x] (nx) {$x_{gc}\sim\mathrm{Poisson}(s^{\mathrm{tech}}_c b_g m_{gc})$};
-\node[note, left=1mm of sbio] {cell size};
-\node[note, left=1mm of stech] {depth};
-\draw[dependency] (mu) -- (lam); \draw[dependency] (Sig) -- (lam);
-\draw[dependency] (lam) -- (m); \draw[dependency] (sbio) -- (m);
-\draw[dependency] (m) -- (x); \draw[dependency] (stech) -- (x);
-\plate{cells}{(sbio)(stech)(lam)(m)(x)(nl)(nm)(nx)}{cells $c\in\mathcal{C}_j$}
-\plate{types}{(mu)(Sig)(cells)(cells-caption)}{$j=1,\ldots,J$}
-\node[fixed] (b) at ([xshift=12mm]types.east |- x) {$\boldsymbol{b}$};
-\node[note, above=1mm of b] {gene capture};
-\draw[dependency] (b) -- (x);
-\end{tikzpicture}
-```
-:::
-
-![Measurement and expression model of a single-cell reference, in the notation of this vignette. Inside cell type $j$, the size-free expression $\boldsymbol{\lambda}_{\cdot c}$ follows an expression model $F_j$ with mean $\tilde{\boldsymbol{\mu}}_{\cdot j}$ and covariance $\boldsymbol{\Sigma}^{\lambda}_j$; the biological size factor turns it into a molecule content; the technical size factor and the gene capture efficiency $\boldsymbol{b}$ act through a Poisson measurement.](figures/tikz/fig-dag-measurement.svg){#fig-dag-measurement fig-alt="Plate diagram. Inside a plate over cell types j, fixed mu_j and Sigma lambda_j generate the latent expression lambda_c. Inside a nested plate over cells, the latent biological size factor s bio multiplies lambda_c to give the deterministic molecule content m_c, and the latent technical size factor s tech together with the fixed gene capture vector b outside the plates generate the observed counts x_c through a Poisson law."}
-
-## Poisson measurement of UMI counts {#sec-poisson-measurement}
-
-If each molecule of cell $c$ is captured independently with a small
-probability, the multivariate hypergeometric sampling of molecules is
-close to a multinomial and each gene count is Poisson given the true
-content (Supplementary Note 1 of
-[@sarkarSeparatingMeasurementExpression2021]):
-
-$$
-x_{gc}\mid s^{\mathrm{tech}}_c,m_{gc}
-\sim\mathrm{Poisson}\bigl(s^{\mathrm{tech}}_c\,b_g\,m_{gc}\bigr),
-\qquad
-\boldsymbol{m}_{\cdot c}=s^{\mathrm{bio}}_c\,\boldsymbol{\lambda}_{\cdot c}.
-$$ {#eq-poisson-measurement}
-
-Fang and Pachter write the same law as binomial thinning with capture
-rate $b_gs^{\mathrm{tech}}_c$, of which the Poisson is the low-capture
-limit, and normalise $\mathbb{E}[s^{\mathrm{bio}}]=\mathbb{E}[s^{\mathrm{tech}}]=1$
-(their equations 1--2). Sarkar and Stephens instead take the observed
-library size $x_{+c}$ as the size factor and a relative expression
-$\lambda_{gc}=m_{gc}/m_{+c}$; in that convention $s^{\mathrm{bio}}_c$
-cancels by construction, which is the removal of biological extrinsic
-noise that Fang and Pachter warn about. The two conventions are the two
-directions of the same rank-one Poisson fit: the point-mass MLE
-$\hat\mu_g=\sum_cx_{gc}/\sum_cx_{+c}$ and the size-factor MLE of
-@eq-poisson-size-factor below.
-
-Three remarks connect the protocol to deconvolution.
-
-- **UMIs remove most gene-specific distortion.** Unique molecular
-  identifiers collapse PCR duplicates, which "substantially reduce
-  unwanted variation, including differences in gene lengths and PCR
-  amplification efficiencies" [@sarkarSeparatingMeasurementExpression2021].
-  What remains is a capture efficiency $b_g$ that is constant across
-  cells of one protocol. It is not identified separately from
-  $\boldsymbol{\lambda}$, and it cancels from every within-protocol
-  contrast, so it is absorbed into $\tilde{\boldsymbol{\mu}}_{\cdot j}$ and
-  $\boldsymbol{\Sigma}_{W,j}$. It does **not** cancel between a
-  single-cell reference and a bulk library: the ratio
-  $\tilde b_g=b_g^{\mathrm{bulk}}/b_g^{\mathrm{ref}}$ is the gene-wise platform
-  factor of [plug-in scales (Strategy 4)](02-1-single-cell-generative-optimisation.html#sec-strategy-plugin). Read-count protocols without UMIs and
-  hybridisation microarrays carry larger gene- and probe-specific
-  factors (amplification, length, affinity), which is why earlier
-  deconvolution methods had to model gene-wise scales explicitly; with
-  UMI references, the gene-wise factor reduces to one cross-platform
-  ratio per gene.
-- **Random capture biases make the measurement overdispersed;
-  constant ones do not.** If $b_{gc}$ varied from cell to cell, the
-  measurement model would be negative binomial rather than Poisson
-  (Box 1 and Supplementary Note 1.2 of Sarkar and Stephens). On spike-in
-  controls the measurement dispersion was below $5\times10^{-3}$, which
-  adds about 5% to the variance of a gene with ten observed molecules.
-  Overdispersion seen in single-cell data is therefore an
-  **expression** property, $\boldsymbol{\Sigma}^{\lambda}_j$, plus extrinsic
-  noise, not a protocol property.
-- **Zero inflation belongs to the expression model, if anywhere.**
-  Spike-in controls show no zero-generating measurement component, and
-  a point-Gamma expression model beats a Gamma model for only 0.6--8.6%
-  of genes across the datasets tested
-  [@sarkarSeparatingMeasurementExpression2021]. Zeros are imperfect
-  measurements of small $\lambda_{gc}$ at low depth, "with no need for
-  special terminology or special treatment". For DeCovarT, which uses
-  only the first two moments of the reference, a zero-inflated
-  observation model is unnecessary: the moments of the counts already
-  contain the zeros. The argument is made for UMI data; the authors note
-  that it may not hold for read counts amplified by PCR without UMIs.
-
-## Expression models and the observation models they induce {#sec-expression-models}
-
-Integrating the expression model against @eq-poisson-measurement gives
-the observation model gene by gene (Table 1 of
-[@sarkarSeparatingMeasurementExpression2021]).
-
-| Expression model for $\lambda_{gc}$ | Observation model for $x_{gc}$ | Examples |
-|---|---|---|
-| Point mass $\lambda_{gc}=\mu_g$ | Poisson | analytic |
-| Gamma, mean $\mu_g$, variance $\mu_g^{2}\phi_g$ | Negative binomial | `edgeR`, `DESeq2`, `SAVER` |
-| Point-Gamma | Zero-inflated negative binomial | `ZINB-WaVE` (multigene) |
-| Unimodal or fully nonparametric | Flexible | `ashr`, `DESCEND` |
-| Low rank, $\lambda_{gc}=\mu_{gc}u_{gc}$, $\mu=h^{-1}(\boldsymbol{L}\boldsymbol{F}^{\top})$ | Flexible | GLM-PCA, `scVI` |
-
-: Expression and observation models for UMI counts, after Sarkar and Stephens (Tables 1--2). The measurement model is Poisson throughout. {#tbl-expression-models}
-
-A gene whose expression model is a point mass inside a homogeneous
-population is a **Poisson gene**: its count has no variability beyond
-sampling and the extrinsic size factor. Overdispersion relative to a
-Poisson, the hallmark of the negative binomial, then measures either
-biological variability of $\lambda_{gc}$ or variability of $s_c$.
-
-## Extrinsic noise, size factors and Poisson genes {#sec-extrinsic-noise}
-
-Fang and Pachter show that a cell-wide factor explains the baseline
-overdispersion of single-cell counts. Under @eq-poisson-measurement with
-$s_c=s^{\mathrm{bio}}_cs^{\mathrm{tech}}_c$ independent of
-$\boldsymbol{\lambda}_{\cdot c}$, $\mathbb{E}[s_c]=1$ and
-$\nu=\operatorname{CV}^{2}(s_c)$, their equation (3) reads, in our
-notation and inside one cell type,
-
-$$
-\frac{\operatorname{Cov}(x_{gc},x_{hc})}{\mathbb{E}[x_{gc}]\mathbb{E}[x_{hc}]}
-=\nu+(1+\nu)\frac{\Sigma^{\lambda}_{j,gh}}{\tilde\mu_{gj}\tilde\mu_{hj}}
-+\frac{\delta_{gh}}{\mathbb{E}[x_{gc}]},
-\qquad
-1+\nu=(1+\nu^{\mathrm{bio}})(1+\nu^{\mathrm{tech}}).
-$$ {#eq-extrinsic-noise}
-
-For two genes that are intrinsically uncorrelated, or for one gene that
-is intrinsically Poisson, the normalised covariance equals $\nu$
-(their equation 5). That identity gives an estimator of $\nu$ (the mode
-of the normalised covariances over gene pairs) and a selection rule for
-Poisson genes (those whose normalised variance minus the Poisson term
-has a bootstrap interval containing $\hat\nu$). On those genes
-$\mathcal{P}$, the size factor has the closed-form MLE
-
-$$
-\hat s_c=\frac{\sum_{g\in\mathcal{P}}x_{gc}}{\sum_{g\in\mathcal{P}}\tilde\mu_{gj}}.
-$$ {#eq-poisson-size-factor}
-
-Two findings matter here. Normalising each cell by its total removes
-$s^{\mathrm{bio}}_c$ together with $s^{\mathrm{tech}}_c$, and with it
-the biological extrinsic variability, including cell size
-[@fangExtrinsicBiologicalStochasticity2025]. In peripheral blood, sums
-over Poisson genes no longer track total UMI counts and differ between
-cell types, so the choice of size factor changes downstream
-comparisons. Separating $s^{\mathrm{tech}}_c$ from $s^{\mathrm{bio}}_c$
-needs external controls (spike-ins, ambient RNA, pooled RNA); the
-nascent-mRNA counts did not fit the binomial sampling model in their
-pooled-RNA experiment.
-
-## What the measurement model implies for the reference covariance {#sec-measurement-implications}
-
-Write the same identity in matrix form (a direct consequence of
-@eq-poisson-measurement and the law of total covariance; the
-derivation is ours). With $\boldsymbol{\mathcal{B}}=\operatorname{diag}(\boldsymbol{b})$,
-
-$$
-\operatorname{Cov}(\boldsymbol{x}_{\cdot c}\mid c\in j)
-=\underbrace{\operatorname{diag}\bigl(\boldsymbol{\mathcal{B}}\tilde{\boldsymbol{\mu}}_{\cdot j}\bigr)}_{\text{Poisson measurement}}
-+\boldsymbol{\mathcal{B}}\Bigl[
-\underbrace{(1+\nu)\boldsymbol{\Sigma}^{\lambda}_j}_{\text{biology}}
-+\underbrace{\nu\,\tilde{\boldsymbol{\mu}}_{\cdot j}\tilde{\boldsymbol{\mu}}_{\cdot j}^{\top}}_{\text{size factor}}
-\Bigr]\boldsymbol{\mathcal{B}}.
-$$ {#eq-count-covariance}
-
-The sample covariance of raw UMI counts, which is what a single-cell
-reference returns as $\hat{\boldsymbol{\Sigma}}_{W,j}$, mixes three
-objects. Only part of it belongs in the bulk law.
-
-1. **The Poisson diagonal is single-cell measurement noise.** It is
-   produced at single-cell depth and is not part of the tissue. A bulk
-   library has its own sampling noise, on its own depth, which a
-   diagonal bulk term would carry. Plugging raw-count
-   covariances into $\boldsymbol{S}_W$ imports the reference sampling
-   noise into the bulk covariance; subtracting $\operatorname{diag}(\bar{\boldsymbol{x}}_j)$
-   first removes it.
-2. **The technical size-factor term is not biology either.** The
-   rank-one term $\nu^{\mathrm{tech}}\tilde{\boldsymbol{\mu}}_{\cdot j}\tilde{\boldsymbol{\mu}}_{\cdot j}^{\top}$
-   induces a positive correlation between all genes. It inflates the
-   apparent network and is a protocol artefact.
-3. **The biological size factor is part of the bulk.** Cells of one
-   type differ in volume and cycle phase; a tissue sums those cells as
-   they are. The term $\nu^{\mathrm{bio}}\tilde{\boldsymbol{\mu}}_{\cdot j}\tilde{\boldsymbol{\mu}}_{\cdot j}^{\top}$
-   belongs in $\boldsymbol{\Sigma}_{W,j}$, and library-size normalisation
-   that removes it understates the within-type variance that the bulk
-   accumulates.
-
-The corresponding moment estimator, with $\hat\nu^{\mathrm{tech}}$ from
-spike-ins and $\hat\kappa=\hat\nu^{\mathrm{tech}}/(1+\hat\nu^{\mathrm{tech}})$, is
-
-$$
-\hat{\boldsymbol{\Sigma}}_{W,j}
-=\boldsymbol{V}_j-\operatorname{diag}(\bar{\boldsymbol{x}}_j)
--\hat\kappa\,
-\Bigl[\boldsymbol{V}_j-\operatorname{diag}(\bar{\boldsymbol{x}}_j)+\bar{\boldsymbol{x}}_j\bar{\boldsymbol{x}}_j^{\top}-\frac{\boldsymbol{V}_j}{C_j}\Bigr],
-$$ {#eq-denoised-within}
-
-where $\boldsymbol{V}_j$ is the unbiased sample covariance of the $C_j$
-type-$j$ cells and $\bar{\boldsymbol{x}}_j$ their mean. It estimates the
-$s^{\mathrm{tech}}$-free covariance of
-$\boldsymbol{\mathcal{B}}\boldsymbol{m}_{\cdot c}$,
-$\boldsymbol{\mathcal{B}}[(1+\nu^{\mathrm{bio}})\boldsymbol{\Sigma}^{\lambda}_j+\nu^{\mathrm{bio}}\tilde{\boldsymbol{\mu}}_{\cdot j}\tilde{\boldsymbol{\mu}}_{\cdot j}^{\top}]\boldsymbol{\mathcal{B}}$,
-obtained by solving @eq-count-covariance with
-$1+\nu=(1+\nu^{\mathrm{bio}})(1+\nu^{\mathrm{tech}})$ (our derivation).
-Given $\nu^{\mathrm{tech}}$ it is unbiased. The term $-\boldsymbol{V}_j/C_j$
-is needed because $\bar{\boldsymbol{x}}_j\bar{\boldsymbol{x}}_j^{\top}$
-overestimates the outer product of the means by
-$\operatorname{Cov}(\boldsymbol{x})/C_j$; without it the estimator is biased
-by $-\kappa\operatorname{Cov}(\boldsymbol{x})/C_j$, which a simulation with
-$C_j=10$ cells detects.
-<!-- chk: V14a, V14b, V14c, V14e -->
-The error of an estimated $\hat\nu^{\mathrm{tech}}$ is not covered by this
-statement. Plugging in the total extrinsic noise $\nu$, which a size
-factor fitted on Poisson genes estimates (@sec-extrinsic-noise), returns
-$\boldsymbol{\mathcal{B}}\boldsymbol{\Sigma}^{\lambda}_j\boldsymbol{\mathcal{B}}$:
-it removes the biological share
-$\nu^{\mathrm{bio}}\boldsymbol{\mathcal{B}}(\boldsymbol{\Sigma}^{\lambda}_j+\tilde{\boldsymbol{\mu}}_{\cdot j}\tilde{\boldsymbol{\mu}}_{\cdot j}^{\top})\boldsymbol{\mathcal{B}}$
-with the technical one.
-<!-- chk: V14d -->
-Whether this denoised covariance enters the bulk alone or with the
-bulk's own sampling term depends on the bulk depth per cell
-([raw or denoised](03-2-covariance-network-estimation.html#sec-raw-vs-denoised)).
-Estimating $\nu^{\mathrm{tech}}$ before the deconvolution is the first
-plug-in of Strategy 4
-([plug-in scales (Strategy 4)](02-1-single-cell-generative-optimisation.html#sec-strategy-plugin)).
-
-### ComBat, scVI and scANVI: what they remove {#sec-batch-methods}
-
-Three families of correction are often proposed for the same job.
-Each removes a different quantity, on a different unit.
-
-- **ComBat** corrects "both additive and multiplicative batch effects"
-  in an empirical-Bayes framework (Johnson, Li and Rabinovic 2007, as
-  summarised by Zhang 2025, p. 1): a location and a scale per gene and
-  batch, shrunk across genes.
-  [TODO-cite: Johnson, Li & Rabinovic 2007, Biostatistics 8(1):118-127, doi:10.1093/biostatistics/kxj037; Zhang, Parmigiani & Johnson 2020, ComBat-seq, NAR Genom Bioinform 2(3), doi:10.1093/nargab/lqaa078; Zhang 2025, ComBat-ref, Comput Struct Biotechnol J 27:58-64, doi:10.1016/j.csbj.2024.12.010. None is in inst/REFERENCES.bib.]{.highlight}
-  Its count version, ComBat-ref, fits
-  $\log\mu_{gij}=\alpha_g+\gamma_{gi}+\beta_{g,\mathrm{cond}(j)}+\log N_j$ for gene $g$,
-  batch $i$ and sample $j$ with a pooled negative binomial dispersion per
-  batch, keeps the batch of smallest dispersion as reference, sets
-  $\log\tilde\mu_{gij}=\log\mu_{gij}+\gamma_{g1}-\gamma_{gi}$, and maps
-  each count by matching negative binomial distribution functions, zeros
-  to zeros (Zhang 2025, p. 2). The unit is a bulk sample inside a batch;
-  the biological condition is a term of the model, and single-cell data
-  are left to future work (p. 6).
-- **scVI** draws, for cell $n$, a latent $\boldsymbol{z}_n\sim\mathcal{N}(\boldsymbol{0},\mathbf{I})$,
-  a library factor $\ell_n\sim\mathrm{LogNormal}$ whose prior is the
-  empirical mean and variance of the log library size of its batch,
-  frequencies $\boldsymbol{\rho}_n=f_w(\boldsymbol{z}_n,s_n)$ that sum to one
-  over genes, and counts $\mathrm{Poisson}(\ell_nw_{ng})$ with
-  $w_{ng}\sim\mathrm{Gamma}(\rho_{gn},\theta_g)$, plus zero inflation
-  (Lopez et al. 2018, author manuscript pp. 8--9). $\ell_n$
-  "represents nuisance variation due to differences in capture
-  efficiency and sequencing depth", and the batch $s_n$ enters the
-  decoder, so $\rho_{ng}$ is "a batch-corrected, normalized estimate of
-  the percentage of transcripts" (p. 3). Genes are independent given
-  $(\boldsymbol{z}_n,\ell_n)$ (p. 8), so gene–gene covariance passes through
-  the 10-dimensional $\boldsymbol{z}_n$ only (p. 3). No reference is used.
-  [TODO-cite: Lopez, Regier, Cole, Jordan & Yosef 2018, Nat Methods 15(12):1053-1058, doi:10.1038/s41592-018-0229-2; not in inst/REFERENCES.bib.]{.highlight}
-- **scANVI** adds a cell-type label $c_n$ with a uniform prior, a
-  within-type latent $\boldsymbol{u}_n$ and
-  $\boldsymbol{z}_n\sim\mathcal{N}(f_\mu(\boldsymbol{u}_n,c_n),f_\sigma(\boldsymbol{u}_n,c_n))$,
-  with the scVI library factor and count model unchanged (Xu et al.
-  2021, equations 1--8, p. 15). Labels of an annotated reference are
-  transferred to the cells of other datasets (pp. 2--3).
-  [TODO-cite: Xu, Lopez, Mehlman, Regier, Jordan & Yosef 2021, Mol Syst Biol 17:e9620, doi:10.15252/msb.20209620; not in inst/REFERENCES.bib.]{.highlight}
-
-Our setting differs on three points (our reading).
-
-1. **One reference specimen.** There is no second batch for $\gamma_{gi}$
-   or for the batch covariate $s_n$. With one specimen only the
-   cell-wide factor ($s_c$, or scVI's $\ell_n$) can be estimated.
-2. **The target is the bulk, at its own depth.** The question is which
-   part of the reference second moments a deeper bulk inherits, not how
-   to map one dataset onto another. @eq-denoised-within removes the
-   Poisson and technical size-factor shares from the covariance; it
-   changes no count and aligns no batch.
-3. **The biological size factor must stay.** scVI's frequencies sum to
-   one, so $\ell_n$ absorbs the whole cell-wide factor, cell size
-   included: the moment analogue is the total-$\nu$ plug-in above, which
-   drops $\nu^{\mathrm{bio}}$. Its gene–gene covariance is also of rank at
-   most the latent dimension, whereas $\boldsymbol{S}_W$ needs a full-rank
-   $\boldsymbol{\Sigma}_{W,j}$.
-
-What carries over is the empirical-Bayes pooling. $\nu^{\mathrm{tech}}$ is
-a property of the protocol, shared by genes and cell types, so per-pair
-estimates from normalised covariances can be shrunk towards one common
-value instead of taking their mode; with several specimens, ComBat's
-gene-wise location shrinkage is the model for a pooled platform ratio
-$\tilde b_g$. What does not carry over is the mapping of counts: a
-quantile map of each count, like a logarithm, is non-linear and breaks
-the additive mixture of the bulk
-([normalisation that preserves the linear mixture](02-1-single-cell-generative-optimisation.html#sec-norm-linear)).
-
-## Before single cells: measurement models for sorted population profiles {#sec-population-era}
-
-Before droplet single-cell sequencing, a reference column was a bulk
-measurement of a physically sorted population: FACS or magnetic sorting,
-then a microarray or a bulk RNA-seq library. The measurement model was
-the one of the platform, applied to a pool of many cells.
-
-- **Microarrays.** A probe intensity is a background plus a
-  probe-specific affinity times the abundance, with errors that are
-  roughly additive at low intensity and multiplicative at high intensity.
-  Analyses of differential expression worked on $\log_2$ intensities,
-  where the multiplicative error becomes additive. Deconvolution could
-  not: mixing is additive in the abundance, so the first reference-based
-  methods fitted linear models on **unlogged** intensities
-  [@abbasDeconvolutionBloodMicroarray2009; @shen-orrCellTypeSpecific2010; @lahdesmakiSilicoMicrodissectionMicroarray2005].
-  The probe affinity is a gene-wise factor of the platform. It cancels
-  within one platform and does not cancel between platforms, which is
-  the origin of the gene-wise platform ratio $\tilde{\boldsymbol{b}}$ of later methods.
-- **Bulk RNA-seq of sorted populations.** Reads are counts with a
-  library size and a gene-length factor (for full-length protocols).
-  Replicate libraries of one sorted population vary by a negative
-  binomial dispersion that mixes biological and technical variation.
-  Normalised counts on a linear scale (CPM, TPM) became the default
-  input, with the same warning against logarithms.
-- **What the reference variance meant.** With a handful of sorted
-  replicates per population, the only second-order quantity available
-  was a between-replicate variance of the population mean. That is the
-  quadratic layer $\sum_jp_j^{2}\boldsymbol{\Sigma}_{B,j}$ of the
-  [single-cell generative vignette](02-1-single-cell-generative-optimisation.html#sec-facs),
-  and the covariance of the purified-profile paradigm. A within-type,
-  cell-to-cell covariance did not exist in that design.
-
-Two biases of sorted references have no single-cell analogue: sorting
-selects cells on a few surface markers, so a "pure" population can
-contain contaminating types; and the sorting itself can change
-expression before lysis. Single-cell references remove the first by
-labelling cells after the fact, and replace the platform model by the
-Poisson measurement of @sec-poisson-measurement.
+The measurement model of UMI counts, the expression models it composes
+with, extrinsic noise and size factors, and what they imply for the
+reference covariance are in
+[3.3, measurement and expression models](03-3-measurement-expression-models.html).
+Read with that split, each method below chooses a measurement law and an
+expression law for the bulk.
 
 ## From measurement models to bulk observation laws {#sec-observation-laws}
 
@@ -1045,7 +698,7 @@ if the Gaussian convolution is misspecified (counts, protocol shift,
 omitted types); its one-column construction is a proposal, not
 implemented ([sandwich for a misspecified convolution](01-2-population-inference.html#sec-sandwich)).
 It replaces neither the boundary tests nor
-`reference_bootstrap_decovart()`, the resampling counterpart of the
+`reference_bootstrap_population()`, the resampling counterpart of the
 noisy-reference term.
 
 *Ladder and errors in variables (@sec-ladder, @sec-eiv):* rung 4, a
@@ -1409,7 +1062,7 @@ $$
 $$ {#eq-rctd-mean}
 
 so the platform effect is exactly the gene-wise ratio $\tilde b_g$ of
-@sec-poisson-measurement, and $\varepsilon_{gi}$ is the count-scale
+[3.3, Poisson measurement](03-3-measurement-expression-models.html#sec-poisson-measurement), and $\varepsilon_{gi}$ is the count-scale
 analogue of a diagonal bulk residual. Genes are independent given
 $\varepsilon$. In the language of the measurement model, the rate of
 gene $g$ is a type-weighted sum of per-type rates scaled by one
@@ -2405,7 +2058,7 @@ values at or below one RPKM (our remark).
 patient-derived single-cell prior and infers proportions and sample-level
 profiles jointly by Gibbs sampling [@chuCellTypeGeneExpression2022]. The
 multinomial is the Poisson measurement model conditioned on the library
-size (@sec-poisson-measurement), so `BayesPrism` is the count-scale member
+size ([3.3, Poisson measurement](03-3-measurement-expression-models.html#sec-poisson-measurement)), so `BayesPrism` is the count-scale member
 of this family. When the reference is updated, the non-malignant profiles
 pooled across bulks deviate from the single-cell profiles by gene-wise
 fold changes with a weak, zero-mean log-normal prior ($\sigma=2$,
@@ -2822,7 +2475,7 @@ each type.
 
 All three reference-free methods use a squared Frobenius loss, that is
 a homoscedastic Gaussian likelihood, and therefore ignore the
-mean–variance relationship of counts (@sec-poisson-measurement).
+mean–variance relationship of counts ([3.3, Poisson measurement](03-3-measurement-expression-models.html#sec-poisson-measurement)).
 
 
 {{< pagebreak >}}

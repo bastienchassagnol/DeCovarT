@@ -47,7 +47,7 @@ A length-\eqn{J} open-simplex vector.
 The convolution log-likelihood is not globally concave, so the start
 can change which basin the solver enters. Draw several independent
 Dirichlet starts (different RNG streams or
-\code{\link[=multistart_decovart]{multistart_decovart()}}) rather than a single draw when probing
+\code{\link[=multistart_population]{multistart_population()}}) rather than a single draw when probing
 multimodality.
 }
 \examples{
@@ -56,5 +56,5 @@ withr::local_seed(1)
 starting_simplex(3L, "dirichlet")
 }
 \seealso{
-\code{\link[=multistart_decovart]{multistart_decovart()}}, \code{\link[=deconvolute_ratios_deconrnaseq]{deconvolute_ratios_deconrnaseq()}}
+\code{\link[=multistart_population]{multistart_population()}}, \code{\link[=deconvolute_ratios_deconrnaseq]{deconvolute_ratios_deconrnaseq()}}
 }

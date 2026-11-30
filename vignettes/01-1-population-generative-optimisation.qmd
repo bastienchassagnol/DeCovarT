@@ -81,11 +81,11 @@ Package entry points are
 [`gradient_loglik_constrained()`](../reference/gradient_loglik_constrained.html),
 [`hessian_loglik_constrained()`](../reference/hessian_loglik_constrained.html)
 and
-[`fit_decovart()`](../reference/fit_decovart.html).
+[`fit_population()`](../reference/fit_population.html).
 
 Inference has its own vignette. The expected Fisher information, the
 ILR delta-method covariance behind
-[`vcov.decovart_fit()`](../reference/fit_decovart.html), and the Wald,
+[`vcov.decovart_fit()`](../reference/fit_population.html), and the Wald,
 profile, Firth and bootstrap intervals are in the
 [population inference vignette](01-2-population-inference.html).
 Single-cell references follow the same split:
@@ -1461,7 +1461,7 @@ finite coordinates, because each contains a logarithm. For a true
 simplex face the package does **not** send $\log 0$ through the chart: it
 fixes the inactive set, optimises ILR coordinates on the remaining
 active face
-([`restricted_mle_decovart()`](../reference/restricted_mle_decovart.html)),
+([`restricted_mle_population()`](../reference/restricted_mle_population.html)),
 and checks the KKT inequalities $\partial\ell/\partial p_{j}\le\lambda$
 of @sec-kkt for the zero coordinates
 ([`boundary_diagnostics()`](../reference/boundary_diagnostics.html);
@@ -1687,7 +1687,7 @@ iterate, and an exact zero is a lower bound of the box.
 ### `marqLevAlg` Hessian sign under `minimize = FALSE`
 
 The optional Marquardt–Levenberg solver
-(`fit_decovart(method = "Marquardt-Levenberg")`) calls
+(`fit_population(method = "Marquardt-Levenberg")`) calls
 [`marqLevAlg`](https://cran.r-project.org/package=marqLevAlg)
 [@R-marqLevAlg], which implements Marquardt–Levenberg with the
 relative-distance-to-minimum (RDM) rule of Commenges et al.
@@ -1706,7 +1706,7 @@ upstream as
 
 # Model objects and S3 accessors {#sec-s3}
 
-[`fit_decovart()`](../reference/fit_decovart.html) returns a `decovart_fit`
+[`fit_population()`](../reference/fit_population.html) returns a `decovart_fit`
 object with standard S3 methods for coefficients, fitted values, residuals,
 and (under regularity) a delta-method covariance. The chunk below mirrors
 the appendix equivariance setup:
@@ -1732,7 +1732,7 @@ y <- matrix(
   dimnames = list(genes, "s1")
 )
 
-fit <- fit_decovart(
+fit <- fit_population(
   mu,
   y,
   Sigma = Sigma,
@@ -1882,14 +1882,14 @@ information matrix we use for Wald intervals. Draw
 \(\boldsymbol{Y}^{(b)}\sim\mathcal{N}_G(\boldsymbol{\mu}\boldsymbol{p},
 \boldsymbol{\Sigma}(\boldsymbol{p}))\) at the *true* \(\boldsymbol{p}\)
 (the parametric bootstrap of
-[`bootstrap_decovart()`](../reference/bootstrap_decovart.html), used here
+[`bootstrap_population()`](../reference/bootstrap_population.html), used here
 as a diagnostic rather than as an inferential procedure):
 
 ```{r}
 #| label: consistency-fisher-mc
 set.seed(2)
 n_mc <- 40L
-info <- expected_fisher_unconstrained(p_chk, mu_chk, Sigma_chk)
+info <- expected_fisher_population(p_chk, mu_chk, Sigma_chk)
 neg_hess <- array(NA_real_, c(3L, 3L, n_mc))
 for (b in seq_len(n_mc)) {
   y_b <- MASS::mvrnorm(
@@ -1915,12 +1915,12 @@ tighter Monte Carlo.
 
 A related, weaker check compares the empirical covariance of
 parametric-bootstrap MLEs to the Cramér–Rao map
-[`vcov_ilr_delta()`](../reference/vcov_ilr_delta.html). That comparison
+[`vcov_ilr_population()`](../reference/vcov_ilr_population.html). That comparison
 is noisy at small replication (see
 [MLE properties](01-2-population-inference.html#sec-replication)
 for why one bulk column is not an asymptotic sample) and is therefore
 left to the inference vignette and to
-[`bootstrap_decovart()`](../reference/bootstrap_decovart.html).
+[`bootstrap_population()`](../reference/bootstrap_population.html).
 
 
 {{< pagebreak >}}

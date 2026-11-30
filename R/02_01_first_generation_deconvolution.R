@@ -95,3 +95,101 @@ deconvolute_ratios_deconrnaseq <- function(y, mean_signature_matrix) {
   names(estimated_p) <- colnames(mean_signature_matrix)
   repair_simplex(estimated_p)
 }
+
+#' Generalised and weighted least squares with a frozen covariance
+#'
+#' @description
+#' Minimises \eqn{(\boldsymbol y-\boldsymbol\mu\boldsymbol p)^{\top}
+#' \boldsymbol V^{-1}(\boldsymbol y-\boldsymbol\mu\boldsymbol p)} on the
+#' simplex, with a covariance \eqn{\boldsymbol V} that does not depend on
+#' \eqn{\boldsymbol p}. The problem is the constrained least squares of
+#' [deconvolute_ratios_deconrnaseq()] on the whitened system
+#' \eqn{\boldsymbol L^{-1}\boldsymbol y\approx\boldsymbol L^{-1}
+#' \boldsymbol\mu\boldsymbol p}, with \eqn{\boldsymbol V=\boldsymbol L
+#' \boldsymbol L^{\top}}. `deconvolute_ratios_gls()` uses the dense
+#' \eqn{\boldsymbol V} (whitening of correlated genes);
+#' `deconvolute_ratios_wls()` keeps its diagonal only (one weight per
+#' gene). Neither uses the derivative of the covariance in
+#' \eqn{\boldsymbol p}: the gap between these estimators and the
+#' likelihood of DeCovarT, at the same \eqn{\boldsymbol V}, isolates the
+#' information carried by \eqn{\partial\boldsymbol V/\partial p_j}.
+#'
+#' The frozen covariance is either supplied (`Sigma` a \eqn{G\times G}
+#' matrix) or built from type covariances (`Sigma` a
+#' \eqn{G\times G\times J} array) at a fixed composition `p_frozen`, under
+#' the population law \eqn{\sum_jp_j^2\boldsymbol\Sigma_j} or the
+#' single-cell law \eqn{\sum_jp_j\boldsymbol\Sigma_{W,j}}. The scale of
+#' \eqn{\boldsymbol V} does not change the estimate.
+#'
+#' @param y Bulk profile (length \eqn{G}).
+#' @param mean_signature_matrix Means \eqn{\boldsymbol\mu} (\eqn{G\times J}).
+#' @param Sigma Frozen covariance (\eqn{G\times G}) or type covariances
+#'   (\eqn{G\times G\times J}).
+#' @param p_frozen Composition at which an array `Sigma` is frozen, for
+#'   instance the barycentre or the true composition (oracle). Ignored
+#'   when `Sigma` is a matrix.
+#' @param law `"population"` or `"single_cell"`, for an array `Sigma`.
+#' @return Named composition on the simplex.
+#' @examples
+#' mu <- cbind(c(20, 22, 5), c(22, 20, 6))
+#' v <- diag(3) + 0.3
+#' y <- drop(mu %*% c(0.7, 0.3)) + c(0.4, -0.2, 0.1)
+#' deconvolute_ratios_gls(y, mu, v)
+#' deconvolute_ratios_wls(y, mu, v)
+#' @export
+#' @seealso [deconvolute_ratios_deconrnaseq()], [fisher_split()]
+deconvolute_ratios_gls <- function(
+  y,
+  mean_signature_matrix,
+  Sigma,
+  p_frozen = NULL,
+  law = c("population", "single_cell")
+) {
+  v <- .frozen_covariance(Sigma, p_frozen, match.arg(law))
+  .whitened_lsei(y, mean_signature_matrix, v)
+}
+
+#' @rdname deconvolute_ratios_gls
+#' @export
+deconvolute_ratios_wls <- function(
+  y,
+  mean_signature_matrix,
+  Sigma,
+  p_frozen = NULL,
+  law = c("population", "single_cell")
+) {
+  v <- .frozen_covariance(Sigma, p_frozen, match.arg(law))
+  .whitened_lsei(y, mean_signature_matrix, diag(diag(v), nrow(v)))
+}
+
+#' @noRd
+.frozen_covariance <- function(Sigma, p_frozen, law) {
+  if (length(dim(Sigma)) == 2L) {
+    return(.symmetrise(Sigma))
+  }
+  if (length(dim(Sigma)) != 3L || is.null(p_frozen)) {
+    stop(
+      "`Sigma` must be a G x G matrix, or a G x G x J array with `p_frozen`.",
+      call. = FALSE
+    )
+  }
+  p_frozen <- as.numeric(p_frozen)
+  if (length(p_frozen) != dim(Sigma)[[3L]]) {
+    stop("`p_frozen` needs one entry per cell type.", call. = FALSE)
+  }
+  weights <- if (identical(law, "population")) p_frozen^2 else p_frozen
+  .mixture_covariance(weights, Sigma)
+}
+
+#' @noRd
+.whitened_lsei <- function(y, mean_signature_matrix, v) {
+  root <- tryCatch(chol(v), error = function(e) NULL)
+  if (is.null(root)) {
+    stop("The frozen covariance is not positive definite.", call. = FALSE)
+  }
+  # V = R'R; whitening by R^{-T}.
+  y_w <- backsolve(root, as.numeric(y), transpose = TRUE)
+  mu_w <- backsolve(root, as.matrix(mean_signature_matrix), transpose = TRUE)
+  colnames(mu_w) <- colnames(mean_signature_matrix)
+  deconvolute_ratios_deconrnaseq(y_w, mu_w)
+}

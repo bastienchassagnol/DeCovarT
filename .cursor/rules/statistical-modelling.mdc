@@ -116,6 +116,55 @@ Do not conflate bootstrap with permutation.
   strata; one permutation is one draw.
 - Details: `data-visualisation` skill, `references/differential-expression.md`.
 
+## Power and sample size
+
+Plan before data collection; never report observed (post hoc) power.
+
+- **Effect size:** the smallest effect of interest (clinical or biological
+  relevance, prior literature), not a pilot estimate; conventions (Cohen's
+  d 0.2/0.5/0.8, f 0.10/0.25/0.40, r 0.1/0.3/0.5) only as a labelled last
+  resort.
+- **Closed form:** `pwr` (t, proportions, correlation, ANOVA, chi-squared,
+  linear model f²) and `pwrss` (more designs, including non-inferiority);
+  factorial and repeated-measures ANOVA with `Superpower`.
+- **Simulation** for GLMs, mixed models, clustered or longitudinal designs,
+  survival and interactions: simulate from the planned analysis model
+  (`simr::powerSim()` / `powerCurve()` for `lme4` fits, or a hand-written
+  loop). At least 1,000 replicates, 5,000 or more near the decision point;
+  report the Monte Carlo interval; check the type I error under the null
+  with the same code.
+- **Omics:** `RNASeqPower` (bulk RNA-seq, depth and replicates) and `PROPER`
+  (simulation-based, FDR-controlled DE); power is defined at the planned FDR.
+- **Always** report a sensitivity analysis (power or minimal detectable
+  effect across plausible sizes and variances), inflate enrolment by
+  1/(1 − dropout), treat the design effect 1 + (m − 1) ICC as a planning
+  approximation only, and compute power at the alpha implied by the
+  multiplicity strategy below.
+
+## Multiplicity
+
+State which family each test belongs to before analysis.
+
+- **Exploratory, many tests (omics, screening):** control the false
+  discovery rate, not the family-wise error rate: power matters more than
+  protection against any single false positive. Benjamini–Hochberg by
+  default; `IHW` when an independent covariate (mean expression, coverage)
+  predicts power. Report the FDR level and the number tested.
+- **Confirmatory, few ordered hypotheses (primary and key secondary
+  endpoints):** pre-specify a hierarchical (fixed-sequence or gatekeeping)
+  or graphical procedure that controls the FWER and passes alpha along the
+  hierarchy. Reference R package:
+  [`graphicalMCP`](https://cran.r-project.org/package=graphicalMCP).
+  Background:
+  - [Parker and Weir 2020, non-adjustment in multi-arm trials of distinct treatments](https://pmc.ncbi.nlm.nih.gov/articles/PMC7534018/)
+    (when separate questions need no joint adjustment)
+  - [Gatekeeping, fixed-sequence and fallback procedures](https://onbiostatistics.blogspot.com/2012/07/multiplicity-adjustments-gatekeeping.html)
+  - [Ristl et al. 2016, fallback tests for co-primary endpoints](https://doi.org/10.1002/sim.6911)
+  - [Dmitrienko, Tamhane and Bretz, chapter 5](https://web.njit.edu/~wguo/Math654_2012/DTB_Chapter5.pdf)
+  - [Dmitrienko, IBS course 2013](https://www.biometrische-gesellschaft.de/fileadmin/AG_Daten/Weiterbildung/PDFs/IBS_course_Dmitrienko_2013.pdf)
+- Do not mix the two in one family; do not switch strategy after seeing
+  results.
+
 ## Model-review checklist
 
 Estimand, design, sampling unit, link/distribution, interactions, confounding,

@@ -15,7 +15,8 @@ features before custom JS.
 Route by output type before major edits:
 
 - **Slides** (`format: revealjs`): **quarto-revealjs** (theme, layout, motion,
-  export, OJS/D3/React in decks).
+  export, OJS/D3/React in decks). Scientific talks (timing, structure, text
+  density): its `references/scientific-talks.md`.
 - **Website** (`project.type: website`): **quarto-website**.
 - **Book** (`project.type: book`): **quarto-book**.
 
@@ -59,7 +60,19 @@ flowchart TD
 `eval: true` in site config or chunk. Inspect `pre.mermaid` and the
 quarto-diagram JS before client-side fallbacks. Mermaid theme `neutral`
 (`%%{init: {'theme': 'neutral'}}%%`) unless the project sets one. Mermaid is
-for workflows; probabilistic models use `graphical-models`.
+for workflows without maths; workflows with equations and probabilistic
+models use TikZ (`scientific-figures`, `graphical-models`).
+
+- Pick the type for the content: `flowchart` (pipelines, decisions),
+  `sequenceDiagram` (exchanges between services), `timeline` or `gantt`
+  (chronology, project plans), `stateDiagram-v2`, `classDiagram`, `erDiagram`
+  (data models), `mindmap` (concept outlines).
+- Accessibility: `accTitle:` and `accDescr:` lines in types that support
+  them; otherwise an alt text or a one-line description before the block.
+- Render in the destination (Quarto output, GitHub, pkgdown): Mermaid
+  versions differ, and a local preview does not prove the target renders.
+- No measured data in Mermaid (`xychart-beta`, `pie`): data plots come from R
+  (`data-visualisation`).
 
 ## Pages that run R
 

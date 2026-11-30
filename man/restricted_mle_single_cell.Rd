@@ -22,7 +22,7 @@ restricted_mle_single_cell(
 
 \item{Sigma}{Cell-level covariances, \eqn{G\times G\times J}.}
 
-\item{fixed}{Named ratios held fixed, as in \code{\link[=restricted_mle_decovart]{restricted_mle_decovart()}}.}
+\item{fixed}{Named ratios held fixed, as in \code{\link[=restricted_mle_population]{restricted_mle_population()}}.}
 
 \item{epsilon}{Relative function and step tolerances passed to
 \code{\link[stats:nlminb]{stats::nlminb()}}.}
@@ -41,7 +41,7 @@ Profiles the two technical scales out. Without \code{fixed}, this is
 \code{\link[=deconvolute_single_cell]{deconvolute_single_cell()}}. With \code{fixed}, the free block is an ILR
 chart of the remaining face, so a coordinate can be held at zero, and
 it is fitted by Newton-Raphson on the profile log-likelihood with the
-PORT trust region of \code{\link[stats:nlminb]{stats::nlminb()}}, as \code{\link[=restricted_mle_decovart]{restricted_mle_decovart()}}.
+PORT trust region of \code{\link[stats:nlminb]{stats::nlminb()}}, as \code{\link[=restricted_mle_population]{restricted_mle_population()}}.
 
 With \code{mean_scale} and \code{variance_scale}, the scales are known and held
 at those values under both the full and the restricted fit, so the
@@ -56,25 +56,25 @@ restricted_mle_single_cell(y, mu, sigma, fixed = c(ct2 = 0.3))$loglik
 }
 \seealso{
 Other decovart_inference:
-\code{\link[=bootstrap_decovart]{bootstrap_decovart()}},
+\code{\link[=bootstrap_population]{bootstrap_population()}},
 \code{\link[=bootstrap_single_cell]{bootstrap_single_cell()}},
 \code{\link[=boundary_diagnostics]{boundary_diagnostics()}},
 \code{\link[=chi_bar_square_pvalue]{chi_bar_square_pvalue()}},
-\code{\link[=confint_decovart]{confint_decovart()}},
 \code{\link[=confint_ilr_backtransform]{confint_ilr_backtransform()}},
-\code{\link[=confint_profile_decovart]{confint_profile_decovart()}},
+\code{\link[=confint_population]{confint_population()}},
+\code{\link[=confint_profile_population]{confint_profile_population()}},
 \code{\link[=confint_profile_single_cell]{confint_profile_single_cell()}},
 \code{\link[=confint_single_cell]{confint_single_cell()}},
-\code{\link[=equivariance_check_decovart]{equivariance_check_decovart()}},
+\code{\link[=equivariance_check_population]{equivariance_check_population()}},
 \code{\link[=expected_vcov_single_cell]{expected_vcov_single_cell()}},
-\code{\link[=fit_firth_decovart]{fit_firth_decovart()}},
+\code{\link[=fit_firth_population]{fit_firth_population()}},
 \code{\link[=fit_firth_single_cell]{fit_firth_single_cell()}},
-\code{\link[=lrt_decovart]{lrt_decovart()}},
+\code{\link[=lrt_population]{lrt_population()}},
 \code{\link[=lrt_single_cell]{lrt_single_cell()}},
-\code{\link[=multistart_decovart]{multistart_decovart()}},
-\code{\link[=reference_bootstrap_decovart]{reference_bootstrap_decovart()}},
+\code{\link[=multistart_population]{multistart_population()}},
+\code{\link[=reference_bootstrap_population]{reference_bootstrap_population()}},
 \code{\link[=reference_bootstrap_single_cell]{reference_bootstrap_single_cell()}},
-\code{\link[=restricted_mle_decovart]{restricted_mle_decovart()}}
+\code{\link[=restricted_mle_population]{restricted_mle_population()}}
 }
 \concept{decovart_inference}
 \keyword{internal}

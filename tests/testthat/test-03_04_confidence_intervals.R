@@ -6,7 +6,7 @@ test_that("two cell types map the Wald endpoints of rho", {
   sigma <- array(c(diag(3), diag(3)), dim = c(3, 3, 2))
   y <- drop(mu %*% c(0.6, 0.4))
 
-  fit <- confint_decovart(y, mu, sigma)
+  fit <- confint_population(y, mu, sigma)
   expect_identical(fit$method, "ilr")
   expect_identical(fit$mapping, "endpoint")
   expect_true(all(fit$interval > 0))
@@ -52,7 +52,7 @@ test_that("three cell types use the Monte Carlo ILR map", {
   } else {
     NULL
   }
-  fit <- confint_decovart(
+  fit <- confint_population(
     y,
     setup$signature,
     setup$Sigma,
@@ -76,15 +76,15 @@ test_that("Firth raises the penalised population objective", {
   colnames(mu) <- c("ct1", "ct2")
   sigma <- array(c(diag(3), diag(3)), dim = c(3, 3, 2))
   y <- as.matrix(drop(mu %*% c(0.6, 0.4)))
-  start <- restricted_mle_decovart(y, mu, sigma)$coefficients
+  start <- restricted_mle_population(y, mu, sigma)$coefficients
   start <- repair_simplex(start, open = TRUE, nms = colnames(mu))
   base <- .pooled_population_loglik(start, y, mu, sigma) +
     .jeffreys_penalty_population(isometric_log_ratio(start), mu, sigma)
-  fit <- fit_firth_decovart(y, mu, sigma, itmax = 40L)
+  fit <- fit_firth_population(y, mu, sigma, itmax = 40L)
   expect_gte(fit$penalised_loglik + 1e-4, base)
   expect_equal(sum(fit$coefficients), 1)
   expect_true(all(fit$coefficients > 0))
-  wald <- confint_decovart(y, mu, sigma, method = "firth", itmax = 40L)
+  wald <- confint_population(y, mu, sigma, method = "firth", itmax = 40L)
   expect_identical(wald$method, "firth")
   expect_identical(dim(wald$interval_ilr), c(2L, 2L))
 })
@@ -102,7 +102,7 @@ test_that("the reference dispatcher resamples cells when donors are absent", {
   )
   names(refs) <- colnames(mu)
   y <- drop(mu %*% c(0.6, 0.4))
-  fit <- confint_decovart(
+  fit <- confint_population(
     y,
     method = "reference",
     reference_profiles = refs,
@@ -114,7 +114,7 @@ test_that("the reference dispatcher resamples cells when donors are absent", {
   expect_identical(dim(fit$interval), c(2L, 2L))
 
   donor_ids <- lapply(refs, function(x) rep(c("a", "b"), length.out = ncol(x)))
-  donors <- confint_decovart(
+  donors <- confint_population(
     y,
     method = "reference",
     reference_profiles = refs,
@@ -279,7 +279,7 @@ test_that("the pooled restricted fit reaches the maximum, not a vertex", {
   # Regression: BFGS from the barycentre took one step to a vertex, where
   # the likelihood is flat, and stopped there.
   setup <- .pooled_population_setup()
-  fit <- restricted_mle_decovart(setup$y, setup$mu, setup$sigma)
+  fit <- restricted_mle_population(setup$y, setup$mu, setup$sigma)
   pooled <- function(a) {
     .pooled_population_loglik(c(a, 1 - a), setup$y, setup$mu, setup$sigma)
   }
@@ -291,12 +291,12 @@ test_that("the pooled restricted fit reaches the maximum, not a vertex", {
 
 test_that("profile endpoints sit where the deviance meets the cut-off", {
   setup <- .pooled_population_setup()
-  interval <- confint_profile_decovart(setup$y, setup$mu, setup$sigma)
-  full <- restricted_mle_decovart(setup$y, setup$mu, setup$sigma)
+  interval <- confint_profile_population(setup$y, setup$mu, setup$sigma)
+  full <- restricted_mle_population(setup$y, setup$mu, setup$sigma)
   cutoff <- stats::qchisq(0.95, df = 1L)
   for (bound in c("lower", "upper")) {
     value <- interval["celltype_1", bound]
-    restricted <- restricted_mle_decovart(
+    restricted <- restricted_mle_population(
       setup$y,
       setup$mu,
       setup$sigma,

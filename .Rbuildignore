@@ -42,22 +42,26 @@
 ^vignettes/02-2-single-cell-inference\.qmd$
 ^vignettes/03-1-feature-selection\.qmd$
 ^vignettes/03-2-covariance-network-estimation\.qmd$
-^vignettes/03-3-precision-networks\.qmd$
+^vignettes/03-3-measurement-expression-models\.qmd$
 ^vignettes/04-1-synthetic-scenarios\.qmd$
 ^vignettes/04-2-distances-overlap-metrics\.qmd$
+^vignettes/04-3-covariance-structures\.qmd$
+^vignettes/04-4-network-overlap\.qmd$
 ^vignettes/05-1-review-distribution-aware\.qmd$
 ^vignettes/05-2-bayesian-wiener\.qmd$
 ^vignettes/05-3-extensions-roadmap\.qmd$
 ^vignettes/05-4-mixture-experiments\.qmd$
 ^vignettes/R2-covariance-driven\.qmd$
 ^vignettes/R3-bivariate-single-cell\.qmd$
-^vignettes/R4-single-cell-hierarchical\.qmd$
+^vignettes/R2-matched-core\.qmd$
 ^vignettes/S1-identifiability\.qmd$
 ^vignettes/S2-covariance-inversion\.qmd$
 ^vignettes/S3-scaling\.qmd$
 ^vignettes/S4-covariance-modeling\.qmd$
 ^vignettes/S5-misspecification\.qmd$
 ^vignettes/S6-feature-screening-scenario\.qmd$
+^vignettes/S7-single-cell-network-driven\.qmd$
+^vignettes/S9-hierarchical-bridge-scenario\.qmd$
 # Quarto extensions used only by pkgdown-only articles.
 # sun123zxy/callouty-theorem is kept: pkgdown articles load that filter.
 # notation.qmd is the shared symbol article (pkgdown only).
@@ -175,3 +179,11 @@
 ^\.codegraph
 ^codegraph\.json$
 ^\.aspell$
+^inst/python/__pycache__$
+^inst/python/\.venv$
+^\.codegraph$
+^hdr_chiquet\.pdf$
+^machine_elarnign_book\.pdf$
+^pachater\.pdf$
+^redesing_expanded_scenario\.md$
+^temp_.*\.md$

@@ -265,8 +265,8 @@ Every method is scored on the same simulated bulks.
   and DECALS rely on asymptotics in the number of genes, and DECALS'
   point estimate is `lsei`. BayesPrism, SCDC and DeMixSC need count data
   or many genes. RNA-Sieve and ReDeconv estimate or read the reference
-  from a cell panel; they are compared in
-  [§2.5](R4-single-cell-hierarchical.html), where the reference is part
+  from a cell panel; they are compared in the
+  [matched core](R2-matched-core.html), where the reference is part
   of the problem. None of these runs here, as in §2.2.
 
 ## Interval constructions {#sec-scb-intervals}
@@ -520,7 +520,7 @@ L-BFGS-B 2 ms, Newton–Raphson 3 ms, Marquardt–Levenberg 4 ms, Firth
   0.89 [0.88, 0.90] moderately unbalanced. The Wald interval covers 0.76
   and 0.60 at the same two scenarios.
 
-### Boundary test of an absent cell type
+### Boundary test of an absent cell type {#sec-scb-boundary-results}
 
 ![Boundary likelihood-ratio test of $p_2=0$ at 5%. Top: rejection rate on the bulks of the main run, one small dot per scenario, large point and bar: pooled rate with its Wilson 95% interval. Bottom: rejection rate on the eight null scenarios $\boldsymbol p^\star=(1,0)$, chi-bar-square limit (purple) and Monte Carlo test with $B=4999$ (green).](figures/fig05/performance_visualisations__boundary_lrt__boundary_lrt.svg){#fig-scb-boundary fig-alt="Top panel: rejection rates by composition and centroid gap. Large gap: 1.00 balanced, about 0.98 moderately unbalanced, about 0.10 highly unbalanced. Small gap: about 0.49 balanced with scenarios spread from 0.28 to 0.94, about 0.14 moderately unbalanced, about 0.05 highly unbalanced. Bottom panel: size per null scenario between 0.04 and 0.07 with both calibrations; the chi-bar-square rate is 0.068 at small gap, correlations (-0.8, 0.8), where the Monte Carlo rate is 0.052."}
 
@@ -667,8 +667,10 @@ scalar MLE.
   grow with the bulk size. It holds the component laws of §2.2 fixed; it
   is not a model of cells.
 - Every fit reads the true moments and the true scales. The cost of an
-  unknown cell count, of a platform scale and of an estimated reference
-  is studied in [§2.5](R4-single-cell-hierarchical.html).
+  unknown cell count and of a platform scale is a perspective of
+  [Appendix S7](S7-single-cell-network-driven.html#sec-s7-stress); the
+  cost of an estimated reference is the subject of the reference
+  estimation experiment (§2.6, in preparation).
 - Each estimate uses one bulk of two genes. The Wald and
   likelihood-ratio intervals are then one-observation approximations,
   whose calibration is what the coverage measures.
@@ -680,6 +682,6 @@ scalar MLE.
   [generative model and optimisation](02-1-single-cell-generative-optimisation.html)
 - Single-cell intervals and tests:
   [inference](02-2-single-cell-inference.html)
-- Two lineages, many genes: [§2.5](R4-single-cell-hierarchical.html)
+- Twenty genes, three types, both laws: [matched core](R2-matched-core.html)
 
 ## References

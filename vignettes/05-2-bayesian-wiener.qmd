@@ -39,7 +39,7 @@ filter), an EM algorithm for the same maximum-likelihood estimate, and
 a Bayesian version with a prior on the proportions. The Bayesian
 methods already published for this task are reviewed in the
 [distribution-aware deconvolution review](05-1-review-distribution-aware.html#sec-bayesian).
-Nothing here is implemented in `fit_decovart()`.
+Nothing here is implemented in `fit_population()`.
 :::
 
 # Generative model with latent profiles {#sec-bw-model}

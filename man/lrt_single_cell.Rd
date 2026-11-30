@@ -26,7 +26,7 @@ lrt_single_cell(
 
 \item{null_value}{Named hypothesised ratios.}
 
-\item{n_boundary, boundary_tol}{As in \code{\link[=lrt_decovart]{lrt_decovart()}}.}
+\item{n_boundary, boundary_tol}{As in \code{\link[=lrt_population]{lrt_population()}}.}
 
 \item{epsilon}{Relative function and step tolerances passed to
 \code{\link[stats:nlminb]{stats::nlminb()}}.}
@@ -37,7 +37,7 @@ lrt_single_cell(
 hypotheses (see \code{\link[=restricted_mle_single_cell]{restricted_mle_single_cell()}}).}
 }
 \value{
-A one-row data frame, as for \code{\link[=lrt_decovart]{lrt_decovart()}}.
+A one-row data frame, as for \code{\link[=lrt_population]{lrt_population()}}.
 }
 \description{
 Compares the profiled maximum with the maximum on \code{fixed}
@@ -55,27 +55,27 @@ y <- 20 * drop(mu \%*\% c(1, 0)) + c(0.2, -0.1, 0.05, 0.05)
 lrt_single_cell(y, mu, sigma, null_value = c(ct2 = 0))
 }
 \seealso{
-\code{\link[=confint_profile_single_cell]{confint_profile_single_cell()}}, \code{\link[=lrt_decovart]{lrt_decovart()}}
+\code{\link[=confint_profile_single_cell]{confint_profile_single_cell()}}, \code{\link[=lrt_population]{lrt_population()}}
 
 Other decovart_inference:
-\code{\link[=bootstrap_decovart]{bootstrap_decovart()}},
+\code{\link[=bootstrap_population]{bootstrap_population()}},
 \code{\link[=bootstrap_single_cell]{bootstrap_single_cell()}},
 \code{\link[=boundary_diagnostics]{boundary_diagnostics()}},
 \code{\link[=chi_bar_square_pvalue]{chi_bar_square_pvalue()}},
-\code{\link[=confint_decovart]{confint_decovart()}},
 \code{\link[=confint_ilr_backtransform]{confint_ilr_backtransform()}},
-\code{\link[=confint_profile_decovart]{confint_profile_decovart()}},
+\code{\link[=confint_population]{confint_population()}},
+\code{\link[=confint_profile_population]{confint_profile_population()}},
 \code{\link[=confint_profile_single_cell]{confint_profile_single_cell()}},
 \code{\link[=confint_single_cell]{confint_single_cell()}},
-\code{\link[=equivariance_check_decovart]{equivariance_check_decovart()}},
+\code{\link[=equivariance_check_population]{equivariance_check_population()}},
 \code{\link[=expected_vcov_single_cell]{expected_vcov_single_cell()}},
-\code{\link[=fit_firth_decovart]{fit_firth_decovart()}},
+\code{\link[=fit_firth_population]{fit_firth_population()}},
 \code{\link[=fit_firth_single_cell]{fit_firth_single_cell()}},
-\code{\link[=lrt_decovart]{lrt_decovart()}},
-\code{\link[=multistart_decovart]{multistart_decovart()}},
-\code{\link[=reference_bootstrap_decovart]{reference_bootstrap_decovart()}},
+\code{\link[=lrt_population]{lrt_population()}},
+\code{\link[=multistart_population]{multistart_population()}},
+\code{\link[=reference_bootstrap_population]{reference_bootstrap_population()}},
 \code{\link[=reference_bootstrap_single_cell]{reference_bootstrap_single_cell()}},
-\code{\link[=restricted_mle_decovart]{restricted_mle_decovart()}},
+\code{\link[=restricted_mle_population]{restricted_mle_population()}},
 \code{\link[=restricted_mle_single_cell]{restricted_mle_single_cell()}}
 }
 \concept{decovart_inference}

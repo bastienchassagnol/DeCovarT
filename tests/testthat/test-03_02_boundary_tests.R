@@ -1,16 +1,16 @@
 # Boundary tests: restricted MLE on simplex faces, chi-bar-square
 # calibration, likelihood-ratio tests and boundary diagnostics.
 #
-#' @srrstats {RE4.3} Interior and boundary LRTs (`lrt_decovart()`) are
+#' @srrstats {RE4.3} Interior and boundary LRTs (`lrt_population()`) are
 #'   exercised below.
 #' @srrstats {G5.8} Zero-proportion (active-face) nulls use the
 #'   chi-bar-square mixture rather than a Wald / Wilks \(\chi^2_1\).
 
-test_that("restricted_mle_decovart honours the fixed coordinates", {
+test_that("restricted_mle_population honours the fixed coordinates", {
   setup <- .inference_setup()
   y <- drop(setup$signature %*% c(0.5, 0.5, 0))
 
-  restricted <- restricted_mle_decovart(
+  restricted <- restricted_mle_population(
     y,
     setup$signature,
     setup$Sigma,
@@ -50,7 +50,7 @@ test_that("chi_bar_square_pvalue matches the closed-form mixtures", {
   expect_error(chi_bar_square_pvalue(1, 1L, weights = 1), "length")
 })
 
-test_that("lrt_decovart separates a true from a false boundary null", {
+test_that("lrt_population separates a true from a false boundary null", {
   setup <- .inference_setup()
   replicates <- withr::with_seed(
     11L,
@@ -62,7 +62,7 @@ test_that("lrt_decovart separates a true from a false boundary null", {
     )$Y
   )
 
-  true_null <- lrt_decovart(
+  true_null <- lrt_population(
     y = replicates,
     mean_signature_matrix = setup$signature,
     Sigma = setup$Sigma,
@@ -73,7 +73,7 @@ test_that("lrt_decovart separates a true from a false boundary null", {
   expect_gte(true_null$statistic, 0)
   expect_gt(true_null$p_value, 0.05)
 
-  false_null <- lrt_decovart(
+  false_null <- lrt_population(
     y = replicates,
     mean_signature_matrix = setup$signature,
     Sigma = setup$Sigma,

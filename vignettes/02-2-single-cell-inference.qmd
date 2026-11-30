@@ -52,7 +52,10 @@ reuses, is the
    [`confint_single_cell()`](../reference/confint_single_cell.html), and
    @sec-sc-reml the calibration for few genes.
 5. @sec-sc-nuisance gives the intervals for the scales,
-   @sec-sc-tests the likelihood-ratio tests and the boundary, and
+   @sec-sc-tests the likelihood-ratio tests and the boundary, with
+   several absent types and the calibration by simulation,
+   @sec-sc-estimated-reference the effect of an estimated, regularised
+   reference covariance, and
    @sec-sc-groups the comparison of two groups of bulk samples: an
    omnibus test, then one two-sided contrast per type.
 6. @sec-sc-limits says what none of these intervals covers, and
@@ -395,6 +398,126 @@ zero. There the ILR coordinates, the Wald covariances and the Wald and
 ILR intervals are undefined (`NA`); the profile interval and the
 boundary test are the procedures that remain valid.
 
+## Several absent types {#sec-sc-tests-several}
+
+A null with $k\ge2$ absent types, $p_j=0$ for $j\in\mathcal A$, puts the
+truth on a face of codimension $k$. The local parameter space is then a
+cone, the nonnegative orthant of the $k$ free directions, and the limit of
+the likelihood-ratio statistic is a chi-bar-square mixture
+$\sum_{u=0}^{k}w_u\chi^2_u$ [@selfAsymptoticPropertiesMaximum1987]. The
+weights are the probabilities that the projection of a Gaussian vector
+onto the cone has $u$ positive components, the Gaussian having the inverse
+of the active block of the (efficient) information as covariance. They
+equal the binomial weights $\binom ku2^{-k}$ of
+[the population vignette](01-2-population-inference.html#sec-boundary) only
+when that block is diagonal, that is when the absent types carry
+independent signal. Two absent types with correlated mean profiles, the
+usual case for sibling cell types, do not. The weights can be computed by
+Monte Carlo, drawing the Gaussian, projecting it on the cone by a
+nonnegative least-squares fit in the information metric and counting the
+positive components, and passed to
+[`chi_bar_square_pvalue()`](../reference/chi_bar_square_pvalue.html) as
+`weights`. With estimated scales the active block is the Schur complement
+of @eq-sc-schur restricted to $\mathcal A$.
+
+## Calibration by simulation under the null {#sec-sc-tests-simulation}
+
+The chi-bar-square law is a limit in the number of cells of every
+present type (@sec-sc-small-dispersion), with weights that depend on the
+information at the unknown truth. With one bulk and few genes, the
+primary calibration is a parametric bootstrap under the null boundary:
+
+1. fit the restricted model, with $p_j=0$ for $j\in\mathcal A$;
+2. draw $B$ bulks from that fit, with the reference moments fixed;
+3. refit both the full and the restricted model on each draw and record
+   the statistic $T_b$;
+4. report $(1+\#\{T_b\ge T\})/(B+1)$ [@northNoteCalculationEmpirical2002].
+
+When the scales are known and the null fixes every free coordinate (for
+instance $J=2$ and $p_2=0$), the null law has no nuisance parameter and
+the test is exact up to its Monte Carlo error. Otherwise the restricted
+fit supplies the nuisance values, and the test is asymptotically valid
+because it simulates under a law that satisfies the null; resampling the
+unrestricted estimate instead is not consistent at the boundary
+[@andrewsInconsistencyBootstrapWhen2000]. The full fit inside each
+replicate must start in the interior of the simplex: a solver started on
+the null face can stop there, return $T_b=0$ and make the test
+conservative. In the bivariate single-cell benchmark, a start at the
+vertex chosen by non-negative least squares produced exactly that on 5% of
+the null bulks ([R3](R3-bivariate-single-cell.html#sec-scb-boundary-results)).
+
+
+{{< pagebreak >}}
+
+# An estimated, regularised reference covariance {#sec-sc-estimated-reference}
+
+Every interval above treats the reference moments as known. In practice
+$\boldsymbol\Sigma_{W,j}$ is estimated from the $C_j$ reference cells of
+type $j$, and with $C_j$ close to or below $G$ the sample covariance is
+singular; the plug-in is a regularised estimate
+([3.2](03-2-covariance-network-estimation.html#sec-cov-estimators)). Three
+consequences follow.
+
+**The fitted law is the wrong one, by a known amount.** With
+$\hat{\boldsymbol\Sigma}_{W,j}=(1-\lambda)\boldsymbol V_j+\lambda\boldsymbol T_j$,
+shrinkage towards a target $\boldsymbol T_j$ (the diagonal of $\boldsymbol V_j$,
+or $\bar v\mathbf I$), the plug-in mixture
+$\hat{\boldsymbol S}_W(\boldsymbol p)=\sum_jp_j\hat{\boldsymbol\Sigma}_{W,j}$ is
+biased towards the target. The maximum-likelihood estimate under a wrong
+covariance converges to the composition that minimises the
+Kullback–Leibler divergence to the true law, not to the truth, and the
+observed information no longer equals the variance of the score: a
+sandwich, or a bootstrap, is needed for honest intervals.
+
+**Shrinkage attenuates the covariance information.** With a diagonal
+target and one $\lambda$ for every type, the off-diagonal entries of the
+differences $\hat{\boldsymbol\Sigma}_{W,j}-\hat{\boldsymbol\Sigma}_{W,k}$ are
+$(1-\lambda)$ times those of $\boldsymbol V_j-\boldsymbol V_k$, while the
+diagonal entries are unchanged
+(<!-- chk: V52e -->ledger V52e). The derivative
+$\partial\boldsymbol S_W/\partial\boldsymbol p$ along a contrast is built from
+those differences, so the off-diagonal (correlation) part of the
+covariance information is attenuated, and the fit leans more on the
+means and the gene variances. A diagonal target also rotates the
+eigenvectors of $\boldsymbol V_j$, because the two matrices need not commute;
+an isotropic target $\bar v\mathbf I$ keeps them.
+
+**The plug-in interval misses the reference error.** The variance of
+$\hat{\boldsymbol p}$ has a second term, from the sampling error of the
+reference moments, that no interval of @sec-sc-intervals contains. With
+$\boldsymbol\vartheta$ the reference moments and
+$\mathbf C=\mathbb E[-\partial^2\ell/\partial\boldsymbol\rho\,\partial\boldsymbol\vartheta^{\top}]$,
+the first-order two-step variance is
+$\mathbf I^{-1}+\mathbf I^{-1}\mathbf C\operatorname{Var}(\hat{\boldsymbol\vartheta})\mathbf C^{\top}\mathbf I^{-1}$.
+[TODO-cite: Murphy & Topel 1985, J. Bus. Econ. Stat. 3(4):370–379, doi:10.1080/07350015.1985.10509471, for two-step estimators; not in inst/REFERENCES.bib.]{.highlight}
+The second term shrinks as $1/C_j$, so it matters for rare types and for
+$C_j$ of the order of $G$. The reference bootstrap
+(`reference_bootstrap_single_cell()`, @sec-sc-intervals) estimates it by
+re-estimating $\boldsymbol\vartheta$, shrinkage level included, on resampled
+reference cells. The penalty $\lambda$ is chosen on the reference cells
+alone, by held-out Gaussian log-score; choosing it on the bulks under
+study, or on their true compositions in a simulation, would leak the
+answer into the plug-in.
+
+The reference-estimation experiment ([§2.5](R4-reference-estimation.html))
+measures these effects on known covariances: the error of each estimator
+against $C_j$ and $G$, and what it costs the composition.
+
+## Parametric bootstrap at fixed parameters {#sec-sc-fixed-parameter-bootstrap}
+
+A parametric bootstrap that redraws bulks from the fitted law, with the
+reference moments fixed, measures the **sampling** uncertainty of
+$\hat{\boldsymbol p}$ for that composition and that reference. It does not
+measure **design heterogeneity**: the spread of performance across
+covariance structures or across references, which is a property of a
+simulation design, not of one bulk. A simulation keeps the two apart. It
+draws many bulks at exactly the same $\boldsymbol p$ and the same covariances
+(conditional bias, root mean square error and coverage), and only then
+averages the conditional summaries across covariance realisations. Methods
+that model several bulks jointly, such as MEAD or RNA-Sieve, estimate a
+cross-sample variance from the cohort; with bulks drawn at one fixed
+composition, that cohort variance is the sampling variance, and their
+intervals are scored against it.
 
 {{< pagebreak >}}
 

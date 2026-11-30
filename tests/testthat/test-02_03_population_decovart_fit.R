@@ -12,9 +12,9 @@
 #' @srrstats {RE7.3} S3 accessors `coef`, `fitted`, `residuals`, `vcov`,
 #'   `nobs`, `print`, `summary`, `plot` are exercised.
 
-test_that("fit_decovart S3 accessors match the convolution (RE4, RE6)", {
+test_that("fit_population S3 accessors match the convolution (RE4, RE6)", {
   toy <- .toy_deconvolution()
-  fit <- suppressWarnings(fit_decovart(
+  fit <- suppressWarnings(fit_population(
     signature_matrix = toy$signature_matrix,
     bulk_expression = toy$bulk_expression,
     true_ratios = toy$true_ratios,
@@ -99,14 +99,14 @@ test_that("gene-wise affine maps leave the MLE unchanged (RE2.3)", {
   ))
   expect_equal(as.numeric(p_raw), as.numeric(p_star), tolerance = 1e-4)
 
-  fit_z <- suppressWarnings(fit_decovart(
+  fit_z <- suppressWarnings(fit_population(
     mu,
     y,
     Sigma = Sigma,
     itmax = 80,
     standardise = TRUE
   ))
-  fit_raw <- suppressWarnings(fit_decovart(
+  fit_raw <- suppressWarnings(fit_population(
     mu,
     y,
     Sigma = Sigma,
@@ -129,7 +129,7 @@ test_that("log2 mixing is rejected; collinear signatures warn (RE2.2, RE2.4)", {
   y <- matrix(drop(mu %*% c(0.5, 0.5)), ncol = 1, dimnames = list(genes, "s1"))
 
   expect_error(
-    fit_decovart(mu, y, Sigma = Sigma, scaled = TRUE, itmax = 5),
+    fit_population(mu, y, Sigma = Sigma, scaled = TRUE, itmax = 5),
     "log2"
   )
 
@@ -139,7 +139,7 @@ test_that("log2 mixing is rejected; collinear signatures warn (RE2.2, RE2.4)", {
   warn_dup$messages <- character()
   withCallingHandlers(
     try(
-      fit_decovart(mu_dup, y, Sigma = Sigma, itmax = 10),
+      fit_population(mu_dup, y, Sigma = Sigma, itmax = 10),
       silent = TRUE
     ),
     warning = function(w) {
@@ -167,7 +167,7 @@ test_that("log2 mixing is rejected; collinear signatures warn (RE2.2, RE2.4)", {
   warn_parent$messages <- character()
   withCallingHandlers(
     try(
-      fit_decovart(mu3, y3, Sigma = Sigma3, itmax = 10),
+      fit_population(mu3, y3, Sigma = Sigma3, itmax = 10),
       silent = TRUE
     ),
     warning = function(w) {
@@ -192,7 +192,7 @@ test_that("Marquardt-Levenberg is stable under small bulk noise (RE5.9)", {
   p_true <- c(0.6, 0.4)
   y0 <- matrix(drop(mu %*% p_true), ncol = 1, dimnames = list(genes, "s1"))
 
-  fit_clean <- suppressWarnings(fit_decovart(
+  fit_clean <- suppressWarnings(fit_population(
     mu,
     y0,
     Sigma = Sigma,
@@ -201,7 +201,7 @@ test_that("Marquardt-Levenberg is stable under small bulk noise (RE5.9)", {
   ))
   withr::local_seed(2)
   y_pert <- y0 + rnorm(3, sd = 0.05)
-  fit_pert <- suppressWarnings(fit_decovart(
+  fit_pert <- suppressWarnings(fit_population(
     mu,
     y_pert,
     Sigma = Sigma,
@@ -221,13 +221,13 @@ test_that("Marquardt-Levenberg is stable under small bulk noise (RE5.9)", {
   Sigma_global <- Sigma
   Sigma_global[,, 1] <- sigma_bar
   Sigma_global[,, 2] <- sigma_bar
-  p_diag <- drop(coef(suppressWarnings(fit_decovart(
+  p_diag <- drop(coef(suppressWarnings(fit_population(
     mu,
     y_pert,
     Sigma = Sigma_diag,
     itmax = 80
   ))))
-  p_global <- drop(coef(suppressWarnings(fit_decovart(
+  p_global <- drop(coef(suppressWarnings(fit_population(
     mu,
     y_pert,
     Sigma = Sigma_global,
@@ -385,7 +385,7 @@ test_that("L-BFGS-B and Newton-Raphson return models without repair_simplex", {
   y <- drop(mu %*% c(0.55, 0.45))
 
   for (method in c("L-BFGS-B", "Newton-Raphson")) {
-    fit <- suppressWarnings(fit_decovart(
+    fit <- suppressWarnings(fit_population(
       mu,
       matrix(y, ncol = 1, dimnames = list(genes, "s1")),
       Sigma = Sigma,
@@ -399,7 +399,7 @@ test_that("L-BFGS-B and Newton-Raphson return models without repair_simplex", {
 })
 
 
-test_that("fit_decovart stores boundary diagnostics and multi-start spread", {
+test_that("fit_population stores boundary diagnostics and multi-start spread", {
   setup <- .inference_setup()
   replicates <- withr::with_seed(
     7L,
@@ -413,7 +413,7 @@ test_that("fit_decovart stores boundary diagnostics and multi-start spread", {
 
   fit <- withr::with_seed(
     2L,
-    fit_decovart(
+    fit_population(
       signature_matrix = setup$signature,
       bulk_expression = replicates,
       Sigma = setup$Sigma,

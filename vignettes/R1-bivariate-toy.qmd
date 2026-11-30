@@ -352,7 +352,7 @@ The interval constructions are those of
 method on $\boldsymbol p$), `ilr` (Wald in ILR coordinates mapped back),
 `profile` (likelihood-ratio inversion) and `oracle` ($\hat p_j$ plus or
 minus the Wald half-width at $\boldsymbol p^{\star}$). The parametric
-bootstrap (`bootstrap_decovart()`) is not run here: the moments of a
+bootstrap (`bootstrap_population()`) is not run here: the moments of a
 scenario are fixed, so coverage is measured over its $N$ bulks, and
 $N\times B$ refits per solver dominated the run time.
 Performance is summarised with the ADEMP framework

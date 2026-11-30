@@ -62,3 +62,7 @@ documentation (vignettes, README, pkgdown articles), **invoke the `deslop`
 skill** after substantive drafting or editing, rather than paraphrasing its
 rules. Structure and venue limits stay here; phrase-level cleanup comes from
 deslop. Leave maths, `\cite{}`, `\ref{}` and tables untouched unless asked.
+
+Automated drafts of `.tex` articles come from the `paper-orchestra` skill
+(Claude Code backend, project figures only); treat them as a first draft:
+verify every citation and number, run the self-review above, then `deslop`.

@@ -1,3 +1,80 @@
+# DeCovarT 3.0.0
+
+## Breaking changes
+
+* Population-level functions are renamed with a `_population` suffix, with
+  no alias, so that a population function cannot be mistaken for its
+  single-cell counterpart: `fit_decovart()` -> `fit_population()`,
+  `confint_decovart()` -> `confint_population()`,
+  `confint_profile_decovart()` -> `confint_profile_population()`,
+  `fit_firth_decovart()` -> `fit_firth_population()`,
+  `restricted_mle_decovart()` -> `restricted_mle_population()`,
+  `lrt_decovart()` -> `lrt_population()`,
+  `bootstrap_decovart()` -> `bootstrap_population()`,
+  `reference_bootstrap_decovart()` -> `reference_bootstrap_population()`,
+  `multistart_decovart()` -> `multistart_population()`,
+  `equivariance_check_decovart()` -> `equivariance_check_population()`,
+  `expected_fisher_unconstrained()` -> `expected_fisher_population()`,
+  `vcov_ilr_delta()` -> `vcov_ilr_population()`.
+* `simulate_bulk_from_cells()` no longer draws the cell counts from a
+  multinomial law: they are set to `n * p` by the largest-remainder rule
+  (`fixed_cell_counts()`), so repeated bulks vary through the expression of
+  the cells only, and `p_realised` equals `p` up to rounding.
+* `describe_simulation_scenario()` computes `f_cov` on the tangent space of
+  the simplex, and gains `law = c("population", "single_cell")` and
+  `n_cells`.
+* `run_simulation_benchmark()` describes each scenario under the law of
+  its `likelihood`: with `single_cell_likelihood()`, the descriptors
+  (`f_cov` and the Fisher terms) use the single-cell law and the
+  scenario's `n_cells`.
+
+## Fisher information under the two laws
+
+* `fisher_split()` returns the mean and covariance parts of the expected
+  information under the population or the single-cell law, their
+  projection on the simplex, the covariance share `f_cov`, a directional
+  split, and the efficient information when the scales are estimated.
+* `expected_fisher_single_cell()` is the single-cell counterpart of
+  `expected_fisher_population()`.
+
+## Covariance structures and estimation
+
+* New generators: `generate_gpcm_covariances()` (volume, shape and
+  orientation families), `generate_block_covariance()` (gene modules),
+  `generate_factor_covariances()` (size direction, low-rank subspace and
+  isotropic residual), `rotate_subspace()` and `principal_angles()`.
+* `perturb_covariances_fcov()` and `fcov_modes()` build covariances that
+  reach a target covariance share of the information at fixed mean
+  information.
+* New estimators: `estimate_covariance_shrinkage()` (diagonal or isotropic
+  target, penalty chosen by held-out Gaussian log-score on a grid) and
+  `estimate_covariance_factor()` (Gaussian factor analysis by EM), with
+  `heldout_gaussian_logscore()` and `covariance_error()`.
+
+## Baselines and competitors
+
+* `deconvolute_ratios_gls()` and `deconvolute_ratios_wls()`: least squares on
+  the simplex with a covariance frozen at a given composition.
+* Wrappers of published methods, moved from the analysis scripts into the
+  package: `deconvolute_decals()`, `deconvolute_dwls()`,
+  `deconvolute_demixsc()`, `deconvolute_scdc()`, `deconvolute_music()`,
+  `deconvolute_bayesprism()`, `deconvolute_mead()`, `deconvolute_rnasieve()`,
+  `deconvolute_redeconv()` and `run_competitor_batch()`. Third-party
+  packages are in Suggests; the Python runners are in `inst/python`.
+
+## Vignettes
+
+* The single-cell scenario with two lineages (former §2.5) is archived as
+  appendix S7, with the technical stress test planned on top of the
+  matched core; appendix S9 plans the hierarchical bridge.
+* New 03-3 (measurement and expression models, moved from 05-1), 04-3
+  (covariance structures and the covariance share of the information) and
+  04-4 (gene networks with a target overlap, moved from 04-1).
+* 02-1 gains the bridge between the population and single-cell laws; 02-2
+  gains several absent types, calibration by simulation under the null, an
+  estimated regularised reference, and the parametric bootstrap at fixed
+  parameters; 03-2 drops the graphical lasso and the nonparanormal route.
+
 # DeCovarT 2.7.0
 
 ## Comparing two groups of bulk samples

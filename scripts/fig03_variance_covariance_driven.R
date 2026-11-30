@@ -37,7 +37,7 @@
 #  Newton-Raphson,        DeCovarT on the true moments; intervals: Wald, ILR,
 #  L-BFGS-B, Firth        profile (+ oracle for Newton-Raphson)
 #  MEAD, RNA-Sieve,       authors' code (scripts/benchmark_metrics/
-#  ReDeconv               second_generation_methods.R); MEAD and RNA-Sieve
+#  ReDeconv               DeCovarT::run_competitor_batch()); MEAD and RNA-Sieve
 #                         estimate the reference from an independent panel of
 #                         R purified profiles per type, fitted on the cohort
 #                         of the N bulks of a scenario; ReDeconv takes the true
@@ -75,7 +75,6 @@ local({
   }
 })
 source(file.path("scripts", "benchmark_metrics", "benchmark_artefacts.R"))
-source(file.path("scripts", "benchmark_metrics", "second_generation_methods.R"))
 source(file.path("scripts", "visualisation", "load_visualisation.R"))
 stopifnot(
   requireNamespace("igraph", quietly = TRUE),
@@ -105,7 +104,7 @@ OVERLAP_TARGET <- c(low = 0.02, moderate = 0.08, high = 0.20)
 GRAPH_PARAM_LIBRARY <- list(
   scale_free = list(power = 1, edges_per_node = 1L),
   # Three contiguous blocks of near-equal size (7, 6, 7 genes), the same
-  # rule as fig06 and as the network plot.
+  # rule as the network plot.
   stochastic_block_model = list(
     block_sizes = tabulate(cut(seq_len(N_GENES), 3L, labels = FALSE)),
     p_within = 0.25,
@@ -379,7 +378,7 @@ if (!POSTPROCESS_ONLY) {
       ci = interval_menu(c("wald", "ilr"), "lbfgsb")
     ),
     "Firth" = list(
-      FUN = fit_firth_decovart,
+      FUN = fit_firth_population,
       ci = interval_menu(c("wald", "ilr"))
     )
   )
@@ -408,7 +407,7 @@ if (!POSTPROCESS_ONLY) {
     )
   )
   cli::cli_alert_info("Second-generation methods on the same bulks.")
-  competitors <- run_second_generation_batch(
+  competitors <- run_competitor_batch(
     competitor_scenarios(hybrid_out, scenario_config_3),
     workers = CORES
   )

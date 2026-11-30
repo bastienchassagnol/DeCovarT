@@ -105,7 +105,7 @@ degenerate \eqn{\boldsymbol{\Sigma}(\boldsymbol{p})}.}
 \code{initial_p = "dirichlet"} (default \code{1}: uniform on the simplex;
 \eqn{\alpha>1} centre-biased; \eqn{\alpha<1} face-biased).
 Independent draws are independent restarts; use
-\code{\link[=multistart_decovart]{multistart_decovart()}} to sequence several.}
+\code{\link[=multistart_population]{multistart_population()}} to sequence several.}
 }
 \value{
 Named numeric vector \eqn{\hat{\boldsymbol{p}}} on the simplex
@@ -172,7 +172,7 @@ and can return exact zeros, and a stationary point of the box is one of
 the simplex. \code{epsilon} is the relative reduction of the log-likelihood
 at which the solver stops (\code{factr = epsilon / .Machine$double.eps}).
 Wald standard errors use the ILR expected-Fisher map
-\code{\link[=vcov_ilr_delta]{vcov_ilr_delta()}} and are undefined on a face.
+\code{\link[=vcov_ilr_population]{vcov_ilr_population()}} and are undefined on a face.
 
 \item \code{deconvolute_ratios_Newton_Raphson()}: Newton–Raphson on ILR
 coordinates \eqn{\boldsymbol{z}} with the analytic score and observed

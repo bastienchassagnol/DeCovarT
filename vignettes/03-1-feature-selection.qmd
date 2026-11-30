@@ -2482,7 +2482,7 @@ means, so the expanded set returns to the Pareto stage.
 Genes that change neighbourhood between types (differential networks,
 `INDEED`, D-trace, cooperative penalties) are a further source of
 candidates. Their theory is in
-[3.2, joint and differential networks](03-2-covariance-network-estimation.html#nte-cov-joint);
+[3.2, joint and differential networks](03-2-covariance-network-estimation.html#sec-cov-structured);
 on one specimen their permutation nulls are technical nulls
 (@wrn-fs-estimand).
 

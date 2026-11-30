@@ -155,13 +155,22 @@ navbar:
         - text: "3.2 · Cell-type covariance for the plug-in"
           icon: fa-project-diagram
           href: articles/03-2-covariance-network-estimation.html
+        - text: "3.3 · Measurement and expression models of single-cell counts"
+          icon: fa-microscope
+          href: articles/03-3-measurement-expression-models.html
         - text: "4 · Benchmark design"
-        - text: "4.1 · Synthetic scenarios (means, covariance, ADEMP)"
+        - text: "4.1 · Synthetic scenarios: mean profiles, descriptors, ADEMP"
           icon: fa-flask
           href: articles/04-1-synthetic-scenarios.html
         - text: "4.2 · Distances, overlap, and covariance information"
           icon: fa-ruler
           href: articles/04-2-distances-overlap-metrics.html
+        - text: "4.3 · Covariance structures and the covariance share of the information"
+          icon: fa-shapes
+          href: articles/04-3-covariance-structures.html
+        - text: "4.4 · Gene networks with a target overlap"
+          icon: fa-circle-nodes
+          href: articles/04-4-network-overlap.html
         - text: "5 · Review and perspectives"
         - text: "5.1 · Review: deconvolution with reference distributions"
           icon: fa-book
@@ -186,9 +195,9 @@ navbar:
         - text: "§2.4 · Bivariate toy, single-cell model (J = 2, G = 2)"
           icon: fa-chart-column
           href: articles/R3-bivariate-single-cell.html
-        - text: "§2.5 · Single-cell, two lineages (J = 4)"
-          icon: fa-sitemap
-          href: articles/R4-single-cell-hierarchical.html
+        - text: "§2.3 (redesign) · Matched core, single-cell and population laws (J = 3, G = 20)"
+          icon: fa-scale-balanced
+          href: articles/R2-matched-core.html
         - text: -------
         - text: Supplementary appendix
         - text: "S1 · Identifiability (ch. 1)"
@@ -209,6 +218,12 @@ navbar:
         - text: "S6 · Gene-screening scenario (ch. 3)"
           icon: fa-dna
           href: articles/S6-feature-screening-scenario.html
+        - text: "S7 · Single-cell scenario, network-driven, and technical stress (perspective)"
+          icon: fa-sitemap
+          href: articles/S7-single-cell-network-driven.html
+        - text: "S9 · Hierarchical bridge between the two laws (perspective)"
+          icon: fa-bridge
+          href: articles/S9-hierarchical-bridge-scenario.html
     news:
       text: News
       icon: fa-newspaper
@@ -255,10 +270,10 @@ reference:
       values and multistarts (`R/02_02_population_decovart_estimate_ratios.R`,
       `R/02_03_population_decovart_fit.R`).
     contents:
-      - fit_decovart
+      - fit_population
       - deconvolute_ratios_Marquardt_Levenberg
       - starting_simplex
-      - multistart_decovart
+      - multistart_population
       - loglik_multivariate
       - gradient_loglik_unconstrained
       - hessian_loglik_unconstrained
@@ -267,23 +282,23 @@ reference:
   - subtitle: Inference
     desc: |
       Confidence intervals and tests (`R/03_01` to `R/03_03`): the
-      `confint_decovart()` menu (ILR back-transformation by default, Wald,
+      `confint_population()` menu (ILR back-transformation by default, Wald,
       Firth, profile likelihood, parametric and reference bootstraps),
       restricted fits on simplex faces and chi-bar-square tests.
     contents:
-      - confint_decovart
+      - confint_population
       - confint_ilr_backtransform
-      - expected_fisher_unconstrained
-      - vcov_ilr_delta
-      - fit_firth_decovart
-      - confint_profile_decovart
-      - restricted_mle_decovart
-      - lrt_decovart
+      - expected_fisher_population
+      - vcov_ilr_population
+      - fit_firth_population
+      - confint_profile_population
+      - restricted_mle_population
+      - lrt_population
       - chi_bar_square_pvalue
       - boundary_diagnostics
-      - bootstrap_decovart
-      - reference_bootstrap_decovart
-      - equivariance_check_decovart
+      - bootstrap_population
+      - reference_bootstrap_population
+      - equivariance_check_population
   - title: "Single-cell references: mixture of independent cells"
     desc: |
       Bulk covariance \(\phi\sum_j p_j\Sigma_{W,j}\) with a mean scale \(c\)
@@ -311,6 +326,14 @@ reference:
       - lrt_single_cell
       - bootstrap_single_cell
       - reference_bootstrap_single_cell
+  - title: "Fisher information under the two laws"
+    desc: |
+      Mean (Mahalanobis) and covariance parts of the expected information,
+      their projection on the simplex and the covariance share
+      \(f_{\mathrm{cov}}\) (`R/03_06_fisher_information.R`).
+    contents:
+      - fisher_split
+      - expected_fisher_single_cell
   - title: Generative models
   - subtitle: Population references
     desc: |
@@ -325,13 +348,38 @@ reference:
   - subtitle: Single-cell references
     desc: |
       Cell-size conventions, the four-scenario design, and bulk samples
-      drawn as sums of multinomial counts of cells
+      drawn as sums of a fixed number of cells of each type
       (`R/01_01_single_cell_toy_simulation.R`,
       `R/01_02_single_cell_generate_synthetic_networks.R`).
     contents:
       - simulate_bulk_from_cells
+      - fixed_cell_counts
       - rescale_single_cell_moments
       - single_cell_scenario_design
+  - subtitle: Covariance structures
+    desc: |
+      Covariances with a prescribed volume, shape and orientation, gene
+      modules, low-rank subspaces at given principal angles, and the
+      perturbation that targets a covariance share of the information
+      (`R/01_07_covariance_structures.R`).
+    contents:
+      - generate_gpcm_covariances
+      - generate_block_covariance
+      - generate_factor_covariances
+      - rotate_subspace
+      - principal_angles
+      - perturb_covariances_fcov
+      - fcov_modes
+  - subtitle: Covariance estimation
+    desc: |
+      Shrinkage with a penalty chosen by held-out log-score, Gaussian
+      factor analysis, and covariance error metrics
+      (`R/03_07_covariance_estimation.R`).
+    contents:
+      - estimate_covariance_shrinkage
+      - estimate_covariance_factor
+      - heldout_gaussian_logscore
+      - covariance_error
   - subtitle: Reference panels
     desc: |
       Independent purified profiles or cells per individual, for benchmark
@@ -348,6 +396,24 @@ reference:
       - deconvolute_ratios
       - run_simulation_benchmark
       - describe_simulation_scenario
+  - subtitle: Baselines and competitors
+    desc: |
+      Frozen-covariance least squares (`R/02_01_first_generation_deconvolution.R`)
+      and wrappers of published methods
+      (`R/02_04_competitor_deconvolution.R`; third-party packages in
+      Suggests, Python runners in `inst/python`).
+    contents:
+      - deconvolute_ratios_gls
+      - deconvolute_decals
+      - deconvolute_dwls
+      - deconvolute_demixsc
+      - deconvolute_scdc
+      - deconvolute_music
+      - deconvolute_bayesprism
+      - deconvolute_mead
+      - deconvolute_rnasieve
+      - deconvolute_redeconv
+      - run_competitor_batch
   - subtitle: Metrics
     desc: |
       Global and per-cell-type performance scores, Monte Carlo coverage
@@ -415,13 +481,18 @@ articles:
     contents:
       - 03-1-feature-selection
       - 03-2-covariance-network-estimation
+      - 03-3-measurement-expression-models
   - title: "Theory 4 · Benchmark design"
     desc: |
-      Synthetic mean and covariance scenarios (ADEMP), and the distances
-      and overlap scores that describe them.
+      Synthetic mean profiles, scenario descriptors and ADEMP; the
+      distances and overlap scores that describe a scenario; covariance
+      structures with a target covariance share of the Fisher
+      information; gene networks with a target overlap.
     contents:
       - 04-1-synthetic-scenarios
       - 04-2-distances-overlap-metrics
+      - 04-3-covariance-structures
+      - 04-4-network-overlap
   - title: "Theory 5 · Review and perspectives"
     contents:
       - 05-1-review-distribution-aware
@@ -430,7 +501,7 @@ articles:
       - 05-4-mixture-experiments
   - title: "Simulation study (article §2)"
     desc: |
-      The four simulation scenarios of the DeCovarT article.
+      The simulation scenarios of the DeCovarT article.
       **§2.2** Bivariate toy (J = 2, G = 2): factorial sweep of gene–gene
       correlation, mean distance, and composition.
       **§2.3** Covariance-driven hybrid (J = 3, G = 20): fixed Gram
@@ -441,20 +512,18 @@ articles:
       **§2.4** Bivariate toy on the single-cell model (J = 2, G = 2):
       known technical scales (oracle or nominal cell count), three cell
       counts per bulk, the same correlation sweep, three optimisers.
-      **§2.5** Single-cell reference, two lineages (J = 4): sibling
-      cosine 0.8, lineage stochastic block models with scale-free or hub
-      children, $2^6 = 64$ crossed scenarios (composition, sibling
-      overlap, cells per bulk, cell sizes, genes, platform scale 1 or 5).
     contents:
       - R1-bivariate-toy
       - R2-covariance-driven
       - R3-bivariate-single-cell
-      - R4-single-cell-hierarchical
+      - R2-matched-core
   - title: Supplementary appendix
     desc: |
       Regular-case MLE checks in the open simplex, identifiability
       edge cases, covariance / scaling / misspecification studies, and a
-      synthetic scenario for comparing gene-screening strategies.
+      synthetic scenario for comparing gene-screening strategies, and
+      two simulation perspectives for single-cell references (network
+      and technical stress; hierarchical bridge), not run.
     contents:
       - S1-identifiability
       - S2-covariance-inversion
@@ -462,6 +531,8 @@ articles:
       - S4-covariance-modeling
       - S5-misspecification
       - S6-feature-screening-scenario
+      - S7-single-cell-network-driven
+      - S9-hierarchical-bridge-scenario
 
 news:
   releases:
@@ -497,7 +568,8 @@ redirects:
   - ["articles/theory-mixture-regression-applications.html", "articles/05-4-mixture-experiments.html"]
   - ["articles/fig02-bivariate-toy.html", "articles/R1-bivariate-toy.html"]
   - ["articles/fig03-covariance-driven.html", "articles/R2-covariance-driven.html"]
-  - ["articles/fig05-single-cell-hierarchical.html", "articles/R4-single-cell-hierarchical.html"]
+  - ["articles/fig05-single-cell-hierarchical.html", "articles/S7-single-cell-network-driven.html"]
+  - ["articles/R4-single-cell-hierarchical.html", "articles/S7-single-cell-network-driven.html"]
   - ["articles/supp-S1-identifiability.html", "articles/S1-identifiability.html"]
   - ["articles/supp-S2-covariance-inversion.html", "articles/S2-covariance-inversion.html"]
   - ["articles/supp-S3-scaling.html", "articles/S3-scaling.html"]

@@ -101,70 +101,6 @@ hellinger_gaussian <- function(mu_j, mu_l, sigma_j, sigma_l) {
   )
 }
 
-#' Directional Fisher information along a simplex contrast
-#'
-#' For the Gaussian convolution
-#' \eqn{\boldsymbol{y}\mid\boldsymbol{p}\sim
-#' \mathcal{N}_{G}(\boldsymbol{\mu}\boldsymbol{p},\boldsymbol{\Sigma}(\boldsymbol{p}))}
-#' with \eqn{\boldsymbol{\Sigma}(\boldsymbol{p})=\sum_j p_j^2\boldsymbol{\Sigma}_j}
-#' and \eqn{\boldsymbol{\Omega}(\boldsymbol{p})=\boldsymbol{\Sigma}(\boldsymbol{p})^{-1}},
-#' the ambient Fisher matrix splits as
-#' \deqn{
-#'   I_{jk}(\boldsymbol{p})
-#'   =
-#'   \underbrace{\boldsymbol{\mu}_{\cdot j}^{\mathsf{T}}
-#'     \boldsymbol{\Omega}\,
-#'     \boldsymbol{\mu}_{\cdot k}}_{I^{\mathrm{mean}}_{jk}}
-#'   +
-#'   \underbrace{2 p_j p_k
-#'     \mathrm{tr}\bigl(
-#'       \boldsymbol{\Omega}\boldsymbol{\Sigma}_j
-#'       \boldsymbol{\Omega}\boldsymbol{\Sigma}_k
-#'     \bigr)}_{I^{\mathrm{cov}}_{jk}}.
-#' }
-#' Along a simplex contrast \eqn{\mathbf{1}^{\mathsf{T}}\boldsymbol{d}=0},
-#' \deqn{
-#'   I_{\mathrm{mean}}(\boldsymbol{d})
-#'   =
-#'   (\boldsymbol{\mu}\boldsymbol{d})^{\mathsf{T}}
-#'   \boldsymbol{\Omega}
-#'   (\boldsymbol{\mu}\boldsymbol{d}),
-#'   \qquad
-#'   I_{\mathrm{cov}}(\boldsymbol{d})
-#'   =
-#'   \tfrac12
-#'   \bigl\|
-#'     \boldsymbol{\Omega}^{1/2}
-#'     (D_{\boldsymbol{d}}\boldsymbol{\Sigma})
-#'     \boldsymbol{\Omega}^{1/2}
-#'   \bigr\|_{F}^{2}.
-#' }
-#' The covariance-information fraction is
-#' \eqn{f_{\mathrm{cov}}=\mathrm{tr}(I^{\mathrm{cov}})/\mathrm{tr}(I)}.
-#' The two matrix summands come from `.information_blocks()`.
-#'
-#' @keywords internal
-#' @noRd
-.fisher_directional <- function(
-  d,
-  p,
-  mean_signature_matrix,
-  Sigma,
-  precision
-) {
-  d <- as.numeric(d)
-  mu_d <- as.numeric(mean_signature_matrix %*% d)
-  info_mean <- as.numeric(crossprod(mu_d, precision %*% mu_d))
-  n_genes <- nrow(mean_signature_matrix)
-  delta_sigma <- matrix(0, n_genes, n_genes)
-  for (j in seq_along(p)) {
-    delta_sigma <- delta_sigma + 2 * p[[j]] * d[[j]] * Sigma[,, j]
-  }
-  whitened <- precision %*% delta_sigma
-  info_cov <- 0.5 * sum(diag(whitened %*% whitened))
-  list(mean = info_mean, cov = info_cov, total = info_mean + info_cov)
-}
-
 #' Pairwise cosine summaries of mean-signature columns
 #'
 #' @keywords internal
@@ -226,6 +162,14 @@ hellinger_gaussian <- function(mu_j, mu_l, sigma_j, sigma_l) {
 #' @param active_tol Threshold for counting an active simplex component.
 #' @param include_mixsim Logical. If `TRUE` (default), compute MixSim
 #'   BarOmega and MaxOmega in one overlap pass. Set `FALSE` to skip.
+#' @param law Covariance law of the bulk: `"population"` (default),
+#'   \eqn{\sum_jp_j^2\boldsymbol\Sigma_j}, or `"single_cell"`,
+#'   \eqn{\boldsymbol S_W(\boldsymbol p)/n}, with `sigma` holding the
+#'   per-cell covariances \eqn{\boldsymbol\Sigma_{W,j}}. It sets
+#'   \eqn{\boldsymbol\Sigma(\boldsymbol p)} and the Fisher split
+#'   ([fisher_split()]); the overlap and distance columns describe the
+#'   component laws and do not depend on it.
+#' @param n_cells Number of cells \eqn{n} of the bulk (single-cell law).
 #'
 #' @return A list with:
 #' * `theta_true`: the convolution parameters `p`, `mu`, `sigma`;
@@ -254,7 +198,7 @@ hellinger_gaussian <- function(mu_j, mu_l, sigma_j, sigma_l) {
 #' out$descriptors$h_star
 #' out$call
 #' @export
-#' @seealso [run_simulation_benchmark()], [expected_fisher_unconstrained()],
+#' @seealso [run_simulation_benchmark()], [expected_fisher_population()],
 #'   [compute_shannon_entropy()], [composition_from_entropy()],
 #'   [helmert_basis()], [compute_average_overlap()],
 #'   [compute_average_riemannian()]
@@ -262,9 +206,12 @@ describe_simulation_scenario <- function(
   true_theta,
   adjacency = NULL,
   active_tol = 1e-8,
-  include_mixsim = TRUE
+  include_mixsim = TRUE,
+  law = c("population", "single_cell"),
+  n_cells = 1
 ) {
   call <- match.call()
+  law <- match.arg(law)
   theta <- .parse_true_theta(
     true_theta,
     require_p = TRUE,
@@ -296,7 +243,11 @@ describe_simulation_scenario <- function(
     NA_real_
   }
 
-  sigma_p <- .compute_global_variance(p, Sigma)
+  sigma_p <- if (identical(law, "population")) {
+    .compute_global_variance(p, Sigma)
+  } else {
+    .mixture_covariance(p, Sigma) / n_cells
+  }
   evals_sigma <- eigen(sigma_p, symmetric = TRUE, only.values = TRUE)$values
   lambda_min_sigma <- min(evals_sigma)
   lambda_max_sigma <- max(evals_sigma)
@@ -324,7 +275,11 @@ describe_simulation_scenario <- function(
   }
   cos_summ <- .mean_cosine_summaries(mu)
 
-  split <- .information_blocks(p, mu, Sigma)
+  split <- if (identical(law, "population")) {
+    .information_blocks_population(p, mu, Sigma)
+  } else {
+    .information_blocks_single_cell(p, mu, Sigma, n_cells)
+  }
   split$total <- split$mean + split$cov
   v_basis <- helmert_basis(n_celltypes)
   info_t <- crossprod(v_basis, split$total %*% v_basis)
@@ -336,8 +291,10 @@ describe_simulation_scenario <- function(
   } else {
     Inf
   }
-  tr_total <- sum(diag(split$total))
-  tr_cov <- sum(diag(split$cov))
+  # Shares on the tangent space of the simplex: the J x J traces would
+  # count the direction of 1, which is not a composition contrast.
+  tr_total <- sum(diag(info_t))
+  tr_cov <- sum(diag(crossprod(v_basis, split$cov %*% v_basis)))
   f_cov <- if (is.finite(tr_total) && tr_total > 0) {
     tr_cov / tr_total
   } else {
@@ -351,12 +308,9 @@ describe_simulation_scenario <- function(
         d <- numeric(n_celltypes)
         d[[j]] <- 1
         d[[k]] <- -1
-        dir_info <- .fisher_directional(
-          d = d,
-          p = p,
-          mean_signature_matrix = mu,
-          Sigma = Sigma,
-          precision = split$precision
+        dir_info <- list(
+          cov = sum(d * drop(split$cov %*% d)),
+          total = sum(d * drop(split$total %*% d))
         )
         if (is.finite(dir_info$total) && dir_info$total > 0) {
           f_cov_pairs <- c(f_cov_pairs, dir_info$cov / dir_info$total)

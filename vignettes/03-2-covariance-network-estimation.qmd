@@ -92,8 +92,7 @@ meaning. The full table is the [notation article](notation.html).
 > $\operatorname{mlt}$ are the clique number, treewidth and
 > maximum-likelihood threshold of a graph $\mathcal{G}$ with edge set
 > $E$; $d$ is its maximum degree. $K$ is the number of
-> cross-validation folds; $\alpha$ an FDR level; $\gamma$ the EBIC
-> parameter. $\circ$ is the elementwise product and
+> cross-validation folds; $\gamma$ the EBIC parameter. $\circ$ is the elementwise product and
 > $e^{\boldsymbol{A}}$ an elementwise exponential. In the factor model,
 > $H_j$ is the number of factors of type $j$ ($H$ when shared),
 > $\boldsymbol{B}_j$ the $G\times H_j$ loadings (not the platform ratio
@@ -117,18 +116,19 @@ meaning. The full table is the [notation article](notation.html).
 This vignette states which covariance DeCovarT needs from a single-cell
 reference, and how it is estimated. The target is the within-type
 covariance $\boldsymbol{\Sigma}_{W,j}$ that enters the likelihood, not
-a biologically interpretable gene regulatory network. The plug-in is
-the linear shrinkage of the empirical covariance
-(@sec-cov-shrinkage). Seven alternatives are kept as **sensitivity
-analyses** of that choice: three sparse-precision estimators (graphical
-lasso, `SILGGM` support with a refit, `PLNnetwork`), a denoised
-version of the shrinkage (@sec-raw-vs-denoised), a two-parameter
-shrinkage towards the pooled within-type correlation
-(@sec-cov-bulk-selection) and Gaussian factor analysis per type or with
-shared loadings (@sec-cov-factor). All eight are scored by
-the same nested cross-validation (@sec-cov-cv), and their effect on the
-proportions is measured in the misspecification sweep of the
-reproducibility book. The application to the Suppinger gastruloid
+a biologically interpretable gene regulatory network. Three families of
+estimator are used: linear shrinkage towards a scaled identity or towards
+the sample variances, and Gaussian factor analysis (@sec-cov-estimators).
+The plug-in is the linear shrinkage of the empirical covariance
+(@sec-cov-shrinkage). Five alternatives are kept as **sensitivity
+analyses** of that choice: a denoised version of the shrinkage
+(@sec-raw-vs-denoised), a two-parameter shrinkage towards the pooled
+within-type correlation (@sec-cov-bulk-selection), Gaussian factor
+analysis per type or with shared loadings (@sec-cov-factor) and one
+sparse-precision estimator, `PLNnetwork` (@sec-cov-sparse). All six are
+scored by the same nested cross-validation (@sec-cov-cv), and their
+effect on the proportions is measured in the misspecification sweep of
+the reproducibility book. The application to the Suppinger gastruloid
 reference (gene panel, cell counts, solver settings, outputs) is in
 the [covariance chapter of the reproducibility book](https://github.com/bastienchassagnol/DeCovarT_reproducibility/blob/main/docs/03-covariance-estimation.qmd).
 
@@ -199,8 +199,8 @@ normal likelihood, the criterion of @sec-cov-cv
 [TODO-cite: Warton 2008, J. Am. Stat. Assoc. 103(481):340–349, doi:10.1198/016214508000000021; not in Zotero]{.highlight}.
 These results support a regularised covariance for prediction. None
 shows that it beats a sparse precision when the truth is sparse in
-$\boldsymbol{\Omega}_j$; that is why the sparse estimators stay as
-sensitivity analyses. The zeros of $\boldsymbol{\Omega}_j$ and their
+$\boldsymbol{\Omega}_j$; that is why a sparse-precision estimator stays
+as a sensitivity analysis. The zeros of $\boldsymbol{\Omega}_j$ and their
 recovery (@sec-cov-regimes, layer 3) matter for a network, not for the
 deconvolution. When the proportions are known, `CSNet` estimates
 type-level co-expression from the same convolution
@@ -211,16 +211,14 @@ type-level co-expression from the same convolution
 
 | Estimator | Role | Data it sees | Tuning parameter | Object exported to DeCovarT | Graph |
 |---|---|---|---|---|---|
-| Shrinkage, target D (@sec-cov-shrinkage) | plug-in | raw per-cell counts | $\lambda\in[0,1]$; closed-form $\hat\lambda^{\ast}$ as start | dense $\widehat{\boldsymbol{\Sigma}}_j$, variances kept | none |
-| Denoised shrinkage (@sec-raw-vs-denoised) | sensitivity | raw counts, moment-corrected | $\lambda$; $\kappa$ bracketed, not tuned | dense $\widehat{\boldsymbol{\Sigma}}^{\mathrm{bio}}_j$ | none |
+| Linear shrinkage, diagonal or isotropic target (@sec-cov-shrinkage) | plug-in | raw per-cell counts | $\lambda\in[0,1]$, grid, held-out log-score | dense $\widehat{\boldsymbol{\Sigma}}_j$; variances kept with the diagonal target | none |
+| Denoised shrinkage (@sec-raw-vs-denoised) | sensitivity | raw counts, moment-corrected | $\lambda$, grid; $\kappa$ bracketed, not tuned | dense $\widehat{\boldsymbol{\Sigma}}^{\mathrm{bio}}_j$ | none |
 | Two-parameter shrinkage (@sec-cov-bulk-selection) | sensitivity | correlation $\boldsymbol{R}_j$ of the raw counts and the pooled within-type correlation $\bar{\boldsymbol{R}}$ of the time | pooling weight $\beta$ and level $\lambda$ | dense $\boldsymbol{\Delta}_j^{1/2}\bigl[(1-\lambda)\{(1-\beta)\boldsymbol{R}_j+\beta\bar{\boldsymbol{R}}\}+\lambda\mathbf{I}\bigr]\boldsymbol{\Delta}_j^{1/2}$ | none |
 | Gaussian factor analysis, per type (@sec-cov-factor) | sensitivity | correlation $\boldsymbol{R}_j$ of the raw counts | rank $H_j$ | $\boldsymbol{\Delta}_j^{1/2}(\boldsymbol{B}_j\boldsymbol{B}_j^{\top}+\boldsymbol{\Psi}_j)\boldsymbol{\Delta}_j^{1/2}$ (@eq-cov-fa-model) | none |
 | Gaussian factor analysis, shared loadings (@sec-cov-factor) | sensitivity | correlations $\boldsymbol{R}_1,\dots,\boldsymbol{R}_J$ of one time | rank $H$, one per time | $\boldsymbol{\Delta}_j^{1/2}(\boldsymbol{B}\boldsymbol{B}^{\top}+\boldsymbol{\Psi}_j)\boldsymbol{\Delta}_j^{1/2}$ | none |
-| Graphical lasso, unpenalised diagonal (@sec-cov-glasso) | sensitivity | correlation $\boldsymbol{R}_j$ of the counts | $\lambda$ | $\boldsymbol{\Delta}_j^{1/2}\widehat{\boldsymbol{\Sigma}}_{R}\boldsymbol{\Delta}_j^{1/2}$ | support of $\widehat{\boldsymbol{\Omega}}_j$ |
-| `SILGGM` after the nonparanormal map (@sec-cov-npn) | sensitivity | nonparanormal scores | FDR level $\alpha$ | linear-scale refit under the zeros of the support | FDR-controlled support |
-| `PLNnetwork` (@sec-cov-pln) | sensitivity | raw UMIs, offset $\log s_c$ | $\lambda$ | linear moments of the latent $(\boldsymbol{\mu}_z,\boldsymbol{\Sigma}_z)$ (@eq-pln-linear) | support of the latent precision |
+| `PLNnetwork` (@sec-cov-pln) | sensitivity | raw UMIs, offset $\log s_c$ | $\lambda$, grid | linear moments of the latent $(\boldsymbol{\mu}_z,\boldsymbol{\Sigma}_z)$ (@eq-pln-linear) | support of the latent precision |
 
-: Eight estimators of the within-type covariance. The three sparse estimators target *direct* interactions (non-zero partial correlations); the three shrinkage estimators keep direct and indirect associations; the two factor models keep a few shared directions of correlation and set the rest to zero. The two-parameter shrinkage has two tuned parameters, every other estimator one, chosen on held-out cells (@sec-cov-cv) or by the bulk likelihood (@sec-cov-bulk-selection). {#tbl-cov-estimators}
+: Six estimators of the within-type covariance. The sparse estimator (`PLNnetwork`) targets *direct* interactions (non-zero partial correlations of the latent layer); the three shrinkage estimators keep direct and indirect associations; the two factor models keep a few shared directions of correlation and set the rest to zero. The two-parameter shrinkage has two tuned parameters, every other estimator one, chosen on held-out cells (@sec-cov-cv) or by the bulk likelihood (@sec-cov-bulk-selection). {#tbl-cov-estimators}
 
 
 {{< pagebreak >}}
@@ -235,7 +233,7 @@ estimator of @tbl-cov-estimators.
 ### Measurement model and unknown terms {#sec-cov-unknowns}
 
 A reference cell $c$ of type $j$ is counted as
-([Poisson measurement](05-1-review-distribution-aware.html#eq-poisson-measurement))
+([Poisson measurement](03-3-measurement-expression-models.html#eq-poisson-measurement))
 
 $$
 x_{gc}\mid s^{\mathrm{tech}}_c,\boldsymbol{m}_{\cdot c}
@@ -281,7 +279,7 @@ $\boldsymbol{\lambda}_{\cdot c}$ independent. The unknown terms are:
   $$ {#eq-sigma-bio}
 
   It keeps the biological size; it is what the
-  [denoised within-type covariance](05-1-review-distribution-aware.html#eq-denoised-within)
+  [denoised within-type covariance](03-3-measurement-expression-models.html#eq-denoised-within)
   estimates.
 - $a_i$, $c_i=a_in_i$ and $\phi_i=a_i^{2}n_i$, the bulk scales: $a_i$
   is the bulk depth per cell relative to the reference, $n_i$ the number
@@ -367,13 +365,13 @@ $$ {#eq-raw-decomposition}
 
 <!-- chk: V38a -->
 It is the matrix form of
-[the count covariance](05-1-review-distribution-aware.html#eq-count-covariance),
+[the count covariance](03-3-measurement-expression-models.html#eq-count-covariance),
 grouped by what the bulk inherits. Solving for
 $\boldsymbol{\Sigma}^{\mathrm{bio}}_j$ with
 $\kappa=\nu^{\mathrm{tech}}/(1+\nu^{\mathrm{tech}})$ gives
 $\boldsymbol{\Sigma}^{\mathrm{bio}}_j=\boldsymbol{\Sigma}^{\mathrm{raw}}_j-\operatorname{diag}(\tilde{\boldsymbol{\mu}}_{\cdot j})-\kappa\{\boldsymbol{\Sigma}^{\mathrm{raw}}_j-\operatorname{diag}(\tilde{\boldsymbol{\mu}}_{\cdot j})+\tilde{\boldsymbol{\mu}}_{\cdot j}\tilde{\boldsymbol{\mu}}_{\cdot j}^{\top}\}$,
 whose sample version, with a finite-sample correction, is
-[the denoised within-type covariance](05-1-review-distribution-aware.html#eq-denoised-within).
+[the denoised within-type covariance](03-3-measurement-expression-models.html#eq-denoised-within).
 <!-- chk: V38b, V14a, V14b, V14c, V14e -->
 The Poisson diagonal also attenuates every correlation of the raw
 counts, most for lowly expressed genes (@sec-grn-attenuation).
@@ -488,7 +486,7 @@ moment estimator with the share $\kappa$ bracketed:
 - $\kappa=0$ treats all size variation as biological and removes only
   the Poisson diagonal;
 - $\kappa=\hat\nu/(1+\hat\nu)$, with $\hat\nu$ the total extrinsic
-  noise ([Fang–Pachter estimate](05-1-review-distribution-aware.html#sec-extrinsic-noise),
+  noise ([Fang–Pachter estimate](03-3-measurement-expression-models.html#sec-extrinsic-noise),
   the mode of the normalised covariances over gene pairs), treats it
   all as technical. It returns
   $\boldsymbol{\mathcal{B}}\boldsymbol{\Sigma}^{\lambda}_j\boldsymbol{\mathcal{B}}$,
@@ -509,7 +507,7 @@ before any regularisation:
 
 1. Compute $\boldsymbol{V}_j$ and $\bar{\boldsymbol{x}}_j$ on the raw
    per-cell counts of the $C_j$ cells.
-2. Apply [the denoised within-type covariance](05-1-review-distribution-aware.html#eq-denoised-within)
+2. Apply [the denoised within-type covariance](03-3-measurement-expression-models.html#eq-denoised-within)
    at the two ends of the bracket, $\kappa=0$ and
    $\kappa=\hat\nu/(1+\hat\nu)$.
 3. Project on the positive semi-definite cone. The corrected matrix is
@@ -523,11 +521,7 @@ before any regularisation:
    regularise the indefinite matrix directly
    [TODO-cite: Datta & Zou 2017, Ann. Stat. 45(6):2482–2511, doi:10.1214/16-AOS1527; Loh & Wainwright 2012, Ann. Stat. 40(3):1637–1664, doi:10.1214/12-AOS1018; not in Zotero]{.highlight}.
 4. Regularise as in @tbl-cov-estimators:
-   - shrinkage: target D on the denoised variances;
-   - graphical lasso: the correlation of the projected matrix;
-   - `SILGGM`: ranks cannot be denoised, so the support still comes
-     from the nonparanormal scores; the refit under that support uses
-     the projected matrix;
+   - shrinkage: the diagonal target on the denoised variances;
    - `PLNnetwork`: no correction (below).
 
 A gene whose denoised variance is zero contributes only through the
@@ -544,7 +538,7 @@ export.** Its latent covariance $\boldsymbol{\Sigma}_z$ excludes the
 Poisson noise by construction. Its offset, the full library $s_c$,
 removes all cell-level size variation, biological size included, as
 scVI's library factor does
-([scVI](05-1-review-distribution-aware.html#sec-batch-methods)).
+([scVI](03-3-measurement-expression-models.html#sec-batch-methods)).
 The linear-moment map decides what is put back. @eq-pln-linear-avg
 without its Poisson term $\bar s\operatorname{diag}(\boldsymbol{m})$ is
 the $\kappa=0$ end; holding $s_c$ at $\bar s$ is the other end.
@@ -573,11 +567,10 @@ not the data, makes such an estimate exist when $C_j\le G$
 
 | Estimator | Formula | Unique positive-definite estimate when |
 |---|---|---|
-| Unconstrained MLE | $\boldsymbol{V}_j=\boldsymbol{X}_c^{\top}\boldsymbol{X}_c/C_j$ | $C_j\ge G+1$ and $\operatorname{rank}\boldsymbol{X}_c=G$ |
+| Empirical covariance (maximum likelihood; not used) | $\boldsymbol{V}_j=\boldsymbol{X}_c^{\top}\boldsymbol{X}_c/C_j$ | $C_j\ge G+1$ and $\operatorname{rank}\boldsymbol{X}_c=G$ |
 | Linear shrinkage | $(1-\lambda)\boldsymbol{V}_j+\lambda\boldsymbol{T}$, $\lambda\in(0,1]$; Ledoit–Wolf $\boldsymbol{T}=(\operatorname{tr}\boldsymbol{V}_j/G)\mathbf{I}$, Schäfer–Strimmer $\boldsymbol{T}=\boldsymbol{\Delta}_j$ | $C_j\ge2$, $\boldsymbol{T}\succ0$ and $\lambda>0$ |
 | Condition-number constraint | maximum likelihood subject to $\operatorname{cond}(\boldsymbol{\Sigma})\le$ a bound; the eigenvalues of $\boldsymbol{V}_j$ are clipped to an interval with that ratio | $C_j\ge2$, $\boldsymbol{V}_j\neq\boldsymbol{0}$ (our reading for an estimated mean) |
 | Structured $\boldsymbol{\Sigma}$ | factor plus diagonal, banded, or linear in known matrices | $\operatorname{rank}\boldsymbol{V}_j=G$ in the result we read; below that, per structure |
-| Graphical lasso | @eq-glasso | $C_j\ge2$, $V_{gg}>0$, $\lambda>0$, unpenalised diagonal |
 
 : When each covariance estimator of type $j$ is well defined. {#tbl-cov-existence}
 
@@ -603,10 +596,6 @@ not the data, makes such an estimate exist when $C_j\le G$
   relax $C_j\ge G+1$; a factor model can have an unbounded likelihood
   when a specific variance tends to zero (our reading).
   [TODO-cite: Zwiernik, Uhler & Richards 2017, J. R. Stat. Soc. B 79(4):1269–1292, doi:10.1111/rssb.12217; key in answer-cardamomOT/references.bib only]{.highlight}
-- **Graphical lasso**: with $\lambda>0$, positive $V_{gg}$ and an
-  unpenalised diagonal, it has a unique positive definite solution for
-  any $C_j\ge2$, even when $C_j<G$
-  [@carterExistencePenalisedLikelihood2025].
 
 None of these estimators needs a sparse truth. Layer 1 is all the
 plug-in needs.
@@ -674,19 +663,16 @@ the published statements assume a known zero mean). On that graph:
   sparse graphs have small thresholds
   [TODO-cite: Uhler 2012, Ann. Stat. 40(1):238–261, doi:10.1214/11-AOS957; Gross & Sullivant 2018, Bernoulli 24(1):386–407, doi:10.3150/16-BEJ881; Bernstein & Outlaw 2023, arXiv:2312.03145; keys in answer-cardamomOT/references.bib only]{.highlight}.
 
-Bernstein and Outlaw simulate graphs selected by the graphical lasso
-from independent Gaussian data ($G\le9$): the probability that the
-selected graph has $\operatorname{mlt}\le C_j$ rises with $\lambda$ and
-with $C_j$; with one observation the graphical lasso never returned
-the empty graph, the only graph whose estimate then exists (pp. 4–5).
-This intermediate threshold governs the refit of `SILGGM`
-(@sec-cov-npn).
+The refit applies to the support of any sparse arm, here that of
+`PLNnetwork`, and needs this intermediate threshold.
 
 [TODO (reply to Elias, 2026-11-20): overlay the per-type threshold $C_j=G+1$ on the regularisation-path and panel-size figures, so that rare types reaching it first are visible.]{.highlight}
 
 ### Layer 3: the support is recovered
 
-Support recovery by the graphical lasso needs
+Support recovery by an $\ell_1$-penalised Gaussian likelihood (the
+graphical lasso, the closest reference for the penalty of `PLNnetwork`;
+the results are stated for Gaussian data, not for a latent layer) needs
 $C_j\gtrsim d^{2}\log G$, an irrepresentability condition, bounded
 eigenvalues and a minimum $|\omega_{gg'}|$
 [TODO-cite: Ravikumar, Wainwright, Raskutti & Yu 2011, Electron. J. Stat. 5:935–980, doi:10.1214/11-EJS631]{.highlight}.
@@ -706,8 +692,8 @@ from gene expression the irrepresentability conditions never held
 unknown $\boldsymbol{\Sigma}_j$: "we can never verify them on real
 data" [@chiquetContributionsSparseMethods2015, p. 77].
 
-**Consequence for DeCovarT.** The plug-in needs layer 1 only. The
-refit of `SILGGM` needs the intermediate threshold of layer 2. Any
+**Consequence for DeCovarT.** The plug-in needs layer 1 only. A refit
+under a selected support needs the intermediate threshold of layer 2. Any
 biological reading of the zeros needs layer 3, which is out of scope
 here; it can be probed by simulating precisions at the observed $C_j$
 with `simulate_hierarchical_grn_moments()` and measuring recovery. The
@@ -717,15 +703,61 @@ Suppinger units.
 
 {{< pagebreak >}}
 
-# Covariance estimator {#sec-cov-estimators}
+# Covariance estimators {#sec-cov-estimators}
 
-## Schäfer and Strimmer's linear shrinkage {#sec-cov-shrinkage}
+DeCovarT estimates $\boldsymbol{\Sigma}_{W,j}$ from the $C_j$ cells of
+type $j$ with three regularised estimators. With $\boldsymbol{V}_j$ the
+sample covariance, $\boldsymbol{\Delta}_j=\operatorname{diag}(\boldsymbol{V}_j)$
+and $\lambda\in[0,1]$:
+
+$$
+\begin{aligned}
+\text{isotropic ridge:}&\quad
+(1-\lambda)\boldsymbol{V}_j+\lambda\,\frac{\operatorname{tr}\boldsymbol{V}_j}{G}\,\mathbf{I},\\
+\text{diagonal-target shrinkage:}&\quad
+(1-\lambda)\boldsymbol{V}_j+\lambda\boldsymbol{\Delta}_j,\\
+\text{Gaussian factor analysis:}&\quad
+\boldsymbol{B}_j\boldsymbol{B}_j^{\top}+\boldsymbol{\Psi}_j,
+\quad\boldsymbol{\Psi}_j\text{ diagonal.}
+\end{aligned}
+$$ {#eq-cov-estimators}
+
+Probabilistic PCA is the special case $\boldsymbol{\Psi}_j=\sigma^{2}\mathbf{I}$
+of the factor model, not a separate estimator. The unregularised
+empirical covariance $\boldsymbol{V}_j$ is not used: it is singular
+when $C_j\le G$ (@sec-cov-regimes, layer 2).
+
+The penalty $\lambda$ is chosen on a grid by $K$-fold held-out Gaussian
+log-score over the reference cells of the type (@sec-cov-cv), never by
+the test compositions. @sec-cov-bulk-selection compares that selector
+with the bulk likelihood, which reads the bulk counts but not their
+observed compositions. The Schäfer–Strimmer closed-form $\hat\lambda^{\ast}$
+is not used. It minimises a Frobenius risk, not the Gaussian likelihood
+that DeCovarT evaluates, and in the first pass of the reproducibility
+book it ranged from 0.006 to 0.031 for the six units with at least
+3,000 cells and from 0.47 to 0.74 for the six units with fewer than 100
+cells
+([reproducibility book, estimators](https://github.com/bastienchassagnol/DeCovarT_reproducibility/blob/main/docs/03-covariance-estimation.qmd)).
+
+The package functions are
+`estimate_covariance_shrinkage(x, target = c("diagonal", "isotropic"), lambda_grid, n_folds, seed)`,
+`estimate_covariance_factor(x, n_factors, structure = c("unrestricted", "isotropic", "fixed_loadings"))`
+and `heldout_gaussian_logscore()`, the score of @eq-heldout-loglik.
+`covariance_error()` compares an estimate with a known truth
+$\boldsymbol{\Sigma}$ by the relative Frobenius error, Stein's loss
+$\operatorname{tr}(\boldsymbol{\Sigma}^{-1}\widehat{\boldsymbol{\Sigma}})-\log\det(\boldsymbol{\Sigma}^{-1}\widehat{\boldsymbol{\Sigma}})-G$,
+the log-determinant error, the condition number and the principal-angle
+error of the leading $d$-dimensional subspace.
+
+## Linear shrinkage towards a scaled identity or the sample variances {#sec-cov-shrinkage}
 
 Schäfer and Strimmer shrink the sample covariance towards a target
 $\boldsymbol{T}$, $\widehat{\boldsymbol{\Sigma}}=\lambda\boldsymbol{T}+(1-\lambda)\boldsymbol{V}_j$
 [@schäferShrinkageApproachLargescale2005, eq. 3]. Their target D
 ("diagonal, unequal variance") keeps the variances and shrinks the
-correlations towards zero (Table 1, eq. 10):
+correlations towards zero (Table 1, eq. 10); it is the diagonal target
+of @eq-cov-estimators. The isotropic ridge uses
+$\boldsymbol{T}=(\operatorname{tr}\boldsymbol{V}_j/G)\mathbf{I}$. Target D reads
 
 $$
 \hat\Sigma_{gg}=V_{gg},
@@ -737,20 +769,26 @@ $$
       {\sum_{g\neq g'}R_{j,gg'}^{2}},
 $$ {#eq-shrink-target-d}
 
-with $\hat\lambda^{\ast}$ truncated to $[0,1]$. The closed form
-minimises the Frobenius risk (the Ledoit–Wolf lemma). The estimate is
-positive definite for any $C_j$ and $G$ once every $V_{gg}>0$, invariant
-to the scale of each gene, and costs about two sample covariances. Its
-precision is dense; partial correlations and a local-FDR graph can be
-read from it if wanted (eqs. 11–15).
+with $\hat\lambda^{\ast}$, truncated to $[0,1]$, given for reference
+only (@sec-cov-estimators). Either estimate is positive definite for any
+$C_j$ and $G$ once the target is, that is once every $V_{gg}>0$ for the
+diagonal target, and the diagonal target is invariant to the scale of
+each gene. The precision is dense; partial correlations and a local-FDR
+graph can be read from it if wanted (Schäfer and Strimmer, eqs. 11–15).
 
-The Frobenius risk is not the Gaussian likelihood that DeCovarT
-evaluates. $\hat\lambda^{\ast}$ is therefore only the starting point of
-the cross-validated search of @sec-cov-cv. In `corpcor::cov.shrink()`,
-`lambda.var = 0` reproduces target D; the default also shrinks the
-variances towards their median. The plug-in uses raw per-cell counts
-(@sec-cov-normalisation); the denoised arm applies the same target to
-the projected denoised matrix (@sec-cov-preprocessing).
+The two targets act differently on the directions of the data.
+Shrinkage towards $c\mathbf{I}$ preserves the eigenvectors of
+$\boldsymbol{V}_j$, whereas shrinkage towards $\boldsymbol{\Delta}_j$
+generally rotates them, because $\boldsymbol{V}_j$ and
+$\boldsymbol{\Delta}_j$ need not commute. Diagonal-target shrinkage can
+therefore rotate estimated biological directions while improving the
+conditioning.
+
+In `corpcor::cov.shrink()`, `lambda.var = 0` reproduces target D; the
+default also shrinks the variances towards their median. The plug-in
+uses raw per-cell counts (@sec-cov-normalisation); the denoised arm
+applies the same target to the projected denoised matrix
+(@sec-cov-preprocessing).
 
 ## Gaussian factor analysis {#sec-cov-factor}
 
@@ -777,10 +815,15 @@ $$
 $$ {#eq-cov-fa-model}
 
 with $\boldsymbol{B}_j$ the $G\times H_j$ loadings and
-$\boldsymbol{\Psi}_j$ the diagonal matrix of uniquenesses. The factor
+$\boldsymbol{\Psi}_j$ the diagonal matrix of uniquenesses. The loadings
+are identified only up to an orthogonal rotation; only
+$\boldsymbol{B}_j\boldsymbol{B}_j^{\top}+\boldsymbol{\Psi}_j$ is used
+downstream
+([4.3](04-3-covariance-structures.html#sec-cs-identifiability)). The factor
 scores $\boldsymbol{f}_c$ are integrated out: DeCovarT uses only the
 marginal covariance. $H_j=0$ gives the diagonal model
-$\boldsymbol{\Delta}_j$; isotropic uniquenesses give probabilistic PCA
+$\boldsymbol{\Delta}_j$; isotropic uniquenesses, $\boldsymbol{\Psi}_j=\sigma^{2}\mathbf{I}$,
+give probabilistic PCA, a special case and not a separate estimator
 [TODO-cite: Murphy 2012, Machine Learning: A Probabilistic Perspective, MIT Press; ch. 12, sec. 12.1, eqs. 12.1–12.4, p. 381]{.highlight}.
 
 ### Fit by EM
@@ -936,111 +979,12 @@ technical part does not reach the bulk, which has no droplets
 
 {{< pagebreak >}}
 
-# Sparse precision estimators: sensitivity analyses {#sec-cov-sparse}
+# Sparse precision sensitivity analysis: Poisson–lognormal network {#sec-cov-sparse}
 
-The three estimators below test the plug-in against the assumption that
-$\boldsymbol{\Omega}_j$ is sparse. Each exports a covariance on the
-linear scale, so all are scored by the same criterion (@sec-cov-cv).
-
-## Graphical lasso with an unpenalised diagonal {#sec-cov-glasso}
-
-On the correlation $\boldsymbol{R}_j$, with
-$\boldsymbol{\Delta}_j=\operatorname{diag}(\boldsymbol{V}_j)$,
-
-$$
-\widehat{\boldsymbol{\Omega}}_{R}
-=\arg\min_{\boldsymbol{\Omega}\succ0}
-\Bigl[-\log\det\boldsymbol{\Omega}
-+\operatorname{tr}(\boldsymbol{R}_j\boldsymbol{\Omega})
-+\lambda\sum_{g\neq g'}|\omega_{gg'}|\Bigr],
-\qquad
-\widehat{\boldsymbol{\Omega}}_j=\boldsymbol{\Delta}_j^{-1/2}\widehat{\boldsymbol{\Omega}}_{R}\boldsymbol{\Delta}_j^{-1/2}
-$$ {#eq-glasso}
-
-[@friedmanSparseInverseCovariance2008; @mazumderGraphicalLassoNew2011].
-Working on $\boldsymbol{R}_j$ puts every gene on one scale for one
-$\lambda$; rescaling leaves the zeros and the partial correlations
-unchanged. With the diagonal unpenalised, the fitted covariance
-$\widehat{\boldsymbol{\Sigma}}_{R}=\widehat{\boldsymbol{\Omega}}_{R}^{-1}$
-has unit diagonal, so the exported
-$\widehat{\boldsymbol{\Sigma}}_j=\boldsymbol{\Delta}_j^{1/2}\widehat{\boldsymbol{\Sigma}}_{R}\boldsymbol{\Delta}_j^{1/2}$
-keeps the sample variances exactly. On the selected edges,
-$\hat\Sigma_{R,gg'}=R_{j,gg'}+\lambda\operatorname{sign}(\hat\omega_{gg'})$
-in the sign convention of @eq-glasso; off them,
-$|\hat\Sigma_{R,gg'}-R_{j,gg'}|\le\lambda$.
-
-**Why `glasso` rather than `huge`:** `huge.glasso()` always penalises the
-diagonal, which inflates every variance by $\lambda$ (@sec-cov-diagonal),
-whereas `glasso::glasso(penalize.diagonal = FALSE)` leaves it free
-[@zhaoHugePackageHighdimensional]. `glasso` 1.11 penalises the diagonal
-by default, so the argument must be set.
-
-## `SILGGM` after the nonparanormal map {#sec-cov-npn}
-
-`SILGGM` tests the entries of a Gaussian precision with a global FDR
-guarantee [@zhangSILGGMExtensivePackage2018]. Its input must be close to
-Gaussian, so the counts are first mapped to nonparanormal scores.
-
-**The map.** A nonparanormal vector has monotone $f_g$ with
-$f_g(x_g)\sim\mathcal{N}$ jointly
-[@liuNonparanormalSemiparametricEstimation2009]. By Sklar's theorem
-(appendix, @sec-cov-perspectives) the latent Gaussian copula carries
-the graph; the margins carry the scale. With $r_{cg}$ the rank of
-$x_{gc}$ among the $C_j$ cells, two regularisations keep $\Phi^{-1}$
-finite:
-
-$$
-\begin{aligned}
-\text{shrinkage:}&\quad \tilde z_{gc}=\Phi^{-1}\!\Bigl(\frac{r_{cg}}{C_j+1}\Bigr),\\
-\text{truncation:}&\quad \tilde z_{gc}=\Phi^{-1}\!\Bigl[\min\bigl\{1-\delta_{C_j},\max(\delta_{C_j},r_{cg}/C_j)\bigr\}\Bigr],
-\qquad
-\delta_{n}=\frac{1}{4n^{1/4}\sqrt{\pi\log n}} .
-\end{aligned}
-$$ {#eq-npn-shrink-trunc}
-
-Shrinkage is preferred. It moves each probability by at most
-$1/(C_j+1)$ and keeps every rank distinct. Truncation gives all ranks
-beyond $\delta_{C_j}$ the same score; $\delta_{C_j}$ is of order
-$C_j^{-1/4}$, fixed by the sample size rather than by the data, so it
-clips exactly the heavy upper tails that single-cell profiles have.
-Neither map helps with ties: all the zeros of a sparse gene share one
-score, so a gene detected in few cells carries few distinct values
-(@sec-cov-diagonal, cause (ii)).
-
-**De-sparsified edges and the FDR support.** The graphical-lasso
-estimate $\widehat{\boldsymbol{\Omega}}$ of the scores is biased by the
-$\ell_1$ term: its KKT condition reads
-$\boldsymbol{R}_j^{\mathrm{npn}}-\widehat{\boldsymbol{\Omega}}^{-1}+\lambda\widehat{\boldsymbol{Z}}=\boldsymbol{0}$,
-with $\boldsymbol{R}_j^{\mathrm{npn}}$ the correlation of the scores and
-$\widehat{\boldsymbol{Z}}$ a subgradient of the $\ell_1$ norm. One
-Newton step on the unpenalised score removes that bias,
-
-$$
-\check{\boldsymbol{\Omega}}
-=2\widehat{\boldsymbol{\Omega}}-\widehat{\boldsymbol{\Omega}}\boldsymbol{R}_j^{\mathrm{npn}}\widehat{\boldsymbol{\Omega}}
-=\widehat{\boldsymbol{\Omega}}+\lambda\widehat{\boldsymbol{\Omega}}\widehat{\boldsymbol{Z}}\widehat{\boldsymbol{\Omega}},
-$$ {#eq-desparsify}
-
-and $\sqrt{C_j}(\check\omega_{gg'}-\omega_{gg'})$ is asymptotically
-$\mathcal{N}(0,\omega_{gg}\omega_{g'g'}+\omega_{gg'}^{2})$ under
-sparsity and rate conditions
-[@jankovaConfidenceIntervalsHighdimensional2015]. `SILGGM`
-(`D-S_GL`, `global = TRUE`) thresholds the resulting $z$-statistics by
-the global FDR rule of @liuGaussianGraphicalModel2013.
-$\check{\boldsymbol{\Omega}}$ is dense and is not exported. Its role is
-the support.
-
-**What DeCovarT receives.** The covariance on the linear scale is refit
-under the zeros of the support (@eq-hard-cov-selection), on
-$\boldsymbol{V}_j$ or on the projected denoised matrix
-(@sec-cov-preprocessing). Two caveats follow. The refit exists only for
-$C_j-1\ge\operatorname{mlt}$ of the support (@sec-cov-regimes, layer 2);
-below it a penalty is needed again and the arm loses its advantage over
-@sec-cov-glasso. And a zero partial correlation of the latent copula
-need not be a zero partial correlation of the linear counts, so
-imposing the support on the linear scale is an approximation. The
-held-out score of @sec-cov-cv measures what that approximation costs.
-The tuning parameter is the FDR level $\alpha$.
+The estimator below tests the plug-in against the assumption that
+$\boldsymbol{\Omega}_j$ is sparse. It exports a covariance on the
+linear scale, so it is scored by the same criterion as the others
+(@sec-cov-cv).
 
 ## Poisson–lognormal network {#sec-cov-pln}
 
@@ -1135,11 +1079,10 @@ mean signature.
 
 Each estimator of @tbl-cov-estimators has one tuned parameter, except
 the two-parameter shrinkage: $\lambda$ for the shrinkage and the
-denoised shrinkage (searched around $\hat\lambda^{\ast}$), the pair
-$(\beta,\lambda)$ for the two-parameter shrinkage, the rank $H_j$ for
-per-type factor analysis and $H$ for shared loadings, $\lambda$ for the
-graphical lasso, $\alpha$ for `SILGGM`, $\lambda$ for `PLNnetwork`. All
-eight are tuned by the same score.
+denoised shrinkage, the pair $(\beta,\lambda)$ for the two-parameter
+shrinkage, the rank $H_j$ for per-type factor analysis and $H$ for
+shared loadings, and $\lambda$ for `PLNnetwork`. All six are tuned by
+the same score.
 
 **Score.** Split the $C_j$ cells of type $j$ into $K$ folds. Fit
 $(\widehat{\boldsymbol{\mu}}^{(-k)},\widehat{\boldsymbol{\Sigma}}^{(-k)})$
@@ -1215,7 +1158,7 @@ because single cells are Gaussian, and it uses only the mean and the
 covariance.
 
 **Comparing estimators: nested cross-validation.** Tuning needs one
-loop. Comparing the five tuned estimators needs two: an inner loop that
+loop. Comparing the tuned estimators needs two: an inner loop that
 chooses each tuning parameter on the training part of an outer fold,
 and an outer loop that scores the tuned estimators on cells the tuning
 never saw. Reporting the inner-loop maximum as the estimator's
@@ -1245,8 +1188,7 @@ lowers the correction (Commenges et al. 2012, eqs. 6–7, pp. 7–8).
 [TODO-cite: Commenges, Proust-Lima, Samieri & Liquet 2012, arXiv:1206.1753]{.highlight}
 :::
 
-An $\ell_1$ penalty is not differentiable at zero. For the graphical
-lasso and `PLNnetwork` we apply @eq-uacv on the active set, with the
+An $\ell_1$ penalty is not differentiable at zero. For `PLNnetwork` we apply @eq-uacv on the active set, with the
 support held fixed; that restriction is our reading, not the paper's.
 
 ### Bulk likelihood or held-out cells {#sec-cov-bulk-selection}
@@ -1331,7 +1273,7 @@ Each diagnostic in the table is computed on the exported
 $(\widehat{\boldsymbol{\mu}}_{\cdot j},\widehat{\boldsymbol{\Sigma}}_j)$
 on the linear scale. It needs neither an edge set nor a count of
 degrees of freedom, so it applies to the shrinkage plug-in and to the
-three sparse arms alike.
+sparse arm alike.
 
 | Diagnostic | Question it answers | Computation |
 |---|---|---|
@@ -1365,8 +1307,7 @@ uncertainty is pseudoreplication
 
 **Criteria that need a sparse support.** EBIC and BIC count $|E|+G$
 parameters, so they rank sparse maximum-likelihood fits but not
-shrinkage intensities, and at small $C_j$ EBIC returns empty graphs
-(@sec-grn-screening) [@foygelExtendedBayesianInformation2010]. StARS
+shrinkage intensities [@foygelExtendedBayesianInformation2010]. StARS
 chooses the least regularised graph whose edge instability across
 subsamples stays below a threshold
 [@liuStabilityApproachRegularization2010]. Stability selection reports
@@ -1374,7 +1315,7 @@ edge-inclusion frequencies under subsampling
 [@meinshausenStabilitySelection2010]. Thresholded adaptive validation
 targets the support as well
 [@laszkiewiczThresholdedAdaptiveValidation2021]. These are reported
-for the sparse arms only, beside the cross-validated choice.
+for the sparse arm only, beside the cross-validated choice.
 
 :::
 
@@ -1383,119 +1324,15 @@ for the sparse arms only, beside the cross-validated choice.
 
 # Discussion and conclusions {#sec-cov-discussion}
 
-[TODO (reply to Elias, 2026-11-20): compare the shrinkage plug-in with a graphical-lasso and a `PLNnetwork` plug-in on the same panels.]{.highlight}
+[TODO (reply to Elias, 2026-11-20): compare the shrinkage plug-in with a `PLNnetwork` plug-in on the same panels.]{.highlight}
 
-## The diagonal of the precision and near-diagonal estimates {#sec-cov-diagonal}
-
-### A diagonal entry is a conditional variance
-
-In a Gaussian graphical model,
-$\omega_{gg}=1/\operatorname{Var}(x_g\mid\boldsymbol{x}_{-g})$: the
-part of gene $g$'s variance that the other panel genes do not explain.
-On counts it mixes transcriptional bursting and auto-regulation,
-regulators outside the panel, and Poisson sampling, and
-$\boldsymbol{V}_j$ alone cannot separate them; at droplet depths
-sampling is the largest share for most genes
-[@sarkarSeparatingMeasurementExpression2021]. By @eq-schur-update,
-$\omega_{gg}$ also changes when a neighbour of $g$ enters or leaves the
-panel. A diagonal entry is neither a self-loop nor its sign
-(@nte-cov-lyapunov).
-
-### Penalising the diagonal biases the variances
-
-With a penalised diagonal the KKT conditions give
-$\hat\Sigma_{gg}=V_{gg}+\lambda$
-[@friedmanSparseInverseCovariance2008; @mazumderGraphicalLassoNew2011].
-On the correlation scale every implied correlation shrinks by about
-$1/(1+\lambda)$, in the same direction as Poisson attenuation
-(@sec-grn-attenuation). The penalty does not move the empty-graph
-threshold of @sec-grn-screening. DeCovarT's likelihood uses the
-variances directly, so this bias enters the deconvolution.
-
-::: callout-important
-## Decision
-
-Never penalise the diagonal of $\boldsymbol{\Omega}_j$: `glasso` with
-`penalize.diagonal = FALSE`, `PLNnetwork` with an unpenalised diagonal,
-shrinkage target D with `lambda.var = 0`. Schemes that re-estimate the
-diagonal after the off-diagonal step are compatible with this rule:
-SPACE estimates conditional variances from residuals
-[@pengPartialCorrelationEstimation2009]; the partial-correlation
-graphical lasso penalises only the partial correlations and is scale
-invariant, computed by alternating the two blocks
-[@carterExistenceOptimisationPartial2025]; the simplest version is a
-refit without penalty on a selected support (@eq-hard-cov-selection).
-:::
-
-### Why near-diagonal precisions appear {#sec-grn-diagonal}
-
-On Suppinger, an earlier pipeline (`huge`, EBIC) returned mostly
-diagonal $\widehat{\boldsymbol{\Omega}}_j$. Five causes compete with
-"no dependence"; the first three are checkable.
-
-- **(i) Pipeline fallbacks.** A gene constant within a type made the
-  earlier script return a diagonal covariance for the whole type;
-  failed solves were replaced by a diagonal that EBIC could select; and
-  EBIC mixed a correlation-scale fit with a covariance-scale
-  likelihood. These are fixed in the reproducibility code, and the
-  presence gate of the feature selection
-  ([presence](03-1-feature-selection.html#sec-fs-presence)) prevents the
-  first upstream.
-- **(ii) A transformation that ignores the count law.** Rank scores give
-  all zeros of a sparse gene one tied value, and standardising by the
-  marginal variance treats a Poisson-dominated gene and an
-  overdispersed gene alike. Both flatten correlations before any
-  penalty acts (Wu et al. 2020 warn against a naive nonparanormal map
-  on counts). [TODO-cite: Wu et al. 2020, joint Gaussian copula graphical models (JGCGM); key wuJointLearningMultiple2020 is in the book bib only]{.highlight}
-- **(iii) A panel built against within-type covariance.** Genes chosen for
-  a large between- to within-type ratio have small within-type
-  variance, where sampling noise dominates. Such a panel removes the
-  covariance DeCovarT is meant to model
-  ([selection effect](03-1-feature-selection.html#sec-fs-selection-effect)).
-  If the discriminative genes are close to conditionally independent
-  within each type, the covariance adds little to the mean signature,
-  which is itself a result.
-- **(iv) A detection threshold** (@sec-grn-screening).
-- **(v) Poisson attenuation** (@sec-grn-attenuation), which the
-  denoised covariance of @sec-raw-vs-denoised undoes in expectation.
-
-### A screening threshold, not an estimated absence {#sec-grn-screening}
-
-For any $\lambda$, the graphical lasso on $\boldsymbol{R}_j$ returns a
-diagonal $\widehat{\boldsymbol{\Omega}}$ exactly when
-$\max_{g\neq g'}|R_{j,gg'}|\le\lambda$, with or without a penalised
-diagonal [@mazumderGraphicalLassoNew2011]: "A large enough penalty
-level produces an empty graph"
-[@chiquetContributionsSparseMethods2015, p. 39]. Two orders of
-magnitude make that likely on single-cell data.
-
-- **Noise level.** Under independence the largest of the $G(G-1)/2$
-  sample correlations is about $\sqrt{4\log G/C_j}$, that is $0.35$ for
-  $G=500$ and $C_j=200$. A penalty that controls false edges sits near
-  that level.
-- **EBIC cost per edge.** With $\gamma=0.5$, EBIC charges
-  $\log C_j+4\gamma\log G\approx17.7$ per edge at the same sizes. One
-  edge of partial correlation $\rho$ raises twice the log-likelihood by
-  about $C_j\rho^{2}$, so only $|\rho|\gtrsim0.30$ survives.
-
-Neighbourhood selection behaves the same way: its finite-sample penalty
-sets every coefficient to zero when all
-$|r_{gg'}|\le\tilde\Phi^{-1}\{\alpha/(2G^{2})\}/\sqrt{C_j}$, about $0.55$
-for $G=1000$, $C_j=100$ and $\alpha=0.05$ (Meinshausen & Bühlmann 2006,
-eq. 9), and partial correlations below order $C_j^{-(1-\xi)/2}$ are not
-detected (assumption 5). A diagonal estimate says that no partial
-correlation is large **relative to $\sqrt{\log G/C_j}$**, not that the
-partial correlations are zero. The covariance plug-in avoids the
-threshold: shrinkage keeps every correlation, damped by $1-\lambda$.
-
-### Measurement attenuation on counts {#sec-grn-attenuation}
+## Measurement attenuation on counts {#sec-grn-attenuation}
 
 On UMI counts the observed covariance is the latent covariance plus a
 diagonal sampling term (@eq-raw-decomposition, @eq-pln-linear). Every
 correlation is attenuated, most for lowly expressed genes
 [@sarkarSeparatingMeasurementExpression2021;
-@chiquetPoissonLognormalModelVersatile2021], which pushes
-$\max|R_{j,gg'}|$ under the threshold of @sec-grn-screening. For two
+@chiquetPoissonLognormalModelVersatile2021]. For two
 genes with latent log-scale correlation $0.6$, latent variances $1$ and
 $e^{\mu_z}=0.5$ at $s_c=1$, @eq-pln-linear gives a mean count of $0.82$
 and a raw linear-scale correlation of about $0.28$. Removing the
@@ -1627,7 +1464,7 @@ DeCovarT counterpart is to split the type into subtypes.
   in Zhang and Zou's AR examples [@zhangSparsePrecisionMatrix2014]. A
   graphical horseshoe replaces the penalty path by global–local
   shrinkage [@liGraphicalHorseshoeEstimator2019]. These change the bias
-  and the assumptions, not the detection limit of @sec-grn-screening.
+  and the assumptions of the sparse estimator.
 - **Matrix-variate models.** `GmGM` models dependence between genes and
   between cells through a Kronecker sum of two precisions; the sum
   cannot separate regulation inside a cell from dependence across cells
@@ -1641,62 +1478,72 @@ DeCovarT counterpart is to split the type into subtypes.
 
 {{< pagebreak >}}
 
-::: {#nte-cov-joint .callout-note title="Joint and shared-topology estimation across types"}
+## Structured penalties: borrowing across cell types and gene modules {#sec-cov-structured .unnumbered .appendix}
 
-Rare types have few cells, and estimating each covariance alone wastes
-the structure they share with abundant types. A topology shared across
-types and refined per type is the natural scheme. The families differ
-in what they share.
+This section is a perspective. DeCovarT implements none of the penalties
+below: the current estimators fit each type alone (@sec-cov-estimators).
+The building blocks come from the chapter on structured penalties of
+Chiquet's habilitation thesis
+[@chiquetContributionsSparseMethods2015, ch. 3]. Here $\boldsymbol{\theta}$
+is its coefficient vector, $\mathcal{A}_k$ a group of indices and $w$ a
+weight (written $\omega$ there).
 
-- **Shrunk covariances.** The intertwined lasso fits each type on
-  $\alpha\boldsymbol{V}_j+(1-\alpha)\bar{\boldsymbol{V}}$, with
-  $\bar{\boldsymbol{V}}$ the cell-weighted pooled covariance
-  [@chiquetInferringMultipleGraphical2011;
-  @chiquetContributionsSparseMethods2015, pp. 49–50].
-- **Shared support, free weights.** The group graphical lasso
-  [@danaherJointGraphicalLasso2012] and the cooperative lasso
-  [@chiquetInferringMultipleGraphical2011;
-  @chiquetSparsitySigncoherentGroups2012] share edges across types. The
-  cooperative lasso assumes **sign coherence**: an edge may change
-  magnitude but not sign between types, because "sign swaps are very
-  unlikely" [@chiquetContributionsSparseMethods2015, p. 51].
-- **Shared weights.** The fused graphical lasso penalises
-  $|\omega^{(j)}_{gg'}-\omega^{(\ell)}_{gg'}|$
-  [@danaherJointGraphicalLasso2012]; PLNFGL puts a Poisson–lognormal
-  layer under it [@zhaiPLNFGLJointEstimation2026].
-- **Block priors.** SIMoNe penalises edges within modules less than
-  edges between modules, with modules from a stochastic block model
-  learnt by variational EM
-  ([Chiquet et al. 2009](https://doi.org/10.1093/bioinformatics/btn637);
-  @hollandStochasticBlockmodelsFirst1983).
-- **The difference itself.** A D-trace loss on
-  $\boldsymbol{\Omega}_1-\boldsymbol{\Omega}_2$ estimates the rewiring
-  without either network, and only the difference must be sparse
-  [@yuanDifferentialNetworkAnalysis2017;
-  @plaksienkoMethodsDifferentialNetwork2025].
+- Mixed norms. The group lasso penalises
+  $\sum_kw_k\lVert\boldsymbol{\theta}_{\mathcal{A}_k}\rVert_2$ and keeps
+  or drops each group as a block
+  [@yuanModelSelectionEstimation2006;
+  @chiquetContributionsSparseMethods2015, eq. 3.6, p. 69]. The
+  cooperative lasso admits only sign-coherent groups
+  [@chiquetSparsitySigncoherentGroups2012]: an edge may change magnitude
+  between types but not sign, because "sign swaps are very unlikely"
+  [@chiquetContributionsSparseMethods2015, p. 51].
+- Fused and graph penalties. The total-variation penalty
+  $\sum_{(i,j)\in E}w_{ij}\lvert\theta_i-\theta_j\rvert$ and the
+  graph-Laplacian penalty $\boldsymbol{\theta}^{\top}\boldsymbol{L}\boldsymbol{\theta}$
+  bring in prior information from a known graph with edge set $E$
+  [@chiquetContributionsSparseMethods2015, eqs. 3.7–3.8, p. 70].
+- Several graphs. Estimating the graphs of several conditions together,
+  with a shared or coupled penalty, is the multiple-graph problem of
+  @chiquetInferringMultipleGraphical2011.
 
----
+Two uses are open to DeCovarT.
 
-**Sign-coherent penalties are preferred.** The joint graphical lasso
-weights each type's log-likelihood by its cell count $C_j$, and the
-intertwined lasso pools covariances with the same weights. With one
-dominant population, a shared or fused penalty then lets the abundant
-type erase edges that only the rare types carry, and pulls the
-rare-type weights towards the dominant network. The argument concerns
-losses weighted by $C_j$; the single-precision D-trace loss of
-@zhangSparsePrecisionMatrix2014 has no such weighting, and its
-differential extension targets the difference rather than a shared
-network. DeCovarT also separates
-types partly through their covariance differences, which fusion
-shrinks. A shared support with sign coherence keeps the magnitudes
-free. Whatever the penalty, check by the nested score of @sec-cov-cv,
-per type, that the rare types do not lose held-out likelihood. Separate
-fits, as in the current pipeline, need one penalty per type: a common
-$\lambda$ is sensible only for samples "of similar sizes"
-[@chiquetContributionsSparseMethods2015, p. 49].
+Borrowing strength across the $J$ cell types. When $C_j$ is small, the
+entries of a rare type are poorly estimated, and a penalty on the same
+entry across types pulls them towards those of abundant types. The
+fused graphical lasso penalises $|\omega^{(j)}_{gg'}-\omega^{(\ell)}_{gg'}|$
+[@danaherJointGraphicalLasso2012], and PLNFGL puts a Poisson–lognormal
+layer under it [@zhaiPLNFGLJointEstimation2026]. The intertwined lasso
+fits each type on $\alpha\boldsymbol{V}_j+(1-\alpha)\bar{\boldsymbol{V}}$,
+with $\bar{\boldsymbol{V}}$ the cell-weighted pooled covariance
+[@chiquetInferringMultipleGraphical2011;
+@chiquetContributionsSparseMethods2015, pp. 49–50]. The nested comparison
+of the reproducibility book finds that, for the rare types, the best
+rule borrows across types, through shared loadings or the two-parameter
+shrinkage
+([reproducibility book, nested comparison](https://github.com/bastienchassagnol/DeCovarT_reproducibility/blob/main/docs/03-covariance-estimation.qmd)).
+Losses weighted by $C_j$ would let an abundant type erase edges that
+only rare types carry, and fusion shrinks the covariance differences by
+which DeCovarT separates the types. A shared support with sign coherence
+keeps the magnitudes free. Whatever the penalty, the nested score of
+@sec-cov-cv, per type, must show that no rare type loses held-out
+likelihood. Separate fits need one penalty per type: a common $\lambda$
+suits only samples "of similar sizes"
+[@chiquetContributionsSparseMethods2015, p. 49]. A D-trace loss on
+$\boldsymbol{\Omega}_1-\boldsymbol{\Omega}_2$ estimates the rewiring
+without either network
+[@yuanDifferentialNetworkAnalysis2017;
+@plaksienkoMethodsDifferentialNetwork2025].
 
-:::
-
+Known gene modules or pathways. Entries inside a known module can take a
+smaller weight $w_k$, that is a lower penalty, than entries between
+modules. A Laplacian $\boldsymbol{L}$ built from the pathway graph is the
+second route. The thesis does not report module-specific lower
+penalties: this use is our proposal, built from its weighted norms.
+SIMoNe is the nearest published case, with a lower penalty within
+modules that a stochastic block model learns rather than takes as known
+([Chiquet et al. 2009](https://doi.org/10.1093/bioinformatics/btn637);
+@hollandStochasticBlockmodelsFirst1983).
 
 {{< pagebreak >}}
 
@@ -1855,7 +1702,7 @@ $A_{gg'}=\mathbf{1}\{\hat\omega_{gg'}\neq 0\}$.
 -   hub overlap across types (rewiring of hubs is a DeCovarT-relevant
     summary);
 -   clustering coefficient, number of connected components, modularity;
--   overlap coefficients of edge **sets** between the three methods
+-   overlap coefficients of edge **sets** between estimators
     (intersection over the smaller set), which avoids punishing a
     method for returning a larger graph.
 
@@ -1886,9 +1733,10 @@ and `funkyheatmap` scoreboards live in the displays section of the reproducibili
     for two types make rewiring visible; a third panel of
     $|\hat\omega^{(j)}_{gg'}-\hat\omega^{(\ell)}_{gg'}|$ is the
     differential-network view.
--   **Upset plots of edge presence** across `huge`, `SILGGM` and
-    `PLNnetwork` at a fixed type $\times$ time: how many edges are
-    unique to one estimator, shared by two, or shared by all three.
+-   **Upset plots of edge presence** across estimators, for
+    example `PLNnetwork` at several penalty levels, at a fixed
+    type $\times$ time: how many edges are unique to one fit, shared by
+    two, or shared by all.
 -   **Upset plots of edge sign**, which is stricter. An edge is a
     signed pair
     $\bigl(\{g,g'\},\operatorname{sign}(\hat\omega_{gg'})\bigr)$.
@@ -1910,7 +1758,7 @@ support. Cluster genes with Leiden
 ([`igraph::cluster_leiden()`](https://igraph.org/r/html/1.3.4/cluster_leiden.html)):
 the weights enter the quality function directly, so modules reflect
 the strength of conditional dependence rather than a binary adjacency.
-Compare partitions across the three estimators (adjusted Rand index)
+Compare partitions across estimators (adjusted Rand index)
 and across types (rewiring of modules). Do not feed the dense
 $\check{\boldsymbol{\Omega}}$ into Leiden.
 

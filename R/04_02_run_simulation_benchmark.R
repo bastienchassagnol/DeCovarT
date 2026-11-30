@@ -52,9 +52,16 @@
     true_theta$generative_sigma
   }
 
+  single_cell <- identical(likelihood$name, "single_cell")
   described <- describe_simulation_scenario(
     true_theta = true_theta,
-    adjacency = true_theta$adjacency
+    adjacency = true_theta$adjacency,
+    law = if (single_cell) "single_cell" else "population",
+    n_cells = if (single_cell && !is.null(true_theta$n_cells)) {
+      true_theta$n_cells
+    } else {
+      1
+    }
   )
 
   simulated_data <- likelihood$simulate(

@@ -1,0 +1,536 @@
+# Covariance generators that set the geometry directly (vignette 04-3):
+# Celeux-Govaert volume-shape-orientation families, gene modules, a
+# size-like direction plus a low-rank biological subspace with prescribed
+# principal angles, and the fixed-mean-information perturbation that
+# targets a covariance share f_cov of the Fisher information.
+
+#' @noRd
+.random_orthonormal <- function(n_rows, n_cols, avoid = NULL) {
+  x <- matrix(stats::rnorm(n_rows * n_cols), n_rows, n_cols)
+  if (!is.null(avoid)) {
+    q_avoid <- qr.Q(qr(avoid))
+    x <- x - q_avoid %*% crossprod(q_avoid, x)
+  }
+  qr.Q(qr(x))[, seq_len(n_cols), drop = FALSE]
+}
+
+#' @noRd
+.covariance_names <- function(sigma, n_genes, n_celltypes, gene_names) {
+  if (is.null(gene_names)) {
+    gene_names <- paste0("gene_", seq_len(n_genes))
+  }
+  dimnames(sigma) <- list(
+    gene_names,
+    gene_names,
+    paste0("celltype_", seq_len(n_celltypes))
+  )
+  sigma
+}
+
+#' @noRd
+.with_optional_seed <- function(seed, expr) {
+  if (is.null(seed)) {
+    return(expr)
+  }
+  withr::with_seed(seed, expr)
+}
+
+#' Principal angles between two subspaces
+#'
+#' @description
+#' Angles \eqn{0\le\theta_1\le\dots\le\theta_d\le\pi/2} between the column
+#' spaces of `u1` and `u2`, from the singular values of
+#' \eqn{\mathbf Q_1^{\top}\mathbf Q_2}, with \eqn{\mathbf Q_k} orthonormal
+#' bases (Bjorck and Golub, 1973).
+#'
+#' @param u1,u2 Matrices with the same number of rows.
+#' @param degrees Return degrees (`TRUE`) or radians.
+#' @return Numeric vector of length \eqn{\min(\mathrm{rank})}.
+#' @examples
+#' u1 <- diag(4)[, 1:2]
+#' u2 <- rotate_subspace(u1, angles = c(30, 60), seed = 1)
+#' principal_angles(u1, u2)
+#' @export
+#' @seealso [rotate_subspace()], [generate_factor_covariances()]
+principal_angles <- function(u1, u2, degrees = TRUE) {
+  u1 <- as.matrix(u1)
+  u2 <- as.matrix(u2)
+  if (nrow(u1) != nrow(u2)) {
+    stop("`u1` and `u2` need the same number of rows.", call. = FALSE)
+  }
+  q1 <- qr.Q(qr(u1))
+  q2 <- qr.Q(qr(u2))
+  cosines <- svd(crossprod(q1, q2), nu = 0L, nv = 0L)$d
+  angles <- acos(pmin(pmax(cosines, 0), 1))
+  if (degrees) angles * 180 / pi else angles
+}
+
+#' Rotate a subspace by prescribed principal angles
+#'
+#' @description
+#' Returns an orthonormal basis \eqn{\mathbf U_2=\mathbf U_1\mathbf C+
+#' \mathbf Q\mathbf S} with \eqn{\mathbf C=\mathrm{diag}(\cos\theta_k)},
+#' \eqn{\mathbf S=\mathrm{diag}(\sin\theta_k)} and \eqn{\mathbf Q}
+#' orthonormal and orthogonal to \eqn{\mathbf U_1} (and to `avoid`). The
+#' principal angles between \eqn{\mathbf U_1} and \eqn{\mathbf U_2} are
+#' then exactly `angles`, and any spectrum carried by the two bases is
+#' unchanged.
+#'
+#' @param u Orthonormal basis \eqn{\mathbf U_1} (\eqn{G\times d}).
+#' @param angles Principal angles, length \eqn{d} (or one value,
+#'   recycled).
+#' @param avoid Optional matrix whose columns \eqn{\mathbf Q} must also be
+#'   orthogonal to (for instance the size directions).
+#' @param degrees Whether `angles` are in degrees.
+#' @param seed Optional seed for the draw of \eqn{\mathbf Q}.
+#' @return Orthonormal \eqn{G\times d} matrix.
+#' @examples
+#' u1 <- diag(6)[, 1:2]
+#' u2 <- rotate_subspace(u1, 45, seed = 2)
+#' principal_angles(u1, u2)
+#' @export
+#' @seealso [principal_angles()]
+rotate_subspace <- function(
+  u,
+  angles,
+  avoid = NULL,
+  degrees = TRUE,
+  seed = NULL
+) {
+  u <- qr.Q(qr(as.matrix(u)))
+  d <- ncol(u)
+  angles <- rep_len(as.numeric(angles), d)
+  if (degrees) {
+    angles <- angles * pi / 180
+  }
+  if (any(angles < 0) || any(angles > pi / 2 + 1e-12)) {
+    stop("Principal angles must lie in [0, 90] degrees.", call. = FALSE)
+  }
+  n_free <- nrow(u) - d - if (is.null(avoid)) 0L else qr(avoid)$rank
+  if (n_free < d) {
+    stop("Not enough dimensions left for the rotated subspace.", call. = FALSE)
+  }
+  q <- .with_optional_seed(seed, .random_orthonormal(nrow(u), d, cbind(u, avoid)))
+  u %*% diag(cos(angles), d) + q %*% diag(sin(angles), d)
+}
+
+#' Covariance families of the volume-shape-orientation decomposition
+#'
+#' @description
+#' Builds one \eqn{G\times G} covariance per cell type,
+#' \eqn{\boldsymbol\Sigma_j=\lambda_j\mathbf D_j\mathbf A_j\mathbf D_j^{\top}},
+#' with volume \eqn{\lambda_j=|\boldsymbol\Sigma_j|^{1/G}}, shape
+#' \eqn{\mathbf A_j} diagonal with determinant one, and orientation
+#' \eqn{\mathbf D_j} orthogonal (Celeux and Govaert, 1995).
+#' The family name gives, in order, whether volume, shape and orientation
+#' are Equal across types, Variable, or the Identity:
+#'
+#' - `"VII"`: \eqn{\lambda_j\mathbf I}, spherical, volumes vary;
+#' - `"VVI"`: diagonal, volumes and shapes vary;
+#' - `"EEE"`: one ellipsoid shared by every type;
+#' - `"EEV"`: same volume and shape, orientation varies;
+#' - `"VVE"`: same orientation, volume and shape vary.
+#'
+#' @param family One of `"VII"`, `"VVI"`, `"EEE"`, `"EEV"`, `"VVE"`.
+#' @param n_genes,n_celltypes Dimensions \eqn{G} and \eqn{J}.
+#' @param volumes Volumes \eqn{\lambda_j} (recycled to \eqn{J}); the
+#'   first is used for every type when the volume is Equal.
+#' @param shape_spread Standard deviation of the log eigenvalues of
+#'   \eqn{\mathbf A_j} before they are normalised to a unit determinant.
+#' @param gene_names Optional gene names.
+#' @param seed Optional seed.
+#' @return A list with `sigma` (\eqn{G\times G\times J}), `volume`
+#'   (length \eqn{J}), `shape` (\eqn{G\times J}, the diagonal of each
+#'   \eqn{\mathbf A_j}), `orientation` (list of \eqn{\mathbf D_j}) and
+#'   `family`.
+#' @examples
+#' eev <- generate_gpcm_covariances("EEV", n_genes = 5, n_celltypes = 3, seed = 1)
+#' apply(eev$sigma, 3, function(s) round(eigen(s)$values, 3))
+#' @export
+#' @seealso [generate_factor_covariances()], [generate_block_covariance()]
+generate_gpcm_covariances <- function(
+  family = c("VII", "VVI", "EEE", "EEV", "VVE"),
+  n_genes,
+  n_celltypes,
+  volumes = seq(1, 2, length.out = n_celltypes),
+  shape_spread = 0.5,
+  gene_names = NULL,
+  seed = NULL
+) {
+  family <- match.arg(family)
+  n_genes <- as.integer(n_genes)
+  n_celltypes <- as.integer(n_celltypes)
+  volumes <- rep_len(as.numeric(volumes), n_celltypes)
+  if (any(!is.finite(volumes)) || any(volumes <= 0)) {
+    stop("`volumes` must be positive.", call. = FALSE)
+  }
+  draw_shape <- function() {
+    a <- exp(stats::rnorm(n_genes, sd = shape_spread))
+    sort(a / exp(mean(log(a))), decreasing = TRUE)
+  }
+  .with_optional_seed(seed, {
+    letters3 <- strsplit(family, "")[[1L]]
+    vol <- if (letters3[[1L]] == "E") rep(volumes[[1L]], n_celltypes) else volumes
+    shapes <- switch(
+      EXPR = letters3[[2L]],
+      I = matrix(1, n_genes, n_celltypes),
+      E = matrix(draw_shape(), n_genes, n_celltypes),
+      V = vapply(seq_len(n_celltypes), function(j) draw_shape(), numeric(n_genes))
+    )
+    shared_d <- .random_orthonormal(n_genes, n_genes)
+    orientation <- lapply(seq_len(n_celltypes), function(j) {
+      switch(
+        EXPR = letters3[[3L]],
+        I = diag(n_genes),
+        E = shared_d,
+        V = .random_orthonormal(n_genes, n_genes)
+      )
+    })
+  })
+  sigma <- array(0, c(n_genes, n_genes, n_celltypes))
+  for (j in seq_len(n_celltypes)) {
+    d <- orientation[[j]]
+    sigma[,, j] <- .symmetrise(vol[[j]] * d %*% (shapes[, j] * t(d)))
+  }
+  list(
+    sigma = .covariance_names(sigma, n_genes, n_celltypes, gene_names),
+    volume = vol,
+    shape = shapes,
+    orientation = orientation,
+    family = family
+  )
+}
+
+#' Gene-module (block) covariances
+#'
+#' @description
+#' Each cell type groups the genes into modules: genes of one module
+#' share a correlation `within`, genes of different modules are
+#' uncorrelated, and every gene has variance `variance`. The module
+#' membership is drawn per cell type (a random permutation of the module
+#' labels), so two types share the same block sizes and correlation but
+#' couple different genes.
+#'
+#' @param n_genes,n_celltypes Dimensions \eqn{G} and \eqn{J}.
+#' @param block_sizes Module sizes summing to \eqn{G}.
+#' @param within Within-module correlation, in \eqn{(-1/(b-1),1)} for a
+#'   block of size \eqn{b}; recycled to \eqn{J}.
+#' @param variance Gene variance.
+#' @param shared_membership If `TRUE`, every type uses the same modules
+#'   (only `within` then differs between types).
+#' @param gene_names Optional gene names.
+#' @param seed Optional seed.
+#' @return A list with `sigma` (\eqn{G\times G\times J}) and `membership`
+#'   (\eqn{G\times J} module labels).
+#' @examples
+#' blk <- generate_block_covariance(6, 2, block_sizes = c(3, 3), within = 0.6, seed = 1)
+#' blk$membership
+#' @export
+#' @seealso [generate_gpcm_covariances()]
+generate_block_covariance <- function(
+  n_genes,
+  n_celltypes,
+  block_sizes,
+  within = 0.5,
+  variance = 1,
+  shared_membership = FALSE,
+  gene_names = NULL,
+  seed = NULL
+) {
+  n_genes <- as.integer(n_genes)
+  if (sum(block_sizes) != n_genes) {
+    stop("`block_sizes` must sum to `n_genes`.", call. = FALSE)
+  }
+  within <- rep_len(as.numeric(within), n_celltypes)
+  labels <- rep(seq_along(block_sizes), block_sizes)
+  membership <- .with_optional_seed(seed, {
+    vapply(
+      seq_len(n_celltypes),
+      function(j) if (shared_membership) labels else sample(labels),
+      integer(n_genes)
+    )
+  })
+  sigma <- array(0, c(n_genes, n_genes, n_celltypes))
+  for (j in seq_len(n_celltypes)) {
+    same <- outer(membership[, j], membership[, j], "==")
+    r <- ifelse(same, within[[j]], 0)
+    diag(r) <- 1
+    if (min(eigen(r, symmetric = TRUE, only.values = TRUE)$values) <= 0) {
+      stop("`within` gives a covariance that is not positive definite.", call. = FALSE)
+    }
+    sigma[,, j] <- variance * r
+  }
+  list(
+    sigma = .covariance_names(sigma, n_genes, n_celltypes, gene_names),
+    membership = membership
+  )
+}
+
+#' Low-rank factor covariances with a size direction
+#'
+#' @description
+#' One covariance per cell type, the sum of three labelled parts,
+#' \deqn{\boldsymbol\Sigma_j=\tau^2\boldsymbol u_j\boldsymbol u_j^{\top}
+#' +\mathbf U_j\boldsymbol\Lambda\mathbf U_j^{\top}+\sigma^2\mathbf I,}
+#' a size-like direction \eqn{\boldsymbol u_j=\boldsymbol\mu_{\cdot j}/
+#' \lVert\boldsymbol\mu_{\cdot j}\rVert} (a cell-wide factor moves every
+#' gene along the mean profile), a biological subspace
+#' \eqn{\mathbf U_j} of dimension \eqn{d} with spectrum
+#' \eqn{\boldsymbol\Lambda}, and an isotropic residual. \eqn{\mathbf U_1}
+#' is drawn orthogonal to every size direction, and \eqn{\mathbf U_j}
+#' (\eqn{j\ge2}) is \eqn{\mathbf U_1} rotated by the principal angles
+#' `angle` ([rotate_subspace()]): all types share the spectrum and differ
+#' in orientation only (an EEV-type construction on the biological part).
+#' The orthogonality to the size directions is a simulation convention
+#' that makes the three parts identifiable, not a biological statement.
+#'
+#' @param mean_signature_matrix Means (\eqn{G\times J}), used for the size
+#'   directions and the names.
+#' @param n_factors Dimension \eqn{d} of the biological subspace.
+#' @param factor_variances Spectrum \eqn{\boldsymbol\Lambda} (length
+#'   \eqn{d}).
+#' @param size_variance \eqn{\tau^2}; `0` drops the size part.
+#' @param residual_variance \eqn{\sigma^2}.
+#' @param angle Principal angle(s), in degrees, between \eqn{\mathbf U_1}
+#'   and every other \eqn{\mathbf U_j}; one value, or one per type
+#'   \eqn{j\ge2}. Both principal angles take that value.
+#' @param seed Optional seed.
+#' @return A list with arrays `total`, `size`, `biological`, `residual`
+#'   (\eqn{G\times G\times J}, `total` their sum), `subspaces` (list of
+#'   \eqn{\mathbf U_j}) and `angles` (principal angles to \eqn{\mathbf
+#'   U_1}, degrees).
+#' @examples
+#' mu <- generate_mean_signature_matrix(20, 3, seed = 1, nonnegative = TRUE,
+#'   target_gram = matrix(c(1, .9, .1, .9, 1, .1, .1, .1, 1), 3))
+#' fac <- generate_factor_covariances(mu, angle = 60, seed = 2)
+#' fac$angles
+#' @export
+#' @seealso [rotate_subspace()], [generate_gpcm_covariances()],
+#'   [perturb_covariances_fcov()]
+generate_factor_covariances <- function(
+  mean_signature_matrix,
+  n_factors = 2L,
+  factor_variances = c(3, 1.5),
+  size_variance = 1,
+  residual_variance = 0.5,
+  angle = 60,
+  seed = NULL
+) {
+  mu <- as.matrix(mean_signature_matrix)
+  n_genes <- nrow(mu)
+  n_celltypes <- ncol(mu)
+  n_factors <- as.integer(n_factors)
+  factor_variances <- rep_len(as.numeric(factor_variances), n_factors)
+  angle <- rep_len(as.numeric(angle), n_celltypes - 1L)
+  if (residual_variance <= 0 || any(factor_variances < 0) || size_variance < 0) {
+    stop("Variances must be nonnegative and the residual positive.", call. = FALSE)
+  }
+  size_dirs <- sweep(mu, 2L, sqrt(colSums(mu^2)), "/")
+  if (n_genes - qr(size_dirs)$rank < 2L * n_factors) {
+    stop("Too few genes for the requested subspaces.", call. = FALSE)
+  }
+  subspaces <- .with_optional_seed(seed, {
+    u1 <- .random_orthonormal(n_genes, n_factors, size_dirs)
+    c(list(u1), lapply(angle, function(a) {
+      rotate_subspace(u1, a, avoid = size_dirs)
+    }))
+  })
+  empty <- array(0, c(n_genes, n_genes, n_celltypes))
+  size <- biological <- residual <- empty
+  for (j in seq_len(n_celltypes)) {
+    size[,, j] <- size_variance * tcrossprod(size_dirs[, j])
+    u <- subspaces[[j]]
+    biological[,, j] <- u %*% (factor_variances * t(u))
+    residual[,, j] <- residual_variance * diag(n_genes)
+  }
+  name <- function(x) {
+    dimnames(x) <- list(rownames(mu), rownames(mu), colnames(mu))
+    x
+  }
+  list(
+    total = name(size + biological + residual),
+    size = name(size),
+    biological = name(biological),
+    residual = name(residual),
+    subspaces = subspaces,
+    angles = vapply(
+      subspaces,
+      function(u) min(principal_angles(subspaces[[1L]], u)),
+      numeric(1)
+    )
+  )
+}
+
+#' Covariances with a target covariance share of the Fisher information
+#'
+#' @description
+#' Fixed-mean-information construction for the single-cell law. With a
+#' base covariance \eqn{\boldsymbol S}, symmetric modes
+#' \eqn{\mathbf E_q} and loadings \eqn{\boldsymbol a_q} orthogonal to the
+#' anchor composition (\eqn{\boldsymbol p_0^{\top}\boldsymbol a_q=0}),
+#' \deqn{\boldsymbol\Sigma_{W,j}(t)=\boldsymbol S+t\sum_qa_{jq}\mathbf E_q}
+#' keeps \eqn{\boldsymbol S_W(\boldsymbol p_0)=\boldsymbol S} for every
+#' \eqn{t}. The tangent mean information at \eqn{\boldsymbol p_0} is then
+#' fixed, the tangent covariance information is
+#' \eqn{t^2}\eqn{K}, and the covariance share
+#' \eqn{f_{\mathrm{cov}}=t^2K/(M+t^2K)} reaches a target \eqn{f^\star} at
+#' \deqn{t^\star=\sqrt{f^\star M/\{(1-f^\star)K\}},}
+#' with \eqn{M} and \eqn{K} the traces of the tangent mean information and
+#' of the tangent covariance information at \eqn{t=1}. Every
+#' \eqn{\boldsymbol\Sigma_{W,j}(t)} is positive definite for
+#' \eqn{0\le t<t_{\max}}, \eqn{t_{\max}=\min_j\{-1/\lambda_{\min}(\mathbf
+#' B_j)\}} over the \eqn{\mathbf B_j=\sum_qa_{jq}\boldsymbol S^{-1/2}
+#' \mathbf E_q\boldsymbol S^{-1/2}} with a negative eigenvalue.
+#'
+#' With the anchor \eqn{\boldsymbol\Sigma_{B,j}=\boldsymbol\Sigma_{W,j}/
+#' (np_{0j})}, the population covariance at \eqn{\boldsymbol p_0} is also
+#' \eqn{\boldsymbol S/n} for every \eqn{t}.
+#'
+#' @param base Base covariance \eqn{\boldsymbol S} (\eqn{G\times G}).
+#' @param mean_signature_matrix Means (\eqn{G\times J}).
+#' @param p0 Anchor composition.
+#' @param modes List of \eqn{Q} symmetric \eqn{G\times G} modes
+#'   \eqn{\mathbf E_q}, or `NULL` to draw them ([fcov_modes()]).
+#' @param loadings \eqn{J\times Q} matrix \eqn{\mathbf A}, with
+#'   \eqn{\boldsymbol p_0^{\top}\mathbf A=\boldsymbol 0}; `NULL` draws them.
+#' @param target Target share \eqn{f^\star\in[0,1)}.
+#' @param n_cells Number of cells \eqn{n} (enters \eqn{M}).
+#' @param safety Fraction of \eqn{t_{\max}} beyond which the target is
+#'   flagged as not admissible.
+#' @param n_modes Number of modes drawn when `modes` is `NULL`.
+#' @param seed Optional seed for the draws.
+#' @return A list with `sigma` (\eqn{G\times G\times J} at \eqn{t^\star}),
+#'   `t`, `t_max`, `admissible`, `f_cov` (achieved), `M`, `K`, `modes` and
+#'   `loadings`.
+#' @examples
+#' mu <- generate_mean_signature_matrix(6, 3, seed = 1)
+#' s <- diag(6)
+#' out <- perturb_covariances_fcov(s, mu, rep(1, 3) / 3, target = 0.25,
+#'   n_cells = 100, seed = 2)
+#' c(out$f_cov, out$t, out$t_max)
+#' @export
+#' @seealso [fisher_split()], [fcov_modes()]
+perturb_covariances_fcov <- function(
+  base,
+  mean_signature_matrix,
+  p0,
+  modes = NULL,
+  loadings = NULL,
+  target,
+  n_cells = 1,
+  safety = 0.85,
+  n_modes = length(p0) - 1L,
+  seed = NULL
+) {
+  base <- .symmetrise(as.matrix(base))
+  mu <- as.matrix(mean_signature_matrix)
+  p0 <- as.numeric(p0)
+  n_celltypes <- length(p0)
+  if (length(target) != 1L || target < 0 || target >= 1) {
+    stop("`target` must lie in [0, 1).", call. = FALSE)
+  }
+  if (is.null(modes) || is.null(loadings)) {
+    drawn <- fcov_modes(base, p0, n_modes = n_modes, seed = seed)
+    if (is.null(modes)) modes <- drawn$modes
+    if (is.null(loadings)) loadings <- drawn$loadings
+  }
+  loadings <- as.matrix(loadings)
+  if (max(abs(crossprod(p0, loadings))) > 1e-8) {
+    stop("`loadings` must be orthogonal to `p0`.", call. = FALSE)
+  }
+  build <- function(t) {
+    sigma <- array(0, c(nrow(base), nrow(base), n_celltypes))
+    for (j in seq_len(n_celltypes)) {
+      d <- Reduce(`+`, Map(function(e, a) a * e, modes, loadings[j, ]))
+      sigma[,, j] <- .symmetrise(base + t * d)
+    }
+    dimnames(sigma) <- list(rownames(mu), rownames(mu), colnames(mu))
+    sigma
+  }
+  root <- .inverse_sqrt_spd(base)
+  t_max <- Inf
+  for (j in seq_len(n_celltypes)) {
+    d <- Reduce(`+`, Map(function(e, a) a * e, modes, loadings[j, ]))
+    lam <- min(eigen(root %*% d %*% root, symmetric = TRUE, only.values = TRUE)$values)
+    if (lam < 0) t_max <- min(t_max, -1 / lam)
+  }
+  at_one <- fisher_split(p0, mu, build(min(1, 0.5 * t_max)), "single_cell", n_cells)
+  scale_back <- min(1, 0.5 * t_max)
+  m_trace <- sum(diag(at_one$tangent$mean))
+  k_trace <- sum(diag(at_one$tangent$cov)) / scale_back^2
+  t_star <- if (target == 0) 0 else sqrt(target * m_trace / ((1 - target) * k_trace))
+  admissible <- t_star <= safety * t_max
+  sigma <- if (admissible) build(t_star) else NULL
+  f_cov <- if (admissible) {
+    fisher_split(p0, mu, sigma, "single_cell", n_cells)$f_cov
+  } else {
+    NA_real_
+  }
+  list(
+    sigma = sigma,
+    t = t_star,
+    t_max = t_max,
+    admissible = admissible,
+    f_cov = f_cov,
+    M = m_trace,
+    K = k_trace,
+    modes = modes,
+    loadings = loadings
+  )
+}
+
+#' Random modes for the fixed-mean-information construction
+#'
+#' @description
+#' Draws \eqn{Q} modes \eqn{\mathbf E_q=\boldsymbol S^{1/2}\mathbf H_q
+#' \boldsymbol S^{1/2}} with \eqn{\mathbf H_q} symmetric, traceless and of
+#' unit Frobenius norm (so \eqn{\mathrm{tr}(\boldsymbol S^{-1}\mathbf
+#' E_q)=0}: the covariance information also survives when the scales are
+#' estimated), and loadings \eqn{\boldsymbol a_q} in the orthogonal
+#' complement of \eqn{\boldsymbol p_0}. With \eqn{Q\ge J-1} and
+#' independent \eqn{\mathbf H_q}, every contrast receives covariance
+#' information.
+#'
+#' @param base Base covariance \eqn{\boldsymbol S}.
+#' @param p0 Anchor composition.
+#' @param n_modes Number of modes \eqn{Q}.
+#' @param seed Optional seed.
+#' @return A list with `modes` (list of \eqn{G\times G}) and `loadings`
+#'   (\eqn{J\times Q}).
+#' @examples
+#' m <- fcov_modes(diag(4), rep(1, 3) / 3, n_modes = 2, seed = 1)
+#' round(m$loadings, 3)
+#' @export
+#' @seealso [perturb_covariances_fcov()]
+fcov_modes <- function(base, p0, n_modes = length(p0) - 1L, seed = NULL) {
+  base <- .symmetrise(as.matrix(base))
+  n_genes <- nrow(base)
+  p0 <- as.numeric(p0)
+  e <- eigen(base, symmetric = TRUE)
+  half <- e$vectors %*% (sqrt(e$values) * t(e$vectors))
+  complement <- qr.Q(qr(cbind(p0, diag(length(p0)))))[, -1L, drop = FALSE]
+  .with_optional_seed(seed, {
+    modes <- lapply(seq_len(n_modes), function(q) {
+      h <- matrix(stats::rnorm(n_genes^2), n_genes)
+      h <- (h + t(h)) / 2
+      h <- h - diag(sum(diag(h)) / n_genes, n_genes)
+      h <- h / sqrt(sum(h^2))
+      .symmetrise(half %*% h %*% half)
+    })
+    loadings <- if (n_modes <= ncol(complement)) {
+      complement[, seq_len(n_modes), drop = FALSE]
+    } else {
+      complement %*% matrix(stats::rnorm(ncol(complement) * n_modes), ncol(complement))
+    }
+  })
+  list(modes = modes, loadings = loadings)
+}
+
+#' @noRd
+.inverse_sqrt_spd <- function(x) {
+  e <- eigen(.symmetrise(x), symmetric = TRUE)
+  if (min(e$values) <= 0) {
+    stop("The base covariance must be positive definite.", call. = FALSE)
+  }
+  e$vectors %*% (1 / sqrt(e$values) * t(e$vectors))
+}

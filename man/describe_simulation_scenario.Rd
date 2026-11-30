@@ -8,7 +8,9 @@ describe_simulation_scenario(
   true_theta,
   adjacency = NULL,
   active_tol = 1e-08,
-  include_mixsim = TRUE
+  include_mixsim = TRUE,
+  law = c("population", "single_cell"),
+  n_cells = 1
 )
 }
 \arguments{
@@ -23,6 +25,16 @@ supplied.}
 
 \item{include_mixsim}{Logical. If \code{TRUE} (default), compute MixSim
 BarOmega and MaxOmega in one overlap pass. Set \code{FALSE} to skip.}
+
+\item{law}{Covariance law of the bulk: \code{"population"} (default),
+\eqn{\sum_jp_j^2\boldsymbol\Sigma_j}, or \code{"single_cell"},
+\eqn{\boldsymbol S_W(\boldsymbol p)/n}, with \code{sigma} holding the
+per-cell covariances \eqn{\boldsymbol\Sigma_{W,j}}. It sets
+\eqn{\boldsymbol\Sigma(\boldsymbol p)} and the Fisher split
+(\code{\link[=fisher_split]{fisher_split()}}); the overlap and distance columns describe the
+component laws and do not depend on it.}
+
+\item{n_cells}{Number of cells \eqn{n} of the bulk (single-cell law).}
 }
 \value{
 A list with:
@@ -69,7 +81,7 @@ out$descriptors$h_star
 out$call
 }
 \seealso{
-\code{\link[=run_simulation_benchmark]{run_simulation_benchmark()}}, \code{\link[=expected_fisher_unconstrained]{expected_fisher_unconstrained()}},
+\code{\link[=run_simulation_benchmark]{run_simulation_benchmark()}}, \code{\link[=expected_fisher_population]{expected_fisher_population()}},
 \code{\link[=compute_shannon_entropy]{compute_shannon_entropy()}}, \code{\link[=composition_from_entropy]{composition_from_entropy()}},
 \code{\link[=helmert_basis]{helmert_basis()}}, \code{\link[=compute_average_overlap]{compute_average_overlap()}},
 \code{\link[=compute_average_riemannian]{compute_average_riemannian()}}

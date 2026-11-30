@@ -733,35 +733,32 @@ $\boldsymbol{\Sigma}_{j}$ carries the remaining discriminative signal.
   \label{fig:hd}
 \end{figure}
 
-\subsection{Single-cell scenario: four cell types in two lineages}
+\subsection{Matched single-cell and population experiment}
 \label{sec:sc-hierarchical}
 
 \begin{itemize}
-  \item role: test the single-cell model \eqref{eq:sc-model}, its two scales and its intervals on a lineage structure
-        in which each type has a close sibling; design in Section~\ref{sec:sc-hierarchical-design}
-  \item \(64\) crossed scenarios, composition, sibling overlap, number of cells per bulk, cell sizes, number of genes
-        and platform scale \(a=1\) or \(5\), two levels each
-  \item methods: \texttt{lsei} (its scale fixed at one is misspecified for a single-cell bulk, whose scale is
-        \(c=a\,n_{i}\), with \(n_{i}\in\{10^{3},10^{5}\}\)), NNLS (the same least squares with a free scale),
-        the robust linear model, \emph{CIBERSORT}, the
-        DeCovarT single-cell fit with Newton--Raphson and L-BFGS-B, its Firth fit, \emph{MEAD}, \emph{RNA-Sieve} and
-        \emph{ReDeconv}, under the protocol of Section~\ref{sec:hd} with a reference panel of \(R\) individuals and
-        \(20\) cells per type and individual
-  \item intervals: those of Section~\ref{sec:bivariate}, with the REML calibration of the ILR and profile intervals
-        (Section~\ref{sec:sc-inference}); Wald intervals for \(c\) and \(\phi\), and for the platform scale
-        \(a=\phi/c\) and the cell count \(n=c^{2}/\phi\), formed on the log scale so that both stay positive; \(\hat n\) is a
-        number of cells here only because \(a\) is known to the generator; at a boundary estimate of L-BFGS-B, the
-        intervals of the scales are not reported either (Section~\ref{sec:bivariate})
-  \item code and outputs: \repo{blob/main/scripts/fig06_single_cell_hierarchical.R}{script},
-        \vignette{R4-single-cell-hierarchical.html}{vignette}, \repo{tree/main/output/fig06}{plot books}
+  \item role: compare the population law \(\sum_jp_j^{2}\boldsymbol{\Sigma}_{B,j}\) with the single-cell law
+        \(\sum_jp_j\boldsymbol{\Sigma}_{W,j}/n\) on the same means, compositions and covariances, and measure what the
+        covariance adds to a mean-only fit; design in Section~\ref{sec:sc-hierarchical-design}
+  \item design: \(G=20\) genes and \(J=3\) types with the mean signature of Section~\ref{sec:hd}; anchor
+        \(\boldsymbol{\Sigma}_{W,j}=np_{0j}\boldsymbol{\Sigma}_{B,j}\) at the barycentre \(\boldsymbol{p}_{0}\), so that both laws
+        have the same covariance, hence the same mean information, at \(\boldsymbol{p}_{0}\); covariance share of the
+        Fisher information \(f_{\mathrm{cov}}\in\{0,0.05,0.10,0.25,0.50\}\) set by perturbing a factor covariance at fixed
+        mean information; fixed cell counts \(m_{j}=np_{j}\), known scales, paired bulks on common random numbers
+  \item methods: nested estimators (constrained least squares, weighted and generalised least squares with a frozen
+        covariance at the barycentre or at the truth, diagonal and dense likelihoods), and the competitors of
+        Section~\ref{sec:hd}
+  \item code and outputs: \repo{blob/main/scripts/fig07_matched_core.R}{script},
+        \vignette{R2-matched-core.html}{vignette}, \repo{tree/main/output/fig07}{plot books}
 \end{itemize}
 
 \begin{figure}[ht]
   \centering
-  \fbox{\parbox{0.9\textwidth}{\centering Figure~5 to be assembled from \texttt{output/fig06/}.}}
-  \caption{Single-cell scenario with two lineages.
-    \todo[inline]{Assemble from \texttt{output/fig06}: mean signature and lineage networks, scenario descriptors,
-    confidence-interval forest and the ratio of estimated to true scales against the number of genes.}}
+  \fbox{\parbox{0.9\textwidth}{\centering Figure~5 to be assembled from \texttt{output/fig07/}.}}
+  \caption{Matched single-cell and population experiment.
+    \todo[inline]{Assemble from \texttt{output/fig07} once the run is done: mean and covariance parts of the
+    information, paired gain of the dense likelihood over the frozen GLS against \(f_{\mathrm{cov}}\), error against
+    overlap coloured by \(f_{\mathrm{cov}}\).}}
   \label{fig:sc-hierarchical}
 \end{figure}
 
@@ -1333,7 +1330,7 @@ with log-likelihood, for one sample and \(\boldsymbol{\Sigma}(\boldsymbol{p})=\s
           \((1,5)\), \(n_{i}=10^{4}\) cells, \(a_{i}=1\), 300 replicates per scenario
           (\repo{blob/main/scripts/benchmark_metrics/check_confidence_interval_coverage.R}{coverage script}); the
           solver comparison of Appendix~\ref{sec:sc-newton} adds \(a_{i}=2\)
-    \item the benchmark with two lineages and the competing methods (Section~\ref{sec:sc-hierarchical-design})
+    \item the matched core experiment and the competing methods (Section~\ref{sec:sc-hierarchical-design})
   \end{itemize}
 \end{itemize}
 
@@ -1438,48 +1435,24 @@ with log-likelihood, for one sample and \(\boldsymbol{\Sigma}(\boldsymbol{p})=\s
   \end{algorithmic}
 \end{algorithm}
 
-\subsubsection{Synthetic hierarchical scenario}
+\subsubsection{Matched core scenario}
 \label{sec:sc-hierarchical-design}
 
 \begin{itemize}
-  \item four cell types in two lineages, types 1--2 and types 3--4, simulated by the generator of
-        Section~\ref{sec:sc-synthetic}; the target is the realised fraction \(\boldsymbol{m}_{\cdot i}/n_{i}\); since the size
-        multiplies the covariance by \(S_{j}^{2}\), the overlap between two types of equal size does not depend on that size
-  \item mean signature: target cosines \(0.8\) within a lineage and \(0.3\) between lineages, built with non-negative
-        means (Section~\ref{sec:synthetic}); every gene is expressed in all four types, and the expression of a gene in
-        the other lineage is about \(13\%\) of its main level (\(4\%\) for a cosine of \(0.1\), close to disjoint marker
-        blocks)
-  \item precision graphs: one skeleton per lineage, shared exactly by its two siblings, a stochastic block model with
-        three blocks of equal size for types 1--2 \cite{hollandStochasticBlockmodelsFirst1983} and a scale-free graph for
-        types 3--4 \cite{barabasiEmergenceScalingRandom1999}; the siblings share the signed weights of their lineage except
-        for \(5\%\) of the edges, whose sign each flips independently; with independent signs the sibling covariances
-        differ so much at \(G=200\) that a sibling overlap of \(0.08\) cannot be reached (at most \(0.013\)); spectral
-        shift as in Section~\ref{sec:synthetic}
-  \item one covariance scale per number of genes and overlap level, chosen so that the mean overlap of the two sibling
-        pairs is \(0.01\) or \(0.08\) at the balanced composition (realised means \(0.009\) to \(0.081\)); the two pairs
-        differ, from \(0.0005\) to \(0.149\), because the block model and the scale-free graph give the two lineages
-        different covariances; between-lineage overlaps stay at or below \(0.001\), and the sibling overlaps are
-        identical for equal and unequal cell sizes
-  \item crossed factors, two levels each, \(2^{6}=64\) scenarios, the five factors below and the platform scale \(a=1\) or \(5\)
-  \begin{itemize}
-    \item composition: balanced \((1/4,1/4,1/4,1/4)\), or unbalanced within each lineage \((0.4,0.1,0.4,0.1)\)
-    \item sibling overlap: \(0.01\) or \(0.08\)
-    \item cells per bulk: \(n_{i}=10^{3}\) or \(10^{5}\), so that the rarest type counts at least about \(100\) cells
-    \item cell sizes: equal, or lineage 3--4 five times larger, \(\boldsymbol{S}=(1,1,5,5)\)
-    \item genes: \(G=20\) or \(200\); the maximum-likelihood \(\hat\phi\) is biased down by about \((G-J)/G\), \(0.8\)
-          and \(0.98\) here
-  \end{itemize}
-  \item platform scale: rescaling the bulk by \(a\) rescales \(\hat c\) by \(a\) and \(\hat\phi\) by \(a^{2}\) and leaves
-        \(\hat{\boldsymbol{p}}\) unchanged (the profile log-likelihood only shifts by \(-G\log a\)), so the \(a=1\) half
-        is redundant for DeCovarT and checks that invariance numerically; it also tests the assumption of
-        \emph{RNA-Sieve}, whose mean and variance share one scale
-  \item estimand and reference: cell fractions, with the cell sizes of the generator and the raw covariances
-        (\texttt{cellular\_raw}, Appendix~\ref{sec:estimand})
-  \item caveats: the cells are Gaussian, so a sum of cells is exactly Gaussian at any \(n_{i}\) and the central-limit
-        argument of (B3) is not itself tested, and \(20\) to \(30\%\) of the simulated single-cell values are negative,
-        which the reference panels of \emph{MEAD} and \emph{RNA-Sieve} receive as such; the per-cell overlap describes
-        the reference, whereas the precision of a bulk also grows with \(n_{i}\), which the Wald standard error reported
-        with each scenario captures
+  \item fixed: \(G=20\), \(J=3\), the mean signature and the three compositions of Section~\ref{sec:hd}; the cell counts
+        are \(m_{j}=np_{j}\) by the largest-remainder rule, with no draw of the composition; the scales \(c\) and
+        \(\phi\) are known plug-ins
+  \item anchor: \(\boldsymbol{\Sigma}_{W,j}=np_{0j}\boldsymbol{\Sigma}_{B,j}\) at the barycentre; the two covariances are
+        equal at \(\boldsymbol{p}_{0}\), and their derivatives are in the ratio \(1:2\), so the population law carries four
+        times the covariance information at the anchor
+  \item covariances: a low-rank plus isotropic factor base \(\boldsymbol{S}\) perturbed as
+        \(\boldsymbol{\Sigma}_{W,j}(t)=\boldsymbol{S}+t\sum_{q}a_{jq}\mathbf{E}_{q}\) with
+        \(\boldsymbol{p}_{0}^{\top}\boldsymbol{a}_{q}=0\), which keeps \(\boldsymbol{S}_{W}(\boldsymbol{p}_{0})=\boldsymbol{S}\) and the
+        tangent mean information fixed while the covariance information grows as \(t^{2}\); \(t\) is set to reach
+        a target share \(f_{\mathrm{cov}}\), within the range where every covariance stays positive definite
+  \item the overlap of the cell-type laws is recorded as a secondary descriptor
+  \item \todo[inline]{Fill in the levels of \(n\), the number of covariance realisations, the Monte Carlo sizes and the
+        results once the stage-2 run is done (vignette R2-matched-core).}
 \end{itemize}
 
 \subsection{Gastruloid reference and feature selection}

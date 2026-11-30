@@ -2,8 +2,8 @@ code-intelligence
 data-visualisation
 documentation-bibliography
 document-extraction
-figure-sources
 graphical-models
+latex-posters
 latex-scientific
 ponytail
 python-development
@@ -11,6 +11,7 @@ quarto-presentations
 r-development
 r-package-development
 r-python-project
+scientific-figures
 scientific-writing
 statistical-modelling
 symbolic-verification

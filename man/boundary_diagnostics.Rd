@@ -58,8 +58,8 @@ that decides whether a logarithm is representable. A fit with
 \eqn{\min_j\hat{p}_j\ll 1} is not evidence of optimiser failure: the
 solver may be correctly approaching a genuine boundary optimum. It \emph{is}
 evidence that interior Wald intervals should be replaced by the profile
-or boundary-calibrated tests of \code{\link[=lrt_decovart]{lrt_decovart()}} and
-\code{\link[=confint_profile_decovart]{confint_profile_decovart()}}.
+or boundary-calibrated tests of \code{\link[=lrt_population]{lrt_population()}} and
+\code{\link[=confint_profile_population]{confint_profile_population()}}.
 }
 \examples{
 mu <- matrix(c(20, 40, 15, 40, 20, 25), nrow = 3)
@@ -69,27 +69,27 @@ y <- drop(mu \%*\% c(0.6, 0.4))
 boundary_diagnostics(c(0.6, 0.4), y, mu, Sigma)
 }
 \seealso{
-\code{\link[=fit_decovart]{fit_decovart()}}, \code{\link[=lrt_decovart]{lrt_decovart()}}
+\code{\link[=fit_population]{fit_population()}}, \code{\link[=lrt_population]{lrt_population()}}
 
 Other decovart_inference:
-\code{\link[=bootstrap_decovart]{bootstrap_decovart()}},
+\code{\link[=bootstrap_population]{bootstrap_population()}},
 \code{\link[=bootstrap_single_cell]{bootstrap_single_cell()}},
 \code{\link[=chi_bar_square_pvalue]{chi_bar_square_pvalue()}},
-\code{\link[=confint_decovart]{confint_decovart()}},
 \code{\link[=confint_ilr_backtransform]{confint_ilr_backtransform()}},
-\code{\link[=confint_profile_decovart]{confint_profile_decovart()}},
+\code{\link[=confint_population]{confint_population()}},
+\code{\link[=confint_profile_population]{confint_profile_population()}},
 \code{\link[=confint_profile_single_cell]{confint_profile_single_cell()}},
 \code{\link[=confint_single_cell]{confint_single_cell()}},
-\code{\link[=equivariance_check_decovart]{equivariance_check_decovart()}},
+\code{\link[=equivariance_check_population]{equivariance_check_population()}},
 \code{\link[=expected_vcov_single_cell]{expected_vcov_single_cell()}},
-\code{\link[=fit_firth_decovart]{fit_firth_decovart()}},
+\code{\link[=fit_firth_population]{fit_firth_population()}},
 \code{\link[=fit_firth_single_cell]{fit_firth_single_cell()}},
-\code{\link[=lrt_decovart]{lrt_decovart()}},
+\code{\link[=lrt_population]{lrt_population()}},
 \code{\link[=lrt_single_cell]{lrt_single_cell()}},
-\code{\link[=multistart_decovart]{multistart_decovart()}},
-\code{\link[=reference_bootstrap_decovart]{reference_bootstrap_decovart()}},
+\code{\link[=multistart_population]{multistart_population()}},
+\code{\link[=reference_bootstrap_population]{reference_bootstrap_population()}},
 \code{\link[=reference_bootstrap_single_cell]{reference_bootstrap_single_cell()}},
-\code{\link[=restricted_mle_decovart]{restricted_mle_decovart()}},
+\code{\link[=restricted_mle_population]{restricted_mle_population()}},
 \code{\link[=restricted_mle_single_cell]{restricted_mle_single_cell()}}
 }
 \concept{decovart_inference}

@@ -52,8 +52,10 @@ npx bibtex-tidy@1.14.0 PATH.bib --modify --curly --numeric --sort=key
 - `check_bibliography.py --clean` (field whitelist, DOI dedupe, paired
   `article/` and `inst/` copies) only in package layouts; never on a book or
   website bibliography.
-- `add_zotero_perspectives.py`: one-off Web API inserts, one leaf collection
-  each.
+- `zotero_add.py`: create Zotero items from a `doi,collection_key` CSV
+  (pyzotero; dry run unless `--write`; one leaf collection each). It replaced
+  `add_zotero_perspectives.py`, whose DOI list is kept as `perspectives.csv`.
+  Details: `document-extraction` rule, Zotero item creation.
 - Required fields per type follow `check_bibliography.py` (`@article`: title,
   author, year, journal; `@book`: title, year, publisher, author or editor).
   Allowed fields when a whitelist applies: `title`, `author`, `editor`, `year`,

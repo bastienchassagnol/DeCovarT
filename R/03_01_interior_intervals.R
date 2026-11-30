@@ -1,6 +1,6 @@
 # Interval estimation for interior compositions. Wald (delta method) is
-# vcov_ilr_delta() / confint.decovart_fit(). The default of
-# confint_decovart() maps a Wald interval for the ILR coordinate back
+# vcov_ilr_population() / confint.decovart_fit(). The default of
+# confint_population() maps a Wald interval for the ILR coordinate back
 # through the inverse chart. Profile intervals invert the Wilks
 # chi-square_1 calibration. Boundary nulls are in 03_02_boundary_tests.R
 # and resampling in 03_03_resampling_inference.R.
@@ -47,7 +47,7 @@
 #' @return Symmetric \eqn{J\times J} expected Fisher information matrix
 #'   \eqn{I(\boldsymbol{p})}.
 #'
-#' @seealso [vcov_ilr_delta()], [vcov.decovart_fit()],
+#' @seealso [vcov_ilr_population()], [vcov.decovart_fit()],
 #'   [confint.decovart_fit()], [hessian_loglik_unconstrained()]
 #'
 #' @export
@@ -56,14 +56,14 @@
 #' p <- c(0.6, 0.4)
 #' mu <- cbind(c(0, 0), c(3, 0))
 #' Sigma <- array(c(diag(2), diag(2)), dim = c(2, 2, 2))
-#' I <- expected_fisher_unconstrained(p, mu, Sigma)
+#' I <- expected_fisher_population(p, mu, Sigma)
 #' I
-expected_fisher_unconstrained <- function(
+expected_fisher_population <- function(
   p,
   mean_signature_matrix,
   Sigma
 ) {
-  blocks <- .information_blocks(p, mean_signature_matrix, Sigma)
+  blocks <- .information_blocks_population(p, mean_signature_matrix, Sigma)
   blocks$mean + blocks$cov
 }
 
@@ -110,7 +110,7 @@ expected_fisher_unconstrained <- function(
 #' The observed Hessian [hessian_loglik_constrained()] is for Newton
 #' steps only; it is not the Wald covariance.
 #'
-#' @inheritParams expected_fisher_unconstrained
+#' @inheritParams expected_fisher_population
 #' @param warn If `FALSE`, skip the boundary / singularity warnings
 #'   (Monte Carlo loops). Default `TRUE`.
 #'
@@ -118,7 +118,7 @@ expected_fisher_unconstrained <- function(
 #'   \eqn{\hat{\boldsymbol{p}}}, or a matrix of `NA` if the bound is
 #'   undefined / singular.
 #'
-#' @seealso [expected_fisher_unconstrained()], [vcov.decovart_fit()],
+#' @seealso [expected_fisher_population()], [vcov.decovart_fit()],
 #'   [confint.decovart_fit()], [jacobian_isometric_logistic()]
 #'
 #' @export
@@ -128,10 +128,10 @@ expected_fisher_unconstrained <- function(
 #' p <- c(ct1 = 0.6, ct2 = 0.4)
 #' mu <- cbind(ct1 = c(0, 0), ct2 = c(3, 0))
 #' Sigma <- array(c(diag(2), diag(2)), dim = c(2, 2, 2))
-#' v <- vcov_ilr_delta(p, mu, Sigma)
+#' v <- vcov_ilr_population(p, mu, Sigma)
 #' round(v, 4)
 #' abs(rowSums(v)) < 1e-10
-vcov_ilr_delta <- function(
+vcov_ilr_population <- function(
   p,
   mean_signature_matrix,
   Sigma,
@@ -154,7 +154,7 @@ vcov_ilr_delta <- function(
     }
     return(out)
   }
-  info_p <- expected_fisher_unconstrained(p, mean_signature_matrix, Sigma)
+  info_p <- expected_fisher_population(p, mean_signature_matrix, Sigma)
   z <- isometric_log_ratio(p)
   jac <- jacobian_isometric_logistic(z)
   info_z <- t(jac) %*% info_p %*% jac
@@ -190,7 +190,7 @@ vcov_ilr_delta <- function(
     nms <- colnames(mean_signature_matrix)
   }
   v <- tryCatch(
-    vcov_ilr_delta(
+    vcov_ilr_population(
       p,
       mean_signature_matrix,
       Sigma,
@@ -209,7 +209,7 @@ vcov_ilr_delta <- function(
 #' Profile-likelihood confidence intervals for cellular ratios
 #'
 #' @description
-#' Inverts the likelihood-ratio test of [lrt_decovart()] coordinate by
+#' Inverts the likelihood-ratio test of [lrt_population()] coordinate by
 #' coordinate: the interval collects every \eqn{c} with
 #' \eqn{2\{\ell(\hat{\boldsymbol{p}})-\ell^{\mathrm{prof}}_j(c)\}
 #' \le\chi^{2}_{1,1-\alpha}}. Because likelihood ratios are invariant
@@ -217,7 +217,7 @@ vcov_ilr_delta <- function(
 #' \eqn{0\le p_j\le 1} without the delta-method linearisation that makes
 #' Wald intervals unreliable near a simplex face.
 #'
-#' @inheritParams restricted_mle_decovart
+#' @inheritParams restricted_mle_population
 #' @param level Confidence level \eqn{1-\alpha}.
 #' @param celltypes Names of the cell types to profile (columns of
 #'   `mean_signature_matrix`); defaults to all.
@@ -226,7 +226,7 @@ vcov_ilr_delta <- function(
 #'   `lower`, `upper`.
 #'
 #' @seealso [confint.decovart_fit()] for the Wald analogue,
-#'   [lrt_decovart()]
+#'   [lrt_population()]
 #' @family decovart_inference
 #' @export
 #' @examples
@@ -234,8 +234,8 @@ vcov_ilr_delta <- function(
 #' colnames(mu) <- paste0("ct", 1:2)
 #' Sigma <- array(c(diag(3), diag(3)), dim = c(3, 3, 2))
 #' y <- drop(mu %*% c(0.6, 0.4))
-#' confint_profile_decovart(y, mu, Sigma)
-confint_profile_decovart <- function(
+#' confint_profile_population(y, mu, Sigma)
+confint_profile_population <- function(
   y,
   mean_signature_matrix,
   Sigma,
@@ -250,7 +250,7 @@ confint_profile_decovart <- function(
       call. = FALSE
     )
   }
-  full <- restricted_mle_decovart(
+  full <- restricted_mle_population(
     y,
     mean_signature_matrix,
     Sigma,
@@ -263,7 +263,7 @@ confint_profile_decovart <- function(
     function(celltype) {
       p_hat <- full$coefficients[[celltype]]
       deviance <- function(value) {
-        restricted <- restricted_mle_decovart(
+        restricted <- restricted_mle_population(
           y,
           mean_signature_matrix,
           Sigma,
@@ -443,7 +443,7 @@ confint_profile_decovart <- function(
   }
   rho <- isometric_log_ratio(p)
   jac <- jacobian_isometric_logistic(rho)
-  info_p <- expected_fisher_unconstrained(p, mean_signature_matrix, Sigma)
+  info_p <- expected_fisher_population(p, mean_signature_matrix, Sigma)
   info_rho <- n_obs * (crossprod(jac, info_p %*% jac))
   vcov_rho <- tryCatch(solve(info_rho), error = function(e) NULL)
   if (is.null(vcov_rho)) {
@@ -593,12 +593,12 @@ confint_profile_decovart <- function(
 #' Every transformed draw is a composition, so the interval lies in
 #' \eqn{(0,1)}.
 #'
-#' This is the default of [confint_decovart()]. The symmetric delta-method
+#' This is the default of [confint_population()]. The symmetric delta-method
 #' interval on \eqn{\boldsymbol{p}} remains [confint.decovart_fit()].
 #' Columns of `y` are replicates that share one composition: their number
 #' multiplies the Fisher information.
 #'
-#' @inheritParams restricted_mle_decovart
+#' @inheritParams restricted_mle_population
 #' @param p Composition at which to evaluate the information. `NULL`
 #'   uses the pooled maximum likelihood estimate.
 #' @param level Confidence level.
@@ -613,7 +613,7 @@ confint_profile_decovart <- function(
 #'   `vcov_rho`, `vcov`, `mapping` (`"endpoint"` or `"monte_carlo"`) and
 #'   `n_obs`. On a simplex face the interval is `NA`.
 #'
-#' @seealso [confint_decovart()], [vcov_ilr_delta()],
+#' @seealso [confint_population()], [vcov_ilr_population()],
 #'   [confint.decovart_fit()]
 #' @family decovart_inference
 #' @export
@@ -638,7 +638,7 @@ confint_ilr_backtransform <- function(
   y <- .as_bulk_columns(y, mean_signature_matrix)
   n_obs <- ncol(y)
   if (is.null(p)) {
-    p <- restricted_mle_decovart(
+    p <- restricted_mle_population(
       y,
       mean_signature_matrix,
       Sigma,
@@ -746,7 +746,7 @@ confint_ilr_backtransform <- function(
 #' @references
 #' \insertRef{firthBiasReductionMaximum1993}{DeCovarT}
 #'
-#' @seealso [confint_decovart()]
+#' @seealso [confint_population()]
 #' @family decovart_inference
 #' @export
 #' @examples
@@ -754,8 +754,8 @@ confint_ilr_backtransform <- function(
 #' colnames(mu) <- paste0("ct", 1:2)
 #' Sigma <- array(c(diag(3), diag(3)), dim = c(3, 3, 2))
 #' y <- drop(mu %*% c(0.6, 0.4))
-#' fit_firth_decovart(y, mu, Sigma)$coefficients
-fit_firth_decovart <- function(
+#' fit_firth_population(y, mu, Sigma)$coefficients
+fit_firth_population <- function(
   y,
   mean_signature_matrix,
   Sigma,
@@ -766,7 +766,7 @@ fit_firth_decovart <- function(
   y <- .as_bulk_columns(y, mean_signature_matrix)
   nms <- colnames(mean_signature_matrix)
   if (is.null(p_start)) {
-    p_start <- restricted_mle_decovart(
+    p_start <- restricted_mle_population(
       y,
       mean_signature_matrix,
       Sigma,
@@ -860,22 +860,22 @@ fit_firth_decovart <- function(
 #'   \item{`wald`}{Delta method on \eqn{\boldsymbol{p}}. Endpoints can
 #'     leave \eqn{[0,1]}.}
 #'   \item{`firth`}{Wald interval at the Jeffreys-penalised estimate
-#'     ([fit_firth_decovart()]). `interval_ilr` is the same estimate
+#'     ([fit_firth_population()]). `interval_ilr` is the same estimate
 #'     mapped through the inverse chart.}
 #'   \item{`profile`}{Likelihood-ratio interval
-#'     ([confint_profile_decovart()]). This is the interior calibration.
-#'     A null on a face is [lrt_decovart()], not an interval.}
+#'     ([confint_profile_population()]). This is the interior calibration.
+#'     A null on a face is [lrt_population()], not an interval.}
 #'   \item{`bootstrap`}{Parametric percentile interval
-#'     ([bootstrap_decovart()]).}
+#'     ([bootstrap_population()]).}
 #'   \item{`reference`}{Resample the reference, then refit
-#'     ([reference_bootstrap_decovart()]). Two or more donors in every
+#'     ([reference_bootstrap_population()]). Two or more donors in every
 #'     cell type use the donor bootstrap and keep the bulk fixed.
 #'     Otherwise columns are resampled within each cell type and the
 #'     bulk is regenerated. Cell-type labels are not shuffled; that
-#'     check is [equivariance_check_decovart()].}
+#'     check is [equivariance_check_population()].}
 #' }
 #'
-#' Columns of `y` share one composition. [fit_decovart()] instead
+#' Columns of `y` share one composition. [fit_population()] instead
 #' estimates a separate composition per column, and
 #' [confint.decovart_fit()] is the per-column delta method.
 #'
@@ -884,7 +884,7 @@ fit_firth_decovart <- function(
 #' @param n_boot Bootstrap size for `method = "bootstrap"` or
 #'   `"reference"`.
 #' @param reference_profiles,donor_ids Passed to
-#'   [reference_bootstrap_decovart()] when `method = "reference"`.
+#'   [reference_bootstrap_population()] when `method = "reference"`.
 #' @param resample `"donors"` or `"cells"`. `NULL` chooses from
 #'   `donor_ids` as in Description.
 #' @param regenerate_bulk Whether the reference bootstrap redraws the
@@ -895,7 +895,7 @@ fit_firth_decovart <- function(
 #' @return A list with `method`, `estimate` and `interval`. Other
 #'   elements depend on `method`.
 #'
-#' @seealso [lrt_decovart()], [confint_single_cell()]
+#' @seealso [lrt_population()], [confint_single_cell()]
 #' @family decovart_inference
 #' @export
 #' @examples
@@ -903,9 +903,9 @@ fit_firth_decovart <- function(
 #' colnames(mu) <- paste0("ct", 1:2)
 #' Sigma <- array(c(diag(3), diag(3)), dim = c(3, 3, 2))
 #' y <- drop(mu %*% c(0.6, 0.4))
-#' confint_decovart(y, mu, Sigma)$interval
-#' confint_decovart(y, mu, Sigma, method = "wald")$interval
-confint_decovart <- function(
+#' confint_population(y, mu, Sigma)$interval
+#' confint_population(y, mu, Sigma, method = "wald")$interval
+confint_population <- function(
   y,
   mean_signature_matrix = NULL,
   Sigma = NULL,
@@ -954,7 +954,7 @@ confint_decovart <- function(
   if (identical(method, "wald")) {
     y_mat <- .as_bulk_columns(y, mean_signature_matrix)
     if (is.null(p)) {
-      p <- restricted_mle_decovart(
+      p <- restricted_mle_population(
         y_mat,
         mean_signature_matrix,
         Sigma,
@@ -988,7 +988,7 @@ confint_decovart <- function(
     ))
   }
   if (identical(method, "firth")) {
-    fit <- fit_firth_decovart(
+    fit <- fit_firth_population(
       y,
       mean_signature_matrix,
       Sigma,
@@ -1015,7 +1015,7 @@ confint_decovart <- function(
     ))
   }
   if (identical(method, "profile")) {
-    profile <- confint_profile_decovart(
+    profile <- confint_profile_population(
       y,
       mean_signature_matrix,
       Sigma,
@@ -1033,7 +1033,7 @@ confint_decovart <- function(
   if (identical(method, "bootstrap")) {
     boot <- .with_seed(
       seed,
-      bootstrap_decovart(
+      bootstrap_population(
         y,
         mean_signature_matrix,
         Sigma,
@@ -1071,7 +1071,7 @@ confint_decovart <- function(
   }
   ref <- .with_seed(
     seed,
-    reference_bootstrap_decovart(
+    reference_bootstrap_population(
       y = y,
       reference_profiles = reference_profiles,
       donor_ids = donor_ids,

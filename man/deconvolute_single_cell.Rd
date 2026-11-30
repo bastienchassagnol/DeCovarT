@@ -41,7 +41,7 @@ model with \code{optimiser = "lbfgsb"} (same scales and tolerances) and
 starts from that fit. Newton is sensitive to its start: from the
 least-squares start it can stop early at a lower likelihood, while a
 warm start from L-BFGS-B polishes that optimum with second-order
-steps. \code{\link[=multistart_decovart]{multistart_decovart()}} with
+steps. \code{\link[=multistart_population]{multistart_population()}} with
 \code{solver = deconvolute_single_cell} refits from several starts.}
 
 \item{mean_scale, variance_scale}{Optional fixed scales. Supply both

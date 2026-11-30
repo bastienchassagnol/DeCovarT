@@ -20,7 +20,7 @@
 #' To learn more, start with the package website
 #' (<https://bastienchassagnol.github.io/DeCovarT/>), or in an R session:
 #' `browseVignettes(package = "DeCovarT")`,
-#' `?DeCovarT::fit_decovart` and
+#' `?DeCovarT::fit_population` and
 #' `?DeCovarT::deconvolute_ratios`.
 #'
 #' @srrstats {G1.4} Exported functions are documented with roxygen2.

@@ -1,0 +1,131 @@
+---
+title: "Appendix S9: hierarchical bridge between the population and single-cell laws (perspective)"
+date: last-modified
+date-format: "D MMM YYYY"
+description: "A simulation design with biological replicates, where both covariance layers are present and the population law is recovered as the number of cells grows."
+author: "Bastien Chassagnol"
+vignette: >
+  %\VignetteIndexEntry{Appendix S9: hierarchical bridge between the population and single-cell laws}
+  %\VignetteEngine{quarto::html}
+  %\VignetteEncoding{UTF-8}
+format:
+  html:
+    embed-resources: true
+    toc: true
+    toc-depth: 3
+execute:
+  echo: true
+  eval: false
+  warning: false
+bibliography:
+  - ../inst/packages.bib
+  - ../inst/REFERENCES.bib
+link-citations: true
+crossref:
+  eq-prefix: "Eq."
+  tbl-prefix: "Table"
+  sec-prefix: "Sec."
+---
+
+::: callout-note
+## Scope
+
+A design, not a run: no result is reported. The matched core
+([§2.3](R2-matched-core.html)) compares the population and single-cell
+laws by making their covariances equal at one anchor composition. This
+appendix plans the second comparison: a reference with $R\ge2$ biological
+replicates, in which both layers of variation are present at every
+composition, and the population law is the limit of many cells per bulk.
+The theory is in
+[2.1, four layers](02-1-single-cell-generative-optimisation.html#sec-av-replicates)
+and [2.1, the bridge](02-1-single-cell-generative-optimisation.html#sec-fisher-bridge).
+:::
+
+::: {.callout-note collapse="true"}
+## Notation used in this vignette
+
+A symbol absent from these groups is defined in this vignette, with one
+meaning. The full table is the [notation article](notation.html).
+
+{{< embed notation.qmd#notation-indices >}}
+
+{{< embed notation.qmd#notation-biological >}}
+
+{{< embed notation.qmd#notation-technical >}}
+:::
+
+# Generative model {#sec-s9-model}
+
+Replicate $r=1,\ldots,R$ (a donor, an embryo, a gastruloid) has its own
+mean profile per type, drawn around the type mean with the
+between-replicate covariance $\boldsymbol\Sigma_{B,j}$; the cells of that
+replicate vary around it with the within-replicate covariance
+$\boldsymbol\Sigma_{W,j}$. A bulk of $n$ cells from one replicate, at fixed
+counts $m_j=np_j$ and on the per-cell scale, has
+
+$$
+\tilde{\boldsymbol y}\mid\boldsymbol p\sim\mathcal N_G\Bigl(\tilde{\boldsymbol\mu}\boldsymbol p,\;
+\boldsymbol S_B(\boldsymbol p)+\frac1n\boldsymbol S_W(\boldsymbol p)\Bigr),
+\qquad
+\boldsymbol S_B(\boldsymbol p)=\sum_jp_j^2\boldsymbol\Sigma_{B,j},\quad
+\boldsymbol S_W(\boldsymbol p)=\sum_jp_j\boldsymbol\Sigma_{W,j}
+$$ {#eq-s9-hier}
+
+([2.1, four-layer law](02-1-single-cell-generative-optimisation.html#eq-av-four-layer)
+without the bulk residual, divided by $c^2$).
+Drawn with one Cholesky factor of the total covariance per composition,
+or as the sum of the two layers with independent normal vectors; both
+give the same law.
+
+- As $n\to\infty$ the within layer vanishes and the population law
+  $\boldsymbol S_B(\boldsymbol p)$ is recovered at every composition, not only at
+  an anchor (ledger V52b).
+- With $\boldsymbol\Sigma_{B,j}=\boldsymbol 0$ (one replicate) the single-cell law
+  of the matched core is recovered.
+- The covariance derivative mixes both layers,
+  $\partial\boldsymbol V/\partial p_j=2p_j\boldsymbol\Sigma_{B,j}+\boldsymbol\Sigma_{W,j}/n$,
+  so the covariance information comes from the between layer at large
+  $n$ and from the within layer at small $n$.
+
+# Design {#sec-s9-design}
+
+| Factor | Levels |
+|---|---|
+| Genes, types, means, compositions | as in the matched core: $G=20$, $J=3$, the Gram with cosines 0.9 and 0.1, three compositions |
+| Between-replicate covariances $\boldsymbol\Sigma_{B,j}$ | the core covariances (factor base perturbed to a target covariance share) |
+| Within-replicate covariances $\boldsymbol\Sigma_{W,j}$ | a controlled multiple of $\boldsymbol\Sigma_{B,j}$, or an independent factor family ([4.3](04-3-covariance-structures.html)) |
+| Cells per bulk $n$ | $10$, $10^2$, $10^3$, $10^4$, $\infty$ (population law) |
+| Replicates in the reference $R$ | 2, 5, 20 |
+| Fitted law | population, single-cell, hierarchical |
+
+: Factors of the hierarchical bridge. {#tbl-s9-design}
+
+The comparison of interest is the **fitted law against the generating
+law**. A population fit to hierarchical bulks ignores the within layer,
+which dominates at small $n$; a single-cell fit ignores the between layer,
+which dominates at large $n$. The hierarchical fit needs both covariances,
+and $\boldsymbol\Sigma_{B,j}$ is estimable only with $R\ge2$
+(the [three regimes](02-1-single-cell-generative-optimisation.html#sec-three-regimes)).
+With $\boldsymbol\Sigma_{B,j}\neq\boldsymbol 0$, the estimated number of cells
+$\hat n_i=c_i^2/\hat\phi_i$ tends to a bounded effective number as $n$
+grows (ledger V47c).
+
+# Performance measures {#sec-s9-measures}
+
+As in the core: bias, root mean square error and coverage of the
+composition at fixed $\boldsymbol p$ (sampling uncertainty), with Monte Carlo
+standard errors, then averaged across covariance realisations (design
+heterogeneity); the mean and covariance parts of the expected information
+under the hierarchical law, computed with the
+[Gaussian information](02-1-single-cell-generative-optimisation.html#eq-bridge-gaussian-fisher)
+and $\boldsymbol V$ of @eq-s9-hier; the gap between the population and
+hierarchical fits as a function of $n$.
+
+# Data with biological replicates
+
+A real test needs a design with one single-cell library per biological
+replicate, for instance per-structure pseudo-bulks of gastruloids
+labelled by MULTI-seq (Villaronga-Luque et al. 2025).
+[TODO-cite: Villaronga-Luque et al. 2025, Cell Stem Cell, doi:10.1016/j.stem.2025.03.012; not in inst/REFERENCES.bib.]{.highlight}
+
+# References

@@ -9,7 +9,7 @@
   lines <- c(
     cli::format_inline("DeCovarT {ver}: covariance-aware bulk deconvolution."),
     cli::format_inline(
-      "Main entry points: {.fn fit_decovart} and {.fn deconvolute_ratios}."
+      "Main entry points: {.fn fit_population} and {.fn deconvolute_ratios}."
     )
   )
   if ("package:MASS" %in% attached && "package:dplyr" %in% attached) {

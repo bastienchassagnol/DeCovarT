@@ -623,7 +623,7 @@ plot_estimate_laws <- function(data, style) {
         jac <- jacobian_isometric_logistic(z_true)
         info_population[[id]] <- crossprod(
           jac,
-          expected_fisher_unconstrained(p_true, th$mu, th$sigma) %*% jac
+          expected_fisher_population(p_true, th$mu, th$sigma) %*% jac
         )
       }
       info <- info_population[[id]]

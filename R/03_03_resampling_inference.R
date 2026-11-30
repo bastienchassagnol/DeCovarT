@@ -10,7 +10,7 @@
 #'
 #' @description
 #' The conditional law of the bulk profile is fully specified, so the
-#' asymptotic calibrations of [lrt_decovart()] can be replaced by
+#' asymptotic calibrations of [lrt_population()] can be replaced by
 #' simulation. Given plug-in moments and a composition
 #' \eqn{\boldsymbol{p}}, the function draws
 #' \eqn{\boldsymbol{Y}^{(b)}\sim
@@ -32,9 +32,9 @@
 #' and \eqn{\boldsymbol{\Sigma}_j} are treated as known, exactly as in the
 #' frequentist likelihood. To resample the purified observations that
 #' produced those plug-in moments, use
-#' [reference_bootstrap_decovart()].
+#' [reference_bootstrap_population()].
 #'
-#' @inheritParams lrt_decovart
+#' @inheritParams lrt_population
 #' @param null_value Optional numeric vector of hypothesised ratios named
 #'   by cell types; switches to the restricted bootstrap (see Details).
 #' @param p Composition to simulate from. Defaults to the MLE computed
@@ -55,8 +55,8 @@
 #'   `null_value` is supplied, `statistic` (observed \eqn{D}),
 #'   `null_statistics`, and `p_value`.
 #'
-#' @seealso [lrt_decovart()], [chi_bar_square_pvalue()],
-#'   [reference_bootstrap_decovart()]
+#' @seealso [lrt_population()], [chi_bar_square_pvalue()],
+#'   [reference_bootstrap_population()]
 #' @family decovart_inference
 #' @export
 #' @examples
@@ -65,8 +65,8 @@
 #' Sigma <- array(c(diag(3), diag(3)), dim = c(3, 3, 2))
 #' y <- drop(mu %*% c(0.6, 0.4))
 #' withr::local_seed(1)
-#' bootstrap_decovart(y, mu, Sigma, n_boot = 20)$interval
-bootstrap_decovart <- function(
+#' bootstrap_population(y, mu, Sigma, n_boot = 20)$interval
+bootstrap_population <- function(
   y,
   mean_signature_matrix,
   Sigma,
@@ -106,7 +106,7 @@ bootstrap_decovart <- function(
         loglik = fit$loglik
       ))
     }
-    restricted_mle_decovart(
+    restricted_mle_population(
       bulk,
       mean_signature_matrix,
       Sigma,
@@ -283,7 +283,7 @@ bootstrap_decovart <- function(
 #' averaged signature, is **not** a bootstrap: the first destroys the
 #' gene-wise pairing of bulk and reference, and the second is algebraic
 #' equivariance rather than a source of uncertainty (see
-#' [equivariance_check_decovart()] and
+#' [equivariance_check_population()] and
 #' `vignette("01-2-population-inference")`). The two `method` options
 #' instead resample, with replacement, units that actually vary.
 #'
@@ -316,7 +316,7 @@ bootstrap_decovart <- function(
 #' factorisable. Set `ridge = 0` to disable that guard (and accept
 #' possible Cholesky failures).
 #'
-#' @inheritParams bootstrap_decovart
+#' @inheritParams bootstrap_population
 #' @param reference_profiles Named list of \eqn{G\times n_j} matrices,
 #'   one purified sample matrix per cell type (at least two columns each).
 #'   The list order fixes the column order of the signature.
@@ -336,7 +336,7 @@ bootstrap_decovart <- function(
 #'   from the original reference, and `p_hat` from the original plug-in
 #'   fit.
 #'
-#' @seealso [bootstrap_decovart()], [equivariance_check_decovart()]
+#' @seealso [bootstrap_population()], [equivariance_check_population()]
 #' @references
 #' \insertRef{efronBootstrapMethodsAnother1979}{DeCovarT}
 #' @family decovart_inference
@@ -354,13 +354,13 @@ bootstrap_decovart <- function(
 #'   rep(paste0("d", 1:2), length.out = ncol(x))
 #' })
 #' y <- drop(mu %*% c(0.6, 0.4))
-#' reference_bootstrap_decovart(
+#' reference_bootstrap_population(
 #'   y,
 #'   refs,
 #'   donor_ids = donor_ids,
 #'   n_boot = 15
 #' )$interval
-reference_bootstrap_decovart <- function(
+reference_bootstrap_population <- function(
   y,
   reference_profiles,
   donor_ids = NULL,
@@ -391,7 +391,7 @@ reference_bootstrap_decovart <- function(
     n_replicates <- ncol(y)
   }
   moments <- .moments_from_profiles(refs, ridge = ridge)
-  observed <- restricted_mle_decovart(
+  observed <- restricted_mle_population(
     y,
     moments$mean_signature_matrix,
     moments$Sigma,
@@ -425,7 +425,7 @@ reference_bootstrap_decovart <- function(
       y
     }
     fit_b <- tryCatch(
-      restricted_mle_decovart(
+      restricted_mle_population(
         y_b,
         moments_b$mean_signature_matrix,
         moments_b$Sigma,
@@ -524,10 +524,10 @@ reference_bootstrap_decovart <- function(
 #' relabelled reference is then compared with
 #' \eqn{\hat{\boldsymbol{p}}_{\mathrm{perm}}}.
 #'
-#' Use [reference_bootstrap_decovart()] for percentile intervals that
+#' Use [reference_bootstrap_population()] for percentile intervals that
 #' resample the experimental units of the reference (donors or cells).
 #'
-#' @inheritParams bootstrap_decovart
+#' @inheritParams bootstrap_population
 #' @param perm Integer permutation of `1:J`. Defaults to reversing the
 #'   column order so the check is deterministic.
 #'
@@ -535,7 +535,7 @@ reference_bootstrap_decovart <- function(
 #'   reference), `p_expected` (\eqn{\hat{\boldsymbol{p}}} reordered by
 #'   `perm`), `max_abs_diff`, and `loglik_diff`.
 #'
-#' @seealso [reference_bootstrap_decovart()], [loglik_multivariate()]
+#' @seealso [reference_bootstrap_population()], [loglik_multivariate()]
 #' @family decovart_inference
 #' @keywords internal
 #' @export
@@ -544,8 +544,8 @@ reference_bootstrap_decovart <- function(
 #' colnames(mu) <- paste0("ct", 1:2)
 #' Sigma <- array(c(diag(3), diag(3)), dim = c(3, 3, 2))
 #' y <- drop(mu %*% c(0.7, 0.3))
-#' equivariance_check_decovart(y, mu, Sigma)$max_abs_diff
-equivariance_check_decovart <- function(
+#' equivariance_check_population(y, mu, Sigma)$max_abs_diff
+equivariance_check_population <- function(
   y,
   mean_signature_matrix,
   Sigma,
@@ -567,14 +567,14 @@ equivariance_check_decovart <- function(
   if (!is.null(dimnames(Sigma)[[3L]])) {
     dimnames(sigma_perm)[[3L]] <- nms
   }
-  observed <- restricted_mle_decovart(
+  observed <- restricted_mle_population(
     y,
     mean_signature_matrix,
     Sigma,
     epsilon = epsilon,
     itmax = itmax
   )
-  relabelled <- restricted_mle_decovart(
+  relabelled <- restricted_mle_population(
     y,
     mu_perm,
     sigma_perm,

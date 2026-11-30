@@ -313,7 +313,7 @@ edges <- unique(data.frame(
   stringsAsFactors = FALSE
 ))
 
-# S3 methods on `decovart_fit` are not *called* by fit_decovart(); they
+# S3 methods on `decovart_fit` are not *called* by fit_population(); they
 # dispatch on objects it returns. Add synthetic edges so the network
 # shows the constructor ↔ accessor family.
 s3_fit_methods <- grep(
@@ -322,14 +322,14 @@ s3_fit_methods <- grep(
   value = TRUE
 )
 if (
-  "fit_decovart" %in%
+  "fit_population" %in%
     internal_functions$function_name &&
     length(s3_fit_methods) > 0L
 ) {
   edges <- rbind(
     edges,
     data.frame(
-      from = "fit_decovart",
+      from = "fit_population",
       to = s3_fit_methods,
       arrows = "to",
       color = "#c4a35a",

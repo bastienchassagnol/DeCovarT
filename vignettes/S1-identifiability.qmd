@@ -85,7 +85,7 @@ y <- matrix(
 # Regular case: interior of the simplex {#sec-interior-regular}
 
 The generating composition below is strictly positive. That is the
-setting in which `fit_decovart()` Wald intervals are defined and the
+setting in which `fit_population()` Wald intervals are defined and the
 score equations of
 [the convolution log-likelihood](01-2-population-inference.html#eq-loglik)
 are regular.
@@ -125,7 +125,7 @@ values, and a non-log linear scale
 ```{r}
 #| label: affine-invariance
 #| warning: false
-fit_raw <- fit_decovart(
+fit_raw <- fit_population(
   mu,
   y,
   Sigma = Sigma,
@@ -148,7 +148,7 @@ p_star <- deconvolute_ratios_Marquardt_Levenberg(
   Sigma_star,
   itmax = 80
 )
-fit_z <- fit_decovart(
+fit_z <- fit_population(
   mu,
   y,
   Sigma = Sigma,
@@ -205,7 +205,7 @@ gls_fixed <- function(y, mu, W) {
 }
 
 fit_spec <- function(y, S) {
-  drop(coef(fit_decovart(
+  drop(coef(fit_population(
     mu,
     y,
     Sigma = S,
@@ -233,7 +233,7 @@ on a plateau. Three Dirichlet$(1,1)$ draws (`starting_simplex(...,
 same perturbed bulk. Concentration $\alpha=1$ is uniform on the simplex;
 $\alpha>1$ is centre-biased and $\alpha<1$ is face-biased. Sequence
 several draws (or
-[`multistart_decovart()`](../reference/multistart_decovart.html))
+[`multistart_population()`](../reference/multistart_population.html))
 rather than a single random start. A QP warm start is
 `initial_p = "qp"`. On this well-conditioned interior toy the
 second-order estimates should agree; a spread of several percentage
@@ -290,7 +290,7 @@ negative control is identical means *and* proportional covariances.
 
 ## Collinear mean columns {#sec-collinearity}
 
-`fit_decovart()` flags collinear mean columns as a numerical hazard
+`fit_population()` flags collinear mean columns as a numerical hazard
 even when the covariance tensor separates the types.
 
 ```{r}
@@ -299,7 +299,7 @@ even when the covariance tensor separates the types.
 mu2 <- mu
 mu2[, 2] <- mu2[, 1]
 tryCatch(
-  fit_decovart(
+  fit_population(
     mu2,
     y,
     Sigma = Sigma,
@@ -330,7 +330,7 @@ y3 <- matrix(mu3 %*% c(0.2, 0.3, 0.5), ncol = 1)
 dimnames(y3) <- list(genes3, "s1")
 qr(mu3)$rank
 tryCatch(
-  fit_decovart(
+  fit_population(
     mu3,
     y3,
     Sigma = Sigma3,
@@ -374,8 +374,8 @@ N_REPLICATES <- as.integer(Sys.getenv("N_REPLICATES", unset = "1000"))
 
 - **S1a (boundary):** NNLS clips to zero by construction. Wald intervals
   from `confint.decovart_fit()` are undefined on a face; use
-  [`lrt_decovart()`](../reference/lrt_decovart.html) /
-  [`confint_profile_decovart()`](../reference/confint_profile_decovart.html)
+  [`lrt_population()`](../reference/lrt_population.html) /
+  [`confint_profile_population()`](../reference/confint_profile_population.html)
   with chi-bar-square calibration
   ([boundary nulls](01-2-population-inference.html#sec-boundary)).
 - **S1b (same means):** RMSE decreases as covariance separation grows.

@@ -664,7 +664,7 @@ test_that("Newton restarts and the L-BFGS-B warm start reach the L-BFGS-B optimu
   # First start: the default Newton fit, so the best start cannot be worse.
   restarts <- withr::with_seed(
     5L,
-    multistart_decovart(
+    multistart_population(
       y,
       mu,
       ref$Sigma,

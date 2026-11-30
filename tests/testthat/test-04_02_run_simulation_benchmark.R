@@ -164,12 +164,9 @@ test_that("the single-cell model scores the realised composition and scales", {
   expect_true(all(
     c("mean_scale", "variance_scale") %in% names(out$optimisation)
   ))
+  # Cell counts are deterministic: the truth is the design composition.
   truth <- out$data[[1]]$truth
-  expect_false(isTRUE(all.equal(
-    truth[, 1],
-    c(0.7, 0.3),
-    check.attributes = FALSE
-  )))
+  expect_equal(truth[, 1], c(0.7, 0.3), ignore_attr = TRUE)
   expect_equal(unname(out$data[[1]]$nuisance["mean_scale", ]), rep(5000, 3))
 })
 

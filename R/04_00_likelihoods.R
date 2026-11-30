@@ -132,13 +132,13 @@ population_likelihood <- function() {
             level = ci$level,
             n_draws = ci$n_draws
           ))$interval,
-          profile = confint_profile_decovart(
+          profile = confint_profile_population(
             y,
             mu,
             Sigma,
             level = ci$level
           )[, c("lower", "upper"), drop = FALSE],
-          bootstrap = bootstrap_decovart(
+          bootstrap = bootstrap_population(
             y,
             mu,
             Sigma,

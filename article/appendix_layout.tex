@@ -2710,27 +2710,16 @@ recomputed Fisher and Godambe intervals.
   \item likelihood surfaces: ridges in the two-dimensional ILR chart
 \end{itemize}
 
-\subsection{Single-cell plot books}
-\label{app:fig06}
+\subsection{Matched core plot books}
+\label{app:fig07}
 
-Plot books of the single-cell design (\(64\) scenarios, Section~\ref{sec:sc-hierarchical-design}) are in the
-\repo{tree/main/output/fig06}{fig06 output directory}. They follow Appendix~\ref{app:fig03}, with these changes:
-\begin{itemize}
-  \item pages run over \(G\), then \(n_{i}\), the composition and the sibling overlap; each page is a \(2\times2\)
-        panel with the platform scale \(a\) in rows and the cell sizes in columns, every cell being simulated
-  \item the log-likelihood is the profile log-likelihood of the single-cell model, shown on the plane of the
-        within-lineage balances \(1\mid2\) and \(3\mid4\) with the between-lineage balance at its true value; each
-        panel zooms on the region where \(\log_{10}(L/\max L)>-10\), since the peak at \(n_{i}=10^{5}\) cells is too
-        narrow for a shared range
-  \item CIBERSORT is left out of \texttt{heatmap\_rmse.pdf}, \texttt{heatmap\_aitchison.pdf} and
-        \texttt{rmse\_colour\_aitchison\_size\_dots.pdf}, where its large error compressed the colour scale shared
-        by the other methods
-  \item \texttt{ci\_width\_forest\_nuisance.pdf}: intervals for \(c\), \(\phi\), the platform scale \(a=\phi/c\)
-        and the cell count \(n=c^{2}/\phi\) on \(\log_{10}\) axes, true value dashed
-  \item the forests add the REML-calibrated ILR and profile intervals
-  \item \texttt{nuisance\_scale\_ratio.pdf}: \(\hat c/c\) and \(\hat\phi/\phi\) against the number of genes and of cells,
-        with the REML-rescaled \(\hat\phi\,G/(G-J)\)
-\end{itemize}
+Plot books of the matched core experiment (Section~\ref{sec:sc-hierarchical-design}) will be in the
+\repo{tree/main/output/fig07}{fig07 output directory}.
+\todo[inline]{Describe the books once the stage-2 run is done: the mean and covariance parts of the information
+(stacked bars), the paired gain of the dense likelihood over the frozen GLS against \(f_{\mathrm{cov}}\), and the
+error against the overlap coloured by \(f_{\mathrm{cov}}\).}
+The former single-cell scenario with two lineages, its design and the numbers of its last run are archived in
+appendix S7 of the package site (\vignette{S7-single-cell-network-driven.html}{S7}).
 
 \section{Supplementary simulations}
 \label{app:supp-sim}
