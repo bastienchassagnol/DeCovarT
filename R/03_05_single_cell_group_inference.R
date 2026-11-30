@@ -669,13 +669,14 @@ integration_nodes_single_cell <- function(
 #' @noRd
 .simulate_groups <- function(fit, n_boot, seed) {
   s <- fit$setup
+  # matrix(byrow = TRUE) keeps one row per bulk also when J - 1 = 1.
   withr::with_seed(seed, lapply(seq_len(n_boot), function(b) {
-    t(vapply(seq_len(s$n), function(i) {
+    matrix(vapply(seq_len(s$n), function(i) {
       g <- s$group[[i]]
       sd_i <- if (g == 1L) fit$sd["treated", ] else fit$sd["reference", ]
       sigma <- diag(sd_i^2, s$d) + s$vcov_rho[[i]]
       drop(fit$beta0 + fit$beta1 * g + t(base::chol(sigma)) %*% stats::rnorm(s$d))
-    }, numeric(s$d)))
+    }, numeric(s$d)), nrow = s$n, ncol = s$d, byrow = TRUE)
   }))
 }
 
@@ -914,7 +915,11 @@ test_composition_groups <- function(
 #' @param n_boot,cores,seed Bootstrap settings.
 #'
 #' @return A data frame with `cell_type`, `estimand`, `estimate`, `lower`,
-#'   `upper`, `p_value` and `method`.
+#'   `upper`, `p_value`, `method`, and `lower_type`, `upper_type`. For the
+#'   profile, an end is `"profile"` when the deviance crosses the
+#'   \eqn{\chi^2_1} cut-off and `"boundary"` when it stays below the cut-off
+#'   up to the feasible limit \eqn{\pi_{1j}=\pi_{0j}+v\in(0,1)}: the profile
+#'   is flat towards a face of the simplex, and the end is the limit reached.
 #'
 #' @family decovart_group_inference
 #' @export
@@ -961,12 +966,14 @@ contrast_composition_groups <- function(
         cell_type = types, estimand = "proportion", estimate = unname(est),
         lower = unname(est - z * se), upper = unname(est + z * se),
         p_value = 2 * stats::pnorm(-abs(unname(est) / se)), method = "wald",
+        lower_type = "wald", upper_type = "wald",
         stringsAsFactors = FALSE
       ),
       data.frame(
         cell_type = types, estimand = "ilr_pivot", estimate = piv,
         lower = piv - z * se_piv, upper = piv + z * se_piv,
         p_value = 2 * stats::pnorm(-abs(piv / se_piv)), method = "wald",
+        lower_type = "wald", upper_type = "wald",
         stringsAsFactors = FALSE
       )
     ))
@@ -990,53 +997,81 @@ contrast_composition_groups <- function(
       p_value = vapply(seq_along(types), function(j) {
         min(1, 2 * min(sum(draws[, j] <= 0) + 1, sum(draws[, j] >= 0) + 1) / (b + 1))
       }, numeric(1)),
-      method = "bootstrap",
+      method = "bootstrap", lower_type = "percentile", upper_type = "percentile",
       stringsAsFactors = FALSE
     )
     attr(out, "draws") <- draws
     return(out)
   }
   cut <- stats::qchisq(level, 1)
+  # Delta-method standard errors set the first step of each search.
+  se_delta <- if (!is.null(fit$vcov)) {
+    g <- .num_jacobian(function(th) .contrast_of_theta(th, s), fit$par)
+    sqrt(pmax(diag(g %*% fit$vcov %*% t(g)), 0))
+  } else {
+    rep(NA_real_, length(est))
+  }
+  pi0 <- fit$mean_composition["reference", ]
   rows <- lapply(seq_along(types), function(j) {
-    se0 <- max(0.005, abs(est[[j]]) / 4)
-    prof <- function(v, start = NULL) .profile_contrast(fit, j, v, start)
+    s0 <- if (is.finite(se_delta[[j]]) && se_delta[[j]] > 0) se_delta[[j]] else abs(est[[j]]) / 4
+    s0 <- max(s0, 1e-6)
     dev <- function(v, start = NULL) {
-      pr <- prof(v, start)
+      pr <- .profile_contrast(fit, j, v, start)
+      if (!is.finite(pr$loglik) && !is.null(start)) {
+        pr <- .profile_contrast(fit, j, v, NULL)
+      }
       list(dev = 2 * (fit$loglik - pr$loglik), par = pr$par)
     }
     at0 <- dev(0)
+    # An end that reaches the feasible limit (pi_1j = pi_0j + v in (0, 1))
+    # without crossing the cut-off is a boundary end: the profile is flat
+    # towards a face of the simplex.
     find_end <- function(direction) {
+      limit <- if (direction < 0) -pi0[[j]] else 1 - pi0[[j]]
       v_in <- est[[j]]
-      step <- se0
+      step <- s0
       start <- NULL
-      for (k in seq_len(40L)) {
-        v_out <- v_in + direction * step
-        if (abs(v_out) >= 1) {
-          return(NA_real_)
+      halvings <- 0L
+      for (k in seq_len(80L)) {
+        dist <- abs(limit - v_in)
+        if (dist < 1e-12) {
+          return(list(value = v_in, type = "boundary"))
         }
+        step <- min(step, 0.99 * dist)
+        v_out <- v_in + direction * step
         r <- dev(v_out, start)
         if (!is.finite(r$dev)) {
-          return(NA_real_)
+          halvings <- halvings + 1L
+          if (halvings > 30L) {
+            return(list(value = v_in, type = "boundary"))
+          }
+          step <- step / 2
+          next
         }
         if (r$dev > cut) {
+          f <- function(v) {
+            x <- dev(v, r$par)$dev
+            if (is.finite(x)) x - cut else NA_real_
+          }
           root <- tryCatch(
-            stats::uniroot(function(v) dev(v, r$par)$dev - cut,
-              sort(c(v_in, v_out)), tol = 1e-6)$root,
-            error = function(e) NA_real_
+            stats::uniroot(f, sort(c(v_in, v_out)), tol = 1e-3 * step)$root,
+            error = function(e) v_out
           )
-          return(root)
+          return(list(value = root, type = "profile"))
         }
         v_in <- v_out
         start <- r$par
         step <- step * 1.6
       }
-      NA_real_
+      list(value = v_in, type = "boundary")
     }
+    lo <- find_end(-1)
+    hi <- find_end(1)
     data.frame(
       cell_type = types[[j]], estimand = "proportion", estimate = unname(est[[j]]),
-      lower = find_end(-1), upper = find_end(1),
+      lower = lo$value, upper = hi$value,
       p_value = if (is.finite(at0$dev)) stats::pchisq(max(at0$dev, 0), 1, lower.tail = FALSE) else NA_real_,
-      method = "profile",
+      method = "profile", lower_type = lo$type, upper_type = hi$type,
       stringsAsFactors = FALSE
     )
   })
@@ -1044,6 +1079,56 @@ contrast_composition_groups <- function(
 }
 
 # Expected information of one bulk ----------------------------------------
+
+#' Expected-information covariance of the single-cell composition
+#'
+#' @description
+#' Expected Fisher information of the single-cell model
+#' \eqn{\boldsymbol{y}\sim\mathcal{N}_G(c\tilde{\boldsymbol{\mu}}\boldsymbol{p},
+#' \phi\boldsymbol{S}_W(\boldsymbol{p}))} at a composition
+#' \eqn{\boldsymbol{p}}, with the two scales at their closed-form profile
+#' values. The composition block is
+#' \deqn{
+#'   I_{p_jp_k}=\frac{c^2}{\phi}\tilde{\boldsymbol{\mu}}_{\cdot j}^{\top}
+#'   \boldsymbol{W}\tilde{\boldsymbol{\mu}}_{\cdot k}
+#'   +\frac12\operatorname{tr}(\boldsymbol{W}\boldsymbol{\Sigma}_{W,j}
+#'   \boldsymbol{W}\boldsymbol{\Sigma}_{W,k}),
+#'   \qquad\boldsymbol{W}=\boldsymbol{S}_W(\boldsymbol{p})^{-1},
+#' }
+#' the scale blocks are those of `vignette("02-2-single-cell-inference")`
+#' (\eqn{I_{c\phi}=0}), and the Schur complement removing \eqn{(c,\phi)}
+#' is pushed to the ILR chart by
+#' \eqn{\mathbf{J}_{\boldsymbol{\psi}}=\mathbf{S}(\boldsymbol{p})\mathbf{V}}.
+#' [vcov_single_cell()] returns the observed counterpart (inverse of minus
+#' the profile Hessian). The expected version needs an interior
+#' composition: on a face \eqn{\mathbf{J}_{\boldsymbol{\psi}}} loses rank
+#' and the information is singular.
+#'
+#' @inheritParams deconvolute_single_cell
+#' @param p Composition on the open simplex, one entry per column of
+#'   `mean_signature_matrix`.
+#'
+#' @return A list with `vcov_rho` (\eqn{(J-1)\times(J-1)}, ILR
+#'   coordinates) and `vcov` (\eqn{J\times J}, delta method to
+#'   \eqn{\boldsymbol{p}}, rank \eqn{J-1}).
+#'
+#' @family decovart_inference
+#' @export
+#' @examples
+#' mu <- matrix(c(20, 40, 15, 2, 40, 20, 25, 5, 10, 30, 5, 30), nrow = 4)
+#' colnames(mu) <- c("ct1", "ct2", "ct3")
+#' sigma <- array(rep(diag(4), 3), dim = c(4, 4, 3))
+#' y <- 50 * drop(mu %*% c(0.5, 0.3, 0.2)) + c(3, -2, 1, -1)
+#' expected_vcov_single_cell(c(0.5, 0.3, 0.2), y, mu, sigma)$vcov_rho
+expected_vcov_single_cell <- function(p, y, mean_signature_matrix, Sigma) {
+  p <- as.numeric(p)
+  if (any(p <= 0) || abs(sum(p) - 1) > 1e-8) {
+    stop("`p` must lie on the open simplex.", call. = FALSE)
+  }
+  vr <- .expected_vcov_rho_single_cell(p, as.numeric(y), mean_signature_matrix, Sigma)
+  jac <- (diag(p) - tcrossprod(p)) %*% helmert_basis(length(p))
+  list(vcov_rho = vr, vcov = jac %*% vr %*% t(jac))
+}
 
 #' @noRd
 .expected_vcov_rho_single_cell <- function(p, y, mean_signature_matrix, Sigma) {

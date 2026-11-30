@@ -77,6 +77,7 @@ Other decovart_inference:
 \code{\link[=confint_profile_decovart]{confint_profile_decovart()}},
 \code{\link[=confint_profile_single_cell]{confint_profile_single_cell()}},
 \code{\link[=confint_single_cell]{confint_single_cell()}},
+\code{\link[=expected_vcov_single_cell]{expected_vcov_single_cell()}},
 \code{\link[=fit_firth_decovart]{fit_firth_decovart()}},
 \code{\link[=fit_firth_single_cell]{fit_firth_single_cell()}},
 \code{\link[=lrt_decovart]{lrt_decovart()}},

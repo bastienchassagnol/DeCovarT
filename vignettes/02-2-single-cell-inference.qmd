@@ -56,7 +56,7 @@ reuses, is the
    @sec-sc-groups the comparison of two groups of bulk samples: an
    omnibus test, then one two-sided contrast per type.
 6. @sec-sc-limits says what none of these intervals covers, and
-   @sec-sc-groups-avoid lists the group procedures not to use.
+   [Group procedures to avoid](#sec-sc-groups-avoid) lists the group procedures not to use.
 :::
 
 ::: {.callout-note collapse="true"}
@@ -583,6 +583,29 @@ while @eq-sc-groups-integrated stays finite because $\varphi$ decays.
 Such a bulk needs a broad proposal for its nodes rather than one built
 from $\boldsymbol{U}_i$. The logistic-normal law itself puts no mass on a
 face: a type that is truly absent in an arm needs a zero-augmented model.
+
+**A part at zero in one arm.** The Gaussian routes stay available on the
+sub-composition of the $K$ parts present in every bulk. Log-ratios among
+kept parts do not depend on the parts left out, which is subcompositional
+coherence [@aitchisonStatisticalAnalysisCompositional1982, pp. 139–160].
+An interior bulk gives
+$\hat{\boldsymbol{\rho}}^{K}_i=\mathbf{V}_K^{\top}\log\hat{\boldsymbol{p}}_{K,i}$
+and, by the delta method,
+$\boldsymbol{U}^{K}_i=\mathbf{A}\boldsymbol{U}_i\mathbf{A}^{\top}$ with
+$\mathbf{A}=\mathbf{V}_K^{\top}\mathbf{E}_K(\mathbf{I}-\mathbf{1}\hat{\boldsymbol{p}}_{\cdot i}^{\top})\mathbf{V}$,
+$\mathbf{E}_K$ the rows of the kept parts.
+<!-- chk: V51n -->
+A bulk on the face of the
+dropped parts is the maximum-likelihood fit of the reduced model without
+them, so its $\boldsymbol{U}^{K}_i$ is the observed covariance of that
+reduced fit. The dropped part is tested on its own, by the boundary
+likelihood-ratio test of @sec-sc-tests. When fewer than two parts remain
+in an arm (a vertex: one type alone), no log-ratio contrast exists, and an
+interval for that type would need a zero model or a prior; none is given.
+The expected information
+([`expected_vcov_single_cell()`](../reference/expected_vcov_single_cell.html))
+is a check of the observed $\boldsymbol{U}_i$ at interior points; it is
+singular on a face for the same reason.
 
 **The between-sample covariance.** Within one arm of three samples the
 centred empirical covariance has rank at most $N_d-1=2$; pooled over two

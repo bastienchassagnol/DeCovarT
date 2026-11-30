@@ -39,6 +39,9 @@
   samples span a space of dimension 5 in R^6.
 - V51m (exact): C(6, 3) = 20 allocations; the smallest symmetric two-sided
   permutation p-value is 2/20 = 1/10.
+- V51n (exact): d log p / d rho^T = (I - 1 p^T) V, so the sub-composition
+  coordinates rho_K = V_K^T log p_K have Jacobian V_K^T E_K (I - 1 p^T) V
+  (J = 3, K = 2, symbolic rho).
 """
 
 from __future__ import annotations
@@ -270,6 +273,16 @@ def run() -> list[dict]:
     ok_m = n_alloc == 20 and sp.Rational(2, n_alloc) == sp.Rational(1, 10)
     out.append(_rec("V51m", r"$\binom63=20$ allocations; smallest symmetric two-sided permutation p-value $2/20$",
                     "exact", "pass" if ok_m else "fail", "combinatorial"))
+    # V51n: Jacobian of the sub-composition coordinates.
+    lp = sp.Matrix([sp.log(e) for e in p])
+    dlog = sp.simplify(lp.jacobian([z1, z2]) - (sp.eye(3) - sp.ones(3, 1) * p.T) * V)
+    VK = helmert(2)
+    EK = sp.Matrix([[1, 0, 0], [0, 1, 0]])
+    rho_k = VK.T * EK * lp
+    jac_k = sp.simplify(rho_k.jacobian([z1, z2]) - VK.T * EK * (sp.eye(3) - sp.ones(3, 1) * p.T) * V)
+    ok_n = dlog == sp.zeros(3, 2) and jac_k == sp.zeros(1, 2)
+    out.append(_rec("V51n", r"$\partial\log\bm p/\partial\bm\rho^\top=(\mathbf I-\mathbf 1\bm p^\top)\mathbf V$; sub-composition Jacobian $\mathbf V_K^\top\mathbf E_K(\mathbf I-\mathbf 1\bm p^\top)\mathbf V$",
+                    "exact", "pass" if ok_n else "fail", "$J=3$, $K=2$, symbolic"))
     return out
 
 

@@ -91,3 +91,47 @@ test_that("integration nodes reproduce the Gaussian marginal for a Gaussian prof
   expect_identical(nrow(nd$nodes), 25L)
   expect_true(all(is.finite(nd$log_weight)))
 })
+
+test_that("profile ends are finite or boundary-typed for a near-absent type", {
+  V <- helmert_basis(3L)
+  p0 <- c(0.6, 0.399, 0.001)
+  p1 <- c(0.3, 0.699999, 0.000001)
+  rho <- rbind(
+    t(replicate(3, isometric_log_ratio(p0, V))) + c(0, 0.05, -0.05),
+    t(replicate(3, isometric_log_ratio(p1, V))) + c(0, 0.05, -0.05)
+  )
+  U <- rep(list(diag(0.01, 2)), 6)
+  fit <- fit_composition_groups(rho, U, group = rep(0:1, each = 3))
+  pr <- contrast_composition_groups(fit, "profile")
+  expect_false(anyNA(pr$lower) || anyNA(pr$upper))
+  expect_true(all(pr$lower <= pr$estimate + 1e-10 & pr$estimate <= pr$upper + 1e-10))
+  expect_true(all(c(pr$lower_type, pr$upper_type) %in% c("profile", "boundary")))
+})
+
+test_that("expected and observed information agree on a well-conditioned fit", {
+  withr::local_seed(11)
+  g <- 60L
+  mu <- matrix(stats::rgamma(3 * g, 2, 0.1), g, 3)
+  colnames(mu) <- c("ct1", "ct2", "ct3")
+  sigma <- array(0, dim = c(g, g, 3))
+  for (k in 1:3) sigma[, , k] <- diag(mu[, k])
+  p <- c(0.5, 0.3, 0.2)
+  cov_y <- 200 * (p[1] * sigma[, , 1] + p[2] * sigma[, , 2] + p[3] * sigma[, , 3])
+  y <- 200 * drop(mu %*% p) + drop(t(chol(cov_y)) %*% stats::rnorm(g))
+  fit <- deconvolute_single_cell(y, mu, sigma)
+  ex <- expected_vcov_single_cell(fit$p, y, mu, sigma)
+  expect_equal(ex$vcov_rho, fit$vcov_rho, tolerance = 0.5)
+  expect_equal(sum(ex$vcov), 0, tolerance = 1e-10)
+  expect_error(expected_vcov_single_cell(c(1, 0, 0), y, mu, sigma), "open simplex")
+})
+
+test_that("the bootstrap works with one ILR coordinate", {
+  rho <- matrix(c(-3.4, -3.8, -2.9, -1.0, -1.0, -0.97), ncol = 1)
+  U <- lapply(c(0.6, 1.8, 0.15, 0.02, 0.02, 0.02), function(u) matrix(u))
+  t1 <- test_composition_groups(rho, U, rep(0:1, each = 3),
+    calibration = "bootstrap", n_boot = 39L, seed = 2L)
+  expect_identical(t1$table$n_boot, 39L)
+  fit <- fit_composition_groups(rho, U, rep(0:1, each = 3))
+  cb <- contrast_composition_groups(fit, "bootstrap", n_boot = 39L)
+  expect_false(anyNA(cb$lower))
+})

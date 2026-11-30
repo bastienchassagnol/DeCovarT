@@ -24,7 +24,11 @@ contrast_composition_groups(
 }
 \value{
 A data frame with \code{cell_type}, \code{estimand}, \code{estimate}, \code{lower},
-\code{upper}, \code{p_value} and \code{method}.
+\code{upper}, \code{p_value}, \code{method}, and \code{lower_type}, \code{upper_type}. For the
+profile, an end is \code{"profile"} when the deviance crosses the
+\eqn{\chi^2_1} cut-off and \code{"boundary"} when it stays below the cut-off
+up to the feasible limit \eqn{\pi_{1j}=\pi_{0j}+v\in(0,1)}: the profile
+is flat towards a face of the simplex, and the end is the limit reached.
 }
 \description{
 For each type \eqn{j}, the contrast of mean proportions

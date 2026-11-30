@@ -1,6 +1,6 @@
 {
   "meta": {
-    "date": "2026-11-28",
+    "date": "2026-11-29",
     "sympy": "1.14.0",
     "numpy": "2.5.4",
     "python": "3.13.12"
@@ -373,8 +373,8 @@
       "claim": "With the mean estimated, $\\operatorname{rank}\\bm V=\\operatorname{rank}\\bm X_c\\le\\min(C-1,G)$, with equality for data in general position; $\\bm V\\succ0$ needs $C\\ge G+1$",
       "kind": "exact",
       "status": "pass",
-      "detail": "$G=3$, symbolic data: $\\det\\bm V\\equiv0$ at $C=3$; at $C=4$, $\\det\\bm V$ is a non-zero polynomial (value $\\frac{12823561}{82944}$ at a rational point); exact ranks at rational points for $C=2,\\dots,6$: 1, 2, 3, 3, 3",
-      "detail_full": "det V (G=3, C=3, symbolic) == 0: True; det V (G=3, C=4) at a rational point = 12823561/82944; rank(I - 11'/5) = 4: True; ranks of V (= ranks of X_c) for C=2..6: {2: 1, 3: 2, 4: 3, 5: 3, 6: 3}",
+      "detail": "$G=3$, symbolic data: $\\det\\bm V\\equiv0$ at $C=3$; at $C=4$, $\\det\\bm V$ is a non-zero polynomial (value $\\frac{51912025}{2304}$ at a rational point); exact ranks at rational points for $C=2,\\dots,6$: 1, 2, 3, 3, 3",
+      "detail_full": "det V (G=3, C=3, symbolic) == 0: True; det V (G=3, C=4) at a rational point = 51912025/2304; rank(I - 11'/5) = 4: True; ranks of V (= ranks of X_c) for C=2..6: {2: 1, 3: 2, 4: 3, 5: 3, 6: 3}",
       "tex_line": "298, 319, 642",
       "script": "verification/sympy/check_V10_empirical_covariance_rank.py",
       "qmd_lines": [
@@ -513,7 +513,7 @@
       "tex_line": "744",
       "script": "verification/sympy/check_V13_bulk_sampling.py",
       "qmd_lines": [
-        "01-2:2107",
+        "01-2:2128",
         "03-2:396"
       ]
     },
@@ -527,8 +527,8 @@
       "tex_line": "748, 802",
       "script": "verification/sympy/check_V13_bulk_sampling.py",
       "qmd_lines": [
-        "01-2:1974",
-        "01-2:2107",
+        "01-2:1995",
+        "01-2:2128",
         "03-2:412"
       ]
     },
@@ -661,8 +661,8 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V16_bulk_diagonal_identifiability.py",
       "qmd_lines": [
-        "01-2:1968",
-        "01-2:2178"
+        "01-2:1989",
+        "01-2:2199"
       ]
     },
     {
@@ -675,8 +675,8 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V16_bulk_diagonal_identifiability.py",
       "qmd_lines": [
-        "01-2:1968",
-        "01-2:2178"
+        "01-2:1989",
+        "01-2:2199"
       ]
     },
     {
@@ -689,7 +689,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V16_bulk_diagonal_identifiability.py",
       "qmd_lines": [
-        "01-2:2178"
+        "01-2:2199"
       ]
     },
     {
@@ -1985,7 +1985,7 @@
       "detail_full": "minus the second derivative of the expected log-likelihood at $p_1^\\star$; 10 random rational models per law; largest residual $0$",
       "script": "verification/sympy/check_V49_bivariate_single_cell.py",
       "qmd_lines": [
-        "02-2:642",
+        "02-2:666",
         "R3-bivariate:144"
       ]
     },
@@ -1999,7 +1999,7 @@
       "detail_full": "symbolic in $p_1,\\varrho$; residuals $0$",
       "script": "verification/sympy/check_V49_bivariate_single_cell.py",
       "qmd_lines": [
-        "02-2:703",
+        "02-2:727",
         "R3-bivariate:160"
       ]
     },
@@ -2217,7 +2217,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V51_group_inference.py",
       "qmd_lines": [
-        "02-2:642",
+        "02-2:666",
         "R3-bivariate:144"
       ]
     },
@@ -2231,7 +2231,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V51_group_inference.py",
       "qmd_lines": [
-        "02-2:703",
+        "02-2:727",
         "R3-bivariate:160"
       ]
     },
@@ -2245,7 +2245,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V51_group_inference.py",
       "qmd_lines": [
-        "02-2:699"
+        "02-2:723"
       ]
     },
     {
@@ -2258,7 +2258,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V51_group_inference.py",
       "qmd_lines": [
-        "02-2:703"
+        "02-2:727"
       ]
     },
     {
@@ -2271,7 +2271,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V51_group_inference.py",
       "qmd_lines": [
-        "02-2:556"
+        "02-2:557"
       ]
     },
     {
@@ -2284,7 +2284,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V51_group_inference.py",
       "qmd_lines": [
-        "02-2:617"
+        "02-2:641"
       ]
     },
     {
@@ -2297,7 +2297,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V51_group_inference.py",
       "qmd_lines": [
-        "02-2:491"
+        "02-2:492"
       ]
     },
     {
@@ -2310,7 +2310,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V51_group_inference.py",
       "qmd_lines": [
-        "02-2:674"
+        "02-2:698"
       ]
     },
     {
@@ -2323,7 +2323,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V51_group_inference.py",
       "qmd_lines": [
-        "02-2:681"
+        "02-2:705"
       ]
     },
     {
@@ -2336,7 +2336,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V51_group_inference.py",
       "qmd_lines": [
-        "02-2:510"
+        "02-2:511"
       ]
     },
     {
@@ -2349,7 +2349,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V51_group_inference.py",
       "qmd_lines": [
-        "02-2:784"
+        "02-2:808"
       ]
     },
     {
@@ -2362,7 +2362,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V51_group_inference.py",
       "qmd_lines": [
-        "02-2:775"
+        "02-2:799"
       ]
     },
     {
@@ -2375,7 +2375,20 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V51_group_inference.py",
       "qmd_lines": [
-        "02-2:828"
+        "02-2:852"
+      ]
+    },
+    {
+      "id": "V51n",
+      "claim": "$\\partial\\log\\bm p/\\partial\\bm\\rho^\\top=(\\mathbf I-\\mathbf 1\\bm p^\\top)\\mathbf V$; sub-composition Jacobian $\\mathbf V_K^\\top\\mathbf E_K(\\mathbf I-\\mathbf 1\\bm p^\\top)\\mathbf V$",
+      "kind": "exact",
+      "status": "pass",
+      "detail": "$J=3$, $K=2$, symbolic",
+      "detail_full": "$J=3$, $K=2$, symbolic",
+      "tex_line": "qmd",
+      "script": "verification/sympy/check_V51_group_inference.py",
+      "qmd_lines": [
+        "02-2:597"
       ]
     }
   ]

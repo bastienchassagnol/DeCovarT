@@ -1,5 +1,26 @@
 # DeCovarT 2.7.0
 
+## Comparing two groups of bulk samples
+
+* New two-level logistic-normal model for two groups of single-cell fits:
+  `fit_composition_groups()`, `test_composition_groups()` (omnibus
+  likelihood ratio, chi-square or parametric bootstrap),
+  `contrast_composition_groups()` (per-type contrasts of mean proportions:
+  delta method, profile inversion, bootstrap), `mean_composition_logistic_normal()`,
+  `standard_normal_nodes()` and `integration_nodes_single_cell()` (integrated
+  profile likelihood on fixed nodes). Theory in
+  `vignette("02-2-single-cell-inference")`, section "Comparing two groups".
+* The profile intervals of `contrast_composition_groups()` start from the
+  delta-method standard error, stay inside the feasible range and return
+  `lower_type`/`upper_type`: `"boundary"` when the profile is flat up to a
+  face of the simplex.
+* The summary-level bootstrap of `test_composition_groups()` and
+  `contrast_composition_groups()` also works with one ILR coordinate
+  ($J = 2$).
+* `expected_vcov_single_cell()` returns the expected-information covariance
+  of the composition (Schur complement over the two scales), the
+  counterpart of the observed `vcov_single_cell()`.
+
 ## Starting points of the Newton fit
 
 * `multistart_decovart(initial_p =)` sets the first start (barycentre by
