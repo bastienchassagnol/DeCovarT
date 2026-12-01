@@ -94,6 +94,8 @@ Suggests:
     viridis
 Remotes:
     github::meichendong/SCDC,
+    github::renozao/xbioc,
+    github::renozao/pkgmaker@develop,
     github::Danko-Lab/BayesPrism/BayesPrism,
     github::xuranw/MuSiC,
     github::DongyueXie/MEAD,
