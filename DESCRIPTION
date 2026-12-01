@@ -69,6 +69,7 @@ Suggests:
     patchwork,
     pkgdown,
     pkgload,
+    pkgmaker,
     plotly,
     png,
     ps,
@@ -91,7 +92,8 @@ Suggests:
     testthat (>= 3.0.0),
     tinytable (>= 0.15.0),
     vashr,
-    viridis
+    viridis,
+    xbioc
 Remotes:
     github::meichendong/SCDC,
     github::renozao/xbioc,
