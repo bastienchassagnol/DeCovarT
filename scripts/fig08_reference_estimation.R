@@ -434,6 +434,16 @@ if (
   library(DeCovarT)
   stopifnot(requireNamespace("mclust", quietly = TRUE))
   dir.create(OUT_DIR, recursive = TRUE, showWarnings = FALSE)
+  # furrr (seed = TRUE) leaves the session on L'Ecuyer-CMRG after the first
+  # truth, and withr::with_seed() keeps the current kind: in a full run the
+  # first truth (VII) is drawn with Mersenne-Twister and every later one with
+  # L'Ecuyer-CMRG. A rerun of some truths must set FIG08_RNG_KIND=L'Ecuyer-CMRG
+  # (any truth but VII) to draw the same truths and bulks.
+  # shortcut: truth draws depend on run order; pin .rng_kind in r4_settings()
+  # at the next full rerun.
+  if (nzchar(Sys.getenv("FIG08_RNG_KIND"))) {
+    RNGkind(Sys.getenv("FIG08_RNG_KIND"))
+  }
   cli::cli_h1("Figure 08: reference estimation")
   kappa <- r2_kappa()
   cli::cli_alert_info("Per-gene variance kappa = {.val {signif(kappa, 4)}}.")

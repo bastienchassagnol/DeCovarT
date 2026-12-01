@@ -4,7 +4,13 @@
 \alias{fcov_modes}
 \title{Random modes for the fixed-mean-information construction}
 \usage{
-fcov_modes(base, p0, n_modes = length(p0) - 1L, seed = NULL)
+fcov_modes(
+  base,
+  p0,
+  n_modes = length(p0) - 1L,
+  seed = NULL,
+  spectrum = c("random", "flat")
+)
 }
 \arguments{
 \item{base}{Base covariance \eqn{\boldsymbol S}.}
@@ -14,6 +20,10 @@ fcov_modes(base, p0, n_modes = length(p0) - 1L, seed = NULL)
 \item{n_modes}{Number of modes \eqn{Q}.}
 
 \item{seed}{Optional seed.}
+
+\item{spectrum}{\code{"random"} (Gaussian symmetric modes) or \code{"flat"}
+(eigenvalues \eqn{\pm1/\sqrt G}; needs \code{n_modes = 2} and an even
+number of genes).}
 }
 \value{
 A list with \code{modes} (list of \eqn{G\times G}) and \code{loadings}
@@ -28,10 +38,24 @@ estimated), and loadings \eqn{\boldsymbol a_q} in the orthogonal
 complement of \eqn{\boldsymbol p_0}. With \eqn{Q\ge J-1} and
 independent \eqn{\mathbf H_q}, every contrast receives covariance
 information.
+
+With \code{spectrum = "flat"} (two modes, even \eqn{G}), the whitened modes
+are \eqn{\mathbf H_q=\mathbf U\mathbf H_q^0\mathbf U^{\top}} with
+\eqn{\mathbf H_1^0=\mathrm{diag}(\mathbf I,-\mathbf I)/\sqrt G},
+\eqn{\mathbf H_2^0} the block swap \eqn{[\mathbf 0,\mathbf I;\mathbf
+I,\mathbf 0]/\sqrt G} and one random rotation \eqn{\mathbf U}. Both
+have every eigenvalue equal to \eqn{\pm1/\sqrt G}, the smallest
+spectral norm at unit Frobenius norm, and they anticommute. With
+\eqn{\boldsymbol S=\mathbf I} and \eqn{\boldsymbol p_0} the
+barycentre, the perturbed covariances of \code{\link[=perturb_covariances_fcov]{perturb_covariances_fcov()}}
+then share one spectrum and differ in orientation (EEV family), and
+\eqn{t_{\max}=\sqrt{3G/2}} for three types.
 }
 \examples{
 m <- fcov_modes(diag(4), rep(1, 3) / 3, n_modes = 2, seed = 1)
 round(m$loadings, 3)
+flat <- fcov_modes(diag(4), rep(1, 3) / 3, seed = 1, spectrum = "flat")
+round(eigen(flat$modes[[1]])$values, 3)
 }
 \seealso{
 \code{\link[=perturb_covariances_fcov]{perturb_covariances_fcov()}}

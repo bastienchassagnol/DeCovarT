@@ -96,46 +96,63 @@ show(summ |> summarise(frobenius = median(frobenius), .by = c(arm, estimator, n_
   filter(arm == "single_cell") |> select(-arm) |>
   pivot_wider(names_from = n_reference, values_from = frobenius))
 
-p_a <- ggplot(summ, aes(n_reference, frobenius, colour = estimator)) +
+est_shapes <- c(
+  "isotropic shrinkage" = 16,
+  "diagonal shrinkage" = 15,
+  "oracle family" = 17,
+  "EDDA (BIC)" = 18
+)
+
+# Single-cell arm only: the population panels follow the same law up to a
+# scale, and the relative Frobenius error does not depend on the scale.
+p_a <- ggplot(filter(summ, arm == "single_cell"),
+              aes(n_reference, frobenius, colour = estimator, shape = estimator)) +
   geom_ribbon(aes(ymin = frobenius_lo, ymax = frobenius_hi, fill = estimator),
               alpha = 0.15, colour = NA) +
   geom_line() +
-  geom_point(size = 1) +
+  geom_point(size = 1.6) +
   facet_grid(rows = vars(truth), cols = vars(n_genes), scales = "free_y",
              labeller = labeller(n_genes = function(g) paste0("G = ", g))) +
   scale_x_log10(breaks = x$meta$references) +
   scale_y_log10() +
   scale_colour_manual(values = est_colours, name = NULL) +
+  scale_shape_manual(values = est_shapes, name = NULL) +
   scale_fill_manual(values = est_colours, guide = "none") +
   labs(x = "Reference cells per type C_j (log scale)",
        y = "Relative Frobenius error, mean over types (log scale)",
-       title = "Relative Frobenius error of the covariance estimate against the reference size") +
+       title = "Shrinkage has the smaller covariance error on small panels; the oracle family from C_j = 50") +
   theme(legend.position = "top")
 
-p_b <- ggplot(summ, aes(n_reference, rmse, colour = estimator)) +
+p_b <- ggplot(summ, aes(n_reference, rmse, colour = estimator, shape = estimator)) +
   geom_hline(aes(yintercept = rmse_oracle), linetype = 2, colour = "black") +
   geom_hline(aes(yintercept = rmse_nnls), linetype = 3, colour = "grey40") +
   geom_line() +
-  geom_point(size = 1) +
+  geom_point(size = 1.4) +
   facet_grid(rows = vars(truth), cols = vars(arm, n_genes), scales = "free_y",
              labeller = labeller(arm = function(a) sub("_", " ", a, fixed = TRUE),
                                  n_genes = function(g) paste0("G = ", g))) +
   scale_x_log10(breaks = x$meta$references) +
   scale_colour_manual(values = est_colours, name = NULL) +
+  scale_shape_manual(values = est_shapes, name = NULL) +
   labs(x = "Reference cells (or purified profiles) per type C_j (log scale)",
        y = "RMSE of DeCovarT with the estimated covariance",
        title = "RMSE approaches the oracle (dashed) as C_j grows; dotted: NNLS") +
   theme(legend.position = "top")
 
+# EDDA (BIC) is left out: the families it selects (EII, VII, EEI, EVE) have
+# a shared, axis-aligned or undefined orientation, so its angle is 0, 90 or
+# missing by construction. Isotropic shrinkage and the oracle family (PPCA)
+# keep the eigenvectors of S and give the same angle: dodged apart.
 p_c <- summ |>
-  filter(!is.na(true_angle), !is.na(angle)) |>
-  ggplot(aes(true_angle, angle, colour = estimator)) +
+  filter(!is.na(true_angle), !is.na(angle), estimator != "EDDA (BIC)") |>
+  ggplot(aes(true_angle, angle, colour = estimator, shape = estimator)) +
   geom_abline(slope = 1, intercept = 0, colour = "grey50", linetype = 2) +
-  geom_point(size = 1.6) +
+  geom_point(size = 1.8, position = position_dodge(width = 6)) +
   facet_grid(rows = vars(n_reference), cols = vars(n_genes),
              labeller = labeller(n_reference = function(c) paste0("C_j = ", c),
                                  n_genes = function(g) paste0("G = ", g))) +
   scale_colour_manual(values = est_colours, name = NULL) +
+  scale_shape_manual(values = est_shapes, name = NULL) +
   labs(x = "True angle between the type-1 and type-2 subspaces (degrees)",
        y = "Angle between the estimated subspaces (degrees)",
        title = "Small reference panels blur the angle between cell types") +

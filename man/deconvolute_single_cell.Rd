@@ -34,8 +34,11 @@ deconvolute_single_cell(
 \item{profile}{If \code{TRUE}, profile the two scales out; if \code{FALSE}, keep
 them at their start values.}
 
-\item{initial_p}{Optional start. \code{NULL} uses the free-scale
-least-squares start; a length-\eqn{J} numeric vector is moved into
+\item{initial_p}{Optional start. \code{NULL} uses, with known scales, the
+\code{lsei} estimate on the bulk per cell \eqn{\boldsymbol y/c} (as the
+population solvers, \code{\link[=starting_simplex]{starting_simplex()}}) and otherwise the free-scale
+least-squares start, both floored at \code{1e-3} off the faces; a
+length-\eqn{J} numeric vector is moved into
 the open simplex with \code{\link[=repair_simplex]{repair_simplex()}}; \code{"lbfgsb"} first fits the
 model with \code{optimiser = "lbfgsb"} (same scales and tolerances) and
 starts from that fit. Newton is sensitive to its start: from the

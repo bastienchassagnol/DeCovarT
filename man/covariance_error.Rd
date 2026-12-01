@@ -21,10 +21,6 @@ Summaries used in simulations where \eqn{\Sigma} is known:
 \describe{
 \item{\code{frobenius}}{relative error
 \eqn{\lVert\hat\Sigma-\Sigma\rVert_F/\lVert\Sigma\rVert_F};}
-\item{\code{stein}}{Stein's loss
-\eqn{\mathrm{tr}(\Sigma^{-1}\hat\Sigma)-
-    \log\det(\Sigma^{-1}\hat\Sigma)-G}, zero if and only if
-\eqn{\hat\Sigma=\Sigma};}
 \item{\code{logdet}}{\eqn{\log\det\hat\Sigma-\log\det\Sigma};}
 \item{\code{condition}}{condition number of \eqn{\hat\Sigma};}
 \item{\code{principal_angle}}{only when \code{n_factors} is given: largest
@@ -32,8 +28,10 @@ principal angle, in degrees, between the leading \code{n_factors}
 eigenvectors of \eqn{\hat\Sigma} and of \eqn{\Sigma}
 (\code{\link[=principal_angles]{principal_angles()}}).}
 }
-\code{stein} and \code{logdet} are \code{NA} when either matrix is not positive
-definite.
+\code{logdet} is \code{NA} when either matrix is not positive definite. No loss
+that needs \eqn{\hat\Sigma^{-1}} or \eqn{\Sigma^{-1}\hat\Sigma} (such as
+Stein's loss) is returned: estimates from fewer cells than genes are
+singular, and the relative Frobenius error stays defined for them.
 }
 \examples{
 sigma <- diag(4) + 0.3

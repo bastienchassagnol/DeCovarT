@@ -354,7 +354,7 @@
 <circle cx='653.85' cy='226.41' r='2.27' style='stroke-width: 0.71; stroke: none; fill: #000000; fill-opacity: 0.85;' />
 <text x='667.96' y='212.16' style='font-size: 8.80px; font-family: "Arimo";' textLength='40.58px' lengthAdjust='spacingAndGlyphs'>population</text>
 <text x='667.96' y='229.44' style='font-size: 8.80px; font-family: "Arimo";' textLength='38.62px' lengthAdjust='spacingAndGlyphs'>single cell</text>
-<text x='38.63' y='13.06' style='font-size: 13.20px; font-family: "Arimo";' textLength='279.84px' lengthAdjust='spacingAndGlyphs'>VII: RMSE against overlap, by covariance share</text>
+<text x='38.63' y='13.06' style='font-size: 13.20px; font-family: "Arimo";' textLength='353.81px' lengthAdjust='spacingAndGlyphs'>VII: RMSE rises with overlap; a larger f_cov does not lower it</text>
 </g>
 </g>
 </svg>

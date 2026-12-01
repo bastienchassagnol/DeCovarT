@@ -18,7 +18,9 @@ generate_factor_covariances(
 \item{mean_signature_matrix}{Means (\eqn{G\times J}), used for the size
 directions and the names.}
 
-\item{n_factors}{Dimension \eqn{d} of the biological subspace.}
+\item{n_factors}{Dimension \eqn{d} of the biological subspace, at most
+the Ledermann bound \code{\link[=max_latent_dimension]{max_latent_dimension()}} so that the factor part
+stays identifiable even under a diagonal residual.}
 
 \item{factor_variances}{Spectrum \eqn{\boldsymbol\Lambda} (length
 \eqn{d}).}
