@@ -23,6 +23,33 @@
 * `describe_simulation_scenario()` computes `f_cov` on the tangent space of
   the simplex, and gains `law = c("population", "single_cell")` and
   `n_cells`.
+* The default start of the likelihood solvers is the `lsei` estimate,
+  floored at `1e-3` and renormalised, under both laws:
+  `starting_simplex(initial_p = NULL)` (with `y` and the signature),
+  `deconvolute_ratios_Newton_Raphson()`, `deconvolute_ratios_L_BFGS_B()`,
+  `multistart_population()` (first start) and `deconvolute_single_cell()`
+  with known scales. The population solvers started at the barycentre and
+  the single-cell solver at the free-scale NNLS estimate, whose exact zeros
+  put Newton-Raphson on a face where the ILR chart is flat. The barycentre
+  remains available with `initial_p = "barycentre"`.
+* `covariance_error()` no longer returns Stein's loss: it needs
+  \eqn{\Sigma^{-1}\hat\Sigma} with a non-singular estimate, which fails as
+  soon as a type has fewer reference cells than genes. The relative
+  Frobenius error, the log-determinant ratio, the condition number and the
+  principal angle remain.
+* `estimate_covariance_family()` accepts every Celeux-Govaert family of
+  `mclust` and `"best"` (family chosen by BIC), and returns `NULL` without
+  calling `mclust` when the estimate does not exist for the panel sizes.
+  New `family_minimum_cells()` gives the free covariance parameters (Table 1
+  of Celeux and Govaert, 1995) and the existence condition with known
+  labels; new `max_latent_dimension()` gives the Ledermann bound (diagonal
+  residual) or \eqn{G-1} (isotropic residual) on the number of factors,
+  now enforced by `estimate_covariance_factor()` and
+  `generate_factor_covariances()`. `generate_gpcm_covariances()` gains the
+  varying-volume families VEI and VEE. The `mclust` M-step is run on data
+  scaled to unit mean variance and the covariances are scaled back: the
+  iterative M-steps (VEE, VVE) returned non-finite covariances for
+  variances near 1000 and 100 genes.
 * `run_simulation_benchmark()` describes each scenario under the law of
   its `likelihood`: with `single_cell_likelihood()`, the descriptors
   (`f_cov` and the Fisher terms) use the single-cell law and the
@@ -45,7 +72,12 @@
   isotropic residual), `rotate_subspace()` and `principal_angles()`.
 * `perturb_covariances_fcov()` and `fcov_modes()` build covariances that
   reach a target covariance share of the information at fixed mean
-  information.
+  information. `fcov_modes(spectrum = "flat")` draws two anticommuting
+  modes with eigenvalues +/- 1/sqrt(G): on an isotropic base the
+  perturbed covariances form an EEV family with t_max = sqrt(3G/2).
+* `estimate_covariance_family()` fits the covariances under a known
+  family (Celeux-Govaert families by the mclust M-step, gene modules,
+  factor models at a given rank).
 * New estimators: `estimate_covariance_shrinkage()` (diagonal or isotropic
   target, penalty chosen by held-out Gaussian log-score on a grid) and
   `estimate_covariance_factor()` (Gaussian factor analysis by EM), with
@@ -70,10 +102,44 @@
 * New 03-3 (measurement and expression models, moved from 05-1), 04-3
   (covariance structures and the covariance share of the information) and
   04-4 (gene networks with a target overlap, moved from 04-1).
-* 02-1 gains the bridge between the population and single-cell laws; 02-2
-  gains several absent types, calibration by simulation under the null, an
-  estimated regularised reference, and the parametric bootstrap at fixed
-  parameters; 03-2 drops the graphical lasso and the nonparanormal route.
+* 02-2 gains several absent types, calibration by simulation under the
+  null, an estimated regularised reference, and the parametric bootstrap at
+  fixed parameters; 03-2 drops the graphical lasso and the nonparanormal
+  route.
+* New 02-3 (population and single-cell laws: one model class, two
+  generative mechanisms). It names the class shared by both laws
+  (heteroscedastic multivariate Gaussian regression with
+  composition-dependent mean and covariance), shows that both are curved
+  Gaussian exponential subfamilies rather than generalised linear models,
+  derives the random-profile and fixed-composition mechanisms, discusses
+  random labels and random compositions, and receives the bridge section
+  moved from 02-1 (labels unchanged).
+* Terminology aligned across vignettes and the article: random-profile
+  model (population), fixed-composition aggregation model (single cell);
+  "mixture of cells" kept for random cell labels; the GLM sections of
+  01-2 and 05-1 now say what does and does not carry over.
+* 01-1 gains an appendix on technical scales and on dependent profiles and
+  random compositions for the population law; 01-2 gains perspectives on
+  propagating the uncertainty of the reference; 02-2 gains
+  identifiability, existence and consistency for the single-cell law, a
+  table of four asymptotic regimes, and the relation to `MEAD`'s
+  composition regression.
+* 03-1 gains the asymptotic flavours behind its tail statements (cells,
+  small dispersion, genes on a dependency graph, samples, reference cells),
+  the residual-based gene removal and spillover compensation of
+  `cellGeometry`, and corrected statements on `ReDeconv` and `MEAD`;
+  04-3 names the Slepian–Bangs formula and the score split behind
+  `f_cov`; 05-1 separates the errors-in-variables problem from the three
+  methods that model it and revises the `RNA-Sieve` and `ReDeconv`
+  comparisons; 05-3 links its composition regression to the two-arm
+  contrasts and summarises `imply` for repeated bulks of one individual.
+* Simulation vignettes are numbered by the article subsection they
+  support: §2.2 (bivariate toy, and its single-cell law), §2.3
+  (covariance-driven scenario), §2.4 (matched core, and its continuation
+  on reference estimation).
+* Ledger checks V55 (model class, scales, information, MEAD, ReDeconv,
+  random labels, Markov versus dependency graphs) and V56 (signature
+  spillover and compensation).
 
 # DeCovarT 2.7.0
 

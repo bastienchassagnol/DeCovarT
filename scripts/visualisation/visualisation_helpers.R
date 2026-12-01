@@ -18,7 +18,22 @@
   "DeCovarT diagonal" = "#B8860B",
   "MEAD" = "#CC79A7",
   "RNA-Sieve" = "#D55E00",
-  "ReDeconv" = "#8C6D31"
+  "ReDeconv" = "#8C6D31",
+  # fig07 (matched core): controls, frozen plug-ins, start diagnostics and
+  # the competitors not used before.
+  "Barycentre (constant)" = "#D9D9D9",
+  "WLS (barycentre)" = "#C7B9DD",
+  "GLS (barycentre)" = "#9E9AC8",
+  "WLS (oracle)" = "#807DBA",
+  "GLS (oracle)" = "#54278F",
+  "Diagonal likelihood" = "#B8860B",
+  "Newton-Raphson (barycentre start)" = "#6BAED6",
+  "Newton-Raphson (DeMixSC start)" = "#08519C",
+  "Newton-Raphson (multistart)" = "#08306B",
+  "DECALS" = "#66A61E",
+  "DeMixSC" = "#A6761D",
+  "SCDC" = "#E7298A",
+  "MuSiC" = "#7570B3"
 )
 
 # Benchmarks that run a scale-dependent method twice, with the true cell
@@ -118,7 +133,10 @@
   "Newton-Raphson",
   "L-BFGS-B",
   "Marquardt-Levenberg",
-  "Firth"
+  "Firth",
+  "Newton-Raphson (barycentre start)",
+  "Newton-Raphson (DeMixSC start)",
+  "Newton-Raphson (multistart)"
 )
 
 # The Newton-Raphson fit that marks the likelihood pictures.
@@ -220,6 +238,33 @@
       sep = "_"
     ) %in%
       .corner_rho
+  } else if (identical(figure, "fig07")) {
+    # Realisation 1 only (one panel per scenario of a page); pages: family,
+    # composition; panels: law and n (rows) by target f* (columns).
+    config <- config[config$realisation == 1L, ]
+    config$proportions <- factor(
+      config$proportions,
+      c("balanced", "moderately unbalanced", "highly unbalanced")
+    )
+    config <- dplyr::arrange(config, .data$cov_family, .data$proportions)
+    law <- ifelse(
+      config$arm == "population",
+      "population",
+      sprintf("single cell, n = %s", prettyNum(config$n_cells, big.mark = ","))
+    )
+    config$page <- paste(config$cov_family, config$proportions, sep = " / ")
+    config$panel_x <- factor(paste("f* =", config$f_target),
+      paste("f* =", sort(unique(config$f_target))))
+    config$panel_y <- factor(law, c(
+      sprintf("single cell, n = %s", prettyNum(c(100, 1000, 10000), big.mark = ",")),
+      "population"
+    ))
+    config$panel_x_title <- "Calibration target"
+    config$panel_y_title <- "Law and cells per bulk"
+    config$panel <- paste(config$panel_y, config$panel_x, sep = " / ")
+    config$corner <- config$f_target %in% range(config$f_target)
+    # Keys read by the reference-scenario helpers.
+    config$overlap_label <- paste("f* =", config$f_target)
   } else if (identical(figure, "fig03")) {
     graph <- c(scale_free = "Scale-free", stochastic_block_model = "SBM")
     config$proportions <- factor(
@@ -294,7 +339,7 @@
     config$panel <- paste(config$panel_y, config$panel_x, sep = " / ")
     config$corner <- TRUE
   }
-  config$grid_panels <- identical(figure, "fig06")
+  config$grid_panels <- figure %in% c("fig06", "fig07")
   config$page <- factor(config$page, unique(config$page))
   config$panel <- factor(
     config$panel,
@@ -344,7 +389,12 @@
       x = if (at_origin) 0 else -Inf,
       y = if (at_origin) 0 else Inf
     ),
-    label = "not simulated",
+    # fig07 simulates every target but draws only the extreme ones here.
+    label = if (any(startsWith(levels(df$panel_x), "f* ="))) {
+      "not drawn: f* = 0 and 0.1 only"
+    } else {
+      "not simulated"
+    },
     hjust = if (at_origin) 0.5 else -0.15,
     vjust = if (at_origin) 0.5 else 1.8,
     colour = "grey45",
@@ -433,7 +483,8 @@
       basis = .balance_basis(2L, list(list(plus = 1L, minus = 2L))),
       labels = "z = balance(CT1 | CT2)"
     ),
-    fig03 = list(
+    fig03 = ,
+    fig07 = list(
       basis = .balance_basis(
         3L,
         list(list(plus = 1L, minus = 2L), list(plus = 1:2, minus = 3L))

@@ -33,8 +33,8 @@ format:
 The simulations of this package need cell-type covariances whose
 geometry is set by design, not inherited from a random graph. This
 vignette gives the generators of the matched core experiment
-([§2.3](R2-matched-core.html)) and of the reference-estimation
-experiment ([§2.5](R4-reference-estimation.html)):
+([§2.4](R2-matched-core.html)) and of the reference-estimation
+experiment ([§2.4, reference estimation](R4-reference-estimation.html)):
 
 1. @sec-cs-laws states the two bulk laws the covariances enter;
 2. @sec-cs-gpcm builds covariances from a volume, a shape and an
@@ -84,9 +84,15 @@ $$
 $$ {#eq-cs-laws}
 
 ::: {#nte-gaussian-convolution .callout-note}
-## Why the population covariance is $\sum_j p_j^{2}\boldsymbol{\Sigma}_j$
+## Where the two weights come from
 
-If each latent profile is $\boldsymbol{x}_{\cdot j}\sim\mathcal{N}_{G}(\boldsymbol{\mu}_{\cdot j},\boldsymbol{\Sigma}_j)$ independently, the bulk $\boldsymbol{y}=\sum_j p_j\boldsymbol{x}_{\cdot j}$ is an affine image of a stacked Gaussian vector. Affine images of multivariate Gaussians remain Gaussian, with mean $\boldsymbol{\mu}\boldsymbol{p}$ and covariance $\sum_j p_j^{2}\boldsymbol{\Sigma}_j$ (the $p_j^{2}$ factor is the square of the linear coefficient, not a mixture-weight identity). That is the conditional law of the article and of `simulate_bulk_mixture()`. A sum of $m_j$ independent cells of covariance $\boldsymbol\Sigma_{W,j}$ has covariance $m_j\boldsymbol\Sigma_{W,j}$ instead, linear in the count; divided by $n$ twice (mean per cell) it gives $\boldsymbol V_{\mathrm{sc}}$. The bridge between the two laws is in [2.1](02-1-single-cell-generative-optimisation.html#sec-fisher-bridge).
+A profile drawn once per type and scaled by $p_j$ contributes
+$p_j^2\boldsymbol\Sigma_{B,j}$ (random-profile model); $m_j=np_j$
+independent cells contribute $m_j\boldsymbol\Sigma_{W,j}$
+(fixed-composition aggregation), hence $\boldsymbol V_{\mathrm{sc}}$ on the
+per-cell scale. The derivations and the class the two laws share are in
+[2.3](02-3-population-single-cell-bridge.html#sec-bridge-mechanisms);
+`simulate_bulk_mixture()` draws the first.
 :::
 
 Both laws are drawn with a Cholesky factor: with $\boldsymbol V=\boldsymbol
@@ -117,24 +123,38 @@ The same letters label the `mclust` models [@R-mclust].
 
 : The fourteen volume–shape–orientation families. {#tbl-cs-gpcm}
 
-`generate_gpcm_covariances()` draws five of them, one per question.
+`generate_gpcm_covariances()` draws seven of them, one per question.
 
 | Family | What differs between types | Role in the simulations |
 |---|---|---|
 | VII | volume only, spherical | negative control: no correlation, isotropic noise |
+| VEI | volume only, shared diagonal shape | type-specific scale of independent genes |
 | VVI | volume and gene variances | independent genes with type-specific variances |
 | EEE | nothing | one covariance for every type |
+| VEE | volume only, shared correlated shape | one gene programme at type-specific scales |
 | EEV | orientation only | main hypothesis: same spectrum, rotated gene programmes |
 | VVE | volume and shape, same orientation | counterpoint to EEV |
 
 : Families drawn by `generate_gpcm_covariances()`. {#tbl-cs-families}
+
+The conclusion of Celeux and Govaert recommends the families with varying
+volumes and a common shape and orientation, $[\lambda_k\mathbf I]$,
+$[\lambda_k\mathbf B]$ and $[\lambda_k\mathbf C]$, that is VII, VEI and
+VEE; EEV and VVE stay as the orientation and shape contrasts. Fitted with
+known labels, the ellipsoidal families whose `mclust` M-step inverts each
+type's scatter matrix (VEE, EVE, VVE, EEV, VEV, EVV, VVV) need
+$C_j\ge G+1$ cells of each type, EEE needs $\sum_j(C_j-1)\ge G$, and the
+diagonal and spherical families need $C_j\ge2$.
+`family_minimum_cells()` returns these conditions and the free-parameter
+counts of their Table 1 (<!-- chk: V54b -->ledger V54b,
+<!-- chk: V54c -->V54c).
 
 EEE has a special status. With $\boldsymbol\Sigma_{W,j}=\boldsymbol\Sigma$ for
 every type, the single-cell covariance $\boldsymbol S_W(\boldsymbol p)=\boldsymbol\Sigma$
 does not depend on the composition, and the covariance part of the
 single-cell information is zero; the population law still carries
 covariance information away from the barycentre
-([2.1](02-1-single-cell-generative-optimisation.html#sec-fisher-bridge)).
+([2.3](02-3-population-single-cell-bridge.html#sec-fisher-bridge)).
 EEV isolates the hypothesis that cell types differ by the orientation of
 their gene programmes while volume and shape stay comparable. That
 hypothesis is plausible; the simulations test it, they do not assume it.
@@ -270,6 +290,44 @@ The matched core experiment sets $f_{\mathrm{cov}}$ by design and records
 $\bar\varpi$ as a secondary descriptor. `fisher_split()` returns both parts
 under either law.
 
+## Where the two parts come from {#sec-cs-slepian-bangs}
+
+For a Gaussian whose mean $\boldsymbol m(\boldsymbol\vartheta)$ and
+covariance $\boldsymbol V(\boldsymbol\vartheta)$ both depend on the
+parameter, the expected information is
+$\boldsymbol m_a^{\top}\boldsymbol V^{-1}\boldsymbol m_b+\tfrac12\operatorname{tr}(\boldsymbol V^{-1}\boldsymbol V_a\boldsymbol V^{-1}\boldsymbol V_b)$,
+with $\boldsymbol m_a=\partial\boldsymbol m/\partial\vartheta_a$ and
+$\boldsymbol V_a=\partial\boldsymbol V/\partial\vartheta_a$. Signal
+processing calls it the Slepian–Bangs formula, after Slepian (1954) and
+Bangs (1971); @elbouchFullSlepianBangsFormula2024 [p. 1306] recall that
+attribution before extending the formula to parameters on Lie groups.
+Its derivation from the score and the Hessian is
+[`thm-score-general`](02-1-single-cell-generative-optimisation.html#thm-score-general)
+of 2.1, and the symmetric-matrix argument behind the factor $\tfrac12$
+is in [4.1](04-1-synthetic-scenarios.html#nte-desc-fisher). The two
+summands of @eq-cs-fcov are its two terms.
+
+The split starts in the score. With $\boldsymbol r=\boldsymbol y-\boldsymbol m$
+and $\boldsymbol K=\boldsymbol V^{-1}$,
+
+$$
+s_a=\underbrace{\boldsymbol m_a^{\top}\boldsymbol K\boldsymbol r}_{\text{mean}}
++\underbrace{\tfrac12\bigl\{\boldsymbol r^{\top}\boldsymbol K\boldsymbol V_a\boldsymbol K\boldsymbol r-\operatorname{tr}(\boldsymbol K\boldsymbol V_a)\bigr\}}_{\text{covariance}} .
+$$ {#eq-cs-score-split}
+
+A weighted or generalised least-squares fit with a frozen working
+covariance solves the quasi-score $\boldsymbol m_a^{\top}\boldsymbol K\boldsymbol r=0$
+and drops the second bracket, which has mean zero. It keeps
+$\mathbf I_T^{\mathrm{mean}}$ and loses $\mathbf I_T^{\mathrm{cov}}$. The
+second derivative of the log-likelihood holds terms linear in
+$\boldsymbol r$ and a $\boldsymbol V_{ab}$ term; the expectation removes
+both, which is why the expected information has only the two terms
+above while the observed information used by the fit has more. The
+nested estimators of
+[2.3](02-3-population-single-cell-bridge.html#sec-bridge-baselines)
+separate the two parts on one bulk: GLS at a frozen covariance against
+the full likelihood.
+
 ## Construction at fixed mean information
 
 Fix an anchor composition $\boldsymbol p_0$ in the interior of the simplex,
@@ -339,7 +397,7 @@ fisher_split(p0, mu, out$sigma, law = "single_cell", n_cells = 100)$f_cov
 
 $\mathbf I_T^{\mathrm{mean}}$ is proportional to the number of cells $n$
 while $\mathbf I_T^{\mathrm{cov}}$ does not depend on it
-([2.1](02-1-single-cell-generative-optimisation.html#sec-fisher-bridge)).
+([2.3](02-3-population-single-cell-bridge.html#sec-fisher-bridge)).
 The admissible range does not depend on $n$ or on the scale of
 $\boldsymbol S$ either (the modes are whitened by $\boldsymbol S$). The largest
 reachable share is therefore
@@ -356,6 +414,68 @@ covariances, increasing $n$ makes the means more precise and lowers the
 share the covariance can carry; that is the regime of real bulks, where
 $n$ is in the thousands.
 
+## Flat modes on an isotropic base: an EEV family {#sec-cs-eev-flat}
+
+Random modes concentrate the perturbation on a few eigenvectors, which
+reach the positive-definite boundary early and keep $t_{\max}$ small. The
+matched core ([§2.4](R2-matched-core.html)) uses instead $\boldsymbol S=\mathbf I_G$
+($G$ even) and two modes of flat spectrum,
+
+$$
+\mathbf H_1=\frac{1}{\sqrt G}\begin{pmatrix}\mathbf I&\mathbf 0\\\mathbf 0&-\mathbf I\end{pmatrix},
+\qquad
+\mathbf H_2=\frac{1}{\sqrt G}\begin{pmatrix}\mathbf 0&\mathbf I\\\mathbf I&\mathbf 0\end{pmatrix},
+\qquad
+\boldsymbol\Sigma_{W,j}(t)=\kappa\,\mathbf U\Bigl(\mathbf I+t\sum_{q=1}^2a_{jq}\mathbf H_q\Bigr)\mathbf U^{\top},
+$$ {#eq-cs-eev-flat}
+
+with one random rotation $\mathbf U$ per covariance realisation and the
+loadings $\mathbf A$ an orthonormal basis of the contrasts
+(`fcov_modes(spectrum = "flat")`). Both modes are traceless, of unit
+Frobenius norm, with every eigenvalue $\pm1/\sqrt G$, and they
+anticommute: $\mathbf H_1\mathbf H_2+\mathbf H_2\mathbf H_1=\mathbf 0$ and
+$\mathbf H_q^2=\mathbf I/G$ (<!-- chk: V53a -->ledger V53a). Each row of
+$\mathbf A$ has squared norm $2/3$ for three types, so
+$\mathbf B_j=\sum_qa_{jq}\mathbf H_q$ satisfies $\mathbf B_j^2=\tfrac{2}{3G}\mathbf I$, and
+
+$$
+\lambda\bigl(\boldsymbol\Sigma_{W,j}\bigr)=\kappa\Bigl(1\pm t\sqrt{\tfrac{2}{3G}}\Bigr),
+\qquad
+t_{\max}=\sqrt{3G/2},
+\qquad
+\operatorname{cond}\boldsymbol\Sigma_{W,j}=\frac{1+x}{1-x}\ \text{at}\ t=xt_{\max}
+$$ {#eq-cs-eev-spectrum}
+
+(<!-- chk: V53b -->ledger V53b). The three types share their volume,
+shape and spectrum and differ in orientation only: an EEV family in the
+notation of @sec-cs-gpcm. At $t=0.7\,t_{\max}$ the condition number is
+5.67.
+
+At the barycentre, $\boldsymbol S_W(\boldsymbol p_0)=\kappa\mathbf I$, the tangent mean
+information is $(n/\kappa)\mathbf A^{\top}\tilde{\boldsymbol\mu}^{\top}\tilde{\boldsymbol\mu}\mathbf A$
+of trace $nM_1/\kappa$, $M_1=\lVert\tilde{\boldsymbol\mu}\mathbf A\rVert_F^2$, and
+the tangent covariance information is $\tfrac{t^2}{2}\mathbf I_2$, equal in
+every direction and free of $\kappa$ and $n$
+(<!-- chk: V53c -->ledger V53c). The calibration is then analytic. With
+the largest target $f_{\max}$ placed at $t_l=x\,t_{\max}$ and $n_0$ cells,
+
+$$
+\kappa=\frac{n_0M_1f_{\max}}{(1-f_{\max})\,t_l^2},
+\qquad
+t(f)=\sqrt{\frac{f\,n_0M_1}{(1-f)\,\kappa}},
+\qquad
+\operatorname{tr}\mathbf I_T(n_0)=\frac{t_l^2}{f_{\max}}
+$$ {#eq-cs-eev-kappa}
+
+(<!-- chk: V53d -->ledger V53d). The last identity matters for the
+design: at the calibration point, the total information is set by
+$f_{\max}$ and $t_l$ alone, whatever the scale of the means. The mean
+Gram only decides how that information is shared between contrasts. A
+smaller $f_{\max}$ therefore buys more absolute information, at the price
+of a smaller covariance share; the widget of
+[2.3](02-3-population-single-cell-bridge.html#sec-bridge-interactive)
+shows the trade-off.
+
 ## Anchored population covariances
 
 The matched core compares both laws on the same covariances. Setting
@@ -367,12 +487,10 @@ $$
 $$ {#eq-cs-anchor}
 
 so both laws have the same covariance, hence the same mean information,
-at the anchor, for every $t$. Their derivatives differ by a factor two at
-$\boldsymbol p_0$, $\partial\boldsymbol V_{\mathrm{pop}}/\partial p_j=2\boldsymbol\Sigma_{W,j}/n$
-against $\boldsymbol\Sigma_{W,j}/n$, so the population law carries four
-times the covariance information at the anchor
-(<!-- chk: V52a -->ledger V52a). No fixed $\boldsymbol\Sigma_{W,j}$ makes a linear
-function of $\boldsymbol p$ equal a quadratic one on the whole simplex.
+at the anchor, for every $t$. Their derivatives differ by a factor two,
+so the population law carries four times the covariance information
+there
+([2.3](02-3-population-single-cell-bridge.html#sec-bridge-laws), <!-- chk: V52a -->ledger V52a).
 
 # Which family for which question
 

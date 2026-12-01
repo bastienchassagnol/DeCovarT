@@ -148,6 +148,9 @@ navbar:
         - text: "2.2 · Profile information, intervals and the REML calibration"
           icon: fa-chart-line
           href: articles/02-2-single-cell-inference.html
+        - text: "2.3 · Population and single-cell laws: one class, two mechanisms"
+          icon: fa-code-branch
+          href: articles/02-3-population-single-cell-bridge.html
         - text: "3 · Estimating the reference: genes and covariances"
         - text: "3.1 · Gene selection for reference-based deconvolution"
           icon: fa-filter
@@ -192,12 +195,15 @@ navbar:
         - text: "§2.3 · Covariance-driven hybrid (J = 3, G = 20)"
           icon: fa-network-wired
           href: articles/R2-covariance-driven.html
-        - text: "§2.4 · Bivariate toy, single-cell model (J = 2, G = 2)"
+        - text: "§2.2 (single-cell law) · Bivariate toy, single-cell model (J = 2, G = 2)"
           icon: fa-chart-column
           href: articles/R3-bivariate-single-cell.html
-        - text: "§2.3 (redesign) · Matched core, single-cell and population laws (J = 3, G = 20)"
+        - text: "§2.4 · Matched core, single-cell and population laws (J = 3, G = 20)"
           icon: fa-scale-balanced
           href: articles/R2-matched-core.html
+        - text: "§2.4 (continued) · Reference estimation, regularised covariances (J = 3, G = 20 to 200)"
+          icon: fa-sliders
+          href: articles/R4-reference-estimation.html
         - text: -------
         - text: Supplementary appendix
         - text: "S1 · Identifiability (ch. 1)"
@@ -299,7 +305,7 @@ reference:
       - bootstrap_population
       - reference_bootstrap_population
       - equivariance_check_population
-  - title: "Single-cell references: mixture of independent cells"
+  - title: "Single-cell references: fixed-composition aggregation of independent cells"
     desc: |
       Bulk covariance \(\phi\sum_j p_j\Sigma_{W,j}\) with a mean scale \(c\)
       and a variance scale \(\phi\) (article Section "Single-cell
@@ -378,6 +384,9 @@ reference:
     contents:
       - estimate_covariance_shrinkage
       - estimate_covariance_factor
+      - estimate_covariance_family
+      - family_minimum_cells
+      - max_latent_dimension
       - heldout_gaussian_logscore
       - covariance_error
   - subtitle: Reference panels
@@ -468,12 +477,14 @@ articles:
       - 01-2-population-inference
   - title: "Theory 2 · Single-cell references"
     desc: |
-      Mixture of independent cells with two technical scales: reference
-      moments, alignment strategies and the profile fit, then the profile
-      information, the intervals and the REML calibration.
+      Fixed-composition aggregation of independent cells with two technical
+      scales: reference moments, alignment strategies and the profile fit,
+      then the profile information, the intervals and the REML calibration,
+      and the comparison with the population law.
     contents:
       - 02-1-single-cell-generative-optimisation
       - 02-2-single-cell-inference
+      - 02-3-population-single-cell-bridge
   - title: "Theory 3 · Estimating the reference: genes and covariances"
     desc: |
       Which genes enter the reference, and how each cell type's
@@ -509,14 +520,21 @@ articles:
       on the mean-collinear types $\times$ three target MixSim
       average overlaps (precision zeros kept), Shannon $H^{\star}$
       compositions.
-      **§2.4** Bivariate toy on the single-cell model (J = 2, G = 2):
-      known technical scales (oracle or nominal cell count), three cell
-      counts per bulk, the same correlation sweep, three optimisers.
+      **§2.2 (single-cell law)** Bivariate toy on the single-cell model
+      (J = 2, G = 2): known technical scales (oracle or nominal cell
+      count), three cell counts per bulk, the same correlation sweep,
+      three optimisers.
+      **§2.4** Matched core (J = 3, G = 20): population and single-cell
+      laws on the same means, compositions and covariances; **§2.4
+      (continued)** reference estimation: how much of that covariance
+      survives a regularised estimate.
+      The numbers are those of the article's Results subsections.
     contents:
       - R1-bivariate-toy
       - R2-covariance-driven
       - R3-bivariate-single-cell
       - R2-matched-core
+      - R4-reference-estimation
   - title: Supplementary appendix
     desc: |
       Regular-case MLE checks in the open simplex, identifiability

@@ -1925,7 +1925,114 @@ left to the inference vignette and to
 
 {{< pagebreak >}}
 
-# Structure-aware covariance backends {#sec-structure-backends .appendix .unnumbered}
+# Appendix {.appendix .unnumbered}
+
+## Improve the population model {#sec-pop-improve}
+
+The released population law,
+$\boldsymbol y\mid\boldsymbol p\sim\mathcal N_G(\boldsymbol\mu\boldsymbol p,\sum_jp_j^2\boldsymbol\Sigma_j)$,
+has no technical scale and treats the type profiles as independent. The
+single-cell law adds its terms in layers
+([four strategies](02-1-single-cell-generative-optimisation.html#sec-strategies));
+two layers can be added here in the same way. Neither is implemented:
+they are specifications, and the second needs several bulk samples.
+
+### Layer 1: a mean scale and a covariance scale {#sec-pop-scales}
+
+A bulk sample measured at another depth or on another platform than
+the purified references has its own scale. The scaled population law
+is
+
+$$
+\boldsymbol y\mid\boldsymbol p,c,\phi\sim\mathcal N_G\bigl(c\,\boldsymbol\mu\boldsymbol p,\;\phi\,\boldsymbol\Sigma(\boldsymbol p)\bigr),
+\qquad
+\boldsymbol\Sigma(\boldsymbol p)=\sum_jp_j^2\boldsymbol\Sigma_j .
+$$ {#eq-pop-scaled}
+
+Random profiles multiplied by one factor $c$ give $\phi=c^2$; a free
+$\phi$ adds dispersion on top of that, the counterpart of the
+single-cell pair $c=an$, $\phi=a^2n$
+([layer 2 of Strategy 2](02-1-single-cell-generative-optimisation.html#sec-av-scale)).
+Three consequences follow.
+
+- **Identification by the unit sum.** The triples
+  $(t\boldsymbol p,c/t,\phi/t^2)$ give the same law for every $t>0$
+  (<!-- chk: V55b -->ledger V55b). Without
+  $\mathbf 1^{\top}\boldsymbol p=1$ a ray of parameters is one
+  distribution; with free scales the simplex constraint identifies the
+  scale of $\boldsymbol p$ as well as encoding biology. The released law,
+  with $c=\phi=1$, has no such ray.
+- **Information.** With $\boldsymbol W=\boldsymbol\Sigma(\boldsymbol p)^{-1}$
+  and $\boldsymbol m=\boldsymbol\mu\boldsymbol p$, the scale blocks are those
+  of the single-cell law, $I_{c\phi}=0$, $I_{\phi\phi}=G/(2\phi^2)$,
+  $I_{cc}=\boldsymbol m^{\top}\boldsymbol W\boldsymbol m/\phi$ and
+  $I_{p_jc}=c\,\boldsymbol\mu_{\cdot j}^{\top}\boldsymbol W\boldsymbol m/\phi$, but
+  the cross-term with $\phi$ carries a factor $p_j$,
+  $I_{p_j\phi}=p_j\operatorname{tr}(\boldsymbol W\boldsymbol\Sigma_j)/\phi$,
+  and the composition block is
+  $I_{p_jp_k}=(c^2/\phi)\boldsymbol\mu_{\cdot j}^{\top}\boldsymbol W\boldsymbol\mu_{\cdot k}+2p_jp_k\operatorname{tr}(\boldsymbol W\boldsymbol\Sigma_j\boldsymbol W\boldsymbol\Sigma_k)$
+  (<!-- chk: V55c -->ledger V55c). The covariance part does not depend
+  on $\phi$. As for the single-cell law, the information left for
+  $\boldsymbol p$ is the Schur complement of the scale block
+  ([single-cell information](02-2-single-cell-inference.html#sec-sc-information)).
+- **Fit.** Given $\boldsymbol p$, $c$ has the generalised least-squares
+  closed form and $\phi$ is the whitened residual sum of squares
+  divided by $G$, exactly as in the single-cell profile fit
+  ([closed-form scales](02-1-single-cell-generative-optimisation.html#sec-profile-scales));
+  the profile log-likelihood replaces $\boldsymbol S_W$ by
+  $\boldsymbol\Sigma(\boldsymbol p)$.
+
+### Layer 2: dependent profiles and random compositions {#sec-pop-dependence}
+
+**Dependence between cell types.** The quadratic law assumes that the
+profiles of different types in one specimen are independent. If
+$\operatorname{Cov}(\boldsymbol Z_j,\boldsymbol Z_k)=\boldsymbol C_{jk}$ for
+$j\neq k$, then
+
+$$
+\operatorname{Cov}\Bigl(\sum_jp_j\boldsymbol Z_j\Bigr)=\sum_jp_j^2\boldsymbol\Sigma_j+\sum_{j\neq k}p_jp_k\boldsymbol C_{jk}
+$$ {#eq-pop-cross}
+
+(<!-- chk: V55f -->ledger V55f), a quadratic form in $\boldsymbol p$ whose
+gene-wise diagonal is the $J\times J$ form
+$\boldsymbol p^{\top}\boldsymbol\Gamma_g\boldsymbol p$ of the notation
+article. `DECALS` makes the same independence assumption to obtain
+$\boldsymbol\Sigma_i=\sum_k\pi_{ik}^2\boldsymbol\Sigma^{(k)}$ and checks it on
+single-cell data, where the cross-type covariances are small against
+the within-type ones [@caiStatisticalInferenceCelltype2024, Sect. 2.3,
+Eq. 5, and Sect. A3.7]. `DECALS` then estimates
+$\boldsymbol\Sigma^{(k)}$ by regressing the outer products of the bulk
+residuals on the squared proportions across samples
+([review](05-1-review-distribution-aware.html#sec-decals)). The same
+regression on the $J(J+1)/2$ products $p_{ji}p_{ki}$ would estimate the
+$\boldsymbol C_{jk}$; it needs at least that many bulk samples, with
+compositions that vary enough to separate the products. One bulk
+sample cannot identify $\boldsymbol C_{jk}$.
+
+**Random compositions across samples.** If the composition of a
+specimen is itself random, the marginal covariance of a bulk adds the
+spread of the compositions, by the law of total covariance:
+
+$$
+\operatorname{Cov}(\boldsymbol y)=\mathbb E\bigl\{\boldsymbol\Sigma(\boldsymbol p)\bigr\}+\boldsymbol\mu\operatorname{Cov}(\boldsymbol p)\boldsymbol\mu^{\top},
+\qquad
+\mathbb E\bigl\{\boldsymbol\Sigma(\boldsymbol p)\bigr\}=\sum_j\bigl\{\operatorname{Var}(p_j)+\mathbb E(p_j)^2\bigr\}\boldsymbol\Sigma_j
+$$ {#eq-pop-random-p}
+
+(ledger V55f). This is the sample-level counterpart of the
+random-label term of a mixture of cells
+([mixture of cells](02-1-single-cell-generative-optimisation.html#eq-mixture-cell)).
+DeCovarT conditions on the composition of each sample, which is the
+estimand; `MEAD` reconciles the two readings in the same way, its
+per-sample inference being conditional on $\boldsymbol p_{\cdot i}$
+[@xieStatisticalInferenceCell2026, Remark 4, p. 15]. The marginal law
+matters for the group analysis, where the spread of compositions
+across specimens is the target
+([two arms](02-2-single-cell-inference.html#sec-sc-groups)); when a
+random composition is worth modelling at all is discussed in
+[2.3](02-3-population-single-cell-bridge.html#sec-bridge-random-composition).
+
+## Structure-aware covariance backends {#sec-structure-backends .appendix .unnumbered}
 
 Every solver call factorises
 $\boldsymbol{\Sigma}(\boldsymbol{p})=\sum_j p_j^{2}\boldsymbol{\Sigma}_j$.

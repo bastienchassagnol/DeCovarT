@@ -744,10 +744,17 @@ The package functions are
 `estimate_covariance_factor(x, n_factors, structure = c("unrestricted", "isotropic", "fixed_loadings"))`
 and `heldout_gaussian_logscore()`, the score of @eq-heldout-loglik.
 `covariance_error()` compares an estimate with a known truth
-$\boldsymbol{\Sigma}$ by the relative Frobenius error, Stein's loss
-$\operatorname{tr}(\boldsymbol{\Sigma}^{-1}\widehat{\boldsymbol{\Sigma}})-\log\det(\boldsymbol{\Sigma}^{-1}\widehat{\boldsymbol{\Sigma}})-G$,
-the log-determinant error, the condition number and the principal-angle
-error of the leading $d$-dimensional subspace.
+$\boldsymbol{\Sigma}$ by the relative Frobenius error, the
+log-determinant error, the condition number and the principal-angle
+error of the leading $d$-dimensional subspace. It does not report Stein's
+loss, which needs a non-singular $\widehat{\boldsymbol{\Sigma}}$: estimates
+from fewer cells than genes are singular, and the Frobenius error stays
+defined for them. `max_latent_dimension()` gives the largest identifiable
+number of factors (the Ledermann bound $(G-d)^2\ge G+d$ for a diagonal
+residual, $d\le G-1$ for an isotropic one; <!-- chk: V54a -->ledger V54a),
+and `family_minimum_cells()` the free parameters and the minimum number of
+cells of each Celeux–Govaert family fitted with known labels
+(<!-- chk: V54b -->V54b, <!-- chk: V54c -->V54c).
 
 ## Linear shrinkage towards a scaled identity or the sample variances {#sec-cov-shrinkage}
 

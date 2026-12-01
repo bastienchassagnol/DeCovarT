@@ -53,15 +53,15 @@ description, and none of its code chunks can be rerun. Three reasons:
   whether the single-cell law reproduces the population experiment;
 - its bulks were mean-information dominated: with $10^3$ to $10^5$ cells
   the mean part of the information grows with $n_i$ and the covariance
-  part does not ([2.1](02-1-single-cell-generative-optimisation.html#sec-bridge-fisher));
+  part does not ([2.3](02-3-population-single-cell-bridge.html#sec-bridge-fisher));
 - the package no longer draws cell counts: `simulate_bulk_from_cells()`
   now sets $m_{ji}=n_ip_{ji}$ by the largest-remainder rule
   (`fixed_cell_counts()`).
 
 The questions it asked are now split. The matched core
-([§2.3](R2-matched-core.html)) compares the two laws at fixed composition,
+([§2.4](R2-matched-core.html)) compares the two laws at fixed composition,
 known scales and a designed covariance share of the information; the
-reference-estimation experiment ([§2.5](R4-reference-estimation.html))
+reference-estimation experiment ([§2.4, reference estimation](R4-reference-estimation.html))
 estimates the covariances; the technical factors become the stress test
 planned in @sec-s7-stress, on top of the core.
 :::
@@ -469,7 +469,7 @@ scenarios and cell types.
 
 - With 20 or 200 genes the mean part of the Fisher information dominates,
   so the covariance-aware fits beat NNLS by a few per cent only (the
-  bivariate toy, [§2.4](R3-bivariate-single-cell.html), isolates the
+  bivariate toy, [§2.2, single-cell law](R3-bivariate-single-cell.html), isolates the
   regime where the covariance part matters). The value of the
   likelihood here is the interval: a variance scale estimated from
   $G=20$ genes is biased by $(G-J)/G=0.8$, and only the REML-calibrated
@@ -508,7 +508,7 @@ scenarios and cell types.
 # Technical stress test on top of the matched core (perspective) {#sec-s7-stress}
 
 Not run. The stress test reuses the matched core
-([§2.3](R2-matched-core.html)): $G=20$ genes, $J=3$ types, the same mean
+([§2.4](R2-matched-core.html)): $G=20$ genes, $J=3$ types, the same mean
 profiles, compositions and covariances, bulks at fixed composition, and
 common random numbers between arms. It switches the technical factors
 back on one at a time, so that each loss can be read against the core.
@@ -525,7 +525,7 @@ back on one at a time, so that each loss can be read against the core.
 : Technical factors of the stress test, varied one at a time. {#tbl-s7-stress}
 
 Three points from the theory decide what to look for
-([2.1](02-1-single-cell-generative-optimisation.html#sec-bridge-fisher)).
+([2.3](02-3-population-single-cell-bridge.html#sec-bridge-fisher)).
 
 - The mean part of the information grows as $n_i$ and the covariance
   part does not, so the covariance share falls as
@@ -554,7 +554,7 @@ hierarchical bridge ([S9](S9-hierarchical-bridge-scenario.html)); a
 gene-wise platform bias, a count layer and semi-synthetic pseudo-bulks
 with disjoint donors in the misspecification appendix
 ([S5](S5-misspecification.html#sec-s5-fixed-profiles)); an estimated
-reference in [§2.5](R4-reference-estimation.html); and the construction
+reference in [§2.4, reference estimation](R4-reference-estimation.html); and the construction
 that moves only the covariance part of the information in
 [4.3](04-3-covariance-structures.html#sec-cs-fcov).
 

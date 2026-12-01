@@ -471,18 +471,23 @@ hessian_loglik_constrained <- function(
 #'
 #' @param n_celltypes Integer \eqn{J}.
 #' @param initial_p One of:
-#'   * `NULL` or `"barycentre"`: equi-balanced
-#'     \eqn{(1/J,\ldots,1/J)};
+#'   * `NULL` (default): the `"lsei"` start when `y` and
+#'     `mean_signature_matrix` are given, the barycentre otherwise;
+#'   * `"lsei"` (aliases `"qp"`, `"deconrnaseq"`): mean-only simplex QP
+#'     from [deconvolute_ratios_deconrnaseq()], floored at `floor` and
+#'     renormalised, so the start stays off the faces where the ILR chart
+#'     is flat;
+#'   * `"barycentre"`: equi-balanced \eqn{(1/J,\ldots,1/J)};
 #'   * a numeric vector of length \eqn{J}: used as-is after
 #'     [repair_simplex()];
 #'   * `"dirichlet"`: one Dirichlet\eqn{(\alpha,\ldots,\alpha)} draw
-#'     (see `dirichlet_alpha`);
-#'   * `"qp"` (aliases `"deconrnaseq"`, `"lsei"`): mean-only simplex QP
-#'     from [deconvolute_ratios_deconrnaseq()] (`y` and
-#'     `mean_signature_matrix` required).
+#'     (see `dirichlet_alpha`).
 #' @param nms Optional names (cell-type colnames).
 #' @param y,mean_signature_matrix Bulk and signature, required for a QP
 #'   start.
+#' @param floor Smallest proportion of the `"lsei"` start (default
+#'   `1e-3`). An exact zero would put the start at an infinite ILR
+#'   coordinate, where Newton-Raphson stalls.
 #' @param dirichlet_alpha Positive concentration, recycled to length
 #'   \eqn{J}. The default `1` is uniform on the simplex.
 #'   \eqn{\alpha>1} concentrates mass near the barycentre;
@@ -493,6 +498,8 @@ hessian_loglik_constrained <- function(
 #'
 #' @examples
 #' starting_simplex(3L)
+#' mu <- matrix(c(20, 40, 15, 40, 20, 25), nrow = 3)
+#' starting_simplex(2L, y = drop(mu %*% c(1, 0)), mean_signature_matrix = mu)
 #' withr::local_seed(1)
 #' starting_simplex(3L, "dirichlet")
 #' @export
@@ -503,11 +510,12 @@ starting_simplex <- function(
   nms = NULL,
   y = NULL,
   mean_signature_matrix = NULL,
-  dirichlet_alpha = 1
+  dirichlet_alpha = 1,
+  floor = 1e-3
 ) {
   n_celltypes <- as.integer(n_celltypes)
   kind <- if (is.null(initial_p)) {
-    "barycentre"
+    if (is.null(y) || is.null(mean_signature_matrix)) "barycentre" else "qp"
   } else if (is.character(initial_p) && length(initial_p) == 1L) {
     key <- tolower(initial_p)
     if (key %in% c("barycentre", "balanced", "equi")) {
@@ -558,7 +566,8 @@ starting_simplex <- function(
         call. = FALSE
       )
     }
-    p <- deconvolute_ratios_deconrnaseq(y, mean_signature_matrix)
+    p <- pmax(as.numeric(deconvolute_ratios_deconrnaseq(y, mean_signature_matrix)), floor)
+    p <- p / sum(p)
   }
   repair_simplex(p, open = TRUE, nms = nms)
 }
@@ -576,7 +585,8 @@ starting_simplex <- function(
 #' @inheritParams loglik_multivariate
 #' @param n_starts Number of Dirichlet restarts (in addition to the
 #'   first start).
-#' @param initial_p First start: `NULL` (default) for the barycentre, a
+#' @param initial_p First start: `NULL` (default) for the floored `lsei`
+#'   estimate, `"barycentre"`, a
 #'   length-\eqn{J} numeric vector (for example the estimate of another
 #'   method), or `"qp"`; see [starting_simplex()].
 #' @param dirichlet_alpha Concentration for those random starts (default
@@ -783,9 +793,9 @@ multistart_population <- function(
 #' @param return_model If `TRUE`, return a named list with coefficients,
 #'   ILR coordinates, log-likelihood and optimiser diagnostics instead of
 #'   the proportion vector.
-#' @param initial_p Optional start: `NULL` / `"barycentre"` (default
-#'   equi-balanced), a length-\eqn{J} numeric vector, `"dirichlet"`, or
-#'   `"qp"` (mean-only simplex QP). See [starting_simplex()]. Starts
+#' @param initial_p Optional start: `NULL` (default, the floored `lsei`
+#'   estimate), `"barycentre"`, a length-\eqn{J} numeric vector, or
+#'   `"dirichlet"`. See [starting_simplex()]. Starts
 #'   on a simplex face are nudged into the interior so the ILR map is
 #'   defined (ILR methods) and so L-BFGS-B does not start on a
 #'   degenerate \eqn{\boldsymbol{\Sigma}(\boldsymbol{p})}.

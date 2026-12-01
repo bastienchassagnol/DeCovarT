@@ -630,6 +630,8 @@ estimate some of these terms from the bulk cohort, DeCovarT plugs in
           boundary fits; Newton--Raphson in ILR coordinates never reaches the boundary, but it can stop at about
           \(10^{-14}\), where the same intervals are defined numerically and unreliable statistically
   \end{itemize}
+  \item the same toy under the single-cell law, with fixed cell counts and known scales, is the companion
+        \vignette{R3-bivariate-single-cell.html}{vignette} (``Section 2.2, single-cell law'')
   \item code and outputs: \repo{blob/main/scripts/fig02_bivariate_toy.R}{script},
         \vignette{R1-bivariate-toy.html}{vignette},
         \repo{tree/main/output/fig02}{plot books};
@@ -750,6 +752,10 @@ $\boldsymbol{\Sigma}_{j}$ carries the remaining discriminative signal.
         Section~\ref{sec:hd}
   \item code and outputs: \repo{blob/main/scripts/fig07_matched_core.R}{script},
         \vignette{R2-matched-core.html}{vignette}, \repo{tree/main/output/fig07}{plot books}
+  \item continuation: how much of the covariance information survives a regularised estimate of
+        \(\boldsymbol{\Sigma}_{W,j}\) from \(C_{j}\) reference cells, in the companion
+        \vignette{R4-reference-estimation.html}{vignette} (``Section 2.4, continued''),
+        \repo{blob/main/scripts/fig08_reference_estimation.R}{script}
 \end{itemize}
 
 \begin{figure}[ht]
@@ -875,6 +881,21 @@ Table~\ref{tab:notation} is the alignment layer used in the
 DeCovarT comes as two generative models, one for each kind of reference (Table~\ref{tab:two-models}).
 Each is tailored to its own scope; neither is better in every deconvolution task.
 
+Both models describe the raw bulk vector by a multivariate Gaussian law whose mean and covariance share the
+unknown composition: a heteroscedastic multivariate Gaussian regression with composition-dependent mean and
+covariance. In the population model, independent random profiles, one per cell type, give the mean
+\(\boldsymbol{\mu}\boldsymbol{p}_{\cdot i}\) and the covariance \(\sum_{j}p_{ji}^{2}\boldsymbol{\Sigma}_{j}\), quadratic in the
+composition: a random-profile model. In the single-cell model, fixed cell counts \(m_{ji}=n_{i}p_{ji}\) and independent
+cells give \(\boldsymbol{y}_{\cdot i}\mid\boldsymbol{p}_{\cdot i}\sim\mathcal{N}_{G}(c_{i}\tilde{\boldsymbol{\mu}}\boldsymbol{p}_{\cdot i},\,
+\phi_{i}\sum_{j}p_{ji}\boldsymbol{\Sigma}_{W,j})\): mean and covariance are both linear in the cell fractions, a
+fixed-composition aggregation model. The implementation plugs in shrinkage estimates of the within-type
+covariances and profiles out \(c_{i}\) and \(\phi_{i}\). Compositions lie on the simplex and, for interior inference,
+are written in isometric log-ratio coordinates. In either chart, both models are, generically, curved subfamilies of
+the multivariate normal exponential family \cite{efronDefiningCurvatureStatistical1975}, not generalised linear
+models: the composition that sets the mean also moves the full gene--gene covariance. The Gaussian law is a
+working law for summed counts, conditional on the plug-in reference moments
+(\vignette{02-3-population-single-cell-bridge.html}{bridge vignette}).
+
 \begin{table}[ht]
   \centering
   \small
@@ -889,6 +910,9 @@ Each is tailored to its own scope; neither is better in every deconvolution task
       the cells of one specimen (UMI counts) \\
     Random object & one population profile per type & each of the \(n_{i}\) cells of the bulk \\
     Bulk covariance & \(\sum_{j}p_{ji}^{2}\boldsymbol{\Sigma}_{j}\), quadratic & \(\phi_{i}\sum_{j}p_{ji}\boldsymbol{\Sigma}_{W,j}\), linear \\
+    Mechanism & random profiles weighted by \(p_{ji}\) (random-profile model) & fixed numbers \(n_{i}p_{ji}\) of independent cells
+      added (fixed-composition aggregation) \\
+    Degree in \(\boldsymbol{p}\) & two & one \\
     Variability & within-type and between-specimen variability confounded in \(\boldsymbol{\Sigma}_{j}\) &
       within-type cell-to-cell covariance \(\boldsymbol{\Sigma}_{W,j}\) \\
     Scales & none: bulk and reference on one scale & \(c_{i}=a_{i}n_{i}\) and \(\phi_{i}=a_{i}^{2}n_{i}\), estimated \\
@@ -1164,7 +1188,7 @@ with log-likelihood, for one sample and \(\boldsymbol{\Sigma}(\boldsymbol{p})=\s
         \vignette{01-2-population-inference.html}{population inference vignette}
 \end{itemize}
 
-\subsection{Single-cell references: DeCovarT as a mixture of independent cells}
+\subsection{Single-cell references: DeCovarT as a fixed-composition aggregation of independent cells}
 \label{sec:sc-tailored}
 
 \begin{itemize}
@@ -1628,10 +1652,13 @@ either side identifies variance terms that one sample cannot separate.
         the intervals from narrowing with depth (Appendix~\ref{app:mle-regularity})
   \item generalised linear model: DeCovarT already models the mean through an inverse link on the parameter,
         \(\boldsymbol{m}(\boldsymbol{\rho})=c\,\tilde{\boldsymbol{\mu}}\boldsymbol{\psi}(\boldsymbol{\rho})\), instead of transforming the response, which would change
-        the estimand and break the additive mixture \cite{agrestiFoundationsLinearGeneralized2015}; with an explicit
-        law for \(\boldsymbol{y}_{\cdot i}\) (Gaussian, Poisson, negative binomial), the variance function above completes a
-        generalised linear model; transformation-based methods such as \emph{DeOPUS} fix the gene weights in
-        advance and have no likelihood \cite{nguyenDeOPUSCellularDeconvolution2026}
+        the estimand and break the additive mixture \cite{agrestiFoundationsLinearGeneralized2015}; a Poisson or
+        negative-binomial measurement layer with the gene-wise variance function above would be a generalised linear
+        model, but the Gaussian law with a dense covariance that moves with \(\boldsymbol{p}\) is not one: it is not an
+        exponential dispersion model \cite{jorgensenExponentialDispersionModels1987} and is, generically, a curved
+        subfamily of the multivariate normal family \cite{efronDefiningCurvatureStatistical1975}; transformation-based
+        methods such as \emph{DeOPUS} fix the gene weights in advance and have no likelihood
+        \cite{nguyenDeOPUSCellularDeconvolution2026}
   \item quasi-likelihood: without an explicit law, the first two moments
         \(\mathbb{E}(\boldsymbol{y}\mid\boldsymbol{\rho})=\boldsymbol{m}(\boldsymbol{\rho})\) and \(\operatorname{Cov}(\boldsymbol{y}\mid\boldsymbol{\rho})=\phi\boldsymbol{V}_{0}(\boldsymbol{\rho})\) define the
         quasi-score \(\boldsymbol{D}^{\top}\boldsymbol{V}_{0}^{-1}\{\boldsymbol{y}-\boldsymbol{m}(\boldsymbol{\rho})\}=\boldsymbol{0}\), with

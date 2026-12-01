@@ -590,7 +590,7 @@ Wald ellipse from `vcov_ilr_population()`.
 ## See also
 
 - Bivariate toy: [§2.2](R1-bivariate-toy.html)
-- Bivariate toy on the single-cell model: [§2.4](R3-bivariate-single-cell.html)
+- Bivariate toy on the single-cell model: [§2.2, single-cell law](R3-bivariate-single-cell.html)
 - The same means and compositions under both laws: [matched core](R2-matched-core.html)
 - Moment generator:
   [How to build synthetic scenarios](04-1-synthetic-scenarios.html)

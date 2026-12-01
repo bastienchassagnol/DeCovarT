@@ -31,10 +31,18 @@ source(file.path("scripts", "visualisation", "scenario_books.R"))
 
 figure_plot_data <- function(
   benchmark,
-  figure = c("fig02", "fig03", "fig05", "fig06")
+  figure = c("fig02", "fig03", "fig05", "fig06", "fig07")
 ) {
   figure <- match.arg(figure)
   layout <- .scenario_layout(benchmark$config, figure)
+  if (identical(figure, "fig07")) {
+    # Keep the rows of the laid-out scenarios only (realisation 1): the
+    # estimate and whitening builders work row by row.
+    benchmark$optimisation <- benchmark$optimisation[
+      benchmark$optimisation$ID %in% layout$ID,
+    ]
+    benchmark$intervals <- benchmark$intervals[benchmark$intervals$ID %in% layout$ID, ]
+  }
   density <- "density_visualisations"
   performance <- "performance_visualisations"
   books <- list()
@@ -81,13 +89,16 @@ figure_plot_data <- function(
       7,
       10
     )
-    books$network_topologies <- .book(
-      "plot_network_topologies",
-      .data_network_topologies(benchmark, layout, figure),
-      density,
-      13,
-      11
-    )
+    if (!identical(figure, "fig07")) {
+      # fig07 has no gene network.
+      books$network_topologies <- .book(
+        "plot_network_topologies",
+        .data_network_topologies(benchmark, layout, figure),
+        density,
+        13,
+        11
+      )
+    }
     metrics <- .data_scenario_metrics(benchmark, layout, figure)
     books$scenario_metrics <- .book(
       "plot_scenario_metrics",

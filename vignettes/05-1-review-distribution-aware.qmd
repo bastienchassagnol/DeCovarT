@@ -235,10 +235,11 @@ Three reparametrisations recur.
 
 ## The common problem: errors in variables {#sec-eiv}
 
-Every method of this review estimates a composition from two noisy
-views of one latent truth: the purified profile
-$\boldsymbol{x}_{\cdot j,i}$ of each type in each sample. The bulk mixes
-these profiles; the reference supplies only an estimate of their mean:
+The deconvolution *problem* has an errors-in-variables structure: a
+composition is estimated from two noisy views of one latent truth, the
+purified profile $\boldsymbol{x}_{\cdot j,i}$ of each type in each
+sample. The bulk mixes these profiles; the reference supplies only an
+estimate of their mean:
 
 $$
 \boldsymbol{y}_{\cdot i}=\sum_jp_{ji}\boldsymbol{x}_{\cdot j,i}+\boldsymbol{\epsilon}_i,
@@ -258,7 +259,18 @@ $\boldsymbol{y}_{\cdot i}=\hat{\boldsymbol{\mu}}\boldsymbol{p}_{\cdot i}+\boldsy
 with
 $\boldsymbol{e}_i=\sum_jp_{ji}(\boldsymbol{u}_{\cdot j,i}-\boldsymbol{v}_{\cdot j})+\boldsymbol{\epsilon}_i$:
 an [errors-in-variables model](https://en.wikipedia.org/wiki/Errors-in-variables_model#Specification)
-whose regressor is the reference. The methods differ by two choices.
+whose regressor is the reference. A *method* is an errors-in-variables
+method only if it models and quantifies the regressor error
+$\boldsymbol v$ as well as the response error. Three reviewed methods
+do: `MEAD`, which calls its estimation "an error-in-variables regression
+problem" [@xieStatisticalInferenceCell2026, p. 9]; `RNA-Sieve`, whose
+joint likelihood treats the reference means as Gaussian observations of
+the truth (Eqs 9–10), without using the term
+[@erdmann-phamLikelihoodbasedDeconvolutionBulk2021]; and `BEDwARS`,
+through a prior on the signature. Every other method, DeCovarT
+included, is a regression conditional on $\hat{\boldsymbol\mu}$: it
+plugs the reference in as exact and models the response error only.
+The methods differ by two choices.
 
 - **Where the error is modelled.** $\boldsymbol{v}$ is an error in the
   regressor, the classical errors-in-variables layer; ignoring it biases
@@ -284,7 +296,10 @@ errors independent of the true regressor and of each other, with a
 constant variance
 ([terminology and assumptions](https://en.wikipedia.org/wiki/Errors-in-variables_model#Terminology_and_assumptions)).
 In DeCovarT the response error has covariance
-$\sum_jp_{ji}^{2}\boldsymbol{\Sigma}_j$, a function of the parameter; in
+$\sum_jp_{ji}^{2}\boldsymbol{\Sigma}_j$ (population law) or
+$\phi_i\sum_jp_{ji}\boldsymbol{\Sigma}_{W,j}$ (single-cell law), a
+function of the parameter in both cases
+([the two laws](02-3-population-single-cell-bridge.html#sec-bridge-taxonomy)); in
 Poisson models (`RCTD`, `DeconV`) the variance equals the mean, again a
 function of $\boldsymbol{p}$. Our reading: once the type mean is assigned
 and the sample profile scatters around it independently of that mean,
@@ -317,8 +332,11 @@ interval [@agrestiFoundationsLinearGeneralized2015, ch. 2, 4, 8 and 9].
    exponential family (Poisson, negative binomial, multinomial) whose
    variance is a known function of the mean,
    $\operatorname{Var}(y_{gi})=\varphi\,V\bigl((\boldsymbol{\mu}\boldsymbol{p}_{\cdot i})_g\bigr)$
-   [@nelderGeneralizedLinearModels1972]; DeCovarT read as a GLM is in
-   the [population inference vignette](01-2-population-inference.html#sec-glm).
+   [@nelderGeneralizedLinearModels1972]. DeCovarT is not on this rung:
+   its covariance is a $G\times G$ matrix function of $\boldsymbol p$, not
+   a scalar function of each mean, and its law is not an exponential
+   dispersion model
+   ([why DeCovarT is not a GLM](01-2-population-inference.html#sec-decovart-glm)).
 4. **Quasi-likelihood or asymptotic Gaussian.** Only the first two
    moments are specified, and the variance may depend on
    $\boldsymbol{p}_{\cdot i}$ through more than the mean, linearly, as in
@@ -395,19 +413,20 @@ on each, including `Unico` (@sec-unico), `DeconV` (@sec-deconv), `imply`
   \draw[eivtick] (-0.8,{\k*\dy}) -- (-0.95,{\k*\dy});
   \node[note, anchor=east, align=right, text width=30mm] at (-1.0,{\k*\dy}) {\lab};
 }
-\node[note, rotate=90, anchor=south, align=center] at (-4.2,{2.5*\dy}) {errors in variables: reference error $\boldsymbol{v}$, on any rung};
+\node[note, rotate=90, anchor=south, align=center] at (-4.2,{2.5*\dy}) {errors in variables: methods that model the reference error $\boldsymbol{v}$};
 % direction of the ladder
 \draw[edge] (2.0,{6*\dy+0.55}) -- (2.0,{6*\dy+1.15}) node[note, above] {more of $\operatorname{Cov}(\boldsymbol{e}_i\mid\boldsymbol{p}_{\cdot i})$ modelled};
 \end{tikzpicture}
 ```
 :::
 
-![The ladder of noise models for the bulk error $\boldsymbol{e}_i$ of @eq-eiv, from the least structured covariance (rung 1, bottom) to the most structured (rung 7, top). Beside each rung, the working $\operatorname{Cov}(\boldsymbol{e}_i\mid\boldsymbol{p}_{\cdot i})$ and the reviewed methods. `Unico` (highlighted) sits on rung 4 with a variance quadratic in $\boldsymbol{p}_{\cdot i}$, through a $J\times J$ covariance across cell types, fitted by a two-moment generalised method of moments. `DeconV` sits on rung 3; `imply` (subject random effect) and `BLEND` (random reference-mixing weights) on rung 7, `imply` also on rung 1 for its final proportions. The bracket on the left marks the errors-in-variables layer, which can be added on any rung.](figures/tikz/fig-ladder.svg){#fig-ladder fig-alt="A ladder with two vertical rails and seven rungs, numbered from the bottom. Rung 1, OLS or NNLS, sigma squared times the identity: Bisque, CSNet, BEDwARS, DSSC, GSNMF+, swCAM, imply stage III. Rung 2, weighted least squares, diagonal: MuSiC, SCDC, DWLS, deMixSC, MEAD weights, DSection, BayICE. Rung 3, mean-variance GLM: DeconV, DeMixNB, ISOpureR, gnSPADE. Rung 4, quasi-likelihood or asymptotic Gaussian, variance a function of p: linear for RNA-Sieve, ReDeconv and DeCovarT single-cell; a highlighted box gives Unico's quadratic variance p transpose Gamma_g p plus tau_g squared, with a J by J covariance across types and a two-moment GMM. Rung 5, GLS with a dense G by G covariance: DeCovarT and the DECALS GLS variant. Rung 6, sandwich or GEE: DECALS and MEAD. Rung 7, GLMM: RCTD, BayesPrism, bMIND, EPIC-unmix, BLADE, DeMixT, DeCovarT read as an LMM, imply and BLEND. A bracket on the left spans rungs 1 to 6, with ticks at BEDwARS (rung 1), RNA-Sieve (rung 4) and MEAD (rung 6), labelled errors in variables."}
+![The ladder of noise models for the bulk error $\boldsymbol{e}_i$ of @eq-eiv, from the least structured covariance (rung 1, bottom) to the most structured (rung 7, top). Beside each rung, the working $\operatorname{Cov}(\boldsymbol{e}_i\mid\boldsymbol{p}_{\cdot i})$ and the reviewed methods. `Unico` (highlighted) sits on rung 4 with a variance quadratic in $\boldsymbol{p}_{\cdot i}$, through a $J\times J$ covariance across cell types, fitted by a two-moment generalised method of moments. `DeconV` sits on rung 3; `imply` (subject random effect) and `BLEND` (random reference-mixing weights) on rung 7, `imply` also on rung 1 for its final proportions. The bracket on the left marks the errors-in-variables layer: it can be added on any rung, and the ticks are the three reviewed methods that add it; the others plug the reference in.](figures/tikz/fig-ladder.svg){#fig-ladder fig-alt="A ladder with two vertical rails and seven rungs, numbered from the bottom. Rung 1, OLS or NNLS, sigma squared times the identity: Bisque, CSNet, BEDwARS, DSSC, GSNMF+, swCAM, imply stage III. Rung 2, weighted least squares, diagonal: MuSiC, SCDC, DWLS, deMixSC, MEAD weights, DSection, BayICE. Rung 3, mean-variance GLM: DeconV, DeMixNB, ISOpureR, gnSPADE. Rung 4, quasi-likelihood or asymptotic Gaussian, variance a function of p: linear for RNA-Sieve, ReDeconv and DeCovarT single-cell; a highlighted box gives Unico's quadratic variance p transpose Gamma_g p plus tau_g squared, with a J by J covariance across types and a two-moment GMM. Rung 5, GLS with a dense G by G covariance: DeCovarT and the DECALS GLS variant. Rung 6, sandwich or GEE: DECALS and MEAD. Rung 7, GLMM: RCTD, BayesPrism, bMIND, EPIC-unmix, BLADE, DeMixT, DeCovarT read as an LMM, imply and BLEND. A bracket on the left spans rungs 1 to 6, with ticks at BEDwARS (rung 1), RNA-Sieve (rung 4) and MEAD (rung 6), labelled errors in variables."}
 
 Errors in variables cuts across the ladder: the regressor error
 $\boldsymbol{v}$ of @eq-eiv can be added on any rung, as a joint
 likelihood (`RNA-Sieve`, rung 4), a bias-corrected estimating equation
-(`MEAD`, rung 6) or a prior on the signature (`BEDwARS`, rung 1).
+(`MEAD`, rung 6) or a prior on the signature (`BEDwARS`, rung 1). The
+other methods sit on their rung without it.
 
 | Rung | $\operatorname{Cov}(\boldsymbol{e}_i\mid\boldsymbol{p}_{\cdot i})$ | Reviewed methods | Interval for $\boldsymbol{p}_{\cdot i}$ |
 |---|---|---|---|
@@ -688,15 +707,37 @@ information nearly singular. The paper notes that gene correlation "may
 be incorporated" once it is known, but does not implement it: the
 product over genes is a composite likelihood.
 
-**Against DeCovarT.** DeCovarT draws one latent profile per type and
-keeps a full gene–gene covariance, $\sum_jp_{ji}^{2}\boldsymbol{\Sigma}_j$,
-where `RNA-Sieve` sums $n_i$ cells gene by gene. DeCovarT already has
-the Fisher analogue, the expected information mapped through the ILR
+**Against DeCovarT.** The closer comparator is the single-cell law,
+which also sums cells. Four differences remain.
+
+1. **Labels.** `RNA-Sieve` draws the type of each cell, so its variance
+   holds the spread of the type means; single-cell DeCovarT fixes the
+   counts $m_{ji}=n_ip_{ji}$ and drops that term
+   ([random labels](02-3-population-single-cell-bridge.html#sec-bridge-random-composition),
+   <!-- chk: V55a -->ledger V55a).
+2. **Genes.** `RNA-Sieve` multiplies gene-wise likelihoods (p. 10);
+   DeCovarT keeps the full within-type covariance
+   $\boldsymbol\Sigma_{W,j}$.
+3. **Reference.** `RNA-Sieve` fits the reference means jointly with the
+   composition (Eqs 9–10); DeCovarT plugs them in and propagates their
+   error only through the reference bootstrap.
+4. **Scales.** `RNA-Sieve` has one free scale, $n_i$, and no extra term
+   for bulk measurement noise: mean $n_i\tilde{\boldsymbol\mu}\boldsymbol p$
+   and variance $n_i\sigma^2_{gi}$ share it. DeCovarT frees a mean scale
+   $c_i=a_in_i$ and a covariance scale $\phi_i=a_i^2n_i$, so a capture
+   ratio $a_i\neq1$ is not read as a number of cells.
+
+The within-type variance is modelled stochastically in both, gene by
+gene in `RNA-Sieve`, as a dense covariance in DeCovarT; neither adds a
+technical error term. The population law differs more: one latent
+profile per type, $\sum_jp_{ji}^{2}\boldsymbol{\Sigma}_j$, quadratic in
+$\boldsymbol p$. DeCovarT already has the Fisher analogue of
+`RNA-Sieve`'s intervals, the expected information mapped through the ILR
 chart ([interior intervals](01-2-population-inference.html#sec-interior)),
 undefined on a face of the simplex. A Godambe correction matters only
-if the Gaussian convolution is misspecified (counts, protocol shift,
-omitted types); its one-column construction is a proposal, not
-implemented ([sandwich for a misspecified convolution](01-2-population-inference.html#sec-sandwich)).
+if the Gaussian law is misspecified (counts, protocol shift, omitted
+types); its one-column construction is a proposal, not implemented
+([sandwich for a misspecified convolution](01-2-population-inference.html#sec-sandwich)).
 It replaces neither the boundary tests nor
 `reference_bootstrap_population()`, the resampling counterpart of the
 noisy-reference term.
@@ -1239,8 +1280,15 @@ the product of these densities over genes. The variance is **linear**
 in the weights, the diagonal of the within-type layer
 $n_i^{-1}\sum_jp_{ji}\boldsymbol{\Sigma}_{W,j}$
 ([one replicate](02-1-single-cell-generative-optimisation.html#sec-one-replicate)),
-as in `RNA-Sieve` without the spread of type means. The optimiser, the
-estimation of $c$ and the final simplex step are not stated.
+as in `RNA-Sieve` without the spread of type means. The paper states
+neither the optimiser nor the estimation of $c$. The package
+(`redeconv` 1.2.1, `MLMD()`) does not maximise @eq-redeconv: it runs six
+rounds of weighted least squares, with weights
+$(\sum_j\lvert f_{ji}\rvert\sigma^2_{gj})^{-1/2}$ from the previous
+round and unit weights at the start, then divides the coefficients by
+their total and sets negative shares to zero. That is an iterated
+quasi-score with the variance function of @eq-redeconv; $c$ cancels from
+it.
 
 **Transcriptome size.** CLTS normalisation fits, for each single-cell
 sample $r$, a line $S_{jr}=\alpha_rS_{j1}+\beta_r$ between its mean
@@ -1259,6 +1307,20 @@ change of at least 2 and the smallest coefficient of variation
 ([feature-selection review](03-1-feature-selection.html#sec-fs-review)); the synthetic
 benchmarks draw bulk and reference from the same single-cell source, as
 the authors acknowledge.
+
+**Against single-cell DeCovarT.** `ReDeconv` is the closest published
+analogue of the single-cell law. Both start from fixed numbers of cells
+per type and apply the central limit theorem within each type, so both
+variances are linear in the counts. With $(\boldsymbol f,c)$ free, the
+law @eq-redeconv is exactly the diagonal of the single-cell law,
+reparametrised: mean scale $\sum_jf_{ji}$, composition
+$\boldsymbol f_{\cdot i}/\sum_jf_{ji}$ and covariance scale $c\sum_jf_{ji}$
+(<!-- chk: V55h -->ledger V55h). Three things separate them: DeCovarT
+keeps the gene–gene covariance $\boldsymbol\Sigma_{W,j}$ where `ReDeconv`
+keeps its diagonal; DeCovarT maximises the Gaussian likelihood, with its
+determinant and covariance terms, where the `ReDeconv` package solves
+the quasi-score. Both plug the reference moments in; DeCovarT offers a
+reference bootstrap to measure what that costs.
 
 *Ladder and errors in variables (@sec-ladder, @sec-eiv):* rung 4;
 response error only, with a central-limit law over cells; the reference

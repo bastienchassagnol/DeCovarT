@@ -723,7 +723,7 @@ network factors are already part of
 ### Repeated profiles at a fixed composition {#sec-s5-fixed-profiles}
 
 Every planned experiment below is run on the frame of the matched core
-([§2.3](R2-matched-core.html)): $G=20$ genes, $J=3$ types, the same mean
+([§2.4](R2-matched-core.html)): $G=20$ genes, $J=3$ types, the same mean
 profiles and covariances, and $B=500$ to $1000$ independent bulks at
 exactly the same composition $\boldsymbol p$. Repeated bulks at one
 $\boldsymbol p$ estimate the conditional bias, root mean square error and
@@ -746,7 +746,7 @@ gene-wise platform ratio $\tilde b_g$ applied to the bulk only, a count
 layer drawn from the fitted simulator of @sec-s5-simulator, and
 semi-synthetic pseudo-bulks whose donors never appear in the reference.
 The reference moments are known in this frame; their estimation is the
-subject of [§2.5](R4-reference-estimation.html).
+subject of [§2.4, reference estimation](R4-reference-estimation.html).
 
 ### S5a — Observation noise model
 

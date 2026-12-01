@@ -1545,6 +1545,38 @@ est gelée à sa valeur en $\boldsymbol{p}_0$. Contrôles :
   $\lambda_{\min}(\mathbf{I}_T)$), au sens de Kiefer et Wolfowitz (1960,
   [doi:10.4153/CJM-1960-030-4](https://doi.org/10.4153/CJM-1960-030-4)).
 
+**Mise en œuvre dans les deux expériences.** Le plan est désormais
+réalisé en deux temps, qui répondent à deux questions distinctes.
+
+- *Noyau apparié* ([R2](https://bastienchassagnol.github.io/DeCovarT/articles/R2-matched-core.html)) :
+  quand une covariance **connue** améliore-t-elle la déconvolution ? On
+  prend $\boldsymbol{S}=\mathbf{I}_G$ et deux modes de spectre plat,
+  $\boldsymbol{H}_1=\operatorname{diag}(\mathbf{I},-\mathbf{I})/\sqrt G$ et
+  $\boldsymbol{H}_2$ l'échange des deux blocs, qui anticommutent : les trois
+  types ont alors le même spectre $\kappa(1\pm t\sqrt{2/(3G)})$ et ne
+  diffèrent que par leur orientation (famille EEV),
+  $t_{\max}=\sqrt{3G/2}$ et
+  $\mathbf{I}_T^{\mathrm{cov}}=\tfrac{t^2}{2}\mathbf{I}_2$ en
+  $\boldsymbol{p}_0$ (V53a–c). L'échelle $\kappa$ se calcule alors en forme
+  fermée, pour $f_{\max}=0{,}10$ à $n_0=1000$ cellules et
+  $t=0{,}7\,t_{\max}$ (conditionnement 5,67) ; l'information totale au point
+  de calibration vaut $t_l^2/f_{\max}$, quelle que soit l'échelle des
+  moyennes (V53d). Les mêmes covariances servent à $n=10^2$ et $10^4$, où la
+  part de covariance devient $f/\{f+(1-f)n/n_0\}$ ; la loi de population
+  ancrée en $\boldsymbol{p}_0$ donne $4f/(1+3f)$ à tout $n$ (V52f, V53e).
+- *Estimation de la référence* ([R4](https://bastienchassagnol.github.io/DeCovarT/articles/R4-reference-estimation.html)) :
+  la part utile de covariance survit-elle à une estimation régularisée à
+  partir de $C_j$ cellules ? Les vérités y portent une structure
+  biologique (facteurs latents, axe de taille, modules, familles de Celeux
+  et Govaert) et la part $f_{\mathrm{cov}}$ y est mesurée, non imposée.
+
+Une distinction s'ajoute à la lecture de $f_{\mathrm{cov}}$ : sous la loi de
+population, même avec des covariances identiques, $\boldsymbol{S}_B(\boldsymbol{p})$
+varie comme $\lVert\boldsymbol{p}\rVert^2$, ce qui donne une information de
+covariance de rang un, nulle au barycentre (V53f). Sous la loi
+single-cell, seule la différence entre covariances des types en apporte.
+<!-- chk: V53a V53b V53c V53d V53e V53f -->
+
 **Limites.** $\boldsymbol{S}_W(\boldsymbol{p}_0)=\boldsymbol{S}$ n'est exact
 qu'au point $\boldsymbol{p}_0$ : c'est un plan **local**, à l'échelle même où
 l'information de Fisher est définie. L'*overlap*, la distance de Hellinger

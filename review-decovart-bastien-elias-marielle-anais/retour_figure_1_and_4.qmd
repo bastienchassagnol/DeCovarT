@@ -2131,6 +2131,22 @@ tt(width = 1, data.frame(
 )) |> format_tt(markdown = TRUE)
 ```
 
+**Tester ces hypothèses sur une vérité connue.** L'expérience
+d'[estimation de la référence](https://bastienchassagnol.github.io/DeCovarT/articles/R4-reference-estimation.html)
+simule des covariances à structure connue (deux facteurs biologiques à
+30°, 60° ou 90°, un axe de taille plus deux facteurs, trois modules de
+gènes, et les familles de Celeux et Govaert), pour $G$ de 20 à 200 gènes
+et $C_j$ de 10 à 200 cellules de référence. Elle compare le *shrinkage*
+vers l'isotrope, le *shrinkage* vers la diagonale et l'estimateur de la
+famille vraie (analyse factorielle au rang vrai, modules connus), avec
+les pertes de Frobenius et de Stein, l'angle principal du sous-espace
+estimé, les rangs effectifs (*participation ratio* et entropique) et
+l'erreur de déconvolution qui en résulte, sous les lois single-cell et de
+population. Elle répond donc, à vérité connue, à la question « *shrinkage*
+ou modèle factoriel », et dit à partir de quel $C_j$ l'angle entre les
+sous-espaces de deux types, qui porte l'information de covariance, est
+retrouvé.
+
 ## Renforcer la justification de λ {#sec-lambda-perspectives}
 
 - Pour chaque temps, choisir λ sur deux réplicats bulk et l'appliquer au

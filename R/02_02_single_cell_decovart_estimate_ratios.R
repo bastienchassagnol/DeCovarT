@@ -952,8 +952,11 @@ vcov_single_cell <- function(
 #'   (Marquardt-Levenberg in ILR coordinates).
 #' @param profile If `TRUE`, profile the two scales out; if `FALSE`, keep
 #'   them at their start values.
-#' @param initial_p Optional start. `NULL` uses the free-scale
-#'   least-squares start; a length-\eqn{J} numeric vector is moved into
+#' @param initial_p Optional start. `NULL` uses, with known scales, the
+#'   `lsei` estimate on the bulk per cell \eqn{\boldsymbol y/c} (as the
+#'   population solvers, [starting_simplex()]) and otherwise the free-scale
+#'   least-squares start, both floored at `1e-3` off the faces; a
+#'   length-\eqn{J} numeric vector is moved into
 #'   the open simplex with [repair_simplex()]; `"lbfgsb"` first fits the
 #'   model with `optimiser = "lbfgsb"` (same scales and tolerances) and
 #'   starts from that fit. Newton is sensitive to its start: from the
@@ -1061,13 +1064,18 @@ deconvolute_single_cell <- function(
   }
   ols_scale <- NA_real_
   if (is.null(initial_p) && fixed) {
-    # The scales are known: only the free-scale start of p is needed.
-    start <- .nnls_free_scale(mean_signature_matrix, y)
-    p_start <- repair_simplex(start$p, open = TRUE, nms = nms)
-    ols_scale <- start$ols_scale
+    # The scales are known: start from the floored lsei estimate on the bulk
+    # per cell, the default start of the population solvers as well.
+    ols_scale <- .nnls_free_scale(mean_signature_matrix, y)$ols_scale
+    p_start <- starting_simplex(
+      ncol(mean_signature_matrix), NULL, nms,
+      y / .positive_scalar(mean_scale, "mean_scale"), mean_signature_matrix
+    )
   } else if (is.null(initial_p)) {
     start <- single_cell_nuisance_scales(y, mean_signature_matrix, Sigma)
-    p_start <- start$p
+    # Floor the free-scale NNLS start off the faces, as starting_simplex().
+    p_start <- pmax(start$p, 1e-3)
+    p_start <- p_start / sum(p_start)
     ols_scale <- start$ols_scale
     start_scales <- start[c("mean_scale", "variance_scale")]
   } else {

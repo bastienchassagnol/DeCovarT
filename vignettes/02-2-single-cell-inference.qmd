@@ -16,7 +16,6 @@ knitr:
 bibliography:
   - ../inst/packages.bib
   - ../inst/REFERENCES.bib
-  - ../inst/zotero_import_pending.bib
 link-citations: true
 crossref:
   eq-prefix: "Eq."
@@ -43,7 +42,9 @@ three first-order tests and the boundary theory that this vignette
 reuses, is the
 [population inference vignette](01-2-population-inference.html).
 
-1. @sec-sc-setting states the model and its scale equivariance.
+1. @sec-sc-setting states the model and its scale equivariance, and
+   @sec-sc-identifiability its identifiability, existence and
+   consistency.
 2. @sec-sc-information gives the information matrix and the Schur
    complement that carries the cost of estimating the scales.
 3. @sec-sc-small-dispersion states the limit that justifies a
@@ -85,7 +86,7 @@ meaning. The full table is the [notation article](notation.html).
 # Model and scale equivariance {#sec-sc-setting}
 
 For bulk sample $i$ with $n_i$ cells and capture ratio $a_i$, the
-averaged mixture of independent cells is
+average of independent cells with fixed counts is
 
 $$
 \boldsymbol{y}\mid\boldsymbol{p}
@@ -131,6 +132,65 @@ $(k\hat c,k^{2}\hat\phi)$. The capture ratio and the number of cells enter
 only through $c$ and $\phi$. A fixed capture ratio is therefore a
 relabelling of the scales and cannot change the composition, which is
 why a simulation study need not cross it with the other factors.
+
+
+## Identifiability, existence and consistency {#sec-sc-identifiability}
+
+This section mirrors the
+[population properties](01-2-population-inference.html#sec-mle-properties)
+for the law @eq-sc-model, whose parameter-to-law map is
+$(\boldsymbol p,c,\phi)\mapsto\bigl(c\tilde{\boldsymbol\mu}\boldsymbol p,\ \phi\boldsymbol S_W(\boldsymbol p)\bigr)$.
+
+**The domain is the non-negative cone.** $\boldsymbol S_W(\boldsymbol p)$
+is a linear combination of covariances; with a negative weight it can
+lose positive definiteness. The population covariance
+$\sum_jp_j^2\boldsymbol\Sigma_{B,j}$ stays valid for any signed
+$\boldsymbol p\neq\boldsymbol 0$, because squares are non-negative. Only
+non-negative compositions define a single-cell law, and if every
+$\boldsymbol\Sigma_{W,j}$ is positive definite every non-zero
+$\boldsymbol p\ge\boldsymbol 0$ does.
+
+**The unit sum identifies the composition.** Without
+$\mathbf 1^{\top}\boldsymbol p=1$, the triples
+$(t\boldsymbol p,\,c/t,\,\phi/t)$, $t>0$, all give the same law
+(<!-- chk: V55b -->ledger V55b): a whole ray of parameters is one
+distribution. With free scales, the simplex is therefore a statistical
+identification constraint, not only the biological statement that
+fractions add to one. The scaled population analogue has the same ray
+with $\phi/t^2$
+([population appendix](01-1-population-generative-optimisation.html#sec-pop-improve));
+the population law without scales has no such ray, because its mean
+fixes the scale of $\boldsymbol p$.
+
+**Injectivity on the simplex.** On the simplex, a full-rank
+$\tilde{\boldsymbol\mu}$ makes the mean map injective once $c$ is
+profiled: $c\tilde{\boldsymbol\mu}\boldsymbol p=c'\tilde{\boldsymbol\mu}\boldsymbol p'$
+gives $c\boldsymbol p=c'\boldsymbol p'$, and the unit sum gives $c=c'$. As
+in the population case the condition is sufficient, not necessary: the
+covariances can separate types whose means coincide. The free scale
+$\phi$ removes part of that help. With equal means and proportional
+within-type covariances, $\boldsymbol\Sigma_{W,j}=\kappa_j\boldsymbol\Sigma_0$,
+the law depends on $\boldsymbol p$ only through $\sum_j\kappa_jp_j$,
+which $\phi$ absorbs, so no composition is identified (ledger V55b).
+The population law with the same covariances, which has no $\phi$,
+still separates compositions up to the level sets of
+$\sum_j\kappa_jp_j^2$
+([population identifiability](01-2-population-inference.html#sec-identifiability)).
+
+**Existence.** If every $\boldsymbol\Sigma_{W,j}$ is positive definite,
+$\boldsymbol S_W(\boldsymbol p)$ is positive definite on the closed
+simplex, and the profile log-likelihood @eq-sc-profile-recap is finite
+and continuous there as long as $Q(\boldsymbol p)>0$, which needs
+$G>J$ ([start and identifiability](02-1-single-cell-generative-optimisation.html#sec-profile-start)).
+A maximiser then exists on the compact simplex.
+
+**Consistency.** The Kullback–Leibler argument of the
+[population theorem](01-2-population-inference.html#thm-population)
+applies to the single-cell law with $(c,\phi)$ added: under the
+identifiability above, the truth is the unique maximiser of the
+expected log-likelihood. The limit in which the maximiser converges to
+it is the small-dispersion limit of @sec-sc-small-dispersion, not a
+limit in the number of genes.
 
 
 {{< pagebreak >}}
@@ -216,6 +276,33 @@ of genes enters through the residual degrees of freedom of the
 covariance scale (@sec-sc-reml). With Gaussian cells the sum is exactly
 Gaussian at any $n$; with counts, @eq-sc-per-cell is a central-limit
 approximation that needs every $m_j$ to be large.
+
+The analogy with exponential dispersion models is exact on one point
+and only an analogy on another. @jorgensenExponentialDispersionModels1987
+[Eq. 2.10, p. 131] shows that the average of $n$ independent draws from
+an exponential dispersion model keeps its law with dispersion divided
+by $n$, and that small-dispersion limits give normal estimates and
+$\chi^2$ deviances (Eqs 4.1–4.3, p. 135). @eq-sc-per-cell has the same
+$1/n$ dispersion, but it is not an exponential dispersion model: its
+covariance is not $\sigma^2$ times the variance function of a cumulant
+generating function
+([2.3](02-3-population-single-cell-bridge.html#sec-bridge-curved)). The
+limit applies by analogy only; the
+[population inference vignette](01-2-population-inference.html#sec-regularity)
+lists what carries over from Jørgensen's single-observation theorems
+[@jørgensenSmallDispersionAsymptotics1987] and what does not.
+
+Four limits appear across these vignettes, and a statement proved in
+one does not carry over to another.
+
+| What grows | What it justifies | Where it is used |
+|:--|:--|:--|
+| Cells of every type, $m_j=np_j\to\infty$ | a Gaussian bulk for fixed counts; intervals for one bulk (small dispersion) | this section; `RNA-Sieve`, `ReDeconv` |
+| Independent bulk samples, $N\to\infty$ | the usual likelihood-ratio and Wald theory; composition regressions | [population regularity](01-2-population-inference.html#sec-regularity), @sec-sc-groups, `MEAD` Sect. 5 |
+| Reference cells or donors, $C_j\to\infty$ | consistency of the plug-in moments; the reference term of the variance vanishes | @sec-sc-estimated-reference |
+| Genes, $G\to\infty$ | only under sparse dependence between genes: `MEAD`, `DECALS`; not for dense correlation | [CLT flavours](03-1-feature-selection.html#sec-fs-clt-flavours) |
+
+: Four asymptotic regimes and what each justifies. {#tbl-sc-regimes}
 
 
 {{< pagebreak >}}
@@ -499,7 +586,7 @@ alone, by held-out Gaussian log-score; choosing it on the bulks under
 study, or on their true compositions in a simulation, would leak the
 answer into the plug-in.
 
-The reference-estimation experiment ([§2.5](R4-reference-estimation.html))
+The reference-estimation experiment ([§2.4, reference estimation](R4-reference-estimation.html))
 measures these effects on known covariances: the error of each estimator
 against $C_j$ and $G$, and what it costs the composition.
 
@@ -536,7 +623,11 @@ gastruloids at three time points, is in the
 ## Design and target {#sec-sc-groups-design}
 
 Each time point is analysed on its own: the reference, the gene panel and
-the shrinkage level change with time, so time is not a covariate. At one
+the shrinkage level change with time, so time is not a covariate. The
+general composition regression with sample covariates, of which this
+design is the two-arm case, and its extension to repeated samples of one
+individual are in the
+[extensions roadmap](05-3-extensions-roadmap.html#sec-covariates). At one
 time, bulk sample $i=1,\ldots,N$ carries the indicator
 
 $$
@@ -575,15 +666,15 @@ the ILR coordinates. $\mathbf{1}^{\top}\boldsymbol{\vartheta}=0$, so
 $\boldsymbol{\vartheta}$ has $J-1$ free components, as many as
 $\boldsymbol{\beta}_1$.
 
-| | $\boldsymbol{\vartheta}$, mean proportions | $\boldsymbol{\beta}_1$, mean ILR coordinates |
-|:--|:--|:--|
-| Unit | percentage points of cells | log-ratios between balances of types |
-| Per-type reading | absolute: type $j$ gains $\vartheta_j$ | relative to the other types |
-| Geometry | closed: one gain is another's loss | Euclidean (Aitchison) |
-| A type at zero | allowed | undefined |
-| Heteroscedastic arms | unaffected | null differs from $\boldsymbol{\vartheta}=\mathbf{0}$ |
+| | $\boldsymbol{\vartheta}$, mean proportions | $\boldsymbol{\beta}_1$, mean ILR coordinates | $\operatorname{alr}\boldsymbol\pi_1-\operatorname{alr}\boldsymbol\pi_0$, log-ratio of mean proportions |
+|:--|:--|:--|:--|
+| Unit | percentage points of cells | log-ratios between balances of types | log-ratios of arm-mean shares |
+| Per-type reading | absolute: type $j$ gains $\vartheta_j$ | relative to the other types | relative to the reference type |
+| Geometry | closed: one gain is another's loss | Euclidean (Aitchison) | Euclidean in alr coordinates |
+| A type at zero | allowed | undefined | allowed in a sample, not in an arm mean |
+| Heteroscedastic arms | unaffected | null differs from $\boldsymbol{\vartheta}=\mathbf{0}$ | null equals $\boldsymbol{\vartheta}=\mathbf{0}$ |
 
-: The two estimands of a composition change. {#tbl-sc-groups-estimands}
+: The estimands of a composition change. The third column is `MEAD`'s coefficient under a softmax link (@sec-sc-groups-mead). {#tbl-sc-groups-estimands}
 
 Under the logistic-normal law
 $\boldsymbol{\rho}_i\mid D_i=d\sim\mathcal{N}_{J-1}(\boldsymbol{\beta}_0+\boldsymbol{\beta}_1d,\boldsymbol{\Xi}_d)$
@@ -849,6 +940,57 @@ $I_{\boldsymbol{\rho}\boldsymbol{\eta}}=\mathbf{J}_{\boldsymbol{\psi}}^{\top}I_{
 before the Schur complement @eq-sc-schur.
 <!-- chk: V51b, V51d -->
 
+## Relation to MEAD's composition regression {#sec-sc-groups-mead}
+
+`MEAD` regresses the composition on sample covariates,
+$\mathbb E\boldsymbol p_{\cdot i}=h(\boldsymbol b_0+\mathbf A_0^{\top}\boldsymbol f_i)$,
+with $h$ "the identity or softmax", and fits it by the estimating
+equation
+$\tfrac1N\sum_i\{\hat{\boldsymbol p}_{1:(J-1),i}-h(\boldsymbol b+\mathbf A^{\top}\boldsymbol f_i)_{1:(J-1)}\}\tilde{\boldsymbol f}_i^{\top}=\mathbf 0$,
+$\tilde{\boldsymbol f}_i=(1,\boldsymbol f_i^{\top})^{\top}$, with a sandwich
+variance [@xieStatisticalInferenceCell2026, Eqs 8–10, pp. 14–16]. Its
+compositions are random ("the GLM framework assumes that they are
+random", Remark 4, p. 15), independent across individuals
+(Assumption 7), with no law stated; the simulations draw them from a
+Dirichlet law (p. 21). With the arm indicator as the only covariate,
+$\boldsymbol f_i=D_i$, the model reduces to our design.
+
+- **Identity link.** $\mathbf A_0=\boldsymbol\vartheta$, our proportion
+  estimand. The estimating equation gives
+  $\hat{\mathbf A}=\bar{\boldsymbol p}_1-\bar{\boldsymbol p}_0$ (MEAD centres
+  $\boldsymbol f_i$, which changes $\boldsymbol b$ only), and the sandwich
+  with the empirical plug-in of $\operatorname{Cov}(\boldsymbol p_{\cdot i})$
+  is $\hat\sigma_{1j}^2/N_1+\hat\sigma_{0j}^2/N_0$ with divisor $N_d$:
+  the Welch route 3 of @sec-sc-groups-glh with variances shrunk by
+  $(N_d-1)/N_d$, two thirds when $N_d=3$
+  (<!-- chk: V55e -->ledger V55e).
+- **Softmax link.** With the last logit fixed at zero (the paper does not
+  state its parametrisation), $\mathbf A_0$ is the additive log-ratio
+  difference of the arm-mean compositions,
+  $\operatorname{alr}\boldsymbol\pi_1-\operatorname{alr}\boldsymbol\pi_0$ (ledger
+  V55e). It targets a log-ratio of means, not the mean log-ratio
+  $\boldsymbol\beta_1$, so its null is $\boldsymbol\vartheta=\mathbf 0$
+  whatever the arm covariances (@tbl-sc-groups-estimands).
+- **Tests.** `MEAD` tests the global null $H_0:\mathbf A_0=\mathbf 0$
+  (p. 17), and its group comparisons use "a naive two-sample t-test"
+  (p. 24); it gives no contrast matrix. Its validity needs $N=o(G)$
+  (Theorem 4, pp. 16–17), easily met with $N=6$ bulks; its reported
+  coverage of group differences falls from 0.93 with 86 samples to 0.81
+  with 1000 (Table 5, p. 27).
+
+The two-level logistic-normal model of @sec-sc-groups-strategies adds
+four things to that regression. (a) The general linear hypothesis
+@eq-sc-groups-glh gives both the omnibus test and one contrast and
+interval per type. (b) The measurement layer $\boldsymbol U_i$ separates
+the deconvolution error from the spread between gastruloids,
+$\boldsymbol\Xi_d$; `MEAD` plugs $\hat{\boldsymbol p}_{\cdot i}$ in, so its
+sandwich mixes the two, as the "ignored" strategy does. (c) Arm-specific
+covariances $\boldsymbol\Xi_d$ are allowed. (d) The proportion null is
+imposed exactly, through the Newton inversion of
+$\boldsymbol b\mapsto\boldsymbol\pi(\boldsymbol b)$. "Logistic-normal" names
+the law of the compositions; "multinomial" is kept for cell counts
+([random compositions](02-3-population-single-cell-bridge.html#sec-bridge-random-composition)).
+
 ## Functions {#sec-sc-groups-functions}
 
 | Step | Function |
@@ -877,7 +1019,7 @@ before the Schur complement @eq-sc-schur.
 - **The variance function must be right.** The determinant term of the
   likelihood adds information only if $\phi\,\boldsymbol{S}_W(\boldsymbol{p})$ is the
   true covariance. Otherwise the quasi-score of the
-  [generalised linear model view](01-2-population-inference.html#sec-glm)
+  [quasi-likelihood view](01-2-population-inference.html#sec-decovart-glm)
   is the safer estimator.
 - **Gaussian cells.** The sum of Gaussian cells is exactly Gaussian. For
   count data, @eq-sc-per-cell is a central-limit approximation that needs
@@ -910,7 +1052,7 @@ one with a wrong calibration.
 ## Centred log-ratio contrasts with a replicate bootstrap
 
 The contrast $\overline{\operatorname{clr}}_{1j}-\overline{\operatorname{clr}}_{0j}$,
-with $\operatorname{clr}_j(oldsymbol{p})=\log(p_j+arepsilon)-J^{-1}\sum_\ell\log(p_\ell+arepsilon)$,
+with $\operatorname{clr}_j(\boldsymbol{p})=\log(p_j+\varepsilon)-J^{-1}\sum_\ell\log(p_\ell+\varepsilon)$,
 and a percentile bootstrap of the replicates within each arm, makes a good
 picture and a poor test.
 
@@ -920,16 +1062,16 @@ picture and a poor test.
    <!-- chk: V51l -->
 2. A bootstrap of three values per arm has ten distinct resamples per arm;
    its percentile interval has no claim to 95 % coverage.
-3. It treats $\hat{oldsymbol{p}}_{\cdot i}$ as exact and drops
-   $oldsymbol{U}_i$, so deconvolution error and biological variation are
+3. It treats $\hat{\boldsymbol{p}}_{\cdot i}$ as exact and drops
+   $\boldsymbol{U}_i$, so deconvolution error and biological variation are
    not separated.
-4. $\sum_j\operatorname{clr}_j=0$, so the $J	imes J$ covariance of the
+4. $\sum_j\operatorname{clr}_j=0$, so the $J\times J$ covariance of the
    centred log-ratios has rank $J-1$ and cannot be inverted for a
    multivariate test; the ILR coordinates remove the redundant direction.
    <!-- chk: V51k -->
 5. The pseudo-count changes the estimand,
-   $\log(p_j+arepsilon)-\overline{\log(oldsymbol{p}+arepsilon)}
-eq\operatorname{clr}_j(oldsymbol{p})$,
+   $\log(p_j+\varepsilon)-\overline{\log(\boldsymbol{p}+\varepsilon)}
+\neq\operatorname{clr}_j(\boldsymbol{p})$,
    most for rare types and for exact zeros.
 
 A centred log-ratio contrast is also relative (@eq-sc-groups-pivot): a
@@ -940,8 +1082,8 @@ unchanged or lower.
 ::: {.callout-warning}
 ## Chi-square independence test on pooled pseudo-counts
 
-Turning $\hat{oldsymbol{p}}_{\cdot i}$ into counts $N_i\hat{oldsymbol{p}}_{\cdot i}$
-and testing independence in the $2	imes J$ table of arm by type
+Turning $\hat{\boldsymbol{p}}_{\cdot i}$ into counts $N_i\hat{\boldsymbol{p}}_{\cdot i}$
+and testing independence in the $2\times J$ table of arm by type
 [@agrestiCategoricalDataAnalysis2013, Sect. 3.2], or fitting the
 equivalent log-linear or multinomial-logit model, invents the total $N_i$:
 the p-value shrinks without limit as $N_i$ grows. Pooling the three
@@ -957,14 +1099,14 @@ scCODA [@buttnerScCODABayesianModel2021, p. 1] and voomCLR
 single-cell experiments, with low sample sizes in mind. Their likelihoods
 and variance models are those of counts; fed with estimated fractions they
 inherit the invented totals of the previous callout and ignore
-$oldsymbol{U}_i$. They are references for the design question, not
+$\boldsymbol{U}_i$. They are references for the design question, not
 tools for DeCovarT output.
 :::
 
 ::: {.callout-warning}
 ## Exact permutation with three samples per arm
 
-There are $inom{6}{3}=20$ allocations of the labels; a symmetric
+There are $\binom{6}{3}=20$ allocations of the labels; a symmetric
 two-sided permutation test has smallest p-value $2/20=0.1$ and cannot
 reject at 5 %. Its exactness also needs equal laws under the null, which
 unequal arm variances break.
@@ -975,7 +1117,7 @@ unequal arm variances break.
 ## Unconstrained arm covariances and classical MANOVA
 
 An arm of three samples has a covariance of rank at most two. A model with
-two unrestricted $oldsymbol{\Xi}_d$, or a MANOVA that needs one
+two unrestricted $\boldsymbol{\Xi}_d$, or a MANOVA that needs one
 covariance per arm, is not estimable once $J-1>2$; any apparent arm-specific
 correlation is set by the penalty or the prior, not by the data.
 :::
@@ -992,8 +1134,8 @@ approximation to check by simulation or to replace by a bootstrap.
 ## Variance counted twice
 
 Adding the per-sample Fisher variances to the empirical variance of
-$\hat{oldsymbol{p}}_{\cdot i}$, or adding a variance for $c_i$ and
-$\phi_i$ to $oldsymbol{U}_i$, counts the deconvolution error twice
+$\hat{\boldsymbol{p}}_{\cdot i}$, or adding a variance for $c_i$ and
+$\phi_i$ to $\boldsymbol{U}_i$, counts the deconvolution error twice
 (@sec-sc-groups-strategies).
 :::
 

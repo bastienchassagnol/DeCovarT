@@ -126,12 +126,19 @@ rotate_subspace <- function(
 #' are Equal across types, Variable, or the Identity:
 #'
 #' - `"VII"`: \eqn{\lambda_j\mathbf I}, spherical, volumes vary;
+#' - `"VEI"`: \eqn{\lambda_j\mathbf B}, diagonal, one shape, volumes vary;
 #' - `"VVI"`: diagonal, volumes and shapes vary;
 #' - `"EEE"`: one ellipsoid shared by every type;
+#' - `"VEE"`: \eqn{\lambda_j\mathbf C}, one shape and orientation,
+#'   volumes vary;
 #' - `"EEV"`: same volume and shape, orientation varies;
 #' - `"VVE"`: same orientation, volume and shape vary.
 #'
-#' @param family One of `"VII"`, `"VVI"`, `"EEE"`, `"EEV"`, `"VVE"`.
+#' VII, VEI and VEE are the varying-volume models that Celeux and Govaert
+#' (1995) recommend in their conclusion.
+#'
+#' @param family One of `"VII"`, `"VEI"`, `"VVI"`, `"EEE"`, `"VEE"`,
+#'   `"EEV"`, `"VVE"`.
 #' @param n_genes,n_celltypes Dimensions \eqn{G} and \eqn{J}.
 #' @param volumes Volumes \eqn{\lambda_j} (recycled to \eqn{J}); the
 #'   first is used for every type when the volume is Equal.
@@ -149,7 +156,7 @@ rotate_subspace <- function(
 #' @export
 #' @seealso [generate_factor_covariances()], [generate_block_covariance()]
 generate_gpcm_covariances <- function(
-  family = c("VII", "VVI", "EEE", "EEV", "VVE"),
+  family = c("VII", "VEI", "VVI", "EEE", "VEE", "EEV", "VVE"),
   n_genes,
   n_celltypes,
   volumes = seq(1, 2, length.out = n_celltypes),
@@ -286,7 +293,9 @@ generate_block_covariance <- function(
 #'
 #' @param mean_signature_matrix Means (\eqn{G\times J}), used for the size
 #'   directions and the names.
-#' @param n_factors Dimension \eqn{d} of the biological subspace.
+#' @param n_factors Dimension \eqn{d} of the biological subspace, at most
+#'   the Ledermann bound [max_latent_dimension()] so that the factor part
+#'   stays identifiable even under a diagonal residual.
 #' @param factor_variances Spectrum \eqn{\boldsymbol\Lambda} (length
 #'   \eqn{d}).
 #' @param size_variance \eqn{\tau^2}; `0` drops the size part.
@@ -324,6 +333,13 @@ generate_factor_covariances <- function(
   angle <- rep_len(as.numeric(angle), n_celltypes - 1L)
   if (residual_variance <= 0 || any(factor_variances < 0) || size_variance < 0) {
     stop("Variances must be nonnegative and the residual positive.", call. = FALSE)
+  }
+  d_max <- max_latent_dimension(n_genes, residual = "diagonal")
+  if (is.na(n_factors) || n_factors < 1L || n_factors > d_max) {
+    stop(sprintf(paste0(
+      "`n_factors` must be in [1, %d]: the Ledermann bound for G = %d genes ",
+      "(see max_latent_dimension())."
+    ), d_max, n_genes), call. = FALSE)
   }
   size_dirs <- sweep(mu, 2L, sqrt(colSums(mu^2)), "/")
   if (n_genes - qr(size_dirs)$rank < 2L * n_factors) {
@@ -491,32 +507,78 @@ perturb_covariances_fcov <- function(
 #' independent \eqn{\mathbf H_q}, every contrast receives covariance
 #' information.
 #'
+#' With `spectrum = "flat"` (two modes, even \eqn{G}), the whitened modes
+#' are \eqn{\mathbf H_q=\mathbf U\mathbf H_q^0\mathbf U^{\top}} with
+#' \eqn{\mathbf H_1^0=\mathrm{diag}(\mathbf I,-\mathbf I)/\sqrt G},
+#' \eqn{\mathbf H_2^0} the block swap \eqn{[\mathbf 0,\mathbf I;\mathbf
+#' I,\mathbf 0]/\sqrt G} and one random rotation \eqn{\mathbf U}. Both
+#' have every eigenvalue equal to \eqn{\pm1/\sqrt G}, the smallest
+#' spectral norm at unit Frobenius norm, and they anticommute. With
+#' \eqn{\boldsymbol S=\mathbf I} and \eqn{\boldsymbol p_0} the
+#' barycentre, the perturbed covariances of [perturb_covariances_fcov()]
+#' then share one spectrum and differ in orientation (EEV family), and
+#' \eqn{t_{\max}=\sqrt{3G/2}} for three types.
+#'
 #' @param base Base covariance \eqn{\boldsymbol S}.
 #' @param p0 Anchor composition.
 #' @param n_modes Number of modes \eqn{Q}.
 #' @param seed Optional seed.
+#' @param spectrum `"random"` (Gaussian symmetric modes) or `"flat"`
+#'   (eigenvalues \eqn{\pm1/\sqrt G}; needs `n_modes = 2` and an even
+#'   number of genes).
 #' @return A list with `modes` (list of \eqn{G\times G}) and `loadings`
 #'   (\eqn{J\times Q}).
 #' @examples
 #' m <- fcov_modes(diag(4), rep(1, 3) / 3, n_modes = 2, seed = 1)
 #' round(m$loadings, 3)
+#' flat <- fcov_modes(diag(4), rep(1, 3) / 3, seed = 1, spectrum = "flat")
+#' round(eigen(flat$modes[[1]])$values, 3)
 #' @export
 #' @seealso [perturb_covariances_fcov()]
-fcov_modes <- function(base, p0, n_modes = length(p0) - 1L, seed = NULL) {
+fcov_modes <- function(
+  base,
+  p0,
+  n_modes = length(p0) - 1L,
+  seed = NULL,
+  spectrum = c("random", "flat")
+) {
+  spectrum <- match.arg(spectrum)
   base <- .symmetrise(as.matrix(base))
   n_genes <- nrow(base)
   p0 <- as.numeric(p0)
+  if (spectrum == "flat" && (n_modes != 2L || n_genes %% 2L != 0L)) {
+    stop(
+      "`spectrum = \"flat\"` needs `n_modes = 2` and an even number of genes.",
+      call. = FALSE
+    )
+  }
   e <- eigen(base, symmetric = TRUE)
   half <- e$vectors %*% (sqrt(e$values) * t(e$vectors))
   complement <- qr.Q(qr(cbind(p0, diag(length(p0)))))[, -1L, drop = FALSE]
   .with_optional_seed(seed, {
-    modes <- lapply(seq_len(n_modes), function(q) {
-      h <- matrix(stats::rnorm(n_genes^2), n_genes)
-      h <- (h + t(h)) / 2
-      h <- h - diag(sum(diag(h)) / n_genes, n_genes)
-      h <- h / sqrt(sum(h^2))
-      .symmetrise(half %*% h %*% half)
-    })
+    modes <- if (spectrum == "flat") {
+      h <- n_genes / 2L
+      one <- diag(h)
+      zero <- matrix(0, h, h)
+      u <- .random_orthonormal(n_genes, n_genes)
+      lapply(
+        list(
+          rbind(cbind(one, zero), cbind(zero, -one)),
+          rbind(cbind(zero, one), cbind(one, zero))
+        ),
+        function(h0) {
+          .symmetrise(half %*% (u %*% (h0 / sqrt(n_genes)) %*% t(u)) %*% half)
+        }
+      )
+    } else {
+      lapply(seq_len(n_modes), function(q) {
+        h <- matrix(stats::rnorm(n_genes^2), n_genes)
+        h <- (h + t(h)) / 2
+        h <- h - diag(sum(diag(h)) / n_genes, n_genes)
+        h <- h / sqrt(sum(h^2))
+        .symmetrise(half %*% h %*% half)
+      })
+    }
     loadings <- if (n_modes <= ncol(complement)) {
       complement[, seq_len(n_modes), drop = FALSE]
     } else {

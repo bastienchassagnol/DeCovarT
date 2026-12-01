@@ -592,7 +592,11 @@ plot_estimate_laws <- function(data, style) {
     if (!all(is.finite(p_hat)) || min(p_hat) <= 0) {
       return(NULL)
     }
-    if (identical(figure, "fig06")) {
+    law <- figure
+    if (identical(figure, "fig07")) {
+      law <- if (is.null(th$n_cells)) "fig03" else "fig05"
+    }
+    if (identical(law, "fig06")) {
       p_true <- benchmark$data[[id]]$truth[cts, s]
       z_true <- isometric_log_ratio(p_true)
       info <- -hessian_profile_loglik_single_cell_ilr(
@@ -601,7 +605,7 @@ plot_estimate_laws <- function(data, style) {
         th$mu,
         th$sigma
       )
-    } else if (identical(figure, "fig05")) {
+    } else if (identical(law, "fig05")) {
       p_true <- benchmark$data[[id]]$truth[cts, s]
       if (min(p_true) <= 0) {
         return(NULL)
@@ -817,23 +821,94 @@ plot_wald_chi2_qq <- function(data) {
   })
 }
 
+# Tile panel of the agreement page. Missing pairs (NA) are grey; the
+# n_grey methods placed last are outside the Ward clustering.
+.agreement_tiles <- function(df, limits, n_clustered, n_grey) {
+  caption <- paste(
+    "Distance between the estimates of two methods on the same bulk, averaged over the bulks of the page;",
+    "\n0 means identical estimates. Ward.D2 on these distances; one colour scale for every page.",
+    "\nDashed line on the dendrogram: mean of the pairwise distances between methods on this page."
+  )
+  if (n_grey > 0L) {
+    caption <- paste(
+      caption,
+      "\nGrey: no paired estimates on these bulks (NA); methods after the black line are not clustered."
+    )
+  }
+  ggplot2::ggplot(
+    df,
+    ggplot2::aes(.data$a, .data$b, fill = .data$hellinger)
+  ) +
+    ggplot2::geom_tile(colour = "white") +
+    ggplot2::geom_text(
+      ggplot2::aes(
+        label = .signif_label(.data$hellinger, 2L),
+        colour = .data$hellinger > mean(limits)
+      ),
+      size = 3.2
+    ) +
+    {
+      if (n_grey > 0L) {
+        list(
+          ggplot2::geom_vline(xintercept = n_clustered + 0.5, linewidth = 0.6),
+          ggplot2::geom_hline(yintercept = n_grey + 0.5, linewidth = 0.6)
+        )
+      }
+    } +
+    ggplot2::scale_colour_manual(
+      values = c(`FALSE` = "black", `TRUE` = "white"),
+      na.value = "black",
+      guide = "none"
+    ) +
+    ggplot2::scale_fill_viridis_c(
+      name = "Mean Hellinger distance",
+      limits = limits,
+      direction = -1,
+      end = 0.9,
+      na.value = "grey80"
+    ) +
+    ggplot2::scale_x_discrete(expand = c(0, 0)) +
+    ggplot2::labs(x = NULL, y = NULL, caption = caption) +
+    .page_theme() +
+    ggplot2::theme(
+      axis.text.x = ggplot2::element_text(angle = 35, hjust = 1),
+      legend.key.width = grid::unit(2, "cm")
+    )
+}
+
 plot_estimate_agreement <- function(data) {
   limits <- c(0, max(data$hellinger, na.rm = TRUE))
   lapply(unique(data$page), function(page) {
     df <- data[data$page == page, ]
-    distance <- stats::xtabs(hellinger ~ a + b, df)
-    keep <- rownames(distance)[
-      is.finite(diag(distance)) & rowSums(!is.finite(distance)) == 0
-    ]
-    distance <- distance[keep, keep]
-    hc <- stats::hclust(stats::as.dist(distance), method = "ward.D2")
-    ordered <- rownames(distance)[hc$order]
-    df <- df[df$a %in% keep & df$b %in% keep, ]
+    # Matrix indexing keeps NaN (xtabs() would sum a missing pair to 0).
+    methods <- unique(df$a)
+    distance <- matrix(NA_real_, length(methods), length(methods),
+                       dimnames = list(methods, methods))
+    distance[cbind(df$a, df$b)] <- df$hellinger
+    # Ward clustering needs a finite matrix: drop methods without estimates,
+    # then greedily the method with the most missing pairs. The dropped
+    # methods stay on the page as grey (missing) tiles, outside the tree.
+    clustered <- methods[is.finite(diag(distance))]
+    repeat {
+      bad <- rowSums(!is.finite(distance[clustered, clustered, drop = FALSE]))
+      if (!any(bad > 0)) break
+      clustered <- clustered[-which.max(bad)]
+    }
+    grey <- setdiff(methods, clustered)
+    hc <- if (length(clustered) >= 2L) {
+      stats::hclust(stats::as.dist(distance[clustered, clustered]), method = "ward.D2")
+    }
+    ordered <- c(if (is.null(hc)) clustered else clustered[hc$order], grey)
+    df$hellinger[!is.finite(df$hellinger)] <- NA_real_
     df$a <- factor(df$a, ordered)
     df$b <- factor(df$b, rev(ordered))
     n <- length(ordered)
     pairwise <- distance[upper.tri(distance)]
     average <- mean(pairwise[is.finite(pairwise)])
+    tiles <- .agreement_tiles(df, limits, length(clustered), length(grey))
+    if (is.null(hc)) {
+      return(tiles)
+    }
     tree <- ggplot2::ggplot(.dendrogram_segments(hc)) +
       ggplot2::geom_hline(
         yintercept = average,
@@ -871,43 +946,6 @@ plot_estimate_agreement <- function(data) {
       ggplot2::theme(
         plot.title = ggplot2::element_text(face = "bold", size = 15),
         plot.subtitle = ggplot2::element_text(size = 11)
-      )
-    tiles <- ggplot2::ggplot(
-      df,
-      ggplot2::aes(.data$a, .data$b, fill = .data$hellinger)
-    ) +
-      ggplot2::geom_tile(colour = "white") +
-      ggplot2::geom_text(
-        ggplot2::aes(
-          label = .signif_label(.data$hellinger, 2L),
-          colour = .data$hellinger > mean(limits)
-        ),
-        size = 3.2
-      ) +
-      ggplot2::scale_colour_manual(
-        values = c(`FALSE` = "black", `TRUE` = "white"),
-        guide = "none"
-      ) +
-      ggplot2::scale_fill_viridis_c(
-        name = "Mean Hellinger distance",
-        limits = limits,
-        direction = -1,
-        end = 0.9
-      ) +
-      ggplot2::scale_x_discrete(expand = c(0, 0)) +
-      ggplot2::labs(
-        x = NULL,
-        y = NULL,
-        caption = paste(
-          "Distance between the estimates of two methods on the same bulk, averaged over the bulks of the page;",
-          "\n0 means identical estimates. Ward.D2 on these distances; one colour scale for every page.",
-          "\nDashed line on the dendrogram: mean of the pairwise distances between methods on this page."
-        )
-      ) +
-      .page_theme() +
-      ggplot2::theme(
-        axis.text.x = ggplot2::element_text(angle = 35, hjust = 1),
-        legend.key.width = grid::unit(2, "cm")
       )
     cowplot::plot_grid(
       tree,

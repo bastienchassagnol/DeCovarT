@@ -580,3 +580,17 @@ test_that("L-BFGS-B and Newton-Raphson agree at an interior maximum", {
   newton <- deconvolute_ratios_Newton_Raphson(y, mu, sigma)
   expect_equal(lbfgsb, newton, tolerance = 1e-5)
 })
+
+test_that("the default start is the floored lsei estimate in both laws", {
+  mu <- matrix(c(20, 40, 15, 10, 40, 20, 25, 30, 5, 5, 30, 40), nrow = 4)
+  colnames(mu) <- paste0("ct", 1:3)
+  y <- drop(mu %*% c(0.7, 0.3, 0))
+  lsei <- as.numeric(deconvolute_ratios_deconrnaseq(y, mu))
+  expected <- pmax(lsei, 1e-3) / sum(pmax(lsei, 1e-3))
+  expect_equal(as.numeric(starting_simplex(3L, NULL, y = y,
+    mean_signature_matrix = mu)), expected, tolerance = 1e-12)
+  expect_gte(min(starting_simplex(3L, NULL, y = y, mean_signature_matrix = mu)), 1e-3 / 1.01)
+  expect_equal(as.numeric(starting_simplex(3L)), rep(1 / 3, 3))
+  expect_equal(as.numeric(starting_simplex(3L, "barycentre", y = y,
+    mean_signature_matrix = mu)), rep(1 / 3, 3))
+})

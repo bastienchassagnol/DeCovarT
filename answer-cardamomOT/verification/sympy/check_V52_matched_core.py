@@ -3,7 +3,7 @@
 # dependencies = ["sympy==1.14.0"]
 # ///
 """V52: the bridge between the population and single-cell laws
-(vignette 02-1 #sec-fisher-bridge, 04-3 #sec-cs-fcov, 02-2
+(vignette 02-3 #sec-fisher-bridge, 04-3 #sec-cs-fcov, 02-2
 #sec-sc-estimated-reference).
 
 Derivation routes (nothing is copied from the vignettes):

@@ -1,6 +1,6 @@
 {
   "meta": {
-    "date": "2026-11-30",
+    "date": "2026-12-01",
     "sympy": "1.14.0",
     "numpy": "2.5.4",
     "python": "3.13.12"
@@ -126,7 +126,7 @@
       "tex_line": "266, 1060",
       "script": "verification/sympy/check_V4_fisher_anova.py",
       "qmd_lines": [
-        "03-1:2163"
+        "03-1:2345"
       ]
     },
     {
@@ -149,7 +149,7 @@
       "tex_line": "268",
       "script": "verification/sympy/check_V4_fisher_anova.py",
       "qmd_lines": [
-        "03-1:2348"
+        "03-1:2530"
       ]
     },
     {
@@ -162,7 +162,7 @@
       "tex_line": "640, 1062",
       "script": "verification/sympy/check_V4_fisher_anova.py",
       "qmd_lines": [
-        "03-1:2163"
+        "03-1:2345"
       ]
     },
     {
@@ -175,7 +175,7 @@
       "tex_line": "1064",
       "script": "verification/sympy/check_V4_fisher_anova.py",
       "qmd_lines": [
-        "03-1:2163"
+        "03-1:2345"
       ]
     },
     {
@@ -373,12 +373,12 @@
       "claim": "With the mean estimated, $\\operatorname{rank}\\bm V=\\operatorname{rank}\\bm X_c\\le\\min(C-1,G)$, with equality for data in general position; $\\bm V\\succ0$ needs $C\\ge G+1$",
       "kind": "exact",
       "status": "pass",
-      "detail": "$G=3$, symbolic data: $\\det\\bm V\\equiv0$ at $C=3$; at $C=4$, $\\det\\bm V$ is a non-zero polynomial (value $\\frac{71656225}{331776}$ at a rational point); exact ranks at rational points for $C=2,\\dots,6$: 1, 2, 3, 3, 3",
-      "detail_full": "det V (G=3, C=3, symbolic) == 0: True; det V (G=3, C=4) at a rational point = 71656225/331776; rank(I - 11'/5) = 4: True; ranks of V (= ranks of X_c) for C=2..6: {2: 1, 3: 2, 4: 3, 5: 3, 6: 3}",
+      "detail": "$G=3$, symbolic data: $\\det\\bm V\\equiv0$ at $C=3$; at $C=4$, $\\det\\bm V$ is a non-zero polynomial (value $\\frac{669722641}{331776}$ at a rational point); exact ranks at rational points for $C=2,\\dots,6$: 1, 2, 3, 3, 3",
+      "detail_full": "det V (G=3, C=3, symbolic) == 0: True; det V (G=3, C=4) at a rational point = 669722641/331776; rank(I - 11'/5) = 4: True; ranks of V (= ranks of X_c) for C=2..6: {2: 1, 3: 2, 4: 3, 5: 3, 6: 3}",
       "tex_line": "298, 319, 642",
       "script": "verification/sympy/check_V10_empirical_covariance_rank.py",
       "qmd_lines": [
-        "03-1:522",
+        "03-1:577",
         "03-2:577",
         "03-2:616",
         "summary_side_comparison:263"
@@ -408,7 +408,7 @@
       "tex_line": "303, 319",
       "script": "verification/sympy/check_V10_empirical_covariance_rank.py",
       "qmd_lines": [
-        "03-1:522",
+        "03-1:577",
         "03-2:577",
         "03-2:616"
       ]
@@ -513,7 +513,7 @@
       "tex_line": "744",
       "script": "verification/sympy/check_V13_bulk_sampling.py",
       "qmd_lines": [
-        "01-2:2128",
+        "01-2:2171",
         "03-2:394"
       ]
     },
@@ -527,8 +527,8 @@
       "tex_line": "748, 802",
       "script": "verification/sympy/check_V13_bulk_sampling.py",
       "qmd_lines": [
-        "01-2:1995",
-        "01-2:2128",
+        "01-2:2043",
+        "01-2:2171",
         "03-2:410"
       ]
     },
@@ -622,7 +622,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V15_bures_map.py",
       "qmd_lines": [
-        "05-1:917"
+        "05-1:958"
       ]
     },
     {
@@ -635,7 +635,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V15_bures_map.py",
       "qmd_lines": [
-        "05-1:917"
+        "05-1:958"
       ]
     },
     {
@@ -648,7 +648,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V15_bures_map.py",
       "qmd_lines": [
-        "05-1:921"
+        "05-1:962"
       ]
     },
     {
@@ -661,8 +661,8 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V16_bulk_diagonal_identifiability.py",
       "qmd_lines": [
-        "01-2:1989",
-        "01-2:2199"
+        "01-2:2035",
+        "01-2:2242"
       ]
     },
     {
@@ -675,8 +675,8 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V16_bulk_diagonal_identifiability.py",
       "qmd_lines": [
-        "01-2:1989",
-        "01-2:2199"
+        "01-2:2035",
+        "01-2:2242"
       ]
     },
     {
@@ -689,7 +689,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V16_bulk_diagonal_identifiability.py",
       "qmd_lines": [
-        "01-2:2199"
+        "01-2:2242"
       ]
     },
     {
@@ -702,7 +702,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V17_presence_gate.py",
       "qmd_lines": [
-        "03-1:506"
+        "03-1:561"
       ]
     },
     {
@@ -715,7 +715,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V17_presence_gate.py",
       "qmd_lines": [
-        "03-1:506"
+        "03-1:561"
       ]
     },
     {
@@ -728,7 +728,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V17_presence_gate.py",
       "qmd_lines": [
-        "03-1:522"
+        "03-1:577"
       ]
     },
     {
@@ -741,7 +741,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V18_optimal_design.py",
       "qmd_lines": [
-        "03-1:2402"
+        "03-1:2584"
       ]
     },
     {
@@ -754,7 +754,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V18_optimal_design.py",
       "qmd_lines": [
-        "03-1:2402"
+        "03-1:2584"
       ]
     },
     {
@@ -767,7 +767,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V18_optimal_design.py",
       "qmd_lines": [
-        "03-1:2382"
+        "03-1:2564"
       ]
     },
     {
@@ -780,7 +780,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V18_optimal_design.py",
       "qmd_lines": [
-        "03-1:2411"
+        "03-1:2593"
       ]
     },
     {
@@ -793,7 +793,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V19_range_bound.py",
       "qmd_lines": [
-        "03-1:1151"
+        "03-1:1228"
       ]
     },
     {
@@ -806,7 +806,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V19_range_bound.py",
       "qmd_lines": [
-        "03-1:1151"
+        "03-1:1228"
       ]
     },
     {
@@ -819,7 +819,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V19_range_bound.py",
       "qmd_lines": [
-        "03-1:1151"
+        "03-1:1228"
       ]
     },
     {
@@ -832,7 +832,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V20_subexponential_nb.py",
       "qmd_lines": [
-        "03-1:1110"
+        "03-1:1187"
       ]
     },
     {
@@ -845,7 +845,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V20_subexponential_nb.py",
       "qmd_lines": [
-        "03-1:1078"
+        "03-1:1155"
       ]
     },
     {
@@ -858,10 +858,10 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V20_subexponential_nb.py",
       "qmd_lines": [
-        "03-1:1198",
-        "03-1:1223",
-        "03-1:1233",
-        "03-1:1249"
+        "03-1:1275",
+        "03-1:1300",
+        "03-1:1310",
+        "03-1:1326"
       ]
     },
     {
@@ -874,7 +874,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V21_unico.py",
       "qmd_lines": [
-        "05-1:1810"
+        "05-1:1872"
       ]
     },
     {
@@ -887,8 +887,8 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V21_unico.py",
       "qmd_lines": [
-        "03-1:2255",
-        "03-1:2279"
+        "03-1:2437",
+        "03-1:2461"
       ]
     },
     {
@@ -1113,7 +1113,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V27_gini.py",
       "qmd_lines": [
-        "03-1:273"
+        "03-1:274"
       ]
     },
     {
@@ -1126,7 +1126,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V27_gini.py",
       "qmd_lines": [
-        "03-1:290"
+        "03-1:291"
       ]
     },
     {
@@ -1139,7 +1139,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V28_leverage.py",
       "qmd_lines": [
-        "03-1:959"
+        "03-1:1014"
       ]
     },
     {
@@ -1152,7 +1152,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V28_leverage.py",
       "qmd_lines": [
-        "03-1:959"
+        "03-1:1014"
       ]
     },
     {
@@ -1165,7 +1165,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V28_leverage.py",
       "qmd_lines": [
-        "03-1:989"
+        "03-1:1044"
       ]
     },
     {
@@ -1178,7 +1178,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V29_discrepancy_cgf.py",
       "qmd_lines": [
-        "03-1:1300"
+        "03-1:1465"
       ]
     },
     {
@@ -1191,7 +1191,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V29_discrepancy_cgf.py",
       "qmd_lines": [
-        "03-1:1313"
+        "03-1:1478"
       ]
     },
     {
@@ -1204,7 +1204,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V29_discrepancy_cgf.py",
       "qmd_lines": [
-        "03-1:1450"
+        "03-1:1632"
       ]
     },
     {
@@ -1217,7 +1217,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V29_discrepancy_cgf.py",
       "qmd_lines": [
-        "03-1:1462"
+        "03-1:1644"
       ]
     },
     {
@@ -1230,7 +1230,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V30_janson_colouring.py",
       "qmd_lines": [
-        "03-1:1514"
+        "03-1:1696"
       ]
     },
     {
@@ -1243,7 +1243,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V30_janson_colouring.py",
       "qmd_lines": [
-        "03-1:1502"
+        "03-1:1684"
       ]
     },
     {
@@ -1256,7 +1256,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V31_discrepancy_variance.py",
       "qmd_lines": [
-        "03-1:1289"
+        "03-1:1454"
       ]
     },
     {
@@ -1269,7 +1269,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V31_discrepancy_variance.py",
       "qmd_lines": [
-        "03-1:1344"
+        "03-1:1527"
       ]
     },
     {
@@ -1412,7 +1412,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V36_platform_ratio.py",
       "qmd_lines": [
-        "03-1:1688"
+        "03-1:1870"
       ]
     },
     {
@@ -1425,7 +1425,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V36_platform_ratio.py",
       "qmd_lines": [
-        "03-1:1694"
+        "03-1:1876"
       ]
     },
     {
@@ -1438,7 +1438,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V36_platform_ratio.py",
       "qmd_lines": [
-        "03-1:1714"
+        "03-1:1896"
       ]
     },
     {
@@ -1516,7 +1516,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V38_raw_decomposition.py",
       "qmd_lines": [
-        "03-2:1116"
+        "03-2:1123"
       ]
     },
     {
@@ -1555,7 +1555,7 @@
       "detail_full": "values 0.8244, 0.2805, 0.4785 (rounded to 2 decimals)",
       "script": "verification/sympy/check_V41_covariance_plugin_numbers.py",
       "qmd_lines": [
-        "03-2:1342"
+        "03-2:1349"
       ]
     },
     {
@@ -1620,7 +1620,7 @@
       "detail_full": "z^2(n) - z^2(a) n / a simplified to 0; the median scales with every z^2, root from sympy.solve",
       "script": "verification/sympy/check_V46_tail_scale.py",
       "qmd_lines": [
-        "03-1:1827"
+        "03-1:2009"
       ]
     },
     {
@@ -1633,7 +1633,7 @@
       "detail_full": "direct substitution",
       "script": "verification/sympy/check_V46_tail_scale.py",
       "qmd_lines": [
-        "03-1:1790"
+        "03-1:1972"
       ]
     },
     {
@@ -1646,7 +1646,7 @@
       "detail_full": "generic symmetric 3 x 3 W; Gaussianity of z_g follows from linearity, not checked here",
       "script": "verification/sympy/check_V46_tail_scale.py",
       "qmd_lines": [
-        "03-1:1879"
+        "03-1:2061"
       ]
     },
     {
@@ -1659,7 +1659,7 @@
       "detail_full": "generic symmetric 3 x 3 Sigma, gene 1 against genes 2 and 3",
       "script": "verification/sympy/check_V46_tail_scale.py",
       "qmd_lines": [
-        "03-1:1879"
+        "03-1:2061"
       ]
     },
     {
@@ -1672,7 +1672,7 @@
       "detail_full": "2 x 2: W_11 - 1/Sigma_11 = Sigma_12^2 / (Sigma_11 det Sigma) >= 0 (exact); 5 x 5: 25 random rational SPD matrices and their block-diagonal versions (rational-sampling)",
       "script": "verification/sympy/check_V46_tail_scale.py",
       "qmd_lines": [
-        "03-1:1921"
+        "03-1:2103"
       ]
     },
     {
@@ -1685,7 +1685,7 @@
       "detail_full": "generic symmetric 3 x 3 W, module {1, 2}; uses Var(W r) = W (V46c)",
       "script": "verification/sympy/check_V46_tail_scale.py",
       "qmd_lines": [
-        "03-1:1899"
+        "03-1:2081"
       ]
     },
     {
@@ -1698,7 +1698,7 @@
       "detail_full": "diagonal sum exact in rho; conditional forms at 25 rational rho in (0, 1) plus rho = 1/2 and 3/10",
       "script": "verification/sympy/check_V46_tail_scale.py",
       "qmd_lines": [
-        "03-1:1921"
+        "03-1:2103"
       ]
     },
     {
@@ -1896,7 +1896,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V48_elias_review.py",
       "qmd_lines": [
-        "04-3:285",
+        "04-3:344",
         "answer_elias:1139"
       ]
     },
@@ -1910,8 +1910,8 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V48_elias_review.py",
       "qmd_lines": [
-        "04-3:309",
-        "answer_elias:1572"
+        "04-3:368",
+        "answer_elias:1604"
       ]
     },
     {
@@ -1924,8 +1924,8 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V48_elias_review.py",
       "qmd_lines": [
-        "04-3:297",
-        "answer_elias:1572"
+        "04-3:356",
+        "answer_elias:1604"
       ]
     },
     {
@@ -1988,7 +1988,7 @@
       "detail_full": "minus the second derivative of the expected log-likelihood at $p_1^\\star$; 10 random rational models per law; largest residual $0$",
       "script": "verification/sympy/check_V49_bivariate_single_cell.py",
       "qmd_lines": [
-        "02-2:789",
+        "02-2:881",
         "R3-bivariate:144"
       ]
     },
@@ -2002,7 +2002,7 @@
       "detail_full": "symbolic in $p_1,\\varrho$; residuals $0$",
       "script": "verification/sympy/check_V49_bivariate_single_cell.py",
       "qmd_lines": [
-        "02-2:850",
+        "02-2:942",
         "R3-bivariate:160"
       ]
     },
@@ -2220,7 +2220,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V51_group_inference.py",
       "qmd_lines": [
-        "02-2:789",
+        "02-2:881",
         "R3-bivariate:144"
       ]
     },
@@ -2234,7 +2234,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V51_group_inference.py",
       "qmd_lines": [
-        "02-2:850",
+        "02-2:942",
         "R3-bivariate:160"
       ]
     },
@@ -2248,7 +2248,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V51_group_inference.py",
       "qmd_lines": [
-        "02-2:846"
+        "02-2:938"
       ]
     },
     {
@@ -2261,7 +2261,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V51_group_inference.py",
       "qmd_lines": [
-        "02-2:850"
+        "02-2:942"
       ]
     },
     {
@@ -2274,7 +2274,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V51_group_inference.py",
       "qmd_lines": [
-        "02-2:680"
+        "02-2:772"
       ]
     },
     {
@@ -2287,7 +2287,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V51_group_inference.py",
       "qmd_lines": [
-        "02-2:764"
+        "02-2:856"
       ]
     },
     {
@@ -2300,7 +2300,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V51_group_inference.py",
       "qmd_lines": [
-        "02-2:615"
+        "02-2:707"
       ]
     },
     {
@@ -2313,7 +2313,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V51_group_inference.py",
       "qmd_lines": [
-        "02-2:821"
+        "02-2:913"
       ]
     },
     {
@@ -2326,7 +2326,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V51_group_inference.py",
       "qmd_lines": [
-        "02-2:828"
+        "02-2:920"
       ]
     },
     {
@@ -2339,7 +2339,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V51_group_inference.py",
       "qmd_lines": [
-        "02-2:634"
+        "02-2:726"
       ]
     },
     {
@@ -2352,7 +2352,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V51_group_inference.py",
       "qmd_lines": [
-        "02-2:931"
+        "02-2:1072"
       ]
     },
     {
@@ -2365,7 +2365,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V51_group_inference.py",
       "qmd_lines": [
-        "02-2:922"
+        "02-2:1063"
       ]
     },
     {
@@ -2378,7 +2378,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V51_group_inference.py",
       "qmd_lines": [
-        "02-2:975"
+        "02-2:1114"
       ]
     },
     {
@@ -2391,7 +2391,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V51_group_inference.py",
       "qmd_lines": [
-        "02-2:720"
+        "02-2:812"
       ]
     },
     {
@@ -2404,9 +2404,9 @@
       "detail_full": "generic symmetric $2\\times2$ $\\boldsymbol\\Sigma_{B,j}$, $J=2$; residuals $0$",
       "script": "verification/sympy/check_V52_matched_core.py",
       "qmd_lines": [
-        "02-1:2011",
-        "04-3:374",
-        "R2-matched:110"
+        "02-3:352",
+        "04-3:494",
+        "R2-matched:128"
       ]
     },
     {
@@ -2419,7 +2419,7 @@
       "detail_full": "entrywise limit, generic symbols; residual $\\boldsymbol 0$",
       "script": "verification/sympy/check_V52_matched_core.py",
       "qmd_lines": [
-        "02-1:2027"
+        "02-3:368"
       ]
     },
     {
@@ -2432,7 +2432,7 @@
       "detail_full": "minus the second derivative of the expected log-likelihood built from moments; 12 random rational models, $G=J=2$; largest residual $0$",
       "script": "verification/sympy/check_V52_matched_core.py",
       "qmd_lines": [
-        "02-1:2075"
+        "02-3:416"
       ]
     },
     {
@@ -2445,7 +2445,7 @@
       "detail_full": "Schur complement of the Gaussian information of $(p_1,c,\\phi)$; 8 random rational models, $G=3$, $J=2$, two values of $a$ each; largest difference $0$",
       "script": "verification/sympy/check_V52_matched_core.py",
       "qmd_lines": [
-        "02-1:2112"
+        "02-3:453"
       ]
     },
     {
@@ -2458,7 +2458,7 @@
       "detail_full": "generic symmetric $3\\times3$ matrices; residuals $0$",
       "script": "verification/sympy/check_V52_matched_core.py",
       "qmd_lines": [
-        "02-2:477"
+        "02-2:565"
       ]
     },
     {
@@ -2471,7 +2471,368 @@
       "detail_full": "Gaussian information blocks at $\\boldsymbol p_0$, $t$ solved symbolically in $f^\\star$ and $n_0$; 6 random rational models, $G=J=2$; largest residual $0$",
       "script": "verification/sympy/check_V52_matched_core.py",
       "qmd_lines": [
-        "R2-matched:163"
+        "02-3:502",
+        "R2-matched:188"
+      ]
+    },
+    {
+      "id": "V53a",
+      "claim": "$\\mathbf H_1,\\mathbf H_2$ traceless, $\\lVert\\mathbf H_q\\rVert_F=1$, $\\mathbf H_1\\mathbf H_2+\\mathbf H_2\\mathbf H_1=\\mathbf 0$, $\\mathbf H_q^2=\\mathbf I/G$",
+      "kind": "exact",
+      "status": "pass",
+      "detail": "block construction, $G\\in\\{4,20\\}$; residuals $0$",
+      "tex_line": "qmd",
+      "detail_full": "block construction, $G\\in\\{4,20\\}$; residuals $0$",
+      "script": "verification/sympy/check_V53_eev_bridge.py",
+      "qmd_lines": [
+        "04-3:438",
+        "answer_elias:1578"
+      ]
+    },
+    {
+      "id": "V53b",
+      "claim": "$\\mathbf B_j^2=\\tfrac{2}{3G}\\mathbf I$: every type has the eigenvalues $1\\pm t\\sqrt{2/(3G)}$, $t_{\\max}=\\sqrt{3G/2}$, condition $(1+x)/(1-x)$ at $t=xt_{\\max}$",
+      "kind": "exact",
+      "status": "pass",
+      "detail": "orthonormal Helmert loadings, $G\\in\\{4,20\\}$, symbolic $t$, $G$, $x$",
+      "tex_line": "qmd",
+      "detail_full": "orthonormal Helmert loadings, $G\\in\\{4,20\\}$, symbolic $t$, $G$, $x$",
+      "script": "verification/sympy/check_V53_eev_bridge.py",
+      "qmd_lines": [
+        "04-3:450",
+        "R2-matched:161",
+        "answer_elias:1578"
+      ]
+    },
+    {
+      "id": "V53c",
+      "claim": "$\\boldsymbol S=\\mathbf I$: $\\boldsymbol S_W(\\boldsymbol p_0)=\\kappa\\mathbf I$, $\\mathbf I_T^{\\mathrm{cov}}=\\tfrac{t^2}{2}\\mathbf I_2$ (free of $\\kappa$ and $n$), $\\mathbf I_T^{\\mathrm{mean}}=\\tfrac{n}{\\kappa}\\mathbf A^{\\top}\\tilde{\\boldsymbol\\mu}^{\\top}\\tilde{\\boldsymbol\\mu}\\mathbf A$",
+      "kind": "exact",
+      "status": "pass",
+      "detail": "Gaussian information from mean and covariance derivatives, $G=4$, symbolic $\\tilde{\\boldsymbol\\mu}$, $\\kappa$, $n$, $t$",
+      "tex_line": "qmd",
+      "detail_full": "Gaussian information from mean and covariance derivatives, $G=4$, symbolic $\\tilde{\\boldsymbol\\mu}$, $\\kappa$, $n$, $t$",
+      "script": "verification/sympy/check_V53_eev_bridge.py",
+      "qmd_lines": [
+        "02-3:511",
+        "04-3:460",
+        "R2-matched:165",
+        "answer_elias:1578"
+      ]
+    },
+    {
+      "id": "V53d",
+      "claim": "$\\kappa=n_0M_1f/\\{(1-f)t_l^2\\}$, and then $\\operatorname{tr}\\mathbf I_T(n_0)=t_l^2/f$, whatever $\\tilde{\\boldsymbol\\mu}$",
+      "kind": "exact",
+      "status": "pass",
+      "detail": "solved symbolically in $\\kappa$",
+      "tex_line": "qmd",
+      "detail_full": "solved symbolically in $\\kappa$",
+      "script": "verification/sympy/check_V53_eev_bridge.py",
+      "qmd_lines": [
+        "02-3:511",
+        "04-3:471",
+        "R2-matched:176",
+        "answer_elias:1578"
+      ]
+    },
+    {
+      "id": "V53e",
+      "claim": "At $\\boldsymbol p_0$ with $\\boldsymbol\\Sigma_{B,j}=\\boldsymbol\\Sigma_{W,j}/(n_0p_{0j})$: equal mean information at $n=n_0$, covariance information $\\times4$, $f_{\\mathrm{pop}}=4f/(1+3f)$",
+      "kind": "exact",
+      "status": "pass",
+      "detail": "$G=4$, $J=3$, symbolic $\\tilde{\\boldsymbol\\mu}$, $\\kappa$, $t$, $n_0$",
+      "tex_line": "qmd",
+      "detail_full": "$G=4$, $J=3$, symbolic $\\tilde{\\boldsymbol\\mu}$, $\\kappa$, $t$, $n_0$",
+      "script": "verification/sympy/check_V53_eev_bridge.py",
+      "qmd_lines": [
+        "02-3:502",
+        "R2-matched:188",
+        "answer_elias:1578"
+      ]
+    },
+    {
+      "id": "V53f",
+      "claim": "Equal covariances: $\\mathbf I_T^{\\mathrm{cov,pop}}=\\tfrac{2G}{\\lVert\\boldsymbol p\\rVert^4}(\\mathbf B^{\\top}\\boldsymbol p)(\\mathbf B^{\\top}\\boldsymbol p)^{\\top}$, rank one, zero at the barycentre; zero everywhere under the single-cell law",
+      "kind": "exact",
+      "status": "pass",
+      "detail": "$G\\in\\{4,6\\}$, symbolic $\\boldsymbol p$ and $\\sigma^2$",
+      "tex_line": "qmd",
+      "detail_full": "$G\\in\\{4,6\\}$, symbolic $\\boldsymbol p$ and $\\sigma^2$",
+      "script": "verification/sympy/check_V53_eev_bridge.py",
+      "qmd_lines": [
+        "02-3:476",
+        "answer_elias:1578"
+      ]
+    },
+    {
+      "id": "V53g",
+      "claim": "Cosine 0.8, $f_{\\max}=0.10$, $t=0.7t_{\\max}$, $G=20$: the 1--2 contrast holds $3/20$ of the mean information, $27\\%$ of its information is covariance at $n_0$, Cram\\'er--Rao SD $0.22$ (mean only) and $0.19$ (full) at $n_0=1000$",
+      "kind": "numeric",
+      "status": "pass",
+      "detail": "tangent trace of the Gram $\\frac{4}{3}$; hard-contrast share $\\frac{3}{20}$; directional covariance share at $f=0.025,0.05,0.10$: 0.07874, 0.1493, 0.2703; CR SD (mean only, full) at $n=10^2,10^3,10^4$: (0.710, 0.327), (0.224, 0.192), (0.0710, 0.0697)",
+      "tex_line": "qmd",
+      "detail_full": "tangent trace of the Gram $\\frac{4}{3}$; hard-contrast share $\\frac{3}{20}$; directional covariance share at $f=0.025,0.05,0.10$: 0.07874, 0.1493, 0.2703; CR SD (mean only, full) at $n=10^2,10^3,10^4$: (0.710, 0.327), (0.224, 0.192), (0.0710, 0.0697)",
+      "script": "verification/sympy/check_V53_eev_bridge.py",
+      "qmd_lines": [
+        "02-3:511",
+        "R2-matched:141",
+        "R2-matched:656"
+      ]
+    },
+    {
+      "id": "V54a",
+      "claim": "Factor model $BB^\\top+\\Psi$: with diagonal $\\Psi$, $d$ factors are identifiable only if $(G-d)^2\\ge G+d$, i.e. $d\\le\\lfloor(2G+1-\\sqrt{8G+1})/2\\rfloor$ ($3$ for $G=6$); with $\\Psi=\\sigma^2I$, $d\\le G-1$",
+      "kind": "exact",
+      "status": "pass",
+      "detail": "$2(\\beta-p_{\\rm diag})=G^{2} - 2 G d - G + d^{2} - d$; brute force $G=1..80$ agrees; isotropic slack $\\frac{\\left(- G + d - 2\\right) \\left(- G + d + 1\\right)}{2}$, zero at $d=G-1$",
+      "tex_line": "qmd",
+      "detail_full": "$2(\\beta-p_{\\rm diag})=G^{2} - 2 G d - G + d^{2} - d$; brute force $G=1..80$ agrees; isotropic slack $\\frac{\\left(- G + d - 2\\right) \\left(- G + d + 1\\right)}{2}$, zero at $d=G-1$",
+      "script": "verification/sympy/check_V54_round3.py",
+      "qmd_lines": [
+        "03-2:754"
+      ]
+    },
+    {
+      "id": "V54b",
+      "claim": "The 14 Celeux--Govaert covariance models, counted from volume ($1$ or $K$), shape ($d-1$ each) and orientation ($d(d-1)/2$ each), have the free-parameter numbers of Table 1 of Celeux and Govaert (1995), $\\beta=d(d+1)/2$",
+      "kind": "exact",
+      "status": "pass",
+      "detail": "all 14 models agree",
+      "tex_line": "qmd",
+      "detail_full": "all 14 models agree",
+      "script": "verification/sympy/check_V54_round3.py",
+      "qmd_lines": [
+        "03-2:757",
+        "04-3:150"
+      ]
+    },
+    {
+      "id": "V54c",
+      "claim": "The scatter of $C$ draws in $\\mathbb R^G$ has rank $\\min(C-1,G)$ and the pooled scatter of $J$ types rank $\\min(\\sum_j(C_j-1),G)$: a covariance family needing one type's scatter inverse needs $C_j\\ge G+1$, a shared covariance $\\sum_j(C_j-1)\\ge G$",
+      "kind": "rational-sampling",
+      "status": "pass",
+      "detail": "C=3,G=6: 2; C=6,G=6: 5; C=7,G=6: 6; C=10,G=5: 5; C=4,G=8: 3; pooled 3x(C=3), G=7: rank 6; 3x(C=4): rank 7",
+      "tex_line": "qmd",
+      "detail_full": "C=3,G=6: 2; C=6,G=6: 5; C=7,G=6: 6; C=10,G=5: 5; C=4,G=8: 3; pooled 3x(C=3), G=7: rank 6; 3x(C=4): rank 7",
+      "script": "verification/sympy/check_V54_round3.py",
+      "qmd_lines": [
+        "03-2:757",
+        "04-3:151"
+      ]
+    },
+    {
+      "id": "V54d",
+      "claim": "Population law, equal covariances: $\\lVert\\boldsymbol p\\rVert^2=1/J+\\lVert\\boldsymbol p-\\boldsymbol p_0\\rVert^2$ is smallest at the barycentre; along $\\boldsymbol p_0+\\epsilon\\boldsymbol d$ the variance term of the expected log-likelihood has no $\\epsilon^2$ term and the $\\epsilon^4$ term $-G\\epsilon^4\\lVert\\boldsymbol d\\rVert^4/(4s_0^2)$, while away from $\\boldsymbol p_0$ it has the $\\epsilon^2$ term of the Fisher information; the single-cell variance $\\sum_jp_j\\kappa$ does not depend on $\\boldsymbol p$",
+      "kind": "series",
+      "status": "pass",
+      "detail": "at $p_0$: $- \\frac{G \\epsilon^{4} n_{d}^{2}}{4 s_{0}^{2}}$; away: $\\epsilon^2$ coefficient $- \\frac{G a^{2}}{s_{0}^{2}}$",
+      "tex_line": "qmd",
+      "detail_full": "at $p_0$: $- \\frac{G \\epsilon^{4} n_{d}^{2}}{4 s_{0}^{2}}$; away: $\\epsilon^2$ coefficient $- \\frac{G a^{2}}{s_{0}^{2}}$",
+      "script": "verification/sympy/check_V54_round3.py",
+      "qmd_lines": [
+        "R2-matched:519"
+      ]
+    },
+    {
+      "id": "V54e",
+      "claim": "A rank-one information term $c\\boldsymbol v\\boldsymbol v^\\top$ lowers $\\mathrm{tr}\\,\\mathbf I^{-1}$ by $c\\,\\boldsymbol v^\\top\\mathbf I^{-2}\\boldsymbol v/(1+c\\,\\boldsymbol v^\\top\\mathbf I^{-1}\\boldsymbol v)$: with a one-third trace share the Cram\\'er--Rao trace falls by $0.3\\%$ along a well-identified direction and by $97\\%$ along a poorly identified one",
+      "kind": "exact",
+      "status": "pass",
+      "detail": "$\\mathbf I=\\mathrm{diag}(100,1)$, $c=101/2$: trace share $\\frac{1}{3}$, drop 0.00332 (along $e_1$) and 0.971 (along $e_2$)",
+      "tex_line": "qmd",
+      "detail_full": "$\\mathbf I=\\mathrm{diag}(100,1)$, $c=101/2$: trace share $\\frac{1}{3}$, drop 0.00332 (along $e_1$) and 0.971 (along $e_2$)",
+      "script": "verification/sympy/check_V54_round3.py",
+      "qmd_lines": [
+        "R2-matched:568"
+      ]
+    },
+    {
+      "id": "V54f",
+      "claim": "Spiked covariance (spike $\\ell$ in units of the residual, $\\gamma=G/C_j$): the squared cosine between the sample and the true eigenvector, $c^2=(1-\\gamma/(\\ell-1)^2)/(1+\\gamma/(\\ell-1))$, is zero at the threshold $\\ell-1=\\sqrt\\gamma$, lies in $[0,1]$ above it and tends to one as $\\gamma\\to0$",
+      "kind": "exact",
+      "status": "pass",
+      "detail": "l=7,g=1/10: 0.981; l=4,g=1: 0.667; l=4,g=20: -0.159; l=7,g=20: 0.103 (non-positive below the threshold: no alignment)",
+      "tex_line": "not cited",
+      "detail_full": "l=7,g=1/10: 0.981; l=4,g=1: 0.667; l=4,g=20: -0.159; l=7,g=20: 0.103 (non-positive below the threshold: no alignment)",
+      "script": "verification/sympy/check_V54_round3.py"
+    },
+    {
+      "id": "V54g",
+      "claim": "Volume-only arm $\\boldsymbol\\Sigma_{W,j}=\\kappa(1+ta_j)\\mathbf I$, $\\boldsymbol a=\\mathbf A\\boldsymbol w$, $\\lVert\\boldsymbol w\\rVert=1$: $\\boldsymbol S_W(\\boldsymbol p_0)=\\kappa\\mathbf I$; the tangent covariance information is $(G/2)t^2\\boldsymbol w\\boldsymbol w^\\top$ (rank one); $t=\\sqrt{2fn_0M_1/((1-f)\\kappa G)}$ gives the share $f$ at $n_0$; the population law has four times this information, so $f_{\\rm pop}=4f/(1+3f)$",
+      "kind": "exact",
+      "status": "pass",
+      "detail": "$G$, $t$, $\\kappa$, $n_0$, $\\boldsymbol w$ symbolic; Helmert $\\mathbf A$",
+      "tex_line": "qmd",
+      "detail_full": "$G$, $t$, $\\kappa$, $n_0$, $\\boldsymbol w$ symbolic; Helmert $\\mathbf A$",
+      "script": "verification/sympy/check_V54_round3.py",
+      "qmd_lines": [
+        "R2-matched:222"
+      ]
+    },
+    {
+      "id": "V55a",
+      "claim": "One cell with label $j$ drawn with probability $p_j$ has covariance $\\sum_jp_j\\boldsymbol\\Sigma_j+\\sum_jp_j\\boldsymbol\\delta_j\\boldsymbol\\delta_j^\\top$, $\\boldsymbol\\delta_j=\\boldsymbol\\mu_{\\cdot j}-\\boldsymbol\\mu\\boldsymbol p$; $n$ such cells have $n$ times it, equal to $\\mathbb E\\sum_jm_j\\boldsymbol\\Sigma_j+\\boldsymbol\\mu\\operatorname{Cov}(\\boldsymbol m)\\boldsymbol\\mu^\\top$ with multinomial counts; its diagonal is RNA-Sieve's $\\sum_k\\alpha_k(s_{gk}+m_{gk}^2)-(M\\alpha)_g^2$",
+      "kind": "exact",
+      "status": "pass",
+      "detail": "$G=2$, $J=3$, symbolic means, covariances, $\\boldsymbol p$ and $n$",
+      "tex_line": "qmd",
+      "detail_full": "$G=2$, $J=3$, symbolic means, covariances, $\\boldsymbol p$ and $n$",
+      "script": "verification/sympy/check_V55_terminology.py",
+      "qmd_lines": [
+        "02-3:292",
+        "03-1:1501",
+        "05-1:717"
+      ]
+    },
+    {
+      "id": "V55b",
+      "claim": "Without the unit sum, $(t\\boldsymbol p,c/t,\\phi/t)$ leaves $(c\\tilde{\\boldsymbol\\mu}\\boldsymbol p,\\phi\\boldsymbol S_W(\\boldsymbol p))$ unchanged and $(t\\boldsymbol p,c/t,\\phi/t^2)$ leaves $(c\\boldsymbol\\mu\\boldsymbol p,\\phi\\boldsymbol S_B(\\boldsymbol p))$ unchanged; with equal means and $\\boldsymbol\\Sigma_{W,j}=\\kappa_j\\boldsymbol\\Sigma_0$, any two compositions give the same law after rescaling $\\phi$",
+      "kind": "exact",
+      "status": "pass",
+      "detail": "$G=J=2$, symbolic $t$, $c$, $\\phi$, means and covariances",
+      "tex_line": "qmd",
+      "detail_full": "$G=J=2$, symbolic $t$, $c$, $\\phi$, means and covariances",
+      "script": "verification/sympy/check_V55_terminology.py",
+      "qmd_lines": [
+        "01-1:1961",
+        "01-2:185",
+        "02-2:157",
+        "02-3:698"
+      ]
+    },
+    {
+      "id": "V55c",
+      "claim": "Scaled quadratic law $(c\\boldsymbol\\mu\\boldsymbol p,\\phi\\boldsymbol S_B(\\boldsymbol p))$: $I_{c\\phi}=0$, $I_{\\phi\\phi}=G/(2\\phi^2)$, $I_{cc}=\\boldsymbol m^\\top\\boldsymbol W\\boldsymbol m/\\phi$, $I_{p_jc}=c\\boldsymbol\\mu_{\\cdot j}^\\top\\boldsymbol W\\boldsymbol m/\\phi$, $I_{p_j\\phi}=p_j\\operatorname{tr}(\\boldsymbol W\\boldsymbol\\Sigma_{B,j})/\\phi$, $I_{p_jp_k}=(c^2/\\phi)\\boldsymbol\\mu_{\\cdot j}^\\top\\boldsymbol W\\boldsymbol\\mu_{\\cdot k}+2p_jp_k\\operatorname{tr}(\\boldsymbol W\\boldsymbol\\Sigma_{B,j}\\boldsymbol W\\boldsymbol\\Sigma_{B,k})$, $\\boldsymbol W=\\boldsymbol S_B^{-1}$; at $p_j=0$, $\\partial\\boldsymbol S_B/\\partial p_j=\\boldsymbol 0$ while $\\partial\\boldsymbol S_W/\\partial p_j=\\boldsymbol\\Sigma_{W,j}$",
+      "kind": "exact",
+      "status": "pass",
+      "detail": "$G=3$, $J=2$, rational $\\boldsymbol\\mu$ and $\\boldsymbol\\Sigma_{B,j}$, symbolic $p_1,p_2,c,\\phi$ (ambient coordinates)",
+      "tex_line": "qmd",
+      "detail_full": "$G=3$, $J=2$, rational $\\boldsymbol\\mu$ and $\\boldsymbol\\Sigma_{B,j}$, symbolic $p_1,p_2,c,\\phi$ (ambient coordinates)",
+      "script": "verification/sympy/check_V55_terminology.py",
+      "qmd_lines": [
+        "01-1:1975",
+        "02-3:673",
+        "02-3:698"
+      ]
+    },
+    {
+      "id": "V55d",
+      "claim": "Along $\\boldsymbol p=(u,1-u)$ the natural parameters $(\\boldsymbol V^{-1}\\boldsymbol m,-\\tfrac12\\boldsymbol V^{-1})$ of the linear and of the quadratic law trace a curve whose velocity and acceleration are linearly independent (Efron curvature $\\ne0$); with $\\boldsymbol V$ constant the acceleration vanishes (flat); the span is unchanged by a smooth reparametrisation $u=g(s)$",
+      "kind": "exact",
+      "status": "pass",
+      "detail": "$G=2$, $J=2$, rational moments, rank at $u=1/3$; reparametrisation $u=s^2/(1+s^2)$ at $s=1/2$",
+      "tex_line": "qmd",
+      "detail_full": "$G=2$, $J=2$, rational moments, rank at $u=1/3$; reparametrisation $u=s^2/(1+s^2)$ at $s=1/2$",
+      "script": "verification/sympy/check_V55_terminology.py",
+      "qmd_lines": [
+        "02-3:154"
+      ]
+    },
+    {
+      "id": "V55e",
+      "claim": "MEAD's estimating equation with identity link and a binary covariate gives $\\hat A=\\bar p_1-\\bar p_0$; its sandwich with the empirical plug-in of $\\boldsymbol D_i$ is $\\hat\\sigma_1^2/N_1+\\hat\\sigma_0^2/N_0$ with divisor $N_d$, $(N_d-1)/N_d$ times the Welch variance; with the softmax (alr) link, $\\boldsymbol A$ is the alr difference of the arm-mean compositions, zero iff $\\boldsymbol\\pi_1=\\boldsymbol\\pi_0$",
+      "kind": "exact",
+      "status": "pass",
+      "detail": "$N_0=N_1=3$, symbolic data; $K=3$ for the link",
+      "tex_line": "qmd",
+      "detail_full": "$N_0=N_1=3$, symbolic data; $K=3$ for the link",
+      "script": "verification/sympy/check_V55_terminology.py",
+      "qmd_lines": [
+        "02-2:967"
+      ]
+    },
+    {
+      "id": "V55f",
+      "claim": "With cross-type covariances $\\boldsymbol C_{jk}$, $\\operatorname{Cov}(\\sum_jp_j\\boldsymbol Z_j)=\\sum_jp_j^2\\boldsymbol\\Sigma_j+\\sum_{j\\ne k}p_jp_k\\boldsymbol C_{jk}$; with a random composition, $\\operatorname{Cov}(\\boldsymbol y)=\\mathbb E\\,\\boldsymbol S_B(\\boldsymbol p)+\\boldsymbol\\mu\\operatorname{Cov}(\\boldsymbol p)\\boldsymbol\\mu^\\top$",
+      "kind": "exact",
+      "status": "pass",
+      "detail": "$G=J=2$, symbolic blocks; two-point law of $\\boldsymbol p$ for the total covariance",
+      "tex_line": "qmd",
+      "detail_full": "$G=J=2$, symbolic blocks; two-point law of $\\boldsymbol p$ for the total covariance",
+      "script": "verification/sympy/check_V55_terminology.py",
+      "qmd_lines": [
+        "01-1:1997"
+      ]
+    },
+    {
+      "id": "V55g",
+      "claim": "For both laws the coefficient $-\\tfrac12\\boldsymbol V(\\boldsymbol p)^{-1}$ of $\\boldsymbol y\\boldsymbol y^\\top$ in the log-density varies with $\\boldsymbol p$, so the canonical statistic contains $\\boldsymbol y\\boldsymbol y^\\top$; an exponential dispersion model has a log-density linear in $\\boldsymbol y$ at fixed dispersion",
+      "kind": "exact",
+      "status": "pass",
+      "detail": "$G=2$, $J=2$, rational covariances, derivative at $u=1/3$",
+      "tex_line": "qmd",
+      "detail_full": "$G=2$, $J=2$, rational covariances, derivative at $u=1/3$",
+      "script": "verification/sympy/check_V55_terminology.py",
+      "qmd_lines": [
+        "01-2:1998",
+        "02-3:180"
+      ]
+    },
+    {
+      "id": "V55h",
+      "claim": "ReDeconv's gene-wise law $\\mathcal N(\\sum_tf_t\\tilde\\mu_{gt},\\,c\\sum_tf_t\\sigma^2_{gt})$ with free $(\\boldsymbol f,c)$ is the diagonal single-cell law $\\mathcal N(C(\\tilde{\\boldsymbol\\mu}\\boldsymbol p)_g,\\,\\phi\\sum_tp_t\\sigma^2_{gt})$ under the bijection $C=\\sum_tf_t$, $\\boldsymbol p=\\boldsymbol f/C$, $\\phi=cC$ (inverse $\\boldsymbol f=C\\boldsymbol p$, $c=\\phi/C$)",
+      "kind": "exact",
+      "status": "pass",
+      "detail": "$J=3$, symbolic moments",
+      "tex_line": "qmd",
+      "detail_full": "$J=3$, symbolic moments",
+      "script": "verification/sympy/check_V55_terminology.py",
+      "qmd_lines": [
+        "03-1:3026",
+        "05-1:1318"
+      ]
+    },
+    {
+      "id": "V55i",
+      "claim": "Multinomial counts: $\\operatorname{Var}(m_j/n)=p_j(1-p_j)/n$; Dirichlet-multinomial: $\\operatorname{Var}(m_j)=n\\bar p_j(1-\\bar p_j)(n+\\alpha_0)/(1+\\alpha_0)$, $\\bar p_j=\\alpha_j/\\alpha_0$",
+      "kind": "exact",
+      "status": "pass",
+      "detail": "binomial generating function; Beta moments as Beta-function ratios",
+      "tex_line": "qmd",
+      "detail_full": "binomial generating function; Beta moments as Beta-function ratios",
+      "script": "verification/sympy/check_V55_terminology.py",
+      "qmd_lines": [
+        "02-3:280"
+      ]
+    },
+    {
+      "id": "V55j",
+      "claim": "A tridiagonal precision $\\boldsymbol\\Omega$ (a chain Markov graph) for $G=5$ has an inverse $\\boldsymbol\\Sigma$ with all 25 entries non-zero: a sparse Markov graph is not a sparse dependency graph",
+      "kind": "exact",
+      "status": "pass",
+      "detail": "$\\Omega_{gg}=2$, $\\Omega_{g,g+1}=-1/2$; 13 non-zero entries in $\\boldsymbol\\Omega$",
+      "tex_line": "qmd",
+      "detail_full": "$\\Omega_{gg}=2$, $\\Omega_{g,g+1}=-1/2$; 13 non-zero entries in $\\boldsymbol\\Omega$",
+      "script": "verification/sympy/check_V55_terminology.py",
+      "qmd_lines": [
+        "03-1:1415"
+      ]
+    },
+    {
+      "id": "V56a",
+      "claim": "With sphere-scaled genes $\\mathbf H=\\boldsymbol\\Phi\\mathbf G$, projection $\\mathbf A=\\boldsymbol Y_e^\\top\\mathbf H\\boldsymbol\\Omega$ and spillover $\\mathbf S=\\mathbf H^\\top\\mathbf H\\boldsymbol\\Omega$ (unit diagonal), the compensated amounts $\\mathbf A\\mathbf S^{-1}$ are the weighted least-squares coefficients of $\\boldsymbol y$ on $\\mathbf G$ with gene weights $1/\\lVert\\mathbf G_{g\\cdot}\\rVert^2$",
+      "kind": "exact",
+      "status": "pass",
+      "detail": "$5$ genes, $3$ types, rational signature, symbolic bulk",
+      "tex_line": "qmd",
+      "detail_full": "$5$ genes, $3$ types, rational signature, symbolic bulk",
+      "script": "verification/sympy/check_V56_signature_geometry.py",
+      "qmd_lines": [
+        "03-1:350"
+      ]
+    },
+    {
+      "id": "V56b",
+      "claim": "The spillover $\\mathbf S=\\mathbf H^\\top\\mathbf H\\boldsymbol\\Omega$ is similar to the cosine matrix $\\boldsymbol\\Omega^{1/2}\\mathbf H^\\top\\mathbf H\\boldsymbol\\Omega^{1/2}$ of the cell-type vectors (same characteristic polynomial, unit diagonal), and equals $\\mathbf I$ for orthogonal cell-type vectors",
+      "kind": "exact",
+      "status": "pass",
+      "detail": "same signature as V56a; orthogonal $3\\times2$ example",
+      "tex_line": "qmd",
+      "detail_full": "same signature as V56a; orthogonal $3\\times2$ example",
+      "script": "verification/sympy/check_V56_signature_geometry.py",
+      "qmd_lines": [
+        "03-1:358"
       ]
     }
   ]

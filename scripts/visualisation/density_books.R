@@ -299,6 +299,10 @@ plot_gene_densities <- function(data, which) {
 # functions of p. fig05 holds the scales at the true ones of that bulk.
 .loglik_functions <- function(benchmark, id, figure, sample = 1L) {
   th <- benchmark$theta_true[[id]]
+  # fig07 mixes both laws: single-cell scenarios carry n_cells.
+  if (identical(figure, "fig07")) {
+    figure <- if (is.null(th$n_cells)) "fig03" else "fig05"
+  }
   p_true <- as.numeric(th$p)
   y <- benchmark$data[[id]]$bulk[, sample]
   nuisance <- benchmark$data[[id]]$nuisance
@@ -399,7 +403,8 @@ plot_gene_densities <- function(data, which) {
 .loglik_lattice <- function(benchmark, id, figure, n_grid) {
   th <- benchmark$theta_true[[id]]
   p_true <- as.numeric(th$p)
-  single_cell <- identical(figure, "fig06")
+  single_cell <- identical(figure, "fig06") ||
+    (identical(figure, "fig07") && !is.null(th$n_cells))
   estimates <- benchmark$optimisation[
     benchmark$optimisation$ID == id &
       benchmark$optimisation$algorithm == .newton_label(benchmark),
@@ -471,7 +476,7 @@ plot_gene_densities <- function(data, which) {
       balance$labels[1:2]
     },
     simplex = figure %in% c("fig02", "fig05"),
-    zoomed = identical(figure, "fig06"),
+    zoomed = figure %in% c("fig06", "fig07"),
     held = if (identical(figure, "fig06")) balance$labels[[3L]]
   )
 }
@@ -812,9 +817,15 @@ plot_loglik_rgl <- function(data) {
   keys <- switch(
     figure,
     fig03 = c("graph_ct1", "graph_ct2"),
-    fig06 = c("n_genes", "cell_size_label")
+    fig06 = c("n_genes", "cell_size_label"),
+    fig07 = "cov_family"
   )
   keep <- layout$proportions == "balanced"
+  if (identical(figure, "fig07")) {
+    # Per-cell covariances: one single-cell scenario per family and target.
+    sc <- layout$arm == "single_cell"
+    keep <- keep & sc & layout$n_cells == min(layout$n_cells[sc])
+  }
   if (identical(figure, "fig06")) {
     keep <- keep &
       layout$platform_scale == max(layout$platform_scale) &
@@ -1243,7 +1254,8 @@ plot_pairwise_distances <- function(data, figure) {
         refs$n_genes[[i]],
         refs$overlap_label[[i]],
         refs$cell_size_label[[i]]
-      )
+      ),
+      fig07 = sprintf("%s / %s", refs$cov_family[[i]], refs$overlap_label[[i]])
     )
     # Share of the total variance of the first ten components.
     list(

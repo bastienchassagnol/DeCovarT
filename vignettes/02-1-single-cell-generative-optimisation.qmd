@@ -79,9 +79,11 @@ this vignette uses their conclusions.
 The intervals for that fit, with the technical scales concentrated out,
 are derived in the
 [single-cell inference vignette](02-2-single-cell-inference.html).
-The final model for real data, written as a generalised linear model,
-is in the
+The final model for real data, and how far it is from a generalised
+linear model, is in the
 [population inference vignette](01-2-population-inference.html#sec-final-choice).
+The comparison with the population law is in
+[2.3](02-3-population-single-cell-bridge.html).
 The simplex charts of the population vignette apply unchanged to the
 proportion block of every formulation.
 [`deconvolute_single_cell()`](../reference/deconvolute_single_cell.html)
@@ -1937,7 +1939,11 @@ the quadratic programme of `DeconRNASeq`
 In the products $w_j=cp_j$ it is non-negative least squares, solved
 exactly by enumerating the active sets ($J\le12$). Dividing by
 $c^{(0)}=\mathbf{1}^{\top}\boldsymbol{w}$ restores the sum-to-one constraint,
-and $\boldsymbol{p}^{(0)}$ is floored away from zero. The equality
+and $\boldsymbol{p}^{(0)}$ is floored at $10^{-3}$ and renormalised: a
+start with an exact zero has an infinite ILR coordinate, where the chart
+is flat and Newton–Raphson stalls. With known scales the start is the
+`lsei` estimate of $\boldsymbol y/c$, floored the same way, which is also
+the default of the population solvers. The equality
 $\mathbf{1}^{\top}\boldsymbol{p}=1$ can be imposed with $c$ fixed only when $c$
 is known: with an unknown bulk scale, simplex least squares at $c=1$ is
 misspecified, and the free-scale form is the matching baseline.
@@ -1971,183 +1977,16 @@ the same estimate when the maximum is interior.
 
 {{< pagebreak >}}
 
-# Population and single-cell variance: the bridge {#sec-fisher-bridge}
+# Population and single-cell variance {#sec-bridge-pointer}
 
-The purified-profile (population) model and the single-cell model are
-two stochastic objects, not one model under two notations. This section
-compares them on the per-cell scale, $\tilde{\boldsymbol y}=\boldsymbol y/c$,
-with the composition fixed: $m_j=np_j$ cells of type $j$, no draw of the
-counts. It then gives the expected information of the composition under
-each law, the part of it carried by the covariance, and the estimators
-that separate that part from the mean.
+The single-cell law of this vignette and the purified-profile
+(population) law are two members of one model class with two
+generative mechanisms: fixed numbers of independent cells added, and
+random population profiles weighted by $p_j$. Their covariances, the
+anchor that equates them at one composition, the hierarchical limit,
+and the mean and covariance parts of their information are compared in
+[2.3](02-3-population-single-cell-bridge.html#sec-fisher-bridge).
 
-## Two laws, one anchor, one limit {#sec-bridge-laws}
-
-A population reference supplies one profile per type, mixed with
-weights $p_j$; a single-cell reference supplies $n$ independent cells,
-averaged. On the per-cell scale,
-
-$$
-\boldsymbol V_{\mathrm{pop}}(\boldsymbol p)=\boldsymbol S_B(\boldsymbol p)=\sum_jp_j^2\boldsymbol\Sigma_{B,j},
-\qquad
-\boldsymbol V_{\mathrm{sc}}(\boldsymbol p)=\frac1n\boldsymbol S_W(\boldsymbol p)=\frac1n\sum_jp_j\boldsymbol\Sigma_{W,j},
-$$ {#eq-bridge-laws}
-
-with derivatives
-$\partial\boldsymbol V_{\mathrm{pop}}/\partial p_j=2p_j\boldsymbol\Sigma_{B,j}$ and
-$\partial\boldsymbol V_{\mathrm{sc}}/\partial p_j=\boldsymbol\Sigma_{W,j}/n$. The
-first is quadratic in $\boldsymbol p$, the second linear: replacing $p_j^2$ by
-$p_j$ changes the stochastic object, so the two simulations need not
-agree.
-
-**Anchor.** The two covariances can be made equal at one declared
-composition $\boldsymbol p_0$ by
-$\boldsymbol\Sigma_{W,j}=np_{0j}\boldsymbol\Sigma_{B,j}$:
-$\boldsymbol V_{\mathrm{sc}}(\boldsymbol p_0)=\sum_jp_{0j}^2\boldsymbol\Sigma_{B,j}=\boldsymbol V_{\mathrm{pop}}(\boldsymbol p_0)$.
-Their derivatives at $\boldsymbol p_0$ are then
-$p_{0j}\boldsymbol\Sigma_{B,j}$ and $2p_{0j}\boldsymbol\Sigma_{B,j}$: the anchor
-matches the noise level, not the covariance information, which is four
-times larger under the population law at $\boldsymbol p_0$
-(<!-- chk: V52a -->ledger V52a). Matching the derivatives instead
-($\boldsymbol\Sigma_{W,j}=2np_{0j}\boldsymbol\Sigma_{B,j}$) doubles the covariance.
-No fixed $\boldsymbol\Sigma_{W,j}$ turns a linear function of $\boldsymbol p$ into a
-quadratic one on the whole simplex. The impossibility reflects what the two
-references measure, one profile per type against many cells per type;
-neither model is at fault.
-
-**Limit.** With $R\ge2$ biological replicates both layers are present
-(@eq-av-four-layer). On the per-cell scale, without the bulk residual,
-
-$$
-\boldsymbol V_{\mathrm{hier}}(\boldsymbol p;n)=\boldsymbol S_B(\boldsymbol p)+\frac1n\boldsymbol S_W(\boldsymbol p)
-\longrightarrow\boldsymbol V_{\mathrm{pop}}(\boldsymbol p)\qquad(n\to\infty)
-$$ {#eq-bridge-hier}
-
-at every composition, not only at an anchor
-(<!-- chk: V52b -->ledger V52b). The population model is the large-$n$ limit
-of the hierarchical one, and the single-cell model is its
-$\boldsymbol\Sigma_{B,j}=\boldsymbol 0$ case. The matched core experiment uses the
-anchor ([§2.3](R2-matched-core.html)); the hierarchical bridge is a
-perspective ([S9](S9-hierarchical-bridge-scenario.html)).
-
-::: {.content-hidden}
-```{.tikz}
-%%| filename: fig-variance-bridge
-\begin{tikzpicture}
-\node[keybox, text width=6.2cm] (hier) at (0,0) {\textbf{Hierarchical}, $R\ge2$ replicates\\[2pt] $\boldsymbol V=\boldsymbol S_B(\boldsymbol p)+\boldsymbol S_W(\boldsymbol p)/n$};
-\node[box, text width=5.2cm] (pop) at (-4.2,-2.9) {\textbf{Population} (purified profiles)\\[2pt] $\boldsymbol V_{\mathrm{pop}}=\sum_jp_j^{2}\boldsymbol\Sigma_{B,j}$\\[2pt] $\partial\boldsymbol V/\partial p_j=2p_j\boldsymbol\Sigma_{B,j}$};
-\node[box, text width=5.2cm] (sc) at (4.2,-2.9) {\textbf{Single cell} (one replicate)\\[2pt] $\boldsymbol V_{\mathrm{sc}}=\tfrac1n\sum_jp_j\boldsymbol\Sigma_{W,j}$\\[2pt] $\partial\boldsymbol V/\partial p_j=\boldsymbol\Sigma_{W,j}/n$};
-\node[dimbox, text width=7.4cm] (anchor) at (0,-5.6) {\textbf{Anchor} $\boldsymbol\Sigma_{W,j}=np_{0j}\boldsymbol\Sigma_{B,j}$: equal $\boldsymbol V$ at $\boldsymbol p_0$,\\ derivatives in the ratio $1:2$};
-\draw[edge] (hier) -- node[elabel, left=2pt] {$n\to\infty$} (pop);
-\draw[edge] (hier) -- node[elabel, right=2pt] {$\boldsymbol\Sigma_{B,j}=\boldsymbol 0$} (sc);
-\draw[dashededge] (pop.south) -- (anchor.north west);
-\draw[dashededge] (sc.south) -- (anchor.north east);
-\end{tikzpicture}
-```
-:::
-
-![Bridge between the population and single-cell covariances, per cell. Solid arrows: special cases of the hierarchical law (a limit in the number of cells $n$, and no between-replicate layer). Dashed arrows: the anchor that equates the two covariances at one composition $\boldsymbol p_0$ without equating their derivatives.](figures/tikz/fig-variance-bridge.svg){#fig-variance-bridge fig-alt="Diagram. A top box, the hierarchical law with covariance S_B of p plus S_W of p over n, leads by solid arrows to two boxes: the population law, sum of p_j squared Sigma_B j, with derivative 2 p_j Sigma_B j, reached as n tends to infinity; and the single-cell law, sum of p_j Sigma_W j over n, with derivative Sigma_W j over n, reached when Sigma_B is zero. Dashed arrows from both lead to a bottom box: the anchor Sigma_W j equals n p0 j Sigma_B j gives equal covariances at p0 with derivatives in the ratio one to two."}
-
-## Expected information under the two laws {#sec-bridge-fisher}
-
-For a Gaussian model $\boldsymbol y\sim\mathcal N\{\boldsymbol m(\boldsymbol\theta),\boldsymbol V(\boldsymbol\theta)\}$,
-the expected information splits into a mean part and a covariance part,
-
-$$
-I_{ab}=\boldsymbol m_a^{\top}\boldsymbol V^{-1}\boldsymbol m_b
-+\tfrac12\operatorname{tr}\bigl(\boldsymbol V^{-1}\boldsymbol V_a\boldsymbol V^{-1}\boldsymbol V_b\bigr).
-$$ {#eq-bridge-gaussian-fisher}
-
-Under the population law, with $\boldsymbol\Omega=\boldsymbol S_B(\boldsymbol p)^{-1}$,
-$I^{\mathrm{pop}}_{jk}=\tilde{\boldsymbol\mu}_{\cdot j}^{\top}\boldsymbol\Omega\tilde{\boldsymbol\mu}_{\cdot k}
-+2p_jp_k\operatorname{tr}(\boldsymbol\Omega\boldsymbol\Sigma_{B,j}\boldsymbol\Omega\boldsymbol\Sigma_{B,k})$
-([population inference](01-2-population-inference.html)). Under the
-single-cell law on the bulk scale,
-$\boldsymbol y\sim\mathcal N(c\tilde{\boldsymbol\mu}\boldsymbol p,\phi\boldsymbol S_W(\boldsymbol p))$, with
-the scales known,
-
-$$
-I^{\mathrm{sc}}_{jk}=\frac{c^2}{\phi}\,\tilde{\boldsymbol\mu}_{\cdot j}^{\top}\boldsymbol S_W^{-1}\tilde{\boldsymbol\mu}_{\cdot k}
-+\frac12\operatorname{tr}\bigl(\boldsymbol S_W^{-1}\boldsymbol\Sigma_{W,j}\boldsymbol S_W^{-1}\boldsymbol\Sigma_{W,k}\bigr),
-\qquad \frac{c^2}{\phi}=\frac{(an)^2}{a^2n}=n
-$$ {#eq-bridge-sc-fisher}
-
-(<!-- chk: V52c -->ledger V52c). Along a contrast $\boldsymbol d$
-($\mathbf 1^{\top}\boldsymbol d=0$),
-
-$$
-I_{\mathrm{mean}}(\boldsymbol d)=n\,(\tilde{\boldsymbol\mu}\boldsymbol d)^{\top}\boldsymbol S_W^{-1}(\tilde{\boldsymbol\mu}\boldsymbol d),
-\qquad
-I_{\mathrm{cov}}(\boldsymbol d)=\frac12\Bigl\lVert\boldsymbol S_W^{-1/2}\Bigl(\sum_jd_j\boldsymbol\Sigma_{W,j}\Bigr)\boldsymbol S_W^{-1/2}\Bigr\rVert_F^2 .
-$$ {#eq-bridge-directional}
-
-The mean part grows with the number of cells; the covariance part does
-not depend on it, so the ratio $I_{\mathrm{cov}}/I_{\mathrm{mean}}$ is
-$O(1/n)$. More cells make the means more precise; they do not strengthen
-the covariance-specific information. A bulk of thousands of cells is
-therefore mean-dominated unless the per-cell covariances are large
-compared with the gaps between the mean profiles
-([4.3](04-3-covariance-structures.html#sec-cs-fcov)). `fisher_split()` and
-`expected_fisher_single_cell()` return both parts under either law.
-
-**The variance scale is subtler than more noise.** If $\phi$ multiplies
-the whole covariance at a fixed $c$, $\boldsymbol V=\phi\boldsymbol S_W(\boldsymbol p)$,
-then $I_{\mathrm{mean}}\propto1/\phi$ while $\phi$ cancels from
-$I_{\mathrm{cov}}$. With a second layer, $\boldsymbol V=\phi\boldsymbol S_W(\boldsymbol p)+\boldsymbol D$
-or $c^2\boldsymbol S_B(\boldsymbol p)+\phi\boldsymbol S_W(\boldsymbol p)+\boldsymbol D$, the
-cancellation is lost: $\boldsymbol V^{-1}$ and $\partial\boldsymbol V/\partial p_j$ both
-change with $\phi$, and no monotone statement holds for the covariance
-part. A diagonal bulk residual $\boldsymbol D$ can be confounded with
-$\phi$ unless it is constrained.
-[TODO: a simulation arm with a non-zero diagonal residual $\boldsymbol D$; the matched core sets $\boldsymbol D=\boldsymbol 0$.]{.highlight}
-
-**Estimated scales.** When $c$ and $\phi$ are estimated with
-$\boldsymbol p$, the information left for the composition is the Schur
-complement $I_{\mathrm{eff}}=I_{pp}-I_{p\eta}I_{\eta\eta}^{-1}I_{\eta p}$, with
-the cross terms
-$I_{p_jc}=c\,\tilde{\boldsymbol\mu}_{\cdot j}^{\top}\boldsymbol S_W^{-1}\tilde{\boldsymbol\mu}\boldsymbol p/\phi$
-and $I_{p_j\phi}=\operatorname{tr}(\boldsymbol S_W^{-1}\boldsymbol\Sigma_{W,j})/(2\phi)$
-([inference](02-2-single-cell-inference.html#sec-sc-information)). The
-efficient information does not depend on the capture ratio
-(<!-- chk: V52d -->ledger V52d); `expected_fisher_single_cell(nuisance = "free")`
-returns it. Simulations that compare the two laws use known plug-in
-scales first, so that this loss does not hide the comparison, and report
-the efficient information beside.
-
-## Information, overlap, and nested estimators {#sec-bridge-baselines}
-
-The average overlap of the cell-type laws predicts how hard a scenario is
-for every method; it does not say why a covariance-aware fit should beat
-a mean-only one. Two scenarios with the same overlap can differ in how
-$\boldsymbol V(\boldsymbol p)$ changes along the simplex, which is what
-$I_{\mathrm{cov}}$ measures. The simulations therefore design the share
-$f_{\mathrm{cov}}=\operatorname{tr}\mathbf I_T^{\mathrm{cov}}/\operatorname{tr}\mathbf I_T$
-and record the overlap as a secondary descriptor
-([4.3](04-3-covariance-structures.html#sec-cs-fcov)).
-
-A dense-covariance fit gains over a mean-only fit for two reasons: it
-whitens correlated genes, and it reads $\partial\boldsymbol V/\partial p_j$.
-Five nested estimators on the same bulk separate the two.
-
-| Estimator | Off-diagonal whitening | $\boldsymbol V$ depends on $\boldsymbol p$ | Function |
-|---|:-:|:-:|---|
-| Constrained least squares (`lsei`), NNLS | no | no | `deconvolute_ratios_deconrnaseq()`, `deconvolute_ratios_nnls()` |
-| Diagonal frozen weights (WLS) | no | no | `deconvolute_ratios_wls()` |
-| Dense frozen covariance (GLS) | yes | no | `deconvolute_ratios_gls()` |
-| Diagonal likelihood | no | yes | DeCovarT solvers with $\operatorname{diag}\boldsymbol\Sigma_{W,j}$ |
-| Dense likelihood (DeCovarT) | yes | yes | `deconvolute_single_cell()`, `deconvolute_ratios_Newton_Raphson()` |
-
-: Nested estimators of the composition. {#tbl-bridge-nested}
-
-The frozen covariance of WLS and GLS is $\boldsymbol V(\boldsymbol p^\ast)$ at a fixed
-composition: the barycentre, a practical choice, or the true composition,
-an oracle used to decompose the gain and not an estimator. The gap from
-GLS to the dense likelihood, at the same frozen covariance, is the part
-of the gain carried by the covariance derivative. The expected
-information gives local identifiability, not a finite-sample ranking:
-with one bulk of twenty genes the likelihood can still be flat,
-multimodal or pushed to a face of the simplex, and the simulations
-report what happens.
 
 {{< pagebreak >}}
 

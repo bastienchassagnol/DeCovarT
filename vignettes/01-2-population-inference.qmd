@@ -1,6 +1,6 @@
 ---
-title: "1.2 Population-level DeCovarT inference: MLE properties, confidence intervals and a GLM formulation"
-description: "Sampling properties, intervals, and a GLM form of the population fit."
+title: "1.2 Population-level DeCovarT inference: MLE properties, confidence intervals and the relation to GLMs"
+description: "Sampling properties, intervals, and how far the fit is from a generalised linear model."
 author: "Bastien Chassagnol"
 date: last-modified
 date-format: "D MMM YYYY"
@@ -103,8 +103,8 @@ This vignette asks three questions.
    boundary and the bootstraps.
 3. **Which model should be fitted to real data?** @sec-glm argues for
    modelling the conditional mean through a link rather than
-   transforming the data, writes DeCovarT as a multivariate
-   quasi-likelihood model, and ends with the recommended model for a
+   transforming the data, says why DeCovarT is not a generalised linear
+   model and what its quasi-likelihood reading keeps, and ends with the recommended model for a
    single UMI reference and few bulk samples (@sec-final-choice).
 
 Two facts frame everything below: the realised log-likelihood is **not**
@@ -178,6 +178,17 @@ and covariance. The mean-based condition number $\kappa(\boldsymbol{\mu})$
 is therefore a misleading diagnostic in the covariance-only regime
 DeCovarT targets (see the
 [feature-selection vignette](03-1-feature-selection.html#sec-weighted-kappa)).
+**With free scales.** Adding a mean scale $c$ and a covariance scale
+$\phi$ to the population law, $(c\boldsymbol\mu\boldsymbol p,\phi\boldsymbol\Sigma(\boldsymbol p))$,
+makes the triples $(t\boldsymbol p,c/t,\phi/t^2)$ one law
+(<!-- chk: V55b -->ledger V55b): the unit sum then identifies the scale
+of $\boldsymbol p$, a statistical role as well as a biological one. The
+single-cell law has the same ray with $\phi/t$, and its covariance is
+valid only for non-negative compositions
+([single-cell identifiability](02-2-single-cell-inference.html#sec-sc-identifiability)).
+The scaled population law is a proposal
+([population appendix](01-1-population-generative-optimisation.html#sec-pop-improve)).
+
 Near-collinear *means* are still reported as a warning by
 [`fit_population()`](../reference/fit_population.html); that warning does not
 by itself imply that $\boldsymbol{p}$ is unidentifiable. Numerical
@@ -771,7 +782,10 @@ DeCovarT.
    $n_i\mathbf{J}_{\boldsymbol{\psi}}^{\top}\tilde{\boldsymbol{\mu}}^{\top}\boldsymbol{S}_W^{-1}\tilde{\boldsymbol{\mu}}\mathbf{J}_{\boldsymbol{\psi}}$,
    and the quasi-score of @sec-decovart-glm becomes efficient in this
    limit. The proof still has to be written.
-   [TODO (reply to Elias, 2026-11-20): write the small-dispersion proof for the single-cell mixture (covariance linear in $\boldsymbol p$, profiled $c$ and $\phi$, estimated reference), and state its identifiability condition: with $\phi$ free, equal means and proportional $\boldsymbol\Sigma_{W,j}$ suffice to break it. Ledger V47a–b gives $I^{\mathrm{cov}}/I^{\mathrm{mean}}=O(1/n_i)$.]{.highlight}
+   The identifiability condition, including its failure with free $\phi$,
+equal means and proportional $\boldsymbol\Sigma_{W,j}$, is in the
+[single-cell inference vignette](02-2-single-cell-inference.html#sec-sc-identifiability).
+[TODO (reply to Elias, 2026-11-20): write the small-dispersion proof for the single-cell law (covariance linear in $\boldsymbol p$, profiled $c$ and $\phi$, estimated reference). Ledger V47a–b gives $I^{\mathrm{cov}}/I^{\mathrm{mean}}=O(1/n_i)$.]{.highlight}
 2. **Every type must grow.** The Gaussian law of the bulk is itself a
    central-limit approximation over the cells of each type, so the limit
    needs every count $m_{ji}=n_ip_{ji}$ to grow, not only $n_i$. A rare
@@ -790,6 +804,10 @@ DeCovarT.
    $\sum_jp_j^{2}\boldsymbol{\Sigma}_j$ of @eq-loglik does not scale with a
    number of cells, so only the replicate limit of @prp-regularity is
    available for it.
+
+The four limits met in these vignettes (cells, bulk samples, reference
+cells, genes) and what each justifies are tabulated in the
+[single-cell inference vignette](02-2-single-cell-inference.html#tbl-sc-regimes).
 
 ## Local geometry of the log-likelihood {#sec-geometry}
 
@@ -1882,7 +1900,7 @@ second, equally good or better mode elsewhere on the simplex.
 
 {{< pagebreak >}}
 
-# A generalised linear model view of DeCovarT {#sec-glm}
+# DeCovarT and generalised linear models: what carries over {#sec-glm}
 
 ## Transforming the response versus modelling its mean {#sec-transform-vs-link}
 
@@ -1963,9 +1981,36 @@ comes with inference.
 
 ## DeCovarT as a multivariate quasi-likelihood model {#sec-decovart-glm}
 
+::: {#nte-not-a-glm .callout-note}
+## Not a generalised linear model
+
+A generalised linear model draws the response from an exponential
+dispersion family and links its mean to a linear predictor
+[@agrestiFoundationsLinearGeneralized2015, ch. 4]. The Gaussian
+DeCovarT fit is not one, for either law.
+
+- **Not an exponential dispersion model.** At fixed dispersion such a
+  model has a log-density linear in the response
+  [@jorgensenExponentialDispersionModels1987, Eq. 1.1, p. 127]. In
+  DeCovarT the coefficient $-\tfrac12\boldsymbol V(\boldsymbol p)^{-1}$ of
+  $\boldsymbol y\boldsymbol y^{\top}$ moves with $\boldsymbol p$
+  (<!-- chk: V55g -->ledger V55g).
+- **A curved Gaussian family.** Both natural parameters,
+  $\boldsymbol V^{-1}\boldsymbol m$ and $-\tfrac12\boldsymbol V^{-1}$, are
+  functions of $\boldsymbol p$, so the model is, generically, a curved
+  subfamily of the multivariate normal exponential family
+  [@efronDefiningCurvatureStatistical1975], in any chart
+  ([2.3](02-3-population-single-cell-bridge.html#sec-bridge-curved)).
+- **What is correct.** The mean has an inverse link on the parameter,
+  and the moment-based quasi-score below is a multivariate
+  quasi-likelihood with a matrix-valued variance function. "Quasi-likelihood"
+  describes that estimating equation, not the Gaussian maximum-likelihood
+  fit, which also uses the determinant and the covariance derivative.
+:::
+
 Write the single-cell-tailored DeCovarT
 ([single-cell generative vignette](02-1-single-cell-generative-optimisation.html#sec-strategies))
-in GLM terms, for one bulk sample with mean scale $c=a n$, covariance
+with the parts of a GLM (mean, link, variance function), for one bulk sample with mean scale $c=a n$, covariance
 scale $\phi=a^{2}n$ and raw per-cell means $\tilde{\boldsymbol{\mu}}$:
 
 $$
@@ -1989,8 +2034,10 @@ $\operatorname{diag}(\tilde{\boldsymbol{\mu}}\boldsymbol{p})$.
 <!-- chk: V16a, V16b -->
 The final model of @sec-final-choice keeps
 only the first term, $\boldsymbol{\Sigma}_{y}(\boldsymbol{\rho})=\phi\boldsymbol{S}_W(\boldsymbol{\psi}(\boldsymbol{\rho}))$:
-a known variance function times a dispersion, as in a quasi-likelihood
-GLM. With a raw $\boldsymbol{S}_W$ this term contains the bulk Poisson
+a known matrix-valued variance function times a dispersion. The form
+resembles a quasi-likelihood GLM, but the variance function is a
+$G\times G$ matrix driven by the same $\boldsymbol p$ as the mean, not a
+scalar function of each mean (@nte-not-a-glm). With a raw $\boldsymbol{S}_W$ this term contains the bulk Poisson
 diagonal exactly when $a=\phi/c=1$.
 <!-- chk: V13b -->
 
@@ -2012,20 +2059,15 @@ Two estimators share @eq-decovart-glm.
   with $\boldsymbol{L}$ the Cholesky factor of $\boldsymbol{S}_W(\hat{\boldsymbol{p}})$ and
   $J$ free mean parameters ($J-1$ ILR coordinates and $c$).
 
-**Across samples.** With several bulk samples and covariates
-$\boldsymbol{f}_i$, `MEAD` models the composition itself as a GLM,
-$\mathbb{E}(\boldsymbol{p}_{\cdot i})=h(\boldsymbol{b}_0+\boldsymbol{A}_0^{\top}\boldsymbol{f}_i)$
-with $h$ the identity or the softmax, fitted by the estimating equation
-$\frac1N\sum_i\{\hat{\boldsymbol{p}}_{1:(J-1),i}-h(\boldsymbol{b}+\boldsymbol{A}^{\top}\boldsymbol{f}_i)_{1:(J-1)}\}\tilde{\boldsymbol{f}}_i^{\top}=\boldsymbol{0}$
-with $\tilde{\boldsymbol{f}}_i=(1,\boldsymbol{f}_i)$ and a sandwich variance
-[@xieStatisticalInferenceCell2026]. Plugging in estimated proportions
-is valid when $N=o(G)$; when the number of samples approaches the
-number of genes, estimation errors accumulate, and the reported
-coverage of group differences falls from 0.93 with 86 samples to 0.81
-with 1000. The transformation trap reappears at this level: regressing
-the ILR coordinates $\hat{\boldsymbol{\rho}}_i$ linearly on $\boldsymbol{f}_i$
-targets $\mathbb{E}(\operatorname{ilr}\boldsymbol{p})$, not
-$\operatorname{ilr}\mathbb{E}(\boldsymbol{p})$.
+**Across samples.** With several bulk samples, `MEAD` models the
+composition itself as a regression on covariates; its relation to the
+two-arm design of the gastruloid application, and what a two-level
+logistic-normal model adds, are in the
+[single-cell inference vignette](02-2-single-cell-inference.html#sec-sc-groups-mead).
+Regressing the ILR coordinates $\hat{\boldsymbol{\rho}}_i$ linearly on
+covariates targets $\mathbb{E}(\operatorname{ilr}\boldsymbol{p})$, not
+$\operatorname{ilr}\mathbb{E}(\boldsymbol{p})$
+([two estimands](02-2-single-cell-inference.html#sec-sc-groups-estimands)).
 
 ## The final choice for real data {#sec-final-choice}
 
@@ -2274,7 +2316,7 @@ derives that menu, with its REML calibration for few genes.
 
 {{< pagebreak >}}
 
-# Outlook: beyond first-order asymptotics {#sec-beyond-asymptotics}
+# Outlook: beyond first-order asymptotics {#sec-beyond-asymptotics .appendix .unnumbered}
 
 ::: {#nte-perspectives .callout-tip}
 ## Uncertainty quantification beyond Wald
@@ -2292,6 +2334,70 @@ implementation cost.
   is not an exact frequentist interval, and the prior must be
   defensible scientifically.
 :::
+
+## Propagating the uncertainty of the reference {#sec-propagate-reference}
+
+Every interval of this vignette conditions on the reference moments,
+including the regularised covariances and their shrinkage level
+$\lambda$. Three ideas are often merged and should be kept apart.
+*Regularisation* changes the estimator of $\boldsymbol\Sigma_j$, trading
+bias for variance and conditioning. *Plug-in inference* conditions the
+bulk likelihood on the realised $(\hat{\boldsymbol\mu},\hat{\boldsymbol\Sigma}_j,\hat\lambda)$.
+*Propagation* accounts for the fact that these came from a finite
+reference. Regularisation does not propagate anything. Directions, as
+perspectives, with the routes laid out in @fig-uncertainty-routes:
+
+- **What the plug-in drops.** By the law of total covariance over the
+  reference $\mathcal R$,
+  $\operatorname{Cov}(\boldsymbol y)=\mathbb E_{\mathcal R}\{\operatorname{Cov}(\boldsymbol y\mid\mathcal R)\}+\operatorname{Cov}_{\mathcal R}\{\mathbb E(\boldsymbol y\mid\mathcal R)\}$.
+  A plug-in keeps the first term at the fitted reference and drops the
+  second. For noisy means the second is
+  $\sum_jp_j^2\operatorname{Cov}(\hat{\boldsymbol\mu}_{\cdot j})$, quadratic in
+  $\boldsymbol p$ like the population law
+  ([feature selection](03-1-feature-selection.html#eq-fs-var-d)).
+- **Integrating an uncertain covariance** gives a Gaussian scale
+  mixture, not a Gaussian. A multivariate $t$ predictive law appears
+  only in conjugate constructions (normal–inverse-Wishart), not for an
+  arbitrary shrinkage estimator.
+- **A Wishart reference likelihood** is exact only for the sample
+  covariance of independent Gaussian cells; for UMI counts and for a
+  shrunk covariance it is an approximation to state.
+- **A joint errors-in-variables model** treats $\hat{\boldsymbol\mu}$ and
+  $\hat{\boldsymbol\Sigma}_j$ as noisy observations of the truth, as
+  `RNA-Sieve` does for the means
+  ([review](05-1-review-distribution-aware.html#sec-eiv)); extending it
+  to $\boldsymbol\Sigma_j$ is open.
+- **The shrinkage level.** A $\lambda$ chosen on the bulk under study
+  gives intervals conditional on that choice; choosing it on the
+  reference alone avoids the circularity. A composition-dependent
+  $\lambda(\boldsymbol p)$ would add
+  $\partial\hat{\boldsymbol\Sigma}_j/\partial\lambda\cdot\partial\lambda/\partial\boldsymbol p$
+  to every derivative of the likelihood.
+- **The two-step variance** (Murphy and Topel) and the reference
+  bootstrap are the frequentist routes already written for the
+  single-cell law
+  ([estimated reference](02-2-single-cell-inference.html#sec-sc-estimated-reference));
+  `reference_bootstrap_population()` is the implemented one here
+  (@sec-reference-bootstrap).
+
+::: {.content-hidden}
+```{.tikz}
+%%| filename: fig-uncertainty-routes
+\begin{tikzpicture}
+\node[keybox, text width=7.6cm] (root) at (0,0) {\textbf{Reference moments} $(\hat{\boldsymbol\mu},\ \hat{\boldsymbol\Sigma}_j,\ \hat\lambda)$\\ from $C_j$ cells or $R$ donors};
+\node[dimbox, text width=4.6cm] (plug) at (0,-2.4) {\textbf{Condition on them} (plug-in)\\ current default; drops $\operatorname{Cov}_{\mathcal R}\mathbb E(\boldsymbol y\mid\mathcal R)$};
+\node[box, text width=6.4cm] (freq) at (-4.3,-5.0) {\textbf{Frequentist, asymptotic}};
+\node[box, text width=6.4cm] (bayes) at (4.3,-5.0) {\textbf{Bayesian}};
+\node[note, text width=6.4cm, anchor=north] (fl) at (-4.3,-5.6) {$\bullet$ two-step sandwich (Murphy--Topel): needs the variance of the reference moments, gives a first-order variance\\ $\bullet$ reference or donor bootstrap (implemented): needs resampling units, gives percentile intervals\\ $\bullet$ joint errors-in-variables likelihood (RNA-Sieve, means only)\\ $\bullet$ bias-corrected estimating equation (MEAD)\\ $\bullet$ $\lambda$ chosen on the reference alone};
+\node[note, text width=6.4cm, anchor=north] (bl) at (4.3,-5.6) {$\bullet$ normal--inverse-Wishart, conjugate: multivariate-$t$ predictive\\ $\bullet$ hierarchical Wishart reference likelihood with a prior on $\boldsymbol\Sigma_j$: Gaussian scale-mixture predictive\\ $\bullet$ prior on $\lambda$: shrinkage level integrated out\\ $\bullet$ logistic-normal or Dirichlet prior on $\boldsymbol p$: proper posterior on a face};
+\draw[dashededge] (root) -- (plug);
+\draw[edge] (root.south west) -- (freq.north);
+\draw[edge] (root.south east) -- (bayes.north);
+\end{tikzpicture}
+```
+:::
+
+![Routes from conditioning on the reference to propagating its uncertainty. The dashed arrow is the current default, a plug-in that keeps only the conditional covariance. Solid arrows lead to the two families of propagation; under each, the routes with what they need and what they return. None of these routes is implemented for the covariance except the reference bootstrap.](figures/tikz/fig-uncertainty-routes.svg){#fig-uncertainty-routes fig-alt="Diagram. A top box, reference moments mu hat, Sigma hat and lambda hat from C_j cells or R donors. A dashed arrow leads down to a box: condition on them, the plug-in, current default, which drops the covariance over the reference of the conditional mean. Two solid arrows lead to two boxes. Frequentist, asymptotic: two-step sandwich of Murphy and Topel; reference or donor bootstrap, implemented; joint errors-in-variables likelihood as in RNA-Sieve for means; bias-corrected estimating equation as in MEAD; lambda chosen on the reference alone. Bayesian: normal inverse-Wishart conjugate model with a multivariate t predictive; hierarchical Wishart reference likelihood with a prior on Sigma_j giving a Gaussian scale-mixture predictive; prior on lambda; logistic-normal or Dirichlet prior on p giving a proper posterior on a face."}
 
 
 {{< pagebreak >}}

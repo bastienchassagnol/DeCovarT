@@ -2,7 +2,7 @@
 # laws: the population law V(p) = sum_j p_j^2 Sigma_j and the single-cell
 # law V(p) = S_W(p) / n = sum_j p_j Sigma_W,j / n (per-cell bulk y / c at
 # plug-in scales). Both split into a mean (Mahalanobis) part and a
-# covariance part; vignettes 02-1 (#sec-fisher-bridge) and 04-3.
+# covariance part; vignettes 02-3 (#sec-fisher-bridge) and 04-3.
 
 #' Mean and covariance blocks of the single-cell expected information
 #'

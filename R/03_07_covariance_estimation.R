@@ -136,7 +136,7 @@
 #' \deqn{\ell = \frac{1}{|\mathcal T|}\sum_{c\in\mathcal T}
 #' \log\phi_G(x_c;\mu,\Sigma).}
 #' Its expectation is maximised at the true mean and covariance whatever
-#' the law of the cells (Stein's loss), so it is a legitimate loss for
+#' the law of the cells, so it is a legitimate loss for
 #' choosing a covariance estimate even for non-Gaussian cells. It is the
 #' selector used by [estimate_covariance_shrinkage()].
 #'
@@ -405,6 +405,20 @@ estimate_covariance_factor <- function(
     stop("`n_factors` must be an integer in [1, ncol(`x`) - 1].",
       call. = FALSE)
   }
+  if (structure != "fixed_loadings") {
+    q_max <- max_latent_dimension(
+      g,
+      residual = if (structure == "isotropic") "isotropic" else "diagonal",
+      n_cells = n
+    )
+    if (q > q_max) {
+      stop(sprintf(paste0(
+        "`n_factors` = %d exceeds the largest identifiable dimension %d ",
+        "(G = %d genes, %s residual, %d cells: see max_latent_dimension())."
+      ), q, q_max, g, if (structure == "isotropic") "isotropic" else "diagonal", n),
+      call. = FALSE)
+    }
+  }
   max_iter <- as.integer(max_iter)
   if (is.na(max_iter) || max_iter < 1L || !is.numeric(tol) || tol <= 0) {
     stop("`max_iter` must be >= 1 and `tol` must be positive.", call. = FALSE)
@@ -506,10 +520,6 @@ estimate_covariance_factor <- function(
 #' \describe{
 #'   \item{`frobenius`}{relative error
 #'     \eqn{\lVert\hat\Sigma-\Sigma\rVert_F/\lVert\Sigma\rVert_F};}
-#'   \item{`stein`}{Stein's loss
-#'     \eqn{\mathrm{tr}(\Sigma^{-1}\hat\Sigma)-
-#'     \log\det(\Sigma^{-1}\hat\Sigma)-G}, zero if and only if
-#'     \eqn{\hat\Sigma=\Sigma};}
 #'   \item{`logdet`}{\eqn{\log\det\hat\Sigma-\log\det\Sigma};}
 #'   \item{`condition`}{condition number of \eqn{\hat\Sigma};}
 #'   \item{`principal_angle`}{only when `n_factors` is given: largest
@@ -517,8 +527,10 @@ estimate_covariance_factor <- function(
 #'     eigenvectors of \eqn{\hat\Sigma} and of \eqn{\Sigma}
 #'     ([principal_angles()]).}
 #' }
-#' `stein` and `logdet` are `NA` when either matrix is not positive
-#' definite.
+#' `logdet` is `NA` when either matrix is not positive definite. No loss
+#' that needs \eqn{\hat\Sigma^{-1}} or \eqn{\Sigma^{-1}\hat\Sigma} (such as
+#' Stein's loss) is returned: estimates from fewer cells than genes are
+#' singular, and the relative Frobenius error stays defined for them.
 #'
 #' @param sigma_hat Estimated covariance (\eqn{G\times G}).
 #' @param sigma_true True covariance (\eqn{G\times G}, positive definite).
@@ -554,17 +566,13 @@ covariance_error <- function(sigma_hat, sigma_true, n_factors = NULL) {
   eg_hat <- eigen(sigma_hat, symmetric = TRUE)
   eg_true <- eigen(sigma_true, symmetric = TRUE)
   spd <- min(eg_hat$values) > 0 && min(eg_true$values) > 0
-  stein <- logdet <- NA_real_
-  if (spd) {
-    logdet <- sum(log(eg_hat$values)) - sum(log(eg_true$values))
-    chol_true <- chol(sigma_true)
-    half <- backsolve(chol_true, sigma_hat, transpose = TRUE)
-    m <- backsolve(chol_true, t(half), transpose = TRUE)
-    stein <- sum(diag(m)) - logdet - g
+  logdet <- if (spd) {
+    sum(log(eg_hat$values)) - sum(log(eg_true$values))
+  } else {
+    NA_real_
   }
   out <- c(
     frobenius = sqrt(sum((sigma_hat - sigma_true)^2) / sum(sigma_true^2)),
-    stein = stein,
     logdet = logdet,
     condition = if (min(eg_hat$values) > 0) {
       max(eg_hat$values) / min(eg_hat$values)
@@ -579,6 +587,301 @@ covariance_error <- function(sigma_hat, sigma_true, n_factors = NULL) {
       eg_true$vectors[, idx, drop = FALSE],
       degrees = TRUE
     ))
+  }
+  out
+}
+
+# ==========================================================================
+# Identifiability bounds ----
+# ==========================================================================
+
+#' Largest identifiable number of latent factors
+#'
+#' @description
+#' A factor model \eqn{\Sigma=BB^\top+\Psi} with \eqn{d} factors has, after
+#' removing the \eqn{d(d-1)/2} rotations of \eqn{B}, \eqn{Gd-d(d-1)/2}
+#' loading parameters plus \eqn{G} uniquenesses (diagonal \eqn{\Psi}) or one
+#' (isotropic \eqn{\Psi=\sigma^2I}). It cannot have more free parameters
+#' than an unrestricted covariance, \eqn{G(G+1)/2}:
+#' \describe{
+#'   \item{`"diagonal"`}{\eqn{(G-d)^2\ge G+d}, the Ledermann bound,
+#'     \eqn{d\le\lfloor(2G+1-\sqrt{8G+1})/2\rfloor} (3 for \eqn{G=6});}
+#'   \item{`"isotropic"`}{\eqn{d\le G-1} (probabilistic PCA).}
+#' }
+#' With `n_cells` given, the rank of the sample scatter adds
+#' \eqn{d\le n-1}: directions beyond it are not seen in the data.
+#'
+#' @param n_genes Number of genes \eqn{G}.
+#' @param residual `"diagonal"` or `"isotropic"`.
+#' @param n_cells Optional number of cells \eqn{n}.
+#' @return The largest admissible \eqn{d} (an integer, possibly 0).
+#' @examples
+#' max_latent_dimension(6)
+#' max_latent_dimension(20, "isotropic", n_cells = 10)
+#' @export
+#' @seealso [estimate_covariance_factor()], [generate_factor_covariances()]
+max_latent_dimension <- function(
+  n_genes,
+  residual = c("diagonal", "isotropic"),
+  n_cells = NULL
+) {
+  residual <- match.arg(residual)
+  g <- as.integer(n_genes)
+  if (length(g) != 1L || is.na(g) || g < 1L) {
+    stop("`n_genes` must be a positive integer.", call. = FALSE)
+  }
+  d <- if (residual == "diagonal") {
+    floor((2 * g + 1 - sqrt(8 * g + 1)) / 2 + 1e-12)
+  } else {
+    g - 1L
+  }
+  if (!is.null(n_cells)) {
+    d <- min(d, as.integer(n_cells) - 1L)
+  }
+  as.integer(max(d, 0L))
+}
+
+.mclust_families <- c(
+  "EII", "VII", "EEI", "VEI", "EVI", "VVI",
+  "EEE", "VEE", "EVE", "VVE", "EEV", "VEV", "EVV", "VVV"
+)
+
+#' Free parameters and minimum cells of a Celeux-Govaert family
+#'
+#' @description
+#' For the parsimonious families \eqn{\Sigma_j=\lambda_jD_jA_jD_j^\top}
+#' of Celeux and Govaert (1995) fitted with **known** cell-type labels (the
+#' classification approach, EDDA), returns the number of free covariance
+#' parameters (Table 1 of the paper, \eqn{\beta=G(G+1)/2}, \eqn{K=J}) and
+#' the condition under which the maximum-likelihood estimate exists:
+#' \describe{
+#'   \item{`"pooled"`}{EEE: one covariance, estimated from the pooled
+#'     scatter, \eqn{\sum_j(C_j-1)\ge G};}
+#'   \item{`"per_type"`}{VEE, EVE, VVE, EEV, VEV, EVV, VVV: the M-step of
+#'     `mclust` works with each type's scatter matrix and fails
+#'     ("cannot compute M-step") when one is singular, so
+#'     \eqn{C_j\ge G+1}. For VEE the likelihood itself only needs the
+#'     pooled rank; the condition is that of the `mclust` algorithm;}
+#'   \item{`"diagonal"`}{spherical and diagonal families: \eqn{C_j\ge2}.}
+#' }
+#' Mixing proportions are not covariance parameters and are not counted.
+#'
+#' @param family A `mclust` model name (`"EII"`, ..., `"VVV"`).
+#' @param n_genes,n_celltypes \eqn{G} and \eqn{J}.
+#' @param n_cells Optional cells per type (length 1 or \eqn{J}); when
+#'   given, `feasible` says whether the condition holds.
+#' @return A list with `parameters`, `condition`, `min_cells` (per type,
+#'   for a balanced panel) and `feasible` (`NA` without `n_cells`).
+#' @references Celeux G, Govaert G (1995). Gaussian parsimonious
+#'   clustering models. *Pattern Recognition* 28, 781-793.
+#' @examples
+#' family_minimum_cells("EEV", n_genes = 20, n_celltypes = 3)
+#' family_minimum_cells("EEE", 50, 3, n_cells = 10)$feasible
+#' @export
+#' @seealso [estimate_covariance_family()], [max_latent_dimension()]
+family_minimum_cells <- function(family, n_genes, n_celltypes, n_cells = NULL) {
+  family <- match.arg(family, .mclust_families)
+  d <- as.integer(n_genes)
+  k <- as.integer(n_celltypes)
+  beta <- d * (d + 1) / 2
+  parameters <- switch(family,
+    EII = 1, VII = k, EEI = d, VEI = d + k - 1, EVI = k * d - k + 1,
+    VVI = k * d, EEE = beta, VEE = beta + k - 1,
+    EVE = beta + (k - 1) * (d - 1), VVE = beta + (k - 1) * d,
+    EEV = k * beta - (k - 1) * d, VEV = k * beta - (k - 1) * (d - 1),
+    EVV = k * beta - (k - 1), VVV = k * beta
+  )
+  condition <- if (identical(family, "EEE")) {
+    "pooled"
+  } else if (substr(family, 3L, 3L) == "I") {
+    "diagonal"
+  } else {
+    "per_type"
+  }
+  min_cells <- switch(condition,
+    pooled = ceiling(d / k) + 1L,
+    per_type = d + 1L,
+    diagonal = 2L
+  )
+  feasible <- NA
+  if (!is.null(n_cells)) {
+    n_cells <- rep_len(as.integer(n_cells), k)
+    feasible <- switch(condition,
+      pooled = sum(n_cells - 1L) >= d,
+      per_type = all(n_cells >= d + 1L),
+      diagonal = all(n_cells >= 2L)
+    )
+  }
+  list(
+    parameters = as.integer(parameters),
+    condition = condition,
+    min_cells = as.integer(min_cells),
+    feasible = feasible
+  )
+}
+
+#' Covariance estimate under a known covariance family
+#'
+#' @description
+#' Fits the cell-type covariances with the cell-type labels known (a
+#' supervised fit, not clustering):
+#'
+#' * a `mclust` model name (`"EII"`, `"VII"`, ..., `"VVV"`): one Gaussian
+#'   per type under that Celeux-Govaert family, the EDDA classifier of
+#'   Bensmail and Celeux (1996): the `mclust` M-step with the known labels,
+#'   which gives the covariances of
+#'   `mclust::MclustDA(modelType = "EDDA", G = 1)` (that function itself
+#'   refuses any type with \eqn{C_j\le G}, even for pooled families). When
+#'   [family_minimum_cells()] says the estimate does not exist for these
+#'   panel sizes, `mclust` is not called.
+#' * `"best"`: the same, with the family chosen by BIC,
+#'   \eqn{2\ell-(JG+\nu)\log n} with \eqn{\nu} free covariance
+#'   parameters, among the families whose estimate exists (the model
+#'   selection of `MclustDA`).
+#' * `"block"`: within each type, the correlations are averaged inside each
+#'   gene module (`blocks`, a genes x types matrix of module labels) and
+#'   set to zero between modules; the variances are the sample variances.
+#' * `"factor"`: Gaussian factor analysis with an isotropic residual at
+#'   `n_factors` factors, per type ([estimate_covariance_factor()]).
+#'
+#' @param x List of cells x genes matrices, one per cell type.
+#' @param family A `mclust` model name, `"best"`, `"block"` or `"factor"`.
+#' @param n_factors Number of factors for `"factor"`.
+#' @param blocks Genes x types matrix of module labels for `"block"`.
+#' @return A genes x genes x types array, or `NULL` when the estimate does
+#'   not exist ([family_minimum_cells()] tells which case), the fit fails
+#'   or an estimate is not positive definite. With a `mclust` family or
+#'   `"best"`, the attribute `"family"` names the fitted family.
+#' @references Bensmail H, Celeux G (1996). Regularized Gaussian
+#'   discriminant analysis through eigenvalue decomposition. *Journal of
+#'   the American Statistical Association* 91, 1743-1748.
+#' @examples
+#' set.seed(1)
+#' x <- lapply(1:3, function(j) matrix(rnorm(40 * 6), 40))
+#' if (requireNamespace("mclust", quietly = TRUE)) {
+#'   dim(estimate_covariance_family(x, "EEE"))
+#' }
+#' dim(estimate_covariance_family(x, "factor", n_factors = 1))
+#' @export
+#' @seealso [family_minimum_cells()], [estimate_covariance_shrinkage()],
+#'   [estimate_covariance_factor()], [generate_gpcm_covariances()],
+#'   [generate_block_covariance()]
+estimate_covariance_family <- function(
+  x,
+  family = c(.mclust_families, "best", "block", "factor"),
+  n_factors = NULL,
+  blocks = NULL
+) {
+  family <- match.arg(family)
+  if (!is.list(x) || length(x) < 1L) {
+    stop("`x` must be a list of cells x genes matrices.", call. = FALSE)
+  }
+  x <- lapply(x, as.matrix)
+  n_genes <- ncol(x[[1L]])
+  n_cells <- vapply(x, nrow, 1L)
+  chosen <- NULL
+  sigma <- if (family %in% c(.mclust_families, "best")) {
+    .check_suggested_package("mclust", "estimate_covariance_family")
+    candidates <- if (family == "best") .mclust_families else family
+    ok <- vapply(candidates, function(m) {
+      family_minimum_cells(m, n_genes, length(x), n_cells)$feasible
+    }, TRUE)
+    if (!any(ok)) {
+      return(NULL)
+    }
+    data <- do.call(rbind, x)
+    # mclust's iterative M-steps (VEE, VVE, ...) return non-finite
+    # covariances when the variances are large (about 1000 per gene at
+    # G = 100): fit on data scaled to unit mean within-type variance, then
+    # scale the covariances back. Every family is scale-equivariant.
+    rescale <- sqrt(mean(vapply(x, function(m) {
+      mean(apply(m, 2L, stats::var))
+    }, 1)))
+    if (!is.finite(rescale) || rescale <= 0) {
+      rescale <- 1
+    }
+    labels <- rep(seq_along(x), n_cells)
+    z <- outer(labels, seq_along(x), "==") * 1
+    # The EDDA M-step with the known labels (identical to
+    # MclustDA(modelType = "EDDA", G = 1)); MclustDA() itself refuses any
+    # type with C_j <= G, even when the pooled estimate exists.
+    # mclust::mstep() looks the model function up in its caller: call the
+    # family's M-step directly.
+    fits <- lapply(candidates[ok], function(m) {
+      fit <- tryCatch(
+        suppressWarnings(
+          getExportedValue("mclust", paste0("mstep", m))(data = data / rescale, z = z)
+        ),
+        error = function(e) NULL
+      )
+      s <- fit$parameters$variance$sigma
+      if (is.null(s) || any(!is.finite(s))) {
+        return(NULL)
+      }
+      s <- s * rescale^2
+      ll <- sum(vapply(seq_along(x), function(j) {
+        r <- tryCatch(chol(s[,, j]), error = function(e) NULL)
+        if (is.null(r)) {
+          return(-Inf)
+        }
+        centred <- sweep(x[[j]], 2L, fit$parameters$mean[, j] * rescale)
+        w <- backsolve(r, t(centred), transpose = TRUE)
+        -0.5 * (sum(w^2) + n_cells[[j]] * (2 * sum(log(diag(r))) +
+          n_genes * log(2 * pi)))
+      }, 1))
+      df <- length(x) * n_genes +
+        family_minimum_cells(m, n_genes, length(x))$parameters
+      list(sigma = s, model = m, bic = 2 * ll - df * log(nrow(data)))
+    })
+    fits <- Filter(function(f) !is.null(f) && is.finite(f$bic), fits)
+    if (!length(fits)) {
+      return(NULL)
+    }
+    best <- fits[[which.max(vapply(fits, `[[`, 1, "bic"))]]
+    chosen <- best$model
+    lapply(seq_along(x), function(j) best$sigma[,, j])
+  } else if (family == "block") {
+    if (is.null(blocks)) {
+      stop("`blocks` is required for family = \"block\".", call. = FALSE)
+    }
+    lapply(seq_along(x), function(j) {
+      s <- stats::cov(x[[j]])
+      r <- stats::cov2cor(s)
+      m <- as.matrix(blocks)[, j]
+      r_hat <- matrix(0, n_genes, n_genes)
+      off <- row(r) != col(r)
+      for (b in unique(m)) {
+        idx <- outer(m == b, m == b, "&") & off
+        r_hat[idx] <- mean(r[idx])
+      }
+      diag(r_hat) <- 1
+      r_hat * tcrossprod(sqrt(diag(s)))
+    })
+  } else {
+    if (is.null(n_factors)) {
+      stop("`n_factors` is required for family = \"factor\".", call. = FALSE)
+    }
+    lapply(x, function(xj) {
+      tryCatch(
+        estimate_covariance_factor(xj, n_factors = n_factors, structure = "isotropic")$sigma,
+        error = function(e) NULL
+      )
+    })
+  }
+  if (is.null(sigma) || any(vapply(sigma, is.null, TRUE))) {
+    return(NULL)
+  }
+  out <- array(unlist(sigma), c(n_genes, n_genes, length(x)))
+  pd <- vapply(seq_along(x), function(j) {
+    s <- out[,, j]
+    !anyNA(s) &&
+      min(eigen(s, symmetric = TRUE, only.values = TRUE)$values) > 0
+  }, TRUE)
+  if (!all(pd)) {
+    return(NULL)
+  }
+  if (!is.null(chosen)) {
+    attr(out, "family") <- chosen
   }
   out
 }

@@ -31,14 +31,14 @@ crossref:
 ## Scope
 
 A design, not a run: no result is reported. The matched core
-([§2.3](R2-matched-core.html)) compares the population and single-cell
+([§2.4](R2-matched-core.html)) compares the population and single-cell
 laws by making their covariances equal at one anchor composition. This
 appendix plans the second comparison: a reference with $R\ge2$ biological
 replicates, in which both layers of variation are present at every
 composition, and the population law is the limit of many cells per bulk.
 The theory is in
 [2.1, four layers](02-1-single-cell-generative-optimisation.html#sec-av-replicates)
-and [2.1, the bridge](02-1-single-cell-generative-optimisation.html#sec-fisher-bridge).
+and [2.3, the bridge](02-3-population-single-cell-bridge.html#sec-fisher-bridge).
 :::
 
 ::: {.callout-note collapse="true"}
@@ -117,7 +117,7 @@ composition at fixed $\boldsymbol p$ (sampling uncertainty), with Monte Carlo
 standard errors, then averaged across covariance realisations (design
 heterogeneity); the mean and covariance parts of the expected information
 under the hierarchical law, computed with the
-[Gaussian information](02-1-single-cell-generative-optimisation.html#eq-bridge-gaussian-fisher)
+[Gaussian information](02-3-population-single-cell-bridge.html#eq-bridge-gaussian-fisher)
 and $\boldsymbol V$ of @eq-s9-hier; the gap between the population and
 hierarchical fits as a function of $n$.
 

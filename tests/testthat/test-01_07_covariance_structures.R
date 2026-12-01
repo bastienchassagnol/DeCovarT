@@ -24,7 +24,15 @@ test_that("GPCM families respect their volume-shape-orientation constraints", {
   expect_equal(vii$sigma[,, 2], 2 * diag(5), ignore_attr = TRUE)
   vvi <- generate_gpcm_covariances("VVI", 5, 2, seed = 4)
   expect_equal(vvi$sigma[,, 1], diag(diag(vvi$sigma[,, 1])), ignore_attr = TRUE)
-  for (fam in c("VII", "VVI", "EEE", "EEV", "VVE")) {
+  # VEI, VEE: one shape (and orientation), volumes vary.
+  vei <- generate_gpcm_covariances("VEI", 5, 3, volumes = c(1, 2, 3), seed = 6)
+  expect_equal(vei$sigma[,, 3], 3 * vei$sigma[,, 1])
+  expect_equal(vei$sigma[,, 1], diag(diag(vei$sigma[,, 1])), ignore_attr = TRUE)
+  vee <- generate_gpcm_covariances("VEE", 5, 3, volumes = c(1, 2, 3), seed = 6)
+  expect_equal(vee$sigma[,, 2], 2 * vee$sigma[,, 1])
+  expect_false(isTRUE(all.equal(vee$sigma[,, 1], diag(diag(vee$sigma[,, 1])),
+    check.attributes = FALSE)))
+  for (fam in c("VII", "VEI", "VVI", "EEE", "VEE", "EEV", "VVE")) {
     g <- generate_gpcm_covariances(fam, 6, 3, seed = 5)
     for (j in 1:3) {
       expect_gt(min(eigen(g$sigma[,, j], symmetric = TRUE)$values), 0)
@@ -73,6 +81,8 @@ test_that("factor covariances add up and share their spectrum", {
   for (u in fac$subspaces) {
     expect_lt(max(abs(crossprod(dirs, u))), 1e-10)
   }
+  # Ledermann bound: at most 14 factors for G = 20.
+  expect_error(generate_factor_covariances(mu, n_factors = 15), "Ledermann")
 })
 
 test_that("the f_cov perturbation fixes S_W(p0) and reaches the target", {
@@ -123,4 +133,48 @@ test_that("the f_cov perturbation fixes S_W(p0) and reaches the target", {
   big <- perturb_covariances_fcov(s / 5000, mu, p0, modes$modes, modes$loadings, 0.5, 1e4)
   expect_false(big$admissible)
   expect_null(big$sigma)
+})
+
+test_that("flat modes give an EEV family with t_max = sqrt(3G / 2)", {
+  g <- 20L
+  p0 <- rep(1, 3) / 3
+  m <- fcov_modes(diag(g), p0, seed = 4, spectrum = "flat")
+  h1 <- m$modes[[1L]]
+  h2 <- m$modes[[2L]]
+  expect_equal(sum(diag(h1)), 0, tolerance = 1e-10)
+  expect_equal(sum(h1^2), 1, tolerance = 1e-10)
+  expect_equal(h1 %*% h2 + h2 %*% h1, matrix(0, g, g), tolerance = 1e-10)
+  expect_equal(
+    range(eigen(h2, symmetric = TRUE)$values),
+    c(-1, 1) / sqrt(g),
+    tolerance = 1e-10
+  )
+  mu <- generate_mean_signature_matrix(g, 3, seed = 1, target_gram = .gram3)
+  kappa <- 1e4
+  out <- perturb_covariances_fcov(
+    kappa * diag(g),
+    mu,
+    p0,
+    lapply(m$modes, `*`, kappa),
+    m$loadings,
+    target = 0.1,
+    n_cells = 1000
+  )
+  expect_true(out$admissible)
+  expect_equal(out$t_max, sqrt(3 * g / 2), tolerance = 1e-8)
+  # The three types share one spectrum, kappa (1 +/- t sqrt(2 / (3 G))).
+  spectra <- apply(out$sigma, 3L, function(s) {
+    sort(eigen(s, symmetric = TRUE)$values)
+  })
+  expected <- kappa *
+    sort(rep(1 + c(-1, 1) * out$t * sqrt(2 / (3 * g)), g / 2))
+  for (j in 1:3) {
+    expect_equal(spectra[, j], expected, tolerance = 1e-6)
+  }
+  info <- fisher_split(p0, mu, out$sigma, "single_cell", 1000)
+  expect_equal(info$tangent$cov, diag(2) * out$t^2 / 2, tolerance = 1e-8)
+  expect_error(
+    fcov_modes(diag(5), p0, spectrum = "flat"),
+    "even number of genes"
+  )
 })

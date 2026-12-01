@@ -1,12 +1,12 @@
 ---
-title: "§2.4 Bivariate toy, single-cell model (G = 2, J = 2)"
+title: "§2.2 (single-cell law) Bivariate toy, single-cell model (G = 2, J = 2)"
 description: "The two-gene, two-type toy of §2.2 rebuilt on the single-cell model: same means, compositions and correlations, fixed cell counts, known technical scales."
 subtitle: "Full script: `scripts/fig05_bivariate_single_cell.R`"
 author: "Bastien Chassagnol"
 date: last-modified
 date-format: "D MMM YYYY"
 vignette: >
-  %\VignetteIndexEntry{§2.4 Bivariate toy, single-cell model}
+  %\VignetteIndexEntry{§2.2 (single-cell law) Bivariate toy, single-cell model}
   %\VignetteEngine{quarto::html}
   %\VignetteEncoding{UTF-8}
 knitr:
@@ -670,7 +670,7 @@ scalar MLE.
   unknown cell count and of a platform scale is a perspective of
   [Appendix S7](S7-single-cell-network-driven.html#sec-s7-stress); the
   cost of an estimated reference is the subject of the reference
-  estimation experiment (§2.6, in preparation).
+  estimation experiment ([§2.4, reference estimation](R4-reference-estimation.html)).
 - Each estimate uses one bulk of two genes. The Wald and
   likelihood-ratio intervals are then one-observation approximations,
   whose calibration is what the coverage measures.

@@ -458,7 +458,7 @@ are drawn separately as `loglik_expected_surface_p.pdf` and
 `loglik_expected_ilr_profile.pdf` (not overlaid on the one-draw
 books). Three alternatives; the first two are drawn for the single-cell
 model in
-[§2.4](https://bastienchassagnol.github.io/DeCovarT/articles/R3-bivariate-single-cell.html#sec-scb-results)
+[§2.2, single-cell law](https://bastienchassagnol.github.io/DeCovarT/articles/R3-bivariate-single-cell.html#sec-scb-results)
 (`loglik_mean_shift_slice`, `loglik_correlation_slice`):
 
 - Hold $\boldsymbol{p}^{\star}$ fixed and vary one column of $\boldsymbol{\mu}$
@@ -612,7 +612,7 @@ $\boldsymbol{Y}$.
 - Variance-driven hybrid ($G=20$, $J=3$):
   [§2.3](R2-covariance-driven.html)
 - The same toy on the single-cell model, known scales:
-  [§2.4](https://bastienchassagnol.github.io/DeCovarT/articles/R3-bivariate-single-cell.html)
+  [§2.2, single-cell law](https://bastienchassagnol.github.io/DeCovarT/articles/R3-bivariate-single-cell.html)
 - Moment generator and ADEMP reporting:
   [How to build synthetic scenarios](04-1-synthetic-scenarios.html)
 - Regular-case MLE checks:

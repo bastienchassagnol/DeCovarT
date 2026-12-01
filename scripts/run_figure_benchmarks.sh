@@ -22,12 +22,14 @@ declare -A scripts=(
   [fig03]=fig03_variance_covariance_driven
   [fig05]=fig05_bivariate_single_cell
   [fig07]=fig07_matched_core
+  [fig08]=fig08_reference_estimation
 )
 declare -A labels=(
   [fig02]=bivariate_toy
   [fig03]=covariance_driven
   [fig05]=bivariate_single_cell
   [fig07]=matched_core
+  [fig08]=reference_estimation
 )
 
 run() {
@@ -46,7 +48,7 @@ if [ ${#figures[@]} -eq 0 ]; then
 fi
 for figure in "${figures[@]}"; do
   if [ -z "${scripts[$figure]+x}" ]; then
-    echo "Unknown figure ${figure}; expected fig02, fig03, fig05 or fig07." >&2
+    echo "Unknown figure ${figure}; expected fig02, fig03, fig05, fig07 or fig08." >&2
     exit 2
   fi
 done
