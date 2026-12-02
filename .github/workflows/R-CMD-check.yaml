@@ -61,6 +61,31 @@ jobs:
           r-version: ${{ matrix.config.r }}
           use-public-rspm: true
 
+      # MEAD's NAMESPACE imports Rfast, Matrix, SingleCellExperiment,
+      # cluster and vashr, and its DESCRIPTION declares none of them.
+      # pak therefore builds MEAD before those packages exist, and the
+      # lazy-load fails. They go into the default user library, which
+      # stays on .libPaths while pak fills its own library.
+      - name: Install packages MEAD loads but does not declare
+        shell: Rscript {0}
+        run: |
+          install.packages(
+            c("zigg", "Rcpp", "RcppParallel", "Rfast", "Matrix", "cluster",
+              "ashr", "SQUAREM")
+          )
+          if (!requireNamespace("BiocManager", quietly = TRUE)) {
+            install.packages("BiocManager")
+          }
+          BiocManager::install(
+            c("SingleCellExperiment", "qvalue"),
+            update = FALSE,
+            ask = FALSE
+          )
+          if (!requireNamespace("remotes", quietly = TRUE)) {
+            install.packages("remotes")
+          }
+          remotes::install_github("mengyin/vashr", upgrade = "never")
+
       # setup-r-dependencies caches the pak library with actions/cache.
       # The key is OS, R version, cache-version, and the pak lockfile
       # hash; a prefix restore still reuses the last library when the
@@ -164,6 +189,26 @@ jobs:
       - uses: r-lib/actions/setup-r@v2
         with:
           use-public-rspm: true
+
+      - name: Install packages MEAD loads but does not declare
+        shell: Rscript {0}
+        run: |
+          install.packages(
+            c("zigg", "Rcpp", "RcppParallel", "Rfast", "Matrix", "cluster",
+              "ashr", "SQUAREM")
+          )
+          if (!requireNamespace("BiocManager", quietly = TRUE)) {
+            install.packages("BiocManager")
+          }
+          BiocManager::install(
+            c("SingleCellExperiment", "qvalue"),
+            update = FALSE,
+            ask = FALSE
+          )
+          if (!requireNamespace("remotes", quietly = TRUE)) {
+            install.packages("remotes")
+          }
+          remotes::install_github("mengyin/vashr", upgrade = "never")
 
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
