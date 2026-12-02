@@ -43,7 +43,8 @@ log-likelihoods differ by less than this amount.}
 \item{dirichlet_alpha}{Concentration for those random starts (default
 \code{1}). See \code{\link[=starting_simplex]{starting_simplex()}}.}
 
-\item{initial_p}{First start: \code{NULL} (default) for the barycentre, a
+\item{initial_p}{First start: \code{NULL} (default) for the floored \code{lsei}
+estimate, \code{"barycentre"}, a
 length-\eqn{J} numeric vector (for example the estimate of another
 method), or \code{"qp"}; see \code{\link[=starting_simplex]{starting_simplex()}}.}
 

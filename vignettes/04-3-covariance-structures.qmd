@@ -109,11 +109,10 @@ $\boldsymbol\Sigma_j=\lambda_j\mathbf D_j\mathbf A_j\mathbf D_j^{\top}$, with
 volume $\lambda_j=|\boldsymbol\Sigma_j|^{1/G}$ (the geometric mean of the
 eigenvalues), shape $\mathbf A_j$ (diagonal, determinant one, the relative
 eigenvalues) and orientation $\mathbf D_j$ (orthogonal, the eigenvectors).
-Celeux and Govaert built the parsimonious families of Gaussian
+@celeuxGaussianParsimoniousClustering1995 built the parsimonious families of Gaussian
 model-based clustering on that decomposition: each of the three parts is
 equal across groups (E), variable (V), or the identity (I).
-[TODO-cite: Celeux & Govaert 1995, Pattern Recognition 28(5):781–793, doi:10.1016/0031-3203(94)00125-6; not in inst/REFERENCES.bib.]{.highlight}
-The same letters label the `mclust` models [@R-mclust].
+The same letters label the `mclust` models [@R-mclust; @fraleyModelbasedClustering2002].
 
 | Geometry | Families |
 |---|---|
@@ -137,7 +136,7 @@ The same letters label the `mclust` models [@R-mclust].
 
 : Families drawn by `generate_gpcm_covariances()`. {#tbl-cs-families}
 
-The conclusion of Celeux and Govaert recommends the families with varying
+The conclusion of Celeux and Govaert [-@celeuxGaussianParsimoniousClustering1995, p. 792] recommends the families with varying
 volumes and a common shape and orientation, $[\lambda_k\mathbf I]$,
 $[\lambda_k\mathbf B]$ and $[\lambda_k\mathbf C]$, that is VII, VEI and
 VEE; EEV and VVE stay as the orientation and shape contrasts. Fitted with

@@ -94,14 +94,15 @@ estimators comes from the covariance.
 : Covariance estimators. {#tbl-re-estimators}
 
 The labels of the reference cells are known: every Celeux–Govaert fit is
-a supervised one, the EDDA classifier of Bensmail and Celeux (1996)
-<!-- [CHECK: add Bensmail H, Celeux G (1996) JASA 91:1743-1748 to Zotero] -->
+a supervised one, the EDDA classifier of
+@bensmailRegularizedGaussianDiscriminant1996
 (one Gaussian per type, the family constraint across types), not a
 clustering. `estimate_covariance_family()` runs the M-step of `mclust`
 with the one-hot labels, which gives the covariances of
 `mclust::MclustDA(modelType = "EDDA", G = 1)` exactly; `MclustDA()` itself
 refuses any type with $C_j\le G$, even when the pooled estimate of EEE
-exists. EDDA (BIC) selects the family as chapter 4 of the `mclust` book
+exists. EDDA (BIC) selects the family as chapter 4 of
+@scruccaModelbasedClustering2023
 does, by BIC, among the families whose estimate exists for the panel.
 
 Each estimate is plugged into DeCovarT under the arm's law (default start:
@@ -120,91 +121,197 @@ and entropic effective ranks.
 
 Under the single-cell law the true covariances carry little of the
 information: the share $f_{\mathrm{cov}}$ is zero for EEE (one shared
-covariance), between 0.016 and 0.048 for the other Celeux–Govaert
+covariance), between 0.013 and 0.048 for the other Celeux–Govaert
 families, and at most 0.106 (three modules, $G=50$). For the factor
 truths it falls as $G$ grows, from 0.073 to 0.011 for two factors at 90°
 and from 0.077 to 0.012 for the size factor, because the factors keep
 rank two or three while the mean information grows with $G$. Under the
-population law the share is between 0.15 and 0.37 at every $G$,
+population law the share is between 0.14 and 0.37 at every $G$,
 including EEE (0.22 to 0.29), where it comes only from the concentration
 signal
 ([2.3](02-3-population-single-cell-bridge.html#nte-bridge-concentration)).
 
-## Failures of the oracle family {#sec-re-failures}
+## Which Celeux–Govaert families {#sec-re-families}
 
-Isotropic and diagonal shrinkage returned an estimate on every panel.
-The oracle family failed when it had to estimate an orientation from
-few cells: EEV on 100%, 96%, 72% and 21% of panels at $C_j=10,20,50,200$,
-VVE on 100%, 100%, 75% and 38%, EEE on 75%, 50%, 25% and 0%. A further 16
-EEV estimates were numerically singular (non-finite Stein loss); they are
-kept for the RMSE and left out of the Stein summaries. All the
-summaries below are over the panels that returned an estimate, which
-favours the oracle family at small $C_j$.
+The conclusion of Celeux and Govaert
+[-@celeuxGaussianParsimoniousClustering1995, p. 792]
+recommends the families with varying volumes and a common shape and
+orientation, VII, VEI and VEE, for parsimony and stable estimation. They
+are truths here, next to EEV (orientation only) and VVE (shape), which
+serve as contrasts. In VII, VEI and VEE the bulk covariance depends on
+$\boldsymbol p$ only through $\sum_jp_j\lambda_j$, so their covariance
+information is of rank one, as for the VII arm of the
+[matched core](R2-matched-core.html#sec-mc-volume) (ledger V54g covers
+VII; VEI and VEE follow by the same argument, not checked separately).
+Their single-cell shares are 0.022 (VII), 0.015 to 0.016 (VEI) and 0.013
+to 0.018 (VEE), against 0.024 to 0.048 for EEV.
+
+## When the oracle family exists {#sec-re-failures}
+
+With known labels, the maximum-likelihood estimate of a family exists
+when the scatter matrices it inverts have full rank: $\sum_j(C_j-1)\ge G$
+for EEE, $C_j\ge G+1$ for each type for VEE, EEV and VVE as `mclust`
+fits them, and $C_j\ge2$ for the spherical and diagonal families
+(<!-- chk: V54c -->ledger V54c; `family_minimum_cells()`).
+
+| Truth | Condition | $G=20$ | 50 | 100 | 200 |
+|---|---|---|---|---|---|
+| EEE | $\sum_j(C_j-1)\ge G$ | 10 | 20 | 50 | 200 |
+| VEE, EEV, VVE | $C_j\ge G+1$ | 50 | 200 | 200 | none |
+
+: Smallest panel size of the design ($C_j\in\{10,20,50,200\}$) at which
+the oracle-family estimate exists, by the condition and in the run; the
+two agree in all 64 (family, $G$, $C_j$) cells. {#tbl-re-exist}
+
+Isotropic and diagonal shrinkage returned an estimate on every panel. The
+oracle family failed on 100% of the panels where the condition fails and
+on none where it holds (@tbl-re-exist). Before `mclust` was fitted on
+rescaled data, VEE and VVE also failed at $G=100$, $C_j=200$ (100% and
+50% of panels), where the estimate exists: a numerical failure, not an
+existence one. The free-parameter count of Table 1 of Celeux and Govaert
+(<!-- chk: V54b -->ledger V54b) is not the binding constraint: EEV has
+590 covariance parameters at $G=20$, and 21 cells per type (1,260
+observed values in all) suffice, because the condition bears on the rank
+of each type's scatter matrix. All the summaries below are over the
+panels that returned an estimate, which favours the oracle family at
+small $C_j$.
+
+## Which family EDDA (BIC) selects {#sec-re-edda}
+
+EDDA (BIC) fits every family whose estimate exists for the panel and
+keeps the largest BIC, as chapter 4 of the `mclust` book does. It
+chooses parsimonious families:
+
+- VII truth: VII on 99% to 100% of panels. VEI and VVI truths: VEI on 89%
+  to 100%. VEE and VVE truths: VII on 95% to 100%, with VEE on 5% of the
+  VVE panels at $C_j=200$.
+- EEE and EEV truths: EII on 88% to 99% of panels at every $C_j$.
+- Factor and size truths: EII on 84% to 96% up to $C_j=50$; at
+  $C_j=200$, EII on 48% to 74%, with EVE (24% to 25%) or EEI (25%, two
+  factors at 30°). Block truth: VII or EII up to $C_j=50$, EVE on 62% at
+  200.
+
+BIC recovers the volumes and the diagonal shapes, not the correlations.
+At these panel sizes the penalty $\nu\log\sum_jC_j$ of an ellipsoidal
+family, with $\nu$ of order $G^2/2$, outweighs its gain in likelihood
+(interpretation, not tested).
 
 ## Covariance loss {#sec-re-loss}
 
-Isotropic shrinkage has the lowest Stein loss up to $C_j=50$ (median over
-truths and gene counts 2.69, 2.42, 2.22 at $C_j=10,20,50$, against 13.3,
-6.06, 2.41 for the oracle family and 12.9, 7.53, 4.14 for diagonal
-shrinkage). At $C_j=200$ the oracle family wins (0.69 against 1.92 for
-isotropic shrinkage) (@fig-re-stein).
+| Estimator | $C_j=10$ | 20 | 50 | 200 |
+|---|---|---|---|---|
+| isotropic shrinkage | 0.475 | 0.467 | 0.441 | 0.373 |
+| diagonal shrinkage | 0.616 | 0.537 | 0.460 | 0.341 |
+| oracle family | 0.752 | 0.579 | 0.384 | 0.229 |
+| EDDA (BIC) | 0.478 | 0.470 | 0.468 | 0.412 |
+
+: Relative Frobenius error of the covariance estimate, single-cell arm,
+median over the 48 (truth, $G$) settings of the median over panels.
+{#tbl-re-frobenius}
+
+Isotropic shrinkage has the smallest error at $C_j=10$ and 20, and the
+oracle family at $C_j=50$ and 200 (@tbl-re-frobenius,
+@fig-re-frobenius). The oracle-family medians cover only the panels
+where its estimate exists, which leaves out the ellipsoidal families at
+most $G$ up to $C_j=50$; at $C_j=10$ its error is driven by the
+probabilistic PCA fits of the factor truths. Diagonal shrinkage overtakes
+isotropic shrinkage at $C_j=200$. EDDA (BIC) improves little with $C_j$,
+because the spherical and diagonal families it selects are biased for
+every truth with correlations.
 
 ## Deconvolution error {#sec-re-rmse}
 
 | Arm | Estimator | $C_j=10$ | 20 | 50 | 200 |
 |---|---|---|---|---|---|
-| single cell | isotropic shrinkage | 1.04 | 1.03 | 1.03 | 1.01 |
-| single cell | diagonal shrinkage | 1.25 | 1.11 | 1.04 | 1.02 |
-| single cell | oracle family | 1.08 | 1.04 | 1.02 | 1.01 |
-| population | isotropic shrinkage | 1.13 | 1.11 | 1.08 | 1.05 |
-| population | diagonal shrinkage | 1.72 | 1.27 | 1.11 | 1.05 |
-| population | oracle family | 1.41 | 1.17 | 1.05 | 1.01 |
+| single cell | isotropic shrinkage | 1.06 | 1.05 | 1.04 | 1.02 |
+| single cell | diagonal shrinkage | 1.26 | 1.10 | 1.04 | 1.02 |
+| single cell | oracle family | 1.08 | 1.04 | 1.01 | 1.01 |
+| single cell | EDDA (BIC) | 1.06 | 1.04 | 1.03 | 1.03 |
+| population | isotropic shrinkage | 1.11 | 1.10 | 1.09 | 1.09 |
+| population | diagonal shrinkage | 1.59 | 1.23 | 1.10 | 1.05 |
+| population | oracle family | 1.30 | 1.10 | 1.04 | 1.00 |
+| population | EDDA (BIC) | 1.12 | 1.08 | 1.07 | 1.05 |
 
 : RMSE of DeCovarT with the estimated covariance divided by its RMSE with
-the true covariance; median over the 40 (truth, $G$) settings of each arm
-of the median over panels. {#tbl-re-ratio}
+the true covariance; median over the 48 (truth, $G$) settings of each arm
+(over those where the estimate exists for the oracle family) of the
+median over panels. {#tbl-re-ratio}
 
 | Arm | Estimator | $C_j=10$ | 20 | 50 | 200 |
 |---|---|---|---|---|---|
-| single cell | isotropic shrinkage | 0.88 | 0.90 | 0.90 | 0.95 |
-| single cell | diagonal shrinkage | 0.10 | 0.38 | 0.88 | 0.95 |
-| single cell | oracle family | 0.52 | 0.65 | 0.79 | 0.84 |
-| population | isotropic shrinkage | 0.78 | 0.85 | 0.88 | 0.95 |
-| population | diagonal shrinkage | 0.08 | 0.65 | 0.83 | 0.93 |
-| population | oracle family | 0.41 | 0.74 | 0.77 | 0.80 |
+| single cell | isotropic shrinkage | 0.88 | 0.88 | 0.92 | 0.96 |
+| single cell | diagonal shrinkage | 0.08 | 0.63 | 0.94 | 0.96 |
+| single cell | oracle family | 0.64 | 0.79 | 0.87 | 0.91 |
+| single cell | EDDA (BIC) | 0.79 | 0.94 | 0.96 | 0.96 |
+| population | isotropic shrinkage | 0.83 | 0.83 | 0.85 | 0.94 |
+| population | diagonal shrinkage | 0.10 | 0.71 | 0.85 | 0.94 |
+| population | oracle family | 0.48 | 0.79 | 0.79 | 0.87 |
+| population | EDDA (BIC) | 0.83 | 0.83 | 0.88 | 0.88 |
 
 : Share of the (truth, $G$) settings in which DeCovarT with the estimated
 covariance has a lower median RMSE than NNLS. {#tbl-re-nnls}
 
-- Under the single-cell law, every estimator ends within 2% of the
-  oracle RMSE at $C_j=200$, and isotropic shrinkage is within 4% from
-  $C_j=10$ (@tbl-re-ratio). The small covariance share leaves little to
-  lose.
-- Under the population law, estimation costs more: 13% for isotropic
-  shrinkage and 41% for the oracle family at $C_j=10$, and 72% for
-  diagonal shrinkage, which then loses to NNLS in 92% of settings
-  (@tbl-re-nnls). A likely cause (not tested): diagonal shrinkage pulls the estimate towards a
-  diagonal target, and its gene variances estimated from 10 profiles
-  enter the quadratic variance $\sum_jp_j^2\boldsymbol\Sigma_{B,j}$.
+- Under the single-cell law every estimator ends within 3% of the oracle
+  RMSE at $C_j=200$, and isotropic shrinkage and EDDA (BIC) are within 6%
+  from $C_j=10$ (@tbl-re-ratio). The small covariance share leaves little
+  to lose.
+- Under the population law estimation costs more at $C_j=10$: 11% for
+  isotropic shrinkage, 12% for EDDA (BIC), 30% for the oracle family and
+  59% for diagonal shrinkage, which then loses to NNLS in 90% of settings
+  (@tbl-re-nnls). A likely cause (not tested): diagonal shrinkage pulls
+  the estimate towards a diagonal target, and its gene variances
+  estimated from 10 profiles enter the quadratic variance
+  $\sum_jp_j^2\boldsymbol\Sigma_{B,j}$. Isotropic shrinkage stays 9% above
+  the oracle at $C_j=200$.
 - The oracle family reaches the oracle RMSE at $C_j=200$ in both arms
-  (ratio 1.01), but at that size it still beats NNLS less often than
-  isotropic shrinkage (0.84 and 0.80 against 0.95), because of the EEV and
-  VVE panels where it fails or is near singular
-  (@fig-re-rmse).
+  (ratios 1.01 and 1.00), but it beats NNLS less often than isotropic
+  shrinkage there (0.91 and 0.87 against 0.96 and 0.94; @fig-re-rmse).
 
-## Latent structure {#sec-re-angle}
+## Latent structure and the angle bias {#sec-re-angle}
 
 Small panels hide the angle between the type-1 and type-2 subspaces. Up
-to $C_j=20$ the estimated angle is between 79° and 90° whatever the true angle
-(median over gene counts and estimators). At $C_j=200$ isotropic
-shrinkage and the oracle family recover 43.5° for a true 30° and 66.7°
-for a true 60°; at 90° all estimators give 88° to 89° (@fig-re-angle).
+to $C_j=20$ the oracle family (probabilistic PCA at the true rank) gives
+an angle between 68° and 88° whatever the true angle (medians per $G$).
+At $C_j=200$ it recovers 35.5°, 39.2°, 44.8° and 55.5° for a true 30° at
+$G=20,50,100,200$, between 63° and 72° for a true 60°, and 88° to 89° for
+a true 90° (@fig-re-angle). Isotropic shrinkage keeps the eigenvectors of
+the sample covariance, as probabilistic PCA does, so where its leading
+subspace is defined its angle is the same; on small panels it shrinks to
+a sphere and the subspace is undefined.
 
-![Stein loss of each estimator against the number of reference cells per type, median over 20 panels with the interquartile range; rows: covariance truth; columns: number of genes.](figures/fig08/fig08a_stein_reference.svg){#fig-re-stein fig-alt="Grid of line charts of Stein loss against reference cells per type on log scales, one line per estimator, rows by covariance truth and columns by gene count."}
+The bias does not come from the code. `eigen()` returns orthonormal
+eigenvectors, and principal angles do not depend on the basis chosen for
+a subspace. It comes from the sample eigenvectors. For a spike $\ell$ (in
+units of the residual variance) and $\gamma=G/C_j$, the squared cosine
+between the sample and the true eigenvector tends to
+$c^2=(1-\gamma/(\ell-1)^2)/(1+\gamma/(\ell-1))$, and is zero below the
+threshold $\ell-1=\sqrt\gamma$ (<!-- chk: V54f -->ledger V54f).
+@paulAsymptoticsSampleEigenstructure2007 and
+@baikPhaseTransitionLargest2005 give this limit. A sample eigenvector from
+few cells is partly a random direction, and two random two-dimensional
+subspaces of $\mathbb R^G$ are nearly orthogonal: the median largest
+principal angle between them is 83° to 88° for $G=20$ to 200. Orthogonal
+factors are not easier to recover; a true 90° equals the random-subspace
+angle, so it alone looks unbiased.
+
+`scripts/fig08_angle_bias.R` quantifies the bias on the low-rank truths
+(spikes 7 and 4, 200 panels per cell, @fig-re-angle-bias). The median
+bias, estimated minus true angle, is $+48°$ ($G=20$) to $+58°$ ($G=200$)
+for a true 30° at $C_j=10$, and $+5°$ to $+25°$ at $C_j=200$; for a true
+60°, $+22°$ to $+28°$ and $+3°$ to $+12°$; for a true 90°, $-5°$ to
+$-1°$. The spiked-covariance prediction $\arccos(c_7c_4\cos\theta)$
+follows the same pattern but is too low on small panels: 49.8° against
+55.2° observed for a true 30° at $G=C_j=200$, 60.1° against 77.6° at
+$G=20$, $C_j=10$. It is an asymptotic limit ($G$ and $C_j$ large at a
+fixed ratio), and the simulation is the evidence.
+
+![Relative Frobenius error of each estimator against the number of reference cells per type, median over 20 panels with the interquartile range, single-cell arm; rows: covariance truth; columns: number of genes; both axes on log scales.](figures/fig08/fig08a_frobenius_reference.svg){#fig-re-frobenius fig-alt="Grid of line charts of relative Frobenius error against reference cells per type on log scales, one line and marker shape per estimator, rows by covariance truth and columns by gene count."}
 
 ![RMSE of DeCovarT with each estimated covariance against the number of reference cells per type; dashed line: oracle covariance; dotted line: NNLS. Rows: truth; columns: arm and number of genes.](figures/fig08/fig08b_rmse_reference.svg){#fig-re-rmse fig-alt="Grid of line charts of RMSE against reference cells per type, one line per estimator, with dashed oracle and dotted NNLS reference lines."}
 
-![Angle between the leading two-dimensional subspaces of the estimated type-1 and type-2 covariances, against the true angle, for the low-rank truths; dashed line: identity. Rows: reference cells per type; columns: number of genes.](figures/fig08/fig08c_latent_angle.svg){#fig-re-angle fig-alt="Scatter of estimated against true subspace angle with a dashed identity line, by reference size and gene count, coloured by estimator."}
+![Angle between the leading two-dimensional subspaces of the estimated type-1 and type-2 covariances, against the true angle, for the low-rank truths; dashed line: identity. Points are dodged horizontally; isotropic shrinkage and the oracle family coincide where both are defined. EDDA (BIC) is not shown: the families it selects have a shared, axis-aligned or undefined orientation. Rows: reference cells per type; columns: number of genes.](figures/fig08/fig08c_latent_angle.svg){#fig-re-angle fig-alt="Scatter of estimated against true subspace angle with a dashed identity line, by reference size and gene count, coloured and shaped by estimator."}
+
+![Bias of the estimated angle on the low-rank truths: median (points) and interquartile range over 200 panels of the largest principal angle between the leading two-dimensional sample subspaces of types 1 and 2 (blue), the spiked-covariance prediction (orange line), the median angle between two random subspaces (dotted) and the true angle (dashed). Rows: true angle; columns: number of genes; x axis on a log scale.](figures/fig08/fig08d_angle_bias.svg){#fig-re-angle-bias fig-alt="Grid of panels by true angle and gene count: observed median angles fall from near 90 degrees towards the true angle as reference cells grow, above an orange prediction line, with a dotted line near 85 to 88 degrees for random subspaces."}
 
 # Caveats {#sec-re-caveats}
 
@@ -213,7 +320,17 @@ for a true 60°; at 90° all estimators give 88° to 89° (@fig-re-angle).
   ([3.1](03-1-feature-selection.html#eq-fs-var-d)).
 - Cells are Gaussian: no count layer and no size variation.
 - The oracle family knows the family and the rank. EDDA (BIC) chooses the
-  family from the data but not the rank of the factor truths.
+  family from the data, among the Celeux–Govaert families only: it has no
+  factor or block model.
+- The ten truths other than VEE and VVE were fitted before
+  `estimate_covariance_family()` rescaled the data for `mclust`. On VEE
+  and VVE the rescaling changed only the oracle-family fits at $G=100$,
+  $C_j=200$ (which then existed); the EDDA (BIC) choices stayed the same,
+  so the other truths were not rerun.
+- In a full run, the first truth (VII) is drawn with the Mersenne-Twister
+  generator and the later ones with L'Ecuyer-CMRG, because `furrr` changes
+  the session's generator; a partial rerun sets `FIG08_RNG_KIND` to draw
+  the same truths (`scripts/fig08_reference_estimation.R`).
 
 ## See also
 

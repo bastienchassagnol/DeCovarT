@@ -332,6 +332,19 @@ reference:
       - lrt_single_cell
       - bootstrap_single_cell
       - reference_bootstrap_single_cell
+  - subtitle: Group comparisons
+    desc: |
+      Logistic-normal means of several samples, quadrature nodes, and
+      tests and contrasts of group compositions
+      (`R/03_05_single_cell_group_inference.R`).
+    contents:
+      - standard_normal_nodes
+      - mean_composition_logistic_normal
+      - integration_nodes_single_cell
+      - fit_composition_groups
+      - test_composition_groups
+      - contrast_composition_groups
+      - expected_vcov_single_cell
   - title: "Fisher information under the two laws"
     desc: |
       Mean (Mahalanobis) and covariance parts of the expected information,

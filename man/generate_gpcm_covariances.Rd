@@ -5,7 +5,7 @@
 \title{Covariance families of the volume-shape-orientation decomposition}
 \usage{
 generate_gpcm_covariances(
-  family = c("VII", "VVI", "EEE", "EEV", "VVE"),
+  family = c("VII", "VEI", "VVI", "EEE", "VEE", "EEV", "VVE"),
   n_genes,
   n_celltypes,
   volumes = seq(1, 2, length.out = n_celltypes),
@@ -15,7 +15,8 @@ generate_gpcm_covariances(
 )
 }
 \arguments{
-\item{family}{One of \code{"VII"}, \code{"VVI"}, \code{"EEE"}, \code{"EEV"}, \code{"VVE"}.}
+\item{family}{One of \code{"VII"}, \code{"VEI"}, \code{"VVI"}, \code{"EEE"}, \code{"VEE"},
+\code{"EEV"}, \code{"VVE"}.}
 
 \item{n_genes, n_celltypes}{Dimensions \eqn{G} and \eqn{J}.}
 
@@ -45,11 +46,17 @@ The family name gives, in order, whether volume, shape and orientation
 are Equal across types, Variable, or the Identity:
 \itemize{
 \item \code{"VII"}: \eqn{\lambda_j\mathbf I}, spherical, volumes vary;
+\item \code{"VEI"}: \eqn{\lambda_j\mathbf B}, diagonal, one shape, volumes vary;
 \item \code{"VVI"}: diagonal, volumes and shapes vary;
 \item \code{"EEE"}: one ellipsoid shared by every type;
+\item \code{"VEE"}: \eqn{\lambda_j\mathbf C}, one shape and orientation,
+volumes vary;
 \item \code{"EEV"}: same volume and shape, orientation varies;
 \item \code{"VVE"}: same orientation, volume and shape vary.
 }
+
+VII, VEI and VEE are the varying-volume models that Celeux and Govaert
+(1995) recommend in their conclusion.
 }
 \examples{
 eev <- generate_gpcm_covariances("EEV", n_genes = 5, n_celltypes = 3, seed = 1)

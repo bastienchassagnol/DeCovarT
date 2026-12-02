@@ -10,7 +10,8 @@ starting_simplex(
   nms = NULL,
   y = NULL,
   mean_signature_matrix = NULL,
-  dirichlet_alpha = 1
+  dirichlet_alpha = 1,
+  floor = 0.001
 )
 }
 \arguments{
@@ -18,15 +19,17 @@ starting_simplex(
 
 \item{initial_p}{One of:
 \itemize{
-\item \code{NULL} or \code{"barycentre"}: equi-balanced
-\eqn{(1/J,\ldots,1/J)};
+\item \code{NULL} (default): the \code{"lsei"} start when \code{y} and
+\code{mean_signature_matrix} are given, the barycentre otherwise;
+\item \code{"lsei"} (aliases \code{"qp"}, \code{"deconrnaseq"}): mean-only simplex QP
+from \code{\link[=deconvolute_ratios_deconrnaseq]{deconvolute_ratios_deconrnaseq()}}, floored at \code{floor} and
+renormalised, so the start stays off the faces where the ILR chart
+is flat;
+\item \code{"barycentre"}: equi-balanced \eqn{(1/J,\ldots,1/J)};
 \item a numeric vector of length \eqn{J}: used as-is after
 \code{\link[=repair_simplex]{repair_simplex()}};
 \item \code{"dirichlet"}: one Dirichlet\eqn{(\alpha,\ldots,\alpha)} draw
-(see \code{dirichlet_alpha});
-\item \code{"qp"} (aliases \code{"deconrnaseq"}, \code{"lsei"}): mean-only simplex QP
-from \code{\link[=deconvolute_ratios_deconrnaseq]{deconvolute_ratios_deconrnaseq()}} (\code{y} and
-\code{mean_signature_matrix} required).
+(see \code{dirichlet_alpha}).
 }}
 
 \item{nms}{Optional names (cell-type colnames).}
@@ -39,6 +42,10 @@ start.}
 \eqn{\alpha>1} concentrates mass near the barycentre;
 \eqn{\alpha<1} puts extra mass near faces (boundary-biased
 restarts).}
+
+\item{floor}{Smallest proportion of the \code{"lsei"} start (default
+\code{1e-3}). An exact zero would put the start at an infinite ILR
+coordinate, where Newton-Raphson stalls.}
 }
 \value{
 A length-\eqn{J} open-simplex vector.
@@ -52,6 +59,8 @@ multimodality.
 }
 \examples{
 starting_simplex(3L)
+mu <- matrix(c(20, 40, 15, 40, 20, 25), nrow = 3)
+starting_simplex(2L, y = drop(mu \%*\% c(1, 0)), mean_signature_matrix = mu)
 withr::local_seed(1)
 starting_simplex(3L, "dirichlet")
 }

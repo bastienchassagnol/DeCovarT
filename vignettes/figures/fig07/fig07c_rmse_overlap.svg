@@ -387,7 +387,7 @@
 <text x='667.96' y='212.70' style='font-size: 8.80px; font-family: "Arimo";' textLength='17.61px' lengthAdjust='spacingAndGlyphs'>20%</text>
 <text x='667.96' y='187.47' style='font-size: 8.80px; font-family: "Arimo";' textLength='17.61px' lengthAdjust='spacingAndGlyphs'>40%</text>
 <text x='667.96' y='162.23' style='font-size: 8.80px; font-family: "Arimo";' textLength='17.61px' lengthAdjust='spacingAndGlyphs'>60%</text>
-<text x='38.63' y='13.06' style='font-size: 13.20px; font-family: "Arimo";' textLength='289.62px' lengthAdjust='spacingAndGlyphs'>EEV: RMSE against overlap, by covariance share</text>
+<text x='38.63' y='13.06' style='font-size: 13.20px; font-family: "Arimo";' textLength='363.59px' lengthAdjust='spacingAndGlyphs'>EEV: RMSE rises with overlap; a larger f_cov does not lower it</text>
 </g>
 </g>
 </svg>

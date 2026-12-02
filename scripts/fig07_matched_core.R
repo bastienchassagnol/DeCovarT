@@ -1071,7 +1071,7 @@ plot_matched_core_predicted <- function(rmse, method = "Newton-Raphson") {
     ggplot2::labs(
       x = "Cramer-Rao prediction: RMSE(full information) - RMSE(mean information) (free scales)",
       y = "Observed RMSE(DeCovarT) - RMSE(GLS at the true p)",
-      title = "Single-cell gains: ranked as predicted, but smaller; population gains: unrelated"
+      title = "Single-cell gains follow the predicted ranking at a fraction of its size; population gains do not"
     ) +
     theme_decovart_facets() +
     ggplot2::theme(legend.position = "top", panel.spacing.x = grid::unit(1.2, "lines"))

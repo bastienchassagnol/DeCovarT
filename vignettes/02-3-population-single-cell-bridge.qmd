@@ -291,7 +291,7 @@ with $\boldsymbol\delta_j=\tilde{\boldsymbol\mu}_{\cdot j}-\tilde{\boldsymbol\mu
 and its diagonal is `RNA-Sieve`'s variance (Eq. 7) (<!-- chk: V55a -->ledger V55a).
 The spread term depends on $\boldsymbol p$, so it carries information
 about the composition, but only as long as the label model is right.
-It is worth adding when the draw of the cells is itself random at the
+Add it when the draw of the cells is itself random at the
 scale of the data: bulks of a few cells, subsampled pseudo-bulks, or
 spatial spots. For a bulk of thousands of cells, conditioning on
 $\boldsymbol m$ costs nothing and keeps the estimand per sample.

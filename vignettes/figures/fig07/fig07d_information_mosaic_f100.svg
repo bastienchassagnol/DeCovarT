@@ -543,7 +543,7 @@
 <rect x='463.36' y='27.62' width='15.58' height='15.58' style='stroke-width: 1.28; stroke: #FFFFFF; stroke-linecap: butt; stroke-linejoin: miter; fill: #1D4E89;' />
 <text x='414.48' y='38.43' style='font-size: 8.80px; font-family: "Arimo";' textLength='42.55px' lengthAdjust='spacingAndGlyphs'>covariance</text>
 <text x='485.27' y='38.43' style='font-size: 8.80px; font-family: "Arimo";' textLength='22.00px' lengthAdjust='spacingAndGlyphs'>mean</text>
-<text x='44.02' y='13.06' style='font-size: 13.20px; font-family: "Arimo";' textLength='367.36px' lengthAdjust='spacingAndGlyphs'>Covariance information per cell type falls with n (target f* = 0.1)</text>
+<text x='44.02' y='13.06' style='font-size: 13.20px; font-family: "Arimo";' textLength='397.62px' lengthAdjust='spacingAndGlyphs'>EEV: covariance information per cell type falls with n (target f* = 0.1)</text>
 </g>
 </g>
 </svg>

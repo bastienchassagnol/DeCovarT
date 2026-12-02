@@ -22,7 +22,7 @@ Mean log density of held-out cells under \eqn{N_G(\mu,\Sigma)},
 \deqn{\ell = \frac{1}{|\mathcal T|}\sum_{c\in\mathcal T}
 \log\phi_G(x_c;\mu,\Sigma).}
 Its expectation is maximised at the true mean and covariance whatever
-the law of the cells (Stein's loss), so it is a legitimate loss for
+the law of the cells, so it is a legitimate loss for
 choosing a covariance estimate even for non-Gaussian cells. It is the
 selector used by \code{\link[=estimate_covariance_shrinkage]{estimate_covariance_shrinkage()}}.
 }

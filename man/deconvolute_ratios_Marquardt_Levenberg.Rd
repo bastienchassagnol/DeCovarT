@@ -94,9 +94,9 @@ iterations for the optimiser (same roles as \code{reltol} / \code{maxit} in
 ILR coordinates, log-likelihood and optimiser diagnostics instead of
 the proportion vector.}
 
-\item{initial_p}{Optional start: \code{NULL} / \code{"barycentre"} (default
-equi-balanced), a length-\eqn{J} numeric vector, \code{"dirichlet"}, or
-\code{"qp"} (mean-only simplex QP). See \code{\link[=starting_simplex]{starting_simplex()}}. Starts
+\item{initial_p}{Optional start: \code{NULL} (default, the floored \code{lsei}
+estimate), \code{"barycentre"}, a length-\eqn{J} numeric vector, or
+\code{"dirichlet"}. See \code{\link[=starting_simplex]{starting_simplex()}}. Starts
 on a simplex face are nudged into the interior so the ILR map is
 defined (ILR methods) and so L-BFGS-B does not start on a
 degenerate \eqn{\boldsymbol{\Sigma}(\boldsymbol{p})}.}

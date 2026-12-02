@@ -199,9 +199,8 @@ per scenario.
 
 The EEV family isolates orientation: equal volumes and shapes, so the
 covariance information comes only from the rotation of each type's
-ellipsoid. Celeux and Govaert (1995, conclusion)
-<!-- [CHECK: add Celeux G, Govaert G (1995) Pattern Recognition 28:781-793
-to Zotero and replace this text by its citekey] -->
+ellipsoid. Celeux and Govaert
+[-@celeuxGaussianParsimoniousClustering1995, p. 792]
 recommend the opposite simplification for parsimonious models: let the
 volumes $\lambda_j=\lvert\boldsymbol\Sigma_j\rvert^{1/G}$ vary. The second
 arm is the simplest such family, VII:
@@ -474,7 +473,45 @@ absolute value. {#tbl-mc-gain}
 
 ## Start points {#sec-mc-starts}
 
-START_PLACEHOLDER
+| Law, $n$ | Composition | default (`lsei`) | barycentre | DeMixSC | multistart |
+|---|---|---|---|---|---|
+| single cell, $10^2$ | balanced | $-0.045$ | $-0.045$ | $-0.044$ | $-0.045$ |
+| single cell, $10^2$ | highly unbalanced | $-0.134$ | $-0.131$ | $-0.134$ | $-0.134$ |
+| population | balanced | $-0.033$ | $-0.036$ | $-0.033$ | $-0.034$ |
+| population | moderately unbalanced | $-0.014$ | $-0.019$ | $-0.012$ | $-0.021$ |
+| population | highly unbalanced | $-0.018$ | $-0.024$ | $-0.013$ | $-0.022$ |
+
+: RMSE of Newton–Raphson from four starts minus RMSE of GLS at the true
+composition, EEV, $f^\star=0.10$, median over five realisations. Median
+Monte Carlo standard errors: 0.004 to 0.009 (single cell, $n=10^2$),
+0.002 to 0.007 (population). {#tbl-mc-starts}
+
+- With equal covariances ($f^\star=0$) every start agrees with GLS within
+  0.0006 under the single-cell law, at every $n$ and in both families.
+  Under the population law the multistart equals the default start, and
+  the DeMixSC start differs by up to 0.008 (highly unbalanced, Monte
+  Carlo standard error 0.006).
+- At $f^\star=0.10$ the four starts agree within 0.003 under the
+  single-cell law (@tbl-mc-starts; VII gives the same picture). Under the
+  population law they differ by up to 0.009 at the unbalanced
+  compositions, one to two standard errors, with no start best
+  everywhere.
+- The multistart finds a higher log-likelihood than the default start (by
+  more than $10^{-4}$) in at most 0.7% of the bulks under the population
+  law and at $n=10^2$. It does so in 2.4% of the bulks at $n=10^3$ and in
+  7.2% (EEV) and 7.5% (VII) at $n=10^4$, at the highly unbalanced
+  composition. The barycentre start beats the default in at most 0.6% of
+  the bulks; the default beats the multistart in at most 0.015%.
+- Expectation 7 holds. With the default start Newton–Raphson equals GLS
+  at $f^\star=0$, and the likelihood has several local maxima only near a
+  face, where the narrow peaks of large $n$ leave room for them. The
+  higher maxima do not change the RMSE at the precision reported: at
+  $n=10^4$, highly unbalanced, every start gives $-0.0022$ (EEV).
+- Under the population law, at the unbalanced compositions, the
+  multistart raises the log-likelihood by more than $10^{-4}$ in fewer
+  than 0.8% of the bulks, yet the RMSE differs by up to 0.009 between
+  starts. A likelihood that is flat near its maximum would let the start
+  decide where the fit stops (interpretation, not tested).
 
 ## What the covariance derivative adds under the population law {#sec-mc-population}
 
