@@ -69,21 +69,18 @@ jobs:
       - name: Install packages MEAD loads but does not declare
         shell: Rscript {0}
         run: |
+          cran <- Sys.getenv("RSPM", unset = "")
+          if (!nzchar(cran)) cran <- "https://cloud.r-project.org"
+          options(repos = c(CRAN = cran))
           install.packages(
             c("zigg", "Rcpp", "RcppParallel", "Rfast", "Matrix", "cluster",
-              "ashr", "SQUAREM")
+              "ashr", "SQUAREM", "BiocManager", "remotes")
           )
-          if (!requireNamespace("BiocManager", quietly = TRUE)) {
-            install.packages("BiocManager")
-          }
           BiocManager::install(
             c("SingleCellExperiment", "qvalue"),
             update = FALSE,
             ask = FALSE
           )
-          if (!requireNamespace("remotes", quietly = TRUE)) {
-            install.packages("remotes")
-          }
           remotes::install_github("mengyin/vashr", upgrade = "never")
 
       # setup-r-dependencies caches the pak library with actions/cache.
@@ -193,21 +190,18 @@ jobs:
       - name: Install packages MEAD loads but does not declare
         shell: Rscript {0}
         run: |
+          cran <- Sys.getenv("RSPM", unset = "")
+          if (!nzchar(cran)) cran <- "https://cloud.r-project.org"
+          options(repos = c(CRAN = cran))
           install.packages(
             c("zigg", "Rcpp", "RcppParallel", "Rfast", "Matrix", "cluster",
-              "ashr", "SQUAREM")
+              "ashr", "SQUAREM", "BiocManager", "remotes")
           )
-          if (!requireNamespace("BiocManager", quietly = TRUE)) {
-            install.packages("BiocManager")
-          }
           BiocManager::install(
             c("SingleCellExperiment", "qvalue"),
             update = FALSE,
             ask = FALSE
           )
-          if (!requireNamespace("remotes", quietly = TRUE)) {
-            install.packages("remotes")
-          }
           remotes::install_github("mengyin/vashr", upgrade = "never")
 
       - uses: r-lib/actions/setup-r-dependencies@v2
