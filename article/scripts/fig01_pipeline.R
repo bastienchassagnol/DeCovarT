@@ -9,7 +9,9 @@
 # a study (the Suppinger application is Figure 4).
 #
 #   a1  presence gate          genes x types tile, a marker and a null gene
-#   a2  unadjusted p-values    histogram, flat null part and a spike near 0
+#   a2  one-way ANOVA          a gene that fails and a gene that passes, with
+#                              the split of the sum of squares (SS_B, SS_W)
+#   a3  unadjusted p-values    histogram, flat null part and a spike near 0
 #   b1  regularised R_j        correlation tiles at three shrinkage levels
 #   b2  bulk log-likelihood    profile log-likelihood against lambda
 #   e1  omnibus test           compositions of a normal and a test group
@@ -123,7 +125,121 @@ panel_a1 <- ggplot(a1_data, aes(gene, type)) +
   theme_slide() +
   theme(axis.text = element_blank(), panel.grid.major = element_blank())
 
-# --- a2: histogram of the unadjusted p-values -------------------------------
+# --- a2: one-way ANOVA of the cell-type effect, two toy genes ----------------
+# Gene 1: close type means and a wide spread within types (small F, dropped).
+# Gene 2: distant type means and tight types (large F, kept). Thin grey lines
+# are the deviations from the type mean (SS_W); thick orange bars are the type
+# mean minus the overall mean (SS_B, each counted once per cell). The bar on
+# the right splits the total sum of squares into SS_B and SS_W.
+
+a2_n <- 8L
+a2_spec <- list(
+  `1` = list(mean = c(5.0, 5.4, 4.7), sd = 1.0),
+  `2` = list(mean = c(3.0, 6.4, 4.6), sd = 0.35)
+)
+a2_cells <- withr::with_seed(20261202L, do.call(rbind, lapply(names(a2_spec), function(g) {
+  data.frame(
+    gene = g,
+    type = rep(1:3, each = a2_n),
+    x = rep(1:3, each = a2_n) + rep(seq(-0.27, 0.27, length.out = a2_n), 3L),
+    value = stats::rnorm(3L * a2_n, rep(a2_spec[[g]]$mean, each = a2_n), a2_spec[[g]]$sd)
+  )
+})))
+a2_cells$type_mean <- stats::ave(a2_cells$value, a2_cells$gene, a2_cells$type)
+a2_cells$grand <- stats::ave(a2_cells$value, a2_cells$gene)
+a2_ss <- data.frame(
+  gene = names(a2_spec),
+  ss_b = as.vector(tapply((a2_cells$type_mean - a2_cells$grand)^2, a2_cells$gene, sum)),
+  ss_w = as.vector(tapply((a2_cells$value - a2_cells$type_mean)^2, a2_cells$gene, sum))
+)
+a2_df <- c(3L - 1L, 3L * a2_n - 3L)
+a2_ss$f <- (a2_ss$ss_b / a2_df[1]) / (a2_ss$ss_w / a2_df[2])
+a2_ss$p <- stats::pf(a2_ss$f, a2_df[1], a2_df[2], lower.tail = FALSE)
+# self-check: the hand-made split matches R's one-way ANOVA, and the toy genes
+# fall on the intended sides of the test
+for (g in a2_ss$gene) {
+  one <- a2_cells[a2_cells$gene == g, ]
+  ref <- stats::oneway.test(value ~ factor(type), data = one, var.equal = TRUE)
+  stopifnot(isTRUE(all.equal(unname(ref$statistic), a2_ss$f[a2_ss$gene == g])))
+}
+stopifnot(a2_ss$p[1] > 0.1, a2_ss$p[2] < 0.001)
+
+a2_ss$label <- sprintf(
+  "gene %s: %s, F = %s", a2_ss$gene, c("dropped", "kept"),
+  ifelse(a2_ss$f < 10, sprintf("%.1f", a2_ss$f), sprintf("%.0f", a2_ss$f))
+)
+a2_label <- function(gene) factor(a2_ss$label[match(gene, a2_ss$gene)], levels = a2_ss$label)
+a2_cells$label <- a2_label(a2_cells$gene)
+a2_means <- unique(a2_cells[c("gene", "label", "type", "type_mean", "grand")])
+
+# the decomposition bar spans the shared y range: SS_B at the bottom, SS_W on top
+a2_lo <- min(a2_cells$value)
+a2_hi <- max(a2_cells$value)
+a2_ss$share_b <- a2_ss$ss_b / (a2_ss$ss_b + a2_ss$ss_w)
+a2_ss$split <- a2_lo + a2_ss$share_b * (a2_hi - a2_lo)
+a2_bar <- data.frame(
+  label = a2_label(rep(a2_ss$gene, 2L)),
+  part = rep(c("between", "within"), each = nrow(a2_ss)),
+  ymin = c(rep(a2_lo, nrow(a2_ss)), a2_ss$split),
+  ymax = c(a2_ss$split, rep(a2_hi, nrow(a2_ss)))
+)
+a2_bar_text <- data.frame(
+  label = a2_bar$label,
+  part = a2_bar$part,
+  y = c(pmax((a2_lo + a2_ss$split) / 2, a2_lo + 0.06 * (a2_hi - a2_lo)), (a2_ss$split + a2_hi) / 2),
+  text = sprintf(
+    "SS[%s]*': '*%s*'%%'", rep(c("B", "W"), each = nrow(a2_ss)),
+    round(100 * c(a2_ss$share_b, 1 - a2_ss$share_b))
+  )
+)
+colour_within <- "#a39e93"
+
+panel_a2 <- ggplot() +
+  geom_segment(
+    data = a2_cells, aes(x = x, xend = x, y = value, yend = type_mean),
+    colour = colour_within, linewidth = 0.3
+  ) +
+  geom_segment(
+    data = a2_means, aes(x = 0.6, xend = 3.6, y = grand, yend = grand),
+    colour = colour_ink, linetype = "22", linewidth = 0.35
+  ) +
+  geom_segment(
+    data = a2_means, aes(x = type + 0.4, xend = type + 0.4, y = grand, yend = type_mean),
+    colour = colour_mark, linewidth = 1.1
+  ) +
+  geom_segment(
+    data = a2_means, aes(x = type - 0.32, xend = type + 0.32, y = type_mean, yend = type_mean),
+    colour = colour_ink, linewidth = 0.5
+  ) +
+  geom_point(data = a2_cells, aes(x, value, colour = factor(type)), size = 0.7) +
+  geom_rect(
+    data = a2_bar, aes(xmin = 4.05, xmax = 4.4, ymin = ymin, ymax = ymax, fill = part),
+    colour = "white", linewidth = 0.2
+  ) +
+  geom_text(
+    data = a2_bar_text, aes(x = 4.5, y = y, label = text, colour = part),
+    parse = TRUE, hjust = 0, size = mm_text * 6 / 7, family = font_family
+  ) +
+  facet_wrap(~label, ncol = 1L) +
+  scale_colour_manual(values = c(
+    stats::setNames(unname(generic_colours[1:3]), 1:3),
+    between = colour_mark, within = "#6f6a61"
+  )) +
+  scale_fill_manual(values = c(between = colour_mark, within = colour_bar)) +
+  scale_x_continuous(
+    limits = c(0.55, 6.1), expand = c(0, 0), breaks = 1:3,
+    labels = sprintf("{%s **CT%d**}", generic_colours[1:3], 1:3)
+  ) +
+  labs(x = NULL, y = "expression") +
+  theme_slide() +
+  theme(
+    axis.text.y = element_blank(), panel.grid.major = element_blank(),
+    axis.text.x = marquee::element_marquee(size = pt, family = font_family, hjust = 0.5),
+    strip.text = element_text(hjust = 0, face = "bold", colour = colour_ink, size = pt),
+    panel.spacing = unit(1.5, "mm")
+  )
+
+# --- a3: histogram of the unadjusted p-values -------------------------------
 # 85 % null genes (uniform p) and 15 % genes with a cell-type effect (p near
 # 0). Bins of 0.05; dashed line at pi0 m / 20, the height of the null part.
 
@@ -134,17 +250,12 @@ a2_bins <- data.frame(lower = seq(0, 0.95, by = 0.05))
 a2_bins$count <- as.vector(table(cut(a2_p, seq(0, 1, by = 0.05), include.lowest = TRUE)))
 a2_bins$signal <- a2_bins$count > 1.5 * a2_line
 
-panel_a2 <- ggplot(a2_bins) +
+panel_a3 <- ggplot(a2_bins) +
   geom_rect(
     aes(xmin = lower, xmax = lower + 0.05, ymin = 0, ymax = count, fill = signal),
     colour = "white", linewidth = 0.25
   ) +
   geom_hline(yintercept = a2_line, linetype = "dashed", colour = colour_ink, linewidth = 0.4) +
-  annotate(
-    "text", x = 1, y = a2_line, hjust = 1, vjust = -0.5,
-    label = "hat(pi)[0] * m / 20", parse = TRUE,
-    size = mm_text, colour = colour_ink, family = font_family
-  ) +
   annotate(
     "text", x = 0.075, y = max(a2_bins$count), hjust = 0, vjust = 1,
     label = "genes with a\ncell-type effect", lineheight = 0.9,
@@ -295,8 +406,9 @@ panel_e3 <- ggplot(e3_curve, aes(x, density)) +
 
 # --- Write the glyphs at their slot sizes (mm) ------------------------------
 
-save_panel(panel_a1, "a1_presence", 50, 28)
-save_panel(panel_a2, "a2_pvalues", 50, 28)
+save_panel(panel_a1, "a1_presence", 33, 28)
+save_panel(panel_a2, "a2_anova", 38, 36)
+save_panel(panel_a3, "a3_pvalues", 31, 28)
 save_panel(panel_b1, "b1_shrinkage", 60, 24)
 save_panel(panel_b2, "b2_loglik", 50, 34)
 save_panel(panel_e1, "e1_composition", 32, 17)

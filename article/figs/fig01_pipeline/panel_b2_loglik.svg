@@ -53,15 +53,15 @@
 <circle cx='126.46' cy='10.99' r='1.29' style='stroke-width: 0.45; stroke: #1D4E89; fill: #1D4E89;' />
 <circle cx='138.36' cy='14.73' r='1.29' style='stroke-width: 0.45; stroke: #1D4E89; fill: #1D4E89;' />
 <circle cx='78.86' cy='4.37' r='2.15' style='stroke-width: 0.45; stroke: #C45C26; fill: #C45C26;' />
-<text x='83.73' y='71.75' style='font-size: 8.05px;fill: #C45C26; font-family: "Standard Symbols PS";' textLength='4.42px' lengthAdjust='spacingAndGlyphs'>λ</text>
-<text x='82.43' y='73.32' style='font-size: 8.05px;fill: #C45C26; font-family: "Noto Sans";' textLength='4.61px' lengthAdjust='spacingAndGlyphs'>^</text>
+<text x='82.43' y='71.75' style='font-size: 8.05px;fill: #C45C26; font-family: "DejaVu Sans";' textLength='4.77px' lengthAdjust='spacingAndGlyphs'>λ</text>
+<text x='82.51' y='67.21' style='font-size: 8.05px;fill: #C45C26; font-family: "Noto Sans";' textLength='4.61px' lengthAdjust='spacingAndGlyphs'>^</text>
 </g>
 <g clip-path='url(#cpMC4wMHwxNDEuNzN8MC4wMHw5Ni4zOA==)'>
 <text x='19.37' y='83.26' text-anchor='middle' style='font-size: 7.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='4.00px' lengthAdjust='spacingAndGlyphs'>0</text>
 <text x='78.86' y='83.26' text-anchor='middle' style='font-size: 7.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='9.88px' lengthAdjust='spacingAndGlyphs'>0.5</text>
 <text x='138.36' y='83.26' text-anchor='middle' style='font-size: 7.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='4.00px' lengthAdjust='spacingAndGlyphs'>1</text>
-<text x='45.71' y='92.01' style='font-size: 7.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='64.55px' lengthAdjust='spacingAndGlyphs'>regularisation level </text>
-<text x='110.26' y='92.01' style='font-size: 7.00px;fill: #1C2B24; font-family: "Standard Symbols PS";' textLength='3.84px' lengthAdjust='spacingAndGlyphs'>λ</text>
+<text x='44.52' y='92.01' style='font-size: 7.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='64.55px' lengthAdjust='spacingAndGlyphs'>regularisation level </text>
+<text x='109.07' y='92.01' style='font-size: 7.00px;fill: #1C2B24; font-family: "DejaVu Sans";' textLength='4.14px' lengthAdjust='spacingAndGlyphs'>λ</text>
 <text transform='translate(6.00,38.06) rotate(-90)' text-anchor='middle' style='font-size: 7.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='67.75px' lengthAdjust='spacingAndGlyphs'>profile log-likelihood</text>
 <text transform='translate(13.56,38.06) rotate(-90)' text-anchor='middle' style='font-size: 7.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='64.34px' lengthAdjust='spacingAndGlyphs'>of the bulk samples</text>
 </g>
