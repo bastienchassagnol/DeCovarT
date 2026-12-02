@@ -1,23 +1,20 @@
 #!/usr/bin/env Rscript
-# Figure 1 of article/main_layout.tex: the DeCovarT pipeline applied to the
-# Suppinger gastruloids. This script draws the ggplot2 panels only; the
-# layout, the schematic shapes and the graphical model are drawn by
-# article/scripts/fig01_pipeline.tex, which includes these panels.
+# Figure 1 of article/main_layout.tex: the DeCovarT pipeline, as a diagnostic
+# of organoids whose cell composition diverges from normal development. This
+# script draws the ggplot2 glyphs only; the layout, the workflow, the
+# schematic shapes and the graphical model are drawn by
+# article/scripts/fig01_pipeline.tex, which includes these glyphs.
 #
-#   a1  presence gate          symbolic (seeded toy counts)
-#   a2  permuted Welch G       symbolic (seeded toy null)
-#   a3  Benjamini-Hochberg     symbolic (seeded toy p-values)
-#   a4  gene funnel            real counts, tier (i) and tier (ii) tables
-#   b1  shrinkage of R_j       symbolic (seeded toy correlation)
-#   b2  bulk log-likelihood    symbolic curve, no values on the y axis
-#   d   96 h compositions      real DeCovarT estimates, standard and early Wnt
+# Every glyph is symbolic: seeded toy data, no axis values, nothing read from
+# a study (the Suppinger application is Figure 4).
 #
-# Inputs, read from the reproducibility repository (sibling folder):
-#   output/feature_selection/tier_01/gene_filter_summary.csv
-#   output/feature_selection/tier_02/selected_<time>.csv
-#   output/deconvolution/proportions_long.csv
-#   output/deconvolution/observed_proportions.csv
-#   data/dictionaries/suppinger_celltype_colours.csv
+#   a1  presence gate          genes x types tile, a marker and a null gene
+#   a2  unadjusted p-values    histogram, flat null part and a spike near 0
+#   b1  regularised R_j        correlation tiles at three shrinkage levels
+#   b2  bulk log-likelihood    profile log-likelihood against lambda
+#   e1  omnibus test           compositions of a normal and a test group
+#   e2  contrasts              log-ratio per type with an interval
+#   e3  presence of a type     boundary LRT, null 1/2 chi2_0 + 1/2 chi2_1
 #
 # Build, from the DeCovarT repository root:
 #   Rscript --no-save --no-restore article/scripts/fig01_pipeline.R
@@ -26,32 +23,10 @@
 #   cd ../figs && pdftocairo -svg fig01_pipeline.pdf fig01_pipeline.svg
 #
 # Outputs: article/figs/fig01_pipeline/panel_*.{svg,pdf} (svglite, then
-# Inkscape for the PDF that LuaLaTeX includes) and
-# article/figs/fig01_pipeline/values.tex (gene counts and cell-type colours
-# for TikZ).
-# Each panel is written at the size of its slot in the .tex, in mm, so
-# nothing is rescaled and the 7 pt type stays 7 pt on the A4 page.
+# Inkscape for the PDF that LuaLaTeX includes). Each glyph is written at the
+# size of its slot in the .tex, in mm, so the type stays 7 pt on the A4 page.
 
 library(ggplot2)
-
-repro <- Sys.getenv(
-  "DECOVART_REPRO",
-  file.path("..", "DeCovarT_reproducibility")
-)
-if (!dir.exists(repro)) {
-  stop(
-    "Reproducibility repository not found at ", repro,
-    "; set DECOVART_REPRO to its path."
-  )
-}
-read_repro <- function(...) {
-  utils::read.csv(
-    file.path(repro, ...),
-    stringsAsFactors = FALSE,
-    fileEncoding = "UTF-8",
-    check.names = FALSE
-  )
-}
 
 out_dir <- file.path("article", "figs", "fig01_pipeline")
 dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
@@ -62,7 +37,7 @@ colour_series <- "#1d4e89"
 colour_mark <- "#c45c26"
 colour_ink <- "#1c2b24"
 colour_grid <- "#e6e1d8"
-colour_fail <- "#b9b4aa"
+colour_bar <- "#d9d3c7"
 font_family <- "Noto Sans"
 pt <- 7
 
@@ -104,10 +79,13 @@ save_panel <- function(plot, name, width_mm, height_mm) {
   invisible(pdf)
 }
 
-times <- c("48h", "72h", "96h")
-time_colours <- c("48h" = "#9db8d9", "72h" = "#5a86b8", "96h" = colour_series)
+# Generic cell types of panel e; off-target in the accent colour.
+generic_types <- c("progenitors", "lineage A", "lineage B", "off-target")
+generic_colours <- stats::setNames(
+  c("#9183E6", "#00AD9A", "#909800", colour_mark), generic_types
+)
 
-# --- a1: presence gate (symbolic) -----------------------------------------
+# --- a1: presence gate ------------------------------------------------------
 # Eight genes in four cell types. Gene 3 is a perfect marker (zero outside
 # one type) and gene 6 is null everywhere: both fail the gate.
 
@@ -145,124 +123,41 @@ panel_a1 <- ggplot(a1_data, aes(gene, type)) +
   theme_slide() +
   theme(axis.text = element_blank(), panel.grid.major = element_blank())
 
-# --- a2: permuted Welch G (symbolic) --------------------------------------
+# --- a2: histogram of the unadjusted p-values -------------------------------
+# 85 % null genes (uniform p) and 15 % genes with a cell-type effect (p near
+# 0). Bins of 0.05; dashed line at pi0 m / 20, the height of the null part.
 
-a2_null <- withr::with_seed(20261124L, data.frame(g = stats::rchisq(1999L, df = 4)))
-g_observed <- 13.5
-panel_a2 <- ggplot(a2_null, aes(g)) +
-  geom_histogram(
-    aes(fill = g >= g_observed),
-    binwidth = 0.75, boundary = 0, colour = "white", linewidth = 0.15
-  ) +
-  geom_vline(xintercept = g_observed, colour = colour_mark, linewidth = 0.6) +
-  annotate(
-    "text", x = g_observed + 0.4, y = Inf, vjust = 1.3, hjust = 0,
-    label = "observed", size = mm_text, colour = colour_mark, family = font_family
-  ) +
-  scale_fill_manual(values = c(`FALSE` = "#d9d3c7", `TRUE` = colour_mark)) +
-  scale_x_continuous(expand = expansion(mult = c(0, 0.02))) +
-  scale_y_continuous(expand = expansion(mult = c(0, 0.05))) +
-  labs(x = "Welch G, permuted labels", y = NULL) +
-  theme_slide() +
-  theme(axis.text = element_blank(), panel.grid.major = element_blank())
+a2_p <- withr::with_seed(20261124L, c(stats::runif(1700L), stats::rbeta(300L, 0.15, 6)))
+a2_pi0 <- min(1, mean(a2_p > 0.5) / 0.5)
+a2_line <- a2_pi0 * length(a2_p) / 20
+a2_bins <- data.frame(lower = seq(0, 0.95, by = 0.05))
+a2_bins$count <- as.vector(table(cut(a2_p, seq(0, 1, by = 0.05), include.lowest = TRUE)))
+a2_bins$signal <- a2_bins$count > 1.5 * a2_line
 
-# --- a3: Benjamini-Hochberg (symbolic) ------------------------------------
-
-a3_data <- withr::with_seed(20261125L, {
-  p <- sort(c(stats::rbeta(12L, 0.25, 30), stats::runif(18L)))
-  m <- length(p)
-  q <- 0.05
-  k <- seq_len(m)
-  passes <- k <= max(c(0L, which(p <= q * k / m)))
-  data.frame(k = k, p = p, passes = passes, m = m, q = q)
-})
-a3_zoom <- a3_data[a3_data$k <= 16L, ]
-panel_a3 <- ggplot(a3_zoom, aes(k, p)) +
-  geom_abline(
-    intercept = 0, slope = a3_data$q[1] / a3_data$m[1],
-    colour = colour_ink, linetype = "dashed", linewidth = 0.4
-  ) +
-  geom_point(aes(colour = passes), size = 1.1) +
-  annotate(
-    "text", x = 16, y = 0.05 * 16 / a3_data$m[1], hjust = 1, vjust = -0.6,
-    label = "0.05 k / m", size = mm_text, colour = colour_ink, family = font_family
-  ) +
-  scale_colour_manual(values = c(`FALSE` = colour_fail, `TRUE` = colour_mark)) +
-  coord_cartesian(ylim = c(0, 0.06)) +
-  labs(x = "rank k of the p-value", y = NULL) +
-  theme_slide() +
-  theme(axis.text = element_blank())
-
-# --- a4: gene funnel (real counts) -----------------------------------------
-
-filters <- read_repro("output", "feature_selection", "tier_01", "gene_filter_summary.csv")
-n_deposited <- unique(filters$genes[filters$rule == "deposited genes"])
-stopifnot(length(n_deposited) == 1L)
-n_presence <- vapply(times, function(tm) {
-  filters$genes[filters$time_point == tm & filters$rule == "enters tier (ii)"]
-}, numeric(1))
-selected <- lapply(times, function(tm) {
-  read_repro("output", "feature_selection", "tier_02", paste0("selected_", tm, ".csv"))$gene
-})
-names(selected) <- times
-n_welch <- vapply(selected, length, integer(1))
-n_union <- length(unique(unlist(selected)))
-
-stage_levels <- c(
-  "deposited symbols",
-  "(1) present in every type\n48 / 72 / 96 h",
-  "(2)+(3) Welch G, BH 0.05\n48 / 72 / 96 h",
-  "panel, union over times"
-)
-funnel <- rbind(
-  data.frame(stage = stage_levels[1], time = "all", genes = n_deposited, slot = 0),
-  data.frame(stage = stage_levels[2], time = times, genes = n_presence, slot = c(-1, 0, 1)),
-  data.frame(stage = stage_levels[3], time = times, genes = n_welch, slot = c(-1, 0, 1)),
-  data.frame(stage = stage_levels[4], time = "union", genes = n_union, slot = 0)
-)
-funnel$row <- match(funnel$stage, rev(stage_levels))
-funnel$y <- funnel$row + 0.27 * -funnel$slot
-funnel$height <- ifelse(funnel$time %in% times, 0.24, 0.55)
-funnel$fill <- ifelse(
-  funnel$time %in% times, time_colours[funnel$time],
-  ifelse(funnel$time == "union", colour_mark, "#8a8f8b")
-)
-# One label per stage; the three dodged bars are 48, 72 and 96 h, top down.
-stage_label <- function(rows) {
-  if (all(rows$time %in% times)) {
-    paste(format(rows$genes, big.mark = ",", trim = TRUE), collapse = " / ")
-  } else {
-    format(rows$genes, big.mark = ",", trim = TRUE)
-  }
-}
-funnel_labels <- do.call(rbind, lapply(split(funnel, funnel$row), function(rows) {
-  data.frame(row = rows$row[1], x = max(rows$genes) / 2 + 400, label = stage_label(rows))
-}))
-half_width <- n_deposited / 2
-
-panel_a4 <- ggplot(funnel) +
+panel_a2 <- ggplot(a2_bins) +
   geom_rect(
-    aes(
-      xmin = -genes / 2, xmax = genes / 2,
-      ymin = y - height / 2, ymax = y + height / 2, fill = fill
-    ),
-    colour = NA
+    aes(xmin = lower, xmax = lower + 0.05, ymin = 0, ymax = count, fill = signal),
+    colour = "white", linewidth = 0.25
   ) +
-  geom_text(
-    data = funnel_labels, aes(x = x, y = row, label = label),
-    hjust = 0, size = mm_text, colour = colour_ink, family = font_family
+  geom_hline(yintercept = a2_line, linetype = "dashed", colour = colour_ink, linewidth = 0.4) +
+  annotate(
+    "text", x = 1, y = a2_line, hjust = 1, vjust = -0.5,
+    label = "hat(pi)[0] * m / 20", parse = TRUE,
+    size = mm_text, colour = colour_ink, family = font_family
   ) +
-  scale_fill_identity() +
-  scale_y_continuous(
-    breaks = seq_along(stage_levels), labels = rev(stage_levels),
-    expand = expansion(add = 0.3)
+  annotate(
+    "text", x = 0.075, y = max(a2_bins$count), hjust = 0, vjust = 1,
+    label = "genes with a\ncell-type effect", lineheight = 0.9,
+    size = mm_text, colour = colour_mark, family = font_family
   ) +
-  scale_x_continuous(limits = c(-half_width, half_width + 8000), expand = c(0, 0)) +
-  labs(x = NULL, y = NULL) +
+  scale_fill_manual(values = c(`FALSE` = colour_bar, `TRUE` = colour_mark)) +
+  scale_x_continuous(breaks = c(0, 0.5, 1), labels = c("0", "0.5", "1"), expand = c(0, 0)) +
+  scale_y_continuous(expand = expansion(mult = c(0, 0.05))) +
+  labs(x = "unadjusted p-value", y = "genes") +
   theme_slide() +
-  theme(axis.text.x = element_blank(), panel.grid.major = element_blank())
+  theme(axis.text.y = element_blank(), panel.grid.major = element_blank())
 
-# --- b1: shrinkage of a correlation matrix (symbolic) ----------------------
+# --- b1: regularisation of a correlation matrix -----------------------------
 
 b1_r <- withr::with_seed(20261126L, {
   g <- 8L
@@ -294,7 +189,7 @@ panel_b1 <- ggplot(b1_data, aes(col, -row, fill = value)) +
   theme_slide() +
   theme(axis.text = element_blank(), panel.grid.major = element_blank(), panel.spacing = unit(2, "mm"))
 
-# --- b2: profile log-likelihood of the bulk against lambda (symbolic) ------
+# --- b2: profile log-likelihood of the bulk against lambda ------------------
 # Shape only: a concave curve with its maximum inside (0, 1). The grid of
 # points mimics the swept levels; the y axis carries no values.
 
@@ -320,102 +215,92 @@ panel_b2 <- ggplot(b2_curve, aes(lambda, ll)) +
   ) +
   scale_x_continuous(breaks = c(0, 0.5, 1), labels = c("0", "0.5", "1"), expand = expansion(add = 0.02)) +
   labs(
-    x = expression(paste("shrinkage level ", lambda)),
-    y = "profile log-likelihood\nof the bulk replicates"
+    x = expression(paste("regularisation level ", lambda)),
+    y = "profile log-likelihood\nof the bulk samples"
   ) +
   theme_slide() +
   theme(axis.text.y = element_blank())
 
-# --- d: compositions at 96 h (real estimates) ------------------------------
+# --- e1: omnibus test, compositions of a normal and a test group ------------
 
-colours_tab <- read_repro("data", "dictionaries", "suppinger_celltype_colours.csv")
-type_colours <- stats::setNames(colours_tab$colour, colours_tab$celltypeannotation)
-
-method_d <- "DeCovarT shrinkage, bulk likelihood | welch"
-props <- read_repro("output", "deconvolution", "proportions_long.csv")
-props <- props[props$method == method_d & props$time == "96h", ]
-if (nrow(props) == 0L) stop("No 96 h rows for ", method_d)
-observed <- read_repro("output", "deconvolution", "observed_proportions.csv")
-observed <- observed[observed$time == "96h", ]
-
-types_96 <- colours_tab$celltypeannotation[colours_tab$celltypeannotation %in% props$cell_type]
-arm_labels <- c(
-  standard = "standard Wnt (pulse at 48 h)",
-  early = "early Wnt (pulse at 24 h)"
+e1_data <- data.frame(
+  group = factor(rep(c("normal", "test"), each = 4L), levels = c("test", "normal")),
+  type = factor(rep(generic_types, 2L), levels = rev(generic_types)),
+  share = c(0.30, 0.38, 0.30, 0.02, 0.36, 0.20, 0.24, 0.20)
 )
-props$arm <- factor(arm_labels[props$arm], levels = arm_labels)
-props$cell_type <- factor(props$cell_type, levels = rev(types_96))
-means <- stats::aggregate(proportion ~ arm + cell_type, data = props, FUN = mean)
-observed$arm <- factor(arm_labels[["standard"]], levels = arm_labels)
-observed$cell_type <- factor(observed$cell_type, levels = rev(types_96))
-
-panel_d <- ggplot(props, aes(proportion, cell_type, colour = cell_type)) +
-  geom_errorbar(
-    data = means, aes(xmin = proportion, xmax = proportion),
-    width = 0.7, linewidth = 0.9, orientation = "y"
+e1_data$letter <- c("P", "A", "B", "O")[match(as.character(e1_data$type), generic_types)]
+panel_e1 <- ggplot(e1_data, aes(share, group, fill = type)) +
+  geom_col(width = 0.7, colour = "white", linewidth = 0.3) +
+  geom_text(
+    aes(label = ifelse(share >= 0.1, letter, "")),
+    position = position_stack(vjust = 0.5),
+    size = mm_text, colour = "white", family = font_family, fontface = "bold"
   ) +
-  geom_point(size = 1.4, alpha = 0.85) +
-  geom_point(
-    data = observed, aes(x = observed), shape = 5, size = 1.8,
-    colour = colour_ink, stroke = 0.4
-  ) +
-  facet_wrap(~arm, nrow = 1L) +
-  scale_colour_manual(values = type_colours) +
-  scale_x_continuous(
-    limits = c(0, 1), breaks = c(0, 0.25, 0.5, 0.75, 1),
-    labels = c("0", "0.25", "0.5", "0.75", "1")
-  ) +
-  labs(x = "estimated proportion (dots: 3 bulk replicates; bar: mean)", y = NULL) +
+  scale_fill_manual(values = generic_colours) +
+  scale_x_continuous(expand = c(0, 0)) +
+  labs(x = "composition", y = NULL) +
   theme_slide() +
-  theme(panel.spacing = unit(5, "mm"))
+  theme(axis.text.x = element_blank(), panel.grid.major = element_blank())
 
-# --- Values and cell-type colours for TikZ ---------------------------------
+# --- e2: contrasts, log-ratio test / normal per type with an interval -------
 
-tikz_names <- c(
-  "Ectopic pluripotency" = "ctEctopic",
-  "Naïve pluripotency" = "ctNaive",
-  "Epiblast" = "ctEpiblast",
-  "Primitive streak" = "ctStreak",
-  "Caudal mesoderm" = "ctCaudal",
-  "Pre-somitic mesoderm" = "ctPSM",
-  "Somite differentiation front" = "ctSomite",
-  "Gut" = "ctGut"
+e2_data <- data.frame(
+  type = factor(generic_types, levels = rev(generic_types)),
+  estimate = c(0.25, -0.9, -0.2, 1.6),
+  half = c(0.45, 0.4, 0.4, 0.5)
 )
-stopifnot(all(names(tikz_names) %in% names(type_colours)))
-big <- function(x) format(x, big.mark = ",", trim = TRUE)
-writeLines(
-  c(
-    "% Written by article/scripts/fig01_pipeline.R; do not edit by hand.",
-    "% Colours: data/dictionaries/suppinger_celltype_colours.csv (reproducibility repository).",
-    sprintf(
-      "\\definecolor{%s}{HTML}{%s}",
-      tikz_names, sub("^#", "", type_colours[names(tikz_names)])
-    ),
-    sprintf("\\newcommand{\\nDeposited}{%s}", big(n_deposited)),
-    sprintf("\\newcommand{\\nPresence}{%s}", paste(big(n_presence), collapse = " / ")),
-    sprintf("\\newcommand{\\nWelch}{%s}", paste(big(n_welch), collapse = " / ")),
-    sprintf("\\newcommand{\\nUnion}{%s}", big(n_union)),
-    sprintf("\\newcommand{\\nGenesD}{%s}", big(unique(props$genes)))
-  ),
-  file.path(out_dir, "values.tex"),
-  useBytes = TRUE
-)
+panel_e2 <- ggplot(e2_data, aes(estimate, type, colour = type)) +
+  geom_vline(xintercept = 0, linetype = "dashed", colour = colour_ink, linewidth = 0.35) +
+  geom_errorbar(
+    aes(xmin = estimate - half, xmax = estimate + half),
+    width = 0, linewidth = 0.6, orientation = "y"
+  ) +
+  geom_point(size = 1.4) +
+  scale_colour_manual(values = generic_colours) +
+  labs(x = "log-ratio", y = NULL) +
+  theme_slide() +
+  theme(axis.text.x = element_blank(), panel.grid.major.y = element_blank())
 
-# --- Write the panels at their slot sizes (mm) ------------------------------
+# --- e3: presence of a type, boundary likelihood-ratio test -----------------
+# Under H0: p_j = 0 (on the boundary), the LRT is 1/2 chi2_0 + 1/2 chi2_1:
+# a point mass of 1/2 at 0 (arrow) and half a chi-squared(1) density.
 
-save_panel(panel_a1, "a1_presence", 34, 23)
-save_panel(panel_a2, "a2_welch", 34, 23)
-save_panel(panel_a3, "a3_bh", 34, 23)
-save_panel(panel_a4, "a4_funnel", 112, 28)
+e3_curve <- data.frame(x = seq(0.08, 8, length.out = 300L))
+e3_curve$density <- 0.5 * stats::dchisq(e3_curve$x, df = 1)
+e3_observed <- 5.8
+panel_e3 <- ggplot(e3_curve, aes(x, density)) +
+  geom_area(
+    data = e3_curve[e3_curve$x >= e3_observed, ], fill = colour_mark, alpha = 0.35
+  ) +
+  geom_line(colour = colour_series, linewidth = 0.6) +
+  annotate(
+    "segment", x = 0, xend = 0, y = 0, yend = max(e3_curve$density),
+    colour = colour_series, linewidth = 0.9,
+    arrow = grid::arrow(length = unit(1.2, "mm"), type = "closed")
+  ) +
+  annotate(
+    "text", x = 0.35, y = max(e3_curve$density), hjust = 0, vjust = 1,
+    label = "1/2 at 0", size = mm_text, colour = colour_series, family = font_family
+  ) +
+  geom_vline(xintercept = e3_observed, colour = colour_mark, linewidth = 0.5) +
+  annotate(
+    "text", x = e3_observed - 0.2, y = max(e3_curve$density) * 0.45, hjust = 1,
+    label = "observed", size = mm_text, colour = colour_mark, family = font_family
+  ) +
+  scale_x_continuous(expand = expansion(add = c(0.1, 0.2))) +
+  scale_y_continuous(expand = expansion(mult = c(0, 0.05))) +
+  labs(x = "likelihood-ratio statistic", y = NULL) +
+  theme_slide() +
+  theme(axis.text = element_blank(), panel.grid.major = element_blank())
+
+# --- Write the glyphs at their slot sizes (mm) ------------------------------
+
+save_panel(panel_a1, "a1_presence", 50, 28)
+save_panel(panel_a2, "a2_pvalues", 50, 28)
 save_panel(panel_b1, "b1_shrinkage", 60, 24)
 save_panel(panel_b2, "b2_loglik", 50, 34)
-save_panel(panel_d, "d_composition", 112, 30)
+save_panel(panel_e1, "e1_composition", 32, 17)
+save_panel(panel_e2, "e2_contrast", 32, 17)
+save_panel(panel_e3, "e3_boundary", 32, 17)
 
-cat(
-  "Genes: deposited", n_deposited,
-  "| presence", paste(n_presence, collapse = "/"),
-  "| Welch G + BH", paste(n_welch, collapse = "/"),
-  "| union", n_union, "\n"
-)
-print(means, digits = 2)
 sessioninfo::session_info(pkgs = "attached")

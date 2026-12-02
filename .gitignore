@@ -102,6 +102,8 @@ graphify-out/
 
 # Generated manuals and article PDF (CI / local latexmk)
 article/*.pdf
+# Figure design references (e.g. article/figs/*/inspiration)
+**/inspiration/
 output/manual/
 
 # scripts/generate_random_markov_network.R: exploratory outputs (gene

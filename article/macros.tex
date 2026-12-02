@@ -35,7 +35,7 @@
 
 % To name R packages
 \newcommand{\CRANpkg}[1]{\href{https://CRAN.R-project.org/package=#1}{\textbf{#1}}}
-\newcommand{\strong}[1]{\texorpdfstring%
+\providecommand{\strong}[1]{\texorpdfstring%
 {{\normalfont\fontseries{b}\selectfont #1}}%
 {#1}}
 \newcommand{\code}[1]{\verb|#1|}
@@ -50,5 +50,7 @@
   fixedpar/.style={const, draw, minimum size=16pt, inner sep=2pt, font=\small},
   techobs/.style={obs, draw=scalecol, fill=scalecol!20, thick},
   eqnote/.style={font=\scriptsize, align=center, inner sep=1pt},
-  panellabel/.style={font=\small\bfseries, anchor=south west, align=left}
+  panellabel/.style={font=\small\bfseries, anchor=south west, align=left},
+  % small copy of a bayesnet node, for a node-type key beside a DAG
+  dagkey/.style={minimum size=9pt, inner sep=0pt, line width=0.6pt}
 }

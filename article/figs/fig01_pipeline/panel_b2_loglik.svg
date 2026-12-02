@@ -60,10 +60,10 @@
 <text x='19.37' y='83.26' text-anchor='middle' style='font-size: 7.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='4.00px' lengthAdjust='spacingAndGlyphs'>0</text>
 <text x='78.86' y='83.26' text-anchor='middle' style='font-size: 7.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='9.88px' lengthAdjust='spacingAndGlyphs'>0.5</text>
 <text x='138.36' y='83.26' text-anchor='middle' style='font-size: 7.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='4.00px' lengthAdjust='spacingAndGlyphs'>1</text>
-<text x='52.38' y='92.01' style='font-size: 7.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='51.22px' lengthAdjust='spacingAndGlyphs'>shrinkage level </text>
-<text x='103.60' y='92.01' style='font-size: 7.00px;fill: #1C2B24; font-family: "Standard Symbols PS";' textLength='3.84px' lengthAdjust='spacingAndGlyphs'>λ</text>
+<text x='45.71' y='92.01' style='font-size: 7.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='64.55px' lengthAdjust='spacingAndGlyphs'>regularisation level </text>
+<text x='110.26' y='92.01' style='font-size: 7.00px;fill: #1C2B24; font-family: "Standard Symbols PS";' textLength='3.84px' lengthAdjust='spacingAndGlyphs'>λ</text>
 <text transform='translate(6.00,38.06) rotate(-90)' text-anchor='middle' style='font-size: 7.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='67.75px' lengthAdjust='spacingAndGlyphs'>profile log-likelihood</text>
-<text transform='translate(13.56,38.06) rotate(-90)' text-anchor='middle' style='font-size: 7.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='68.84px' lengthAdjust='spacingAndGlyphs'>of the bulk replicates</text>
+<text transform='translate(13.56,38.06) rotate(-90)' text-anchor='middle' style='font-size: 7.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='64.34px' lengthAdjust='spacingAndGlyphs'>of the bulk samples</text>
 </g>
 </g>
 </svg>

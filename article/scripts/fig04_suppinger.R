@@ -1,11 +1,13 @@
 #!/usr/bin/env Rscript
 # Figure 4 of article/main_layout.tex: DeCovarT on the Suppinger gastruloids.
-# This script draws the ggplot2 panels c-j and arranges them with
+# This script draws the ggplot2 panels a and c-j, and arranges c-j with
 # cowplot::plot_grid() into one block; article/scripts/fig04_suppinger.tex
-# draws the schematic panels a (pipeline) and b (design) in TikZ and
+# draws the gastruloids of panel a and the design of panel b in TikZ and
 # includes the block below them, on one portrait A4 page.
 #
-#   c  genes removed per tier (i) rule      fs_tier1_gene_filters.rds
+#   a  96 h compositions, two Wnt arms      proportions_long.csv (final model),
+#                                           saved apart as panel_a_composition
+#   c  gene funnel to the union panel       gene_filter_summary.csv, selected_<time>.csv
 #   d  gate and rank (permuted Welch G)     fs_tier2_gate_rank.rds
 #   e  UpSet of the confirmed genes (A)     fs_deg_superiority_upset.rds
 #   f  curated enrichment themes            fs_enrichment_lollipop.rds
@@ -23,9 +25,10 @@
 #   latexmk -c -outdir=../figs fig04_suppinger.tex
 #   cd ../figs && pdftocairo -svg fig04_suppinger.pdf fig04_suppinger.svg
 #
-# Outputs: article/figs/fig04_suppinger/panel_block.{svg,pdf} (svglite, then
-# Inkscape for the PDF that LuaLaTeX includes) and da_contrasts.csv (the
-# numbers of panel j). The block is written at the size of its slot in the
+# Outputs: article/figs/fig04_suppinger/panel_block.{svg,pdf} and
+# panel_a_composition.{svg,pdf} (svglite, then Inkscape for the PDF that
+# LuaLaTeX includes), values.tex (cell-type and time colours for TikZ) and
+# da_contrasts.csv (the numbers of panel j). The block is written at the size of its slot in the
 # .tex, in mm, so the 7 pt type stays 7 pt on the page.
 
 library(ggplot2)
@@ -126,46 +129,115 @@ stopifnot(length(scored) == 9L)
 type_colours <- stats::setNames(dict$colour, dict$celltypeannotation)[scored]
 type_number <- stats::setNames(seq_along(scored), scored)
 
-# --- c: genes removed per tier (i) rule -------------------------------------
+# --- Time colours, shared by panels b (TikZ design) and c ------------------
+# Ordered multi-hue ramp (colorspace "Plasma"); its light yellow end is
+# dropped, it has no contrast on white.
+time_colours <- stats::setNames(colorspace::sequential_hcl(4L, "Plasma")[1:3], times)
 
-filters <- rds_repro(
-  "output", "feature_selection", "tier_01", "figures", "fs_tier1_gene_filters.rds"
-)$gene_summary
-rules <- c(
-  "zero in every cell of the slot" = "Zero in the slot",
-  "not shared one-to-one with the bulk" = "Not one-to-one\nwith the bulk",
-  "fails the presence gate (>= 20 cells, >= 2 in every type, variance > 0)" =
-    "Fails the\npresence gate"
+# --- a: 96 h compositions, standard against early Wnt (real estimates) -------
+
+method_a <- "DeCovarT shrinkage, bulk likelihood | welch"
+a_props <- read_repro("output", "deconvolution", "proportions_long.csv")
+a_props <- a_props[a_props$method == method_a & a_props$time == "96h", ]
+if (nrow(a_props) == 0L) stop("No 96 h rows for ", method_a)
+observed <- read_repro("output", "deconvolution", "observed_proportions.csv")
+observed <- observed[observed$time == "96h", ]
+all_colours <- stats::setNames(dict$colour, dict$celltypeannotation)
+types_96 <- dict$celltypeannotation[dict$celltypeannotation %in% a_props$cell_type]
+arm_labels <- c(
+  standard = "standard Wnt (pulse at 48 h)",
+  early = "early Wnt (pulse at 24 h)"
 )
-c_data <- filters[filters$rule %in% names(rules), , drop = FALSE]
-stopifnot(nrow(c_data) == 9L)
-c_data$label <- unname(rules[c_data$rule])
-c_data$label <- factor(
-  c_data$label,
-  levels = names(sort(tapply(c_data$genes, c_data$label, sum)))
-)
-c_data$time <- pretty_time(c_data$time_point)
-c_data$inside <- c_data$genes > 8000
+a_props$arm <- factor(arm_labels[a_props$arm], levels = arm_labels)
+a_props$cell_type <- factor(a_props$cell_type, levels = rev(types_96))
+a_means <- stats::aggregate(proportion ~ arm + cell_type, data = a_props, FUN = mean)
+observed$arm <- factor(arm_labels[["standard"]], levels = arm_labels)
+observed$cell_type <- factor(observed$cell_type, levels = rev(types_96))
+
+panel_a <- ggplot(a_props, aes(proportion, cell_type, colour = cell_type)) +
+  geom_errorbar(
+    data = a_means, aes(xmin = proportion, xmax = proportion),
+    width = 0.7, linewidth = 0.9, orientation = "y"
+  ) +
+  geom_point(size = 1.3, alpha = 0.85) +
+  geom_point(
+    data = observed, aes(x = observed), shape = 5, size = 1.7,
+    colour = colour_ink, stroke = 0.4
+  ) +
+  facet_wrap(~arm, nrow = 1L) +
+  scale_colour_manual(values = all_colours) +
+  scale_x_continuous(
+    limits = c(0, 1), breaks = c(0, 0.25, 0.5, 0.75, 1),
+    labels = c("0", "0.25", "0.5", "0.75", "1")
+  ) +
+  labs(x = "estimated proportion (dots: 3 bulk replicates; bar: mean)", y = NULL) +
+  theme_slide() +
+  theme(panel.spacing = unit(5, "mm"), plot.margin = margin(1, 1, 1, 1))
+
+# --- c: gene funnel, deposited symbols to the union panel -------------------
+
+filters <- read_repro("output", "feature_selection", "tier_01", "gene_filter_summary.csv")
 n_deposited <- unique(filters$genes[filters$rule == "deposited genes"])
 stopifnot(length(n_deposited) == 1L)
+n_presence <- vapply(times, function(tm) {
+  filters$genes[filters$time_point == tm & filters$rule == "enters tier (ii)"]
+}, numeric(1))
+selected <- lapply(times, function(tm) {
+  read_repro("output", "feature_selection", "tier_02", paste0("selected_", tm, ".csv"))$gene
+})
+names(selected) <- times
+n_welch <- vapply(selected, length, integer(1))
+n_union <- length(unique(unlist(selected)))
 
-panel_c <- ggplot(c_data, aes(genes, label)) +
-  geom_col(fill = colour_series, width = 0.7) +
+stage_levels <- c(
+  "deposited symbols",
+  "present in every type",
+  "Welch G, BH 0.05",
+  "panel, union over times"
+)
+funnel <- rbind(
+  data.frame(stage = stage_levels[1], time = "all", genes = n_deposited, slot = 0),
+  data.frame(stage = stage_levels[2], time = times, genes = n_presence, slot = c(-1, 0, 1)),
+  data.frame(stage = stage_levels[3], time = times, genes = n_welch, slot = c(-1, 0, 1)),
+  data.frame(stage = stage_levels[4], time = "union", genes = n_union, slot = 0)
+)
+funnel$row <- match(funnel$stage, rev(stage_levels))
+funnel$y <- funnel$row + 0.27 * -funnel$slot
+funnel$height <- ifelse(funnel$time %in% times, 0.24, 0.55)
+funnel$fill <- ifelse(
+  funnel$time %in% times, time_colours[funnel$time],
+  ifelse(funnel$time == "union", colour_ink, colour_context)
+)
+# One label per stage; the three dodged bars are 48, 72 and 96 h, top down.
+stage_label <- function(rows) {
+  paste(scales::comma(rows$genes), collapse = " / ")
+}
+funnel_labels <- do.call(rbind, lapply(split(funnel, funnel$row), function(rows) {
+  data.frame(row = rows$row[1], x = max(rows$genes) / 2 + 400, label = stage_label(rows))
+}))
+half_width <- n_deposited / 2
+
+panel_c <- ggplot(funnel) +
+  geom_rect(
+    aes(
+      xmin = -genes / 2, xmax = genes / 2,
+      ymin = y - height / 2, ymax = y + height / 2, fill = fill
+    ),
+    colour = NA
+  ) +
   geom_text(
-    aes(label = scales::comma(genes), hjust = ifelse(inside, 1.08, -0.12),
-        colour = inside),
-    size = mm_text(small), family = font_family
+    data = funnel_labels, aes(x = x, y = row, label = label),
+    hjust = 0, size = mm_text(small), colour = colour_ink, family = font_family
   ) +
-  scale_colour_manual(values = c(`TRUE` = "white", `FALSE` = colour_ink)) +
-  scale_x_continuous(
-    breaks = c(0, 10000, 20000),
-    labels = c("0", "10k", "20k"),
-    expand = expansion(mult = c(0, 0.08))
+  scale_fill_identity() +
+  scale_y_continuous(
+    breaks = seq_along(stage_levels), labels = rev(stage_levels),
+    expand = expansion(add = 0.35)
   ) +
-  facet_wrap(~time, nrow = 1) +
-  labs(x = paste0("Genes removed (of ", scales::comma(n_deposited), ")"), y = NULL) +
+  scale_x_continuous(limits = c(-half_width, half_width + 15000), expand = c(0, 0)) +
+  labs(x = "genes; bars 48, 72 and 96 h from top to bottom", y = NULL) +
   theme_slide() +
-  theme(panel.grid.major.y = element_blank())
+  theme(axis.text.x = element_blank(), panel.grid.major = element_blank())
 
 # --- d: gate and rank ---------------------------------------------------------
 
@@ -262,7 +334,7 @@ panel_e <- ComplexUpset::upset(
   set_sizes = ComplexUpset::upset_set_size(
     geom = geom_bar(fill = colour_context)
   ) + scale_y_continuous(breaks = c(0, 2000), labels = c("0", "2k")),
-  stripes = "white",
+  stripes = ComplexUpset::upset_stripes(colors = NA),
   matrix = ComplexUpset::intersection_matrix(geom = geom_point(size = 1.1)),
   themes = ComplexUpset::upset_modify_themes(list(
     default = theme_slide(),
@@ -280,6 +352,11 @@ panel_e <- ComplexUpset::upset(
     )
   ))
 )
+
+# ComplexUpset returns a patchwork: its outer layout and spacer carry a white
+# background of their own, removed here so the panel stays transparent.
+transparent <- theme(plot.background = element_rect(fill = NA, colour = NA))
+panel_e <- (panel_e & transparent) + patchwork::plot_annotation(theme = transparent)
 
 # --- f: curated enrichment themes -------------------------------------------
 
@@ -446,8 +523,7 @@ comparator_rung <- c(
 )
 decovart_rows <- c(
   "DeCovarT shrinkage, bulk likelihood | welch" = "DeCovarT, raw, free scales (final)",
-  "DeCovarT size-normalised shrinkage, free scales, bulk likelihood | welch" =
-    "DeCovarT, size-normalised",
+  # The size-normalised variant is no longer in the full run of 1 Dec 2026.
   "DeCovarT cell CV: factor, per type | welch" = "DeCovarT, factor, held-out cells"
 )
 comp <- bench[bench$family == "comparator", , drop = FALSE]
@@ -472,7 +548,7 @@ i_data <- rbind(
   comp[, c("label", "rung", "time", "replicate", "rmse")],
   deco[, c("label", "rung", "time", "replicate", "rmse")]
 )
-stopifnot(all(table(i_data$label) == 9L), length(unique(i_data$label)) == 13L)
+stopifnot(all(table(i_data$label) == 9L), length(unique(i_data$label)) == 12L)
 rung_names <- c(
   `1` = "1 OLS", `2` = "2 WLS", `4` = "4 QL", `6` = "6 GEE", `7` = "7 GLMM"
 )
@@ -594,6 +670,29 @@ panel_j <- panel_j +
     inherit.aes = FALSE, vjust = -1.2, size = mm_text(small), family = font_family,
     colour = colour_ink
   )
+
+# --- Values and colours for TikZ (panels a and b) ----------------------------
+
+tikz_names <- c(
+  "Ectopic pluripotency" = "ctEctopic",
+  "Caudal mesoderm" = "ctCaudal",
+  "Pre-somitic mesoderm" = "ctPSM",
+  "Somite differentiation front" = "ctSomite",
+  "Gut" = "ctGut"
+)
+stopifnot(all(names(tikz_names) %in% names(all_colours)))
+writeLines(
+  c(
+    "% Written by article/scripts/fig04_suppinger.R; do not edit by hand.",
+    "% Cell types: data/dictionaries/suppinger_celltype_colours.csv (reproducibility repository).",
+    sprintf("\\definecolor{%s}{HTML}{%s}", tikz_names, sub("^#", "", all_colours[names(tikz_names)])),
+    sprintf("\\definecolor{t%s}{HTML}{%s}", sub("h$", "", times), sub("^#", "", time_colours)),
+    sprintf("\\newcommand{\\nGenesA}{%s}", scales::comma(unique(a_props$genes)))
+  ),
+  file.path(out_dir, "values.tex"),
+  useBytes = TRUE
+)
+save_panel(panel_a, "a_composition", 128, 30)
 
 # --- Arrange the block (cowplot) and write it --------------------------------
 
