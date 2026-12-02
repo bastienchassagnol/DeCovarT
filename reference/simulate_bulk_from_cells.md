@@ -1,7 +1,9 @@
 # Simulate a bulk sample as a sum of single cells
 
-Draws cell counts \\m\_{\cdot i}\sim Multinomial(n_i,p\_{\cdot i})\\,
-then the exact Gaussian sum of those cells, \\T\_{ji}\sim
+Sets the cell counts deterministically, \\m\_{ji}=n_ip\_{ji}\\, rounded
+by the largest-remainder rule
+([`fixed_cell_counts()`](https://bastienchassagnol.github.io/DeCovarT/reference/fixed_cell_counts.md)),
+then draws the exact Gaussian sum of those cells, \\T\_{ji}\sim
 N(m\_{ji}\mu\_{\cdot j},m\_{ji}\Sigma\_{W,j})\\, and scales the total by
 the platform factor: \\\boldsymbol{y}\_{\cdot
 i}=a_i\sum_j\boldsymbol{T}\_{ji}\\. A sum of \\m\\ independent Gaussian
@@ -14,8 +16,11 @@ by \\p_j^2\\.
 
 Pass the cellular moments (`generative_mean`, `generative_sigma` from
 [`rescale_single_cell_moments()`](https://bastienchassagnol.github.io/DeCovarT/reference/rescale_single_cell_moments.md)),
-not a library-normalised reference. The returned estimand is the
-realised cell fraction \\\boldsymbol{m}\_{\cdot i}/n_i\\.
+not a library-normalised reference. The returned estimand is the cell
+fraction \\\boldsymbol{m}\_{\cdot i}/n_i\\: it equals \\\boldsymbol p\\
+when \\n_i\boldsymbol p\\ is integer, and differs from it only by the
+deterministic rounding otherwise. No composition is drawn: repeated
+bulks differ through the expression of the cells only.
 
 ## Usage
 
@@ -50,8 +55,8 @@ simulate_bulk_from_cells(
 - n_cells:
 
   Cells per bulk sample, \\n_i\\. Recycled to \\N\\; pass one value per
-  sample for bulks of different sizes. The multinomial size is the
-  rounded value; the fitted \\\hat n\\ need not be an integer.
+  sample for bulks of different sizes. It is rounded to an integer; the
+  fitted \\\hat n\\ need not be an integer.
 
 - platform_scale:
 
@@ -66,14 +71,15 @@ simulate_bulk_from_cells(
 
 - seed:
 
-  Optional seed, passed to
-  [`set.seed()`](https://rdrr.io/r/base/Random.html) before the draws.
+  Optional seed. Draws then use
+  [`withr::local_seed()`](https://withr.r-lib.org/reference/with_seed.html),
+  which restores the RNG on exit.
 
 ## Value
 
-A list with `Y` (\\G\times N\\), nominal `p`, realised `p_realised`
-(\\\boldsymbol{m}/n\\), `counts` (\\\boldsymbol{m}\\), transcript
-fractions `q`, `cell_size` \\S_j=\mathbf{1}^{\top}
+A list with `Y` (\\G\times N\\), nominal `p`, `p_realised`
+(\\\boldsymbol{m}/n\\, after rounding), `counts` (\\\boldsymbol{m}\\),
+transcript fractions `q`, `cell_size` \\S_j=\mathbf{1}^{\top}
 \tilde{\boldsymbol{\mu}}\_{\cdot j}\\, `platform_scale` \\a\\, `n_cells`
 \\n\\, `mean_scale` \\c=an\\ and `variance_scale` \\\phi=a^{2}n\\.
 
@@ -96,7 +102,7 @@ mu <- matrix(
 sigma <- array(0, c(4, 4, 2), dimnames = list(genes, genes, cts))
 sigma[,, 1] <- diag(0.05, 4)
 sigma[,, 2] <- diag(0.05, 4)
-set.seed(1)
+withr::local_seed(1)
 sim <- simulate_bulk_from_cells(
   mu,
   sigma,

@@ -42,7 +42,7 @@ Scalar average pairwise Jeffreys divergence.
 ## Examples
 
 ``` r
-set.seed(1)
+withr::local_seed(1)
 theta <- list(
   mu = cbind(c(0, 0), c(3, 0)),
   sigma = array(c(diag(2), diag(2)), dim = c(2, 2, 2))

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>§2.4 Bivariate toy, single-cell model (G = 2, J = 2) • DeCovarT</title>
+<title>§2.2 (single-cell law) Bivariate toy, single-cell model (G = 2, J = 2) • DeCovarT</title>
 <!-- favicons --><link rel="icon" type="image/png" sizes="96x96" href="../favicon-96x96.png">
 <link rel="icon" type="”image/svg+xml”" href="../favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
@@ -20,7 +20,7 @@
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><script src="R3-bivariate-single-cell_files/libs/quarto-html/popper.min.js"></script><script src="R3-bivariate-single-cell_files/libs/quarto-html/tippy.umd.min.js"></script><link href="R3-bivariate-single-cell_files/libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="R3-bivariate-single-cell_files/libs/quarto-html/light-border.css" rel="stylesheet">
 <link rel="stylesheet" href="decovart-html.css">
-<!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="§2.4 Bivariate toy, single-cell model (G = 2, J = 2)">
+<!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="§2.2 (single-cell law) Bivariate toy, single-cell model (G = 2, J = 2)">
 <meta property="og:image" content="https://bastienchassagnol.github.io/DeCovarT/logo.svg">
 </head>
 <body>
@@ -31,7 +31,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DeCovarT</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">2.7.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">3.0.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -55,12 +55,16 @@
     <li><h6 class="dropdown-header" data-toc-skip>2 · Single-cell references</h6></li>
     <li><a class="dropdown-item" href="../articles/02-1-single-cell-generative-optimisation.html"><span class="fa fa-align-left"></span> 2.1 · Reference moments, alignment strategies and the profile fit</a></li>
     <li><a class="dropdown-item" href="../articles/02-2-single-cell-inference.html"><span class="fa fa-chart-line"></span> 2.2 · Profile information, intervals and the REML calibration</a></li>
+    <li><a class="dropdown-item" href="../articles/02-3-population-single-cell-bridge.html"><span class="fa fa-code-branch"></span> 2.3 · Population and single-cell laws: one class, two mechanisms</a></li>
     <li><h6 class="dropdown-header" data-toc-skip>3 · Estimating the reference: genes and covariances</h6></li>
     <li><a class="dropdown-item" href="../articles/03-1-feature-selection.html"><span class="fa fa-filter"></span> 3.1 · Gene selection for reference-based deconvolution</a></li>
     <li><a class="dropdown-item" href="../articles/03-2-covariance-network-estimation.html"><span class="fa fa-project-diagram"></span> 3.2 · Cell-type covariance for the plug-in</a></li>
+    <li><a class="dropdown-item" href="../articles/03-3-measurement-expression-models.html"><span class="fa fa-microscope"></span> 3.3 · Measurement and expression models of single-cell counts</a></li>
     <li><h6 class="dropdown-header" data-toc-skip>4 · Benchmark design</h6></li>
-    <li><a class="dropdown-item" href="../articles/04-1-synthetic-scenarios.html"><span class="fa fa-flask"></span> 4.1 · Synthetic scenarios (means, covariance, ADEMP)</a></li>
+    <li><a class="dropdown-item" href="../articles/04-1-synthetic-scenarios.html"><span class="fa fa-flask"></span> 4.1 · Synthetic scenarios: mean profiles, descriptors, ADEMP</a></li>
     <li><a class="dropdown-item" href="../articles/04-2-distances-overlap-metrics.html"><span class="fa fa-ruler"></span> 4.2 · Distances, overlap, and covariance information</a></li>
+    <li><a class="dropdown-item" href="../articles/04-3-covariance-structures.html"><span class="fa fa-shapes"></span> 4.3 · Covariance structures and the covariance share of the information</a></li>
+    <li><a class="dropdown-item" href="../articles/04-4-network-overlap.html"><span class="fa fa-circle-nodes"></span> 4.4 · Gene networks with a target overlap</a></li>
     <li><h6 class="dropdown-header" data-toc-skip>5 · Review and perspectives</h6></li>
     <li><a class="dropdown-item" href="../articles/05-1-review-distribution-aware.html"><span class="fa fa-book"></span> 5.1 · Review: deconvolution with reference distributions</a></li>
     <li><a class="dropdown-item" href="../articles/05-2-bayesian-wiener.html"><span class="fa fa-wave-square"></span> 5.2 · Bayesian DeCovarT: latent profiles and the Wiener filter</a></li>
@@ -70,8 +74,9 @@
     <li><h6 class="dropdown-header" data-toc-skip>Simulation study (article §2)</h6></li>
     <li><a class="dropdown-item" href="../articles/R1-bivariate-toy.html"><span class="fa fa-chart-bar"></span> §2.2 · Bivariate toy (J = 2, G = 2)</a></li>
     <li><a class="dropdown-item" href="../articles/R2-covariance-driven.html"><span class="fa fa-network-wired"></span> §2.3 · Covariance-driven hybrid (J = 3, G = 20)</a></li>
-    <li><a class="dropdown-item" href="../articles/R3-bivariate-single-cell.html"><span class="fa fa-chart-column"></span> §2.4 · Bivariate toy, single-cell model (J = 2, G = 2)</a></li>
-    <li><a class="dropdown-item" href="../articles/R4-single-cell-hierarchical.html"><span class="fa fa-sitemap"></span> §2.5 · Single-cell, two lineages (J = 4)</a></li>
+    <li><a class="dropdown-item" href="../articles/R3-bivariate-single-cell.html"><span class="fa fa-chart-column"></span> §2.2 (single-cell law) · Bivariate toy, single-cell model (J = 2, G = 2)</a></li>
+    <li><a class="dropdown-item" href="../articles/R2-matched-core.html"><span class="fa fa-scale-balanced"></span> §2.4 · Matched core, single-cell and population laws (J = 3, G = 20)</a></li>
+    <li><a class="dropdown-item" href="../articles/R4-reference-estimation.html"><span class="fa fa-sliders"></span> §2.4 (continued) · Reference estimation, regularised covariances (J = 3, G = 20 to 200)</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Supplementary appendix</h6></li>
     <li><a class="dropdown-item" href="../articles/S1-identifiability.html"><span class="fa fa-vial"></span> S1 · Identifiability (ch. 1)</a></li>
@@ -80,6 +85,8 @@
     <li><a class="dropdown-item" href="../articles/S4-covariance-modeling.html"><span class="fa fa-layer-group"></span> S4 · Covariance modelling assumptions (ch. 1)</a></li>
     <li><a class="dropdown-item" href="../articles/S5-misspecification.html"><span class="fa fa-triangle-exclamation"></span> S5 · Model misspecification (ch. 4)</a></li>
     <li><a class="dropdown-item" href="../articles/S6-feature-screening-scenario.html"><span class="fa fa-dna"></span> S6 · Gene-screening scenario (ch. 3)</a></li>
+    <li><a class="dropdown-item" href="../articles/S7-single-cell-network-driven.html"><span class="fa fa-sitemap"></span> S7 · Single-cell scenario, network-driven, and technical stress (perspective)</a></li>
+    <li><a class="dropdown-item" href="../articles/S9-hierarchical-bridge-scenario.html"><span class="fa fa-bridge"></span> S9 · Hierarchical bridge between the two laws (perspective)</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html"><span class="fa fa-newspaper"></span> News</a></li>
@@ -105,10 +112,10 @@
 </nav><div class="container template-quarto">
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
-      <img src="../logo.svg" class="logo" alt=""><h1>§2.4 Bivariate toy, single-cell model (G = 2, J = 2)</h1>
+      <img src="../logo.svg" class="logo" alt=""><h1>§2.2 (single-cell law) Bivariate toy, single-cell model (G = 2, J = 2)</h1>
       <p class="subtitle">Full script: <code>scripts/fig05_bivariate_single_cell.R</code></p>
       <p class="author">Bastien Chassagnol</p>
-      <p class="date">28 Nov 2026</p>
+      <p class="date">2 Dec 2026</p>
 
       <small class="dont-index">Source: <a href="https://github.com/bastienchassagnol/DeCovarT/blob/main/vignettes/R3-bivariate-single-cell.qmd" class="external-link"><code>vignettes/R3-bivariate-single-cell.qmd</code></a></small>
       <div class="d-none name"><code></code></div>
@@ -393,7 +400,7 @@ Table 3: Methods of the bivariate single-cell benchmark.
 <li>The scalar MLE is the numerical reference. With <span class="math inline">J=2</span> the composition is one number <span class="math inline">p_1\in[0,1]</span>; the script maximises the log-likelihood of <span class="math inline">\boldsymbol z_i</span> with <code><a href="https://rdrr.io/r/stats/optimize.html" class="external-link">stats::optimize()</a></code> on <span class="math inline">(0,1)</span>, evaluates both endpoints, and keeps the highest of the three values. Its analytic score, observed Hessian and Fisher split are tested against finite differences. A package solver whose log-likelihood falls below the reference has stopped at a local maximum or short of the face.</li>
 <li>
 <code>lsei</code> reads the bulk per cell <span class="math inline">\boldsymbol y/c</span> and keeps <span class="math inline">\mathbf1^\top\boldsymbol p=1</span> <span class="citation" data-cites="gongDeconRNASeqStatisticalFramework2013">(<a href="#ref-gongDeconRNASeqStatisticalFramework2013" role="doc-biblioref">Gong and Szustakowski 2013</a>)</span>; with two types it is the projection of <span class="math inline">\boldsymbol z_i</span> on the segment between the signatures, clipped to <span class="math inline">[0,1]</span>. NNLS fits a free scale and renormalises <span class="citation" data-cites="dessoleLawsonHansonAlgorithmDeviation2023">(<a href="#ref-dessoleLawsonHansonAlgorithmDeviation2023" role="doc-biblioref">Dessole et al. 2023</a>)</span>.</li>
-<li>RLM and CIBERSORT regress two observations on two signatures; MEAD and DECALS rely on asymptotics in the number of genes, and DECALS’ point estimate is <code>lsei</code>. BayesPrism, SCDC and DeMixSC need count data or many genes. RNA-Sieve and ReDeconv estimate or read the reference from a cell panel; they are compared in <a href="R4-single-cell-hierarchical.html">§2.5</a>, where the reference is part of the problem. None of these runs here, as in §2.2.</li>
+<li>RLM and CIBERSORT regress two observations on two signatures; MEAD and DECALS rely on asymptotics in the number of genes, and DECALS’ point estimate is <code>lsei</code>. BayesPrism, SCDC and DeMixSC need count data or many genes. RNA-Sieve and ReDeconv estimate or read the reference from a cell panel; they are compared in the <a href="R2-matched-core.html">matched core</a>, where the reference is part of the problem. None of these runs here, as in §2.2.</li>
 </ul>
 <section class="level2"><h3 id="sec-scb-intervals">Interval constructions<a class="anchor" aria-label="anchor" href="#sec-scb-intervals"></a>
 </h3>
@@ -447,7 +454,7 @@ Table 4: Interval menu (<a href="01-2-population-inference.html#sec-recap">popu
 <p>The scales are known, so no nuisance parameter is profiled: the <code>profile</code> method of <code><a href="../reference/confint_profile_single_cell.html">confint_profile_single_cell()</a></code> is here the ordinary inversion of the likelihood-ratio test, <span class="math inline">\{p_1:2[\ell(\hat p_1)-\ell(p_1)]\le\chi^2_{1;0.95}\}</span> <span class="citation" data-cites="wilksLargeSampleDistributionLikelihood1938">(<a href="#ref-wilksLargeSampleDistributionLikelihood1938" role="doc-biblioref">Wilks 1938</a>)</span>. The figures label it “LR inversion, known scales”. The Wald and ILR intervals are kept as diagnostics: the Wald interval is symmetric and can leave <span class="math inline">[0,1]</span>, the ILR chart sends a face to infinity, and both are undefined when the estimate lies on a face. The bootstrap runs on the small gap, the three compositions and the four corner pairs <span class="math inline">(\varrho_1,\varrho_2)\in\{(0,0),(-0.8,-0.8),(0.8,0.8),(-0.8,0.8)\}</span>: 12 scenarios, the same bulks as the main run. Coverage is reported with a Wilson Monte Carlo interval <span class="citation" data-cites="morrisUsingSimulationStudies2019">(<a href="#ref-morrisUsingSimulationStudies2019" role="doc-biblioref">Morris et al. 2019</a>)</span>.</p>
 </section><section class="level2"><h3 id="sec-scb-boundary">Boundary test of an absent cell type<a class="anchor" aria-label="anchor" href="#sec-scb-boundary"></a>
 </h3>
-<p>The test of <span class="math inline">p_2=0</span> compares the scalar maximum with the vertex <span class="math inline">\boldsymbol p=(1,0)</span> at the known scales. The null lies on a face, and the statistic is referred to <span class="math inline">\tfrac12\chi^2_0+\tfrac12\chi^2_1</span> <span class="citation" data-cites="selfAsymptoticPropertiesMaximum1987">(<a href="#ref-selfAsymptoticPropertiesMaximum1987" role="doc-biblioref">Self and Liang 1987</a>)</span>. Power is the rejection rate on the bulks of the main run. Size is measured on the eight null scenarios, with <span class="math inline">N=5000</span> bulks each, under two calibrations: the chi-bar-square limit, and a Monte Carlo test that compares each statistic with <span class="math inline">B=4999</span> statistics simulated under the null, with p-value <span class="math inline">(1+\#\{T_b\ge T\})/(B+1)</span> <span class="citation" data-cites="northNoteCalculationEmpirical2002">(<a href="#ref-northNoteCalculationEmpirical2002" role="doc-biblioref"><strong>northNoteCalculationEmpirical2002?</strong></a>)</span>. The null <span class="math inline">\boldsymbol p=(1,0)</span> has no free parameter at known scales, so one simulated sample serves every bulk of a scenario and the Monte Carlo test is exact up to its Monte Carlo error. It simulates under the null; it does not resample the estimate, a bootstrap that is not consistent at the boundary <span class="citation" data-cites="andrewsInconsistencyBootstrapWhen2000">(<a href="#ref-andrewsInconsistencyBootstrapWhen2000" role="doc-biblioref"><strong>andrewsInconsistencyBootstrapWhen2000?</strong></a>)</span>. On the first 200 bulks of each null scenario, <code><a href="../reference/lrt_single_cell.html">lrt_single_cell()</a></code> at the known scales is run as a cross-check of the scalar statistic.</p>
+<p>The test of <span class="math inline">p_2=0</span> compares the scalar maximum with the vertex <span class="math inline">\boldsymbol p=(1,0)</span> at the known scales. The null lies on a face, and the statistic is referred to <span class="math inline">\tfrac12\chi^2_0+\tfrac12\chi^2_1</span> <span class="citation" data-cites="selfAsymptoticPropertiesMaximum1987">(<a href="#ref-selfAsymptoticPropertiesMaximum1987" role="doc-biblioref">Self and Liang 1987</a>)</span>. Power is the rejection rate on the bulks of the main run. Size is measured on the eight null scenarios, with <span class="math inline">N=5000</span> bulks each, under two calibrations: the chi-bar-square limit, and a Monte Carlo test that compares each statistic with <span class="math inline">B=4999</span> statistics simulated under the null, with p-value <span class="math inline">(1+\#\{T_b\ge T\})/(B+1)</span> <span class="citation" data-cites="northNoteCalculationEmpirical2002">(<a href="#ref-northNoteCalculationEmpirical2002" role="doc-biblioref">North et al. 2002</a>)</span>. The null <span class="math inline">\boldsymbol p=(1,0)</span> has no free parameter at known scales, so one simulated sample serves every bulk of a scenario and the Monte Carlo test is exact up to its Monte Carlo error. It simulates under the null; it does not resample the estimate, a bootstrap that is not consistent at the boundary <span class="citation" data-cites="andrewsInconsistencyBootstrapWhen2000">(<a href="#ref-andrewsInconsistencyBootstrapWhen2000" role="doc-biblioref">Andrews 2000</a>)</span>. On the first 200 bulks of each null scenario, <code><a href="../reference/lrt_single_cell.html">lrt_single_cell()</a></code> at the known scales is run as a cross-check of the scalar statistic.</p>
 </section><section class="level2"><h3 id="sec-scb-paired">Paired comparison with the population law<a class="anchor" aria-label="anchor" href="#sec-scb-paired"></a>
 </h3>
 <p>Each bulk is <span class="math inline">\boldsymbol z_i=\tilde{\boldsymbol\mu}\boldsymbol p^\star+\boldsymbol L_{\mathrm{sc}}\boldsymbol\varepsilon_i</span>, with <span class="math inline">\boldsymbol L_{\mathrm{sc}}</span> the Cholesky factor of <span class="math inline">p_1^\star\boldsymbol R_1+p_2^\star\boldsymbol R_2</span> and <span class="math inline">\boldsymbol\varepsilon_i\sim\mathcal N_2(\boldsymbol 0,\boldsymbol I)</span>. The script recovers <span class="math inline">\boldsymbol\varepsilon_i</span> and builds the population bulk <span class="math inline">\tilde{\boldsymbol\mu}\boldsymbol p^\star+\boldsymbol L_{\mathrm{pop}}\boldsymbol\varepsilon_i</span>, with <span class="math inline">\boldsymbol L_{\mathrm{pop}}</span> the factor of <span class="math inline">p_1^{\star2}\boldsymbol R_1+p_2^{\star2}\boldsymbol R_2</span>. Both bulks are fitted by the scalar MLE of their own law and by <code>lsei</code>. The two experiments share their random numbers, so the difference in RMSE carries far less Monte Carlo noise than two independent runs would.</p>
@@ -849,7 +856,7 @@ Table 8: Coverage of nominal 95% intervals for <span class="math inline">p_1</s
 <li>The LR inversion covers 0.950 to 0.975 on every page, is defined on every bulk, and is the narrowest construction except the oracle at the small gap and highly unbalanced composition. Its over-coverage near a face probably reflects the truncation of the interval at <span class="math inline">p_1=1</span>.</li>
 <li>The Wald interval is undefined whenever the estimate lies on a face (8%, 17% and 44% of the bulks by composition) and under-covers (0.887 to 0.899) in the unbalanced compositions. The ILR interval falls to 0.60 and 0.76 in the highly unbalanced composition, where the chart sends the face to infinity. L-BFGS-B, Marquardt–Levenberg and Firth give the same picture; Firth’s ILR interval covers 0.08 and 0.20 there, centred on its biased estimate.</li>
 <li>In the 12 bootstrap scenarios, the LR inversion covers 0.956 to 0.982. The percentile bootstrap covers 0.92 to 1.00 except at the opposite-sign corner <span class="math inline">(-0.8,0.8)</span>: 0.79 [0.77, 0.81] balanced and 0.89 [0.88, 0.90] moderately unbalanced. The Wald interval covers 0.76 and 0.60 at the same two scenarios.</li>
-</ul></section><section class="level3"><h4 id="boundary-test-of-an-absent-cell-type">Boundary test of an absent cell type<a class="anchor" aria-label="anchor" href="#boundary-test-of-an-absent-cell-type"></a>
+</ul></section><section class="level3"><h4 id="sec-scb-boundary-results">Boundary test of an absent cell type<a class="anchor" aria-label="anchor" href="#sec-scb-boundary-results"></a>
 </h4>
 <div id="fig-scb-boundary" class="quarto-float quarto-figure quarto-figure-center" alt="Top panel: rejection rates by composition and centroid gap. Large gap: 1.00 balanced, about 0.98 moderately unbalanced, about 0.10 highly unbalanced. Small gap: about 0.49 balanced with scenarios spread from 0.28 to 0.94, about 0.14 moderately unbalanced, about 0.05 highly unbalanced. Bottom panel: size per null scenario between 0.04 and 0.07 with both calibrations; the chi-bar-square rate is 0.068 at small gap, correlations (-0.8, 0.8), where the Monte Carlo rate is 0.052.">
 <figure class="quarto-float quarto-float-fig"><div aria-describedby="fig-scb-boundary-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -997,7 +1004,7 @@ Figure 8: Working-covariance sensitivity, small gap, balanced composition. Data
 <li>A sum of Gaussian cells is Gaussian at any <span class="math inline">n</span>. A count layer would be needed to test the central-limit step itself.</li>
 <li>
 <span class="math inline">\boldsymbol\Sigma_{W,j}=n\boldsymbol R_j</span> makes the per-cell covariance grow with the bulk size. It holds the component laws of §2.2 fixed; it is not a model of cells.</li>
-<li>Every fit reads the true moments and the true scales. The cost of an unknown cell count, of a platform scale and of an estimated reference is studied in <a href="R4-single-cell-hierarchical.html">§2.5</a>.</li>
+<li>Every fit reads the true moments and the true scales. The cost of an unknown cell count and of a platform scale is a perspective of <a href="S7-single-cell-network-driven.html#sec-s7-stress">Appendix S7</a>; the cost of an estimated reference is the subject of the reference estimation experiment (<a href="R4-reference-estimation.html">§2.4, reference estimation</a>).</li>
 <li>Each estimate uses one bulk of two genes. The Wald and likelihood-ratio intervals are then one-observation approximations, whose calibration is what the coverage measures.</li>
 </ul>
 <section class="level2"><h3 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a>
@@ -1009,11 +1016,14 @@ Figure 8: Working-covariance sensitivity, small gap, balanced composition. Data
 </li>
 <li>Single-cell intervals and tests: <a href="02-2-single-cell-inference.html">inference</a>
 </li>
-<li>Two lineages, many genes: <a href="R4-single-cell-hierarchical.html">§2.5</a>
+<li>Twenty genes, three types, both laws: <a href="R2-matched-core.html">matched core</a>
 </li>
 </ul></section><section class="level2 unnumbered"><h3 class="unnumbered" id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>
 </h3>
 <div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-andrewsInconsistencyBootstrapWhen2000" class="csl-entry" role="listitem">
+Andrews, Donald W. K. 2000. <span>‘Inconsistency of the Bootstrap When a Parameter Is on the Boundary of the Parameter Space’</span>. <em>Econometrica</em> 68 (2): 399–405. <a href="https://doi.org/10.1111/1468-0262.00114" class="external-link">https://doi.org/10.1111/1468-0262.00114</a>.
+</div>
 <div id="ref-byrdLimitedMemoryAlgorithm1995" class="csl-entry" role="listitem">
 Byrd, Richard H., Peihuang Lu, Jorge Nocedal, and Ciyou Zhu. 1995. <span>‘A <span>Limited Memory Algorithm</span> for <span>Bound Constrained Optimization</span>’</span>. <em>SIAM Journal on Scientific Computing</em> 16 (5): 1190–208. <a href="https://doi.org/10.1137/0916069" class="external-link">https://doi.org/10.1137/0916069</a>.
 </div>
@@ -1034,6 +1044,9 @@ Marquardt, Donald W. 1963. <span>‘An <span>Algorithm</span> for <span>Least-Sq
 </div>
 <div id="ref-morrisUsingSimulationStudies2019" class="csl-entry" role="listitem">
 Morris, Tim P., Ian R. White, and Michael J. Crowther. 2019. <span>‘Using Simulation Studies to Evaluate Statistical Methods’</span>. <em>Statistics in Medicine</em> 38 (11): 2074–102. <a href="https://doi.org/10.1002/sim.8086" class="external-link">https://doi.org/10.1002/sim.8086</a>.
+</div>
+<div id="ref-northNoteCalculationEmpirical2002" class="csl-entry" role="listitem">
+North, B. V., D. Curtis, and P. C. Sham. 2002. <span>‘A Note on the Calculation of Empirical p Values from Monte Carlo Procedures’</span>. <em>The American Journal of Human Genetics</em> 71 (2): 439–41. <a href="https://doi.org/10.1086/341527" class="external-link">https://doi.org/10.1086/341527</a>.
 </div>
 <div id="ref-R-marqLevAlg" class="csl-entry" role="listitem">
 Philipps, Viviane, Cecile Proust-Lima, Melanie Prague, Boris Hejblum, Daniel Commenges, and Amadou Diakite. 2023. <em>marqLevAlg: A Parallelized General-Purpose Optimization Based on Marquardt-Levenberg Algorithm</em>.

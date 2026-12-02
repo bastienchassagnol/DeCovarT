@@ -160,370 +160,16 @@ the grouping is the one of the sections of this review.
 > gold-standard reference. {.table .caption-top}
 
 Equations quoted from a paper are translated into these indices; only
-[Table 2](#tbl-notation-map) keeps each paper’s own symbols.
+[Table 1](#tbl-notation-map) keeps each paper’s own symbols.
 
-## Measurement and expression models for single-cell counts
+## Measurement and expression models
 
-A reference profile is a moment of a latent biological quantity, but it
-is estimated from counts produced by a sampling protocol. Sarkar and
-Stephens separate the two: a **measurement model**
-p(\boldsymbol{x}\mid\boldsymbol{\lambda}) describes the protocol given
-the true expression, an **expression model** p(\boldsymbol{\lambda})
-describes the biology, and the observation model p(\boldsymbol{x}) is
-their composition ([Sarkar and Stephens
-2021](#ref-sarkarSeparatingMeasurementExpression2021)). Fang and Pachter
-add that the cell-level scale factor is itself a product of a biological
-and a technical term ([Fang and Pachter
-2025](#ref-fangExtrinsicBiologicalStochasticity2025)). Both papers index
-genes by j and cells by i; below, gene is g and cell is c, so that j
-remains the cell type.
-
-![Plate diagram. Inside a plate over cell types j, fixed mu_j and Sigma
-lambda_j generate the latent expression lambda_c. Inside a nested plate
-over cells, the latent biological size factor s bio multiplies lambda_c
-to give the deterministic molecule content m_c, and the latent technical
-size factor s tech together with the fixed gene capture vector b outside
-the plates generate the observed counts x_c through a Poisson
-law.](figures/tikz/fig-dag-measurement.svg)
-
-Figure 2: Measurement and expression model of a single-cell reference,
-in the notation of this vignette. Inside cell type j, the size-free
-expression \boldsymbol{\lambda}\_{\cdot c} follows an expression model
-F_j with mean \tilde{\boldsymbol{\mu}}\_{\cdot j} and covariance
-\boldsymbol{\Sigma}^{\lambda}\_j; the biological size factor turns it
-into a molecule content; the technical size factor and the gene capture
-efficiency \boldsymbol{b} act through a Poisson measurement.
-
-### Poisson measurement of UMI counts
-
-If each molecule of cell c is captured independently with a small
-probability, the multivariate hypergeometric sampling of molecules is
-close to a multinomial and each gene count is Poisson given the true
-content (Supplementary Note 1 of ([Sarkar and Stephens
-2021](#ref-sarkarSeparatingMeasurementExpression2021))):
-
-x\_{gc}\mid s^{\mathrm{tech}}\_c,m\_{gc}
-\sim\mathrm{Poisson}\bigl(s^{\mathrm{tech}}\_c\\b_g\\m\_{gc}\bigr),
-\qquad \boldsymbol{m}\_{\cdot
-c}=s^{\mathrm{bio}}\_c\\\boldsymbol{\lambda}\_{\cdot c}. \tag{1}
-
-Fang and Pachter write the same law as binomial thinning with capture
-rate b_gs^{\mathrm{tech}}\_c, of which the Poisson is the low-capture
-limit, and normalise
-\mathbb{E}\[s^{\mathrm{bio}}\]=\mathbb{E}\[s^{\mathrm{tech}}\]=1 (their
-equations 1–2). Sarkar and Stephens instead take the observed library
-size x\_{+c} as the size factor and a relative expression
-\lambda\_{gc}=m\_{gc}/m\_{+c}; in that convention s^{\mathrm{bio}}\_c
-cancels by construction, which is the removal of biological extrinsic
-noise that Fang and Pachter warn about. The two conventions are the two
-directions of the same rank-one Poisson fit: the point-mass MLE
-\hat\mu_g=\sum_cx\_{gc}/\sum_cx\_{+c} and the size-factor MLE of
-[Eq. 3](#eq-poisson-size-factor) below.
-
-Three remarks connect the protocol to deconvolution.
-
-- **UMIs remove most gene-specific distortion.** Unique molecular
-  identifiers collapse PCR duplicates, which “substantially reduce
-  unwanted variation, including differences in gene lengths and PCR
-  amplification efficiencies” ([Sarkar and Stephens
-  2021](#ref-sarkarSeparatingMeasurementExpression2021)). What remains
-  is a capture efficiency b_g that is constant across cells of one
-  protocol. It is not identified separately from \boldsymbol{\lambda},
-  and it cancels from every within-protocol contrast, so it is absorbed
-  into \tilde{\boldsymbol{\mu}}\_{\cdot j} and
-  \boldsymbol{\Sigma}\_{W,j}. It does **not** cancel between a
-  single-cell reference and a bulk library: the ratio \tilde
-  b_g=b_g^{\mathrm{bulk}}/b_g^{\mathrm{ref}} is the gene-wise platform
-  factor of [plug-in scales (Strategy
-  4)](https://bastienchassagnol.github.io/DeCovarT/articles/02-1-single-cell-generative-optimisation.html#sec-strategy-plugin).
-  Read-count protocols without UMIs and hybridisation microarrays carry
-  larger gene- and probe-specific factors (amplification, length,
-  affinity), which is why earlier deconvolution methods had to model
-  gene-wise scales explicitly; with UMI references, the gene-wise factor
-  reduces to one cross-platform ratio per gene.
-- **Random capture biases make the measurement overdispersed; constant
-  ones do not.** If b\_{gc} varied from cell to cell, the measurement
-  model would be negative binomial rather than Poisson (Box 1 and
-  Supplementary Note 1.2 of Sarkar and Stephens). On spike-in controls
-  the measurement dispersion was below 5\times10^{-3}, which adds about
-  5% to the variance of a gene with ten observed molecules.
-  Overdispersion seen in single-cell data is therefore an **expression**
-  property, \boldsymbol{\Sigma}^{\lambda}\_j, plus extrinsic noise, not
-  a protocol property.
-- **Zero inflation belongs to the expression model, if anywhere.**
-  Spike-in controls show no zero-generating measurement component, and a
-  point-Gamma expression model beats a Gamma model for only 0.6–8.6% of
-  genes across the datasets tested ([Sarkar and Stephens
-  2021](#ref-sarkarSeparatingMeasurementExpression2021)). Zeros are
-  imperfect measurements of small \lambda\_{gc} at low depth, “with no
-  need for special terminology or special treatment”. For DeCovarT,
-  which uses only the first two moments of the reference, a
-  zero-inflated observation model is unnecessary: the moments of the
-  counts already contain the zeros. The argument is made for UMI data;
-  the authors note that it may not hold for read counts amplified by PCR
-  without UMIs.
-
-### Expression models and the observation models they induce
-
-Integrating the expression model against
-[Eq. 1](#eq-poisson-measurement) gives the observation model gene by
-gene (Table 1 of ([Sarkar and Stephens
-2021](#ref-sarkarSeparatingMeasurementExpression2021))).
-
-| Expression model for \lambda\_{gc} | Observation model for x\_{gc} | Examples |
-|----|----|----|
-| Point mass \lambda\_{gc}=\mu_g | Poisson | analytic |
-| Gamma, mean \mu_g, variance \mu_g^{2}\phi_g | Negative binomial | `edgeR`, `DESeq2`, `SAVER` |
-| Point-Gamma | Zero-inflated negative binomial | `ZINB-WaVE` (multigene) |
-| Unimodal or fully nonparametric | Flexible | `ashr`, `DESCEND` |
-| Low rank, \lambda\_{gc}=\mu\_{gc}u\_{gc}, \mu=h^{-1}(\boldsymbol{L}\boldsymbol{F}^{\top}) | Flexible | GLM-PCA, `scVI` |
-
-Table 1: Expression and observation models for UMI counts, after Sarkar
-and Stephens (Tables 1–2). The measurement model is Poisson throughout.
-
-A gene whose expression model is a point mass inside a homogeneous
-population is a **Poisson gene**: its count has no variability beyond
-sampling and the extrinsic size factor. Overdispersion relative to a
-Poisson, the hallmark of the negative binomial, then measures either
-biological variability of \lambda\_{gc} or variability of s_c.
-
-### Extrinsic noise, size factors and Poisson genes
-
-Fang and Pachter show that a cell-wide factor explains the baseline
-overdispersion of single-cell counts. Under
-[Eq. 1](#eq-poisson-measurement) with
-s_c=s^{\mathrm{bio}}\_cs^{\mathrm{tech}}\_c independent of
-\boldsymbol{\lambda}\_{\cdot c}, \mathbb{E}\[s_c\]=1 and
-\nu=\operatorname{CV}^{2}(s_c), their equation (3) reads, in our
-notation and inside one cell type,
-
-\frac{\operatorname{Cov}(x\_{gc},x\_{hc})}{\mathbb{E}\[x\_{gc}\]\mathbb{E}\[x\_{hc}\]}
-=\nu+(1+\nu)\frac{\Sigma^{\lambda}\_{j,gh}}{\tilde\mu\_{gj}\tilde\mu\_{hj}}
-+\frac{\delta\_{gh}}{\mathbb{E}\[x\_{gc}\]}, \qquad
-1+\nu=(1+\nu^{\mathrm{bio}})(1+\nu^{\mathrm{tech}}). \tag{2}
-
-For two genes that are intrinsically uncorrelated, or for one gene that
-is intrinsically Poisson, the normalised covariance equals \nu (their
-equation 5). That identity gives an estimator of \nu (the mode of the
-normalised covariances over gene pairs) and a selection rule for Poisson
-genes (those whose normalised variance minus the Poisson term has a
-bootstrap interval containing \hat\nu). On those genes \mathcal{P}, the
-size factor has the closed-form MLE
-
-\hat
-s_c=\frac{\sum\_{g\in\mathcal{P}}x\_{gc}}{\sum\_{g\in\mathcal{P}}\tilde\mu\_{gj}}.
-\tag{3}
-
-Two findings matter here. Normalising each cell by its total removes
-s^{\mathrm{bio}}\_c together with s^{\mathrm{tech}}\_c, and with it the
-biological extrinsic variability, including cell size ([Fang and Pachter
-2025](#ref-fangExtrinsicBiologicalStochasticity2025)). In peripheral
-blood, sums over Poisson genes no longer track total UMI counts and
-differ between cell types, so the choice of size factor changes
-downstream comparisons. Separating s^{\mathrm{tech}}\_c from
-s^{\mathrm{bio}}\_c needs external controls (spike-ins, ambient RNA,
-pooled RNA); the nascent-mRNA counts did not fit the binomial sampling
-model in their pooled-RNA experiment.
-
-### What the measurement model implies for the reference covariance
-
-Write the same identity in matrix form (a direct consequence of
-[Eq. 1](#eq-poisson-measurement) and the law of total covariance; the
-derivation is ours). With
-\boldsymbol{\mathcal{B}}=\operatorname{diag}(\boldsymbol{b}),
-
-\operatorname{Cov}(\boldsymbol{x}\_{\cdot c}\mid c\in j)
-=\underbrace{\operatorname{diag}\bigl(\boldsymbol{\mathcal{B}}\tilde{\boldsymbol{\mu}}\_{\cdot
-j}\bigr)}\_{\text{Poisson measurement}} +\boldsymbol{\mathcal{B}}\Bigl\[
-\underbrace{(1+\nu)\boldsymbol{\Sigma}^{\lambda}\_j}\_{\text{biology}}
-+\underbrace{\nu\\\tilde{\boldsymbol{\mu}}\_{\cdot
-j}\tilde{\boldsymbol{\mu}}\_{\cdot j}^{\top}}\_{\text{size factor}}
-\Bigr\]\boldsymbol{\mathcal{B}}. \tag{4}
-
-The sample covariance of raw UMI counts, which is what a single-cell
-reference returns as \hat{\boldsymbol{\Sigma}}\_{W,j}, mixes three
-objects. Only part of it belongs in the bulk law.
-
-1.  **The Poisson diagonal is single-cell measurement noise.** It is
-    produced at single-cell depth and is not part of the tissue. A bulk
-    library has its own sampling noise, on its own depth, which a
-    diagonal bulk term would carry. Plugging raw-count covariances into
-    \boldsymbol{S}\_W imports the reference sampling noise into the bulk
-    covariance; subtracting \operatorname{diag}(\bar{\boldsymbol{x}}\_j)
-    first removes it.
-2.  **The technical size-factor term is not biology either.** The
-    rank-one term \nu^{\mathrm{tech}}\tilde{\boldsymbol{\mu}}\_{\cdot
-    j}\tilde{\boldsymbol{\mu}}\_{\cdot j}^{\top} induces a positive
-    correlation between all genes. It inflates the apparent network and
-    is a protocol artefact.
-3.  **The biological size factor is part of the bulk.** Cells of one
-    type differ in volume and cycle phase; a tissue sums those cells as
-    they are. The term
-    \nu^{\mathrm{bio}}\tilde{\boldsymbol{\mu}}\_{\cdot
-    j}\tilde{\boldsymbol{\mu}}\_{\cdot j}^{\top} belongs in
-    \boldsymbol{\Sigma}\_{W,j}, and library-size normalisation that
-    removes it understates the within-type variance that the bulk
-    accumulates.
-
-The corresponding moment estimator, with \hat\nu^{\mathrm{tech}} from
-spike-ins and
-\hat\kappa=\hat\nu^{\mathrm{tech}}/(1+\hat\nu^{\mathrm{tech}}), is
-
-\hat{\boldsymbol{\Sigma}}\_{W,j}
-=\boldsymbol{V}\_j-\operatorname{diag}(\bar{\boldsymbol{x}}\_j)
--\hat\kappa\\
-\Bigl\[\boldsymbol{V}\_j-\operatorname{diag}(\bar{\boldsymbol{x}}\_j)+\bar{\boldsymbol{x}}\_j\bar{\boldsymbol{x}}\_j^{\top}-\frac{\boldsymbol{V}\_j}{C_j}\Bigr\],
-\tag{5}
-
-where \boldsymbol{V}\_j is the unbiased sample covariance of the C_j
-type-j cells and \bar{\boldsymbol{x}}\_j their mean. It estimates the
-s^{\mathrm{tech}}-free covariance of
-\boldsymbol{\mathcal{B}}\boldsymbol{m}\_{\cdot c},
-\boldsymbol{\mathcal{B}}\[(1+\nu^{\mathrm{bio}})\boldsymbol{\Sigma}^{\lambda}\_j+\nu^{\mathrm{bio}}\tilde{\boldsymbol{\mu}}\_{\cdot
-j}\tilde{\boldsymbol{\mu}}\_{\cdot j}^{\top}\]\boldsymbol{\mathcal{B}},
-obtained by solving [Eq. 4](#eq-count-covariance) with
-1+\nu=(1+\nu^{\mathrm{bio}})(1+\nu^{\mathrm{tech}}) (our derivation).
-Given \nu^{\mathrm{tech}} it is unbiased. The term
--\boldsymbol{V}\_j/C_j is needed because
-\bar{\boldsymbol{x}}\_j\bar{\boldsymbol{x}}\_j^{\top} overestimates the
-outer product of the means by \operatorname{Cov}(\boldsymbol{x})/C_j;
-without it the estimator is biased by
--\kappa\operatorname{Cov}(\boldsymbol{x})/C_j, which a simulation with
-C_j=10 cells detects. The error of an estimated \hat\nu^{\mathrm{tech}}
-is not covered by this statement. Plugging in the total extrinsic noise
-\nu, which a size factor fitted on Poisson genes estimates
-([Sec. 1.3](#sec-extrinsic-noise)), returns
-\boldsymbol{\mathcal{B}}\boldsymbol{\Sigma}^{\lambda}\_j\boldsymbol{\mathcal{B}}:
-it removes the biological share
-\nu^{\mathrm{bio}}\boldsymbol{\mathcal{B}}(\boldsymbol{\Sigma}^{\lambda}\_j+\tilde{\boldsymbol{\mu}}\_{\cdot
-j}\tilde{\boldsymbol{\mu}}\_{\cdot j}^{\top})\boldsymbol{\mathcal{B}}
-with the technical one. Whether this denoised covariance enters the bulk
-alone or with the bulk’s own sampling term depends on the bulk depth per
-cell ([raw or
-denoised](https://bastienchassagnol.github.io/DeCovarT/articles/03-2-covariance-network-estimation.html#sec-raw-vs-denoised)).
-Estimating \nu^{\mathrm{tech}} before the deconvolution is the first
-plug-in of Strategy 4 ([plug-in scales (Strategy
-4)](https://bastienchassagnol.github.io/DeCovarT/articles/02-1-single-cell-generative-optimisation.html#sec-strategy-plugin)).
-
-#### ComBat, scVI and scANVI: what they remove
-
-Three families of correction are often proposed for the same job. Each
-removes a different quantity, on a different unit.
-
-- **ComBat** corrects “both additive and multiplicative batch effects”
-  in an empirical-Bayes framework (Johnson, Li and Rabinovic 2007, as
-  summarised by Zhang 2025, p. 1): a location and a scale per gene and
-  batch, shrunk across genes. TODO-cite: Johnson, Li & Rabinovic 2007,
-  Biostatistics 8(1):118-127, doi:10.1093/biostatistics/kxj037; Zhang,
-  Parmigiani & Johnson 2020, ComBat-seq, NAR Genom Bioinform 2(3),
-  doi:10.1093/nargab/lqaa078; Zhang 2025, ComBat-ref, Comput Struct
-  Biotechnol J 27:58-64, doi:10.1016/j.csbj.2024.12.010. None is in
-  inst/REFERENCES.bib. Its count version, ComBat-ref, fits
-  \log\mu\_{gij}=\alpha_g+\gamma\_{gi}+\beta\_{g,\mathrm{cond}(j)}+\log
-  N_j for gene g, batch i and sample j with a pooled negative binomial
-  dispersion per batch, keeps the batch of smallest dispersion as
-  reference, sets
-  \log\tilde\mu\_{gij}=\log\mu\_{gij}+\gamma\_{g1}-\gamma\_{gi}, and
-  maps each count by matching negative binomial distribution functions,
-  zeros to zeros (Zhang 2025, p. 2). The unit is a bulk sample inside a
-  batch; the biological condition is a term of the model, and
-  single-cell data are left to future work (p. 6).
-- **scVI** draws, for cell n, a latent
-  \boldsymbol{z}\_n\sim\mathcal{N}(\boldsymbol{0},\mathbf{I}), a library
-  factor \ell_n\sim\mathrm{LogNormal} whose prior is the empirical mean
-  and variance of the log library size of its batch, frequencies
-  \boldsymbol{\rho}\_n=f_w(\boldsymbol{z}\_n,s_n) that sum to one over
-  genes, and counts \mathrm{Poisson}(\ell_nw\_{ng}) with
-  w\_{ng}\sim\mathrm{Gamma}(\rho\_{gn},\theta_g), plus zero inflation
-  (Lopez et al. 2018, author manuscript pp. 8–9). \ell_n “represents
-  nuisance variation due to differences in capture efficiency and
-  sequencing depth”, and the batch s_n enters the decoder, so \rho\_{ng}
-  is “a batch-corrected, normalized estimate of the percentage of
-  transcripts” (p. 3). Genes are independent given
-  (\boldsymbol{z}\_n,\ell_n) (p. 8), so gene–gene covariance passes
-  through the 10-dimensional \boldsymbol{z}\_n only (p. 3). No reference
-  is used. TODO-cite: Lopez, Regier, Cole, Jordan & Yosef 2018, Nat
-  Methods 15(12):1053-1058, doi:10.1038/s41592-018-0229-2; not in
-  inst/REFERENCES.bib.
-- **scANVI** adds a cell-type label c_n with a uniform prior, a
-  within-type latent \boldsymbol{u}\_n and
-  \boldsymbol{z}\_n\sim\mathcal{N}(f\_\mu(\boldsymbol{u}\_n,c_n),f\_\sigma(\boldsymbol{u}\_n,c_n)),
-  with the scVI library factor and count model unchanged (Xu et al.
-  2021, equations 1–8, p. 15). Labels of an annotated reference are
-  transferred to the cells of other datasets (pp. 2–3). TODO-cite: Xu,
-  Lopez, Mehlman, Regier, Jordan & Yosef 2021, Mol Syst Biol 17:e9620,
-  doi:10.15252/msb.20209620; not in inst/REFERENCES.bib.
-
-Our setting differs on three points (our reading).
-
-1.  **One reference specimen.** There is no second batch for
-    \gamma\_{gi} or for the batch covariate s_n. With one specimen only
-    the cell-wide factor (s_c, or scVI’s \ell_n) can be estimated.
-2.  **The target is the bulk, at its own depth.** The question is which
-    part of the reference second moments a deeper bulk inherits, not how
-    to map one dataset onto another. [Eq. 5](#eq-denoised-within)
-    removes the Poisson and technical size-factor shares from the
-    covariance; it changes no count and aligns no batch.
-3.  **The biological size factor must stay.** scVI’s frequencies sum to
-    one, so \ell_n absorbs the whole cell-wide factor, cell size
-    included: the moment analogue is the total-\nu plug-in above, which
-    drops \nu^{\mathrm{bio}}. Its gene–gene covariance is also of rank
-    at most the latent dimension, whereas \boldsymbol{S}\_W needs a
-    full-rank \boldsymbol{\Sigma}\_{W,j}.
-
-What carries over is the empirical-Bayes pooling. \nu^{\mathrm{tech}} is
-a property of the protocol, shared by genes and cell types, so per-pair
-estimates from normalised covariances can be shrunk towards one common
-value instead of taking their mode; with several specimens, ComBat’s
-gene-wise location shrinkage is the model for a pooled platform ratio
-\tilde b_g. What does not carry over is the mapping of counts: a
-quantile map of each count, like a logarithm, is non-linear and breaks
-the additive mixture of the bulk ([normalisation that preserves the
-linear
-mixture](https://bastienchassagnol.github.io/DeCovarT/articles/02-1-single-cell-generative-optimisation.html#sec-norm-linear)).
-
-### Before single cells: measurement models for sorted population profiles
-
-Before droplet single-cell sequencing, a reference column was a bulk
-measurement of a physically sorted population: FACS or magnetic sorting,
-then a microarray or a bulk RNA-seq library. The measurement model was
-the one of the platform, applied to a pool of many cells.
-
-- **Microarrays.** A probe intensity is a background plus a
-  probe-specific affinity times the abundance, with errors that are
-  roughly additive at low intensity and multiplicative at high
-  intensity. Analyses of differential expression worked on \log_2
-  intensities, where the multiplicative error becomes additive.
-  Deconvolution could not: mixing is additive in the abundance, so the
-  first reference-based methods fitted linear models on **unlogged**
-  intensities ([Abbas et al.
-  2009](#ref-abbasDeconvolutionBloodMicroarray2009); [Shen-Orr et al.
-  2010](#ref-shen-orrCellTypeSpecific2010); [Lähdesmäki et al.
-  2005](#ref-lahdesmakiSilicoMicrodissectionMicroarray2005)). The probe
-  affinity is a gene-wise factor of the platform. It cancels within one
-  platform and does not cancel between platforms, which is the origin of
-  the gene-wise platform ratio \tilde{\boldsymbol{b}} of later methods.
-- **Bulk RNA-seq of sorted populations.** Reads are counts with a
-  library size and a gene-length factor (for full-length protocols).
-  Replicate libraries of one sorted population vary by a negative
-  binomial dispersion that mixes biological and technical variation.
-  Normalised counts on a linear scale (CPM, TPM) became the default
-  input, with the same warning against logarithms.
-- **What the reference variance meant.** With a handful of sorted
-  replicates per population, the only second-order quantity available
-  was a between-replicate variance of the population mean. That is the
-  quadratic layer \sum_jp_j^{2}\boldsymbol{\Sigma}\_{B,j} of the
-  [single-cell generative
-  vignette](https://bastienchassagnol.github.io/DeCovarT/articles/02-1-single-cell-generative-optimisation.html#sec-facs),
-  and the covariance of the purified-profile paradigm. A within-type,
-  cell-to-cell covariance did not exist in that design.
-
-Two biases of sorted references have no single-cell analogue: sorting
-selects cells on a few surface markers, so a “pure” population can
-contain contaminating types; and the sorting itself can change
-expression before lysis. Single-cell references remove the first by
-labelling cells after the fact, and replace the platform model by the
-Poisson measurement of [Sec. 1.1](#sec-poisson-measurement).
+The measurement model of UMI counts, the expression models it composes
+with, extrinsic noise and size factors, and what they imply for the
+reference covariance are in [3.3, measurement and expression
+models](https://bastienchassagnol.github.io/DeCovarT/articles/03-3-measurement-expression-models.md).
+Read with that split, each method below chooses a measurement law and an
+expression law for the bulk.
 
 ### From measurement models to bulk observation laws
 
@@ -532,7 +178,7 @@ of [Sec. 1](#sec-measurement), that law is a measurement model
 (multinomial, Poisson) composed with an expression model for the
 purified profiles (Gaussian, log-normal, Gamma). The support of
 \boldsymbol{y} is the first split: count laws for integer reads,
-continuous laws for normalised intensities. [Table 3](#tbl-ladder)
+continuous laws for normalised intensities. [Table 2](#tbl-ladder)
 places every reviewed method on a ladder of noise models that crosses
 that split; the count laws are detailed here because they sit closest to
 the measurement model.
@@ -560,7 +206,7 @@ dependence, and a Poisson observation layer yields integer reads
 Bernoulli zero-inflation layer for dropout ([Batardière et al.
 2025](#ref-batardiereZeroInflationMultivariatePoisson2025)). A
 DeCovarT-style extension would replace
-[Eq. 20](#eq-gaussian-convolution) by a PLN (or ZIPLN) convolution on
+[Eq. 15](#eq-gaussian-convolution) by a PLN (or ZIPLN) convolution on
 the latent log-abundance scale, keeping the ILR chart on \boldsymbol{p}.
 A multinomial **logit-normal** on the *gene* simplex is a different
 discrete model: it is compositional association, not a cell-type
@@ -574,7 +220,7 @@ form, the variability of the cell-type profiles. The usual split into
 regression and probabilistic engines hides the property that matters for
 DeCovarT: whether the bulk model treats **genes as independent** (a
 diagonal variance per gene) or keeps a **gene–gene covariance**.
-[Figure 3](#fig-method-taxonomy) uses that split.
+[Figure 2](#fig-method-taxonomy) uses that split.
 
 ``` mermaid
 %%{init: {"theme": "sandstone", "flowchart": {"curve": "basis"}}}%%
@@ -600,7 +246,7 @@ flowchart TD
   mlik --> deco["DeCovarT: convolution, sparse precision"]
 ```
 
-Figure 3: Deconvolution methods that model cell-type variability, split
+Figure 2: Deconvolution methods that model cell-type variability, split
 by their treatment of gene-gene dependence and then by estimator. All
 univariate methods assume independent genes; the multivariate ones
 differ by whether they commit to a density.
@@ -608,7 +254,7 @@ differ by whether they commit to a density.
 ### A common notation
 
 Each paper uses its own indices; several use j for the gene or the
-subject. [Table 2](#tbl-notation-map) maps them to this vignette. The
+subject. [Table 1](#tbl-notation-map) maps them to this vignette. The
 scale columns show how one model is reparametrised into another by
 arithmetic alone.
 
@@ -624,7 +270,7 @@ arithmetic alone.
 | gene platform | \tilde{\boldsymbol{b}} | intercept \alpha\_{jg} | none | none | set G_2 down-weighted by a | (\beta\_{0g},\beta_g) | e^{\gamma_j} | none | \lambda_g=\alpha_g/\alpha^{r}\_g | none |
 | type variability | \boldsymbol{\Sigma}\_{W,j}, \boldsymbol{\Sigma}\_{B,j}, \boldsymbol{\Gamma}\_g | \sigma^{2}\_{gk} (between, diagonal) | s\_{g,k} (within, diagonal) | – | – | – | – | \boldsymbol{\Sigma}^{(k)} (between, full) | \mathbf{V}\_g (reference noise) | \boldsymbol{\Sigma}\_j (J\times J) |
 
-Table 2: Notation of the reviewed methods mapped to this vignette.
+Table 1: Notation of the reviewed methods mapped to this vignette.
 “Removed” means the normalisation divides each cell or column by its
 total, so that S_j no longer enters the mean. This vignette’s per-cell
 mean is the raw-count mean, not S_j\boldsymbol{\theta}.
@@ -654,16 +300,17 @@ Three reparametrisations recur.
 
 ### The common problem: errors in variables
 
-Every method of this review estimates a composition from two noisy views
-of one latent truth: the purified profile \boldsymbol{x}\_{\cdot j,i} of
-each type in each sample. The bulk mixes these profiles; the reference
-supplies only an estimate of their mean:
+The deconvolution *problem* has an errors-in-variables structure: a
+composition is estimated from two noisy views of one latent truth, the
+purified profile \boldsymbol{x}\_{\cdot j,i} of each type in each
+sample. The bulk mixes these profiles; the reference supplies only an
+estimate of their mean:
 
 \boldsymbol{y}\_{\cdot i}=\sum_jp\_{ji}\boldsymbol{x}\_{\cdot
 j,i}+\boldsymbol{\epsilon}\_i, \qquad \boldsymbol{x}\_{\cdot
 j,i}=\boldsymbol{\mu}\_{\cdot j}+\boldsymbol{u}\_{\cdot j,i}, \qquad
 \hat{\boldsymbol{\mu}}\_{\cdot j}=\boldsymbol{\mu}\_{\cdot
-j}+\boldsymbol{v}\_{\cdot j}, \tag{6}
+j}+\boldsymbol{v}\_{\cdot j}, \tag{1}
 
 with three mean-zero errors: the biological deviation
 \boldsymbol{u}\_{\cdot j,i} of sample i from the type mean, the
@@ -676,7 +323,19 @@ with \boldsymbol{e}\_i=\sum_jp\_{ji}(\boldsymbol{u}\_{\cdot
 j,i}-\boldsymbol{v}\_{\cdot j})+\boldsymbol{\epsilon}\_i: an
 [errors-in-variables
 model](https://en.wikipedia.org/wiki/Errors-in-variables_model#Specification)
-whose regressor is the reference. The methods differ by two choices.
+whose regressor is the reference. A *method* is an errors-in-variables
+method only if it models and quantifies the regressor error \boldsymbol
+v as well as the response error. Three reviewed methods do: `MEAD`,
+which calls its estimation “an error-in-variables regression problem”
+([Xie et al. 2026, 9](#ref-xieStatisticalInferenceCell2026));
+`RNA-Sieve`, whose joint likelihood treats the reference means as
+Gaussian observations of the truth (Eqs 9–10), without using the term
+([Erdmann-Pham et al.
+2021](#ref-erdmann-phamLikelihoodbasedDeconvolutionBulk2021)); and
+`BEDwARS`, through a prior on the signature. Every other method,
+DeCovarT included, is a regression conditional on \hat{\boldsymbol\mu}:
+it plugs the reference in as exact and models the response error only.
+The methods differ by two choices.
 
 - **Where the error is modelled.** \boldsymbol{v} is an error in the
   regressor, the classical errors-in-variables layer; ignoring it biases
@@ -704,11 +363,14 @@ errors independent of the true regressor and of each other, with a
 constant variance ([terminology and
 assumptions](https://en.wikipedia.org/wiki/Errors-in-variables_model#Terminology_and_assumptions)).
 In DeCovarT the response error has covariance
-\sum_jp\_{ji}^{2}\boldsymbol{\Sigma}\_j, a function of the parameter; in
-Poisson models (`RCTD`, `DeconV`) the variance equals the mean, again a
-function of \boldsymbol{p}. Our reading: once the type mean is assigned
-and the sample profile scatters around it independently of that mean,
-the \boldsymbol{u} layer is a [Berkson
+\sum_jp\_{ji}^{2}\boldsymbol{\Sigma}\_j (population law) or
+\phi_i\sum_jp\_{ji}\boldsymbol{\Sigma}\_{W,j} (single-cell law), a
+function of the parameter in both cases ([the two
+laws](https://bastienchassagnol.github.io/DeCovarT/articles/02-3-population-single-cell-bridge.html#sec-bridge-taxonomy));
+in Poisson models (`RCTD`, `DeconV`) the variance equals the mean, again
+a function of \boldsymbol{p}. Our reading: once the type mean is
+assigned and the sample profile scatters around it independently of that
+mean, the \boldsymbol{u} layer is a [Berkson
 error](https://en.wikipedia.org/wiki/Errors-in-variables_model#Berkson_errors),
 which does not bias a linear estimator but enters weighted by the
 coefficients p\_{ji}, hence heteroscedastically. The \boldsymbol{v}
@@ -720,7 +382,7 @@ many reference cells.
 
 All the methods share a mean linear in \boldsymbol{p}\_{\cdot i}. They
 differ in what they assume about the response error \boldsymbol{e}\_i of
-[Eq. 6](#eq-eiv). Ordered by how much of
+[Eq. 1](#eq-eiv). Ordered by how much of
 \operatorname{Cov}(\boldsymbol{e}\_i\mid\boldsymbol{p}\_{\cdot i}) they
 model, the assumptions form a ladder. Each rung keeps the mean and
 changes the variance model, the estimator, or the source of the interval
@@ -739,9 +401,11 @@ changes the variance model, the estimator, or the source of the interval
     variance is a known function of the mean,
     \operatorname{Var}(y\_{gi})=\varphi\\V\bigl((\boldsymbol{\mu}\boldsymbol{p}\_{\cdot
     i})\_g\bigr) ([Nelder and Wedderburn
-    1972](#ref-nelderGeneralizedLinearModels1972)); DeCovarT read as a
-    GLM is in the [population inference
-    vignette](https://bastienchassagnol.github.io/DeCovarT/articles/01-2-population-inference.html#sec-glm).
+    1972](#ref-nelderGeneralizedLinearModels1972)). DeCovarT is not on
+    this rung: its covariance is a G\times G matrix function of
+    \boldsymbol p, not a scalar function of each mean, and its law is
+    not an exponential dispersion model ([why DeCovarT is not a
+    GLM](https://bastienchassagnol.github.io/DeCovarT/articles/01-2-population-inference.html#sec-decovart-glm)).
 4.  **Quasi-likelihood or asymptotic Gaussian.** Only the first two
     moments are specified, and the variance may depend on
     \boldsymbol{p}\_{\cdot i} through more than the mean, linearly, as
@@ -782,7 +446,7 @@ changes the variance model, the estimator, or the source of the interval
     integrating them out ([Agresti 2015, ch.
     9](#ref-agrestiFoundationsLinearGeneralized2015)).
 
-[Figure 4](#fig-ladder) draws the seven rungs, with the methods of this
+[Figure 3](#fig-ladder) draws the seven rungs, with the methods of this
 review placed on each, including `Unico` ([Sec. 3.2](#sec-unico)),
 `DeconV` ([Sec. 2.5.8](#sec-deconv)), `imply` ([Sec. 3.3](#sec-imply))
 and `BLEND` ([Sec. 4.1.1](#sec-blend)).
@@ -803,8 +467,8 @@ read as an LMM, imply and BLEND. A bracket on the left spans rungs 1 to
 6, with ticks at BEDwARS (rung 1), RNA-Sieve (rung 4) and MEAD (rung 6),
 labelled errors in variables.](figures/tikz/fig-ladder.svg)
 
-Figure 4: The ladder of noise models for the bulk error
-\boldsymbol{e}\_i of [Eq. 6](#eq-eiv), from the least structured
+Figure 3: The ladder of noise models for the bulk error
+\boldsymbol{e}\_i of [Eq. 1](#eq-eiv), from the least structured
 covariance (rung 1, bottom) to the most structured (rung 7, top). Beside
 each rung, the working
 \operatorname{Cov}(\boldsymbol{e}\_i\mid\boldsymbol{p}\_{\cdot i}) and
@@ -814,12 +478,15 @@ covariance across cell types, fitted by a two-moment generalised method
 of moments. `DeconV` sits on rung 3; `imply` (subject random effect) and
 `BLEND` (random reference-mixing weights) on rung 7, `imply` also on
 rung 1 for its final proportions. The bracket on the left marks the
-errors-in-variables layer, which can be added on any rung.
+errors-in-variables layer: it can be added on any rung, and the ticks
+are the three reviewed methods that add it; the others plug the
+reference in.
 
 Errors in variables cuts across the ladder: the regressor error
-\boldsymbol{v} of [Eq. 6](#eq-eiv) can be added on any rung, as a joint
+\boldsymbol{v} of [Eq. 1](#eq-eiv) can be added on any rung, as a joint
 likelihood (`RNA-Sieve`, rung 4), a bias-corrected estimating equation
-(`MEAD`, rung 6) or a prior on the signature (`BEDwARS`, rung 1).
+(`MEAD`, rung 6) or a prior on the signature (`BEDwARS`, rung 1). The
+other methods sit on their rung without it.
 
 | Rung | \operatorname{Cov}(\boldsymbol{e}\_i\mid\boldsymbol{p}\_{\cdot i}) | Reviewed methods | Interval for \boldsymbol{p}\_{\cdot i} |
 |----|----|----|----|
@@ -831,7 +498,7 @@ likelihood (`RNA-Sieve`, rung 4), a bias-corrected estimating equation
 | 6\. Sandwich / GEE | working, plus sandwich | `DECALS` (OLS + sandwich), `MEAD` | sandwich, G\to\infty |
 | 7\. GLMM | induced by random effects | `RCTD`, `BayesPrism`, `bMIND`, `EPIC-unmix`, `BLADE`, `DeMixT`, `imply` (subject random effect, stage II), `BLEND` (random reference-mixing weights); DeCovarT read as a linear mixed model ([LMM reading](https://bastienchassagnol.github.io/DeCovarT/articles/05-2-bayesian-wiener.html#sec-bw-lmm)) | likelihood or posterior |
 
-Table 3: A ladder of noise models for the bulk error, from the least to
+Table 2: A ladder of noise models for the bulk error, from the least to
 the most structured covariance. A method appears on more than one rung
 when its point estimate and its interval use different covariance
 models.
@@ -916,7 +583,7 @@ with p_i and S generates Y_i; a deterministic weight w_i, computed from
 sigma squared, S and p_i, enters the fit through a dashed
 arrow.](figures/tikz/fig-dag-music.svg)
 
-Figure 5: `MuSiC` ([Wang et al. 2019](#ref-wangBulkTissueCell2019)) in
+Figure 4: `MuSiC` ([Wang et al. 2019](#ref-wangBulkTissueCell2019)) in
 this vignette’s notation. (a) The mean model: bulk relative abundance is
 a cell-size-weighted mixture of relative profiles \boldsymbol{\theta},
 rescaled by \kappa_i. (b) The multi-subject reference: subject-level
@@ -933,7 +600,7 @@ the reparametrisation above,
 Y\_{gi}=\kappa_i\Bigl(\sum_jp\_{ji}S_j\theta\_{gj}+\varepsilon\_{gi}\Bigr),
 \qquad \operatorname{Var}(Y\_{gi}\mid\boldsymbol{p}\_{\cdot i})
 =\kappa_i^{2}\delta\_{gi}^{2}+\kappa_i^{2}\sum_jp\_{ji}^{2}S_j^{2}\sigma^{2}\_{gj}
-=w\_{gi}^{-1} \tag{7}
+=w\_{gi}^{-1} \tag{2}
 
 (equations 8–10). The second term comes from subject-level relative
 profiles \theta\_{gj,i}\sim F(\theta\_{gj},\sigma^{2}\_{gj}) (assumption
@@ -942,7 +609,7 @@ A1): it is the **diagonal** of the between-replicate layer
 a multi-subject reference. Cross terms between types are dropped, which
 implicitly assumes independence across types. \delta^{2}\_{gi} is the
 residual variance of the bulk. The within-type cell scatter
-\boldsymbol{\Sigma}\_{W,j} has no term in [Eq. 7](#eq-music-variance);
+\boldsymbol{\Sigma}\_{W,j} has no term in [Eq. 2](#eq-music-variance);
 it is used only to select genes with small within-cluster variance in
 the tree-guided recursion; the cross-subject weights and the cross-cell
 selection are the two halves of what the paper calls marker-gene
@@ -999,7 +666,7 @@ observed noisy reference mean generated by mu tilde, varsigma squared
 and the fixed number of reference cells
 C_j.](figures/tikz/fig-dag-rnasieve.svg)
 
-Figure 6: `RNA-Sieve` ([Erdmann-Pham et al.
+Figure 5: `RNA-Sieve` ([Erdmann-Pham et al.
 2021](#ref-erdmann-phamLikelihoodbasedDeconvolutionBulk2021)). (a) With
 known per-cell moments
 (\tilde{\boldsymbol{\mu}},\boldsymbol{\varsigma}^{2}), the bulk is the
@@ -1017,7 +684,7 @@ restricted to one gene. By the central limit theorem,
 y\_{gi}\sim\mathcal{N}\bigl(n_i(\tilde{\boldsymbol{\mu}}\boldsymbol{p}\_{\cdot
 i})\_g,\\ n_i\sigma^{2}\_{gi}\bigr), \qquad
 \sigma^{2}\_{gi}=\sum_jp\_{ji}\bigl(\varsigma^{2}\_{gj}+\tilde\mu\_{gj}^{2}\bigr)-(\tilde{\boldsymbol{\mu}}\boldsymbol{p}\_{\cdot
-i})\_g^{2}, \tag{8}
+i})\_g^{2}, \tag{3}
 
 with genes independent (equations 5–8). The variance is **linear** in
 n_i and in \boldsymbol{p}, minus the square of the mixture mean: the
@@ -1056,19 +723,42 @@ cell types make the information nearly singular. The paper notes that
 gene correlation “may be incorporated” once it is known, but does not
 implement it: the product over genes is a composite likelihood.
 
-**Against DeCovarT.** DeCovarT draws one latent profile per type and
-keeps a full gene–gene covariance,
-\sum_jp\_{ji}^{2}\boldsymbol{\Sigma}\_j, where `RNA-Sieve` sums n_i
-cells gene by gene. DeCovarT already has the Fisher analogue, the
-expected information mapped through the ILR chart ([interior
+**Against DeCovarT.** The closer comparator is the single-cell law,
+which also sums cells. Four differences remain.
+
+1.  **Labels.** `RNA-Sieve` draws the type of each cell, so its variance
+    holds the spread of the type means; single-cell DeCovarT fixes the
+    counts m\_{ji}=n_ip\_{ji} and drops that term ([random
+    labels](https://bastienchassagnol.github.io/DeCovarT/articles/02-3-population-single-cell-bridge.html#sec-bridge-random-composition),
+    ledger V55a).
+2.  **Genes.** `RNA-Sieve` multiplies gene-wise likelihoods (p. 10);
+    DeCovarT keeps the full within-type covariance
+    \boldsymbol\Sigma\_{W,j}.
+3.  **Reference.** `RNA-Sieve` fits the reference means jointly with the
+    composition (Eqs 9–10); DeCovarT plugs them in and propagates their
+    error only through the reference bootstrap.
+4.  **Scales.** `RNA-Sieve` has one free scale, n_i, and no extra term
+    for bulk measurement noise: mean
+    n_i\tilde{\boldsymbol\mu}\boldsymbol p and variance
+    n_i\sigma^2\_{gi} share it. DeCovarT frees a mean scale c_i=a_in_i
+    and a covariance scale \phi_i=a_i^2n_i, so a capture ratio a_i\neq1
+    is not read as a number of cells.
+
+The within-type variance is modelled stochastically in both, gene by
+gene in `RNA-Sieve`, as a dense covariance in DeCovarT; neither adds a
+technical error term. The population law differs more: one latent
+profile per type, \sum_jp\_{ji}^{2}\boldsymbol{\Sigma}\_j, quadratic in
+\boldsymbol p. DeCovarT already has the Fisher analogue of `RNA-Sieve`’s
+intervals, the expected information mapped through the ILR chart
+([interior
 intervals](https://bastienchassagnol.github.io/DeCovarT/articles/01-2-population-inference.html#sec-interior)),
 undefined on a face of the simplex. A Godambe correction matters only if
-the Gaussian convolution is misspecified (counts, protocol shift,
-omitted types); its one-column construction is a proposal, not
-implemented ([sandwich for a misspecified
+the Gaussian law is misspecified (counts, protocol shift, omitted
+types); its one-column construction is a proposal, not implemented
+([sandwich for a misspecified
 convolution](https://bastienchassagnol.github.io/DeCovarT/articles/01-2-population-inference.html#sec-sandwich)).
 It replaces neither the boundary tests nor
-[`reference_bootstrap_decovart()`](https://bastienchassagnol.github.io/DeCovarT/reference/reference_bootstrap_decovart.md),
+[`reference_bootstrap_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/reference_bootstrap_population.md),
 the resampling counterpart of the noisy-reference term.
 
 *Ladder and errors in variables ([Sec. 2.3](#sec-ladder),
@@ -1085,7 +775,7 @@ weight w_i, computed from the signature, m_i and the fixed dampening
 constant w max, enters the fit through a dashed
 arrow.](figures/tikz/fig-dag-dwls.svg)
 
-Figure 7: `DWLS` ([Tsoucas et al.
+Figure 6: `DWLS` ([Tsoucas et al.
 2019](#ref-tsoucasAccurateEstimationCelltype2019)). The signature is the
 average of reference cells; the bulk is fitted in cell-type numbers
 \boldsymbol{m}\_{\cdot i} by iterated weighted least squares, with
@@ -1101,7 +791,7 @@ w\_{gi}\bigl(y\_{gi}-\hat{\tilde{\boldsymbol{\mu}}}\_{g\cdot}\boldsymbol{m}\bigr
 \qquad \bar w\_{gi}=\min\Bigl\\w\_{\max},\\
 \frac{(\hat{\tilde{\boldsymbol{\mu}}}\_{g\cdot}\hat{\boldsymbol{m}}\_{\cdot
 i})^{-2}}{\min\_{g'}(\hat{\tilde{\boldsymbol{\mu}}}\_{g'\cdot}\hat{\boldsymbol{m}}\_{\cdot
-i})^{-2}}\Bigr\\, \tag{9}
+i})^{-2}}\Bigr\\, \tag{4}
 
 iterated from an ordinary least squares start, with w\_{\max}=2^{q}
 chosen to minimise the variance of estimates over random half-gene
@@ -1138,7 +828,7 @@ S.1–S.5, pp. 1–2)
 
 y\_{gi}=n_i\sum_jp\_{ji}\tilde\mu\_{gj}+\epsilon\_{gi}, \qquad
 \tilde\mu\_{gj}=S_j\theta\_{gj}, \qquad
-\hat{\tilde\mu}\_{gj}=\tilde\mu\_{gj}+\bar\xi\_{gj}, \tag{10}
+\hat{\tilde\mu}\_{gj}=\tilde\mu\_{gj}+\bar\xi\_{gj}, \tag{5}
 
 with mean-zero bulk noise \epsilon\_{gi} and an averaged single-cell
 measurement error \bar\xi\_{gj}. The residual of a fit with
@@ -1158,14 +848,14 @@ to weighted NNLS follow.
   G_1}w\_{gi}\\r\_{gi}(\boldsymbol{p})^{2} +\frac{1}{a^{2}}\sum\_{g\in
   G_2}w\_{gi}\\r\_{gi}(\boldsymbol{p})^{2}, \qquad
   r\_{gi}(\boldsymbol{p})=y\_{gi}-n_i\sum_jp\_{ji}\hat{\tilde\mu}\_{gj}.
-  \tag{11}
+  \tag{6}
 
 - **Weights** (equation S.9, note p. 3; main text p. 150):
   w\_{gi}^{-1}=\hat y\_{gi}^{2}+(y\_{gi}-\hat y\_{gi})^{2}+c, with \hat
   y\_{gi}=n_i\sum_j\hat p\_{ji}\hat{\tilde\mu}\_{gj} and c=2. Earlier
   methods, the authors note, use “either the squared fitted value”
-  (`DWLS`, [Eq. 9](#eq-dwls)) “or the variance” (`MuSiC`’s iteratively
-  estimated \delta^{2}\_{gi}, [Eq. 7](#eq-music-variance)), “but never
+  (`DWLS`, [Eq. 4](#eq-dwls)) “or the variance” (`MuSiC`’s iteratively
+  estimated \delta^{2}\_{gi}, [Eq. 2](#eq-music-variance)), “but never
   both” (p. 157). The fit is iterated from an NNLS start (note, p. 4).
 
 The target cohort is first aligned to the benchmark bulk by quantile
@@ -1193,7 +883,7 @@ gene-wise map beta_0, beta is learned from pseudo-bulk and paired bulk.
 Inside a bulk plate, the map, theta and the fixed proportions p_i
 generate the observed bulk y_i.](figures/tikz/fig-dag-bisque.svg)
 
-Figure 8: `Bisque` ([Jew et al.
+Figure 7: `Bisque` ([Jew et al.
 2020](#ref-jewAccurateEstimationCell2020)), paired mode. For individuals
 with both assays, the single-cell counts give a CPM signature
 \boldsymbol{\theta} and counted proportions, hence a pseudo-bulk; a
@@ -1255,7 +945,7 @@ map is affine,
 T(\boldsymbol{x})=\boldsymbol{m}\_2+\boldsymbol{A}(\boldsymbol{x}-\boldsymbol{m}\_1),
 \qquad
 \boldsymbol{A}=\boldsymbol{\Sigma}\_1^{-1/2}\bigl(\boldsymbol{\Sigma}\_1^{1/2}\boldsymbol{\Sigma}\_2\boldsymbol{\Sigma}\_1^{1/2}\bigr)^{1/2}\boldsymbol{\Sigma}\_1^{-1/2},
-\tag{12}
+\tag{7}
 
 with cost
 W_2^2=\lVert\boldsymbol{m}\_1-\boldsymbol{m}\_2\rVert^2+\operatorname{tr}\\\boldsymbol{\Sigma}\_1+\boldsymbol{\Sigma}\_2-2(\boldsymbol{\Sigma}\_1^{1/2}\boldsymbol{\Sigma}\_2\boldsymbol{\Sigma}\_1^{1/2})^{1/2}\\
@@ -1274,7 +964,7 @@ Transport of type-level laws avoids the composition. With the hierarchy
 of [2.1, three
 regimes](https://bastienchassagnol.github.io/DeCovarT/articles/02-1-single-cell-generative-optimisation.html#sec-three-regimes)
 there are two laws per type, and so two scales
-([Figure 9](#fig-two-scale-ot)):
+([Figure 8](#fig-two-scale-ot)):
 
 - **cell scale**: cells of type j in specimen r,
   \mathcal{N}(\boldsymbol{M}\_{jr},\boldsymbol{\Sigma}\_{W,j}). A map
@@ -1295,9 +985,9 @@ not serve both. The three maps form a ladder:
 |----|----|----|
 | Scalar, \boldsymbol{x}\mapsto a\boldsymbol{x} | 1 per bulk sample | DeCovarT, inside the likelihood ([2.1](https://bastienchassagnol.github.io/DeCovarT/articles/02-1-single-cell-generative-optimisation.html#sec-av-scale)) |
 | Diagonal, gene-wise affine | 2G | `Bisque`, on the mixed bulk; platform ratio \tilde{\boldsymbol{b}} of [2.1](https://bastienchassagnol.github.io/DeCovarT/articles/02-1-single-cell-generative-optimisation.html#sec-alignment) |
-| Full affine, [Eq. 12](#eq-bures-map) | G+G(G+1)/2 | This perspective |
+| Full affine, [Eq. 7](#eq-bures-map) | G+G(G+1)/2 | This perspective |
 
-Table 4: Restrictions of an affine platform map, from the one DeCovarT
+Table 3: Restrictions of an affine platform map, from the one DeCovarT
 fits to full Gaussian transport.
 
 Any map richer than a scalar absorbs \boldsymbol{p}\_{\cdot i} if it is
@@ -1321,7 +1011,7 @@ Sigma B j and the fixed type-scale map T j generate the latent
 bulk-platform profile M b j i, which with the fixed proportions p i
 generates the observed bulk y i.](figures/tikz/fig-two-scale-ot.svg)
 
-Figure 9: Two-scale transport for one cell type j (perspective). Each
+Figure 8: Two-scale transport for one cell type j (perspective). Each
 specimen r draws a type-level profile \boldsymbol{M}\_{jr} from
 \mathcal{N}(\tilde{\boldsymbol{\mu}}\_{\cdot
 j},\boldsymbol{\Sigma}\_{B,j}) (type scale); its cells scatter around it
@@ -1342,7 +1032,7 @@ with theta hat and b tilde into the deterministic rate lambda_i, which
 with L_i generates the observed counts y_i through a Poisson
 law.](figures/tikz/fig-dag-rctd.svg)
 
-Figure 10: `RCTD` ([Cable et al.
+Figure 9: `RCTD` ([Cable et al.
 2022](#ref-cableRobustDecompositionCell2022a)) in this vignette’s
 notation. The reference is collapsed to fixed normalised means
 \hat{\boldsymbol{\theta}}\_{\cdot j}. Sample i carries an observed depth
@@ -1360,7 +1050,7 @@ equations 3, 22):
 
 y\_{gi}\mid\lambda\_{gi}\sim\mathrm{Poisson}(L_i\lambda\_{gi}), \qquad
 \log\lambda\_{gi}=\alpha_i+\log\Bigl(\sum_jp\_{ji}\theta\_{gj}\Bigr)+\gamma_g+\varepsilon\_{gi},
-\tag{13}
+\tag{8}
 
 with L_i the observed depth, \alpha_i a leftover sample scale,
 \gamma_g\sim\mathcal{N}(0,\sigma\_\gamma^{2}) a gene-specific platform
@@ -1372,19 +1062,21 @@ The model is a Poisson–log-normal GLMM. The Poisson mean is
 \mathbb{E}\[y\_{gi}\mid\varepsilon\_{gi}\]
 =\underbrace{L_ie^{\alpha_i}}\_{a_i}\\\tilde
 b_g\\e^{\varepsilon\_{gi}}\sum_jp\_{ji}\theta\_{gj}, \qquad \tilde
-b_g=e^{\gamma_g}, \tag{14}
+b_g=e^{\gamma_g}, \tag{9}
 
 so the platform effect is exactly the gene-wise ratio \tilde b_g of
-[Sec. 1.1](#sec-poisson-measurement), and \varepsilon\_{gi} is the
-count-scale analogue of a diagonal bulk residual. Genes are independent
-given \varepsilon. In the language of the measurement model, the rate of
-gene g is a type-weighted sum of per-type rates scaled by one
-sample-wide factor; the same holds in DeCovarT’s single-cell mean
+[3.3, Poisson
+measurement](https://bastienchassagnol.github.io/DeCovarT/articles/03-3-measurement-expression-models.html#sec-poisson-measurement),
+and \varepsilon\_{gi} is the count-scale analogue of a diagonal bulk
+residual. Genes are independent given \varepsilon. In the language of
+the measurement model, the rate of gene g is a type-weighted sum of
+per-type rates scaled by one sample-wide factor; the same holds in
+DeCovarT’s single-cell mean
 a_in_i\tilde{\boldsymbol{\mu}}\boldsymbol{p}\_{\cdot i}, whose per-type
 contribution is n_ip\_{ji}S_j molecules of profile
 \boldsymbol{\theta}\_{\cdot j} (our reading). A mixture is the right
 story at the UMI; a convolution of random profiles
-([Eq. 20](#eq-gaussian-convolution)) is the right story for population
+([Eq. 15](#eq-gaussian-convolution)) is the right story for population
 profiles.
 
 ![Flowchart. Library-normalised cells are averaged to theta hat;
@@ -1395,7 +1087,7 @@ the Poisson-log-normal model; stage 2 runs a per-sample SQP on
 non-negative weights, which are normalised to give p
 hat.](figures/tikz/fig-rctd-two-stage.svg)
 
-Figure 11: `RCTD` estimation. Stage 1 identifies the gene-wise platform
+Figure 10: `RCTD` estimation. Stage 1 identifies the gene-wise platform
 ratio from a pseudobulk of all samples; stage 2 fits each sample by
 sequential quadratic programming on the unnormalised weights
 w\_{ji}=p\_{ji}e^{\alpha_i}.
@@ -1435,7 +1127,7 @@ scale K i they generate the observed bulk count y g i, Poisson with mean
 K i times the sum over types of p j i theta g j, or negative binomial
 with a shared P g.](figures/tikz/fig-dag-deconv.svg)
 
-Figure 12: `DeconV` ([Gynter et al.
+Figure 11: `DeconV` ([Gynter et al.
 2023](#ref-gynterDeconvProbabilisticCellType2023)) in this vignette’s
 notation, Poisson (“gamma”) variant. Left, the reference model, fitted
 first: the counts of cell c of type j are zero-inflated Poisson with a
@@ -1462,7 +1154,7 @@ bulk model (equations 3–5, pp. 6–7) is
 \theta\_{gj}\sim\mathrm{Gamma}(\hat\alpha\_{gj},\hat\beta\_{gj}), \qquad
 y\_{gi}\sim\mathrm{Poisson}\Bigl(K_i\sum_jp\_{ji}\theta\_{gj}\Bigr),
 \qquad \boldsymbol{p}\_{\cdot i}\sim\mathrm{Dirichlet}(\boldsymbol{N}),
-\tag{15}
+\tag{10}
 
 or y\_{gi}\sim\mathrm{NB}\bigl(K_i\sum_jp\_{ji}r\_{gj},P_g\bigr) with
 r\_{gj} and P_g drawn from their fitted priors. K_i is “proportional to
@@ -1486,7 +1178,7 @@ sum of two (or more) Poisson random variables has also a Poisson
 distribution” (p. 6). If a bulk holds m\_{ji} cells of type j whose
 counts of gene g are independent \mathrm{Poisson}(\theta\_{gj}), the
 total is \mathrm{Poisson}(\sum_jm\_{ji}\theta\_{gj}), which is
-[Eq. 15](#eq-deconv) with K_i\propto n_i: an exact convolution of
+[Eq. 10](#eq-deconv) with K_i\propto n_i: an exact convolution of
 univariate Poissons. The negative-binomial bulk is exact only because
 P_g is shared by all types: a sum of independent \mathrm{NB}(r_c,P)
 variables is \mathrm{NB}(\sum_cr_c,P), so m\_{ji} cells of type j add up
@@ -1502,7 +1194,7 @@ reading).
 
 **Relation to `deMixSC`, `DeMixNB` and DeCovarT.** `deMixSC` writes the
 bulk the same way, as a sum over the cells of each type (supplementary
-note, equations S.1–S.2, pp. 1–2; [Eq. 10](#eq-demixsc-model)), but adds
+note, equations S.1–S.2, pp. 1–2; [Eq. 5](#eq-demixsc-model)), but adds
 a mean-zero bulk noise with no law and fits weighted NNLS: it uses the
 sum for the mean only, and it is not a negative-binomial convolution.
 `DeMixNB` is the exact convolution of two negative binomials with their
@@ -1533,15 +1225,21 @@ By the central limit theorem, after a rescaling of the bulk by a
 constant c and with weights f\_{ji}=cm\_{ji},
 
 y\_{gi}\sim\mathcal{N}\Bigl(\sum_jf\_{ji}\tilde\mu\_{gj},\\
-c\sum_jf\_{ji}\sigma^{2}\_{gj}\Bigr), \tag{16}
+c\sum_jf\_{ji}\sigma^{2}\_{gj}\Bigr), \tag{11}
 
 with genes independent, and the composition is estimated by maximising
 the product of these densities over genes. The variance is **linear** in
 the weights, the diagonal of the within-type layer
 n_i^{-1}\sum_jp\_{ji}\boldsymbol{\Sigma}\_{W,j} ([one
 replicate](https://bastienchassagnol.github.io/DeCovarT/articles/02-1-single-cell-generative-optimisation.html#sec-one-replicate)),
-as in `RNA-Sieve` without the spread of type means. The optimiser, the
-estimation of c and the final simplex step are not stated.
+as in `RNA-Sieve` without the spread of type means. The paper states
+neither the optimiser nor the estimation of c. The package (`redeconv`
+1.2.1, `MLMD()`) does not maximise [Eq. 11](#eq-redeconv): it runs six
+rounds of weighted least squares, with weights (\sum_j\lvert
+f\_{ji}\rvert\sigma^2\_{gj})^{-1/2} from the previous round and unit
+weights at the start, then divides the coefficients by their total and
+sets negative shares to zero. That is an iterated quasi-score with the
+variance function of [Eq. 11](#eq-redeconv); c cancels from it.
 
 **Transcriptome size.** CLTS normalisation fits, for each single-cell
 sample r, a line S\_{jr}=\alpha_rS\_{j1}+\beta_r between its mean
@@ -1562,6 +1260,20 @@ review](https://bastienchassagnol.github.io/DeCovarT/articles/03-1-feature-selec
 the synthetic benchmarks draw bulk and reference from the same
 single-cell source, as the authors acknowledge.
 
+**Against single-cell DeCovarT.** `ReDeconv` is the closest published
+analogue of the single-cell law. Both start from fixed numbers of cells
+per type and apply the central limit theorem within each type, so both
+variances are linear in the counts. With (\boldsymbol f,c) free, the law
+[Eq. 11](#eq-redeconv) is exactly the diagonal of the single-cell law,
+reparametrised: mean scale \sum_jf\_{ji}, composition \boldsymbol
+f\_{\cdot i}/\sum_jf\_{ji} and covariance scale c\sum_jf\_{ji} (ledger
+V55h). Three things separate them: DeCovarT keeps the gene–gene
+covariance \boldsymbol\Sigma\_{W,j} where `ReDeconv` keeps its diagonal;
+DeCovarT maximises the Gaussian likelihood, with its determinant and
+covariance terms, where the `ReDeconv` package solves the quasi-score.
+Both plug the reference moments in; DeCovarT offers a reference
+bootstrap to measure what that costs.
+
 *Ladder and errors in variables ([Sec. 2.3](#sec-ladder),
 [Sec. 2.2](#sec-eiv)):* rung 4; response error only, with a
 central-limit law over cells; the reference is plugged in.
@@ -1581,7 +1293,7 @@ and estimates of all samples, and feeds the deterministic variance Xi
 hat_i inside the plate, which feeds back to Sigma hat_j through a dashed
 iterate arrow.](figures/tikz/fig-dag-decals.svg)
 
-Figure 13: `DECALS` ([Cai et al.
+Figure 12: `DECALS` ([Cai et al.
 2024](#ref-caiStatisticalInferenceCelltype2024)) as three increasingly
 informed working models. (a) Constrained ordinary least squares with an
 implicit identity covariance; the subject-specific covariance enters
@@ -1599,12 +1311,12 @@ estimate stays the OLS one.
 =\boldsymbol{\mu}\boldsymbol{p}\_{\cdot i}+\boldsymbol{\epsilon}\_i,
 \qquad
 \operatorname{Cov}(\boldsymbol{\epsilon}\_i)=\boldsymbol{\Sigma}\_i=\sum_jp\_{ji}^{2}\boldsymbol{\Sigma}\_j,
-\tag{17}
+\tag{12}
 
 with subject-level type profiles \boldsymbol{x}^{(j)}\_i independent
 across types: exactly the quadratic layer
 \boldsymbol{S}\_B(\boldsymbol{p}) and the purified-profile covariance,
-without a density. The three panels of [Figure 13](#fig-dag-decals) are
+without a density. The three panels of [Figure 12](#fig-dag-decals) are
 the paper’s three estimators.
 
 1.  **Constrained OLS** (equation 3) is the point estimator. For a large
@@ -1662,7 +1374,7 @@ scale generate Z_r. Panel c: fixed b_0, A_0 and covariates f_i generate
 a latent composition p_i, which with a_i gives beta_i and then
 y_i.](figures/tikz/fig-dag-mead.svg)
 
-Figure 14: `MEAD` ([Xie et al.
+Figure 13: `MEAD` ([Xie et al.
 2026](#ref-xieStatisticalInferenceCell2026)) in this vignette’s notation
 (a_i=\gamma_i, \boldsymbol{b}^{\mathrm{bulk}}=\boldsymbol{\alpha},
 \boldsymbol{b}^{\mathrm{ref}}=\boldsymbol{\alpha}^{r},
@@ -1676,7 +1388,7 @@ and the bulk mean is \boldsymbol{\mu}\boldsymbol{\beta}\_i with
 individuals, the composition is regressed on covariates.
 
 `MEAD` is the multivariate errors-in-variables method. Its successive
-models ([Figure 14](#fig-dag-mead)), translated into our indices, are:
+models ([Figure 13](#fig-dag-mead)), translated into our indices, are:
 
 - **Scales** (equations 2–3). The bulk is \boldsymbol{y}\_{\cdot
   i}=a_i\operatorname{diag}(\boldsymbol{b}^{\mathrm{bulk}})\mathbf{X}\_i\boldsymbol{p}\_{\cdot
@@ -1708,7 +1420,7 @@ models ([Figure 14](#fig-dag-mead)), translated into our indices, are:
 
   \hat{\boldsymbol{\mu}}^{\top}\mathbf{W}\boldsymbol{y}\_{\cdot
   i}-\bigl(\hat{\boldsymbol{\mu}}^{\top}\mathbf{W}\hat{\boldsymbol{\mu}}-\hat{\mathbf{K}}\bigr)\boldsymbol{\beta}\_i=\boldsymbol{0},
-  \qquad \hat{\mathbf{K}}=\sum_gw_g\hat{\mathbf{K}}\_g, \tag{18}
+  \qquad \hat{\mathbf{K}}=\sum_gw_g\hat{\mathbf{K}}\_g, \tag{13}
 
   removes the attenuation caused by a noisy regressor (equation 6).
   Non-negativity is imposed by truncation or constrained optimisation,
@@ -1768,8 +1480,8 @@ error; the law is asymptotic in G.
 
 The purified-profile fit plugs in the mean and gene–gene covariance of
 each type and fits the Gaussian convolution of
-[Eq. 20](#eq-gaussian-convolution), one bulk sample at a time: rung 5 of
-[Table 3](#tbl-ladder), with a covariance that depends on
+[Eq. 15](#eq-gaussian-convolution), one bulk sample at a time: rung 5 of
+[Table 2](#tbl-ladder), with a covariance that depends on
 \boldsymbol{p}\_{\cdot i} and a full Gaussian likelihood. Against the
 methods above:
 
@@ -1807,14 +1519,14 @@ with explicit latent profiles,
 \boldsymbol{x}\_{\cdot j,i}\sim(\boldsymbol{\mu}\_{\cdot
 j},\boldsymbol{\Sigma}\_j)\\ \text{independent across }j, \qquad
 \boldsymbol{y}\_{\cdot i}=\sum_jp\_{ji}\\\boldsymbol{x}\_{\cdot j,i},
-\tag{19}
+\tag{14}
 
 so that
 
 \mathbb{E}\[\boldsymbol{y}\_{\cdot
 i}\]=\boldsymbol{\mu}\boldsymbol{p}\_{\cdot i}, \qquad
 \operatorname{Cov}(\boldsymbol{y}\_{\cdot
-i})=\sum_jp\_{ji}^{2}\boldsymbol{\Sigma}\_j , \tag{20}
+i})=\sum_jp\_{ji}^{2}\boldsymbol{\Sigma}\_j , \tag{15}
 
 which is the purified-profile law when the profiles are Gaussian. Four
 families use these identities.
@@ -1833,7 +1545,7 @@ families use these identities.
   profiles and known moments, the posterior mean of each
   \boldsymbol{x}\_{\cdot j,i} is a Wiener filter, which is also the best
   linear unbiased predictor of the random effects when
-  [Eq. 20](#eq-gaussian-convolution) is read as a linear mixed model;
+  [Eq. 15](#eq-gaussian-convolution) is read as a linear mixed model;
   both are derived in the [Wiener-filter
   vignette](https://bastienchassagnol.github.io/DeCovarT/articles/05-2-bayesian-wiener.html#sec-map-blup).
 - **Subject-level references from repeated bulks.** `imply` predicts a
@@ -1855,13 +1567,13 @@ cell fractions ([Sec. 1](#sec-measurement)).
 i}\\\_{i=1}^{N} as known (from CIBERSORT, MuSiC, or DeCovarT itself) and
 returns type-level means and a **sparse correlation network**. The
 generative identities are the same convolution as
-[Eq. 19](#eq-latent-convolution) and [Eq. 20](#eq-gaussian-convolution),
+[Eq. 14](#eq-latent-convolution) and [Eq. 15](#eq-gaussian-convolution),
 written across a cohort rather than one sample:
 
 \mathbb{E}\[\boldsymbol{y}\_{\cdot i}\mid\boldsymbol{p}\_{\cdot i}\] =
 \sum_j p\_{ji}\\\boldsymbol{\mu}\_{\cdot j}, \qquad
 \operatorname{Cov}(\boldsymbol{y}\_{\cdot i}\mid\boldsymbol{p}\_{\cdot
-i}) = \sum_j p\_{ji}^{2}\\\boldsymbol{\Sigma}\_j. \tag{21}
+i}) = \sum_j p\_{ji}^{2}\\\boldsymbol{\Sigma}\_j. \tag{16}
 
 No Gaussian law is required for the moments. Let P\in\mathbb{R}^{N\times
 J} have entries P\_{ij}=p\_{ji} and H\in\mathbb{R}^{N\times J} have
@@ -1869,7 +1581,7 @@ entries H\_{ij}=p\_{ji}^{2}. Gene-wise ordinary least squares on the
 linear mean recovers
 
 \hat{\boldsymbol{\mu}}\_{g\cdot} =
-(P^{\top}P)^{-1}P^{\top}\boldsymbol{y}\_{g\cdot}, \tag{22}
+(P^{\top}P)^{-1}P^{\top}\boldsymbol{y}\_{g\cdot}, \tag{17}
 
 the bulk analogue of a reference average, now identified from
 **compositional contrast across samples** rather than from purified
@@ -1880,7 +1592,7 @@ Hadamard products on H estimates each covariance entry,
 
 \hat{\Sigma}\_{gg',j} =
 \bigl\[(H^{\top}H)^{-1}H^{\top}(\boldsymbol{z}\_{g\cdot}\odot\boldsymbol{z}\_{g'\cdot})\bigr\]\_{j}.
-\tag{23}
+\tag{18}
 
 `CSNet` converts \hat{\boldsymbol{\Sigma}}\_j to a correlation
 \hat{R}\_j and applies an element-wise SCAD threshold. That is a
@@ -1892,12 +1604,12 @@ avoids that optimisation ([Su et al.
 2024](#ref-suEstimatingCellTypeSpecificGene2024)).
 
 A DeCovarT-native sequel would keep
-[Eq. 22](#eq-csnet-mean)–[Eq. 23](#eq-csnet-cov) as the moment step and
+[Eq. 17](#eq-csnet-mean)–[Eq. 18](#eq-csnet-cov) as the moment step and
 map \hat{\boldsymbol{\Sigma}}\_j to a sparse precision
 \boldsymbol{\Omega}\_j ([network
 inference](https://bastienchassagnol.github.io/DeCovarT/articles/03-2-covariance-network-estimation.md)),
 run **after** \boldsymbol{p} has been estimated
-([Figure 15](#fig-csnet-two-arrows)). A `CSNet` correlation graph is not
+([Figure 14](#fig-csnet-two-arrows)). A `CSNet` correlation graph is not
 a DeCovarT precision.
 
 ![Flowchart. The bulk matrix and plug-in reference moments feed
@@ -1908,7 +1620,7 @@ correlation R_j. CSNet optionally yields a sparse precision Omega_j that
 is fed back to DeCovarT as an updated
 plug-in.](figures/tikz/fig-csnet-two-arrows.svg)
 
-Figure 15: Two inverse problems on the same convolution. DeCovarT
+Figure 14: Two inverse problems on the same convolution. DeCovarT
 estimates p given mu and Sigma. Given p, the MAP / BLUP recovers
 sample-level purified profiles, and CSNet recovers type-level means and
 a sparse co-expression network. A precision Omega_j estimated there can
@@ -1952,7 +1664,7 @@ i}^{\top}\boldsymbol{x}\_{g\cdot,i}+e\_{gi}, \qquad
 \mathbb{E}\\\boldsymbol{x}\_{g\cdot,i}=\boldsymbol{\mu}\_{g\cdot}, \quad
 \operatorname{Cov}\boldsymbol{x}\_{g\cdot,i}=\boldsymbol{\Gamma}\_g,
 \qquad \mathbb{E}\\e\_{gi}=0, \quad
-\operatorname{Var}e\_{gi}=\tau_g^{2}, \tag{24}
+\operatorname{Var}e\_{gi}=\tau_g^{2}, \tag{19}
 
 so that \operatorname{Var}(y\_{gi})=\boldsymbol{p}\_{\cdot
 i}^{\top}\boldsymbol{\Gamma}\_g\boldsymbol{p}\_{\cdot i}+\tau_g^{2}.
@@ -1971,7 +1683,7 @@ i}^{\top}\boldsymbol{\Gamma}\_g\boldsymbol{p}\_{\cdot i}+\tau_g^{2}.
   f\_{2i}(\theta_g)=\boldsymbol{p}\_{\cdot
   i}^{\top}\boldsymbol{\Gamma}\_g\boldsymbol{p}\_{\cdot
   i}+\tau_g^{2}-\bigl(y\_{gi}-\boldsymbol{p}\_{\cdot
-  i}^{\top}\boldsymbol{\mu}\_{g\cdot}\bigr)^{2}. \tag{25}
+  i}^{\top}\boldsymbol{\mu}\_{g\cdot}\bigr)^{2}. \tag{20}
 
   The N conditions per moment outnumber the J+J(J+1)/2+1 parameters, so
   the estimate minimises
@@ -2033,7 +1745,7 @@ i}=\boldsymbol{p}\_{\cdot
 i}^{\top}\boldsymbol{\Gamma}\_g\boldsymbol{p}\_{\cdot i}+c for every
 sample. Adding c to every entry of \boldsymbol{\Gamma}\_g and
 subtracting c from \tau_g^{2} leaves every condition of
-[Eq. 25](#eq-unico-gmm) unchanged, so the bulk moments identify the
+[Eq. 20](#eq-unico-gmm) unchanged, so the bulk moments identify the
 constant part of \boldsymbol{\Gamma}\_g and \tau_g^{2} only together,
 within the range allowed by \tau_g^{2}\ge0 and
 \boldsymbol{\Gamma}\_g+c\mathbf{1}\mathbf{1}^{\top}\succeq0. The L_2
@@ -2075,7 +1787,7 @@ proportions theta hat and the subject reference generate the observed
 bulk y g n i, whose expectation is the sum over types of r g j n times
 theta hat j n i.](figures/tikz/fig-dag-imply.svg)
 
-Figure 16: Stage II of `imply` ([Meng et al.
+Figure 15: Stage II of `imply` ([Meng et al.
 2024](#ref-mengImplyImprovingCelltype2024)) in this vignette’s notation.
 Subjects n are the independent units; their t_n repeated bulk samples i
 are correlated replicates. For gene g and type j, the subject reference
@@ -2102,7 +1814,7 @@ subject, i one of its t_n repeated samples, j the type and g the gene
     stage-I proportions as covariates,
 
     \mathbb{E}(y\_{g,ni})=\sum_j\bigl(m\_{gj}+\beta\_{gj}z_n+u\_{gjn}\bigr)\hat\theta\_{j,ni},
-    \tag{26}
+    \tag{21}
 
     with z_n a binary group label, fixed effects m\_{gj} (control mean)
     and \beta\_{gj} (group difference), and a subject random effect
@@ -2180,7 +1892,7 @@ signature mu; a latent alpha generates Dirichlet proportions; with a
 latent residual sigma they generate the observed bulk
 vector.](figures/tikz/fig-dag-bayes-cts.svg)
 
-Figure 17: Bayesian models for cell-type-specific profiles, in this
+Figure 16: Bayesian models for cell-type-specific profiles, in this
 review’s notation. (a) `bMIND` and `EPIC-unmix`: for each gene, the
 sample-level profile across cell types is Gaussian with a J\times J
 covariance \boldsymbol{\Gamma}\_g under an inverse-Wishart prior centred
@@ -2197,7 +1909,7 @@ subject i,
 y\_{gi}=\boldsymbol{p}\_{\cdot
 i}^{\top}\boldsymbol{x}\_{g\cdot,i}+e\_{gi}, \qquad
 \boldsymbol{x}\_{g\cdot,i}\sim\mathcal{N}\_J(\boldsymbol{\mu}\_{g\cdot},\boldsymbol{\Gamma}\_g),
-\qquad e\_{gi}\sim\mathcal{N}(0,\sigma_g^{2}), \tag{27}
+\qquad e\_{gi}\sim\mathcal{N}(0,\sigma_g^{2}), \tag{22}
 
 with
 \boldsymbol{\mu}\_{g\cdot}\sim\mathcal{N}(\hat{\boldsymbol{\mu}}\_{g\cdot},0.5\mathbf{I}),
@@ -2215,7 +1927,7 @@ and adds a second, empirical-Bayes step: the prior is re-centred on the
 step-one posterior means and on their covariance across the target
 samples, with an increased number of degrees of freedom The target
 samples are therefore used twice. The bulk enters on the \log_2 scale,
-so the linear mixing of [Eq. 27](#eq-bmind) is a mixing of logarithms,
+so the linear mixing of [Eq. 22](#eq-bmind) is a mixing of logarithms,
 which is not the physical sum of cells
 (\log\sum_jp_jx_j\neq\sum_jp_j\log x_j).
 
@@ -2245,15 +1957,15 @@ values at or below one RPKM (our remark).
 patient-derived single-cell prior and infers proportions and
 sample-level profiles jointly by Gibbs sampling ([Chu et al.
 2022](#ref-chuCellTypeGeneExpression2022)). The multinomial is the
-Poisson measurement model conditioned on the library size
-([Sec. 1.1](#sec-poisson-measurement)), so `BayesPrism` is the
-count-scale member of this family. When the reference is updated, the
-non-malignant profiles pooled across bulks deviate from the single-cell
-profiles by gene-wise fold changes with a weak, zero-mean log-normal
-prior (\sigma=2, pp. 5–6): a gene-wise random effect that absorbs
-platform factors, as \gamma_g does in `RCTD` (our reading). The read
-model has no overdispersion, and genes are coupled only through the
-multinomial total.
+Poisson measurement model conditioned on the library size ([3.3, Poisson
+measurement](https://bastienchassagnol.github.io/DeCovarT/articles/03-3-measurement-expression-models.html#sec-poisson-measurement)),
+so `BayesPrism` is the count-scale member of this family. When the
+reference is updated, the non-malignant profiles pooled across bulks
+deviate from the single-cell profiles by gene-wise fold changes with a
+weak, zero-mean log-normal prior (\sigma=2, pp. 5–6): a gene-wise random
+effect that absorbs platform factors, as \gamma_g does in `RCTD` (our
+reading). The read model has no overdispersion, and genes are coupled
+only through the multinomial total.
 
 | Method | Bulk scale | Profile prior | Covariance | Proportions | Inference | Output |
 |----|----|----|----|----|----|----|
@@ -2264,7 +1976,7 @@ multinomial total.
 | `BayesPrism` | counts | from single cells | none | Dirichlet | Gibbs | proportions, sample-level profiles |
 | `BLEND` | counts | convex mixture of M_j observed references, Dirichlet weights | none stated; rank \le M_j-1 implied (our remark) | Dirichlet | Gibbs or EM-MAP | RNA fractions, per-sample references |
 
-Table 5: Bayesian methods for cell-type-specific profiles. None models a
+Table 4: Bayesian methods for cell-type-specific profiles. None models a
 G\times G gene–gene covariance.
 
 The contrast with DeCovarT is the dimension of the covariance. `bMIND`
@@ -2286,7 +1998,7 @@ references. Inside a read plate, a latent type label Y i r drawn from q
 i and the sample reference of that type generate the observed gene
 identity X tilde i r, categorical.](figures/tikz/fig-dag-blend.svg)
 
-Figure 18: `BLEND` ([Huang et al.
+Figure 17: `BLEND` ([Huang et al.
 2024](#ref-huangBLENDProbabilisticCellular2024)) in this vignette’s
 notation. Each bulk sample i draws RNA fractions \boldsymbol{q}\_{\cdot
 i} and, for each type j, weights \boldsymbol{\psi}\_{j,i} over the M_j
@@ -2305,7 +2017,7 @@ per-sample topics. For bulk sample i with read depth R_i,
 i},\\\boldsymbol{\psi}\_{j,i}\\ \sim\mathrm{Mult}\Bigl(R_i,\\
 \sum_jq\_{ji}\\\boldsymbol{\Phi}^{\mathrm{B}}\_{j,i}\Bigr), \qquad
 \boldsymbol{\Phi}^{\mathrm{B}}\_{j,i}=\sum\_{m=1}^{M_j}\psi\_{j,i,m}\boldsymbol{\Phi}\_{j,m},
-\tag{28}
+\tag{23}
 
 where the \boldsymbol{\Phi}\_{j,m} are the observed references of type
 j, each a distribution over genes. The reference of type j in sample i
@@ -2367,7 +2079,7 @@ a spot, a latent label z and the topic profiles generate the observed
 gene w; a fixed gene network and lambda act on the
 labels.](figures/tikz/fig-dag-bayes-prop.svg)
 
-Figure 19: Bayesian estimation of proportions from continuous
+Figure 18: Bayesian estimation of proportions from continuous
 intensities or from counts. (a) `DSection`: Gaussian bulk on linear
 intensities with condition-specific type profiles, a gene-wise precision
 and an informative Dirichlet prior on the proportions. (b) `gnSPADE`:
@@ -2431,7 +2143,7 @@ generate two latent negative binomial components N and T; their sum is
 the observed y_gi, with an exact finite-sum
 convolution.](figures/tikz/fig-dag-semiref.svg)
 
-Figure 20: Two semi-reference convolutions of univariate components. (a)
+Figure 19: Two semi-reference convolutions of univariate components. (a)
 `DeMixT`: log-normal components mixed linearly on the raw scale; the
 density of the sum has no closed form and is integrated numerically. (b)
 `DeMixNB`: each component is a negative binomial whose mean is already
@@ -2443,7 +2155,7 @@ component; `DeMixT` adds a second normal component ([Ahn et al.
 2018](#ref-wangTranscriptomeDeconvolutionHeterogeneous2018)):
 
 y\_{gi}=\pi\_{1,i}N\_{1,gi}+\pi\_{2,i}N\_{2,gi}+(1-\pi\_{1,i}-\pi\_{2,i})T\_{gi},
-\qquad N\_{j,gi},T\_{gi}\sim\log_2\text{-normal}. \tag{29}
+\qquad N\_{j,gi},T\_{gi}\sim\log_2\text{-normal}. \tag{24}
 
 The mixing is linear on the raw scale, and the density of a sum of
 log-normals has no closed form, so `DeMixT` integrates numerically (a
@@ -2499,7 +2211,7 @@ coupled through the multinomial simplex; there is no overdispersion. Its
 | Genes | independent | independent | conditionally independent | coupled by the simplex |
 | Proportion | mixing weight on raw scale | transcript fraction | weight on log scale | transcript fraction |
 
-Table 6: Semi-reference methods. The extension of DeCovarT to one
+Table 5: Semi-reference methods. The extension of DeCovarT to one
 unknown component is outlined in the [extensions
 roadmap](https://bastienchassagnol.github.io/DeCovarT/articles/05-3-extensions-roadmap.html#sec-semi-reference).
 
@@ -2518,7 +2230,7 @@ the bulk and, in addition, the Gram matrices of genes and of samples :
 +\lambda_1\lVert\boldsymbol{K}\_N-\boldsymbol{P}^{\top}\boldsymbol{P}\rVert_F^{2}
 +\lambda_2\lVert\boldsymbol{K}\_G-\boldsymbol{\mu}\boldsymbol{\mu}^{\top}\rVert_F^{2}
 +\lambda_c\lVert\boldsymbol{\mu}-\mathcal{T}(\boldsymbol{Y}\_{\mathrm{sc}})\rVert_F^{2},
-\tag{30}
+\tag{25}
 
 where \boldsymbol{K}\_G and \boldsymbol{K}\_N are similarity kernels
 1/(1+d) built from Pearson distances of the **same** bulk, and the last
@@ -2547,7 +2259,7 @@ fixed signature mu and fixed proportions p_i, the deviation generates
 the observed bulk y_i as mu plus Delta_i times p_i plus
 noise.](figures/tikz/fig-dag-swcam.svg)
 
-Figure 21: `swCAM` read as a probabilistic model (our reading, not the
+Figure 20: `swCAM` read as a probabilistic model (our reading, not the
 paper’s). The nuclear-norm penalty on the sample-specific deviations of
 type j is the MAP of a Gaussian factor model with loadings
 \boldsymbol{L}\_j and sample scores \boldsymbol{u}\_{ij}, which implies
@@ -2562,7 +2274,7 @@ solves
 \tfrac12\sum_i\lVert\boldsymbol{y}\_{\cdot
 i}-(\boldsymbol{\mu}+\boldsymbol{\Delta}\_i)\boldsymbol{p}\_{\cdot
 i}\rVert_2^{2} +\lambda\sum_j\lVert\boldsymbol{T}\_j\rVert\_{\*},
-\tag{31}
+\tag{26}
 
 where \boldsymbol{T}\_j stacks the deviations of type j over samples and
 \lVert\cdot\rVert\_\* is the nuclear norm. The problem is convex for
@@ -2570,7 +2282,7 @@ fixed \boldsymbol{\mu} and \boldsymbol{P} and is solved by ADMM. There
 is no co-expression graph. Because
 \lVert\boldsymbol{T}\rVert\_\*=\min\_{\boldsymbol{A}\boldsymbol{B}^{\top}=\boldsymbol{T}}\tfrac12(\lVert\boldsymbol{A}\rVert_F^{2}+\lVert\boldsymbol{B}\rVert_F^{2}),
 the penalty is the MAP of a Gaussian factor model
-([Figure 21](#fig-dag-swcam)), which implies a low-rank gene–gene
+([Figure 20](#fig-dag-swcam)), which implies a low-rank gene–gene
 covariance within each type.
 
 ### Three ways gene covariance enters deconvolution
@@ -2591,12 +2303,12 @@ covariance within each type.
 
 All three reference-free methods use a squared Frobenius loss, that is a
 homoscedastic Gaussian likelihood, and therefore ignore the
-mean–variance relationship of counts
-([Sec. 1.1](#sec-poisson-measurement)).
+mean–variance relationship of counts ([3.3, Poisson
+measurement](https://bastienchassagnol.github.io/DeCovarT/articles/03-3-measurement-expression-models.html#sec-poisson-measurement)).
 
 ## Synthesis
 
-| Method | Bulk scale | Bulk variance as a function of \boldsymbol{p} | Gene–gene covariance | Type–type covariance | Reference uncertainty | Rung ([Table 3](#tbl-ladder)) | Estimator |
+| Method | Bulk scale | Bulk variance as a function of \boldsymbol{p} | Gene–gene covariance | Type–type covariance | Reference uncertainty | Rung ([Table 2](#tbl-ladder)) | Estimator |
 |----|----|----|----|----|----|----|----|
 | `MuSiC` | relative abundance | quadratic, diagonal | no | no | weights | 2 | weighted NNLS |
 | `SCDC` | relative abundance | diagonal, clipped weights | no | no | no | 2 | weighted NNLS, ensemble |
@@ -2622,7 +2334,7 @@ mean–variance relationship of counts
 | `DeMixNB` | counts | negative binomial | no | no | plug-in | 3 | ICM |
 | `swCAM` | linear | constant | low rank (implicit) | no | no | 1 | ADMM |
 
-Table 7: Where second-order information enters each method. “Quadratic”
+Table 6: Where second-order information enters each method. “Quadratic”
 and “linear” refer to the weight of a type’s variance in the bulk
 variance (p\_{ji}^{2} for a random population profile, p\_{ji} for
 independent cells).
@@ -2669,12 +2381,6 @@ independent cells).
 >     proportions unidentified, whatever the sample size.
 
 ## References
-
-Abbas, Alexander R., Kristen Wolslegel, Dhaya Seshasayee, Zora Modrusan,
-and Hilary F. Clark. 2009. ‘Deconvolution of Blood Microarray Data
-Identifies Cellular Activation Patterns in Systemic Lupus
-Erythematosus’. *PloS One* 4.
-<https://doi.org/10.1371/journal.pone.0006098>.
 
 Agresti, Alan. 2015. *Foundations of Linear and Generalized Linear
 Models*. Wiley.
@@ -2754,11 +2460,6 @@ Xiao. 2022. ‘MuSiC2: Cell-Type Deconvolution for Multi-Condition Bulk
 RNA-seq Data’. *Briefings in Bioinformatics* 23 (6).
 <https://doi.org/10.1093/bib/bbac430>.
 
-Fang, Meichen, and Lior Pachter. 2025. *Extrinsic Biological
-Stochasticity and Technical Noise Normalization of Single-Cell RNA
-Sequencing Data*. bioRxiv preprint; bioRxiv.
-<https://doi.org/10.1101/2025.05.11.653373>.
-
 Ghaffari, Saba, Kelly J. Bouchonville, Ehsan Saleh, Remington E.
 Schmidt, Steven M. Offer, and Saurabh Sinha. 2023. ‘BEDwARS: A Robust
 Bayesian Approach to Bulk Gene Expression Deconvolution with Noisy
@@ -2793,11 +2494,6 @@ Estimation of Cell Composition in Bulk Expression Through Robust
 Integration of Single-Cell Information’. *Nature Communications* 11.
 <https://doi.org/10.1038/s41467-020-15816-6>.
 
-Lähdesmäki, Harri, llya Shmulevich, Valerie Dunmire, Olli Yli-Harja, and
-Wei Zhang. 2005. ‘In Silico Microdissection of Microarray Data from
-Heterogeneous Cell Populations’. *BMC Bioinformatics* 6.
-<https://doi.org/10.1186/1471-2105-6-54>.
-
 Li, Shaoyu, Su Xu, Xue Wang, Nilüfer Ertekin-Taner, and Duan Chen. 2025.
 ‘An Augmented GSNMF Model for Complete Deconvolution of Bulk RNA-Seq
 Data’. *Mathematical Biosciences and Engineering : MBE* 22 (4):
@@ -2825,15 +2521,6 @@ Negative Binomial Distributions*. bioRxiv.
 Nelder, J. A., and R. W. M. Wedderburn. 1972. ‘Generalized Linear
 Models’. *Journal of the Royal Statistical Society. Series A (General)*
 135 (3): 370–84. <https://doi.org/10.2307/2344614>.
-
-Sarkar, Abhishek, and Matthew Stephens. 2021. ‘Separating Measurement
-and Expression Models Clarifies Confusion in Single-Cell RNA Sequencing
-Analysis’. *Nature Genetics* 53 (6): 770–77.
-<https://doi.org/10.1038/s41588-021-00873-4>.
-
-Shen-Orr, Shai S., Robert Tibshirani, Purvesh Khatri, et al. 2010. ‘Cell
-Type–Specific Gene Expression Differences in Complex Tissues’. *Nature
-Methods* 7. <https://doi.org/10.1038/nmeth.1439>.
 
 Su, Chang, Jingfei Zhang, and Hongyu Zhao. 2024. ‘Estimating
 Cell-Type-Specific Gene Co-Expression Networks from Bulk Gene Expression

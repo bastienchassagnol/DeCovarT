@@ -272,7 +272,7 @@ inference](https://bastienchassagnol.github.io/DeCovarT/articles/01-2-population
 mapped back), `profile` (likelihood-ratio inversion) and `oracle` (\hat
 p_j plus or minus the Wald half-width at \boldsymbol p^{\star}). The
 parametric bootstrap
-([`bootstrap_decovart()`](https://bastienchassagnol.github.io/DeCovarT/reference/bootstrap_decovart.md))
+([`bootstrap_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/bootstrap_population.md))
 is not run here: the moments of a scenario are fixed, so coverage is
 measured over its N bulks, and N\times B refits per solver dominated the
 run time. Performance is summarised with the ADEMP framework ([Morris et
@@ -377,8 +377,8 @@ Table 2: Plot books of the bivariate scenario.
 > are drawn separately as `loglik_expected_surface_p.pdf` and
 > `loglik_expected_ilr_profile.pdf` (not overlaid on the one-draw
 > books). Three alternatives; the first two are drawn for the
-> single-cell model in
-> [§2.4](https://bastienchassagnol.github.io/DeCovarT/articles/R3-bivariate-single-cell.html#sec-scb-results)
+> single-cell model in [§2.2, single-cell
+> law](https://bastienchassagnol.github.io/DeCovarT/articles/R3-bivariate-single-cell.html#sec-scb-results)
 > (`loglik_mean_shift_slice`, `loglik_correlation_slice`):
 >
 > - Hold \boldsymbol{p}^{\star} fixed and vary one column of
@@ -535,8 +535,9 @@ the log-determinant remainder; the forests average over random
 
 - Variance-driven hybrid (G=20, J=3):
   [§2.3](https://bastienchassagnol.github.io/DeCovarT/articles/R2-covariance-driven.md)
-- The same toy on the single-cell model, known scales:
-  [§2.4](https://bastienchassagnol.github.io/DeCovarT/articles/R3-bivariate-single-cell.html)
+- The same toy on the single-cell model, known scales: [§2.2,
+  single-cell
+  law](https://bastienchassagnol.github.io/DeCovarT/articles/R3-bivariate-single-cell.html)
 - Moment generator and ADEMP reporting: [How to build synthetic
   scenarios](https://bastienchassagnol.github.io/DeCovarT/articles/04-1-synthetic-scenarios.md)
 - Regular-case MLE checks: [Appendix

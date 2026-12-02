@@ -141,7 +141,7 @@ fixed before any run, following the ADEMP structure of
 |----|----|----|
 | A | top-k genes by the between/within ratio of the Pearson residuals of the count null model | [3.1](https://bastienchassagnol.github.io/DeCovarT/articles/03-1-feature-selection.html#sec-sctransform) |
 | B | presence gate, omnibus quasi-likelihood F as an FDR gate, rank by effect size | [3.1](https://bastienchassagnol.github.io/DeCovarT/articles/03-1-feature-selection.html#sec-fs-omnibus) |
-| C | one-versus-rest markers per type, concatenated, then the candidate with the smallest \kappa_2 (CIBERSORT, DWLS) | [3.1](https://bastienchassagnol.github.io/DeCovarT/articles/03-1-feature-selection.html#sec-kappa-limits) |
+| C | one-versus-rest markers per type, concatenated, then the candidate with the smallest \kappa_2 (CIBERSORT, DWLS) | the condition number of the means is large by construction |
 | D | union of four scores ([Section 3.1](#sec-four-scores)) | this page |
 | E | shortlist of B, then NSGA-II on \kappa_2 and overlap ([Section 3.3](#sec-pareto-nsga2)); post hoc | [3.1](https://bastienchassagnol.github.io/DeCovarT/articles/03-1-feature-selection.html#sec-pareto-panel) |
 | F | shortlist of B, then greedy robust D-optimal search ([Section 3.4](#sec-s6-dopt)); post hoc | [3.1](https://bastienchassagnol.github.io/DeCovarT/articles/03-1-feature-selection.html#sec-optimal-design) |

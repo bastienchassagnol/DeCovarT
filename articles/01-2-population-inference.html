@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>1.2 Population-level DeCovarT inference: MLE properties, confidence intervals and a GLM formulation • DeCovarT</title>
+<title>1.2 Population-level DeCovarT inference: MLE properties, confidence intervals and the relation to GLMs • DeCovarT</title>
 <!-- favicons --><link rel="icon" type="image/png" sizes="96x96" href="../favicon-96x96.png">
 <link rel="icon" type="”image/svg+xml”" href="../favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
@@ -20,7 +20,7 @@
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><script src="01-2-population-inference_files/libs/quarto-html/popper.min.js"></script><script src="01-2-population-inference_files/libs/quarto-html/tippy.umd.min.js"></script><link href="01-2-population-inference_files/libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="01-2-population-inference_files/libs/quarto-html/light-border.css" rel="stylesheet">
 <link rel="stylesheet" href="decovart-html.css">
-<!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="1.2 Population-level DeCovarT inference: MLE properties, confidence intervals and a GLM formulation">
+<!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="1.2 Population-level DeCovarT inference: MLE properties, confidence intervals and the relation to GLMs">
 <meta property="og:image" content="https://bastienchassagnol.github.io/DeCovarT/logo.svg">
 </head>
 <body>
@@ -31,7 +31,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DeCovarT</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">2.7.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">3.0.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -55,12 +55,16 @@
     <li><h6 class="dropdown-header" data-toc-skip>2 · Single-cell references</h6></li>
     <li><a class="dropdown-item" href="../articles/02-1-single-cell-generative-optimisation.html"><span class="fa fa-align-left"></span> 2.1 · Reference moments, alignment strategies and the profile fit</a></li>
     <li><a class="dropdown-item" href="../articles/02-2-single-cell-inference.html"><span class="fa fa-chart-line"></span> 2.2 · Profile information, intervals and the REML calibration</a></li>
+    <li><a class="dropdown-item" href="../articles/02-3-population-single-cell-bridge.html"><span class="fa fa-code-branch"></span> 2.3 · Population and single-cell laws: one class, two mechanisms</a></li>
     <li><h6 class="dropdown-header" data-toc-skip>3 · Estimating the reference: genes and covariances</h6></li>
     <li><a class="dropdown-item" href="../articles/03-1-feature-selection.html"><span class="fa fa-filter"></span> 3.1 · Gene selection for reference-based deconvolution</a></li>
     <li><a class="dropdown-item" href="../articles/03-2-covariance-network-estimation.html"><span class="fa fa-project-diagram"></span> 3.2 · Cell-type covariance for the plug-in</a></li>
+    <li><a class="dropdown-item" href="../articles/03-3-measurement-expression-models.html"><span class="fa fa-microscope"></span> 3.3 · Measurement and expression models of single-cell counts</a></li>
     <li><h6 class="dropdown-header" data-toc-skip>4 · Benchmark design</h6></li>
-    <li><a class="dropdown-item" href="../articles/04-1-synthetic-scenarios.html"><span class="fa fa-flask"></span> 4.1 · Synthetic scenarios (means, covariance, ADEMP)</a></li>
+    <li><a class="dropdown-item" href="../articles/04-1-synthetic-scenarios.html"><span class="fa fa-flask"></span> 4.1 · Synthetic scenarios: mean profiles, descriptors, ADEMP</a></li>
     <li><a class="dropdown-item" href="../articles/04-2-distances-overlap-metrics.html"><span class="fa fa-ruler"></span> 4.2 · Distances, overlap, and covariance information</a></li>
+    <li><a class="dropdown-item" href="../articles/04-3-covariance-structures.html"><span class="fa fa-shapes"></span> 4.3 · Covariance structures and the covariance share of the information</a></li>
+    <li><a class="dropdown-item" href="../articles/04-4-network-overlap.html"><span class="fa fa-circle-nodes"></span> 4.4 · Gene networks with a target overlap</a></li>
     <li><h6 class="dropdown-header" data-toc-skip>5 · Review and perspectives</h6></li>
     <li><a class="dropdown-item" href="../articles/05-1-review-distribution-aware.html"><span class="fa fa-book"></span> 5.1 · Review: deconvolution with reference distributions</a></li>
     <li><a class="dropdown-item" href="../articles/05-2-bayesian-wiener.html"><span class="fa fa-wave-square"></span> 5.2 · Bayesian DeCovarT: latent profiles and the Wiener filter</a></li>
@@ -70,8 +74,9 @@
     <li><h6 class="dropdown-header" data-toc-skip>Simulation study (article §2)</h6></li>
     <li><a class="dropdown-item" href="../articles/R1-bivariate-toy.html"><span class="fa fa-chart-bar"></span> §2.2 · Bivariate toy (J = 2, G = 2)</a></li>
     <li><a class="dropdown-item" href="../articles/R2-covariance-driven.html"><span class="fa fa-network-wired"></span> §2.3 · Covariance-driven hybrid (J = 3, G = 20)</a></li>
-    <li><a class="dropdown-item" href="../articles/R3-bivariate-single-cell.html"><span class="fa fa-chart-column"></span> §2.4 · Bivariate toy, single-cell model (J = 2, G = 2)</a></li>
-    <li><a class="dropdown-item" href="../articles/R4-single-cell-hierarchical.html"><span class="fa fa-sitemap"></span> §2.5 · Single-cell, two lineages (J = 4)</a></li>
+    <li><a class="dropdown-item" href="../articles/R3-bivariate-single-cell.html"><span class="fa fa-chart-column"></span> §2.2 (single-cell law) · Bivariate toy, single-cell model (J = 2, G = 2)</a></li>
+    <li><a class="dropdown-item" href="../articles/R2-matched-core.html"><span class="fa fa-scale-balanced"></span> §2.4 · Matched core, single-cell and population laws (J = 3, G = 20)</a></li>
+    <li><a class="dropdown-item" href="../articles/R4-reference-estimation.html"><span class="fa fa-sliders"></span> §2.4 (continued) · Reference estimation, regularised covariances (J = 3, G = 20 to 200)</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Supplementary appendix</h6></li>
     <li><a class="dropdown-item" href="../articles/S1-identifiability.html"><span class="fa fa-vial"></span> S1 · Identifiability (ch. 1)</a></li>
@@ -80,6 +85,8 @@
     <li><a class="dropdown-item" href="../articles/S4-covariance-modeling.html"><span class="fa fa-layer-group"></span> S4 · Covariance modelling assumptions (ch. 1)</a></li>
     <li><a class="dropdown-item" href="../articles/S5-misspecification.html"><span class="fa fa-triangle-exclamation"></span> S5 · Model misspecification (ch. 4)</a></li>
     <li><a class="dropdown-item" href="../articles/S6-feature-screening-scenario.html"><span class="fa fa-dna"></span> S6 · Gene-screening scenario (ch. 3)</a></li>
+    <li><a class="dropdown-item" href="../articles/S7-single-cell-network-driven.html"><span class="fa fa-sitemap"></span> S7 · Single-cell scenario, network-driven, and technical stress (perspective)</a></li>
+    <li><a class="dropdown-item" href="../articles/S9-hierarchical-bridge-scenario.html"><span class="fa fa-bridge"></span> S9 · Hierarchical bridge between the two laws (perspective)</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html"><span class="fa fa-newspaper"></span> News</a></li>
@@ -105,10 +112,10 @@
 </nav><div class="container template-quarto">
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
-      <img src="../logo.svg" class="logo" alt=""><h1>1.2 Population-level DeCovarT inference: MLE properties, confidence intervals and a GLM formulation</h1>
+      <img src="../logo.svg" class="logo" alt=""><h1>1.2 Population-level DeCovarT inference: MLE properties, confidence intervals and the relation to GLMs</h1>
 
       <p class="author">Bastien Chassagnol</p>
-      <p class="date">28 Nov 2026</p>
+      <p class="date">2 Dec 2026</p>
 
       <small class="dont-index">Source: <a href="https://github.com/bastienchassagnol/DeCovarT/blob/main/vignettes/01-2-population-inference.qmd" class="external-link"><code>vignettes/01-2-population-inference.qmd</code></a></small>
       <div class="d-none name"><code></code></div>
@@ -139,16 +146,16 @@
 <li>
 <strong>How should uncertainty on the proportions be reported?</strong> <a href="#sec-intervals" class="quarto-xref">Sec. 3</a> states the regularity conditions of the large-sample approximation, reads the local geometry of the log-likelihood, compares the Wald, likelihood-ratio and score tests and inverts them into intervals, maps intervals from the unconstrained coordinate <span class="math inline">\boldsymbol{\rho}</span> to <span class="math inline">\boldsymbol{p}</span>, and treats nuisance scales, higher-order corrections, the finite-sample devices (Firth penalisation, the sandwich) and what conformal calibration can and cannot certify. <a href="#sec-inference" class="quarto-xref">Sec. 4</a> covers likelihood ratios on the boundary and the bootstraps.</li>
 <li>
-<strong>Which model should be fitted to real data?</strong> <a href="#sec-glm" class="quarto-xref">Sec. 6</a> argues for modelling the conditional mean through a link rather than transforming the data, writes DeCovarT as a multivariate quasi-likelihood model, and ends with the recommended model for a single UMI reference and few bulk samples (<a href="#sec-final-choice" class="quarto-xref">Sec. 6.4</a>).</li>
+<strong>Which model should be fitted to real data?</strong> <a href="#sec-glm" class="quarto-xref">Sec. 6</a> argues for modelling the conditional mean through a link rather than transforming the data, says why DeCovarT is not a generalised linear model and what its quasi-likelihood reading keeps, and ends with the recommended model for a single UMI reference and few bulk samples (<a href="#sec-final-choice" class="quarto-xref">Sec. 6.4</a>).</li>
 </ol>
-<p>Two facts frame everything below: the realised log-likelihood is <strong>not</strong> concave and its maximiser <strong>need not be unique</strong>, and every Wald-type interval is <strong>undefined</strong> on a simplex face. Their remedies are implemented in <a href="../reference/lrt_decovart.html"><code>lrt_decovart()</code></a>, <a href="../reference/confint_profile_decovart.html"><code>confint_profile_decovart()</code></a>, <a href="../reference/bootstrap_decovart.html"><code>bootstrap_decovart()</code></a> and <a href="../reference/reference_bootstrap_decovart.html"><code>reference_bootstrap_decovart()</code></a>.</p>
+<p>Two facts frame everything below: the realised log-likelihood is <strong>not</strong> concave and its maximiser <strong>need not be unique</strong>, and every Wald-type interval is <strong>undefined</strong> on a simplex face. Their remedies are implemented in <a href="../reference/lrt_population.html"><code>lrt_population()</code></a>, <a href="../reference/confint_profile_population.html"><code>confint_profile_population()</code></a>, <a href="../reference/bootstrap_population.html"><code>bootstrap_population()</code></a> and <a href="../reference/reference_bootstrap_population.html"><code>reference_bootstrap_population()</code></a>.</p>
 <div>
 <div class="decovart-callout callout-note">
 <blockquote>
 <p><strong>Notation used in this vignette</strong></p>
 <p>A symbol absent from these groups is defined in this vignette, with one meaning. The full table is the <a href="notation.html">notation article</a>.</p>
-<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="82765338-91a5-4f2e-b7dd-db74e021b29a">
-<div id="82765338-91a5-4f2e-b7dd-db74e021b29a" class="cell" data-tags="[&quot;notation-indices&quot;,&quot;embed&quot;]">
+<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="e878e0e2-bb2a-44c2-89a9-1461c6c8f475">
+<div id="e878e0e2-bb2a-44c2-89a9-1461c6c8f475" class="cell" data-tags="[&quot;notation-indices&quot;,&quot;embed&quot;]">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="table caption-top">
 <caption>Indices. The scalar <span class="math inline">R</span> is the number of reference donors.</caption>
@@ -193,8 +200,8 @@
 </div>
 </div>
 </div>
-<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="5ba81036-667f-431d-a488-f5f8ec50b954">
-<div id="5ba81036-667f-431d-a488-f5f8ec50b954" class="cell" data-tags="[&quot;notation-ratios&quot;,&quot;embed&quot;]">
+<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="3ab09afe-4166-44a9-aede-f0af29e29022">
+<div id="3ab09afe-4166-44a9-aede-f0af29e29022" class="cell" data-tags="[&quot;notation-ratios&quot;,&quot;embed&quot;]">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="table caption-top">
 <caption>Cell fractions and transcript fractions.</caption>
@@ -248,8 +255,8 @@
 </div>
 </div>
 </div>
-<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="590f5d42-7568-46d2-baea-66d05cb18aab">
-<div id="590f5d42-7568-46d2-baea-66d05cb18aab" class="cell" data-tags="[&quot;notation-means&quot;,&quot;embed&quot;]">
+<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="607b3de7-47ec-4718-98d4-a3c295a73236">
+<div id="607b3de7-47ec-4718-98d4-a3c295a73236" class="cell" data-tags="[&quot;notation-means&quot;,&quot;embed&quot;]">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="table caption-top">
 <caption>Purified profiles and per-cell means of raw counts.</caption>
@@ -300,8 +307,8 @@
 </div>
 </div>
 </div>
-<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="9df1b6b6-4e8a-4e12-b55d-6e0227090883">
-<div id="9df1b6b6-4e8a-4e12-b55d-6e0227090883" class="cell" data-tags="[&quot;notation-biological&quot;,&quot;embed&quot;]">
+<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="4ea7be48-41cc-4e2b-b343-6cc39dedb777">
+<div id="4ea7be48-41cc-4e2b-b343-6cc39dedb777" class="cell" data-tags="[&quot;notation-biological&quot;,&quot;embed&quot;]">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="table caption-top">
 <caption>Gene–gene covariance within a type, and variation across donors or types.</caption>
@@ -388,8 +395,8 @@
 </div>
 </div>
 </div>
-<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="efcd5fff-c79d-4f8a-812d-baf06c2242ff">
-<div id="efcd5fff-c79d-4f8a-812d-baf06c2242ff" class="cell" data-tags="[&quot;notation-technical&quot;,&quot;embed&quot;]">
+<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="7fc30be7-70bc-43c5-910f-b74330cb8149">
+<div id="7fc30be7-70bc-43c5-910f-b74330cb8149" class="cell" data-tags="[&quot;notation-technical&quot;,&quot;embed&quot;]">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="table caption-top">
 <caption>Size factors, capture efficiencies, and measurement noise.</caption>
@@ -456,8 +463,8 @@
 </div>
 </div>
 </div>
-<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="136952e4-aba1-41aa-ab81-719b23df0aef">
-<div id="136952e4-aba1-41aa-ab81-719b23df0aef" class="cell" data-tags="[&quot;notation-bulk&quot;,&quot;embed&quot;]">
+<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="70d49456-b1af-462d-9628-b7737599a352">
+<div id="70d49456-b1af-462d-9628-b7737599a352" class="cell" data-tags="[&quot;notation-bulk&quot;,&quot;embed&quot;]">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="table caption-top">
 <caption>The bulk profile and the two reference paradigms. Neither is a gold-standard reference.</caption>
@@ -524,8 +531,8 @@
 </div>
 </div>
 </div>
-<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="07c96086-fa7b-45ee-ae55-dd58b4a234b9">
-<div id="07c96086-fa7b-45ee-ae55-dd58b4a234b9" class="cell" data-tags="[&quot;notation-feature&quot;,&quot;embed&quot;]">
+<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="cadf54e8-5846-4a38-90a2-3c5ff08e2a57">
+<div id="cadf54e8-5846-4a38-90a2-3c5ff08e2a57" class="cell" data-tags="[&quot;notation-feature&quot;,&quot;embed&quot;]">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="table caption-top">
 <caption>Dispersion, deviance, and detection rate.</caption>
@@ -586,7 +593,8 @@
 </blockquote>
 </div>
 </div>
-<p>Identifiability is a property of the <em>reference</em>, not of the bulk sample: no amount of sequencing rescues a pair of types that agree in both mean and covariance. The mean-based condition number <span class="math inline">\kappa(\boldsymbol{\mu})</span> is therefore a misleading diagnostic in the covariance-only regime DeCovarT targets (see the <a href="03-1-feature-selection.html#sec-weighted-kappa">feature-selection vignette</a>). Near-collinear <em>means</em> are still reported as a warning by <a href="../reference/fit_decovart.html"><code>fit_decovart()</code></a>; that warning does not by itself imply that <span class="math inline">\boldsymbol{p}</span> is unidentifiable. Numerical illustrations live in the <a href="S1-identifiability.html">appendix simulations</a>.</p>
+<p>Identifiability is a property of the <em>reference</em>, not of the bulk sample: no amount of sequencing rescues a pair of types that agree in both mean and covariance. The mean-based condition number <span class="math inline">\kappa(\boldsymbol{\mu})</span> is therefore a misleading diagnostic in the covariance-only regime DeCovarT targets (see the <a href="03-1-feature-selection.html#sec-weighted-kappa">feature-selection vignette</a>). <strong>With free scales.</strong> Adding a mean scale <span class="math inline">c</span> and a covariance scale <span class="math inline">\phi</span> to the population law, <span class="math inline">(c\boldsymbol\mu\boldsymbol p,\phi\boldsymbol\Sigma(\boldsymbol p))</span>, makes the triples <span class="math inline">(t\boldsymbol p,c/t,\phi/t^2)</span> one law (<!-- chk: V55b -->ledger V55b): the unit sum then identifies the scale of <span class="math inline">\boldsymbol p</span>, a statistical role as well as a biological one. The single-cell law has the same ray with <span class="math inline">\phi/t</span>, and its covariance is valid only for non-negative compositions (<a href="02-2-single-cell-inference.html#sec-sc-identifiability">single-cell identifiability</a>). The scaled population law is a proposal (<a href="01-1-population-generative-optimisation.html#sec-pop-improve">population appendix</a>).</p>
+<p>Near-collinear <em>means</em> are still reported as a warning by <a href="../reference/fit_population.html"><code>fit_population()</code></a>; that warning does not by itself imply that <span class="math inline">\boldsymbol{p}</span> is unidentifiable. Numerical illustrations live in the <a href="S1-identifiability.html">appendix simulations</a>.</p>
 </section><section class="level2"><h3 id="sec-existence">Existence<a class="anchor" aria-label="anchor" href="#sec-existence"></a>
 </h3>
 <div>
@@ -599,7 +607,7 @@
 </blockquote>
 </div>
 </div>
-<p>Two practical consequences. First, positive definiteness is preserved even when some proportions are exactly zero, which is what allows the restricted maximisation of <a href="../reference/restricted_mle_decovart.html"><code>restricted_mle_decovart()</code></a> to represent a null such as <span class="math inline">p_j=0</span> exactly instead of pushing it through a logarithm. Second, the maximiser may lie on the <strong>boundary</strong> of the compact set, so first-order conditions <span class="math inline">\nabla\ell=\boldsymbol{0}</span> are necessary only at interior optima.</p>
+<p>Two practical consequences. First, positive definiteness is preserved even when some proportions are exactly zero, which is what allows the restricted maximisation of <a href="../reference/restricted_mle_population.html"><code>restricted_mle_population()</code></a> to represent a null such as <span class="math inline">p_j=0</span> exactly instead of pushing it through a logarithm. Second, the maximiser may lie on the <strong>boundary</strong> of the compact set, so first-order conditions <span class="math inline">\nabla\ell=\boldsymbol{0}</span> are necessary only at interior optima.</p>
 </section><section class="level2"><h3 id="sec-uniqueness">Uniqueness fails for one observed sample<a class="anchor" aria-label="anchor" href="#sec-uniqueness"></a>
 </h3>
 <p>Existence is not uniqueness. The DeCovarT likelihood is a <em>heteroscedastic</em> Gaussian model: the noise covariance depends on the same parameter as the mean, so <a href="#eq-loglik" class="quarto-xref">Eq. 1</a> is not the concave objective of an ordinary linear regression. Even in the isotropic case <span class="math inline">\boldsymbol{\Sigma}_1=\boldsymbol{\Sigma}_2=\mathbf{I}_G</span> with <span class="math inline">J=2</span> and without the simplex constraint,</p>
@@ -686,7 +694,7 @@ D_{\mathrm{KL}}\bigl(
 +
 o(\lVert\boldsymbol{d}\rVert^{2}) ,
 \tag{5}</span></span></p>
-<p>with <span class="math inline">I</span> the expected information of <a href="../reference/expected_fisher_unconstrained.html"><code>expected_fisher_unconstrained()</code></a>; the Gaussian case is treated in information-geometric terms by <span class="citation" data-cites="malagoInformationGeometryGaussian2015">Malago and Pistone (<a href="#ref-malagoInformationGeometryGaussian2015" role="doc-biblioref">2015</a>)</span>. The identity is worth checking numerically, since it ties the plug-in <code>vcov</code> of a DeCovarT fit to the divergence that makes the MLE consistent.</p>
+<p>with <span class="math inline">I</span> the expected information of <a href="../reference/expected_fisher_population.html"><code>expected_fisher_population()</code></a>; the Gaussian case is treated in information-geometric terms by <span class="citation" data-cites="malagoInformationGeometryGaussian2015">Malago and Pistone (<a href="#ref-malagoInformationGeometryGaussian2015" role="doc-biblioref">2015</a>)</span>. The identity is worth checking numerically, since it ties the plug-in <code>vcov</code> of a DeCovarT fit to the divergence that makes the MLE consistent.</p>
 <div class="cell">
 <details class="code-fold"><summary>Show the code</summary><div class="sourceCode cell-code" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">kl_gaussian_convolution</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">p_ref</span>, <span class="va">p_alt</span>, <span class="va">mu</span>, <span class="va">Sigma</span><span class="op">)</span> <span class="op">{</span></span>
@@ -705,7 +713,7 @@ o(\lVert\boldsymbol{d}\rVert^{2}) ,
 <span><span class="op">}</span></span>
 <span></span>
 <span><span class="va">p_reference</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.4</span>, <span class="fl">0.6</span><span class="op">)</span></span>
-<span><span class="va">information</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/expected_fisher_unconstrained.html">expected_fisher_unconstrained</a></span><span class="op">(</span></span>
+<span><span class="va">information</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/expected_fisher_population.html">expected_fisher_population</a></span><span class="op">(</span></span>
 <span>  <span class="va">p_reference</span>,</span>
 <span>  <span class="va">mean_signature</span>,</span>
 <span>  <span class="va">Sigma_iso</span></span>
@@ -818,7 +826,7 @@ o(\lVert\boldsymbol{d}\rVert^{2}) ,
 </blockquote>
 </div>
 </div>
-<p>A z-score computed <strong>once per gene from <span class="math inline">\boldsymbol{\mu}</span></strong> is such a map, which is why <code>fit_decovart(standardise = TRUE)</code> is safe. Per-cell-type or per-sample scaling is not, and neither is a logarithm: <span class="math inline">\log</span> is concave, so Jensen’s inequality shifts both moments and <span class="math inline">\log(\boldsymbol{\mu}\boldsymbol{p})
+<p>A z-score computed <strong>once per gene from <span class="math inline">\boldsymbol{\mu}</span></strong> is such a map, which is why <code>fit_population(standardise = TRUE)</code> is safe. Per-cell-type or per-sample scaling is not, and neither is a logarithm: <span class="math inline">\log</span> is concave, so Jensen’s inequality shifts both moments and <span class="math inline">\log(\boldsymbol{\mu}\boldsymbol{p})
 \neq(\log\boldsymbol{\mu})\boldsymbol{p}</span>. Reference-based deconvolution therefore expects a non-log linear scale <span class="citation" data-cites="newmanRobustEnumerationCell2015">(<a href="#ref-newmanRobustEnumerationCell2015" role="doc-biblioref">Newman et al. 2015</a>)</span>: <strong>keep raw counts</strong> (or a linear normalisation such as CPM/TPM) rather than <span class="math inline">\log_2</span> values. Monotonicity of <span class="math inline">\log</span> preserves gene-wise rankings, but not the convolution MLE. The numerical demonstration lives in the <a href="S1-identifiability.html#sec-affine">appendix simulations</a>.</p>
 <div style="page-break-after: always;"></div>
 </section></section><section class="section level2"><h2 id="sec-fisher-wald">Expected Fisher information and Wald inference<a class="anchor" aria-label="anchor" href="#sec-fisher-wald"></a>
@@ -841,7 +849,7 @@ I(\boldsymbol{p})_{j\ell}
   \boldsymbol{\Omega}(\boldsymbol{p})\boldsymbol{\Sigma}_{\ell}
 \bigr).
 \tag{6}</span></span></p>
-<p>The first summand is the mean contribution (a <span class="math inline">\boldsymbol{\Omega}</span>-inner product of signature columns); the second is the covariance contribution of the quadratic map <span class="math inline">\boldsymbol{p}\mapsto\boldsymbol{\Sigma}(\boldsymbol{p})</span>. See the multivariate-normal formula on <a href="https://en.wikipedia.org/wiki/Fisher_information#Multivariate_normal_distribution" class="external-link">Wikipedia: Fisher information</a>. <a href="../reference/expected_fisher_unconstrained.html"><code>expected_fisher_unconstrained()</code></a> implements <a href="#eq-fisher-p" class="quarto-xref">Eq. 6</a>.</p>
+<p>The first summand is the mean contribution (a <span class="math inline">\boldsymbol{\Omega}</span>-inner product of signature columns); the second is the covariance contribution of the quadratic map <span class="math inline">\boldsymbol{p}\mapsto\boldsymbol{\Sigma}(\boldsymbol{p})</span>. See the multivariate-normal formula on <a href="https://en.wikipedia.org/wiki/Fisher_information#Multivariate_normal_distribution" class="external-link">Wikipedia: Fisher information</a>. <a href="../reference/expected_fisher_population.html"><code>expected_fisher_population()</code></a> implements <a href="#eq-fisher-p" class="quarto-xref">Eq. 6</a>.</p>
 <div id="nte-obs-vs-exp">
 <div class="decovart-callout callout-note">
 <blockquote>
@@ -871,7 +879,7 @@ I(\boldsymbol{p})
 <p>The mean/covariance split of <a href="#eq-fisher-p" class="quarto-xref">Eq. 6</a> pulls back separately, <span class="math inline">I_{\boldsymbol{\rho}}=I_{\boldsymbol{\rho},\mathrm{mean}}
 +I_{\boldsymbol{\rho},\mathrm{cov}}</span>. Under regularity, <span class="math inline">\hat{\boldsymbol{\rho}}
 \overset{a}{\sim}
-\mathcal{N}(\boldsymbol{\rho}_{0},I_{\boldsymbol{\rho}}^{-1})</span> <span class="citation" data-cites="vaartAsymptoticStatistics2000">(<a href="#ref-vaartAsymptoticStatistics2000" role="doc-biblioref">Vaart 2000</a>)</span>. The first-order delta method <span class="citation" data-cites="oehlertNoteDeltaMethod1992">(<a href="#ref-oehlertNoteDeltaMethod1992" role="doc-biblioref">Oehlert 1992</a>)</span> then returns the simplex covariance used by <a href="../reference/fit_decovart.html"><code>vcov.decovart_fit()</code></a>,</p>
+\mathcal{N}(\boldsymbol{\rho}_{0},I_{\boldsymbol{\rho}}^{-1})</span> <span class="citation" data-cites="vaartAsymptoticStatistics2000">(<a href="#ref-vaartAsymptoticStatistics2000" role="doc-biblioref">Vaart 2000</a>)</span>. The first-order delta method <span class="citation" data-cites="oehlertNoteDeltaMethod1992">(<a href="#ref-oehlertNoteDeltaMethod1992" role="doc-biblioref">Oehlert 1992</a>)</span> then returns the simplex covariance used by <a href="../reference/fit_population.html"><code>vcov.decovart_fit()</code></a>,</p>
 <p><span id="eq-delta-p"><span class="math display">
 \mathrm{Var}(\hat{\boldsymbol{p}})
 \approx
@@ -879,7 +887,7 @@ I(\boldsymbol{p})
 I_{\boldsymbol{\rho}}^{-1}
 \mathbf{J}_{\boldsymbol{\psi}}^{\mathsf{T}}.
 \tag{8}</span></span></p>
-<p>Diagonal square roots are asymptotic standard errors; Wald intervals at level <span class="math inline">1-\alpha</span> are <span class="math inline">\hat{p}_{j}\pm z_{1-\alpha/2}\,\mathrm{SE}_{j}</span> with <span class="math inline">z_{q}=\Phi^{-1}(q)</span>, as in <a href="../reference/fit_decovart.html"><code>confint.decovart_fit()</code></a>. <a href="../reference/vcov_ilr_delta.html"><code>vcov_ilr_delta()</code></a> implements <a href="#eq-fisher-rho" class="quarto-xref">Eq. 7</a>–<a href="#eq-delta-p" class="quarto-xref">Eq. 8</a>. Orthogonal rotations of <span class="math inline">\mathbf{V}</span> leave <a href="#eq-delta-p" class="quarto-xref">Eq. 8</a> unchanged. The construction is undefined on the simplex boundary (the log-ratio chart blows up); the helper then returns <code>NA</code> with a warning.</p>
+<p>Diagonal square roots are asymptotic standard errors; Wald intervals at level <span class="math inline">1-\alpha</span> are <span class="math inline">\hat{p}_{j}\pm z_{1-\alpha/2}\,\mathrm{SE}_{j}</span> with <span class="math inline">z_{q}=\Phi^{-1}(q)</span>, as in <a href="../reference/fit_population.html"><code>confint.decovart_fit()</code></a>. <a href="../reference/vcov_ilr_population.html"><code>vcov_ilr_population()</code></a> implements <a href="#eq-fisher-rho" class="quarto-xref">Eq. 7</a>–<a href="#eq-delta-p" class="quarto-xref">Eq. 8</a>. Orthogonal rotations of <span class="math inline">\mathbf{V}</span> leave <a href="#eq-delta-p" class="quarto-xref">Eq. 8</a> unchanged. The construction is undefined on the simplex boundary (the log-ratio chart blows up); the helper then returns <code>NA</code> with a warning.</p>
 <div id="nte-wald-limits">
 <div class="decovart-callout callout-warning">
 <blockquote>
@@ -940,21 +948,23 @@ I_{\boldsymbol{\rho}}^{-1}
 \mathcal{N}_G\bigl(\tilde{\boldsymbol{\mu}}\boldsymbol{p}_{\cdot i},\;
 n_i^{-1}\boldsymbol{S}_W(\boldsymbol{p}_{\cdot i})\bigr),
 \tag{10}</span></span></p>
-<p>so the number of cells <span class="math inline">n_i</span> plays the role of the index parameter of a dispersion model, and <span class="math inline">1/n_i</span> that of the dispersion. For a <strong>single</strong> observation from a dispersion model, <span class="citation" data-cites="jørgensenSmallDispersionAsymptotics1987">Jørgensen (<a href="#ref-j%C3%B8rgensenSmallDispersionAsymptotics1987" role="doc-biblioref">1987</a>)</span> proves consistency, the limit <span class="math inline">n_i^{1/2}(\hat{\boldsymbol{\beta}}-\boldsymbol{\beta}_0)\rightsquigarrow
+<p>so the number of cells <span class="math inline">n_i</span> plays the role of the index parameter of a dispersion model, and <span class="math inline">1/n_i</span> that of the dispersion. For a <strong>single</strong> observation from a dispersion model, <span class="citation" data-cites="jørgensenSmallDispersionAsymptotics1987">Jørgensen (<a href="#ref-j%C3%B8rgensenSmallDispersionAsymptotics1987" role="doc-biblioref">1987b</a>)</span> proves consistency, the limit <span class="math inline">n_i^{1/2}(\hat{\boldsymbol{\beta}}-\boldsymbol{\beta}_0)\rightsquigarrow
 \mathcal{N}(\boldsymbol{0},i(\boldsymbol{\beta}_0)^{-1})</span>, and <span class="math inline">\chi^{2}</span> limits for differences of deviances, as the index <span class="math inline">n_i\to\infty</span> with the sample size fixed (his Theorems 4.1–4.3). His conditions mirror (R2), (R4) and (R5): an open parameter set, a full-rank local design matrix and a positive-definite information. Large expected counts in contingency tables are the classical special case. Five points carry this result to DeCovarT.</p>
 <ol type="1">
 <li>
-<strong>Not exactly a dispersion model (our remark).</strong> In <a href="#eq-small-dispersion" class="quarto-xref">Eq. 10</a> the term <span class="math inline">-\tfrac12\log\det\boldsymbol{S}_W(\boldsymbol{p})</span> is not multiplied by <span class="math inline">n_i</span>. It is <span class="math inline">O(1)</span> against the <span class="math inline">O(n_i)</span> Mahalanobis term, so the information is dominated by its mean part, <span class="math inline">n_i\mathbf{J}_{\boldsymbol{\psi}}^{\top}\tilde{\boldsymbol{\mu}}^{\top}\boldsymbol{S}_W^{-1}\tilde{\boldsymbol{\mu}}\mathbf{J}_{\boldsymbol{\psi}}</span>, and the quasi-score of <a href="#sec-decovart-glm" class="quarto-xref">Sec. 6.3</a> becomes efficient in this limit. The proof still has to be written. <span class="light-content" style="color: #7a1f1f;border-radius: 0.2rem; padding: 0 0.2rem 0 0.2rem;background-color: #f4c7c3;">TODO (reply to Elias, 2026-11-20): write the small-dispersion proof for the single-cell mixture (covariance linear in <span class="math inline">\boldsymbol p</span>, profiled <span class="math inline">c</span> and <span class="math inline">\phi</span>, estimated reference), and state its identifiability condition: with <span class="math inline">\phi</span> free, equal means and proportional <span class="math inline">\boldsymbol\Sigma_{W,j}</span> suffice to break it. Ledger V47a–b gives <span class="math inline">I^{\mathrm{cov}}/I^{\mathrm{mean}}=O(1/n_i)</span>.</span>
+<strong>Not exactly a dispersion model (our remark).</strong> In <a href="#eq-small-dispersion" class="quarto-xref">Eq. 10</a> the term <span class="math inline">-\tfrac12\log\det\boldsymbol{S}_W(\boldsymbol{p})</span> is not multiplied by <span class="math inline">n_i</span>. It is <span class="math inline">O(1)</span> against the <span class="math inline">O(n_i)</span> Mahalanobis term, so the information is dominated by its mean part, <span class="math inline">n_i\mathbf{J}_{\boldsymbol{\psi}}^{\top}\tilde{\boldsymbol{\mu}}^{\top}\boldsymbol{S}_W^{-1}\tilde{\boldsymbol{\mu}}\mathbf{J}_{\boldsymbol{\psi}}</span>, and the quasi-score of <a href="#sec-decovart-glm" class="quarto-xref">Sec. 6.3</a> becomes efficient in this limit. The proof still has to be written. The identifiability condition, including its failure with free <span class="math inline">\phi</span>, equal means and proportional <span class="math inline">\boldsymbol\Sigma_{W,j}</span>, is in the <a href="02-2-single-cell-inference.html#sec-sc-identifiability">single-cell inference vignette</a>. <span class="light-content" style="color: #7a1f1f;border-radius: 0.2rem; padding: 0 0.2rem 0 0.2rem;background-color: #f4c7c3;">TODO (reply to Elias, 2026-11-20): write the small-dispersion proof for the single-cell law (covariance linear in <span class="math inline">\boldsymbol p</span>, profiled <span class="math inline">c</span> and <span class="math inline">\phi</span>, estimated reference). Ledger V47a–b gives <span class="math inline">I^{\mathrm{cov}}/I^{\mathrm{mean}}=O(1/n_i)</span>.</span>
 </li>
 <li>
 <strong>Every type must grow.</strong> The Gaussian law of the bulk is itself a central-limit approximation over the cells of each type, so the limit needs every count <span class="math inline">m_{ji}=n_ip_{ji}</span> to grow, not only <span class="math inline">n_i</span>. A rare type with few cells breaks the approximation first.</li>
 <li>
 <strong>Unknown dispersion.</strong> Jørgensen estimates the dispersion by the deviance divided by its degrees of freedom (his Sect. 4.5). Here that is the Pearson estimate <span class="math inline">\hat\phi</span> on <span class="math inline">G-J</span> degrees of freedom: <span class="math inline">G</span> must exceed <span class="math inline">J</span> by a margin, and <span class="math inline">t</span> or <span class="math inline">F</span> quantiles replace normal and <span class="math inline">\chi^{2}</span> ones when <span class="math inline">G-J</span> is small.</li>
 <li>
-<strong>Reference error does not shrink.</strong> The moments <span class="math inline">(\tilde{\boldsymbol{\mu}},\boldsymbol{\Sigma}_{W,j})</span> come from <span class="math inline">C_j</span> cells. Their error does not decrease with <span class="math inline">n_i</span> and dominates once <span class="math inline">n_i\gg C_j</span>, which <code><a href="../reference/reference_bootstrap_decovart.html">reference_bootstrap_decovart()</a></code> propagates (<a href="#sec-reference-bootstrap" class="quarto-xref">Sec. 4.6</a>).</li>
+<strong>Reference error does not shrink.</strong> The moments <span class="math inline">(\tilde{\boldsymbol{\mu}},\boldsymbol{\Sigma}_{W,j})</span> come from <span class="math inline">C_j</span> cells. Their error does not decrease with <span class="math inline">n_i</span> and dominates once <span class="math inline">n_i\gg C_j</span>, which <code><a href="../reference/reference_bootstrap_population.html">reference_bootstrap_population()</a></code> propagates (<a href="#sec-reference-bootstrap" class="quarto-xref">Sec. 4.6</a>).</li>
 <li>
 <strong>The released model has no index.</strong> The covariance <span class="math inline">\sum_jp_j^{2}\boldsymbol{\Sigma}_j</span> of <a href="#eq-loglik" class="quarto-xref">Eq. 1</a> does not scale with a number of cells, so only the replicate limit of <a href="#prp-regularity" class="quarto-xref">Proposition 4</a> is available for it.</li>
-</ol></section><section class="level2"><h3 id="sec-geometry">Local geometry of the log-likelihood<a class="anchor" aria-label="anchor" href="#sec-geometry"></a>
+</ol>
+<p>The four limits met in these vignettes (cells, bulk samples, reference cells, genes) and what each justifies are tabulated in the <a href="02-2-single-cell-inference.html#tbl-sc-regimes">single-cell inference vignette</a>.</p>
+</section><section class="level2"><h3 id="sec-geometry">Local geometry of the log-likelihood<a class="anchor" aria-label="anchor" href="#sec-geometry"></a>
 </h3>
 <p>Every first-order interval reads the curvature at the estimate. Near <span class="math inline">\hat{\boldsymbol{\rho}}</span>,</p>
 <p><span id="eq-quadratic-approx"><span class="math display">
@@ -1073,13 +1083,13 @@ r(\tau_0)=\operatorname{sign}(\hat\tau-\tau_0)\sqrt{\mathcal{D}(\tau_0)}
 </li>
 <li><p><strong>Several parameters.</strong> The joint region <span class="math inline">\{\boldsymbol{\tau}_0:\mathcal{D}(\boldsymbol{\tau}_0)\le\chi^{2}_{k,1-\alpha}\}</span>, with the remaining proportions and the scales profiled out as nuisance parameters (<a href="#sec-nuisance" class="quarto-xref">Sec. 3.6</a>), has simultaneous coverage.</p></li>
 </ul>
-<p>Software. <a href="../reference/confint_profile_decovart.html"><code>confint_profile_decovart()</code></a> inverts <a href="#eq-lrt" class="quarto-xref">Eq. 20</a> for DeCovarT. For generalised linear models, <a href="https://www.rdocumentation.org/packages/stats/versions/3.6.2/topics/confint" class="external-link"><code>stats::confint()</code></a> inverts the signed root of the profile, and <a href="https://cran.r-project.org/package=ProfileLikelihood" class="external-link"><code>ProfileLikelihood</code></a> plots normalised profiles and likelihood support intervals for linear, generalised linear and mixed models. Of the higher-order packages, <a href="https://cran.r-project.org/package=likelihoodAsy" class="external-link"><code>likelihoodAsy</code></a> computes <span class="math inline">r</span> and <span class="math inline">r^{\ast}</span> (<a href="#sec-higher-order" class="quarto-xref">Sec. 3.7</a>) for any scalar function of the parameters from a user-supplied log-likelihood and data simulator, so it applies to DeCovarT with <code><a href="../reference/simulate_bulk_mixture.html">simulate_bulk_mixture()</a></code>, whereas <a href="https://cran.r-project.org/package=cond" class="external-link"><code>cond</code></a> is restricted to logistic and log-linear models.</p>
+<p>Software. <a href="../reference/confint_profile_population.html"><code>confint_profile_population()</code></a> inverts <a href="#eq-lrt" class="quarto-xref">Eq. 20</a> for DeCovarT. For generalised linear models, <a href="https://www.rdocumentation.org/packages/stats/versions/3.6.2/topics/confint" class="external-link"><code>stats::confint()</code></a> inverts the signed root of the profile, and <a href="https://cran.r-project.org/package=ProfileLikelihood" class="external-link"><code>ProfileLikelihood</code></a> plots normalised profiles and likelihood support intervals for linear, generalised linear and mixed models. Of the higher-order packages, <a href="https://cran.r-project.org/package=likelihoodAsy" class="external-link"><code>likelihoodAsy</code></a> computes <span class="math inline">r</span> and <span class="math inline">r^{\ast}</span> (<a href="#sec-higher-order" class="quarto-xref">Sec. 3.7</a>) for any scalar function of the parameters from a user-supplied log-likelihood and data simulator, so it applies to DeCovarT with <code><a href="../reference/simulate_bulk_mixture.html">simulate_bulk_mixture()</a></code>, whereas <a href="https://cran.r-project.org/package=cond" class="external-link"><code>cond</code></a> is restricted to logistic and log-linear models.</p>
 </section><section class="level2"><h3 id="sec-wald-routes">From <span class="math inline">\boldsymbol{\rho}</span> to <span class="math inline">\boldsymbol{p}</span>: delta method or back-transformation<a class="anchor" aria-label="anchor" href="#sec-wald-routes"></a>
 </h3>
 <p>A Wald statement in <span class="math inline">\boldsymbol{\rho}</span> still has to be carried to the proportions. Agresti’s advice for fitted values applies: the delta method gives their covariance, but an interval formed on the scale of the linear predictor and mapped by the inverse link avoids the further approximation <span class="citation" data-cites="agrestiFoundationsLinearGeneralized2015">(<a href="#ref-agrestiFoundationsLinearGeneralized2015" role="doc-biblioref">Agresti 2015, sect. 4.2.5</a>)</span>.</p>
 <ol type="1">
 <li>
-<strong>Delta method on <span class="math inline">\boldsymbol{p}</span>.</strong> <span class="math inline">\operatorname{Var}(\hat{\boldsymbol{p}})\approx\mathbf{J}_{\boldsymbol{\psi}}I_{\boldsymbol{\rho}}^{-1}\mathbf{J}_{\boldsymbol{\psi}}^{\top}</span> and <span class="math inline">\hat p_j\pm z_{1-\alpha/2}\mathrm{SE}_j</span>. This is the default of <a href="../reference/fit_decovart.html"><code>confint.decovart_fit()</code></a>. It is symmetric, and nothing keeps its endpoints inside <span class="math inline">[0,1]</span>.</li>
+<strong>Delta method on <span class="math inline">\boldsymbol{p}</span>.</strong> <span class="math inline">\operatorname{Var}(\hat{\boldsymbol{p}})\approx\mathbf{J}_{\boldsymbol{\psi}}I_{\boldsymbol{\rho}}^{-1}\mathbf{J}_{\boldsymbol{\psi}}^{\top}</span> and <span class="math inline">\hat p_j\pm z_{1-\alpha/2}\mathrm{SE}_j</span>. This is the default of <a href="../reference/fit_population.html"><code>confint.decovart_fit()</code></a>. It is symmetric, and nothing keeps its endpoints inside <span class="math inline">[0,1]</span>.</li>
 <li>
 <strong>Back-transformation through the ILR chart.</strong> A smooth, monotone map preserves quantiles. For <span class="math inline">J=2</span>, <span class="math inline">p_1=\operatorname{logistic}(\sqrt{2}\,\rho)</span> is monotone, so <span class="math inline">[\psi(\hat\rho-z\,\mathrm{SE}),\psi(\hat\rho+z\,\mathrm{SE})]</span> has exactly the coverage of the interval for <span class="math inline">\rho</span>, lies inside <span class="math inline">(0,1)</span> and is asymmetric around <span class="math inline">\hat p_1</span>. For <span class="math inline">J&gt;2</span> each <span class="math inline">p_j</span> depends on all <span class="math inline">J-1</span> coordinates, but the bijection <span class="math inline">\boldsymbol{\psi}</span> maps joint regions exactly, <span class="math inline">\Pr(\boldsymbol{\rho}\in R)=\Pr\{\boldsymbol{p}\in\boldsymbol{\psi}(R)\}</span>. Marginal intervals are the quantiles of <span class="math inline">\boldsymbol{p}^{(b)}=\boldsymbol{\psi}(\boldsymbol{\rho}^{(b)})</span> with <span class="math inline">\boldsymbol{\rho}^{(b)}\sim\mathcal{N}(\hat{\boldsymbol{\rho}},I_{\boldsymbol{\rho}}^{-1})</span>. Every draw is a composition, so the intervals lie inside <span class="math inline">(0,1)</span> and respect the sum-to-one constraint jointly; for <span class="math inline">J=2</span> they reduce to the endpoint map.</li>
 </ol>
@@ -1116,7 +1126,7 @@ r(\tau_0)=\operatorname{sign}(\hat\tau-\tau_0)\sqrt{\mathcal{D}(\tau_0)}
 <span><span class="op">}</span></span>
 <span><span class="va">p_true</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>ct1 <span class="op">=</span> <span class="fl">0.85</span>, ct2 <span class="op">=</span> <span class="fl">0.12</span>, ct3 <span class="op">=</span> <span class="fl">0.03</span><span class="op">)</span></span>
 <span><span class="va">bulk</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/simulate_bulk_mixture.html">simulate_bulk_mixture</a></span><span class="op">(</span><span class="va">mu_cov</span>, <span class="va">Sigma_cov</span>, p <span class="op">=</span> <span class="va">p_true</span>, n <span class="op">=</span> <span class="va">n_rep</span><span class="op">)</span><span class="op">$</span><span class="va">Y</span></span>
-<span><span class="va">fit_cov</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/fit_decovart.html">fit_decovart</a></span><span class="op">(</span><span class="va">mu_cov</span>, <span class="va">bulk</span>, Sigma <span class="op">=</span> <span class="va">Sigma_cov</span>, itmax <span class="op">=</span> <span class="fl">200</span><span class="op">)</span></span>
+<span><span class="va">fit_cov</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/fit_population.html">fit_population</a></span><span class="op">(</span><span class="va">mu_cov</span>, <span class="va">bulk</span>, Sigma <span class="op">=</span> <span class="va">Sigma_cov</span>, itmax <span class="op">=</span> <span class="fl">200</span><span class="op">)</span></span>
 <span><span class="va">p_hat</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/coef.html" class="external-link">coef</a></span><span class="op">(</span><span class="va">fit_cov</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">z_crit</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">qnorm</a></span><span class="op">(</span><span class="fl">0.975</span><span class="op">)</span></span>
@@ -1124,7 +1134,7 @@ r(\tau_0)=\operatorname{sign}(\hat\tau-\tau_0)\sqrt{\mathcal{D}(\tau_0)}
 <span>  <span class="va">rho</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/isometric_logistic.html">isometric_log_ratio</a></span><span class="op">(</span><span class="va">p</span><span class="op">)</span></span>
 <span>  <span class="va">jac</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/jacobian_isometric_logistic.html">jacobian_isometric_logistic</a></span><span class="op">(</span><span class="va">rho</span><span class="op">)</span></span>
 <span>  <span class="va">info_rho</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/t.html" class="external-link">t</a></span><span class="op">(</span><span class="va">jac</span><span class="op">)</span> <span class="op"><a href="https://rdrr.io/r/base/matmult.html" class="external-link">%*%</a></span></span>
-<span>    <span class="fu"><a href="../reference/expected_fisher_unconstrained.html">expected_fisher_unconstrained</a></span><span class="op">(</span><span class="va">p</span>, <span class="va">mu_cov</span>, <span class="va">Sigma_cov</span><span class="op">)</span> <span class="op"><a href="https://rdrr.io/r/base/matmult.html" class="external-link">%*%</a></span></span>
+<span>    <span class="fu"><a href="../reference/expected_fisher_population.html">expected_fisher_population</a></span><span class="op">(</span><span class="va">p</span>, <span class="va">mu_cov</span>, <span class="va">Sigma_cov</span><span class="op">)</span> <span class="op"><a href="https://rdrr.io/r/base/matmult.html" class="external-link">%*%</a></span></span>
 <span>    <span class="va">jac</span></span>
 <span>  <span class="va">vcov_rho</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/solve.html" class="external-link">solve</a></span><span class="op">(</span><span class="va">info_rho</span><span class="op">)</span></span>
 <span>  <span class="va">se_p</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/MathFun.html" class="external-link">sqrt</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/diag.html" class="external-link">diag</a></span><span class="op">(</span><span class="va">jac</span> <span class="op"><a href="https://rdrr.io/r/base/matmult.html" class="external-link">%*%</a></span> <span class="va">vcov_rho</span> <span class="op"><a href="https://rdrr.io/r/base/matmult.html" class="external-link">%*%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/t.html" class="external-link">t</a></span><span class="op">(</span><span class="va">jac</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
@@ -1271,7 +1281,7 @@ r(\tau_0)=\operatorname{sign}(\hat\tau-\tau_0)\sqrt{\mathcal{D}(\tau_0)}
 <li>
 <strong>Bartlett correction.</strong> <span class="math inline">\mathcal{D}^{\ast}=k\mathcal{D}/\mathbb{E}(\mathcal{D})</span> matches the mean of <span class="math inline">\chi^{2}_k</span>, and the error of the <span class="math inline">\chi^{2}_k</span> approximation falls to <span class="math inline">O(n^{-2})</span>. <span class="math inline">\mathbb{E}(\mathcal{D})</span> comes from Lawley’s expansion or from a parametric bootstrap at the restricted estimate.</li>
 </ul>
-<p>Both corrections give intervals by the inversion of <a href="#sec-test-inversion" class="quarto-xref">Sec. 3.4</a>. In the comparison of <span class="citation" data-cites="canoneroHigherorderAsymptoticCorrections2023">Canonero et al. (<a href="#ref-canoneroHigherorderAsymptoticCorrections2023" role="doc-biblioref">2023</a>)</span>, the Bartlett correction was the more reliable: <span class="math inline">r^{\ast}</span> became numerically unstable when the log-likelihood was strongly non-Gaussian (their pp. 11 and 17). For DeCovarT, the restricted simulations of <a href="../reference/bootstrap_decovart.html"><code>bootstrap_decovart()</code></a> already estimate <span class="math inline">\mathbb{E}(\mathcal{D})</span>, so the Bartlett factor costs no extra fit, and <code>likelihoodAsy::rstar()</code> needs only the log-likelihood and <code><a href="../reference/simulate_bulk_mixture.html">simulate_bulk_mixture()</a></code>. Neither correction applies at a face, where the problem is not regular (<a href="#sec-boundary" class="quarto-xref">Sec. 4.3</a>). The Cox–Reid adjustment of <a href="#eq-cox-reid" class="quarto-xref">Eq. 16</a> is the third higher-order device, aimed at the nuisance parameters rather than at the tail of the statistic.</p>
+<p>Both corrections give intervals by the inversion of <a href="#sec-test-inversion" class="quarto-xref">Sec. 3.4</a>. In the comparison of <span class="citation" data-cites="canoneroHigherorderAsymptoticCorrections2023">Canonero et al. (<a href="#ref-canoneroHigherorderAsymptoticCorrections2023" role="doc-biblioref">2023</a>)</span>, the Bartlett correction was the more reliable: <span class="math inline">r^{\ast}</span> became numerically unstable when the log-likelihood was strongly non-Gaussian (their pp. 11 and 17). For DeCovarT, the restricted simulations of <a href="../reference/bootstrap_population.html"><code>bootstrap_population()</code></a> already estimate <span class="math inline">\mathbb{E}(\mathcal{D})</span>, so the Bartlett factor costs no extra fit, and <code>likelihoodAsy::rstar()</code> needs only the log-likelihood and <code><a href="../reference/simulate_bulk_mixture.html">simulate_bulk_mixture()</a></code>. Neither correction applies at a face, where the problem is not regular (<a href="#sec-boundary" class="quarto-xref">Sec. 4.3</a>). The Cox–Reid adjustment of <a href="#eq-cox-reid" class="quarto-xref">Eq. 16</a> is the third higher-order device, aimed at the nuisance parameters rather than at the tail of the statistic.</p>
 </section><section class="level2"><h3 id="sec-firth">Firth penalisation and finite-sample corrections<a class="anchor" aria-label="anchor" href="#sec-firth"></a>
 </h3>
 <p>Two finite-sample problems remain: the <span class="math inline">O(N^{-1})</span> bias of the MLE (<a href="#sec-finite-sample" class="quarto-xref">Sec. 1.5</a>), and estimates that run to a face because the likelihood is flat there. Firth’s adjustment addresses both. It maximises</p>
@@ -1290,7 +1300,11 @@ r(\tau_0)=\operatorname{sign}(\hat\tau-\tau_0)\sqrt{\mathcal{D}(\tau_0)}
 <p>where the two trace terms of the product rule coincide by transposition and cyclicity. Both summands are negative semidefinite contributions: information about counts <strong>decreases</strong> as counts grow, because more cells inflate <span class="math inline">\boldsymbol{S}_W(\boldsymbol{m})</span> and deflate <span class="math inline">\boldsymbol{\Omega}</span>. Jeffreys’ prior <span class="math inline">\sqrt{\det I}</span> therefore favours small totals, and the Firth penalty on the cell-count chart pulls <span class="math inline">\hat n_i</span> downward. That is a prior statement, not a proven bias reduction: Firth’s exact removal of the <span class="math inline">O(N^{-1})</span> term holds for the canonical parameter of a full exponential family, whereas a Gaussian whose mean and covariance both depend on <span class="math inline">\boldsymbol{\vartheta}</span> is a curved family, where the Jeffreys penalty is one of several bias-reducing modified scores and does not cancel the first-order bias exactly. On the simplex chart of Strategy 2 the same derivative applies to the <span class="math inline">\boldsymbol{p}</span> block with the scales <span class="math inline">c_i</span> and <span class="math inline">\phi_i</span> fixed, and the collapse of <span class="math inline">\det I</span> near faces and under collinear signatures is the regularising effect already argued in the perspectives vignette. A simulation under the ADEMP template of the <a href="04-1-synthetic-scenarios.html">synthetic-scenarios vignette</a> is the only way to decide whether the pull is a correction or a bias.</p>
 <p><code>DECALS</code> corrects a different estimator. Its moment regression estimates the type-level covariances from residuals computed with <span class="math inline">\hat{\boldsymbol{\pi}}_i</span> instead of <span class="math inline">\boldsymbol{\pi}_i</span>, and the finite-sample gap between <span class="math inline">\hat{\boldsymbol{H}}=[\hat\pi_{ik}^{2}]</span> and <span class="math inline">\boldsymbol{H}=[\pi_{ik}^{2}]</span> deflates the estimated covariance and the coverage of its intervals. Proposition 1 of <span class="citation" data-cites="caiStatisticalInferenceCelltype2024">Cai et al. (<a href="#ref-caiStatisticalInferenceCelltype2024" role="doc-biblioref">2024</a>)</span> quantifies <span class="math inline">\mathbb{E}[\hat{\boldsymbol{H}}^{\top}\hat{\boldsymbol{H}}-\boldsymbol{H}^{\top}\boldsymbol{H}]</span> and <span class="math inline">\mathbb{E}[\hat{\boldsymbol{H}}-\boldsymbol{H}]</span> in terms of the asymptotic covariance <span class="math inline">V_i</span> of <span class="math inline">\hat{\boldsymbol{\pi}}_i</span> and subtracts them (their equation 7). The DeCovarT analogue is the plug-in of estimated covariances. If <span class="math inline">\hat{\boldsymbol{\Sigma}}_{W,j}</span> is the sample covariance of <span class="math inline">C_j</span> Gaussian cells, <span class="math inline">\nu_j=C_j-1</span>, then <span class="math inline">\mathbb{E}[\hat{\boldsymbol{\Sigma}}_{W,j}^{-1}]=\tfrac{\nu_j}{\nu_j-G-1}\boldsymbol{\Sigma}_{W,j}^{-1}</span> for <span class="math inline">\nu_j&gt;G+1</span>: the plug-in precision is inflated by a factor that is far from one for rare types with few cells and many genes. The first-order correction multiplies <span class="math inline">\hat{\boldsymbol{\Omega}}_{W,j}</span> by <span class="math inline">(\nu_j-G-1)/\nu_j</span>; the graphical-lasso shrinkage of the reproducibility book is the regularised alternative when <span class="math inline">\nu_j\le G+1</span>. The two corrections are complementary: Firth acts on the likelihood geometry of the composition, the Wishart or <code>DECALS</code> correction acts on the covariance that the likelihood plugs in. A <code>DECALS</code>-style iteration, alternating between <span class="math inline">\hat{\boldsymbol{p}}_{\cdot i}</span> and a bias-corrected <span class="math inline">\hat{\boldsymbol{\Sigma}}_{B,j}</span> regressed on <span class="math inline">\hat p_{ji}^{2}</span> across <span class="math inline">N</span> bulk samples, is the route to a between-population covariance when the reference has a single replicate.</p>
 <p>In the <span class="math inline">\boldsymbol{\rho}</span> chart the penalty has a further effect. The information <span class="math inline">I_{\boldsymbol{\rho}}=\mathbf{J}_{\boldsymbol{\psi}}^{\top}I(\boldsymbol{p})\mathbf{J}_{\boldsymbol{\psi}}</span> inherits the factor <span class="math inline">\mathbf{S}(\boldsymbol{p})</span>, whose determinant tends to zero as any <span class="math inline">p_j\to 0</span>, so <span class="math inline">\tfrac12\log\det I_{\boldsymbol{\rho}}\to-\infty</span> at the faces. The penalised estimate is therefore always finite in <span class="math inline">\boldsymbol{\rho}</span>, and Wald-type intervals around it are always defined (our remark; the effect on coverage has to be checked by simulation). The penalty is the log of the Jeffreys prior, so the penalised estimate is also a posterior mode (<a href="05-2-bayesian-wiener.html#sec-bw-priors">Bayesian vignette</a>).</p>
-<p>Both models implement the penalty. <a href="../reference/fit_firth_decovart.html"><code>fit_firth_decovart()</code></a> adds <span class="math inline">\tfrac12\log\det I_{\boldsymbol{\rho}}</span> with the expected information, and <a href="../reference/fit_firth_single_cell.html"><code>fit_firth_single_cell()</code></a> uses the observed information of the profile log-likelihood, with the two scales concentrated out. <code>confint_decovart(method = "firth")</code> and <code>confint_single_cell(method = "firth")</code> report a Wald interval at the penalised estimate, and map it through the inverse chart as well.</p>
+<p>Both models implement the penalty. <a href="../reference/fit_firth_population.html"><code>fit_firth_population()</code></a> adds <span class="math inline">\tfrac12\log\det I_{\boldsymbol{\rho}}</span> with the expected information, and <a href="../reference/fit_firth_single_cell.html"><code>fit_firth_single_cell()</code></a> uses the observed information of the profile log-likelihood, with the two scales concentrated out. <code>confint_population(method = "firth")</code> and <code>confint_single_cell(method = "firth")</code> report a Wald interval at the penalised estimate, and map it through the inverse chart as well.</p>
+<div class="light-content" style="color: #7a1f1f;border-radius: 0.2rem; padding: 0.5rem;background-color: #f4c7c3;">
+<p><strong>TODO: curvature of the Fisher metric.</strong></p>
+<p><a href="https://dipakmunshi87.github.io/ML_Stat_Notes/bayesian-physics/#geometry/4" class="external-link">Munshi, <em>Information geometry</em>, slide 4</a>, in <a href="https://dipakmunshi87.github.io/ML_Stat_Notes/index.html" class="external-link"><em>The physics of Bayesian inference</em></a>. The Fisher matrix is a metric, and Chentsov’s theorem makes it the only one, up to scale, that a sufficient statistic leaves unchanged. Distance in it counts how many standard deviations separate two models. On a flat space some coordinates make the posterior Gaussian, and a Fisher forecast is then reliable; strong curvature means no chart does that. A singular metric is the geometric form of a degeneracy. The Firth penalty <span class="math inline">\tfrac12\log\det I</span> is the log-volume of this metric (the volume element itself is on <a href="https://dipakmunshi87.github.io/ML_Stat_Notes/bayesian-physics/#geometry/2" class="external-link">slide 2</a>). A Gaussian whose mean and covariance both depend on <span class="math inline">\boldsymbol{\vartheta}</span> is a curved family, which is why the Jeffreys penalty does not cancel the <span class="math inline">O(N^{-1})</span> bias. The collapse of <span class="math inline">\det I</span> on a face is the singular-metric case.</p>
+</div>
 </section><section class="level2"><h3 id="sec-sandwich">The sandwich for a misspecified convolution<a class="anchor" aria-label="anchor" href="#sec-sandwich"></a>
 </h3>
 <p>If the Gaussian convolution is wrong in its variance, for example because counts are overdispersed or the reference covariance is mis-estimated, the inverse information understates the variance of <span class="math inline">\hat{\boldsymbol{\rho}}</span>. The Godambe sandwich <span class="math inline">\boldsymbol{H}^{-1}\boldsymbol{K}\boldsymbol{H}^{-1}</span>, with <span class="math inline">\boldsymbol{H}</span> the negative Hessian and <span class="math inline">\boldsymbol{K}</span> the variance of the score, corrects this; <code>RNA-Sieve</code> uses it by default <span class="citation" data-cites="erdmann-phamLikelihoodbasedDeconvolutionBulk2021">(<a href="#ref-erdmann-phamLikelihoodbasedDeconvolutionBulk2021" role="doc-biblioref">Erdmann-Pham et al. 2021</a>)</span>. Its difficulty here is <span class="math inline">\boldsymbol{K}</span>: one bulk column gives one score vector.</p>
@@ -1329,7 +1343,7 @@ Figure 1: Strata of the tetrahedron <span class="math inline">\Delta^{3}</span>
 </section><section class="level2"><h3 id="sec-interior">Interior nulls: Wald and profile likelihood<a class="anchor" aria-label="anchor" href="#sec-interior"></a>
 </h3>
 <p>For an interior null <span class="math inline">H_0:p_j=c</span> with <span class="math inline">0&lt;c&lt;1</span>, two statistics are available.</p>
-<p>The <strong>Wald</strong> statistic is the cheap one: <span class="math inline">(\hat{p}_j-c)/\mathrm{SE}_j</span> with <span class="math inline">\mathrm{SE}_j</span> the delta-method standard error of <a href="../reference/vcov_ilr_delta.html"><code>vcov_ilr_delta()</code></a>, giving the symmetric interval of <a href="../reference/fit_decovart.html"><code>confint.decovart_fit()</code></a>. It costs one matrix inversion, but it linearises the isometric log-ratio chart at <span class="math inline">\hat{\boldsymbol{p}}</span> <span class="citation" data-cites="oehlertNoteDeltaMethod1992">(<a href="#ref-oehlertNoteDeltaMethod1992" role="doc-biblioref">Oehlert 1992</a>)</span> and is therefore <em>not</em> invariant to reparametrisation and can place limits outside <span class="math inline">[0,1]</span>.</p>
+<p>The <strong>Wald</strong> statistic is the cheap one: <span class="math inline">(\hat{p}_j-c)/\mathrm{SE}_j</span> with <span class="math inline">\mathrm{SE}_j</span> the delta-method standard error of <a href="../reference/vcov_ilr_population.html"><code>vcov_ilr_population()</code></a>, giving the symmetric interval of <a href="../reference/fit_population.html"><code>confint.decovart_fit()</code></a>. It costs one matrix inversion, but it linearises the isometric log-ratio chart at <span class="math inline">\hat{\boldsymbol{p}}</span> <span class="citation" data-cites="oehlertNoteDeltaMethod1992">(<a href="#ref-oehlertNoteDeltaMethod1992" role="doc-biblioref">Oehlert 1992</a>)</span> and is therefore <em>not</em> invariant to reparametrisation and can place limits outside <span class="math inline">[0,1]</span>.</p>
 <p>The Wald statistic also fails non-monotonically near a boundary. As the estimate moves away from the null, the statistic can shrink towards zero, which is the Hauck–Donner effect <span class="citation" data-cites="yeeHauckDonnerEffectWald2022">(<a href="#ref-yeeHauckDonnerEffectWald2022" role="doc-biblioref">Yee 2022</a>)</span>. The effect corresponds to estimates near the boundary of the parameter space, and <span class="citation" data-cites="yeeHauckDonnerEffectWald2022">Yee (<a href="#ref-yeeHauckDonnerEffectWald2022" role="doc-biblioref">2022</a>)</span> shows it is detected by comparing pairwise ratios of Wald, score and likelihood-ratio statistics. So a large <span class="math inline">p</span>-value from a near-simplex-vertex Wald test can be an artefact, not evidence for the null. Use the profile likelihood-ratio statistic below in that regime.</p>
 <p>The <strong>profile likelihood-ratio</strong> statistic</p>
 <p><span id="eq-lrt"><span class="math display">
@@ -1342,7 +1356,7 @@ D_j(c)
 \bigr\}
 \ \rightsquigarrow\ \chi^{2}_{1}
 \tag{20}</span></span></p>
-<p>concentrates out the other <span class="math inline">J-2</span> proportions instead. Because a smooth bijection leaves likelihood ratios unchanged, <a href="#eq-lrt" class="quarto-xref">Eq. 20</a> needs <strong>no</strong> delta method and respects the simplex automatically. Inverting it gives the asymmetric intervals of <a href="../reference/confint_profile_decovart.html"><code>confint_profile_decovart()</code></a>.</p>
+<p>concentrates out the other <span class="math inline">J-2</span> proportions instead. Because a smooth bijection leaves likelihood ratios unchanged, <a href="#eq-lrt" class="quarto-xref">Eq. 20</a> needs <strong>no</strong> delta method and respects the simplex automatically. Inverting it gives the asymmetric intervals of <a href="../reference/confint_profile_population.html"><code>confint_profile_population()</code></a>.</p>
 <div class="cell">
 <details class="code-fold"><summary>Show the code</summary><div class="sourceCode cell-code" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">signature</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span></span>
@@ -1374,7 +1388,7 @@ D_j(c)
 <span><span class="op">)</span><span class="op">$</span><span class="va">Y</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span></span>
-<span>  <span class="fu"><a href="../reference/confint_profile_decovart.html">confint_profile_decovart</a></span><span class="op">(</span></span>
+<span>  <span class="fu"><a href="../reference/confint_profile_population.html">confint_profile_population</a></span><span class="op">(</span></span>
 <span>    y <span class="op">=</span> <span class="va">replicates</span>,</span>
 <span>    mean_signature_matrix <span class="op">=</span> <span class="va">signature</span>,</span>
 <span>    Sigma <span class="op">=</span> <span class="va">Sigma</span></span>
@@ -1389,7 +1403,7 @@ D_j(c)
 </div>
 <div class="cell">
 <details class="code-fold"><summary>Show the code</summary><div class="sourceCode cell-code" id="cb6"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/lrt_decovart.html">lrt_decovart</a></span><span class="op">(</span></span>
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/lrt_population.html">lrt_population</a></span><span class="op">(</span></span>
 <span>  y <span class="op">=</span> <span class="va">replicates</span>,</span>
 <span>  mean_signature_matrix <span class="op">=</span> <span class="va">signature</span>,</span>
 <span>  Sigma <span class="op">=</span> <span class="va">Sigma</span>,</span>
@@ -1424,7 +1438,7 @@ D_j(c)
 </blockquote>
 </div>
 </div>
-<p><a href="../reference/chi_bar_square_pvalue.html"><code>chi_bar_square_pvalue()</code></a> evaluates <a href="#eq-chibar" class="quarto-xref">Eq. 21</a>, and <a href="../reference/lrt_decovart.html"><code>lrt_decovart()</code></a> selects it automatically when a tested value reaches 0 or 1.</p>
+<p><a href="../reference/chi_bar_square_pvalue.html"><code>chi_bar_square_pvalue()</code></a> evaluates <a href="#eq-chibar" class="quarto-xref">Eq. 21</a>, and <a href="../reference/lrt_population.html"><code>lrt_population()</code></a> selects it automatically when a tested value reaches 0 or 1.</p>
 <div class="cell">
 <details class="code-fold"><summary>Show the code</summary><div class="sourceCode cell-code" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">11</span><span class="op">)</span></span>
@@ -1435,7 +1449,7 @@ D_j(c)
 <span>  n <span class="op">=</span> <span class="fl">8</span></span>
 <span><span class="op">)</span><span class="op">$</span><span class="va">Y</span></span>
 <span></span>
-<span><span class="fu"><a href="../reference/lrt_decovart.html">lrt_decovart</a></span><span class="op">(</span></span>
+<span><span class="fu"><a href="../reference/lrt_population.html">lrt_population</a></span><span class="op">(</span></span>
 <span>  y <span class="op">=</span> <span class="va">replicates_absent</span>,</span>
 <span>  mean_signature_matrix <span class="op">=</span> <span class="va">signature</span>,</span>
 <span>  Sigma <span class="op">=</span> <span class="va">Sigma</span>,</span>
@@ -1457,7 +1471,7 @@ D_j(c)
 <li>
 <strong>Do not encode the null in ILR coordinates.</strong> <span class="math inline">p_j=0</span> corresponds to an infinite log-ratio, so the chart cannot represent the hypothesis. The restricted fits substitute the constrained value directly.</li>
 <li>
-<strong>Wald is unusable here.</strong> The delta-method covariance is undefined on the face, and the Hauck–Donner effect <span class="citation" data-cites="yeeHauckDonnerEffectWald2022">(<a href="#ref-yeeHauckDonnerEffectWald2022" role="doc-biblioref">Yee 2022</a>)</span> makes its test unreliable as the estimate approaches it; <code><a href="../reference/vcov_ilr_delta.html">vcov_ilr_delta()</a></code> returns <code>NA</code> with a warning rather than a plausible-looking number.</li>
+<strong>Wald is unusable here.</strong> The delta-method covariance is undefined on the face, and the Hauck–Donner effect <span class="citation" data-cites="yeeHauckDonnerEffectWald2022">(<a href="#ref-yeeHauckDonnerEffectWald2022" role="doc-biblioref">Yee 2022</a>)</span> makes its test unreliable as the estimate approaches it; <code><a href="../reference/vcov_ilr_population.html">vcov_ilr_population()</a></code> returns <code>NA</code> with a warning rather than a plausible-looking number.</li>
 </ol>
 </blockquote>
 </div>
@@ -1475,23 +1489,23 @@ D_j(c)
 <p>Two things restore the asymptotics, and both are implemented:</p>
 <ul>
 <li>
-<strong>Pool genuine replicates.</strong> Supply several bulk columns that really do share one composition (technical replicates, or aliquots of one tissue) as the columns of the <code>y</code> matrix of <code><a href="../reference/lrt_decovart.html">lrt_decovart()</a></code> / <code><a href="../reference/confint_profile_decovart.html">confint_profile_decovart()</a></code>. Those functions maximise the <em>summed</em> log-likelihood over the replicates, so the limit is taken in the number of replicates.</li>
+<strong>Pool genuine replicates.</strong> Supply several bulk columns that really do share one composition (technical replicates, or aliquots of one tissue) as the columns of the <code>y</code> matrix of <code><a href="../reference/lrt_population.html">lrt_population()</a></code> / <code><a href="../reference/confint_profile_population.html">confint_profile_population()</a></code>. Those functions maximise the <em>summed</em> log-likelihood over the replicates, so the limit is taken in the number of replicates.</li>
 <li>
 <strong>Simulate instead of appealing to a limit</strong> (<a href="#sec-bootstrap" class="quarto-xref">Sec. 4.5</a>).</li>
 </ul>
-<p>Reference uncertainty is a third, separate gap: <span class="math inline">\boldsymbol{\mu}</span> and <span class="math inline">\boldsymbol{\Sigma}_j</span> are plug-in estimates from purified populations, and none of the intervals above propagate their sampling variability. <a href="../reference/reference_bootstrap_decovart.html"><code>reference_bootstrap_decovart()</code></a> resamples those profiles (<a href="#sec-reference-bootstrap" class="quarto-xref">Sec. 4.6</a>); see <span class="citation" data-cites="vellameUncertaintyQuantificationReferencebased2023">Vellame et al. (<a href="#ref-vellameUncertaintyQuantificationReferencebased2023" role="doc-biblioref">2023</a>)</span> for the analogous accuracy metric in methylation deconvolution.</p>
+<p>Reference uncertainty is a third, separate gap: <span class="math inline">\boldsymbol{\mu}</span> and <span class="math inline">\boldsymbol{\Sigma}_j</span> are plug-in estimates from purified populations, and none of the intervals above propagate their sampling variability. <a href="../reference/reference_bootstrap_population.html"><code>reference_bootstrap_population()</code></a> resamples those profiles (<a href="#sec-reference-bootstrap" class="quarto-xref">Sec. 4.6</a>); see <span class="citation" data-cites="vellameUncertaintyQuantificationReferencebased2023">Vellame et al. (<a href="#ref-vellameUncertaintyQuantificationReferencebased2023" role="doc-biblioref">2023</a>)</span> for the analogous accuracy metric in methylation deconvolution.</p>
 </blockquote>
 </div>
 </div>
 </section><section class="level2"><h3 id="sec-bootstrap">Parametric bootstrap calibration<a class="anchor" aria-label="anchor" href="#sec-bootstrap"></a>
 </h3>
-<p>The conditional law of the bulk profile is fully specified, so the asymptotic mixture can be replaced by simulation. <a href="../reference/bootstrap_decovart.html"><code>bootstrap_decovart()</code></a> draws <span class="math inline">\boldsymbol{Y}^{(b)}\sim\mathcal{N}_G(\boldsymbol{\mu}\boldsymbol{p},
+<p>The conditional law of the bulk profile is fully specified, so the asymptotic mixture can be replaced by simulation. <a href="../reference/bootstrap_population.html"><code>bootstrap_population()</code></a> draws <span class="math inline">\boldsymbol{Y}^{(b)}\sim\mathcal{N}_G(\boldsymbol{\mu}\boldsymbol{p},
 \boldsymbol{\Sigma}(\boldsymbol{p}))</span>, refits, and — when <code>null_value</code> is supplied — regenerates under the <strong>restricted</strong> MLE so the likelihood-ratio statistic is recalibrated without invoking the <span class="math inline">50{:}50</span> weights <span class="citation" data-cites="rochModernDiscreteProbability2024">(<a href="#ref-rochModernDiscreteProbability2024" role="doc-biblioref">Roch 2024</a> reviews the concentration tools behind such Monte Carlo guarantees)</span>.</p>
 <p>The atom at zero is directly observable: under a true boundary null, about half of the replicates should return <span class="math inline">\mathcal{D}=0</span>, because the unrestricted MLE itself falls on the face.</p>
 <div class="cell">
 <details class="code-fold"><summary>Show the code</summary><div class="sourceCode cell-code" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">5</span><span class="op">)</span></span>
-<span><span class="va">calibration</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/bootstrap_decovart.html">bootstrap_decovart</a></span><span class="op">(</span></span>
+<span><span class="va">calibration</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/bootstrap_population.html">bootstrap_population</a></span><span class="op">(</span></span>
 <span>  y <span class="op">=</span> <span class="va">replicates_absent</span>,</span>
 <span>  mean_signature_matrix <span class="op">=</span> <span class="va">signature</span>,</span>
 <span>  Sigma <span class="op">=</span> <span class="va">Sigma</span>,</span>
@@ -1516,7 +1530,7 @@ D_j(c)
 <p>The observed share of zero statistics is the empirical counterpart of the <span class="math inline">\tfrac{1}{2}\chi^{2}_{0}</span> atom in <a href="#eq-chibar" class="quarto-xref">Eq. 21</a>. A restricted bootstrap is still only <em>approximate</em> for a composite null, because the nuisance proportions are held at their restricted estimates rather than profiled over; it is exact only when <span class="math inline">\boldsymbol{p}_0</span> is fully specified.</p>
 </section><section class="level2"><h3 id="sec-reference-bootstrap">Reference-sample bootstrap<a class="anchor" aria-label="anchor" href="#sec-reference-bootstrap"></a>
 </h3>
-<p><a href="../reference/bootstrap_decovart.html"><code>bootstrap_decovart()</code></a> treats <span class="math inline">\boldsymbol{\mu}</span> and <span class="math inline">\boldsymbol{\Sigma}_j</span> as known. They are not: both are estimated from purified profiles. <a href="../reference/reference_bootstrap_decovart.html"><code>reference_bootstrap_decovart()</code></a> resamples the <strong>experimental units of that labelled reference</strong>, rebuilds the plug-in moments, and refits, so reference uncertainty appears in the percentile intervals <span class="citation" data-cites="efronBootstrapMethodsAnother1979">(<a href="#ref-efronBootstrapMethodsAnother1979" role="doc-biblioref">Efron 1979</a>)</span>. Cell-type names stay attached throughout. The two <code>method</code> options are:</p>
+<p><a href="../reference/bootstrap_population.html"><code>bootstrap_population()</code></a> treats <span class="math inline">\boldsymbol{\mu}</span> and <span class="math inline">\boldsymbol{\Sigma}_j</span> as known. They are not: both are estimated from purified profiles. <a href="../reference/reference_bootstrap_population.html"><code>reference_bootstrap_population()</code></a> resamples the <strong>experimental units of that labelled reference</strong>, rebuilds the plug-in moments, and refits, so reference uncertainty appears in the percentile intervals <span class="citation" data-cites="efronBootstrapMethodsAnother1979">(<a href="#ref-efronBootstrapMethodsAnother1979" role="doc-biblioref">Efron 1979</a>)</span>. Cell-type names stay attached throughout. The two <code>method</code> options are:</p>
 <ul>
 <li>
 <strong><code>donors</code></strong> (default). Cluster bootstrap of donors <em>within each cell type</em>. A donor drawn twice contributes its purified columns twice. This is the favoured option when donor labels exist: it captures biological variation in the reference population rather than treating cells from one individual as independent.</li>
@@ -1524,7 +1538,7 @@ D_j(c)
 <strong><code>cells</code></strong>. Column resampling within each cell type, for when donor labels are unavailable.<a class="footnote-ref" role="doc-noteref" tabindex="0" data-bs-toggle="popover" data-bs-content="&lt;p&gt;An earlier version also offered &lt;code&gt;method = &quot;dirichlet&quot;&lt;/code&gt;, which drew compositions from a Dirichlet law, simulated bulks at the plug-in moments and refitted. It measured performance across random mixtures, not uncertainty for one observed bulk, and was removed; the effect of compositional imbalance on the width of the intervals is studied in the simulation scenarios instead.&lt;/p&gt;"><sup>1</sup></a>
 </li>
 </ul>
-<p>Both options draw <strong>with</strong> replacement, which makes them bootstraps. A permutation (Monte Carlo randomisation) test draws <strong>without</strong> replacement: it shuffles labels to build the distribution of a statistic under a null of exchangeability, and serves hypothesis testing rather than interval estimation. Shuffling cell-type labels is vacuous here, because the likelihood is equivariant under relabelling (<code><a href="../reference/equivariance_check_decovart.html">equivariance_check_decovart()</a></code> below).</p>
+<p>Both options draw <strong>with</strong> replacement, which makes them bootstraps. A permutation (Monte Carlo randomisation) test draws <strong>without</strong> replacement: it shuffles labels to build the distribution of a statistic under a null of exchangeability, and serves hypothesis testing rather than interval estimation. Shuffling cell-type labels is vacuous here, because the likelihood is equivariant under relabelling (<code><a href="../reference/equivariance_check_population.html">equivariance_check_population()</a></code> below).</p>
 <p>By default the observed bulk is held fixed (reference uncertainty for a given mixture). Setting <code>regenerate_bulk = TRUE</code> follows the fuller pipeline <span class="math inline">\text{reference units}\to S^{(b)}\to Y^{(b)}\to\hat{\boldsymbol{p}}^{(b)}</span>.</p>
 <p>A related design point for <strong>simulation studies</strong>, not implemented as an argument here, is to split reference-building cells from pseudobulk-generating cells, ideally at the donor level. Using the same cells, or cells from the same individual, in both the signature and the artificial bulk makes a benchmark unrealistically easy <span class="citation" data-cites="sturmComprehensiveEvaluationTranscriptomebased2019 avilacobosBenchmarkingCellType2020 zhaoEvaluatingReferencemixtureMatching2026">(<a href="#ref-sturmComprehensiveEvaluationTranscriptomebased2019" role="doc-biblioref">Sturm et al. 2019</a>; <a href="#ref-avilacobosBenchmarkingCellType2020" role="doc-biblioref">Avila Cobos et al. 2020</a>; <a href="#ref-zhaoEvaluatingReferencemixtureMatching2026" role="doc-biblioref">Zhao et al. 2026</a>)</span>. <span class="citation" data-cites="nguyenFourteenYearsCellular2024">Nguyen et al. (<a href="#ref-nguyenFourteenYearsCellular2024" role="doc-biblioref">2024</a>)</span> review 53 bulk methods and stress incomplete references and missing cell types; <span class="citation" data-cites="avilacobosBenchmarkingCellType2020">Avila Cobos et al. (<a href="#ref-avilacobosBenchmarkingCellType2020" role="doc-biblioref">2020</a>)</span> show that omitted types and the expression scale dominate error on pseudobulk mixtures. The simulation generator used to evaluate <code>imply</code> is a useful reference-based template: cell-type parameters are drawn from a multivariate Gaussian, purified-like expression is realised from a Gamma (negative-binomial-like) law fitted to RNA-seq counts, and bulk mixtures are then formed from those profiles with Dirichlet compositions <span class="citation" data-cites="mengImplyImprovingCelltype2024">(<a href="#ref-mengImplyImprovingCelltype2024" role="doc-biblioref">Meng et al. 2024</a>)</span>. That is distinct from DeCovarT’s Gaussian convolution of the <em>bulk</em>; it is a design for how to build a labelled <span class="math inline">S</span> and a synthetic <span class="math inline">Y</span> with known <span class="math inline">p</span>.</p>
 <div class="cell">
@@ -1544,7 +1558,7 @@ D_j(c)
 <span><span class="va">donor_ids</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">lapply</a></span><span class="op">(</span><span class="va">refs</span>, <span class="kw">function</span><span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="st">"d"</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">3</span><span class="op">)</span>, length.out <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">ncol</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="op">}</span><span class="op">)</span></span>
-<span><span class="va">ref_boot</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/reference_bootstrap_decovart.html">reference_bootstrap_decovart</a></span><span class="op">(</span></span>
+<span><span class="va">ref_boot</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/reference_bootstrap_population.html">reference_bootstrap_population</a></span><span class="op">(</span></span>
 <span>  y <span class="op">=</span> <span class="va">replicates</span>,</span>
 <span>  reference_profiles <span class="op">=</span> <span class="va">refs</span>,</span>
 <span>  donor_ids <span class="op">=</span> <span class="va">donor_ids</span>,</span>
@@ -1559,10 +1573,10 @@ D_j(c)
 <span><span class="co">#&gt; ct3 0.1866613 0.2235220</span></span></code></pre></div>
 </details>
 </div>
-<p><a href="../reference/equivariance_check_decovart.html"><code>equivariance_check_decovart()</code></a> is a software check of label equivariance: permute the signature columns, refit, and confirm that <span class="math inline">\hat{\boldsymbol{p}}</span> merely relabels. It is not the distribution used for confidence intervals.</p>
+<p><a href="../reference/equivariance_check_population.html"><code>equivariance_check_population()</code></a> is a software check of label equivariance: permute the signature columns, refit, and confirm that <span class="math inline">\hat{\boldsymbol{p}}</span> merely relabels. It is not the distribution used for confidence intervals.</p>
 <div class="cell">
 <details class="code-fold"><summary>Show the code</summary><div class="sourceCode cell-code" id="cb10"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">eq_check</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/equivariance_check_decovart.html">equivariance_check_decovart</a></span><span class="op">(</span></span>
+<code class="sourceCode R"><span><span class="va">eq_check</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/equivariance_check_population.html">equivariance_check_population</a></span><span class="op">(</span></span>
 <span>  y <span class="op">=</span> <span class="va">replicates</span><span class="op">[</span>, <span class="fl">1</span><span class="op">]</span>,</span>
 <span>  mean_signature_matrix <span class="op">=</span> <span class="va">signature</span>,</span>
 <span>  Sigma <span class="op">=</span> <span class="va">Sigma</span>,</span>
@@ -1583,7 +1597,7 @@ D_j(c)
 <div style="page-break-after: always;"></div>
 </section></section><section class="section level2"><h2 id="sec-diagnostics">Convergence and boundary diagnostics<a class="anchor" aria-label="anchor" href="#sec-diagnostics"></a>
 </h2>
-<p>Because <a href="#nte-nonconcave" class="quarto-xref">Note 1</a> rules out global guarantees, a single optimiser return code carries less information than it appears to. <a href="../reference/fit_decovart.html"><code>fit_decovart()</code></a> therefore records three logically distinct claims, and refuses to conflate them:</p>
+<p>Because <a href="#nte-nonconcave" class="quarto-xref">Note 1</a> rules out global guarantees, a single optimiser return code carries less information than it appears to. <a href="../reference/fit_population.html"><code>fit_population()</code></a> therefore records three logically distinct claims, and refuses to conflate them:</p>
 <div id="tbl-diagnostics" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-diagnostics-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table 2: What each DeCovarT convergence field does and does not certify.
@@ -1632,7 +1646,7 @@ Table 2: What each DeCovarT convergence field does and does not certify.
 <p><a href="../reference/boundary_diagnostics.html"><code>boundary_diagnostics()</code></a> computes the first three per sample; they are stored in <code>fit$diagnostics</code>.</p>
 <div class="cell">
 <details class="code-fold"><summary>Show the code</summary><div class="sourceCode cell-code" id="cb11"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/fit_decovart.html">fit_decovart</a></span><span class="op">(</span></span>
+<code class="sourceCode R"><span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/fit_population.html">fit_population</a></span><span class="op">(</span></span>
 <span>  signature_matrix <span class="op">=</span> <span class="va">signature</span>,</span>
 <span>  bulk_expression <span class="op">=</span> <span class="va">replicates</span><span class="op">[</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">3</span><span class="op">]</span>,</span>
 <span>  Sigma <span class="op">=</span> <span class="va">Sigma</span>,</span>
@@ -1640,13 +1654,13 @@ Table 2: What each DeCovarT convergence field does and does not certify.
 <span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/do.call.html" class="external-link">do.call</a></span><span class="op">(</span><span class="va">rbind</span>, <span class="va">fit</span><span class="op">$</span><span class="va">diagnostics</span><span class="op">)</span></span>
 <span><span class="co">#&gt;          boundary_distance near_boundary   score_norm min_eigenvalue</span></span>
-<span><span class="co">#&gt; sample_1         0.1667117         FALSE 6.028243e-06      -170.4695</span></span>
-<span><span class="co">#&gt; sample_2         0.2410455         FALSE 6.294137e-05      -154.9372</span></span>
-<span><span class="co">#&gt; sample_3         0.2110584         FALSE 1.500411e-04      -162.5574</span></span>
+<span><span class="co">#&gt; sample_1         0.1667118         FALSE 1.707407e-05      -170.4695</span></span>
+<span><span class="co">#&gt; sample_2         0.2410456         FALSE 1.790977e-07      -154.9371</span></span>
+<span><span class="co">#&gt; sample_3         0.2110571         FALSE 3.436766e-07      -162.5577</span></span>
 <span><span class="co">#&gt;          max_eigenvalue local_maximum</span></span>
-<span><span class="co">#&gt; sample_1      -15.95316          TRUE</span></span>
-<span><span class="co">#&gt; sample_2      -29.56308          TRUE</span></span>
-<span><span class="co">#&gt; sample_3      -23.72404         FALSE</span></span></code></pre></div>
+<span><span class="co">#&gt; sample_1      -15.95319          TRUE</span></span>
+<span><span class="co">#&gt; sample_2      -29.56312          TRUE</span></span>
+<span><span class="co">#&gt; sample_3      -23.72365          TRUE</span></span></code></pre></div>
 </details>
 </div>
 <p>Every sample above converged and every curvature is negative, yet <code>local_maximum</code> is not uniformly <code>TRUE</code>: one iterate stopped with an ILR score norm just above the default <code>score_tol = 1e-4</code>. That is the distinction of <a href="#tbl-diagnostics" class="quarto-xref">Table 2</a> doing its job rather than a failure — <code>score_tol</code> bounds the <em>score</em>, whereas the solver’s <code>epsilon</code> bounds the <em>objective</em>, so the two should be tightened together.</p>
@@ -1662,11 +1676,11 @@ Table 2: What each DeCovarT convergence field does and does not certify.
 </blockquote>
 </div>
 </div>
-<p>Multimodality is the one property that restarts address directly. <a href="../reference/multistart_decovart.html"><code>multistart_decovart()</code></a> refits from independent Dirichlet<span class="math inline">(1,\ldots,1)</span> starts and reports the spread of attained optima; <code>fit_decovart(n_starts = )</code> wires it into the S3 workflow and keeps the best mode.</p>
+<p>Multimodality is the one property that restarts address directly. <a href="../reference/multistart_population.html"><code>multistart_population()</code></a> refits from independent Dirichlet<span class="math inline">(1,\ldots,1)</span> starts and reports the spread of attained optima; <code>fit_population(n_starts = )</code> wires it into the S3 workflow and keeps the best mode.</p>
 <div class="cell">
 <details class="code-fold"><summary>Show the code</summary><div class="sourceCode cell-code" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">3</span><span class="op">)</span></span>
-<span><span class="va">restarts</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/multistart_decovart.html">multistart_decovart</a></span><span class="op">(</span></span>
+<span><span class="va">restarts</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/multistart_population.html">multistart_population</a></span><span class="op">(</span></span>
 <span>  y <span class="op">=</span> <span class="va">replicates</span><span class="op">[</span>, <span class="fl">1</span><span class="op">]</span>,</span>
 <span>  mean_signature_matrix <span class="op">=</span> <span class="va">signature</span>,</span>
 <span>  Sigma <span class="op">=</span> <span class="va">Sigma</span>,</span>
@@ -1683,7 +1697,7 @@ Table 2: What each DeCovarT convergence field does and does not certify.
 </div>
 <p>A small range is reassuring but not a proof: a converged code, a tiny relative-distance-to-minimum and a negative-definite local Hessian together support a <strong>local</strong> maximum, and none of them rules out a second, equally good or better mode elsewhere on the simplex.</p>
 <div style="page-break-after: always;"></div>
-</section><section class="section level2"><h2 id="sec-glm">A generalised linear model view of DeCovarT<a class="anchor" aria-label="anchor" href="#sec-glm"></a>
+</section><section class="section level2"><h2 id="sec-glm">DeCovarT and generalised linear models: what carries over<a class="anchor" aria-label="anchor" href="#sec-glm"></a>
 </h2>
 <section class="level2"><h3 id="sec-transform-vs-link">Transforming the response versus modelling its mean<a class="anchor" aria-label="anchor" href="#sec-transform-vs-link"></a>
 </h3>
@@ -1716,14 +1730,30 @@ Table 2: What each DeCovarT convergence field does and does not certify.
 <p>The aim, data that look Gaussian with a constant variance, is the transformation route. A variance function derived from the measurement model reaches the same weighting, keeps the mean on its scale, and comes with inference.</p>
 </section><section class="level2"><h3 id="sec-decovart-glm">DeCovarT as a multivariate quasi-likelihood model<a class="anchor" aria-label="anchor" href="#sec-decovart-glm"></a>
 </h3>
-<p>Write the single-cell-tailored DeCovarT (<a href="02-1-single-cell-generative-optimisation.html#sec-strategies">single-cell generative vignette</a>) in GLM terms, for one bulk sample with mean scale <span class="math inline">c=a n</span>, covariance scale <span class="math inline">\phi=a^{2}n</span> and raw per-cell means <span class="math inline">\tilde{\boldsymbol{\mu}}</span>:</p>
+<div id="nte-not-a-glm">
+<div class="decovart-callout callout-note">
+<blockquote>
+<p><strong>Note 7: Not a generalised linear model</strong></p>
+<p>A generalised linear model draws the response from an exponential dispersion family and links its mean to a linear predictor <span class="citation" data-cites="agrestiFoundationsLinearGeneralized2015">(<a href="#ref-agrestiFoundationsLinearGeneralized2015" role="doc-biblioref">Agresti 2015, ch. 4</a>)</span>. The Gaussian DeCovarT fit is not one, for either law.</p>
+<ul>
+<li>
+<strong>Not an exponential dispersion model.</strong> At fixed dispersion such a model has a log-density linear in the response <span class="citation" data-cites="jorgensenExponentialDispersionModels1987">(<a href="#ref-jorgensenExponentialDispersionModels1987" role="doc-biblioref">Jørgensen 1987a</a>, Eq. 1.1, p. 127)</span>. In DeCovarT the coefficient <span class="math inline">-\tfrac12\boldsymbol V(\boldsymbol p)^{-1}</span> of <span class="math inline">\boldsymbol y\boldsymbol y^{\top}</span> moves with <span class="math inline">\boldsymbol p</span> (<!-- chk: V55g -->ledger V55g).</li>
+<li>
+<strong>A curved Gaussian family.</strong> Both natural parameters, <span class="math inline">\boldsymbol V^{-1}\boldsymbol m</span> and <span class="math inline">-\tfrac12\boldsymbol V^{-1}</span>, are functions of <span class="math inline">\boldsymbol p</span>, so the model is, generically, a curved subfamily of the multivariate normal exponential family <span class="citation" data-cites="efronDefiningCurvatureStatistical1975">(<a href="#ref-efronDefiningCurvatureStatistical1975" role="doc-biblioref">Efron 1975</a>)</span>, in any chart (<a href="02-3-population-single-cell-bridge.html#sec-bridge-curved">2.3</a>).</li>
+<li>
+<strong>What is correct.</strong> The mean has an inverse link on the parameter, and the moment-based quasi-score below is a multivariate quasi-likelihood with a matrix-valued variance function. “Quasi-likelihood” describes that estimating equation, not the Gaussian maximum-likelihood fit, which also uses the determinant and the covariance derivative.</li>
+</ul>
+</blockquote>
+</div>
+</div>
+<p>Write the single-cell-tailored DeCovarT (<a href="02-1-single-cell-generative-optimisation.html#sec-strategies">single-cell generative vignette</a>) with the parts of a GLM (mean, link, variance function), for one bulk sample with mean scale <span class="math inline">c=a n</span>, covariance scale <span class="math inline">\phi=a^{2}n</span> and raw per-cell means <span class="math inline">\tilde{\boldsymbol{\mu}}</span>:</p>
 <p><span id="eq-decovart-glm"><span class="math display">
 \mathbb{E}(\boldsymbol{y}\mid\boldsymbol{\rho})=\boldsymbol{\mu}_{y}(\boldsymbol{\rho})=c\,\tilde{\boldsymbol{\mu}}\,\boldsymbol{\psi}(\boldsymbol{\rho}),
 \qquad
 \operatorname{Cov}(\boldsymbol{y}\mid\boldsymbol{\rho})=\boldsymbol{\Sigma}_{y}(\boldsymbol{\rho})
 =\phi\,\boldsymbol{S}_W(\boldsymbol{p})+c^{2}\boldsymbol{S}_B(\boldsymbol{p})+\omega\operatorname{diag}\{\boldsymbol{\mu}_{y}(\boldsymbol{\rho})\}.
 \tag{22}</span></span></p>
-<p>The mean is the systematic component: identity on the mixing scale, inverse link <span class="math inline">\boldsymbol{\psi}</span> on the composition. The covariance is the variance function, and each term comes from a model rather than from a transformation: independent cells (linear weight), shared population fluctuations (quadratic weight, needs replicates), and the Poisson measurement of the bulk with a dispersion <span class="math inline">\omega</span> (variance equal to the mean when <span class="math inline">\omega=1</span>). Without <span class="math inline">\boldsymbol{S}_B</span> and given <span class="math inline">\boldsymbol{p}</span>, the mean fixes <span class="math inline">c</span>, so the Poisson term adds no parameter; a free <span class="math inline">\omega</span> is identified from one bulk sample if and only if the denoised <span class="math inline">\boldsymbol{S}_W(\boldsymbol{p})</span> is not a multiple of <span class="math inline">\operatorname{diag}(\tilde{\boldsymbol{\mu}}\boldsymbol{p})</span>. <!-- chk: V16a, V16b --> The final model of <a href="#sec-final-choice" class="quarto-xref">Sec. 6.4</a> keeps only the first term, <span class="math inline">\boldsymbol{\Sigma}_{y}(\boldsymbol{\rho})=\phi\boldsymbol{S}_W(\boldsymbol{\psi}(\boldsymbol{\rho}))</span>: a known variance function times a dispersion, as in a quasi-likelihood GLM. With a raw <span class="math inline">\boldsymbol{S}_W</span> this term contains the bulk Poisson diagonal exactly when <span class="math inline">a=\phi/c=1</span>. <!-- chk: V13b --></p>
+<p>The mean is the systematic component: identity on the mixing scale, inverse link <span class="math inline">\boldsymbol{\psi}</span> on the composition. The covariance is the variance function, and each term comes from a model rather than from a transformation: independent cells (linear weight), shared population fluctuations (quadratic weight, needs replicates), and the Poisson measurement of the bulk with a dispersion <span class="math inline">\omega</span> (variance equal to the mean when <span class="math inline">\omega=1</span>). Without <span class="math inline">\boldsymbol{S}_B</span> and given <span class="math inline">\boldsymbol{p}</span>, the mean fixes <span class="math inline">c</span>, so the Poisson term adds no parameter; a free <span class="math inline">\omega</span> is identified from one bulk sample if and only if the denoised <span class="math inline">\boldsymbol{S}_W(\boldsymbol{p})</span> is not a multiple of <span class="math inline">\operatorname{diag}(\tilde{\boldsymbol{\mu}}\boldsymbol{p})</span>. <!-- chk: V16a, V16b --> The final model of <a href="#sec-final-choice" class="quarto-xref">Sec. 6.4</a> keeps only the first term, <span class="math inline">\boldsymbol{\Sigma}_{y}(\boldsymbol{\rho})=\phi\boldsymbol{S}_W(\boldsymbol{\psi}(\boldsymbol{\rho}))</span>: a known matrix-valued variance function times a dispersion. The form resembles a quasi-likelihood GLM, but the variance function is a <span class="math inline">G\times G</span> matrix driven by the same <span class="math inline">\boldsymbol p</span> as the mean, not a scalar function of each mean (<a href="#nte-not-a-glm" class="quarto-xref">Note 7</a>). With a raw <span class="math inline">\boldsymbol{S}_W</span> this term contains the bulk Poisson diagonal exactly when <span class="math inline">a=\phi/c=1</span>. <!-- chk: V13b --></p>
 <p>Two estimators share <a href="#eq-decovart-glm" class="quarto-xref">Eq. 22</a>.</p>
 <ul>
 <li>
@@ -1731,7 +1761,7 @@ Table 2: What each DeCovarT convergence field does and does not certify.
 <li>
 <strong>Quasi-score</strong>, <span class="math inline">\mathbf{J}_{\boldsymbol{\mu}_y}^{\top}\boldsymbol{\Sigma}_{y}^{-1}\{\boldsymbol{y}-\boldsymbol{\mu}_{y}(\boldsymbol{\rho})\}=\boldsymbol{0}</span> with <span class="math inline">\mathbf{J}_{\boldsymbol{\mu}_y}=\partial\boldsymbol{\mu}_{y}/\partial\boldsymbol{\rho}^{\top}=c\tilde{\boldsymbol{\mu}}\mathbf{J}_{\boldsymbol{\psi}}</span>. It needs only the first two moments, its information is <span class="math inline">\mathbf{J}_{\boldsymbol{\mu}_y}^{\top}\boldsymbol{\Sigma}_{y}^{-1}\mathbf{J}_{\boldsymbol{\mu}_y}</span> (the mean part of the Fisher information), and the sandwich of <a href="#sec-sandwich" class="quarto-xref">Sec. 3.9</a> keeps it valid when <span class="math inline">\boldsymbol{\Sigma}_{y}</span> is misspecified. With <span class="math inline">\boldsymbol{\Sigma}_{y}=\phi\boldsymbol{S}_W</span>, the dispersion cancels from the quasi-score and is estimated after the fit from the Pearson statistic, <span class="math inline">\hat\phi=\lVert\boldsymbol{L}^{-1}(\boldsymbol{y}-\hat{\boldsymbol{\mu}}_{y})\rVert^{2}/(G-J)</span>, with <span class="math inline">\boldsymbol{L}</span> the Cholesky factor of <span class="math inline">\boldsymbol{S}_W(\hat{\boldsymbol{p}})</span> and <span class="math inline">J</span> free mean parameters (<span class="math inline">J-1</span> ILR coordinates and <span class="math inline">c</span>).</li>
 </ul>
-<p><strong>Across samples.</strong> With several bulk samples and covariates <span class="math inline">\boldsymbol{f}_i</span>, <code>MEAD</code> models the composition itself as a GLM, <span class="math inline">\mathbb{E}(\boldsymbol{p}_{\cdot i})=h(\boldsymbol{b}_0+\boldsymbol{A}_0^{\top}\boldsymbol{f}_i)</span> with <span class="math inline">h</span> the identity or the softmax, fitted by the estimating equation <span class="math inline">\frac1N\sum_i\{\hat{\boldsymbol{p}}_{1:(J-1),i}-h(\boldsymbol{b}+\boldsymbol{A}^{\top}\boldsymbol{f}_i)_{1:(J-1)}\}\tilde{\boldsymbol{f}}_i^{\top}=\boldsymbol{0}</span> with <span class="math inline">\tilde{\boldsymbol{f}}_i=(1,\boldsymbol{f}_i)</span> and a sandwich variance <span class="citation" data-cites="xieStatisticalInferenceCell2026">(<a href="#ref-xieStatisticalInferenceCell2026" role="doc-biblioref">Xie et al. 2026</a>)</span>. Plugging in estimated proportions is valid when <span class="math inline">N=o(G)</span>; when the number of samples approaches the number of genes, estimation errors accumulate, and the reported coverage of group differences falls from 0.93 with 86 samples to 0.81 with 1000. The transformation trap reappears at this level: regressing the ILR coordinates <span class="math inline">\hat{\boldsymbol{\rho}}_i</span> linearly on <span class="math inline">\boldsymbol{f}_i</span> targets <span class="math inline">\mathbb{E}(\operatorname{ilr}\boldsymbol{p})</span>, not <span class="math inline">\operatorname{ilr}\mathbb{E}(\boldsymbol{p})</span>.</p>
+<p><strong>Across samples.</strong> With several bulk samples, <code>MEAD</code> models the composition itself as a regression on covariates; its relation to the two-arm design of the gastruloid application, and what a two-level logistic-normal model adds, are in the <a href="02-2-single-cell-inference.html#sec-sc-groups-mead">single-cell inference vignette</a>. Regressing the ILR coordinates <span class="math inline">\hat{\boldsymbol{\rho}}_i</span> linearly on covariates targets <span class="math inline">\mathbb{E}(\operatorname{ilr}\boldsymbol{p})</span>, not <span class="math inline">\operatorname{ilr}\mathbb{E}(\boldsymbol{p})</span> (<a href="02-2-single-cell-inference.html#sec-sc-groups-estimands">two estimands</a>).</p>
 </section><section class="level2"><h3 id="sec-final-choice">The final choice for real data<a class="anchor" aria-label="anchor" href="#sec-final-choice"></a>
 </h3>
 <p>The constraints of the intended application are: one single-cell reference specimen per time (<span class="math inline">R=1</span>), counted with UMIs; three bulk replicates per time × condition, with no covariates and no paired cohort; raw counts on both sides. The model below is the one fitted to the Suppinger gastruloid bulks in the <a href="https://github.com/bastienchassagnol/DeCovarT_reproducibility/blob/main/docs/04-deconvolution-pipeline.qmd" class="external-link">reproducibility book, deconvolution pipeline</a>. It is <a href="#eq-decovart-glm" class="quarto-xref">Eq. 22</a> reduced to what one reference specimen and one bulk sample identify: the linear layer of Strategy 2 (<a href="02-1-single-cell-generative-optimisation.html#eq-av-scale-law">single-cell law</a>) with a regularised within-type covariance,</p>
@@ -1776,7 +1806,7 @@ c_i\tilde{\boldsymbol{\mu}}\boldsymbol{p}_{\cdot i},\;
 <li>A gene-wise platform ratio. With UMIs it cancels within the reference platform; between platforms it is not identified from one sample (<a href="05-1-review-distribution-aware.html#sec-mead"><code>MEAD</code></a>). In the gastruloid runs it helped on the small gene panels and hurt on the Welch panel at 96 h, so platform differences are handled by gene selection, keeping genes detected consistently in both assays, not by estimation.</li>
 </ul>
 </li>
-<li><p><strong>Inference.</strong> Report the ILR back-transformation of <a href="#sec-wald-routes" class="quarto-xref">Sec. 3.5</a>, or the profile interval, with <span class="math inline">c_i</span> and <span class="math inline">\phi_i</span> profiled out (<a href="#sec-nuisance" class="quarto-xref">Sec. 3.6</a>); the limit that justifies them for one bulk sample is the small-dispersion limit in the number of cells (<a href="#sec-regularity" class="quarto-xref">Sec. 3.1</a>). Switch to Firth’s penalty when a proportion approaches zero, and to the boundary likelihood-ratio test when absence is the question (<a href="#sec-boundary" class="quarto-xref">Sec. 4.3</a>). With one reference specimen, the reference uncertainty comes from <code>reference_bootstrap_decovart(method = "cells")</code>.</p></li>
+<li><p><strong>Inference.</strong> Report the ILR back-transformation of <a href="#sec-wald-routes" class="quarto-xref">Sec. 3.5</a>, or the profile interval, with <span class="math inline">c_i</span> and <span class="math inline">\phi_i</span> profiled out (<a href="#sec-nuisance" class="quarto-xref">Sec. 3.6</a>); the limit that justifies them for one bulk sample is the small-dispersion limit in the number of cells (<a href="#sec-regularity" class="quarto-xref">Sec. 3.1</a>). Switch to Firth’s penalty when a proportion approaches zero, and to the boundary likelihood-ratio test when absence is the question (<a href="#sec-boundary" class="quarto-xref">Sec. 4.3</a>). With one reference specimen, the reference uncertainty comes from <code>reference_bootstrap_population(method = "cells")</code>.</p></li>
 </ol>
 <div style="page-break-after: always;"></div>
 </section></section><section class="section level2"><h2 id="sec-recap">Recap: which interval or test to report<a class="anchor" aria-label="anchor" href="#sec-recap"></a>
@@ -1784,7 +1814,7 @@ c_i\tilde{\boldsymbol{\mu}}\boldsymbol{p}_{\cdot i},\;
 <p>The procedures below all target the same composition <span class="math inline">\boldsymbol{p}\in\Delta^{J-1}</span>, but they rest on different approximations. <a href="#tbl-inference-recap" class="quarto-xref">Table 3</a> is the practical counterpart of the Wald warning in the population generative vignette: use the cheapest method that the geometry of the estimate actually supports.</p>
 <div id="tbl-inference-recap" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-inference-recap-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table 3: Inferential procedures for DeCovarT proportions. <code><a href="../reference/fit_decovart.html">confint.decovart_fit()</a></code> remains the delta method. <code><a href="../reference/confint_decovart.html">confint_decovart()</a></code> and <code><a href="../reference/confint_single_cell.html">confint_single_cell()</a></code> default to the ILR back-transformation. Rows marked “not implemented” are specified in this vignette.
+Table 3: Inferential procedures for DeCovarT proportions. <code><a href="../reference/fit_population.html">confint.decovart_fit()</a></code> remains the delta method. <code><a href="../reference/confint_population.html">confint_population()</a></code> and <code><a href="../reference/confint_single_cell.html">confint_single_cell()</a></code> default to the ILR back-transformation. Rows marked “not implemented” are specified in this vignette.
 </figcaption><div aria-describedby="tbl-inference-recap-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="table caption-top" style="width:100%;">
 <colgroup>
@@ -1814,7 +1844,7 @@ Table 3: Inferential procedures for DeCovarT proportions. <code><a href="../ref
 <td style="text-align: left;">unusable (<code>NA</code>)</td>
 <td style="text-align: left;">one bulk column is a plug-in approximation (<a href="#nte-replication" class="quarto-xref">Note 5</a>)</td>
 <td style="text-align: left;">
-<code><a href="https://rdrr.io/r/stats/confint.html" class="external-link">confint()</a></code> / <code><a href="../reference/vcov_ilr_delta.html">vcov_ilr_delta()</a></code>
+<code><a href="https://rdrr.io/r/stats/confint.html" class="external-link">confint()</a></code> / <code><a href="../reference/vcov_ilr_population.html">vcov_ilr_population()</a></code>
 </td>
 </tr>
 <tr class="even">
@@ -1824,7 +1854,7 @@ Table 3: Inferential procedures for DeCovarT proportions. <code><a href="../ref
 <td style="text-align: left;">undefined on a face</td>
 <td style="text-align: left;">as Wald</td>
 <td style="text-align: left;">
-<code><a href="../reference/confint_decovart.html">confint_decovart()</a></code> (default), <code><a href="../reference/confint_single_cell.html">confint_single_cell()</a></code>
+<code><a href="../reference/confint_population.html">confint_population()</a></code> (default), <code><a href="../reference/confint_single_cell.html">confint_single_cell()</a></code>
 </td>
 </tr>
 <tr class="odd">
@@ -1843,7 +1873,7 @@ Table 3: Inferential procedures for DeCovarT proportions. <code><a href="../ref
 <td style="text-align: left;">defined</td>
 <td style="text-align: left;">exact bias removal only for canonical exponential families; simulation check needed here</td>
 <td style="text-align: left;">
-<code><a href="../reference/fit_firth_decovart.html">fit_firth_decovart()</a></code>, <code><a href="../reference/fit_firth_single_cell.html">fit_firth_single_cell()</a></code>
+<code><a href="../reference/fit_firth_population.html">fit_firth_population()</a></code>, <code><a href="../reference/fit_firth_single_cell.html">fit_firth_single_cell()</a></code>
 </td>
 </tr>
 <tr class="odd">
@@ -1860,7 +1890,7 @@ Table 3: Inferential procedures for DeCovarT proportions. <code><a href="../ref
 <td style="text-align: left;">Wilks <span class="math inline">\chi^2_1</span> on the deviance (<span class="citation" data-cites="wilksLargeSampleDistributionLikelihood1938">Wilks (<a href="#ref-wilksLargeSampleDistributionLikelihood1938" role="doc-biblioref">1938</a>)</span>), nuisance scales profiled out (<a href="#sec-nuisance" class="quarto-xref">Sec. 3.6</a>)</td>
 <td style="text-align: left;">stays inside the simplex; endpoints on a face need the boundary LRT</td>
 <td style="text-align: left;">pooled replicates, or many cells per type (<a href="#sec-regularity" class="quarto-xref">Sec. 3.1</a>)</td>
-<td style="text-align: left;"><code><a href="../reference/confint_profile_decovart.html">confint_profile_decovart()</a></code></td>
+<td style="text-align: left;"><code><a href="../reference/confint_profile_population.html">confint_profile_population()</a></code></td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">
@@ -1879,7 +1909,7 @@ Table 3: Inferential procedures for DeCovarT proportions. <code><a href="../ref
 <td style="text-align: left;">not for <span class="math inline">c=0</span> or <span class="math inline">c=1</span>
 </td>
 <td style="text-align: left;">same as profile</td>
-<td style="text-align: left;"><code><a href="../reference/lrt_decovart.html">lrt_decovart()</a></code></td>
+<td style="text-align: left;"><code><a href="../reference/lrt_population.html">lrt_population()</a></code></td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Boundary LRT</td>
@@ -1890,7 +1920,7 @@ Table 3: Inferential procedures for DeCovarT proportions. <code><a href="../ref
 <td style="text-align: left;">designed for this</td>
 <td style="text-align: left;">same as profile</td>
 <td style="text-align: left;">
-<code><a href="../reference/lrt_decovart.html">lrt_decovart()</a></code> (automatic)</td>
+<code><a href="../reference/lrt_population.html">lrt_population()</a></code> (automatic)</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Parametric bootstrap</td>
@@ -1900,7 +1930,7 @@ Table 3: Inferential procedures for DeCovarT proportions. <code><a href="../ref
 <td style="text-align: left;">automatic (the <span class="math inline">\tfrac12\chi^2_0</span> atom is visible)</td>
 <td style="text-align: left;">known plug-in <span class="math inline">(\boldsymbol{\mu},\boldsymbol{\Sigma}_j,\boldsymbol{p})</span>
 </td>
-<td style="text-align: left;"><code><a href="../reference/bootstrap_decovart.html">bootstrap_decovart()</a></code></td>
+<td style="text-align: left;"><code><a href="../reference/bootstrap_population.html">bootstrap_population()</a></code></td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Reference-sample bootstrap</td>
@@ -1910,7 +1940,7 @@ Table 3: Inferential procedures for DeCovarT proportions. <code><a href="../ref
 <td style="text-align: left;">automatic</td>
 <td style="text-align: left;">uncertainty in the reference, not in <span class="math inline">\boldsymbol{Y}</span> unless <code>regenerate_bulk</code>
 </td>
-<td style="text-align: left;"><code><a href="../reference/reference_bootstrap_decovart.html">reference_bootstrap_decovart()</a></code></td>
+<td style="text-align: left;"><code><a href="../reference/reference_bootstrap_population.html">reference_bootstrap_population()</a></code></td>
 </tr>
 </tbody>
 </table>
@@ -1921,17 +1951,17 @@ Table 3: Inferential procedures for DeCovarT proportions. <code><a href="../ref
 <ol type="1">
 <li>If <span class="math inline">\hat{\boldsymbol{p}}</span> is interior and several bulk columns share one composition, a profile interval or an interior LRT is the reparametrisation-invariant upgrade of Wald.</li>
 <li>If the scientific null is absence (<span class="math inline">p_j=0</span>), do not report Wald; use the chi-bar-square LRT or a restricted parametric bootstrap.</li>
-<li>If the dominant uncertainty is the purified reference, use <code><a href="../reference/reference_bootstrap_decovart.html">reference_bootstrap_decovart()</a></code> with <code>method = "donors"</code> when donor labels exist, otherwise <code>method = "cells"</code>. Do not permute genes or cell-type names: the likelihood is equivariant under relabelling, so a label shuffle is vacuous, and a gene shuffle is not a sampling model. Use <code><a href="../reference/equivariance_check_decovart.html">equivariance_check_decovart()</a></code> only as a software check.</li>
+<li>If the dominant uncertainty is the purified reference, use <code><a href="../reference/reference_bootstrap_population.html">reference_bootstrap_population()</a></code> with <code>method = "donors"</code> when donor labels exist, otherwise <code>method = "cells"</code>. Do not permute genes or cell-type names: the likelihood is equivariant under relabelling, so a label shuffle is vacuous, and a gene shuffle is not a sampling model. Use <code><a href="../reference/equivariance_check_population.html">equivariance_check_population()</a></code> only as a software check.</li>
 <li>If the Wald, score and likelihood-ratio intervals disagree, the log-likelihood is not quadratic (<a href="#sec-geometry" class="quarto-xref">Sec. 3.2</a>): report the profile interval, with a Bartlett or <span class="math inline">r^{\ast}</span> correction when replicates or cells are few.</li>
 </ol>
 <p>The single-cell mixture uses the same menu through <code><a href="../reference/confint_single_cell.html">confint_single_cell()</a></code>. The composition interval is built from the profile information, the Schur complement that removes the scales <span class="math inline">(c,\phi)</span>. Intervals for those two scales use the complementary Schur complement. Neither interval corrects the plug-in reference covariance. The <a href="02-2-single-cell-inference.html">single-cell inference vignette</a> derives that menu, with its REML calibration for few genes.</p>
 <div style="page-break-after: always;"></div>
-</section><section class="section level2"><h2 id="sec-beyond-asymptotics">Outlook: beyond first-order asymptotics<a class="anchor" aria-label="anchor" href="#sec-beyond-asymptotics"></a>
+</section><section class="section level2"><h2 class="appendix unnumbered" id="sec-beyond-asymptotics">Outlook: beyond first-order asymptotics<a class="anchor" aria-label="anchor" href="#sec-beyond-asymptotics"></a>
 </h2>
 <div id="nte-perspectives">
 <div class="decovart-callout callout-tip">
 <blockquote>
-<p><strong>Tip 7: Uncertainty quantification beyond Wald</strong></p>
+<p><strong>Tip 8: Uncertainty quantification beyond Wald</strong></p>
 <p>Directions that would strengthen DeCovarT intervals, in rough order of implementation cost.</p>
 <ul>
 <li>
@@ -1942,8 +1972,33 @@ Table 3: Inferential procedures for DeCovarT proportions. <code><a href="../ref
 </blockquote>
 </div>
 </div>
+<section class="level2"><h3 id="sec-propagate-reference">Propagating the uncertainty of the reference<a class="anchor" aria-label="anchor" href="#sec-propagate-reference"></a>
+</h3>
+<p>Every interval of this vignette conditions on the reference moments, including the regularised covariances and their shrinkage level <span class="math inline">\lambda</span>. Three ideas are often merged and should be kept apart. <em>Regularisation</em> changes the estimator of <span class="math inline">\boldsymbol\Sigma_j</span>, trading bias for variance and conditioning. <em>Plug-in inference</em> conditions the bulk likelihood on the realised <span class="math inline">(\hat{\boldsymbol\mu},\hat{\boldsymbol\Sigma}_j,\hat\lambda)</span>. <em>Propagation</em> accounts for the fact that these came from a finite reference. Regularisation does not propagate anything. Directions, as perspectives, with the routes laid out in <a href="#fig-uncertainty-routes" class="quarto-xref">Figure 2</a>:</p>
+<ul>
+<li>
+<strong>What the plug-in drops.</strong> By the law of total covariance over the reference <span class="math inline">\mathcal R</span>, <span class="math inline">\operatorname{Cov}(\boldsymbol y)=\mathbb E_{\mathcal R}\{\operatorname{Cov}(\boldsymbol y\mid\mathcal R)\}+\operatorname{Cov}_{\mathcal R}\{\mathbb E(\boldsymbol y\mid\mathcal R)\}</span>. A plug-in keeps the first term at the fitted reference and drops the second. For noisy means the second is <span class="math inline">\sum_jp_j^2\operatorname{Cov}(\hat{\boldsymbol\mu}_{\cdot j})</span>, quadratic in <span class="math inline">\boldsymbol p</span> like the population law (<a href="03-1-feature-selection.html#eq-fs-var-d">feature selection</a>).</li>
+<li>
+<strong>Integrating an uncertain covariance</strong> gives a Gaussian scale mixture, not a Gaussian. A multivariate <span class="math inline">t</span> predictive law appears only in conjugate constructions (normal–inverse-Wishart), not for an arbitrary shrinkage estimator.</li>
+<li>
+<strong>A Wishart reference likelihood</strong> is exact only for the sample covariance of independent Gaussian cells; for UMI counts and for a shrunk covariance it is an approximation to state.</li>
+<li>
+<strong>A joint errors-in-variables model</strong> treats <span class="math inline">\hat{\boldsymbol\mu}</span> and <span class="math inline">\hat{\boldsymbol\Sigma}_j</span> as noisy observations of the truth, as <code>RNA-Sieve</code> does for the means (<a href="05-1-review-distribution-aware.html#sec-eiv">review</a>); extending it to <span class="math inline">\boldsymbol\Sigma_j</span> is open.</li>
+<li>
+<strong>The shrinkage level.</strong> A <span class="math inline">\lambda</span> chosen on the bulk under study gives intervals conditional on that choice; choosing it on the reference alone avoids the circularity. A composition-dependent <span class="math inline">\lambda(\boldsymbol p)</span> would add <span class="math inline">\partial\hat{\boldsymbol\Sigma}_j/\partial\lambda\cdot\partial\lambda/\partial\boldsymbol p</span> to every derivative of the likelihood.</li>
+<li>
+<strong>The two-step variance</strong> (Murphy and Topel) and the reference bootstrap are the frequentist routes already written for the single-cell law (<a href="02-2-single-cell-inference.html#sec-sc-estimated-reference">estimated reference</a>); <code><a href="../reference/reference_bootstrap_population.html">reference_bootstrap_population()</a></code> is the implemented one here (<a href="#sec-reference-bootstrap" class="quarto-xref">Sec. 4.6</a>).</li>
+</ul>
+<div id="fig-uncertainty-routes" class="quarto-float quarto-figure quarto-figure-center" alt="Diagram. A top box, reference moments mu hat, Sigma hat and lambda hat from C_j cells or R donors. A dashed arrow leads down to a box: condition on them, the plug-in, current default, which drops the covariance over the reference of the conditional mean. Two solid arrows lead to two boxes. Frequentist, asymptotic: two-step sandwich of Murphy and Topel; reference or donor bootstrap, implemented; joint errors-in-variables likelihood as in RNA-Sieve for means; bias-corrected estimating equation as in MEAD; lambda chosen on the reference alone. Bayesian: normal inverse-Wishart conjugate model with a multivariate t predictive; hierarchical Wishart reference likelihood with a prior on Sigma_j giving a Gaussian scale-mixture predictive; prior on lambda; logistic-normal or Dirichlet prior on p giving a proper posterior on a face.">
+<figure class="quarto-float quarto-float-fig"><div aria-describedby="fig-uncertainty-routes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/tikz/fig-uncertainty-routes.svg" alt="Diagram. A top box, reference moments mu hat, Sigma hat and lambda hat from C_j cells or R donors. A dashed arrow leads down to a box: condition on them, the plug-in, current default, which drops the covariance over the reference of the conditional mean. Two solid arrows lead to two boxes. Frequentist, asymptotic: two-step sandwich of Murphy and Topel; reference or donor bootstrap, implemented; joint errors-in-variables likelihood as in RNA-Sieve for means; bias-corrected estimating equation as in MEAD; lambda chosen on the reference alone. Bayesian: normal inverse-Wishart conjugate model with a multivariate t predictive; hierarchical Wishart reference likelihood with a prior on Sigma_j giving a Gaussian scale-mixture predictive; prior on lambda; logistic-normal or Dirichlet prior on p giving a proper posterior on a face.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-uncertainty-routes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure 2: Routes from conditioning on the reference to propagating its uncertainty. The dashed arrow is the current default, a plug-in that keeps only the conditional covariance. Solid arrows lead to the two families of propagation; under each, the routes with what they need and what they return. None of these routes is implemented for the covariance except the reference bootstrap.
+</figcaption></figure>
+</div>
 <div style="page-break-after: always;"></div>
-</section><section class="section level2"><h2 class="unnumbered" id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>
+</section></section><section class="section level2"><h2 class="unnumbered" id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>
 </h2>
 <div id="refs" class="references csl-bib-body hanging-indent" role="list">
 <div id="ref-agrestiFoundationsLinearGeneralized2015" class="csl-entry" role="listitem">
@@ -1976,14 +2031,20 @@ Cox, D. R., and N. Reid. 1987. <span>‘Parameter <span>Orthogonality</span> and
 <div id="ref-efronBootstrapMethodsAnother1979" class="csl-entry" role="listitem">
 Efron, B. 1979. <span>‘Bootstrap Methods: Another Look at the Jackknife’</span>. <em>The Annals of Statistics</em> 7 (1): 1–26. <a href="https://doi.org/10.1214/aos/1176344552" class="external-link">https://doi.org/10.1214/aos/1176344552</a>.
 </div>
+<div id="ref-efronDefiningCurvatureStatistical1975" class="csl-entry" role="listitem">
+Efron, Bradley. 1975. <span>‘Defining the Curvature of a Statistical Problem (with Applications to Second Order Efficiency)’</span>. <em>The Annals of Statistics</em> 3 (6): 1189–242. <a href="https://doi.org/10.1214/aos/1176343282" class="external-link">https://doi.org/10.1214/aos/1176343282</a>.
+</div>
 <div id="ref-erdmann-phamLikelihoodbasedDeconvolutionBulk2021" class="csl-entry" role="listitem">
 Erdmann-Pham, Dan D., Jonathan Fischer, Justin Hong, and Yun S. Song. 2021. <span>‘Likelihood-Based Deconvolution of Bulk Gene Expression Data Using Single-Cell References’</span>. <em>Genome Research</em> 31 (10): 1794–806. <a href="https://doi.org/10.1101/gr.272344.120" class="external-link">https://doi.org/10.1101/gr.272344.120</a>.
 </div>
 <div id="ref-firthBiasReductionMaximum1993" class="csl-entry" role="listitem">
 Firth, David. 1993. <span>‘Bias Reduction of Maximum Likelihood Estimates’</span>. <em>Biometrika</em> 80 (1): 27–38. <a href="https://doi.org/10.1093/biomet/80.1.27" class="external-link">https://doi.org/10.1093/biomet/80.1.27</a>.
 </div>
+<div id="ref-jorgensenExponentialDispersionModels1987" class="csl-entry" role="listitem">
+Jørgensen, Bent. 1987a. <span>‘Exponential Dispersion Models’</span>. <em>Journal of the Royal Statistical Society Series B: Statistical Methodology</em> 49 (2): 127–45. <a href="https://doi.org/10.1111/j.2517-6161.1987.tb01685.x" class="external-link">https://doi.org/10.1111/j.2517-6161.1987.tb01685.x</a>.
+</div>
 <div id="ref-jørgensenSmallDispersionAsymptotics1987" class="csl-entry" role="listitem">
-Jørgensen, Bent. 1987. <span>‘Small <span>Dispersion Asymptotics</span>’</span>. <em>Brazilian Journal of Probability and Statistics</em> 1 (1): 59–90.
+Jørgensen, Bent. 1987b. <span>‘Small <span>Dispersion Asymptotics</span>’</span>. <em>Brazilian Journal of Probability and Statistics</em> 1 (1): 59–90.
 </div>
 <div id="ref-malagoInformationGeometryGaussian2015" class="csl-entry" role="listitem">
 Malago, Luigi, and Giovanni Pistone. 2015. <span>‘Information Geometry of the Gaussian Distribution in View of Stochastic Optimization’</span>. In <em>Proceedings of the 2015 ACM Conference on Foundations of Genetic Algorithms XIII</em>. Association for Computing Machinery. <a href="https://doi.org/10.1145/2725494.2725510" class="external-link">https://doi.org/10.1145/2725494.2725510</a>.
@@ -2029,9 +2090,6 @@ Wilks, S. S. 1938. <span>‘The Large-Sample Distribution of the Likelihood Rati
 </div>
 <div id="ref-wilsonProbableInferenceLaw1927" class="csl-entry" role="listitem">
 Wilson, Edwin B. 1927. <span>‘Probable <span>Inference</span>, the <span>Law</span> of <span>Succession</span>, and <span>Statistical Inference</span>’</span>. <em>Journal of the American Statistical Association</em> 22 (158): 209–12. <a href="https://doi.org/10.2307/2276774" class="external-link">https://doi.org/10.2307/2276774</a>.
-</div>
-<div id="ref-xieStatisticalInferenceCell2026" class="csl-entry" role="listitem">
-Xie, Dongyue, Lin Gui, and Jingshu Wang. 2026. <span>‘Statistical Inference for Cell Type Deconvolution’</span>. <em>Journal of the Royal Statistical Society Series B: Statistical Methodology</em> 88 (4): 1449–68. <a href="https://doi.org/10.1093/jrsssb/qkag054" class="external-link">https://doi.org/10.1093/jrsssb/qkag054</a>.
 </div>
 <div id="ref-yeeHauckDonnerEffectWald2022" class="csl-entry" role="listitem">
 Yee, Thomas William. 2022. <span>‘On the <span>Hauck-Donner Effect</span> in <span>Wald Tests</span>: <span>Detection</span>, <span>Tipping Points</span>, and <span>Parameter Space Characterization</span>’</span>. <em>Journal of the American Statistical Association</em> 117 (540): 1763–74. <a href="https://doi.org/10.1080/01621459.2021.1886936" class="external-link">https://doi.org/10.1080/01621459.2021.1886936</a>.

@@ -61,7 +61,7 @@ Variation Distance between Univariate Mixtures.” arXiv:1806.11311.
 ## Examples
 
 ``` r
-set.seed(1)
+withr::local_seed(1)
 theta <- list(
   p = c(0.5, 0.5),
   mu = cbind(c(0, 0), c(3, 0)),

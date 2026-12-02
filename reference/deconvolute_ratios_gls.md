@@ -1,61 +1,89 @@
-# Generalised least squares with a fixed residual covariance
+# Generalised and weighted least squares with a frozen covariance
 
-Fits \\\boldsymbol{y}\approx\boldsymbol{\mu}\boldsymbol{p}\\ by
-[`MASS::lm.gls()`](https://rdrr.io/pkg/MASS/man/lm.gls.html) with a
-**known** \\G\times G\\ residual covariance `W` that does not depend on
-\\\boldsymbol{p}\\, then
-[`repair_simplex()`](https://bastienchassagnol.github.io/DeCovarT/reference/repair_simplex.md).
-Use
-[`fixed_gls_covariance()`](https://bastienchassagnol.github.io/DeCovarT/reference/fixed_gls_covariance.md)
-for the global-diagonal competitor \\\operatorname{diag}\\\sum_j \bar
-p_j^2\boldsymbol{\Sigma}\_j\\\\. This is the mean-only GLS gold standard
-for covariance-structure benchmarks, not the DeCovarT convolution
-\\\boldsymbol{\Sigma}(\boldsymbol{p})=\sum_j
-p_j^2\boldsymbol{\Sigma}\_j\\.
+Minimises \\(\boldsymbol y-\boldsymbol\mu\boldsymbol p)^{\top}
+\boldsymbol V^{-1}(\boldsymbol y-\boldsymbol\mu\boldsymbol p)\\ on the
+simplex, with a covariance \\\boldsymbol V\\ that does not depend on
+\\\boldsymbol p\\. The problem is the constrained least squares of
+[`deconvolute_ratios_deconrnaseq()`](https://bastienchassagnol.github.io/DeCovarT/reference/deconvolute_ratios_Marquardt_Levenberg.md)
+on the whitened system \\\boldsymbol L^{-1}\boldsymbol
+y\approx\boldsymbol L^{-1} \boldsymbol\mu\boldsymbol p\\, with
+\\\boldsymbol V=\boldsymbol L \boldsymbol L^{\top}\\.
+`deconvolute_ratios_gls()` uses the dense \\\boldsymbol V\\ (whitening
+of correlated genes); `deconvolute_ratios_wls()` keeps its diagonal only
+(one weight per gene). Neither uses the derivative of the covariance in
+\\\boldsymbol p\\: the gap between these estimators and the likelihood
+of DeCovarT, at the same \\\boldsymbol V\\, isolates the information
+carried by \\\partial\boldsymbol V/\partial p_j\\.
+
+The frozen covariance is either supplied (`Sigma` a \\G\times G\\
+matrix) or built from type covariances (`Sigma` a \\G\times G\times J\\
+array) at a fixed composition `p_frozen`, under the population law
+\\\sum_jp_j^2\boldsymbol\Sigma_j\\ or the single-cell law
+\\\sum_jp_j\boldsymbol\Sigma\_{W,j}\\. The scale of \\\boldsymbol V\\
+does not change the estimate.
 
 ## Usage
 
 ``` r
-deconvolute_ratios_gls(y, mean_signature_matrix, W, inverse = TRUE)
+deconvolute_ratios_gls(
+  y,
+  mean_signature_matrix,
+  Sigma,
+  p_frozen = NULL,
+  law = c("population", "single_cell")
+)
+
+deconvolute_ratios_wls(
+  y,
+  mean_signature_matrix,
+  Sigma,
+  p_frozen = NULL,
+  law = c("population", "single_cell")
+)
 ```
 
 ## Arguments
 
 - y:
 
-  Numeric bulk vector of length \\G\\.
+  Bulk profile (length \\G\\).
 
 - mean_signature_matrix:
 
-  Numeric matrix \\G\times J\\.
+  Means \\\boldsymbol\mu\\ (\\G\times J\\).
 
-- W:
+- Sigma:
 
-  Residual covariance (when `inverse = TRUE`) or precision (when
-  `inverse = FALSE`), of size \\G\times G\\.
+  Frozen covariance (\\G\times G\\) or type covariances (\\G\times
+  G\times J\\).
 
-- inverse:
+- p_frozen:
 
-  Passed to
-  [`MASS::lm.gls()`](https://rdrr.io/pkg/MASS/man/lm.gls.html); `TRUE`
-  means `W` is a covariance matrix.
+  Composition at which an array `Sigma` is frozen, for instance the
+  barycentre or the true composition (oracle). Ignored when `Sigma` is a
+  matrix.
+
+- law:
+
+  `"population"` or `"single_cell"`, for an array `Sigma`.
 
 ## Value
 
-Named simplex vector of length \\J\\.
+Named composition on the simplex.
 
 ## See also
 
-[`fixed_gls_covariance()`](https://bastienchassagnol.github.io/DeCovarT/reference/fixed_gls_covariance.md),
-[`deconvolute_ratios_deconrnaseq()`](https://bastienchassagnol.github.io/DeCovarT/reference/deconvolute_ratios_Marquardt_Levenberg.md)
+[`deconvolute_ratios_deconrnaseq()`](https://bastienchassagnol.github.io/DeCovarT/reference/deconvolute_ratios_Marquardt_Levenberg.md),
+[`fisher_split()`](https://bastienchassagnol.github.io/DeCovarT/reference/fisher_split.md)
 
 ## Examples
 
 ``` r
-mu <- cbind(ct1 = c(20, 40), ct2 = c(40, 20))
-y <- drop(mu %*% c(0.4, 0.6))
-Sigma <- array(c(diag(2), 2 * diag(2)), dim = c(2, 2, 2))
-deconvolute_ratios_gls(y, mu, fixed_gls_covariance(Sigma))
-#> ct1 ct2 
-#> 0.4 0.6 
+mu <- cbind(c(20, 22, 5), c(22, 20, 6))
+v <- diag(3) + 0.3
+y <- drop(mu %*% c(0.7, 0.3)) + c(0.4, -0.2, 0.1)
+deconvolute_ratios_gls(y, mu, v)
+#> [1] 0.5583333 0.4416667
+deconvolute_ratios_wls(y, mu, v)
+#> [1] 0.5555556 0.4444444
 ```

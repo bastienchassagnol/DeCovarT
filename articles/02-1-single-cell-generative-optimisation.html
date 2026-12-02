@@ -31,7 +31,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DeCovarT</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">2.7.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">3.0.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -55,12 +55,16 @@
     <li><h6 class="dropdown-header" data-toc-skip>2 · Single-cell references</h6></li>
     <li><a class="dropdown-item" href="../articles/02-1-single-cell-generative-optimisation.html"><span class="fa fa-align-left"></span> 2.1 · Reference moments, alignment strategies and the profile fit</a></li>
     <li><a class="dropdown-item" href="../articles/02-2-single-cell-inference.html"><span class="fa fa-chart-line"></span> 2.2 · Profile information, intervals and the REML calibration</a></li>
+    <li><a class="dropdown-item" href="../articles/02-3-population-single-cell-bridge.html"><span class="fa fa-code-branch"></span> 2.3 · Population and single-cell laws: one class, two mechanisms</a></li>
     <li><h6 class="dropdown-header" data-toc-skip>3 · Estimating the reference: genes and covariances</h6></li>
     <li><a class="dropdown-item" href="../articles/03-1-feature-selection.html"><span class="fa fa-filter"></span> 3.1 · Gene selection for reference-based deconvolution</a></li>
     <li><a class="dropdown-item" href="../articles/03-2-covariance-network-estimation.html"><span class="fa fa-project-diagram"></span> 3.2 · Cell-type covariance for the plug-in</a></li>
+    <li><a class="dropdown-item" href="../articles/03-3-measurement-expression-models.html"><span class="fa fa-microscope"></span> 3.3 · Measurement and expression models of single-cell counts</a></li>
     <li><h6 class="dropdown-header" data-toc-skip>4 · Benchmark design</h6></li>
-    <li><a class="dropdown-item" href="../articles/04-1-synthetic-scenarios.html"><span class="fa fa-flask"></span> 4.1 · Synthetic scenarios (means, covariance, ADEMP)</a></li>
+    <li><a class="dropdown-item" href="../articles/04-1-synthetic-scenarios.html"><span class="fa fa-flask"></span> 4.1 · Synthetic scenarios: mean profiles, descriptors, ADEMP</a></li>
     <li><a class="dropdown-item" href="../articles/04-2-distances-overlap-metrics.html"><span class="fa fa-ruler"></span> 4.2 · Distances, overlap, and covariance information</a></li>
+    <li><a class="dropdown-item" href="../articles/04-3-covariance-structures.html"><span class="fa fa-shapes"></span> 4.3 · Covariance structures and the covariance share of the information</a></li>
+    <li><a class="dropdown-item" href="../articles/04-4-network-overlap.html"><span class="fa fa-circle-nodes"></span> 4.4 · Gene networks with a target overlap</a></li>
     <li><h6 class="dropdown-header" data-toc-skip>5 · Review and perspectives</h6></li>
     <li><a class="dropdown-item" href="../articles/05-1-review-distribution-aware.html"><span class="fa fa-book"></span> 5.1 · Review: deconvolution with reference distributions</a></li>
     <li><a class="dropdown-item" href="../articles/05-2-bayesian-wiener.html"><span class="fa fa-wave-square"></span> 5.2 · Bayesian DeCovarT: latent profiles and the Wiener filter</a></li>
@@ -70,8 +74,9 @@
     <li><h6 class="dropdown-header" data-toc-skip>Simulation study (article §2)</h6></li>
     <li><a class="dropdown-item" href="../articles/R1-bivariate-toy.html"><span class="fa fa-chart-bar"></span> §2.2 · Bivariate toy (J = 2, G = 2)</a></li>
     <li><a class="dropdown-item" href="../articles/R2-covariance-driven.html"><span class="fa fa-network-wired"></span> §2.3 · Covariance-driven hybrid (J = 3, G = 20)</a></li>
-    <li><a class="dropdown-item" href="../articles/R3-bivariate-single-cell.html"><span class="fa fa-chart-column"></span> §2.4 · Bivariate toy, single-cell model (J = 2, G = 2)</a></li>
-    <li><a class="dropdown-item" href="../articles/R4-single-cell-hierarchical.html"><span class="fa fa-sitemap"></span> §2.5 · Single-cell, two lineages (J = 4)</a></li>
+    <li><a class="dropdown-item" href="../articles/R3-bivariate-single-cell.html"><span class="fa fa-chart-column"></span> §2.2 (single-cell law) · Bivariate toy, single-cell model (J = 2, G = 2)</a></li>
+    <li><a class="dropdown-item" href="../articles/R2-matched-core.html"><span class="fa fa-scale-balanced"></span> §2.4 · Matched core, single-cell and population laws (J = 3, G = 20)</a></li>
+    <li><a class="dropdown-item" href="../articles/R4-reference-estimation.html"><span class="fa fa-sliders"></span> §2.4 (continued) · Reference estimation, regularised covariances (J = 3, G = 20 to 200)</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Supplementary appendix</h6></li>
     <li><a class="dropdown-item" href="../articles/S1-identifiability.html"><span class="fa fa-vial"></span> S1 · Identifiability (ch. 1)</a></li>
@@ -80,6 +85,8 @@
     <li><a class="dropdown-item" href="../articles/S4-covariance-modeling.html"><span class="fa fa-layer-group"></span> S4 · Covariance modelling assumptions (ch. 1)</a></li>
     <li><a class="dropdown-item" href="../articles/S5-misspecification.html"><span class="fa fa-triangle-exclamation"></span> S5 · Model misspecification (ch. 4)</a></li>
     <li><a class="dropdown-item" href="../articles/S6-feature-screening-scenario.html"><span class="fa fa-dna"></span> S6 · Gene-screening scenario (ch. 3)</a></li>
+    <li><a class="dropdown-item" href="../articles/S7-single-cell-network-driven.html"><span class="fa fa-sitemap"></span> S7 · Single-cell scenario, network-driven, and technical stress (perspective)</a></li>
+    <li><a class="dropdown-item" href="../articles/S9-hierarchical-bridge-scenario.html"><span class="fa fa-bridge"></span> S9 · Hierarchical bridge between the two laws (perspective)</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html"><span class="fa fa-newspaper"></span> News</a></li>
@@ -108,7 +115,7 @@
       <img src="../logo.svg" class="logo" alt=""><h1>2.1 Single-cell DeCovarT: reference moments, alignment strategies and the profile fit</h1>
 
       <p class="author">Bastien Chassagnol</p>
-      <p class="date">28 Nov 2026</p>
+      <p class="date">2 Dec 2026</p>
 
       <small class="dont-index">Source: <a href="https://github.com/bastienchassagnol/DeCovarT/blob/main/vignettes/02-1-single-cell-generative-optimisation.qmd" class="external-link"><code>vignettes/02-1-single-cell-generative-optimisation.qmd</code></a></small>
       <div class="d-none name"><code></code></div>
@@ -141,7 +148,7 @@
 <li>
 <a href="#sec-summary" class="quarto-xref">Sec. 7</a> compares the strategies, and <a href="#sec-profile-newton" class="quarto-xref">Sec. 8</a> describes the fit that is implemented: the linear layer of Strategy 2, with both scales profiled out, maximised by trust-region Newton or by L-BFGS-B.</li>
 </ol>
-<p>The intervals for that fit, with the technical scales concentrated out, are derived in the <a href="02-2-single-cell-inference.html">single-cell inference vignette</a>. The final model for real data, written as a generalised linear model, is in the <a href="01-2-population-inference.html#sec-final-choice">population inference vignette</a>. The simplex charts of the population vignette apply unchanged to the proportion block of every formulation. <a href="../reference/deconvolute_single_cell.html"><code>deconvolute_single_cell()</code></a> implements the linear layer of Strategy 2; the other strategies and layers are specifications.</p>
+<p>The intervals for that fit, with the technical scales concentrated out, are derived in the <a href="02-2-single-cell-inference.html">single-cell inference vignette</a>. The final model for real data, and how far it is from a generalised linear model, is in the <a href="01-2-population-inference.html#sec-final-choice">population inference vignette</a>. The comparison with the population law is in <a href="02-3-population-single-cell-bridge.html">2.3</a>. The simplex charts of the population vignette apply unchanged to the proportion block of every formulation. <a href="../reference/deconvolute_single_cell.html"><code>deconvolute_single_cell()</code></a> implements the linear layer of Strategy 2; the other strategies and layers are specifications.</p>
 </blockquote>
 </div>
 </div>
@@ -150,8 +157,8 @@
 <blockquote>
 <p><strong>Notation used in this vignette</strong></p>
 <p>A symbol absent from these groups is defined in this vignette, with one meaning. The full table is the <a href="notation.html">notation article</a>.</p>
-<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="82765338-91a5-4f2e-b7dd-db74e021b29a">
-<div id="82765338-91a5-4f2e-b7dd-db74e021b29a" class="cell" data-tags="[&quot;notation-indices&quot;,&quot;embed&quot;]">
+<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="e878e0e2-bb2a-44c2-89a9-1461c6c8f475">
+<div id="e878e0e2-bb2a-44c2-89a9-1461c6c8f475" class="cell" data-tags="[&quot;notation-indices&quot;,&quot;embed&quot;]">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="table caption-top">
 <caption>Indices. The scalar <span class="math inline">R</span> is the number of reference donors.</caption>
@@ -196,8 +203,8 @@
 </div>
 </div>
 </div>
-<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="5ba81036-667f-431d-a488-f5f8ec50b954">
-<div id="5ba81036-667f-431d-a488-f5f8ec50b954" class="cell" data-tags="[&quot;notation-ratios&quot;,&quot;embed&quot;]">
+<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="3ab09afe-4166-44a9-aede-f0af29e29022">
+<div id="3ab09afe-4166-44a9-aede-f0af29e29022" class="cell" data-tags="[&quot;notation-ratios&quot;,&quot;embed&quot;]">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="table caption-top">
 <caption>Cell fractions and transcript fractions.</caption>
@@ -251,8 +258,8 @@
 </div>
 </div>
 </div>
-<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="590f5d42-7568-46d2-baea-66d05cb18aab">
-<div id="590f5d42-7568-46d2-baea-66d05cb18aab" class="cell" data-tags="[&quot;notation-means&quot;,&quot;embed&quot;]">
+<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="607b3de7-47ec-4718-98d4-a3c295a73236">
+<div id="607b3de7-47ec-4718-98d4-a3c295a73236" class="cell" data-tags="[&quot;notation-means&quot;,&quot;embed&quot;]">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="table caption-top">
 <caption>Purified profiles and per-cell means of raw counts.</caption>
@@ -303,8 +310,8 @@
 </div>
 </div>
 </div>
-<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="9df1b6b6-4e8a-4e12-b55d-6e0227090883">
-<div id="9df1b6b6-4e8a-4e12-b55d-6e0227090883" class="cell" data-tags="[&quot;notation-biological&quot;,&quot;embed&quot;]">
+<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="4ea7be48-41cc-4e2b-b343-6cc39dedb777">
+<div id="4ea7be48-41cc-4e2b-b343-6cc39dedb777" class="cell" data-tags="[&quot;notation-biological&quot;,&quot;embed&quot;]">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="table caption-top">
 <caption>Gene–gene covariance within a type, and variation across donors or types.</caption>
@@ -391,8 +398,8 @@
 </div>
 </div>
 </div>
-<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="efcd5fff-c79d-4f8a-812d-baf06c2242ff">
-<div id="efcd5fff-c79d-4f8a-812d-baf06c2242ff" class="cell" data-tags="[&quot;notation-technical&quot;,&quot;embed&quot;]">
+<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="7fc30be7-70bc-43c5-910f-b74330cb8149">
+<div id="7fc30be7-70bc-43c5-910f-b74330cb8149" class="cell" data-tags="[&quot;notation-technical&quot;,&quot;embed&quot;]">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="table caption-top">
 <caption>Size factors, capture efficiencies, and measurement noise.</caption>
@@ -459,8 +466,8 @@
 </div>
 </div>
 </div>
-<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="136952e4-aba1-41aa-ab81-719b23df0aef">
-<div id="136952e4-aba1-41aa-ab81-719b23df0aef" class="cell" data-tags="[&quot;notation-bulk&quot;,&quot;embed&quot;]">
+<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="70d49456-b1af-462d-9628-b7737599a352">
+<div id="70d49456-b1af-462d-9628-b7737599a352" class="cell" data-tags="[&quot;notation-bulk&quot;,&quot;embed&quot;]">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="table caption-top">
 <caption>The bulk profile and the two reference paradigms. Neither is a gold-standard reference.</caption>
@@ -1380,7 +1387,7 @@ c_i=a_in_i,\quad\phi_i=a_i^{2}n_i .
 \boldsymbol{\Sigma}_{p_j\phi}=\boldsymbol{\Sigma}_{W,j},
 \tag{45}</span></span></p>
 <p>and every other derivative is zero: the mean is bilinear in <span class="math inline">(c,\boldsymbol{p})</span> and the covariance bilinear in <span class="math inline">(\phi,\boldsymbol{p})</span>. At fixed <span class="math inline">\boldsymbol{p}</span>, <span class="math inline">\hat c</span> is the generalised least-squares coefficient of <span class="math inline">\boldsymbol{y}</span> on <span class="math inline">\tilde{\boldsymbol{\mu}}\boldsymbol{p}</span> and <span class="math inline">\hat\phi</span> the mean squared Mahalanobis residual, as in <a href="#eq-cc-score-a" class="quarto-xref">Eq. 36</a>, so both scales can be profiled out. When <span class="math inline">N</span> bulk samples share one protocol, a <strong>shared</strong> capture ratio <span class="math inline">a</span> ties the two scales, <span class="math inline">\phi_i=ac_i</span>, and the pooled log-likelihood <span class="math inline">\sum_i\ell_i</span> couples all samples through the <span class="math inline">a</span> row of a block arrow-shaped Hessian. This pooling is what <code>MuSiC</code> achieves with its sample-level normalising constant and <code>RCTD</code> with a known depth offset (<a href="05-1-review-distribution-aware.html#sec-rctd"><code>RCTD</code></a>).</p>
-<p>The mean has the multiplicative form of the Poisson measurement models of <code>RCTD</code> and of Sarkar and Stephens (<a href="05-1-review-distribution-aware.html#sec-measurement">measurement models</a>), with the rate carried by cell types; the variance comes from <span class="math inline">\boldsymbol{\Sigma}_{W,j}</span>, not from the Poisson mean–variance law. The scale <span class="math inline">n_i</span> is a number of cells only when bulk and reference share the platform <span class="citation" data-cites="erdmann-phamLikelihoodbasedDeconvolutionBulk2021">(<a href="#ref-erdmann-phamLikelihoodbasedDeconvolutionBulk2021" role="doc-biblioref">Erdmann-Pham et al. 2021</a>)</span>; otherwise it is an effective number of reference-equivalent cells.</p>
+<p>The mean has the multiplicative form of the Poisson measurement models of <code>RCTD</code> and of Sarkar and Stephens (<a href="03-3-measurement-expression-models.html">measurement models</a>), with the rate carried by cell types; the variance comes from <span class="math inline">\boldsymbol{\Sigma}_{W,j}</span>, not from the Poisson mean–variance law. The scale <span class="math inline">n_i</span> is a number of cells only when bulk and reference share the platform <span class="citation" data-cites="erdmann-phamLikelihoodbasedDeconvolutionBulk2021">(<a href="#ref-erdmann-phamLikelihoodbasedDeconvolutionBulk2021" role="doc-biblioref">Erdmann-Pham et al. 2021</a>)</span>; otherwise it is an effective number of reference-equivalent cells.</p>
 </section><section class="level3"><h4 id="sec-av-noise">Layer 3: a residual bulk term<a class="anchor" aria-label="anchor" href="#sec-av-noise"></a>
 </h4>
 <p>Adding <span class="math inline">\boldsymbol{\epsilon}_i\sim\mathcal{N}_G(\boldsymbol{0},\boldsymbol{D}_i)</span> gives</p>
@@ -1488,9 +1495,9 @@ Table 3: Quantities that the reviewed methods estimate before the deconvolution
 <tr class="odd">
 <td>Technical size factor <span class="math inline">s^{\mathrm{tech}}_c</span>, extrinsic noise <span class="math inline">\nu^{\mathrm{tech}}</span>
 </td>
-<td>spike-ins or ambient RNA; <a href="05-1-review-distribution-aware.html#eq-poisson-size-factor">the Poisson-gene size factor</a> estimates the total <span class="math inline">s_c=s^{\mathrm{bio}}_cs^{\mathrm{tech}}_c</span> only</td>
+<td>spike-ins or ambient RNA; <a href="03-3-measurement-expression-models.html#eq-poisson-size-factor">the Poisson-gene size factor</a> estimates the total <span class="math inline">s_c=s^{\mathrm{bio}}_cs^{\mathrm{tech}}_c</span> only</td>
 <td>reference cells</td>
-<td>Fang and Pachter; <a href="05-1-review-distribution-aware.html#eq-denoised-within">the denoised within-type covariance</a>
+<td>Fang and Pachter; <a href="03-3-measurement-expression-models.html#eq-denoised-within">the denoised within-type covariance</a>
 </td>
 </tr>
 <tr class="even">
@@ -1547,7 +1554,7 @@ Table 3: Quantities that the reviewed methods estimate before the deconvolution
 \hat{\tilde{\mathbf{B}}}\bigl[\hat c_i^{2}\boldsymbol{S}_B(\boldsymbol{p}_{\cdot i})+\hat\phi_i\boldsymbol{S}_W(\boldsymbol{p}_{\cdot i})\bigr]\hat{\tilde{\mathbf{B}}}
 +\boldsymbol{D}_i\Bigr),
 \tag{53}</span></span></p>
-<p>with <span class="math inline">\hat{\tilde{\mathbf{B}}}=\operatorname{diag}(\hat{\tilde{\boldsymbol{b}}})</span>, plugged-in sizes <span class="math inline">\hat S_j</span> and relative abundances <span class="math inline">\hat{\boldsymbol{\theta}}_{\cdot j}</span>, and <span class="math inline">\boldsymbol{S}_W</span> built from <a href="05-1-review-distribution-aware.html#eq-denoised-within">the denoised within-type covariance</a>, whose bulk sampling term belongs in <span class="math inline">\boldsymbol{D}_i</span> (<a href="#sec-raw-vs-denoised" class="quarto-xref">Sec. 4.2.4</a>). The tuple of <a href="#thm-score-general" class="quarto-xref">Theorem 1</a> is that of <a href="#sec-av-replicates" class="quarto-xref">Sec. 4.2.5</a> with <span class="math inline">\tilde{\boldsymbol{\mu}}_{\cdot j}</span> replaced by <span class="math inline">\hat c_i\hat{\tilde{\mathbf{B}}}\hat S_j\hat{\boldsymbol{\theta}}_{\cdot j}</span> and every covariance block sandwiched by <span class="math inline">\hat{\tilde{\mathbf{B}}}</span>; only <span class="math inline">\boldsymbol{p}_{\cdot i}</span> (and, if kept free, <span class="math inline">\boldsymbol{\tau}^{2}</span>) remains in the score.</p>
+<p>with <span class="math inline">\hat{\tilde{\mathbf{B}}}=\operatorname{diag}(\hat{\tilde{\boldsymbol{b}}})</span>, plugged-in sizes <span class="math inline">\hat S_j</span> and relative abundances <span class="math inline">\hat{\boldsymbol{\theta}}_{\cdot j}</span>, and <span class="math inline">\boldsymbol{S}_W</span> built from <a href="03-3-measurement-expression-models.html#eq-denoised-within">the denoised within-type covariance</a>, whose bulk sampling term belongs in <span class="math inline">\boldsymbol{D}_i</span> (<a href="#sec-raw-vs-denoised" class="quarto-xref">Sec. 4.2.4</a>). The tuple of <a href="#thm-score-general" class="quarto-xref">Theorem 1</a> is that of <a href="#sec-av-replicates" class="quarto-xref">Sec. 4.2.5</a> with <span class="math inline">\tilde{\boldsymbol{\mu}}_{\cdot j}</span> replaced by <span class="math inline">\hat c_i\hat{\tilde{\mathbf{B}}}\hat S_j\hat{\boldsymbol{\theta}}_{\cdot j}</span> and every covariance block sandwiched by <span class="math inline">\hat{\tilde{\mathbf{B}}}</span>; only <span class="math inline">\boldsymbol{p}_{\cdot i}</span> (and, if kept free, <span class="math inline">\boldsymbol{\tau}^{2}</span>) remains in the score.</p>
 </section><section class="level3"><h4 id="sec-plugin-identifiability">Why plug in: identifiability<a class="anchor" aria-label="anchor" href="#sec-plugin-identifiability"></a>
 </h4>
 <p>Some scales are not identified from the bulk sample at all, so a plug-in is not a convenience but the only route.</p>
@@ -1594,7 +1601,7 @@ I_{p\mid\eta}^{-1}
 \tag{57}</span></span></p>
 <p><strong>Post-correction</strong> treats <span class="math inline">S_j</span> as measured (or proxied). <code>EPIC</code> and <code>quanTIseq</code> rescale <span class="math inline">\hat{\boldsymbol{q}}</span> using kit-based mRNA content or housekeeping-gene / proteasome-subunit surrogates <span class="citation" data-cites="racleSimultaneousEnumerationCancer2017 finotello_etal19">(<a href="#ref-racleSimultaneousEnumerationCancer2017" role="doc-biblioref"><span class="nocase">Racle et al.</span> 2017</a>; <a href="#ref-finotello_etal19" role="doc-biblioref"><span class="nocase">Finotello et al.</span> 2019</a>)</span>. <code>MuSiC</code> uses average cell-type library size as a size proxy and warns that TPM can discard the information needed to recover cell fractions <span class="citation" data-cites="wangBulkTissueCell2019">(<a href="#ref-wangBulkTissueCell2019" role="doc-biblioref">Wang et al. 2019</a>)</span>. <code>ReDeconv</code> separates global library-size normalisation from cell-type transcriptome size <span class="citation" data-cites="luTranscriptomeSizeMatters2025">(<a href="#ref-luTranscriptomeSizeMatters2025" role="doc-biblioref">Lu et al. 2025</a>)</span>.</p>
 <p><strong>Joint estimation</strong> treats <span class="math inline">S_j</span> as unknown. <code>MMAD</code> estimates extraction efficiencies by non-linear conjugate gradients, so the mixture is no longer linear <span class="citation" data-cites="liebnerMMADMicroarrayMicrodissection2014">(<a href="#ref-liebnerMMADMicroarrayMicrodissection2014" role="doc-biblioref">Liebner et al. 2014</a>)</span>. A DeCovarT analogue would introduce <span class="math inline">S_j</span> inside the mean <span class="math inline">\sum_{j}p_{ji}S_{j}\boldsymbol{\theta}_{\cdot j}</span> (with a product-simplex constraint on <span class="math inline">(p_{j}S_{j})</span>), rather than assuming <span class="math inline">S_j</span> known. If <span class="math inline">S_j</span> is observed, plug it in. Do not estimate a free gene-wise platform ratio <span class="math inline">\tilde{\boldsymbol{b}}</span> in the same fit (<a href="#sec-alignment" class="quarto-xref">Sec. 1.3</a>).</p>
-<p><strong>Bayesian transcript totals.</strong> With no RNA-content assay and no cytometry ground truth, <span class="math inline">S_j</span> has to come from a measurement model on the single-cell counts. <code>bayNorm</code> takes the observed count of gene <span class="math inline">g</span> in cell <span class="math inline">c</span> as a binomial draw from an unobserved original count, with cell-specific capture efficiency <span class="math inline">b_c</span>, and a negative binomial prior fit by empirical Bayes <span class="citation" data-cites="tangBayNormBayesianGene2020">(<a href="#ref-tangBayNormBayesianGene2020" role="doc-biblioref">Tang et al. 2020</a>)</span>. The posterior is a shifted negative binomial for that original count. Summing the posterior means over genes is that cell’s inferred transcript total. <span class="math inline">S_j</span> is the mean of those totals inside type <span class="math inline">j</span>. A single mean capture efficiency scales every cell, so it cancels in the ratios of <a href="#eq-rna-to-cell" class="quarto-xref">Eq. 57</a>; the absolute molecule number still needs an external anchor (the paper uses smFISH for that check). <code>Sanity</code> is the expression-model counterpart of the split in <a href="05-1-review-distribution-aware.html#sec-measurement">measurement and expression models</a>: a Poisson measurement model and a prior on the expression state, with the posterior reported as a denoised activity and an error bar, not as a molecule count <span class="citation" data-cites="bredaBayesianInferenceGene2021">(<a href="#ref-bredaBayesianInferenceGene2021" role="doc-biblioref"><span class="nocase">Breda et al.</span> 2021</a>)</span>. Use the <code>bayNorm</code> total as <span class="math inline">S_j</span>. Use <code>Sanity</code> when <span class="math inline">\boldsymbol{\theta}_{\cdot j}</span> itself must be corrected for sampling noise before it enters the <code>MuSiC</code> mean, <a href="#eq-music-mean" class="quarto-xref">Eq. 9</a>. The observed library size is a capture total, not this <span class="math inline">S_j</span>.</p>
+<p><strong>Bayesian transcript totals.</strong> With no RNA-content assay and no cytometry ground truth, <span class="math inline">S_j</span> has to come from a measurement model on the single-cell counts. <code>bayNorm</code> takes the observed count of gene <span class="math inline">g</span> in cell <span class="math inline">c</span> as a binomial draw from an unobserved original count, with cell-specific capture efficiency <span class="math inline">b_c</span>, and a negative binomial prior fit by empirical Bayes <span class="citation" data-cites="tangBayNormBayesianGene2020">(<a href="#ref-tangBayNormBayesianGene2020" role="doc-biblioref">Tang et al. 2020</a>)</span>. The posterior is a shifted negative binomial for that original count. Summing the posterior means over genes is that cell’s inferred transcript total. <span class="math inline">S_j</span> is the mean of those totals inside type <span class="math inline">j</span>. A single mean capture efficiency scales every cell, so it cancels in the ratios of <a href="#eq-rna-to-cell" class="quarto-xref">Eq. 57</a>; the absolute molecule number still needs an external anchor (the paper uses smFISH for that check). <code>Sanity</code> is the expression-model counterpart of the split in <a href="03-3-measurement-expression-models.html">measurement and expression models</a>: a Poisson measurement model and a prior on the expression state, with the posterior reported as a denoised activity and an error bar, not as a molecule count <span class="citation" data-cites="bredaBayesianInferenceGene2021">(<a href="#ref-bredaBayesianInferenceGene2021" role="doc-biblioref"><span class="nocase">Breda et al.</span> 2021</a>)</span>. Use the <code>bayNorm</code> total as <span class="math inline">S_j</span>. Use <code>Sanity</code> when <span class="math inline">\boldsymbol{\theta}_{\cdot j}</span> itself must be corrected for sampling noise before it enters the <code>MuSiC</code> mean, <a href="#eq-music-mean" class="quarto-xref">Eq. 9</a>. The observed library size is a capture total, not this <span class="math inline">S_j</span>.</p>
 <div style="page-break-after: always;"></div>
 </section><section class="section level2"><h2 id="sec-cell-size-covariance">Cell size in the mean and in the covariance<a class="anchor" aria-label="anchor" href="#sec-cell-size-covariance"></a>
 </h2>
@@ -1804,13 +1811,17 @@ H_{cc}&amp;=-\boldsymbol{m}^{\top}\boldsymbol{W}\boldsymbol{m}/\phi,
 <p>Newton–Raphson maximises <a href="#eq-sc-profile" class="quarto-xref">Eq. 62</a> with that score and Hessian, safeguarded by the PORT trust region of <code><a href="https://rdrr.io/r/stats/nlminb.html" class="external-link">stats::nlminb()</a></code> <span class="citation" data-cites="R-base gayAlgorithm611Subroutines1983">(<a href="#ref-R-base" role="doc-biblioref">R Core Team 2026</a>; <a href="#ref-gayAlgorithm611Subroutines1983" role="doc-biblioref">Gay 1983</a>)</span>, the driver of the population-level fit: each step maximises the quadratic model of <span class="math inline">\ell^{\ast}</span> inside a ball whose radius adapts to the quality of the prediction, which handles an indefinite Hessian without Fisher scoring.</p>
 </section><section class="level2"><h3 id="sec-profile-start">Start and identifiability<a class="anchor" aria-label="anchor" href="#sec-profile-start"></a>
 </h3>
-<p>The start solves <span class="math inline">\min_{c&gt;0,\,\boldsymbol{p}\in\Delta^{J-1}}\lVert\boldsymbol{y}-c\tilde{\boldsymbol{\mu}}\boldsymbol{p}\rVert_2^{2}</span>, the quadratic programme of <code>DeconRNASeq</code> <span class="citation" data-cites="gongDeconRNASeqStatisticalFramework2013">(<a href="#ref-gongDeconRNASeqStatisticalFramework2013" role="doc-biblioref">Gong and Szustakowski 2013</a>)</span> with a free scale (<a href="../reference/single_cell_nuisance_scales.html"><code>single_cell_nuisance_scales()</code></a>). In the products <span class="math inline">w_j=cp_j</span> it is non-negative least squares, solved exactly by enumerating the active sets (<span class="math inline">J\le12</span>). Dividing by <span class="math inline">c^{(0)}=\mathbf{1}^{\top}\boldsymbol{w}</span> restores the sum-to-one constraint, and <span class="math inline">\boldsymbol{p}^{(0)}</span> is floored away from zero. The equality <span class="math inline">\mathbf{1}^{\top}\boldsymbol{p}=1</span> can be imposed with <span class="math inline">c</span> fixed only when <span class="math inline">c</span> is known: with an unknown bulk scale, simplex least squares at <span class="math inline">c=1</span> is misspecified, and the free-scale form is the matching baseline.</p>
+<p>The start solves <span class="math inline">\min_{c&gt;0,\,\boldsymbol{p}\in\Delta^{J-1}}\lVert\boldsymbol{y}-c\tilde{\boldsymbol{\mu}}\boldsymbol{p}\rVert_2^{2}</span>, the quadratic programme of <code>DeconRNASeq</code> <span class="citation" data-cites="gongDeconRNASeqStatisticalFramework2013">(<a href="#ref-gongDeconRNASeqStatisticalFramework2013" role="doc-biblioref">Gong and Szustakowski 2013</a>)</span> with a free scale (<a href="../reference/single_cell_nuisance_scales.html"><code>single_cell_nuisance_scales()</code></a>). In the products <span class="math inline">w_j=cp_j</span> it is non-negative least squares, solved exactly by enumerating the active sets (<span class="math inline">J\le12</span>). Dividing by <span class="math inline">c^{(0)}=\mathbf{1}^{\top}\boldsymbol{w}</span> restores the sum-to-one constraint, and <span class="math inline">\boldsymbol{p}^{(0)}</span> is floored at <span class="math inline">10^{-3}</span> and renormalised: a start with an exact zero has an infinite ILR coordinate, where the chart is flat and Newton–Raphson stalls. With known scales the start is the <code>lsei</code> estimate of <span class="math inline">\boldsymbol y/c</span>, floored the same way, which is also the default of the population solvers. The equality <span class="math inline">\mathbf{1}^{\top}\boldsymbol{p}=1</span> can be imposed with <span class="math inline">c</span> fixed only when <span class="math inline">c</span> is known: with an unknown bulk scale, simplex least squares at <span class="math inline">c=1</span> is misspecified, and the free-scale form is the matching baseline.</p>
 <p><span class="math inline">\hat\phi&gt;0</span> needs residual degrees of freedom, so the fit requires <span class="math inline">G&gt;J</span>. The maximum-likelihood divisor <span class="math inline">G</span> biases <span class="math inline">\hat\phi</span> downwards by about <span class="math inline">(G-J)/G</span>, so <span class="math inline">\hat n=\hat c^{2}/\hat\phi</span> is biased upwards; <span class="math inline">\hat n</span> and <span class="math inline">\hat a=\hat\phi/\hat c</span> are descriptors, not inputs of the fit. The REML calibration of the intervals is in the <a href="02-2-single-cell-inference.html#sec-sc-reml">single-cell inference vignette</a>. <code>profile = FALSE</code> keeps the scales at their start values. That two-stage fit is not the joint maximum; it is kept for comparison, and its variance needs the plug-in correction of <a href="#sec-plugin-uncertainty" class="quarto-xref">Sec. 4.4.3</a>.</p>
 </section><section class="level2"><h3 id="sec-profile-lbfgsb">L-BFGS-B on the closure chart<a class="anchor" aria-label="anchor" href="#sec-profile-lbfgsb"></a>
 </h3>
 <p><code>deconvolute_single_cell(optimiser = "lbfgsb")</code> maximises the same profile log-likelihood on the closure chart <span class="math inline">\boldsymbol{p}=\boldsymbol{w}/\mathbf{1}^{\top}\boldsymbol{w}</span>, <span class="math inline">\boldsymbol{w}\ge\boldsymbol{0}</span>, of the <a href="01-1-population-generative-optimisation.html#sec-closure-box">population vignette</a>. The profile score <a href="#eq-sc-profile-score" class="quarto-xref">Eq. 63</a> is mapped to <span class="math inline">\boldsymbol{w}</span> by the closure gradient, and the scales stay concentrated out at every iterate. Every KKT point of the box in <span class="math inline">\boldsymbol{w}</span> is a KKT point of the simplex problem, so a type absent from the bulk is estimated at an exact zero instead of being approached. At such an estimate the ILR coordinates and the Wald covariances are undefined and returned as <code>NA</code>; the profile interval and the boundary likelihood-ratio test remain available. Newton–Raphson on ILR stays the default; both solvers return the same estimate when the maximum is interior.</p>
 <div style="page-break-after: always;"></div>
-</section></section><section class="section level2"><h2 class="unnumbered" id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>
+</section></section><section class="section level2"><h2 id="sec-bridge-pointer">Population and single-cell variance<a class="anchor" aria-label="anchor" href="#sec-bridge-pointer"></a>
+</h2>
+<p>The single-cell law of this vignette and the purified-profile (population) law are two members of one model class with two generative mechanisms: fixed numbers of independent cells added, and random population profiles weighted by <span class="math inline">p_j</span>. Their covariances, the anchor that equates them at one composition, the hierarchical limit, and the mean and covariance parts of their information are compared in <a href="02-3-population-single-cell-bridge.html#sec-fisher-bridge">2.3</a>.</p>
+<div style="page-break-after: always;"></div>
+</section><section class="section level2"><h2 class="unnumbered" id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>
 </h2>
 <div id="refs" class="references csl-bib-body hanging-indent" role="list">
 <div id="ref-aitchisonStatisticalAnalysisCompositional1982" class="csl-entry" role="listitem">

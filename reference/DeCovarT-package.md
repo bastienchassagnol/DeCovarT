@@ -18,7 +18,7 @@ the Bayesian extension.
 To learn more, start with the package website
 (<https://bastienchassagnol.github.io/DeCovarT/>), or in an R session:
 `browseVignettes(package = "DeCovarT")`,
-[`?DeCovarT::fit_decovart`](https://bastienchassagnol.github.io/DeCovarT/reference/fit_decovart.md)
+[`?DeCovarT::fit_population`](https://bastienchassagnol.github.io/DeCovarT/reference/fit_population.md)
 and
 [`?DeCovarT::deconvolute_ratios`](https://bastienchassagnol.github.io/DeCovarT/reference/deconvolute_ratios.md).
 

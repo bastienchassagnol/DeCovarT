@@ -31,7 +31,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DeCovarT</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">2.7.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">3.0.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -55,12 +55,16 @@
     <li><h6 class="dropdown-header" data-toc-skip>2 · Single-cell references</h6></li>
     <li><a class="dropdown-item" href="../articles/02-1-single-cell-generative-optimisation.html"><span class="fa fa-align-left"></span> 2.1 · Reference moments, alignment strategies and the profile fit</a></li>
     <li><a class="dropdown-item" href="../articles/02-2-single-cell-inference.html"><span class="fa fa-chart-line"></span> 2.2 · Profile information, intervals and the REML calibration</a></li>
+    <li><a class="dropdown-item" href="../articles/02-3-population-single-cell-bridge.html"><span class="fa fa-code-branch"></span> 2.3 · Population and single-cell laws: one class, two mechanisms</a></li>
     <li><h6 class="dropdown-header" data-toc-skip>3 · Estimating the reference: genes and covariances</h6></li>
     <li><a class="dropdown-item" href="../articles/03-1-feature-selection.html"><span class="fa fa-filter"></span> 3.1 · Gene selection for reference-based deconvolution</a></li>
     <li><a class="dropdown-item" href="../articles/03-2-covariance-network-estimation.html"><span class="fa fa-project-diagram"></span> 3.2 · Cell-type covariance for the plug-in</a></li>
+    <li><a class="dropdown-item" href="../articles/03-3-measurement-expression-models.html"><span class="fa fa-microscope"></span> 3.3 · Measurement and expression models of single-cell counts</a></li>
     <li><h6 class="dropdown-header" data-toc-skip>4 · Benchmark design</h6></li>
-    <li><a class="dropdown-item" href="../articles/04-1-synthetic-scenarios.html"><span class="fa fa-flask"></span> 4.1 · Synthetic scenarios (means, covariance, ADEMP)</a></li>
+    <li><a class="dropdown-item" href="../articles/04-1-synthetic-scenarios.html"><span class="fa fa-flask"></span> 4.1 · Synthetic scenarios: mean profiles, descriptors, ADEMP</a></li>
     <li><a class="dropdown-item" href="../articles/04-2-distances-overlap-metrics.html"><span class="fa fa-ruler"></span> 4.2 · Distances, overlap, and covariance information</a></li>
+    <li><a class="dropdown-item" href="../articles/04-3-covariance-structures.html"><span class="fa fa-shapes"></span> 4.3 · Covariance structures and the covariance share of the information</a></li>
+    <li><a class="dropdown-item" href="../articles/04-4-network-overlap.html"><span class="fa fa-circle-nodes"></span> 4.4 · Gene networks with a target overlap</a></li>
     <li><h6 class="dropdown-header" data-toc-skip>5 · Review and perspectives</h6></li>
     <li><a class="dropdown-item" href="../articles/05-1-review-distribution-aware.html"><span class="fa fa-book"></span> 5.1 · Review: deconvolution with reference distributions</a></li>
     <li><a class="dropdown-item" href="../articles/05-2-bayesian-wiener.html"><span class="fa fa-wave-square"></span> 5.2 · Bayesian DeCovarT: latent profiles and the Wiener filter</a></li>
@@ -70,8 +74,9 @@
     <li><h6 class="dropdown-header" data-toc-skip>Simulation study (article §2)</h6></li>
     <li><a class="dropdown-item" href="../articles/R1-bivariate-toy.html"><span class="fa fa-chart-bar"></span> §2.2 · Bivariate toy (J = 2, G = 2)</a></li>
     <li><a class="dropdown-item" href="../articles/R2-covariance-driven.html"><span class="fa fa-network-wired"></span> §2.3 · Covariance-driven hybrid (J = 3, G = 20)</a></li>
-    <li><a class="dropdown-item" href="../articles/R3-bivariate-single-cell.html"><span class="fa fa-chart-column"></span> §2.4 · Bivariate toy, single-cell model (J = 2, G = 2)</a></li>
-    <li><a class="dropdown-item" href="../articles/R4-single-cell-hierarchical.html"><span class="fa fa-sitemap"></span> §2.5 · Single-cell, two lineages (J = 4)</a></li>
+    <li><a class="dropdown-item" href="../articles/R3-bivariate-single-cell.html"><span class="fa fa-chart-column"></span> §2.2 (single-cell law) · Bivariate toy, single-cell model (J = 2, G = 2)</a></li>
+    <li><a class="dropdown-item" href="../articles/R2-matched-core.html"><span class="fa fa-scale-balanced"></span> §2.4 · Matched core, single-cell and population laws (J = 3, G = 20)</a></li>
+    <li><a class="dropdown-item" href="../articles/R4-reference-estimation.html"><span class="fa fa-sliders"></span> §2.4 (continued) · Reference estimation, regularised covariances (J = 3, G = 20 to 200)</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Supplementary appendix</h6></li>
     <li><a class="dropdown-item" href="../articles/S1-identifiability.html"><span class="fa fa-vial"></span> S1 · Identifiability (ch. 1)</a></li>
@@ -80,6 +85,8 @@
     <li><a class="dropdown-item" href="../articles/S4-covariance-modeling.html"><span class="fa fa-layer-group"></span> S4 · Covariance modelling assumptions (ch. 1)</a></li>
     <li><a class="dropdown-item" href="../articles/S5-misspecification.html"><span class="fa fa-triangle-exclamation"></span> S5 · Model misspecification (ch. 4)</a></li>
     <li><a class="dropdown-item" href="../articles/S6-feature-screening-scenario.html"><span class="fa fa-dna"></span> S6 · Gene-screening scenario (ch. 3)</a></li>
+    <li><a class="dropdown-item" href="../articles/S7-single-cell-network-driven.html"><span class="fa fa-sitemap"></span> S7 · Single-cell scenario, network-driven, and technical stress (perspective)</a></li>
+    <li><a class="dropdown-item" href="../articles/S9-hierarchical-bridge-scenario.html"><span class="fa fa-bridge"></span> S9 · Hierarchical bridge between the two laws (perspective)</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html"><span class="fa fa-newspaper"></span> News</a></li>
@@ -108,7 +115,7 @@
       <img src="../logo.svg" class="logo" alt=""><h1>1.1 Population-level DeCovarT: generative model, derivatives and optimisation on the simplex</h1>
 
       <p class="author">Bastien Chassagnol</p>
-      <p class="date">28 Nov 2026</p>
+      <p class="date">2 Dec 2026</p>
 
       <small class="dont-index">Source: <a href="https://github.com/bastienchassagnol/DeCovarT/blob/main/vignettes/01-1-population-generative-optimisation.qmd" class="external-link"><code>vignettes/01-1-population-generative-optimisation.qmd</code></a></small>
       <div class="d-none name"><code></code></div>
@@ -119,15 +126,15 @@
 
 
 
-    <p>DeCovarT maximises a Gaussian-convolution log-likelihood for cellular ratios <span class="math inline">\boldsymbol{p}\in\Delta^{J-1}</span> when each reference column is a random population profile, such as a sorted population or the pseudobulk of one donor. This vignette covers the generative model and its optimisation. <a href="#sec-naive-model" class="quarto-xref">Sec. 1</a> states the model and its parametrisation. <a href="#sec-unconstrained" class="quarto-xref">Sec. 3</a> derives the analytic first- and second-order derivatives with respect to the ambient proportions <span class="math inline">\boldsymbol{p}</span>, and <a href="#sec-constrained" class="quarto-xref">Sec. 4</a> maps them to the isometric log-ratio (ILR) chart that the Newton–Raphson solver uses. That section also compares the softmax, additive, centred and isometric log-ratio charts and explains why the solver uses ILR. <a href="#sec-closure-box" class="quarto-xref">Sec. 5</a> describes the second solver, L-BFGS-B on the closure of the non-negative orthant, which reaches the faces of the simplex exactly. Package entry points are <a href="../reference/gradient_loglik_unconstrained.html"><code>gradient_loglik_unconstrained()</code></a>, <a href="../reference/hessian_loglik_unconstrained.html"><code>hessian_loglik_unconstrained()</code></a>, <a href="../reference/gradient_loglik_constrained.html"><code>gradient_loglik_constrained()</code></a>, <a href="../reference/hessian_loglik_constrained.html"><code>hessian_loglik_constrained()</code></a> and <a href="../reference/fit_decovart.html"><code>fit_decovart()</code></a>.</p>
-<p>Inference has its own vignette. The expected Fisher information, the ILR delta-method covariance behind <a href="../reference/fit_decovart.html"><code>vcov.decovart_fit()</code></a>, and the Wald, profile, Firth and bootstrap intervals are in the <a href="01-2-population-inference.html">population inference vignette</a>. Single-cell references follow the same split: <a href="02-1-single-cell-generative-optimisation.html">generative model and optimisation</a> and <a href="02-2-single-cell-inference.html">inference</a>.</p>
+    <p>DeCovarT maximises a Gaussian-convolution log-likelihood for cellular ratios <span class="math inline">\boldsymbol{p}\in\Delta^{J-1}</span> when each reference column is a random population profile, such as a sorted population or the pseudobulk of one donor. This vignette covers the generative model and its optimisation. <a href="#sec-naive-model" class="quarto-xref">Sec. 1</a> states the model and its parametrisation. <a href="#sec-unconstrained" class="quarto-xref">Sec. 3</a> derives the analytic first- and second-order derivatives with respect to the ambient proportions <span class="math inline">\boldsymbol{p}</span>, and <a href="#sec-constrained" class="quarto-xref">Sec. 4</a> maps them to the isometric log-ratio (ILR) chart that the Newton–Raphson solver uses. That section also compares the softmax, additive, centred and isometric log-ratio charts and explains why the solver uses ILR. <a href="#sec-closure-box" class="quarto-xref">Sec. 5</a> describes the second solver, L-BFGS-B on the closure of the non-negative orthant, which reaches the faces of the simplex exactly. Package entry points are <a href="../reference/gradient_loglik_unconstrained.html"><code>gradient_loglik_unconstrained()</code></a>, <a href="../reference/hessian_loglik_unconstrained.html"><code>hessian_loglik_unconstrained()</code></a>, <a href="../reference/gradient_loglik_constrained.html"><code>gradient_loglik_constrained()</code></a>, <a href="../reference/hessian_loglik_constrained.html"><code>hessian_loglik_constrained()</code></a> and <a href="../reference/fit_population.html"><code>fit_population()</code></a>.</p>
+<p>Inference has its own vignette. The expected Fisher information, the ILR delta-method covariance behind <a href="../reference/fit_population.html"><code>vcov.decovart_fit()</code></a>, and the Wald, profile, Firth and bootstrap intervals are in the <a href="01-2-population-inference.html">population inference vignette</a>. Single-cell references follow the same split: <a href="02-1-single-cell-generative-optimisation.html">generative model and optimisation</a> and <a href="02-2-single-cell-inference.html">inference</a>.</p>
 <div>
 <div class="decovart-callout callout-note">
 <blockquote>
 <p><strong>Notation used in this vignette</strong></p>
 <p>A symbol absent from these groups is defined in this vignette, with one meaning. The full table is the <a href="notation.html">notation article</a>.</p>
-<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="82765338-91a5-4f2e-b7dd-db74e021b29a">
-<div id="82765338-91a5-4f2e-b7dd-db74e021b29a" class="cell" data-tags="[&quot;notation-indices&quot;,&quot;embed&quot;]">
+<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="e878e0e2-bb2a-44c2-89a9-1461c6c8f475">
+<div id="e878e0e2-bb2a-44c2-89a9-1461c6c8f475" class="cell" data-tags="[&quot;notation-indices&quot;,&quot;embed&quot;]">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="table caption-top">
 <caption>Indices. The scalar <span class="math inline">R</span> is the number of reference donors.</caption>
@@ -172,8 +179,8 @@
 </div>
 </div>
 </div>
-<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="5ba81036-667f-431d-a488-f5f8ec50b954">
-<div id="5ba81036-667f-431d-a488-f5f8ec50b954" class="cell" data-tags="[&quot;notation-ratios&quot;,&quot;embed&quot;]">
+<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="3ab09afe-4166-44a9-aede-f0af29e29022">
+<div id="3ab09afe-4166-44a9-aede-f0af29e29022" class="cell" data-tags="[&quot;notation-ratios&quot;,&quot;embed&quot;]">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="table caption-top">
 <caption>Cell fractions and transcript fractions.</caption>
@@ -227,8 +234,8 @@
 </div>
 </div>
 </div>
-<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="590f5d42-7568-46d2-baea-66d05cb18aab">
-<div id="590f5d42-7568-46d2-baea-66d05cb18aab" class="cell" data-tags="[&quot;notation-means&quot;,&quot;embed&quot;]">
+<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="607b3de7-47ec-4718-98d4-a3c295a73236">
+<div id="607b3de7-47ec-4718-98d4-a3c295a73236" class="cell" data-tags="[&quot;notation-means&quot;,&quot;embed&quot;]">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="table caption-top">
 <caption>Purified profiles and per-cell means of raw counts.</caption>
@@ -279,8 +286,8 @@
 </div>
 </div>
 </div>
-<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="9df1b6b6-4e8a-4e12-b55d-6e0227090883">
-<div id="9df1b6b6-4e8a-4e12-b55d-6e0227090883" class="cell" data-tags="[&quot;notation-biological&quot;,&quot;embed&quot;]">
+<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="4ea7be48-41cc-4e2b-b343-6cc39dedb777">
+<div id="4ea7be48-41cc-4e2b-b343-6cc39dedb777" class="cell" data-tags="[&quot;notation-biological&quot;,&quot;embed&quot;]">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="table caption-top">
 <caption>Gene–gene covariance within a type, and variation across donors or types.</caption>
@@ -367,8 +374,8 @@
 </div>
 </div>
 </div>
-<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="136952e4-aba1-41aa-ab81-719b23df0aef">
-<div id="136952e4-aba1-41aa-ab81-719b23df0aef" class="cell" data-tags="[&quot;notation-bulk&quot;,&quot;embed&quot;]">
+<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="70d49456-b1af-462d-9628-b7737599a352">
+<div id="70d49456-b1af-462d-9628-b7737599a352" class="cell" data-tags="[&quot;notation-bulk&quot;,&quot;embed&quot;]">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="table caption-top">
 <caption>The bulk profile and the two reference paradigms. Neither is a gold-standard reference.</caption>
@@ -765,6 +772,10 @@
 </h2>
 <p>The cellular ratios satisfy <span class="math inline">p_{j}\ge 0</span> and <span class="math inline">\sum_{j}p_{j}=1</span>, the <em>compositional</em> or unit-simplex constraint. An optimiser can handle it in three ways: eliminate it with a reparametrisation, enforce it softly with penalties or barriers, or enforce it exactly with projections and Karush–Kuhn–Tucker (KKT) conditions. DeCovarT uses the first route: a <span class="math inline">C^{2}</span> diffeomorphism from free Euclidean coordinates onto the open simplex, so every Newton step stays feasible by construction. Four such charts are common: the softmax, the additive log-ratio (ALR), the centred log-ratio (CLR) and the isometric log-ratio (ILR). This section defines the notation they share (<a href="#sec-simplex-notation" class="quarto-xref">Sec. 4.1</a>), presents each chart (<a href="#sec-lse" class="quarto-xref">Sec. 4.2</a>–<a href="#sec-ilr" class="quarto-xref">Sec. 4.5</a>), explains why DeCovarT uses ILR (<a href="#sec-chart-choice" class="quarto-xref">Sec. 4.6</a>) and compares the four side by side (<a href="#sec-chart-comparison" class="quarto-xref">Sec. 4.7</a>). The derivatives of the ILR chart (<a href="#sec-ilr-deriv" class="quarto-xref">Sec. 4.8</a>, <a href="#sec-chain-rule" class="quarto-xref">Sec. 4.9</a>), their link to the Lagrangian (<a href="#sec-kkt" class="quarto-xref">Sec. 4.10</a>) and perspectives on Bayesian charts and exact zeros (<a href="#sec-structural-zeros" class="quarto-xref">Sec. 4.11</a>) follow.</p>
 <p>The compositional background is chapter 4 of <em>Modelling and Analysis of Compositional Data</em> <span class="citation" data-cites="CoordinateRepresentation2015">(<a href="#ref-CoordinateRepresentation2015" role="doc-biblioref">Pawlowsky-Glahn et al. 2015</a>)</span>, cited below by page.</p>
+<div class="light-content" style="color: #7a1f1f;border-radius: 0.2rem; padding: 0.5rem;background-color: #f4c7c3;">
+<p><strong>TODO: the local quadratic, before the charts.</strong></p>
+<p><a href="https://dipakmunshi87.github.io/ML_Stat_Notes/optimisation.html#p1" class="external-link">Munshi, <em>The optimisation problem</em></a>, the opening of <a href="https://dipakmunshi87.github.io/ML_Stat_Notes/optimisation.html" class="external-link"><em>Optimisation, from first principles to deep learning</em></a>. Near any point a smooth objective is a quadratic: the gradient is the slope, the Hessian the curvature. A stationary point is a minimum when the Hessian is positive definite, and under convexity every stationary point is global. The condition number of the Hessian is how stretched that bowl is, and it sets the speed of gradient descent. The score and Hessian of this section are that local picture on the simplex. Equality and inequality constraints are deferred there to the Lagrange and KKT chapter; the ILR chart removes them, so the stationary equation is solved in <span class="math inline">\boldsymbol{\rho}</span> with no multiplier.</p>
+</div>
 <section class="level2"><h3 id="sec-simplex-notation">Notation for compositions and charts<a class="anchor" aria-label="anchor" href="#sec-simplex-notation"></a>
 </h3>
 <div id="tbl-simplex-notation" class="quarto-float quarto-figure quarto-figure-center">
@@ -1255,7 +1266,7 @@ Table 3: Which parts of the optimisation depend on the chart convention.
 <div class="decovart-callout callout-note">
 <blockquote>
 <p><strong>Note 5: Decision: DeCovarT optimises in ILR coordinates</strong></p>
-<p>ILR is the only chart of the four that is minimal (<span class="math inline">J-1</span> free coordinates), free of a privileged cell type and isometric for the Aitchison geometry. A change of its convention, the order of cell types or a different balance basis, is an orthogonal rotation, which leaves gradient norms and Hessian condition numbers unchanged. A change of ALR reference is an oblique map whose effect on conditioning depends on the reference. The solvers, <code><a href="../reference/fit_decovart.html">vcov.decovart_fit()</a></code> and the boundary diagnostics therefore work in ILR coordinates. ALR is kept for comparison with multinomial-logit models, which use a reference category.</p>
+<p>ILR is the only chart of the four that is minimal (<span class="math inline">J-1</span> free coordinates), free of a privileged cell type and isometric for the Aitchison geometry. A change of its convention, the order of cell types or a different balance basis, is an orthogonal rotation, which leaves gradient norms and Hessian condition numbers unchanged. A change of ALR reference is an oblique map whose effect on conditioning depends on the reference. The solvers, <code><a href="../reference/fit_population.html">vcov.decovart_fit()</a></code> and the boundary diagnostics therefore work in ILR coordinates. ALR is kept for comparison with multinomial-logit models, which use a reference category.</p>
 </blockquote>
 </div>
 </div>
@@ -1557,7 +1568,7 @@ p_{j}\bigl(
 <div class="decovart-callout callout-note">
 <blockquote>
 <p><strong>Note 7: Going further: priors on log-ratio coordinates and estimates on a face</strong></p>
-<p><strong>What DeCovarT does today.</strong> No chart above represents an exact zero at finite coordinates, because each contains a logarithm. For a true simplex face the package does <strong>not</strong> send <span class="math inline">\log 0</span> through the chart: it fixes the inactive set, optimises ILR coordinates on the remaining active face (<a href="../reference/restricted_mle_decovart.html"><code>restricted_mle_decovart()</code></a>), and checks the KKT inequalities <span class="math inline">\partial\ell/\partial p_{j}\le\lambda</span> of <a href="#sec-kkt" class="quarto-xref">Sec. 4.10</a> for the zero coordinates (<a href="../reference/boundary_diagnostics.html"><code>boundary_diagnostics()</code></a>; see also the MLE-properties vignette).</p>
+<p><strong>What DeCovarT does today.</strong> No chart above represents an exact zero at finite coordinates, because each contains a logarithm. For a true simplex face the package does <strong>not</strong> send <span class="math inline">\log 0</span> through the chart: it fixes the inactive set, optimises ILR coordinates on the remaining active face (<a href="../reference/restricted_mle_population.html"><code>restricted_mle_population()</code></a>), and checks the KKT inequalities <span class="math inline">\partial\ell/\partial p_{j}\le\lambda</span> of <a href="#sec-kkt" class="quarto-xref">Sec. 4.10</a> for the zero coordinates (<a href="../reference/boundary_diagnostics.html"><code>boundary_diagnostics()</code></a>; see also the MLE-properties vignette).</p>
 <p><strong>Bayesian versions of the same charts.</strong> A log-ratio chart turns a prior on the simplex into a prior on Euclidean coordinates, and the Gaussian bulk likelihood then combines with standard tools <span class="citation" data-cites="pawlowsky-glahnCompositionalDataAnalysis2011">(<a href="#ref-pawlowsky-glahnCompositionalDataAnalysis2011" role="doc-biblioref">Pawlowsky-Glahn and Buccianti 2011</a>)</span>.</p>
 <ul>
 <li>
@@ -1636,14 +1647,14 @@ p_{j}\bigl(
 <h4 id="marqlevalg-hessian-sign-under-minimize-false">
 <code>marqLevAlg</code> Hessian sign under <code>minimize = FALSE</code>
 </h4>
-<p>The optional Marquardt–Levenberg solver (<code>fit_decovart(method = "Marquardt-Levenberg")</code>) calls <a href="https://cran.r-project.org/package=marqLevAlg" class="external-link"><code>marqLevAlg</code></a> <span class="citation" data-cites="R-marqLevAlg">(<a href="#ref-R-marqLevAlg" role="doc-biblioref">Philipps et al. 2023</a>)</span>, which implements Marquardt–Levenberg with the relative-distance-to-minimum (RDM) rule of Commenges et al. <span class="citation" data-cites="commengesNewtonLikeAlgorithmLikelihood2006">(<a href="#ref-commengesNewtonLikeAlgorithmLikelihood2006" role="doc-biblioref">Commenges et al. 2006</a>)</span>. With <code>minimize = FALSE</code>, the package negates only <code>fn</code> and <code>gr</code>; the analytic <code>hess</code> is passed through unchanged while internal Cholesky routines assume a <strong>positive-definite</strong> matrix at the optimum. When maximising a log-likelihood, pass <code>hess = function(...) -hessian_loglik_constrained(...)</code>. Reported upstream as <a href="https://github.com/VivianePhilipps/marqLevAlgParallel/issues/3" class="external-link">VivianePhilipps/marqLevAlgParallel#3</a>.</p>
+<p>The optional Marquardt–Levenberg solver (<code>fit_population(method = "Marquardt-Levenberg")</code>) calls <a href="https://cran.r-project.org/package=marqLevAlg" class="external-link"><code>marqLevAlg</code></a> <span class="citation" data-cites="R-marqLevAlg">(<a href="#ref-R-marqLevAlg" role="doc-biblioref">Philipps et al. 2023</a>)</span>, which implements Marquardt–Levenberg with the relative-distance-to-minimum (RDM) rule of Commenges et al. <span class="citation" data-cites="commengesNewtonLikeAlgorithmLikelihood2006">(<a href="#ref-commengesNewtonLikeAlgorithmLikelihood2006" role="doc-biblioref">Commenges et al. 2006</a>)</span>. With <code>minimize = FALSE</code>, the package negates only <code>fn</code> and <code>gr</code>; the analytic <code>hess</code> is passed through unchanged while internal Cholesky routines assume a <strong>positive-definite</strong> matrix at the optimum. When maximising a log-likelihood, pass <code>hess = function(...) -hessian_loglik_constrained(...)</code>. Reported upstream as <a href="https://github.com/VivianePhilipps/marqLevAlgParallel/issues/3" class="external-link">VivianePhilipps/marqLevAlgParallel#3</a>.</p>
 </blockquote>
 </div>
 </div>
 <div style="page-break-after: always;"></div>
 </section></section><section class="section level2"><h2 id="sec-s3">Model objects and S3 accessors<a class="anchor" aria-label="anchor" href="#sec-s3"></a>
 </h2>
-<p><a href="../reference/fit_decovart.html"><code>fit_decovart()</code></a> returns a <code>decovart_fit</code> object with standard S3 methods for coefficients, fitted values, residuals, and (under regularity) a delta-method covariance. The chunk below mirrors the appendix equivariance setup:</p>
+<p><a href="../reference/fit_population.html"><code>fit_population()</code></a> returns a <code>decovart_fit</code> object with standard S3 methods for coefficients, fitted values, residuals, and (under regularity) a delta-method covariance. The chunk below mirrors the appendix equivariance setup:</p>
 <div class="cell">
 <details class="code-fold"><summary>Show the code</summary><div class="sourceCode cell-code" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/bastienchassagnol/DeCovarT" class="external-link">DeCovarT</a></span><span class="op">)</span></span>
@@ -1664,7 +1675,7 @@ p_{j}\bigl(
 <span>  dimnames <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="va">genes</span>, <span class="st">"s1"</span><span class="op">)</span></span>
 <span><span class="op">)</span></span>
 <span></span>
-<span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/fit_decovart.html">fit_decovart</a></span><span class="op">(</span></span>
+<span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/fit_population.html">fit_population</a></span><span class="op">(</span></span>
 <span>  <span class="va">mu</span>,</span>
 <span>  <span class="va">y</span>,</span>
 <span>  Sigma <span class="op">=</span> <span class="va">Sigma</span>,</span>
@@ -1760,12 +1771,12 @@ p_{j}\bigl(
 <p>Relative discrepancies of order (10^{-8}) are typical on this three-gene toy; that is the same tolerance used in the test suite.</p>
 </section><section class="level2"><h3 id="expected-information-versus-monte-carlo--">Expected information versus Monte Carlo ([-])<a class="anchor" aria-label="anchor" href="#expected-information-versus-monte-carlo--"></a>
 </h3>
-<p>Matching <code>numDeriv</code> shows that the derivatives belong to the implemented objective. Matching the <em>expected</em> Fisher information <a href="01-2-population-inference.html#eq-fisher-p">the expected information</a> to a Monte Carlo average of (-(; )) shows that the objective is the Gaussian whose information matrix we use for Wald intervals. Draw (^{(b)}_G(, ())) at the <em>true</em> () (the parametric bootstrap of <a href="../reference/bootstrap_decovart.html"><code>bootstrap_decovart()</code></a>, used here as a diagnostic rather than as an inferential procedure):</p>
+<p>Matching <code>numDeriv</code> shows that the derivatives belong to the implemented objective. Matching the <em>expected</em> Fisher information <a href="01-2-population-inference.html#eq-fisher-p">the expected information</a> to a Monte Carlo average of (-(; )) shows that the objective is the Gaussian whose information matrix we use for Wald intervals. Draw (^{(b)}_G(, ())) at the <em>true</em> () (the parametric bootstrap of <a href="../reference/bootstrap_population.html"><code>bootstrap_population()</code></a>, used here as a diagnostic rather than as an inferential procedure):</p>
 <div class="cell">
 <details class="code-fold"><summary>Show the code</summary><div class="sourceCode cell-code" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">2</span><span class="op">)</span></span>
 <span><span class="va">n_mc</span> <span class="op">&lt;-</span> <span class="fl">40L</span></span>
-<span><span class="va">info</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/expected_fisher_unconstrained.html">expected_fisher_unconstrained</a></span><span class="op">(</span><span class="va">p_chk</span>, <span class="va">mu_chk</span>, <span class="va">Sigma_chk</span><span class="op">)</span></span>
+<span><span class="va">info</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/expected_fisher_population.html">expected_fisher_population</a></span><span class="op">(</span><span class="va">p_chk</span>, <span class="va">mu_chk</span>, <span class="va">Sigma_chk</span><span class="op">)</span></span>
 <span><span class="va">neg_hess</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/array.html" class="external-link">array</a></span><span class="op">(</span><span class="cn">NA_real_</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">3L</span>, <span class="fl">3L</span>, <span class="va">n_mc</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="kw">for</span> <span class="op">(</span><span class="va">b</span> <span class="kw">in</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq_len</a></span><span class="op">(</span><span class="va">n_mc</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="va">y_b</span> <span class="op">&lt;-</span> <span class="fu">MASS</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/MASS/man/mvrnorm.html" class="external-link">mvrnorm</a></span><span class="op">(</span></span>
@@ -1784,13 +1795,48 @@ p_{j}\bigl(
 </details>
 </div>
 <p>The same identity is what closed the factor-of-two inconsistency: with the old (-) objective, ([-]) could not equal (I()). A few dozen draws already bring the relative Frobenius gap below (10^{-2}) on this toy; the test suite uses a tighter Monte Carlo.</p>
-<p>A related, weaker check compares the empirical covariance of parametric-bootstrap MLEs to the Cramér–Rao map <a href="../reference/vcov_ilr_delta.html"><code>vcov_ilr_delta()</code></a>. That comparison is noisy at small replication (see <a href="01-2-population-inference.html#sec-replication">MLE properties</a> for why one bulk column is not an asymptotic sample) and is therefore left to the inference vignette and to <a href="../reference/bootstrap_decovart.html"><code>bootstrap_decovart()</code></a>.</p>
+<p>A related, weaker check compares the empirical covariance of parametric-bootstrap MLEs to the Cramér–Rao map <a href="../reference/vcov_ilr_population.html"><code>vcov_ilr_population()</code></a>. That comparison is noisy at small replication (see <a href="01-2-population-inference.html#sec-replication">MLE properties</a> for why one bulk column is not an asymptotic sample) and is therefore left to the inference vignette and to <a href="../reference/bootstrap_population.html"><code>bootstrap_population()</code></a>.</p>
 <div style="page-break-after: always;"></div>
-</section></section><section class="section level2"><h2 id="sec-structure-backends">Structure-aware covariance backends<a class="anchor" aria-label="anchor" href="#sec-structure-backends"></a>
+</section></section><section class="section level2"><h2 class="appendix unnumbered" id="appendix">Appendix<a class="anchor" aria-label="anchor" href="#appendix"></a>
 </h2>
+<section class="level2"><h3 id="sec-pop-improve">Improve the population model<a class="anchor" aria-label="anchor" href="#sec-pop-improve"></a>
+</h3>
+<p>The released population law, <span class="math inline">\boldsymbol y\mid\boldsymbol p\sim\mathcal N_G(\boldsymbol\mu\boldsymbol p,\sum_jp_j^2\boldsymbol\Sigma_j)</span>, has no technical scale and treats the type profiles as independent. The single-cell law adds its terms in layers (<a href="02-1-single-cell-generative-optimisation.html#sec-strategies">four strategies</a>); two layers can be added here in the same way. Neither is implemented: they are specifications, and the second needs several bulk samples.</p>
+<section class="level3"><h4 id="sec-pop-scales">Layer 1: a mean scale and a covariance scale<a class="anchor" aria-label="anchor" href="#sec-pop-scales"></a>
+</h4>
+<p>A bulk sample measured at another depth or on another platform than the purified references has its own scale. The scaled population law is</p>
+<p><span id="eq-pop-scaled"><span class="math display">
+\boldsymbol y\mid\boldsymbol p,c,\phi\sim\mathcal N_G\bigl(c\,\boldsymbol\mu\boldsymbol p,\;\phi\,\boldsymbol\Sigma(\boldsymbol p)\bigr),
+\qquad
+\boldsymbol\Sigma(\boldsymbol p)=\sum_jp_j^2\boldsymbol\Sigma_j .
+\tag{31}</span></span></p>
+<p>Random profiles multiplied by one factor <span class="math inline">c</span> give <span class="math inline">\phi=c^2</span>; a free <span class="math inline">\phi</span> adds dispersion on top of that, the counterpart of the single-cell pair <span class="math inline">c=an</span>, <span class="math inline">\phi=a^2n</span> (<a href="02-1-single-cell-generative-optimisation.html#sec-av-scale">layer 2 of Strategy 2</a>). Three consequences follow.</p>
+<ul>
+<li>
+<strong>Identification by the unit sum.</strong> The triples <span class="math inline">(t\boldsymbol p,c/t,\phi/t^2)</span> give the same law for every <span class="math inline">t&gt;0</span> (<!-- chk: V55b -->ledger V55b). Without <span class="math inline">\mathbf 1^{\top}\boldsymbol p=1</span> a ray of parameters is one distribution; with free scales the simplex constraint identifies the scale of <span class="math inline">\boldsymbol p</span> as well as encoding biology. The released law, with <span class="math inline">c=\phi=1</span>, has no such ray.</li>
+<li>
+<strong>Information.</strong> With <span class="math inline">\boldsymbol W=\boldsymbol\Sigma(\boldsymbol p)^{-1}</span> and <span class="math inline">\boldsymbol m=\boldsymbol\mu\boldsymbol p</span>, the scale blocks are those of the single-cell law, <span class="math inline">I_{c\phi}=0</span>, <span class="math inline">I_{\phi\phi}=G/(2\phi^2)</span>, <span class="math inline">I_{cc}=\boldsymbol m^{\top}\boldsymbol W\boldsymbol m/\phi</span> and <span class="math inline">I_{p_jc}=c\,\boldsymbol\mu_{\cdot j}^{\top}\boldsymbol W\boldsymbol m/\phi</span>, but the cross-term with <span class="math inline">\phi</span> carries a factor <span class="math inline">p_j</span>, <span class="math inline">I_{p_j\phi}=p_j\operatorname{tr}(\boldsymbol W\boldsymbol\Sigma_j)/\phi</span>, and the composition block is <span class="math inline">I_{p_jp_k}=(c^2/\phi)\boldsymbol\mu_{\cdot j}^{\top}\boldsymbol W\boldsymbol\mu_{\cdot k}+2p_jp_k\operatorname{tr}(\boldsymbol W\boldsymbol\Sigma_j\boldsymbol W\boldsymbol\Sigma_k)</span> (<!-- chk: V55c -->ledger V55c). The covariance part does not depend on <span class="math inline">\phi</span>. As for the single-cell law, the information left for <span class="math inline">\boldsymbol p</span> is the Schur complement of the scale block (<a href="02-2-single-cell-inference.html#sec-sc-information">single-cell information</a>).</li>
+<li>
+<strong>Fit.</strong> Given <span class="math inline">\boldsymbol p</span>, <span class="math inline">c</span> has the generalised least-squares closed form and <span class="math inline">\phi</span> is the whitened residual sum of squares divided by <span class="math inline">G</span>, exactly as in the single-cell profile fit (<a href="02-1-single-cell-generative-optimisation.html#sec-profile-scales">closed-form scales</a>); the profile log-likelihood replaces <span class="math inline">\boldsymbol S_W</span> by <span class="math inline">\boldsymbol\Sigma(\boldsymbol p)</span>.</li>
+</ul></section><section class="level3"><h4 id="sec-pop-dependence">Layer 2: dependent profiles and random compositions<a class="anchor" aria-label="anchor" href="#sec-pop-dependence"></a>
+</h4>
+<p><strong>Dependence between cell types.</strong> The quadratic law assumes that the profiles of different types in one specimen are independent. If <span class="math inline">\operatorname{Cov}(\boldsymbol Z_j,\boldsymbol Z_k)=\boldsymbol C_{jk}</span> for <span class="math inline">j\neq k</span>, then</p>
+<p><span id="eq-pop-cross"><span class="math display">
+\operatorname{Cov}\Bigl(\sum_jp_j\boldsymbol Z_j\Bigr)=\sum_jp_j^2\boldsymbol\Sigma_j+\sum_{j\neq k}p_jp_k\boldsymbol C_{jk}
+\tag{32}</span></span></p>
+<p>(<!-- chk: V55f -->ledger V55f), a quadratic form in <span class="math inline">\boldsymbol p</span> whose gene-wise diagonal is the <span class="math inline">J\times J</span> form <span class="math inline">\boldsymbol p^{\top}\boldsymbol\Gamma_g\boldsymbol p</span> of the notation article. <code>DECALS</code> makes the same independence assumption to obtain <span class="math inline">\boldsymbol\Sigma_i=\sum_k\pi_{ik}^2\boldsymbol\Sigma^{(k)}</span> and checks it on single-cell data, where the cross-type covariances are small against the within-type ones <span class="citation" data-cites="caiStatisticalInferenceCelltype2024">(<a href="#ref-caiStatisticalInferenceCelltype2024" role="doc-biblioref">Cai et al. 2024, sect. 2.3</a>, Eq. 5, and Sect. A3.7)</span>. <code>DECALS</code> then estimates <span class="math inline">\boldsymbol\Sigma^{(k)}</span> by regressing the outer products of the bulk residuals on the squared proportions across samples (<a href="05-1-review-distribution-aware.html#sec-decals">review</a>). The same regression on the <span class="math inline">J(J+1)/2</span> products <span class="math inline">p_{ji}p_{ki}</span> would estimate the <span class="math inline">\boldsymbol C_{jk}</span>; it needs at least that many bulk samples, with compositions that vary enough to separate the products. One bulk sample cannot identify <span class="math inline">\boldsymbol C_{jk}</span>.</p>
+<p><strong>Random compositions across samples.</strong> If the composition of a specimen is itself random, the marginal covariance of a bulk adds the spread of the compositions, by the law of total covariance:</p>
+<p><span id="eq-pop-random-p"><span class="math display">
+\operatorname{Cov}(\boldsymbol y)=\mathbb E\bigl\{\boldsymbol\Sigma(\boldsymbol p)\bigr\}+\boldsymbol\mu\operatorname{Cov}(\boldsymbol p)\boldsymbol\mu^{\top},
+\qquad
+\mathbb E\bigl\{\boldsymbol\Sigma(\boldsymbol p)\bigr\}=\sum_j\bigl\{\operatorname{Var}(p_j)+\mathbb E(p_j)^2\bigr\}\boldsymbol\Sigma_j
+\tag{33}</span></span></p>
+<p>(ledger V55f). This is the sample-level counterpart of the random-label term of a mixture of cells (<a href="02-1-single-cell-generative-optimisation.html#eq-mixture-cell">mixture of cells</a>). DeCovarT conditions on the composition of each sample, which is the estimand; <code>MEAD</code> reconciles the two readings in the same way, its per-sample inference being conditional on <span class="math inline">\boldsymbol p_{\cdot i}</span> <span class="citation" data-cites="xieStatisticalInferenceCell2026">(<a href="#ref-xieStatisticalInferenceCell2026" role="doc-biblioref">Xie et al. 2026</a>, Remark 4, p. 15)</span>. The marginal law matters for the group analysis, where the spread of compositions across specimens is the target (<a href="02-2-single-cell-inference.html#sec-sc-groups">two arms</a>); when a random composition is worth modelling at all is discussed in <a href="02-3-population-single-cell-bridge.html#sec-bridge-random-composition">2.3</a>.</p>
+</section></section><section class="level2 appendix unnumbered"><h3 class="appendix unnumbered" id="sec-structure-backends">Structure-aware covariance backends<a class="anchor" aria-label="anchor" href="#sec-structure-backends"></a>
+</h3>
 <p>Every solver call factorises <span class="math inline">\boldsymbol{\Sigma}(\boldsymbol{p})=\sum_j p_j^{2}\boldsymbol{\Sigma}_j</span>. The dense Cholesky in <code><a href="../reference/dot-sigma_p_factorisation.html">.sigma_p_factorisation()</a></code> is the universal default and the only method that needs no assumptions. When the covariance inherits structure from the underlying gene network, the same log-determinant and solves can be obtained far more cheaply. Exploiting band, sparse and diagonal-plus-low-rank structure in a Newton-type solver is standard practice <span class="citation" data-cites="boydConvexOptimization2004">(<a href="#ref-boydConvexOptimization2004" role="doc-biblioref">Boyd et al. 2004, sect. 9.7</a>)</span>; the backends below make that structure explicit for DeCovarT.</p>
 <p>These backends are <strong>experimental</strong> and are not exported by the package: they live in <code>scripts/experimental/covariance_backends.R</code>, sourced by the <a href="S2-covariance-inversion.html">S2 appendix</a> after <code>devtools::load_all()</code>. The package fit keeps the dense Cholesky, because more cell types bring more gene–gene correlations and a declared sparsity pattern then rarely survives in <span class="math inline">\boldsymbol{\Sigma}(\boldsymbol{p})</span>. In that script, <code>new_decovart_covariance()</code> wraps the covariance array with a declared <code>structure</code>, and the operators <code>sigma_logdet()</code>, <code>sigma_solve()</code>, <code>sigma_quadform()</code> and <code>sigma_trace_precision_times()</code> return exactly the quantities the objective, score and Hessian need. They expose <em>operations</em>, never a materialised dense precision: a sparse or Woodbury solve must not be silently undone by a dense <code>chol2inv</code>.</p>
-<section class="level2"><h3 id="sec-backend-decision">Decision tree<a class="anchor" aria-label="anchor" href="#sec-backend-decision"></a>
+</section><section class="level2 appendix unnumbered"><h3 class="appendix unnumbered" id="sec-backend-decision">Decision tree<a class="anchor" aria-label="anchor" href="#sec-backend-decision"></a>
 </h3>
 <p>Structure is supplied explicitly, never inferred from floating-point near-zeros, so a numerical near-zero is never mistaken for an exact conditional independence. <code>covariance_structure_from_graph_model()</code> maps a network topology to the recommended backend. A sparse <em>precision</em> <span class="math inline">\boldsymbol{\Omega}_j</span> does not imply a sparse <em>covariance</em> <span class="math inline">\boldsymbol{\Sigma}_j</span>; only structure that survives in <span class="math inline">\boldsymbol{\Sigma}(\boldsymbol{p})</span> itself accelerates the likelihood.</p>
 <div id="fig-backend-decision" class="quarto-float quarto-figure quarto-figure-center" alt="Decision tree. The covariance Sigma(p), the sum over j of p_j squared Sigma_j, leads to a question about its declared structure. Five branches: no structure gives dense Cholesky at cost G cubed; disconnected modules give block Cholesky; ordered local dependence gives banded Cholesky; a fixed sparse pattern gives sparse Cholesky with a symbolic ordering computed once; shared programmes or hub genes give a Woodbury or Schur update at cost G r squared.">
@@ -1818,14 +1864,16 @@ Figure 2: Choosing a covariance backend; dense Cholesky is the default and stru
 <code class="sourceCode R"><span><span class="co"># Experimental: source the backends after loading the package.</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/source.html" class="external-link">source</a></span><span class="op">(</span><span class="st">"scripts/experimental/covariance_backends.R"</span><span class="op">)</span></span>
 <span><span class="co"># Declare structure explicitly, then use the operator interface.</span></span>
-<span><span class="va">cov</span> <span class="op">&lt;-</span> <span class="fu">new_decovart_covariance</span><span class="op">(</span><span class="va">Sigma</span>, structure <span class="op">=</span> <span class="st">"diag_lowrank"</span>,</span>
-<span>  diagonal <span class="op">=</span> <span class="va">D</span>, loadings <span class="op">=</span> <span class="va">U</span>, core <span class="op">=</span> <span class="va">C</span><span class="op">)</span></span>
-<span><span class="va">ld</span> <span class="op">&lt;-</span> <span class="fu">sigma_logdet</span><span class="op">(</span><span class="va">cov</span>, <span class="va">p</span><span class="op">)</span>            <span class="co"># log det Sigma(p)</span></span>
-<span><span class="va">z</span>  <span class="op">&lt;-</span> <span class="fu">sigma_solve</span><span class="op">(</span><span class="va">cov</span>, <span class="va">p</span>, <span class="va">residual</span><span class="op">)</span>   <span class="co"># Sigma(p)^{-1} r, no dense inverse</span></span>
-<span><span class="va">q</span>  <span class="op">&lt;-</span> <span class="fu">sigma_quadform</span><span class="op">(</span><span class="va">cov</span>, <span class="va">p</span>, <span class="va">residual</span><span class="op">)</span></span></code></pre></div>
+<span><span class="va">cov</span> <span class="op">&lt;-</span> <span class="fu">new_decovart_covariance</span><span class="op">(</span><span class="va">Sigma</span>,</span>
+<span>  structure <span class="op">=</span> <span class="st">"diag_lowrank"</span>,</span>
+<span>  diagonal <span class="op">=</span> <span class="va">D</span>, loadings <span class="op">=</span> <span class="va">U</span>, core <span class="op">=</span> <span class="va">C</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">ld</span> <span class="op">&lt;-</span> <span class="fu">sigma_logdet</span><span class="op">(</span><span class="va">cov</span>, <span class="va">p</span><span class="op">)</span> <span class="co"># log det Sigma(p)</span></span>
+<span><span class="va">z</span> <span class="op">&lt;-</span> <span class="fu">sigma_solve</span><span class="op">(</span><span class="va">cov</span>, <span class="va">p</span>, <span class="va">residual</span><span class="op">)</span> <span class="co"># Sigma(p)^{-1} r, no dense inverse</span></span>
+<span><span class="va">q</span> <span class="op">&lt;-</span> <span class="fu">sigma_quadform</span><span class="op">(</span><span class="va">cov</span>, <span class="va">p</span>, <span class="va">residual</span><span class="op">)</span></span></code></pre></div>
 </details>
 </div>
-</section><section class="level2"><h3 id="sec-backend-complexity">Computational complexity<a class="anchor" aria-label="anchor" href="#sec-backend-complexity"></a>
+</section><section class="level2 appendix unnumbered"><h3 class="appendix unnumbered" id="sec-backend-complexity">Computational complexity<a class="anchor" aria-label="anchor" href="#sec-backend-complexity"></a>
 </h3>
 <p>For a dense symmetric positive-definite <span class="math inline">G\times G</span> matrix the Cholesky factorisation costs about <span class="math inline">G^{3}/3</span> flops before the cheaper triangular solves <span class="citation" data-cites="golubMatrixComputations2013">(<a href="#ref-golubMatrixComputations2013" role="doc-biblioref">Golub and Van Loan 2013</a>)</span>. The structured backends reduce that leading term:</p>
 <div id="tbl-backend-complexity" class="quarto-float quarto-figure quarto-figure-center">
@@ -1902,6 +1950,9 @@ Boyd, Stephen, Stephen P. Boyd, and Lieven Vandenberghe. 2004. <em>Convex <span>
 </div>
 <div id="ref-byrdLimitedMemoryAlgorithm1995" class="csl-entry" role="listitem">
 Byrd, Richard H., Peihuang Lu, Jorge Nocedal, and Ciyou Zhu. 1995. <span>‘A <span>Limited Memory Algorithm</span> for <span>Bound Constrained Optimization</span>’</span>. <em>SIAM Journal on Scientific Computing</em> 16 (5): 1190–208. <a href="https://doi.org/10.1137/0916069" class="external-link">https://doi.org/10.1137/0916069</a>.
+</div>
+<div id="ref-caiStatisticalInferenceCelltype2024" class="csl-entry" role="listitem">
+Cai, Biao, Emma Jingfei Zhang, Hongyu Li, Chang Su, and Hongyu Zhao. 2024. <span>‘Statistical Inference of Cell-Type Proportions Estimated from Bulk Expression Data’</span>. <em>Journal of the American Statistical Association</em> 119 (548): 2521–32. <a href="https://doi.org/10.1080/01621459.2024.2382435" class="external-link">https://doi.org/10.1080/01621459.2024.2382435</a>.
 </div>
 <div id="ref-chenAlgorithm887CHOLMOD2008" class="csl-entry" role="listitem">
 Chen, Yanqing, Timothy A. Davis, William W. Hager, and Sivasankaran Rajamanickam. 2008. <span>‘Algorithm 887: <span>CHOLMOD</span>, <span>Supernodal Sparse Cholesky Factorization</span> and <span>Update</span>/<span>Downdate</span>’</span>. <em>ACM Transactions on Mathematical Software</em> 35 (3): 22:1–14. <a href="https://doi.org/10.1145/1391989.1391995" class="external-link">https://doi.org/10.1145/1391989.1391995</a>.

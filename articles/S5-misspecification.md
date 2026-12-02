@@ -84,8 +84,8 @@ What the design cannot test for DeCovarT:
   counts (p. 3).
 - **Amplification only.** Since \beta_g\ge 1, the bulk is never
   attenuated relative to the reference. A gene captured less well in
-  bulk than in cells, a platform ratio \tilde b_g\<1 ([5.1, Poisson
-  measurement](https://bastienchassagnol.github.io/DeCovarT/articles/05-1-review-distribution-aware.html#sec-poisson-measurement)),
+  bulk than in cells, a platform ratio \tilde b_g\<1 ([3.3, Poisson
+  measurement](https://bastienchassagnol.github.io/DeCovarT/articles/03-3-measurement-expression-models.html#sec-poisson-measurement)),
   is not simulated (our remark).
 - **No covariance mismatch.** The bulk is the sum of the reference’s own
   nuclei, so the bulk and the reference share their within-type
@@ -149,7 +149,7 @@ What the design cannot test for DeCovarT:
   of blocks (A2.7). DeCovarT draws Erdős–Rényi, scale-free,
   stochastic-block and small-world skeletons with random signs and
   controls \kappa(\boldsymbol{\Omega}) ([4.1,
-  networks](https://bastienchassagnol.github.io/DeCovarT/articles/04-1-synthetic-scenarios.html#sec-ggm-networks)).
+  networks](https://bastienchassagnol.github.io/DeCovarT/articles/04-4-network-overlap.html#sec-ggm-networks)).
 - **Gamma margins are univariate and set the variance.** A gamma law is
   the mixing law of the rate of a negative binomial (Poisson–gamma), not
   a count law; the margins of section 3.3 are continuous FPKM. Gene–gene
@@ -247,10 +247,10 @@ What the design cannot test for DeCovarT:
   UMI counts show no zero inflation beyond the negative binomial
   (Svensson 2020) TODO-cite: Svensson 2020, Droplet scRNA-seq is not
   zero-inflated, Nat. Biotechnol., doi:10.1038/s41587-019-0379-5; see
-  [5.1, Poisson
-  measurement](https://bastienchassagnol.github.io/DeCovarT/articles/05-1-review-distribution-aware.html#sec-poisson-measurement)
-  and [5.1, measurement
-  models](https://bastienchassagnol.github.io/DeCovarT/articles/05-1-review-distribution-aware.html#sec-measurement).
+  [3.3, Poisson
+  measurement](https://bastienchassagnol.github.io/DeCovarT/articles/03-3-measurement-expression-models.html#sec-poisson-measurement)
+  and [3.3, measurement
+  models](https://bastienchassagnol.github.io/DeCovarT/articles/03-3-measurement-expression-models.md).
   The margins of [Section 4.2](#sec-s5-margins) have no zero inflation.
 - **Splatter fixes every law in advance.** `Splatter` is a parametric
   gamma–Poisson hierarchy with a logistic dropout, and its genes share
@@ -413,8 +413,8 @@ b_j=\frac{s\phi_j}{1+s\phi_j}. \tag{2}
 
 The count covariance is
 s^{2}\operatorname{Cov}(\boldsymbol{\theta})+\operatorname{diag}(s\\\mathbb{E}\boldsymbol{\theta}):
-a latent covariance plus the Poisson diagonal of [5.1, Poisson
-measurement](https://bastienchassagnol.github.io/DeCovarT/articles/05-1-review-distribution-aware.html#sec-poisson-measurement).
+a latent covariance plus the Poisson diagonal of [3.3, Poisson
+measurement](https://bastienchassagnol.github.io/DeCovarT/articles/03-3-measurement-expression-models.html#sec-poisson-measurement).
 With s=6\times10^{7} and \sigma^{2}=e^{8} the attenuation is b=0.77
 (p. 35). The main simulation (pp. 11–13) has two types,
 \pi\_{i1}\sim\mathrm{Beta}(2,1), p\in\\100,200\\ genes in three equal
@@ -435,7 +435,7 @@ What the construction offers DeCovarT, and its limits (our remarks):
 - **Non-negative correlations only, in steps of 1/T.** A sum of shared
   shocks cannot make two genes vary in opposite directions. The networks
   of
-  [4.1](https://bastienchassagnol.github.io/DeCovarT/articles/04-1-synthetic-scenarios.html#sec-ggm-networks)
+  [4.1](https://bastienchassagnol.github.io/DeCovarT/articles/04-4-network-overlap.html#sec-ggm-networks)
   carry random signs and are out of reach.
 - **The mean is set by the variance.** \mathbb{E}x\_{gj}=T(s\phi_j) does
   not depend on s and equals about 678 for \log\sigma^{2}=8 and T=200:
@@ -507,7 +507,7 @@ The entries that could serve S5 are:
 
 - **Discrete laws** (pp. 20–21): the multinomial, which is independent
   Poisson counts conditioned on their total, the library-size closure of
-  [5.1](https://bastienchassagnol.github.io/DeCovarT/articles/05-1-review-distribution-aware.html#sec-poisson-measurement);
+  [3.3](https://bastienchassagnol.github.io/DeCovarT/articles/03-3-measurement-expression-models.html#sec-poisson-measurement);
   the multivariate hypergeometric, the law of counts down-sampled
   without replacement; and the common-shock multivariate Poisson, “can
   only account for non-negative correlation”. The review has no
@@ -684,6 +684,33 @@ scenarios](https://bastienchassagnol.github.io/DeCovarT/articles/04-1-synthetic-
 ------------------------------------------------------------------------
 
 ## Planned experiments
+
+### Repeated profiles at a fixed composition
+
+Every planned experiment below is run on the frame of the matched core
+([§2.4](https://bastienchassagnol.github.io/DeCovarT/articles/R2-matched-core.md)):
+G=20 genes, J=3 types, the same mean profiles and covariances, and B=500
+to 1000 independent bulks at exactly the same composition \boldsymbol p.
+Repeated bulks at one \boldsymbol p estimate the conditional bias, root
+mean square error and interval coverage,
+
+\mathbb E(\hat{\boldsymbol p}-\boldsymbol p\mid\boldsymbol
+p,\boldsymbol\theta), \qquad \mathbb E\\(\hat{\boldsymbol p}-\boldsymbol
+p)^2\mid\boldsymbol p,\boldsymbol\theta\\,
+
+the sampling uncertainty of one design point. Only then are the
+conditional summaries averaged across covariance realisations, which is
+design heterogeneity. Mixing the two, by drawing a new covariance or a
+new composition for every bulk, hides a method that fails at some design
+points behind one that is mediocre everywhere. The misspecification
+factors are switched on one at a time on that frame: the observation law
+(S5a), a missing type (S5b), copula and count dependence (S5c), a
+gene-wise platform ratio \tilde b_g applied to the bulk only, a count
+layer drawn from the fitted simulator of [Section 4](#sec-s5-simulator),
+and semi-synthetic pseudo-bulks whose donors never appear in the
+reference. The reference moments are known in this frame; their
+estimation is the subject of [§2.4, reference
+estimation](https://bastienchassagnol.github.io/DeCovarT/articles/R4-reference-estimation.md).
 
 ### S5a — Observation noise model
 

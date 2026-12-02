@@ -15,7 +15,7 @@
 > [distribution-aware deconvolution
 > review](https://bastienchassagnol.github.io/DeCovarT/articles/05-1-review-distribution-aware.html#sec-bayesian).
 > Nothing here is implemented in
-> [`fit_decovart()`](https://bastienchassagnol.github.io/DeCovarT/reference/fit_decovart.md).
+> [`fit_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/fit_population.md).
 
 ## Generative model with latent profiles
 
@@ -149,6 +149,31 @@ The cross-type blocks (j\neq k) are negative definite contributions: two
 types compete to explain the same residual, so overestimating one
 profile forces the other down. Any approximation that drops those blocks
 will be overconfident about each profile.
+
+**TODO: the same gain as a free field, then as a filter in time.**
+
+[Munshi, *The Wiener
+filter*](https://dipakmunshi87.github.io/ML_Stat_Notes/bayesian-physics/#wiener),
+chapter 26 of [*The physics of Bayesian
+inference*](https://dipakmunshi87.github.io/ML_Stat_Notes/index.html).
+For a Gaussian signal in Gaussian noise the posterior mean is
+m=S(S+N)^{-1}d, the classical field of the data read as a source, and
+the posterior covariance is the propagator D=(S^{-1}+N^{-1})^{-1}.
+[Eq. 4](#eq-map-blup) and [Eq. 5](#eq-bw-postcov) are that pair, with
+signal covariance p\_{ji}^{2}\boldsymbol{\Sigma}\_j. The filter is the
+posterior mean only while signal and noise stay Gaussian and the
+measurement stays linear; it remains the best linear estimator when the
+signal does not. A posterior mean shrinks toward the prior mean wherever
+the bulk is weak, so a purified profile is smoother than a draw from
+[Eq. 5](#eq-bw-postcov).
+
+[The Kalman
+filter](https://dipakmunshi87.github.io/ML_Stat_Notes/kalman_filters.html)
+is the same conditioning written in time: predict, then update with gain
+K=P^{-}H^{\top}(HP^{-}H^{\top}+R)^{-1}. A constant gain is the Wiener
+filter. One bulk column is one update. A series of bulks would be the
+recursion, and the Rauch–Tung–Striebel smoother would revise an earlier
+profile once later samples are in.
 
 ## Expectation–maximisation for the DeCovarT estimate
 

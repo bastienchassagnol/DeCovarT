@@ -19,11 +19,11 @@ simplex exactly. Package entry points are
 [`gradient_loglik_constrained()`](https://bastienchassagnol.github.io/DeCovarT/reference/gradient_loglik_constrained.md),
 [`hessian_loglik_constrained()`](https://bastienchassagnol.github.io/DeCovarT/reference/hessian_loglik_constrained.md)
 and
-[`fit_decovart()`](https://bastienchassagnol.github.io/DeCovarT/reference/fit_decovart.md).
+[`fit_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/fit_population.md).
 
 Inference has its own vignette. The expected Fisher information, the ILR
 delta-method covariance behind
-[`vcov.decovart_fit()`](https://bastienchassagnol.github.io/DeCovarT/reference/fit_decovart.md),
+[`vcov.decovart_fit()`](https://bastienchassagnol.github.io/DeCovarT/reference/fit_population.md),
 and the Wald, profile, Firth and bootstrap intervals are in the
 [population inference
 vignette](https://bastienchassagnol.github.io/DeCovarT/articles/01-2-population-inference.md).
@@ -389,6 +389,22 @@ zeros ([Sec. 4.11](#sec-structural-zeros)) follow.
 The compositional background is chapter 4 of *Modelling and Analysis of
 Compositional Data* ([Pawlowsky-Glahn et al.
 2015](#ref-CoordinateRepresentation2015)), cited below by page.
+
+**TODO: the local quadratic, before the charts.**
+
+[Munshi, *The optimisation
+problem*](https://dipakmunshi87.github.io/ML_Stat_Notes/optimisation.html#p1),
+the opening of [*Optimisation, from first principles to deep
+learning*](https://dipakmunshi87.github.io/ML_Stat_Notes/optimisation.html).
+Near any point a smooth objective is a quadratic: the gradient is the
+slope, the Hessian the curvature. A stationary point is a minimum when
+the Hessian is positive definite, and under convexity every stationary
+point is global. The condition number of the Hessian is how stretched
+that bowl is, and it sets the speed of gradient descent. The score and
+Hessian of this section are that local picture on the simplex. Equality
+and inequality constraints are deferred there to the Lagrange and KKT
+chapter; the ILR chart removes them, so the stationary equation is
+solved in \boldsymbol{\rho} with no multiplier.
 
 ### Notation for compositions and charts
 
@@ -949,7 +965,7 @@ by a rotation of the ILR basis but not by a change of ALR reference.
 > leaves gradient norms and Hessian condition numbers unchanged. A
 > change of ALR reference is an oblique map whose effect on conditioning
 > depends on the reference. The solvers,
-> [`vcov.decovart_fit()`](https://bastienchassagnol.github.io/DeCovarT/reference/fit_decovart.md)
+> [`vcov.decovart_fit()`](https://bastienchassagnol.github.io/DeCovarT/reference/fit_population.md)
 > and the boundary diagnostics therefore work in ILR coordinates. ALR is
 > kept for comparison with multinomial-logit models, which use a
 > reference category.
@@ -1170,7 +1186,7 @@ which is zero exactly at a KKT point, interior or not.
 > simplex face the package does **not** send \log 0 through the chart:
 > it fixes the inactive set, optimises ILR coordinates on the remaining
 > active face
-> ([`restricted_mle_decovart()`](https://bastienchassagnol.github.io/DeCovarT/reference/restricted_mle_decovart.md)),
+> ([`restricted_mle_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/restricted_mle_population.md)),
 > and checks the KKT inequalities \partial\ell/\partial p\_{j}\le\lambda
 > of [Sec. 4.10](#sec-kkt) for the zero coordinates
 > ([`boundary_diagnostics()`](https://bastienchassagnol.github.io/DeCovarT/reference/boundary_diagnostics.md);
@@ -1395,7 +1411,7 @@ stated one at every iterate.
 > #### `marqLevAlg` Hessian sign under `minimize = FALSE`
 >
 > The optional Marquardt–Levenberg solver
-> (`fit_decovart(method = "Marquardt-Levenberg")`) calls
+> (`fit_population(method = "Marquardt-Levenberg")`) calls
 > [`marqLevAlg`](https://cran.r-project.org/package=marqLevAlg)
 > ([Philipps et al. 2023](#ref-R-marqLevAlg)), which implements
 > Marquardt–Levenberg with the relative-distance-to-minimum (RDM) rule
@@ -1411,7 +1427,7 @@ stated one at every iterate.
 
 ## Model objects and S3 accessors
 
-[`fit_decovart()`](https://bastienchassagnol.github.io/DeCovarT/reference/fit_decovart.md)
+[`fit_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/fit_population.md)
 returns a `decovart_fit` object with standard S3 methods for
 coefficients, fitted values, residuals, and (under regularity) a
 delta-method covariance. The chunk below mirrors the appendix
@@ -1439,7 +1455,7 @@ y <- matrix(
   dimnames = list(genes, "s1")
 )
 
-fit <- fit_decovart(
+fit <- fit_population(
   mu,
   y,
   Sigma = Sigma,
@@ -1569,7 +1585,7 @@ information](https://bastienchassagnol.github.io/DeCovarT/articles/01-2-populati
 to a Monte Carlo average of (-(; )) shows that the objective is the
 Gaussian whose information matrix we use for Wald intervals. Draw
 (^{(b)}\_G(, ())) at the *true* () (the parametric bootstrap of
-[`bootstrap_decovart()`](https://bastienchassagnol.github.io/DeCovarT/reference/bootstrap_decovart.md),
+[`bootstrap_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/bootstrap_population.md),
 used here as a diagnostic rather than as an inferential procedure):
 
 Show the code
@@ -1578,7 +1594,7 @@ Show the code
 
 set.seed(2)
 n_mc <- 40L
-info <- expected_fisher_unconstrained(p_chk, mu_chk, Sigma_chk)
+info <- expected_fisher_population(p_chk, mu_chk, Sigma_chk)
 neg_hess <- array(NA_real_, c(3L, 3L, n_mc))
 for (b in seq_len(n_mc)) {
   y_b <- MASS::mvrnorm(
@@ -1603,14 +1619,123 @@ the test suite uses a tighter Monte Carlo.
 
 A related, weaker check compares the empirical covariance of
 parametric-bootstrap MLEs to the Cramér–Rao map
-[`vcov_ilr_delta()`](https://bastienchassagnol.github.io/DeCovarT/reference/vcov_ilr_delta.md).
+[`vcov_ilr_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/vcov_ilr_population.md).
 That comparison is noisy at small replication (see [MLE
 properties](https://bastienchassagnol.github.io/DeCovarT/articles/01-2-population-inference.html#sec-replication)
 for why one bulk column is not an asymptotic sample) and is therefore
 left to the inference vignette and to
-[`bootstrap_decovart()`](https://bastienchassagnol.github.io/DeCovarT/reference/bootstrap_decovart.md).
+[`bootstrap_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/bootstrap_population.md).
 
-## Structure-aware covariance backends
+## Appendix
+
+### Improve the population model
+
+The released population law, \boldsymbol y\mid\boldsymbol p\sim\mathcal
+N_G(\boldsymbol\mu\boldsymbol p,\sum_jp_j^2\boldsymbol\Sigma_j), has no
+technical scale and treats the type profiles as independent. The
+single-cell law adds its terms in layers ([four
+strategies](https://bastienchassagnol.github.io/DeCovarT/articles/02-1-single-cell-generative-optimisation.html#sec-strategies));
+two layers can be added here in the same way. Neither is implemented:
+they are specifications, and the second needs several bulk samples.
+
+#### Layer 1: a mean scale and a covariance scale
+
+A bulk sample measured at another depth or on another platform than the
+purified references has its own scale. The scaled population law is
+
+\boldsymbol y\mid\boldsymbol p,c,\phi\sim\mathcal
+N_G\bigl(c\\\boldsymbol\mu\boldsymbol
+p,\\\phi\\\boldsymbol\Sigma(\boldsymbol p)\bigr), \qquad
+\boldsymbol\Sigma(\boldsymbol p)=\sum_jp_j^2\boldsymbol\Sigma_j .
+\tag{31}
+
+Random profiles multiplied by one factor c give \phi=c^2; a free \phi
+adds dispersion on top of that, the counterpart of the single-cell pair
+c=an, \phi=a^2n ([layer 2 of Strategy
+2](https://bastienchassagnol.github.io/DeCovarT/articles/02-1-single-cell-generative-optimisation.html#sec-av-scale)).
+Three consequences follow.
+
+- **Identification by the unit sum.** The triples (t\boldsymbol
+  p,c/t,\phi/t^2) give the same law for every t\>0 (ledger V55b).
+  Without \mathbf 1^{\top}\boldsymbol p=1 a ray of parameters is one
+  distribution; with free scales the simplex constraint identifies the
+  scale of \boldsymbol p as well as encoding biology. The released law,
+  with c=\phi=1, has no such ray.
+- **Information.** With \boldsymbol W=\boldsymbol\Sigma(\boldsymbol
+  p)^{-1} and \boldsymbol m=\boldsymbol\mu\boldsymbol p, the scale
+  blocks are those of the single-cell law, I\_{c\phi}=0,
+  I\_{\phi\phi}=G/(2\phi^2), I\_{cc}=\boldsymbol m^{\top}\boldsymbol
+  W\boldsymbol m/\phi and I\_{p_jc}=c\\\boldsymbol\mu\_{\cdot
+  j}^{\top}\boldsymbol W\boldsymbol m/\phi, but the cross-term with \phi
+  carries a factor p_j, I\_{p_j\phi}=p_j\operatorname{tr}(\boldsymbol
+  W\boldsymbol\Sigma_j)/\phi, and the composition block is
+  I\_{p_jp_k}=(c^2/\phi)\boldsymbol\mu\_{\cdot j}^{\top}\boldsymbol
+  W\boldsymbol\mu\_{\cdot k}+2p_jp_k\operatorname{tr}(\boldsymbol
+  W\boldsymbol\Sigma_j\boldsymbol W\boldsymbol\Sigma_k) (ledger V55c).
+  The covariance part does not depend on \phi. As for the single-cell
+  law, the information left for \boldsymbol p is the Schur complement of
+  the scale block ([single-cell
+  information](https://bastienchassagnol.github.io/DeCovarT/articles/02-2-single-cell-inference.html#sec-sc-information)).
+- **Fit.** Given \boldsymbol p, c has the generalised least-squares
+  closed form and \phi is the whitened residual sum of squares divided
+  by G, exactly as in the single-cell profile fit ([closed-form
+  scales](https://bastienchassagnol.github.io/DeCovarT/articles/02-1-single-cell-generative-optimisation.html#sec-profile-scales));
+  the profile log-likelihood replaces \boldsymbol S_W by
+  \boldsymbol\Sigma(\boldsymbol p).
+
+#### Layer 2: dependent profiles and random compositions
+
+**Dependence between cell types.** The quadratic law assumes that the
+profiles of different types in one specimen are independent. If
+\operatorname{Cov}(\boldsymbol Z_j,\boldsymbol Z_k)=\boldsymbol C\_{jk}
+for j\neq k, then
+
+\operatorname{Cov}\Bigl(\sum_jp_j\boldsymbol
+Z_j\Bigr)=\sum_jp_j^2\boldsymbol\Sigma_j+\sum\_{j\neq
+k}p_jp_k\boldsymbol C\_{jk} \tag{32}
+
+(ledger V55f), a quadratic form in \boldsymbol p whose gene-wise
+diagonal is the J\times J form \boldsymbol
+p^{\top}\boldsymbol\Gamma_g\boldsymbol p of the notation article.
+`DECALS` makes the same independence assumption to obtain
+\boldsymbol\Sigma_i=\sum_k\pi\_{ik}^2\boldsymbol\Sigma^{(k)} and checks
+it on single-cell data, where the cross-type covariances are small
+against the within-type ones ([Cai et al. 2024, sect.
+2.3](#ref-caiStatisticalInferenceCelltype2024), Eq. 5, and Sect. A3.7).
+`DECALS` then estimates \boldsymbol\Sigma^{(k)} by regressing the outer
+products of the bulk residuals on the squared proportions across samples
+([review](https://bastienchassagnol.github.io/DeCovarT/articles/05-1-review-distribution-aware.html#sec-decals)).
+The same regression on the J(J+1)/2 products p\_{ji}p\_{ki} would
+estimate the \boldsymbol C\_{jk}; it needs at least that many bulk
+samples, with compositions that vary enough to separate the products.
+One bulk sample cannot identify \boldsymbol C\_{jk}.
+
+**Random compositions across samples.** If the composition of a specimen
+is itself random, the marginal covariance of a bulk adds the spread of
+the compositions, by the law of total covariance:
+
+\operatorname{Cov}(\boldsymbol y)=\mathbb
+E\bigl\\\boldsymbol\Sigma(\boldsymbol
+p)\bigr\\+\boldsymbol\mu\operatorname{Cov}(\boldsymbol
+p)\boldsymbol\mu^{\top}, \qquad \mathbb
+E\bigl\\\boldsymbol\Sigma(\boldsymbol
+p)\bigr\\=\sum_j\bigl\\\operatorname{Var}(p_j)+\mathbb
+E(p_j)^2\bigr\\\boldsymbol\Sigma_j \tag{33}
+
+(ledger V55f). This is the sample-level counterpart of the random-label
+term of a mixture of cells ([mixture of
+cells](https://bastienchassagnol.github.io/DeCovarT/articles/02-1-single-cell-generative-optimisation.html#eq-mixture-cell)).
+DeCovarT conditions on the composition of each sample, which is the
+estimand; `MEAD` reconciles the two readings in the same way, its
+per-sample inference being conditional on \boldsymbol p\_{\cdot i} ([Xie
+et al. 2026](#ref-xieStatisticalInferenceCell2026), Remark 4, p. 15).
+The marginal law matters for the group analysis, where the spread of
+compositions across specimens is the target ([two
+arms](https://bastienchassagnol.github.io/DeCovarT/articles/02-2-single-cell-inference.html#sec-sc-groups));
+when a random composition is worth modelling at all is discussed in
+[2.3](https://bastienchassagnol.github.io/DeCovarT/articles/02-3-population-single-cell-bridge.html#sec-bridge-random-composition).
+
+### Structure-aware covariance backends
 
 Every solver call factorises \boldsymbol{\Sigma}(\boldsymbol{p})=\sum_j
 p_j^{2}\boldsymbol{\Sigma}\_j. The dense Cholesky in
@@ -1696,11 +1821,13 @@ Show the code
 # Experimental: source the backends after loading the package.
 source("scripts/experimental/covariance_backends.R")
 # Declare structure explicitly, then use the operator interface.
-cov <- new_decovart_covariance(Sigma, structure = "diag_lowrank",
-  diagonal = D, loadings = U, core = C)
-ld <- sigma_logdet(cov, p)            # log det Sigma(p)
-z  <- sigma_solve(cov, p, residual)   # Sigma(p)^{-1} r, no dense inverse
-q  <- sigma_quadform(cov, p, residual)
+cov <- new_decovart_covariance(Sigma,
+  structure = "diag_lowrank",
+  diagonal = D, loadings = U, core = C
+)
+ld <- sigma_logdet(cov, p) # log det Sigma(p)
+z <- sigma_solve(cov, p, residual) # Sigma(p)^{-1} r, no dense inverse
+q <- sigma_quadform(cov, p, residual)
 ```
 
 ### Computational complexity
@@ -1752,6 +1879,11 @@ Byrd, Richard H., Peihuang Lu, Jorge Nocedal, and Ciyou Zhu. 1995. ‘A
 Limited Memory Algorithm for Bound Constrained Optimization’. *SIAM
 Journal on Scientific Computing* 16 (5): 1190–208.
 <https://doi.org/10.1137/0916069>.
+
+Cai, Biao, Emma Jingfei Zhang, Hongyu Li, Chang Su, and Hongyu Zhao.
+2024. ‘Statistical Inference of Cell-Type Proportions Estimated from
+Bulk Expression Data’. *Journal of the American Statistical Association*
+119 (548): 2521–32. <https://doi.org/10.1080/01621459.2024.2382435>.
 
 Chen, Yanqing, Timothy A. Davis, William W. Hager, and Sivasankaran
 Rajamanickam. 2008. ‘Algorithm 887: CHOLMOD, Supernodal Sparse Cholesky

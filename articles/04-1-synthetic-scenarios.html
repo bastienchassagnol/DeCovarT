@@ -31,7 +31,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DeCovarT</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">2.7.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">3.0.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -55,12 +55,16 @@
     <li><h6 class="dropdown-header" data-toc-skip>2 · Single-cell references</h6></li>
     <li><a class="dropdown-item" href="../articles/02-1-single-cell-generative-optimisation.html"><span class="fa fa-align-left"></span> 2.1 · Reference moments, alignment strategies and the profile fit</a></li>
     <li><a class="dropdown-item" href="../articles/02-2-single-cell-inference.html"><span class="fa fa-chart-line"></span> 2.2 · Profile information, intervals and the REML calibration</a></li>
+    <li><a class="dropdown-item" href="../articles/02-3-population-single-cell-bridge.html"><span class="fa fa-code-branch"></span> 2.3 · Population and single-cell laws: one class, two mechanisms</a></li>
     <li><h6 class="dropdown-header" data-toc-skip>3 · Estimating the reference: genes and covariances</h6></li>
     <li><a class="dropdown-item" href="../articles/03-1-feature-selection.html"><span class="fa fa-filter"></span> 3.1 · Gene selection for reference-based deconvolution</a></li>
     <li><a class="dropdown-item" href="../articles/03-2-covariance-network-estimation.html"><span class="fa fa-project-diagram"></span> 3.2 · Cell-type covariance for the plug-in</a></li>
+    <li><a class="dropdown-item" href="../articles/03-3-measurement-expression-models.html"><span class="fa fa-microscope"></span> 3.3 · Measurement and expression models of single-cell counts</a></li>
     <li><h6 class="dropdown-header" data-toc-skip>4 · Benchmark design</h6></li>
-    <li><a class="dropdown-item" href="../articles/04-1-synthetic-scenarios.html"><span class="fa fa-flask"></span> 4.1 · Synthetic scenarios (means, covariance, ADEMP)</a></li>
+    <li><a class="dropdown-item" href="../articles/04-1-synthetic-scenarios.html"><span class="fa fa-flask"></span> 4.1 · Synthetic scenarios: mean profiles, descriptors, ADEMP</a></li>
     <li><a class="dropdown-item" href="../articles/04-2-distances-overlap-metrics.html"><span class="fa fa-ruler"></span> 4.2 · Distances, overlap, and covariance information</a></li>
+    <li><a class="dropdown-item" href="../articles/04-3-covariance-structures.html"><span class="fa fa-shapes"></span> 4.3 · Covariance structures and the covariance share of the information</a></li>
+    <li><a class="dropdown-item" href="../articles/04-4-network-overlap.html"><span class="fa fa-circle-nodes"></span> 4.4 · Gene networks with a target overlap</a></li>
     <li><h6 class="dropdown-header" data-toc-skip>5 · Review and perspectives</h6></li>
     <li><a class="dropdown-item" href="../articles/05-1-review-distribution-aware.html"><span class="fa fa-book"></span> 5.1 · Review: deconvolution with reference distributions</a></li>
     <li><a class="dropdown-item" href="../articles/05-2-bayesian-wiener.html"><span class="fa fa-wave-square"></span> 5.2 · Bayesian DeCovarT: latent profiles and the Wiener filter</a></li>
@@ -70,8 +74,9 @@
     <li><h6 class="dropdown-header" data-toc-skip>Simulation study (article §2)</h6></li>
     <li><a class="dropdown-item" href="../articles/R1-bivariate-toy.html"><span class="fa fa-chart-bar"></span> §2.2 · Bivariate toy (J = 2, G = 2)</a></li>
     <li><a class="dropdown-item" href="../articles/R2-covariance-driven.html"><span class="fa fa-network-wired"></span> §2.3 · Covariance-driven hybrid (J = 3, G = 20)</a></li>
-    <li><a class="dropdown-item" href="../articles/R3-bivariate-single-cell.html"><span class="fa fa-chart-column"></span> §2.4 · Bivariate toy, single-cell model (J = 2, G = 2)</a></li>
-    <li><a class="dropdown-item" href="../articles/R4-single-cell-hierarchical.html"><span class="fa fa-sitemap"></span> §2.5 · Single-cell, two lineages (J = 4)</a></li>
+    <li><a class="dropdown-item" href="../articles/R3-bivariate-single-cell.html"><span class="fa fa-chart-column"></span> §2.2 (single-cell law) · Bivariate toy, single-cell model (J = 2, G = 2)</a></li>
+    <li><a class="dropdown-item" href="../articles/R2-matched-core.html"><span class="fa fa-scale-balanced"></span> §2.4 · Matched core, single-cell and population laws (J = 3, G = 20)</a></li>
+    <li><a class="dropdown-item" href="../articles/R4-reference-estimation.html"><span class="fa fa-sliders"></span> §2.4 (continued) · Reference estimation, regularised covariances (J = 3, G = 20 to 200)</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Supplementary appendix</h6></li>
     <li><a class="dropdown-item" href="../articles/S1-identifiability.html"><span class="fa fa-vial"></span> S1 · Identifiability (ch. 1)</a></li>
@@ -80,6 +85,8 @@
     <li><a class="dropdown-item" href="../articles/S4-covariance-modeling.html"><span class="fa fa-layer-group"></span> S4 · Covariance modelling assumptions (ch. 1)</a></li>
     <li><a class="dropdown-item" href="../articles/S5-misspecification.html"><span class="fa fa-triangle-exclamation"></span> S5 · Model misspecification (ch. 4)</a></li>
     <li><a class="dropdown-item" href="../articles/S6-feature-screening-scenario.html"><span class="fa fa-dna"></span> S6 · Gene-screening scenario (ch. 3)</a></li>
+    <li><a class="dropdown-item" href="../articles/S7-single-cell-network-driven.html"><span class="fa fa-sitemap"></span> S7 · Single-cell scenario, network-driven, and technical stress (perspective)</a></li>
+    <li><a class="dropdown-item" href="../articles/S9-hierarchical-bridge-scenario.html"><span class="fa fa-bridge"></span> S9 · Hierarchical bridge between the two laws (perspective)</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html"><span class="fa fa-newspaper"></span> News</a></li>
@@ -108,7 +115,7 @@
       <img src="../logo.svg" class="logo" alt=""><h1>4.1 Simulating synthetic pseudo-bulk mixtures for benchmarking</h1>
 
       <p class="author">Bastien Chassagnol</p>
-      <p class="date">28 Nov 2026</p>
+      <p class="date">2 Dec 2026</p>
 
       <small class="dont-index">Source: <a href="https://github.com/bastienchassagnol/DeCovarT/blob/main/vignettes/04-1-synthetic-scenarios.qmd" class="external-link"><code>vignettes/04-1-synthetic-scenarios.qmd</code></a></small>
       <div class="d-none name"><code></code></div>
@@ -124,8 +131,8 @@
 <blockquote>
 <p><strong>Notation used in this vignette</strong></p>
 <p>A symbol absent from these groups is defined in this vignette, with one meaning. The full table is the <a href="notation.html">notation article</a>.</p>
-<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="82765338-91a5-4f2e-b7dd-db74e021b29a">
-<div id="82765338-91a5-4f2e-b7dd-db74e021b29a" class="cell" data-tags="[&quot;notation-indices&quot;,&quot;embed&quot;]">
+<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="e878e0e2-bb2a-44c2-89a9-1461c6c8f475">
+<div id="e878e0e2-bb2a-44c2-89a9-1461c6c8f475" class="cell" data-tags="[&quot;notation-indices&quot;,&quot;embed&quot;]">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="table caption-top">
 <caption>Indices. The scalar <span class="math inline">R</span> is the number of reference donors.</caption>
@@ -170,8 +177,8 @@
 </div>
 </div>
 </div>
-<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="5ba81036-667f-431d-a488-f5f8ec50b954">
-<div id="5ba81036-667f-431d-a488-f5f8ec50b954" class="cell" data-tags="[&quot;notation-ratios&quot;,&quot;embed&quot;]">
+<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="3ab09afe-4166-44a9-aede-f0af29e29022">
+<div id="3ab09afe-4166-44a9-aede-f0af29e29022" class="cell" data-tags="[&quot;notation-ratios&quot;,&quot;embed&quot;]">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="table caption-top">
 <caption>Cell fractions and transcript fractions.</caption>
@@ -225,8 +232,8 @@
 </div>
 </div>
 </div>
-<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="590f5d42-7568-46d2-baea-66d05cb18aab">
-<div id="590f5d42-7568-46d2-baea-66d05cb18aab" class="cell" data-tags="[&quot;notation-means&quot;,&quot;embed&quot;]">
+<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="607b3de7-47ec-4718-98d4-a3c295a73236">
+<div id="607b3de7-47ec-4718-98d4-a3c295a73236" class="cell" data-tags="[&quot;notation-means&quot;,&quot;embed&quot;]">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="table caption-top">
 <caption>Purified profiles and per-cell means of raw counts.</caption>
@@ -277,8 +284,8 @@
 </div>
 </div>
 </div>
-<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="9df1b6b6-4e8a-4e12-b55d-6e0227090883">
-<div id="9df1b6b6-4e8a-4e12-b55d-6e0227090883" class="cell" data-tags="[&quot;notation-biological&quot;,&quot;embed&quot;]">
+<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="4ea7be48-41cc-4e2b-b343-6cc39dedb777">
+<div id="4ea7be48-41cc-4e2b-b343-6cc39dedb777" class="cell" data-tags="[&quot;notation-biological&quot;,&quot;embed&quot;]">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="table caption-top">
 <caption>Gene–gene covariance within a type, and variation across donors or types.</caption>
@@ -365,8 +372,8 @@
 </div>
 </div>
 </div>
-<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="136952e4-aba1-41aa-ab81-719b23df0aef">
-<div id="136952e4-aba1-41aa-ab81-719b23df0aef" class="cell" data-tags="[&quot;notation-bulk&quot;,&quot;embed&quot;]">
+<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="70d49456-b1af-462d-9628-b7737599a352">
+<div id="70d49456-b1af-462d-9628-b7737599a352" class="cell" data-tags="[&quot;notation-bulk&quot;,&quot;embed&quot;]">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="table caption-top">
 <caption>The bulk profile and the two reference paradigms. Neither is a gold-standard reference.</caption>
@@ -433,8 +440,8 @@
 </div>
 </div>
 </div>
-<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="27d6326b-a81c-415a-a0dc-08757ef08768">
-<div id="27d6326b-a81c-415a-a0dc-08757ef08768" class="cell" data-tags="[&quot;notation-overlap&quot;,&quot;embed&quot;]">
+<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="85cbd8bd-d3ed-4793-9570-95ce7628b4de">
+<div id="85cbd8bd-d3ed-4793-9570-95ce7628b4de" class="cell" data-tags="[&quot;notation-overlap&quot;,&quot;embed&quot;]">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="table caption-top">
 <caption>MixSim overlap between cell types.</caption>
@@ -467,7 +474,7 @@
 <section class="section level2"><h2 id="overview">Overview<a class="anchor" aria-label="anchor" href="#overview"></a>
 </h2>
 <p>This vignette documents the synthetic first- and second-order moment generator <code><a href="../reference/simulate_hierarchical_grn_moments.html">simulate_hierarchical_grn_moments()</a></code> and how its outputs feed bulk mixture simulation. Mean profiles realise a target Gram matrix of pairwise cosines through the <strong>symmetric square root</strong> (=sK^{1/2}). The default (K) is equicorrelation at level () (<code>target_cosine</code>; not an ILR coordinate ()); <code>target_gram</code> sets unequal pairs. The scale (s) (<code>mean_scale</code>) sets column norms without changing angles. Prefer varying the Gram across scenarios when precision weights already control second-order dependence.</p>
-<p>Each cell type carries its own graph-constrained signed precision <span class="math inline">\boldsymbol{\Omega}_j</span>, mapped to <span class="math inline">\boldsymbol{\Sigma}_j=\boldsymbol{\Omega}_j^{-1}</span>. An undirected Gaussian Markov simulation separates four layers (<a href="#eq-ggm-pipeline" class="quarto-xref">Eq. 6</a>): graph <span class="math inline">\mathcal{G}_j</span>, signed weights <span class="math inline">W(\mathcal{G}_j)</span>, SPD precision <span class="math inline">\Omega_j</span>, and latent Gaussians (an optional observation layer can add Poisson–log-normal or zero-inflated counts). The <strong>graph</strong> and the <strong>precision</strong> must not be conflated: a binary adjacency is almost never itself positive definite. DeCovarT draws <span class="math inline">\mathcal{G}_j</span> via <code><a href="../reference/generate_random_network_skeleton.html">generate_random_network_skeleton()</a></code>, completes <span class="math inline">\Omega_j\succ 0</span> with <code><a href="../reference/build_normalised_precision.html">build_normalised_precision()</a></code>, and stacks the inverted slices with <code><a href="../reference/build_covariance_array_from_precision.html">build_covariance_array_from_precision()</a></code>. <a href="#sec-ggm-networks" class="quarto-xref">Sec. 4</a> develops the topology, weight, and SPD design in detail.</p>
+<p>Each cell type carries its own graph-constrained signed precision <span class="math inline">\boldsymbol{\Omega}_j</span>, mapped to <span class="math inline">\boldsymbol{\Sigma}_j=\boldsymbol{\Omega}_j^{-1}</span>. An undirected Gaussian Markov simulation separates four layers (<a href="04-4-network-overlap.html#eq-ggm-pipeline">4.4</a>): graph <span class="math inline">\mathcal{G}_j</span>, signed weights <span class="math inline">W(\mathcal{G}_j)</span>, SPD precision <span class="math inline">\Omega_j</span>, and latent Gaussians (an optional observation layer can add Poisson–log-normal or zero-inflated counts). The <strong>graph</strong> and the <strong>precision</strong> must not be conflated: a binary adjacency is almost never itself positive definite. DeCovarT draws <span class="math inline">\mathcal{G}_j</span> via <code><a href="../reference/generate_random_network_skeleton.html">generate_random_network_skeleton()</a></code>, completes <span class="math inline">\Omega_j\succ 0</span> with <code><a href="../reference/build_normalised_precision.html">build_normalised_precision()</a></code>, and stacks the inverted slices with <code><a href="../reference/build_covariance_array_from_precision.html">build_covariance_array_from_precision()</a></code>. <a href="04-4-network-overlap.html#sec-ggm-networks">4.4</a> develops the topology, weight, and SPD design in detail.</p>
 <div style="page-break-after: always;"></div>
 </section><section class="section level2"><h2 id="pipeline-api">Pipeline API<a class="anchor" aria-label="anchor" href="#pipeline-api"></a>
 </h2>
@@ -689,463 +696,10 @@ V(\boldsymbol{\mu})
 \tag{5}</span></span></p>
 <p>then column-normalised. Because <span class="math inline">\boldsymbol{u}</span> is not orthogonal to the blocks, the realised cosine exceeds <span class="math inline">\gamma</span> at finite <span class="math inline">J</span>. That construction remains the closest analogue of <code>AutoGeneS</code> shared-plus-private geometry <span class="citation" data-cites="alieeAutoGeneSAutomaticGene2021">(<a href="#ref-alieeAutoGeneSAutomaticGene2021" role="doc-biblioref">Aliee and Theis 2021</a>)</span>; the default generator is now <a href="#eq-mean-gram" class="quarto-xref">Eq. 2</a>, which hits <span class="math inline">K</span> exactly.</p>
 <div style="page-break-after: always;"></div>
-</section></section></section><section class="section level2"><h2 id="sec-ggm-networks">Undirected Gaussian Markov network generation<a class="anchor" aria-label="anchor" href="#sec-ggm-networks"></a>
+</section></section></section><section class="section level2"><h2 id="sec-covariance-generators">Covariances<a class="anchor" aria-label="anchor" href="#sec-covariance-generators"></a>
 </h2>
-<p><span id="eq-ggm-pipeline"><span class="math display">
-\mathcal{G} \longrightarrow W(\mathcal{G}) \longrightarrow \Omega \succ 0
-\longrightarrow \boldsymbol{x}_{\cdot c} \sim \mathcal{N}_G(\boldsymbol{\mu}_{\cdot j},\Omega^{-1})
-\tag{6}</span></span></p>
-<p>Here <span class="math inline">\mathcal{G}</span> is an <strong>undirected</strong> graph on the <span class="math inline">G</span> genes, not the gene count. <span class="math inline">W(\mathcal{G})</span> is a symmetric weighted matrix with the same off-diagonal support, <span class="math inline">\Omega</span> a strictly positive-definite precision, and <span class="math inline">\boldsymbol{x}_{\cdot c}</span> a cell profile. This section covers <strong>undirected</strong> Gaussian Markov / precision-graph simulation only. <code><a href="../reference/generate_random_network_skeleton.html">generate_random_network_skeleton()</a></code> draws <span class="math inline">\mathcal{G}</span>; <code><a href="../reference/build_normalised_precision.html">build_normalised_precision()</a></code> completes it to <span class="math inline">\Omega\succ 0</span> by an affine spectral shift; <code><a href="../reference/build_covariance_array_from_precision.html">build_covariance_array_from_precision()</a></code> maps each slice <span class="math inline">\boldsymbol{\Sigma}_j=\boldsymbol{\Omega}_j^{-1}</span> (cell types need not share one network).</p>
-<div id="fig-ggm-pipeline" class="quarto-float quarto-figure quarto-figure-center" alt="Graphical model. A fixed graph script-G determines signed weights W(script-G), which determine the positive-definite precision Omega. Inside a plate over i = 1 to n, Omega and a fixed mean mu_i generate the latent Gaussian profile X_i, which optionally generates observed counts Y_i through a dashed arrow.">
-<figure class="quarto-float quarto-float-fig"><div aria-describedby="fig-ggm-pipeline-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="figures/tikz/fig-ggm-pipeline.svg" alt="Graphical model. A fixed graph script-G determines signed weights W(script-G), which determine the positive-definite precision Omega. Inside a plate over i = 1 to n, Omega and a fixed mean mu_i generate the latent Gaussian profile X_i, which optionally generates observed counts Y_i through a dashed arrow.">
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ggm-pipeline-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure 4: Undirected simulation pipeline from topology to observations (optional observation layer dashed).
-</figcaption></figure>
-</div>
-<section class="level2"><h3 id="graph-structure-generators">Graph structure generators<a class="anchor" aria-label="anchor" href="#graph-structure-generators"></a>
-</h3>
-<p><span id="eq-partial-cor"><span class="math display">
-\varrho_{gh\mid -\{g,h\}}
-=
--\frac{\Omega_{gh}}{\sqrt{\Omega_{gg}\Omega_{hh}}}
-\tag{7}</span></span></p>
-<p><a href="#tbl-topologies" class="quarto-xref">Table 1</a> compares the main <strong>undirected</strong> topology families used in GGM benchmarks, with R entry points. <a href="#fig-topologies" class="quarto-xref">Figure 5</a> sketches the six families most often used in random-like network structure generation.</p>
-<div id="tbl-topologies" class="quarto-float quarto-figure quarto-figure-center">
-<figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-topologies-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table 1: Topology families for undirected GGM simulation (R-focused).
-</figcaption><div aria-describedby="tbl-topologies-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<table class="table caption-top">
-<colgroup>
-<col style="width: 20%">
-<col style="width: 20%">
-<col style="width: 20%">
-<col style="width: 20%">
-<col style="width: 20%">
-</colgroup>
-<thead><tr class="header">
-<th>Structure</th>
-<th>Definition and controls</th>
-<th>R entry points</th>
-<th>Advantages</th>
-<th>Limitations</th>
-</tr></thead>
-<tbody>
-<tr class="odd">
-<td><strong>Erdős–Rényi</strong></td>
-<td>Each edge present independently with probability <span class="math inline">q</span>; <span class="math inline">q=d_{\mathrm{avg}}/(p-1)</span> targets average degree</td>
-<td>
-<code>huge::huge.generator(graph="random")</code> <span class="citation" data-cites="R-huge">(<a href="#ref-R-huge" role="doc-biblioref">Jiang et al. 2026</a>)</span>; <code>BDgraph::graph.sim(graph="random")</code> <span class="citation" data-cites="R-BDgraph">(<a href="#ref-R-BDgraph" role="doc-biblioref">Mohammadi and Wit 2025</a>)</span>; DeCovarT <code>graph_model = "erdos_renyi"</code>
-</td>
-<td>Exact sparsity control in expectation; few nuisance parameters</td>
-<td>Narrow degree distribution; little modular organisation</td>
-</tr>
-<tr class="even">
-<td><strong>Band / AR</strong></td>
-<td>Edge <span class="math inline">j</span>–<span class="math inline">k</span> if <span class="math inline">1\le\lvert j-k\rvert\le b</span>
-</td>
-<td>
-<code>huge.generator(graph="band")</code> <span class="citation" data-cites="R-huge">(<a href="#ref-R-huge" role="doc-biblioref">Jiang et al. 2026</a>)</span>; <code>BDgraph::bdgraph.sim(graph="AR(1)")</code> / <code>"AR(2)"</code> <span class="citation" data-cites="R-BDgraph">(<a href="#ref-R-BDgraph" role="doc-biblioref">Mohammadi and Wit 2025</a>)</span>
-</td>
-<td>Local dependence and controlled max degree</td>
-<td>Artificial gene ordering; no hubs or modules</td>
-</tr>
-<tr class="odd">
-<td><strong>Hub / star</strong></td>
-<td>
-<span class="math inline">g</span> groups; one centre linked to remaining members</td>
-<td>
-<code>huge.generator(graph="hub")</code> <span class="citation" data-cites="R-huge">(<a href="#ref-R-huge" role="doc-biblioref">Jiang et al. 2026</a>)</span>; <code>graph.sim(graph="hub")</code> / <code>"star"</code> <span class="citation" data-cites="R-BDgraph">(<a href="#ref-R-BDgraph" role="doc-biblioref">Mohammadi and Wit 2025</a>)</span>; DeCovarT <code>graph_model = "hub"</code>
-</td>
-<td>Stress-tests high-degree regulators</td>
-<td>Pure stars omit cross-talk</td>
-</tr>
-<tr class="even">
-<td><strong>Scale-free</strong></td>
-<td>Preferential attachment (e.g. Barabási–Albert with <span class="math inline">m</span> edges per new node)</td>
-<td>
-<code>huge.generator(graph="scale-free")</code> <span class="citation" data-cites="R-huge">(<a href="#ref-R-huge" role="doc-biblioref">Jiang et al. 2026</a>)</span>; DeCovarT <code>graph_model = "scale_free"</code>
-</td>
-<td>Heterogeneous degrees</td>
-<td>Weak modularity under plain BA growth</td>
-</tr>
-<tr class="odd">
-<td><strong>Cluster / SBM</strong></td>
-<td>Within-block edge probability exceeds between-block <span class="citation" data-cites="hollandStochasticBlockmodelsFirst1983">(<a href="#ref-hollandStochasticBlockmodelsFirst1983" role="doc-biblioref">Holland et al. 1983</a>)</span>
-</td>
-<td>
-<code>huge.generator(graph="cluster")</code> <span class="citation" data-cites="R-huge">(<a href="#ref-R-huge" role="doc-biblioref">Jiang et al. 2026</a>)</span>; DeCovarT <code>graph_model = "stochastic_block_model"</code>
-</td>
-<td>Pathway / module structure</td>
-<td>Equal blocks can be unrealistically regular</td>
-</tr>
-<tr class="even">
-<td><strong>Small-world / lattice / circle</strong></td>
-<td>High clustering with short paths, or fixed neighbourhoods <span class="citation" data-cites="wattsCollectiveDynamicsSmallworld1998">(<a href="#ref-wattsCollectiveDynamicsSmallworld1998" role="doc-biblioref">Watts and Strogatz 1998</a>)</span>
-</td>
-<td>DeCovarT <code>graph_model = "small_world"</code> (Watts–Strogatz); <code>BDgraph::graph.sim(graph="smallworld")</code> <span class="citation" data-cites="R-BDgraph">(<a href="#ref-R-BDgraph" role="doc-biblioref">Mohammadi and Wit 2025</a>)</span>
-</td>
-<td>Local modules and spatial organisation</td>
-<td>Narrow degrees; needs a defensible ordering</td>
-</tr>
-</tbody>
-</table>
-</div>
-</figure>
-</div>
-<div id="fig-topologies" class="quarto-float quarto-figure quarto-figure-center">
-<figure class="quarto-float quarto-float-fig"><div aria-describedby="fig-topologies-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="figures/fig_network_topologies_six.png">
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-topologies-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure 5: Six undirected topology families used in GGM simulation: Erdős–Rényi, Barabási–Albert (preferential attachment / scale-free), stochastic block (cluster), band / AR, star / hub, and small-world (Watts–Strogatz).
-</figcaption></figure>
-</div>
-<p>Not every topology is equally useful as a <strong>gene-regulatory</strong> prior. The three simulation studies in <a href="#tbl-studies" class="quarto-xref">Table 3</a>, together with classical network biology, suggest the following reading.</p>
-<div id="tbl-topology-biology" class="quarto-float quarto-figure quarto-figure-center">
-<figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-topology-biology-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table 2: Biological interpretability of undirected topology families.
-</figcaption><div aria-describedby="tbl-topology-biology-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<table class="table caption-top" style="width:100%;">
-<colgroup>
-<col style="width: 21%">
-<col style="width: 31%">
-<col style="width: 46%">
-</colgroup>
-<thead><tr class="header">
-<th>Family</th>
-<th>Biological reading</th>
-<th>Why it matters for DeCovarT</th>
-</tr></thead>
-<tbody>
-<tr class="odd">
-<td><strong>Star / hub</strong></td>
-<td>Master-regulator TF with many targets; one-to-many signalling</td>
-<td>Stress-tests recovery of a few high-degree hubs that dominate partial correlations <span class="citation" data-cites="wuEstimatingHeterogeneousGene2022 federicoStructureLearningGene2023">(<a href="#ref-wuEstimatingHeterogeneousGene2022" role="doc-biblioref">Wu and Luo 2022</a>; <a href="#ref-federicoStructureLearningGene2023" role="doc-biblioref">Federico et al. 2023</a>)</span>
-</td>
-</tr>
-<tr class="even">
-<td><strong>Scale-free (BA)</strong></td>
-<td>Preferential attachment produces a heavy-tailed degree distribution and several hubs <span class="citation" data-cites="barabasiEmergenceScalingRandom1999">(<a href="#ref-barabasiEmergenceScalingRandom1999" role="doc-biblioref">Barabási and Albert 1999</a>)</span>
-</td>
-<td>Standard high-dimensional GGM stress test used by SILGGM via <code>huge</code> <span class="citation" data-cites="zhangSILGGMExtensivePackage2018">(<a href="#ref-zhangSILGGMExtensivePackage2018" role="doc-biblioref">Zhang et al. 2018</a>)</span>; useful for testing degree heterogeneity, but not a default empirical model of gene regulation</td>
-</tr>
-<tr class="odd">
-<td><strong>Cluster / SBM</strong></td>
-<td>Co-regulated modules / pathways with dense within-block links <span class="citation" data-cites="hollandStochasticBlockmodelsFirst1983">(<a href="#ref-hollandStochasticBlockmodelsFirst1983" role="doc-biblioref">Holland et al. 1983</a>)</span>
-</td>
-<td>Matches pathway organisation; BLGGM’s global block partition is SBM-like before finer within-block motifs <span class="citation" data-cites="wuEstimatingHeterogeneousGene2022">(<a href="#ref-wuEstimatingHeterogeneousGene2022" role="doc-biblioref">Wu and Luo 2022</a>)</span>
-</td>
-</tr>
-<tr class="even">
-<td><strong>Small-world</strong></td>
-<td>High local clustering with short paths (ring + shortcuts) <span class="citation" data-cites="wattsCollectiveDynamicsSmallworld1998">(<a href="#ref-wattsCollectiveDynamicsSmallworld1998" role="doc-biblioref">Watts and Strogatz 1998</a>)</span>
-</td>
-<td>Local co-expression neighbourhoods plus long-range regulatory shortcuts; useful when modularity is soft rather than hard blocks <span class="citation" data-cites="federicoStructureLearningGene2023">(<a href="#ref-federicoStructureLearningGene2023" role="doc-biblioref">Federico et al. 2023</a>)</span>
-</td>
-</tr>
-<tr class="odd">
-<td><strong>Band / AR</strong></td>
-<td>Ordered local dependence only</td>
-<td>Useful numerical control, but gene indices rarely encode a natural order—limited biological fidelity <span class="citation" data-cites="zhangSILGGMExtensivePackage2018">(<a href="#ref-zhangSILGGMExtensivePackage2018" role="doc-biblioref">Zhang et al. 2018</a>)</span>
-</td>
-</tr>
-<tr class="even">
-<td><strong>Erdős–Rényi</strong></td>
-<td>Homogeneous random wiring</td>
-<td>Null / baseline sparsity; little pathway or hub structure <span class="citation" data-cites="zhangSILGGMExtensivePackage2018">(<a href="#ref-zhangSILGGMExtensivePackage2018" role="doc-biblioref">Zhang et al. 2018</a>)</span>
-</td>
-</tr>
-</tbody>
-</table>
-</div>
-</figure>
-</div>
-<div id="nte-scale-free">
-<div class="decovart-callout callout-note">
-<blockquote>
-<p><strong>Note 4: The scale-free hypothesis: a useful stress test, not a biological default</strong></p>
-<p>The phrase <em>scale-free network</em> usually means that the degree distribution follows a power law, <span class="math inline">\Pr(K=k)\propto k^{-\alpha}</span>, at least above a lower cut-off. This statistical statement is distinct from the Barabási–Albert (BA) growth mechanism. Preferential attachment can generate a power law, but observing a heavy-tailed degree distribution does not establish preferential attachment; other mechanisms can produce similar tails, and variants of preferential attachment need not produce a pure power law <span class="citation" data-cites="lima-mendezPowerfulLawPower2009 broidoScalefreeNetworksAre2019">(<a href="#ref-lima-mendezPowerfulLawPower2009" role="doc-biblioref"><span class="nocase">Lima-Mendez and van Helden</span> 2009</a>; <a href="#ref-broidoScalefreeNetworksAre2019" role="doc-biblioref">Broido and Clauset 2019</a>)</span>.</p>
-<p>Whether biological networks are scale-free has therefore remained contested. Early claims often relied on approximately straight log–log degree plots. Such plots are not goodness-of-fit tests: binning, the plotting scale, a small number of hubs, and incomplete or biased sampling can all make non-power-law distributions appear linear. The underlying graph representation matters as well. For example, pool metabolites can become artificial hubs in metabolic graphs, while protein-interaction networks depend strongly on the assay and sampling scheme <span class="citation" data-cites="lima-mendezPowerfulLawPower2009">(<a href="#ref-lima-mendezPowerfulLawPower2009" role="doc-biblioref"><span class="nocase">Lima-Mendez and van Helden</span> 2009</a>)</span>. A power law should instead be fitted to the discrete degree data, tested for plausibility, and compared on the same support with alternatives such as log-normal, exponential, stretched-exponential, and power-law-with-cut-off distributions.</p>
-<p>The evidence is not uniformly negative. Using adjacency-spectrum distributions rather than degree alone, Takahashi and colleagues classified eight protein–protein interaction networks as scale-free <span class="citation" data-cites="takahashiDiscriminatingDifferentClasses2012">(<a href="#ref-takahashiDiscriminatingDifferentClasses2012" role="doc-biblioref">Takahashi et al. 2012</a>)</span>. This was a relative model-selection result: BA-like networks fitted better than the two candidate alternatives, Erdős–Rényi and Watts–Strogatz networks. It did not show that a power law was an adequate absolute model, that preferential attachment generated the observed networks, or that unobserved interactions would preserve the classification. The authors explicitly noted both the restricted candidate set and possible sampling artefacts.</p>
-<p>A broader test of 928 real-world network data sets reached a more cautious conclusion <span class="citation" data-cites="broidoScalefreeNetworksAre2019">(<a href="#ref-broidoScalefreeNetworksAre2019" role="doc-biblioref">Broido and Clauset 2019</a>)</span>. Across all domains, only 4% met the strongest scale-free criterion, whereas a log-normal distribution fitted as well as or better than a power law for 88% of degree distributions. Among the biological networks, 63% showed neither direct nor indirect evidence of scale-free structure, although 6% met the strongest criterion, principally metabolic networks. These proportions depend on the network corpus and the operational definition of scale-freeness, but they reject a universal scale-free law rather than excluding scale-free structure from every biological system.</p>
-</blockquote>
-</div>
-</div>
-<p><a href="#tbl-studies" class="quarto-xref">Table 3</a> summarises how recent simulation studies combine topology, precision construction, and mean / observation models.</p>
-<div id="tbl-studies" class="quarto-float quarto-figure quarto-figure-center">
-<figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-studies-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table 3: Literature survey of undirected graph → precision → observation designs.
-</figcaption><div aria-describedby="tbl-studies-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<table class="table caption-top">
-<colgroup>
-<col style="width: 20%">
-<col style="width: 20%">
-<col style="width: 20%">
-<col style="width: 20%">
-<col style="width: 20%">
-</colgroup>
-<thead><tr class="header">
-<th>Source</th>
-<th>Graph structures</th>
-<th>Precision construction</th>
-<th>Mean / observation</th>
-<th>Purpose</th>
-</tr></thead>
-<tbody>
-<tr class="odd">
-<td>PLNnetwork <span class="citation" data-cites="chiquetVariationalInferenceSparse2018">(<a href="#ref-chiquetVariationalInferenceSparse2018" role="doc-biblioref">Chiquet et al. 2018</a>)</span>
-</td>
-<td>Erdős–Rényi, preferential attachment, affiliation</td>
-<td>
-<span class="math inline">\Omega = v\mathbf{A}_{\mathcal{G}} + \operatorname{diag}(\lvert\lambda_{\min}(v\mathbf{A}_{\mathcal{G}})\rvert + u)</span> (their paper writes <span class="math inline">vG</span> for the adjacency)</td>
-<td>Latent log-abundance <span class="math inline">XB</span>; compositional / multinomial counts</td>
-<td>Count-network estimators under compositionality</td>
-</tr>
-<tr class="even">
-<td>SILGGM <span class="citation" data-cites="zhangSILGGMExtensivePackage2018">(<a href="#ref-zhangSILGGMExtensivePackage2018" role="doc-biblioref">Zhang et al. 2018</a>)</span>
-</td>
-<td>Band, hub, Erdős–Rényi, scale-free via <code>huge</code>
-</td>
-<td>Package covariance / precision simulation</td>
-<td>Centred Gaussian; focus on precision entries</td>
-<td>Large-<span class="math inline">p</span> inferential and computational stress tests</td>
-</tr>
-<tr class="odd">
-<td>BLGGM <span class="citation" data-cites="wuEstimatingHeterogeneousGene2022">(<a href="#ref-wuEstimatingHeterogeneousGene2022" role="doc-biblioref">Wu and Luo 2022</a>)</span>
-</td>
-<td>Block mixtures of dense, circle, star, signed modules</td>
-<td>Module matrices with structured signed off-diagonals</td>
-<td>Cell-type-specific <span class="math inline">\mu_k</span>, <span class="math inline">\Omega_k</span>; expression-dependent dropout</td>
-<td>Joint clustering, heterogeneous networks, zero inflation</td>
-</tr>
-</tbody>
-</table>
-</div>
-</figure>
-</div>
-<p>Several conclusions follow.</p>
-<ol type="1">
-<li>
-<strong>Band</strong> is not intrinsically a random-graph model: its support is usually deterministic once the bandwidth is fixed. Hub constructions are often partly deterministic as well. Erdős–Rényi, preferential attachment, and stochastic block models are genuinely stochastic.</li>
-<li>A positive off-diagonal entry in <span class="math inline">\Omega</span> encodes a <strong>negative</strong> partial correlation (<a href="#eq-partial-cor" class="quarto-xref">Eq. 7</a>). Uniformly positive precision weights therefore induce uniformly negative edgewise partial correlations; random or signed biological weights are needed when activation-like and inhibition-like associations matter.</li>
-<li>
-<strong>BLGGM is a two-scale hybrid</strong> <span class="citation" data-cites="wuEstimatingHeterogeneousGene2022">(<a href="#ref-wuEstimatingHeterogeneousGene2022" role="doc-biblioref">Wu and Luo 2022</a>)</span>, shown in <a href="#fig-blggm-two-pronged" class="quarto-xref">Figure 6</a>:
-<ul>
-<li>
-<strong>Global partition.</strong> Genes are assigned to blocks (a stochastic-block–like cut); between-block edges are sparse.</li>
-<li>
-<strong>Local motifs.</strong> Inside each block the topology can be a dense clique, a circle, a star / hub, or a signed dense module, so distinct blocks can stand for distinct regulatory regimes (co-expression programmes, cyclic motifs, master-regulator hubs). Signs may differ across modules or cell types.</li>
-</ul>
-The construction remains fully undirected, but it is richer than a flat Erdős–Rényi draw. DeCovarT’s exported generators currently expose the three families most useful as standalone benchmarks: <code>scale_free</code>, <code>stochastic_block_model</code>, and <code>small_world</code>.</li>
-</ol>
-<div id="fig-blggm-two-pronged" class="quarto-float quarto-figure quarto-figure-center">
-<figure class="quarto-float quarto-float-fig"><div aria-describedby="fig-blggm-two-pronged-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="figures/fig_blggm_two_pronged.png" style="width:90.0%">
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-blggm-two-pronged-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure 6: Two-pronged BLGGM-style topology: a global stochastic-block partition of genes, then a local motif (dense module, star, or circle) inside each block <span class="citation" data-cites="wuEstimatingHeterogeneousGene2022">(<a href="#ref-wuEstimatingHeterogeneousGene2022" role="doc-biblioref">Wu and Luo 2022</a>)</span>.
-</figcaption></figure>
-</div>
-</section><section class="level2"><h3 id="weight-design-and-random-signs">Weight design and random signs<a class="anchor" aria-label="anchor" href="#weight-design-and-random-signs"></a>
-</h3>
-<p>Topology generators return a binary undirected support <span class="math inline">E</span>. <strong>Signs and magnitudes</strong> are a separate design layer <span class="math inline">W(\mathcal{G})</span> in <a href="#eq-ggm-pipeline" class="quarto-xref">Eq. 6</a>: they are assigned <em>after</em> (or jointly with) the skeleton, then completed to an SPD precision. Remember that</p>
-<p><span id="eq-sign-flip"><span class="math display">
-\operatorname{sign}(\varrho_{gh\mid -\{g,h\}})
-=
--\operatorname{sign}(\Omega_{jk})
-\tag{8}</span></span></p>
-<p>see <a href="#eq-partial-cor" class="quarto-xref">Eq. 7</a>, so a positive precision weight is an inhibitory partial correlation. <a href="#tbl-weights" class="quarto-xref">Table 4</a> contrasts three standard undirected strategies.</p>
-<div id="tbl-weights" class="quarto-float quarto-figure quarto-figure-center">
-<figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-weights-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table 4: Three undirected strategies for signed / random edge weights after a fixed skeleton.
-</figcaption><div aria-describedby="tbl-weights-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<table class="table caption-top">
-<colgroup>
-<col style="width: 25%">
-<col style="width: 25%">
-<col style="width: 25%">
-<col style="width: 25%">
-</colgroup>
-<thead><tr class="header">
-<th>Approach</th>
-<th>What is randomised</th>
-<th>How <span class="math inline">\Omega</span> is obtained</th>
-<th>When to use</th>
-</tr></thead>
-<tbody>
-<tr class="odd">
-<td><strong>i.i.d. edge signs</strong></td>
-<td>For each <span class="math inline">\{j,k\}\in E</span>, draw <span class="math inline">s_{jk}\in\{-1,+1\}</span> (e.g. fair coin or <span class="math inline">\mathbb{P}(+)=\pi</span>) and magnitude <span class="math inline">m_{jk}&gt;0</span>; set <span class="math inline">W_{jk}=W_{kj}=s_{jk}m_{jk}</span>
-</td>
-<td>Support-preserving SPD map of <span class="math inline">W</span> (spectral shift, diagonal dominance, …)</td>
-<td>Simple signed ER / hub / SBM benchmarks; explicit control of the inhibitory fraction</td>
-</tr>
-<tr class="even">
-<td><strong>Partial-correlation scaling</strong></td>
-<td>Fill a symmetric matrix <span class="math inline">P</span> with <span class="math inline">P_{gh}=0</span> off <span class="math inline">E</span> and <span class="math inline">P_{gh}\in(-1,1)</span> (signed) on <span class="math inline">E</span>; ensure <span class="math inline">\operatorname{sr}(P)&lt;1</span>
-</td>
-<td>
-<span class="math inline">\Omega = A^{1/2}(I-P)A^{1/2}</span> (<a href="#eq-partial-scale" class="quarto-xref">Eq. 11</a>)</td>
-<td>Direct control of partial-correlation signs and strengths</td>
-</tr>
-<tr class="odd">
-<td>
-<strong>G-Wishart</strong> (<code>BDgraph::rgwish()</code>)</td>
-<td>Continuous random <span class="math inline">\Omega</span> on the fixed graph zeros</td>
-<td>
-<span class="math inline">\Omega\sim W_{\mathcal{G}}(b,D)</span> already SPD <span class="citation" data-cites="R-BDgraph BDgraph2019">(<a href="#ref-R-BDgraph" role="doc-biblioref">Mohammadi and Wit 2025</a>, <a href="#ref-BDgraph2019" role="doc-biblioref">2019</a>)</span>
-</td>
-<td>Heterogeneous random weights without hand-tuned magnitudes; Bayesian-style replicates</td>
-</tr>
-</tbody>
-</table>
-</div>
-</figure>
-</div>
-<section class="level3"><h4 id="i-i-d--signs-on-a-fixed-skeleton">i.i.d. signs on a fixed skeleton<a class="anchor" aria-label="anchor" href="#i-i-d--signs-on-a-fixed-skeleton"></a>
-</h4>
-<p>Draw <span class="math inline">\mathcal{G}</span> (ER, band, hub, …). Independently for each undirected edge,</p>
-<p><span id="eq-iid-signs"><span class="math display">
-W_{jk}=W_{kj}=s_{jk}\,m_{jk},
-\qquad
-s_{jk}\in\{-1,+1\},
-\quad m_{jk}&gt;0,
-\tag{9}</span></span></p>
-<p>then apply a support-preserving SPD completion (next section). Uniform positive loadings <span class="math inline">W=v\mathbf{A}_{\mathcal{G}}</span> (adjacency of <span class="math inline">\mathcal{G}</span>) are the special case <span class="math inline">s_{jk}\equiv +1</span> used by PLN-style and many <code>huge</code> simulations <span class="citation" data-cites="chiquetVariationalInferenceSparse2018">(<a href="#ref-chiquetVariationalInferenceSparse2018" role="doc-biblioref">Chiquet et al. 2018</a>)</span>—all partial correlations then share the same sign. DeCovarT uses i.i.d. signs with inhibitory fraction <code>prop_inhibitory</code> and magnitude <span class="math inline">v</span> (<code>precision_scale</code>) baked into <span class="math inline">\boldsymbol{W}</span> before the spectral SPD completion.</p>
-</section><section class="level3"><h4 id="partial-correlation-scaling-and-why-i-p">Partial-correlation scaling and why <span class="math inline">I-P</span>
-<a class="anchor" aria-label="anchor" href="#partial-correlation-scaling-and-why-i-p"></a>
-</h4>
-<p>In a Gaussian Markov model the <strong>matrix of partial correlations</strong> (with ones on the diagonal) relates to the precision by a diagonal congruence. Write the off-diagonal partial correlations as a symmetric matrix <span class="math inline">P</span> with</p>
-<p><span id="eq-R-support"><span class="math display">
-P_{gg}=0,
-\qquad
-P_{gh}
-=
-\begin{cases}
-\varrho_{gh\mid -\{g,h\}} &amp; \{g,h\}\in E,\\
-0 &amp; \{g,h\}\notin E,
-\end{cases}
-\tag{10}</span></span></p>
-<p>and choose magnitudes so that the spectral radius satisfies <span class="math inline">\operatorname{sr}(P)&lt;1</span>. Then</p>
-<p><span id="eq-partial-scale"><span class="math display">
-\Omega
-=
-A^{1/2}(I-P)A^{1/2}
-\tag{11}</span></span></p>
-<p>for a positive diagonal <span class="math inline">A</span> (often <span class="math inline">A=I</span> after standardising margins). <span class="math inline">P</span> is this partial-correlation matrix, not a donor count, and <span class="math inline">\varrho</span> is a partial correlation, not an ILR coordinate.</p>
-</section><section class="level3"><h4 id="g-wishart-draws-on-a-fixed-graph">G-Wishart draws on a fixed graph<a class="anchor" aria-label="anchor" href="#g-wishart-draws-on-a-fixed-graph"></a>
-</h4>
-<p>Given adjacency <span class="math inline">\mathcal{G}</span>, <code>BDgraph::rgwish()</code> samples <span class="math inline">\Omega\sim W_{\mathcal{G}}(b,D)</span> already positive definite and with <span class="math inline">\Omega_{jk}=0</span> whenever <span class="math inline">(j,k)\notin E</span> <span class="citation" data-cites="R-BDgraph BDgraph2019">(<a href="#ref-R-BDgraph" role="doc-biblioref">Mohammadi and Wit 2025</a>, <a href="#ref-BDgraph2019" role="doc-biblioref">2019</a>)</span>. Signs and magnitudes arise from the continuous distribution rather than from an explicit coin-flip layer. This is the most “automatic” signed-weight generator once the skeleton is fixed; the trade-off is less direct control of the inhibitory fraction than <a href="#eq-iid-signs" class="quarto-xref">Eq. 9</a> or <a href="#eq-partial-scale" class="quarto-xref">Eq. 11</a>.</p>
-</section></section><section class="level2"><h3 id="positive-definiteness-strategies">Positive-definiteness strategies<a class="anchor" aria-label="anchor" href="#positive-definiteness-strategies"></a>
-</h3>
-<p><a href="#tbl-pd" class="quarto-xref">Table 5</a> contrasts constructions that turn a weighted support <span class="math inline">W</span> (or a partial-correlation design) into <span class="math inline">\Omega\succ 0</span>. DeCovarT’s <code><a href="../reference/build_normalised_precision.html">build_normalised_precision()</a></code> implements the uniform spectral shift below, with diagonal cushion <span class="math inline">u</span> (<code>precision_shift</code>):</p>
-<p><span class="math display">
-\boldsymbol{\Omega}
-=
-\boldsymbol{W}
-+
-\bigl(
-  \lvert\lambda_{\min}(\boldsymbol{W})\rvert + u
-\bigr)
-\mathbf{I}.
-</span></p>
-<div id="tbl-pd" class="quarto-float quarto-figure quarto-figure-center">
-<figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-pd-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table 5: Support-preserving maps from a weighted graph to <span class="math inline">\Omega\succ 0</span>. Eigenvalue clipping (reconstruct <span class="math inline">Q\Lambda_{\mathrm{clip}}Q^{\top}</span>) fills structural zeros, so it is omitted from the generative truth; nearest-PD projections are repair tools, not support-preserving simulators.
-</figcaption><div aria-describedby="tbl-pd-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<table class="table caption-top">
-<colgroup>
-<col style="width: 24%">
-<col style="width: 24%">
-<col style="width: 26%">
-<col style="width: 24%">
-</colgroup>
-<thead><tr class="header">
-<th>Construction</th>
-<th>Formula</th>
-<th style="text-align: center;">Support preserved?</th>
-<th>Role</th>
-</tr></thead>
-<tbody>
-<tr class="odd">
-<td>Spectral / PLN loading</td>
-<td><span class="math inline">\Omega=W+(\lvert\lambda_{\min}(W)\rvert+u)I</span></td>
-<td style="text-align: center;">Yes</td>
-<td>DeCovarT default; same affine shift as <code>huge</code> / PLN <span class="citation" data-cites="chiquetVariationalInferenceSparse2018">(<a href="#ref-chiquetVariationalInferenceSparse2018" role="doc-biblioref">Chiquet et al. 2018</a>)</span>
-</td>
-</tr>
-<tr class="even">
-<td>Partial-correlation scaling</td>
-<td>
-<span class="math inline">\Omega=A^{1/2}(I-P)A^{1/2}</span>, <span class="math inline">\operatorname{sr}(P)&lt;1</span>
-</td>
-<td style="text-align: center;">Yes</td>
-<td>Signs and strengths set on the partial-correlation scale (<a href="#eq-partial-scale" class="quarto-xref">Eq. 11</a>)</td>
-</tr>
-<tr class="odd">
-<td>Graph Laplacian / M-matrix</td>
-<td><span class="math inline">\Omega=L_{\mathcal{G}}+\varepsilon I</span></td>
-<td style="text-align: center;">Yes</td>
-<td>Off-diagonals non-positive ⇒ all edgewise partial correlations positive</td>
-</tr>
-<tr class="even">
-<td>G-Wishart</td>
-<td><span class="math inline">\Omega\sim W_{\mathcal{G}}(b,D)</span></td>
-<td style="text-align: center;">Yes</td>
-<td>Heterogeneous random weights; <code>BDgraph::rgwish()</code> <span class="citation" data-cites="R-BDgraph">(<a href="#ref-R-BDgraph" role="doc-biblioref">Mohammadi and Wit 2025</a>)</span>
-</td>
-</tr>
-</tbody>
-</table>
-</div>
-</figure>
-</div>
-<section class="level3"><h4 id="why-the-uniform-spectral-shift-is-attractive">Why the uniform spectral shift is attractive<a class="anchor" aria-label="anchor" href="#why-the-uniform-spectral-shift-is-attractive"></a>
-</h4>
-<p>If <span class="math inline">W=Q\Lambda Q^{\top}</span>, then (<a href="#eq-spectral-shift" class="quarto-xref">Eq. 12</a>)</p>
-<p><span id="eq-spectral-shift"><span class="math display">
-W+cI = Q(\Lambda+cI)Q^{\top}.
-\tag{12}</span></span></p>
-<p>Every eigenvalue increases by <span class="math inline">c</span>, while every off-diagonal of <span class="math inline">W</span> is unchanged, so the edge set</p>
-<p><span id="eq-edge-set"><span class="math display">
-E=\{(j,k):j&lt;k,\ \Omega_{jk}\neq 0\}
-\tag{13}</span></span></p>
-<p>is identical before and after loading—and <strong>signs of</strong> <span class="math inline">W</span> are preserved.</p>
-<p>The floor <span class="math inline">\varepsilon</span> also controls the condition number</p>
-<p><span id="eq-omega-kappa"><span class="math display">
-\kappa(\Omega)=\frac{\lambda_{\max}(\Omega)}{\lambda_{\min}(\Omega)}.
-\tag{14}</span></span></p>
-<p>Large loading yields a well-conditioned but weakly dependent network; loading only slightly above <span class="math inline">-\lambda_{\min}</span> strengthens dependence but can make estimation fragile. Benchmarks should report partial-correlation distributions and <span class="math inline">\kappa(\Omega)</span>, not only the adjacency.</p>
-<p>If a Cholesky factor of <span class="math inline">\boldsymbol{\Omega}</span> still fails after this loading, <code><a href="../reference/build_normalised_precision.html">build_normalised_precision()</a></code> repeats the same affine shift with a larger <span class="math inline">u</span> until <span class="math inline">\boldsymbol{\Omega}\succ 0</span> strictly. If <span class="math inline">\boldsymbol{\Sigma}=\boldsymbol{\Omega}^{-1}</span> then fails to factor—typical of hub graphs with a tiny <span class="math inline">u</span>—<code><a href="../reference/simulate_hierarchical_grn_moments.html">simulate_hierarchical_grn_moments()</a></code> (and <code><a href="../reference/build_covariance_array_from_precision.html">build_covariance_array_from_precision()</a></code>) increases that same diagonal loading on <span class="math inline">\boldsymbol{\Omega}</span> until both matrices are strictly positive definite. Off-diagonal support and signs of <span class="math inline">W</span> are unchanged.</p>
-</section></section><section class="level2"><h3 id="cell-type-covariances-build_covariance_array_from_precision">Cell-type covariances: <code>build_covariance_array_from_precision()</code>
-<a class="anchor" aria-label="anchor" href="#cell-type-covariances-build_covariance_array_from_precision"></a>
-</h3>
-<p>By default each cell type has its own precision (and thus covariance),</p>
-<p><span class="math display">
-\boldsymbol{\Sigma}_j
-=
-\boldsymbol{\Omega}_j^{-1},
-\qquad
-j=1,\ldots,J,
-</span></p>
-<p>stacked as an array in <span class="math inline">\mathcal{M}_{G\times G\times J}</span>. Shared networks remain available by supplying the same adjacency (or the same graph model seed path) for every type.</p>
-<div id="nte-gaussian-convolution">
-<div class="decovart-callout callout-note">
-<blockquote>
-<p><strong>Note 5: Why the bulk covariance is <span class="math inline">\sum_j p_j^{2}\boldsymbol{\Sigma}_j</span></strong></p>
-<p>If each latent profile is <span class="math inline">\boldsymbol{x}_{\cdot j}\sim\mathcal{N}_{G}(\boldsymbol{\mu}_{\cdot j},\boldsymbol{\Sigma}_j)</span> independently, the bulk <span class="math inline">\boldsymbol{y}=\sum_j p_j\boldsymbol{x}_{\cdot j}</span> is an <strong>affine</strong> image of a stacked Gaussian vector. Affine images of multivariate Gaussians remain Gaussian, with mean <span class="math inline">\boldsymbol{\mu}\boldsymbol{p}</span> and covariance <span class="math inline">\sum_j p_j^{2}\boldsymbol{\Sigma}_j</span> (the <span class="math inline">p_j^{2}</span> factor is the square of the linear coefficient, not a mixture-weight identity). That is the conditional law used in the article (Gaussian convolution with covariance <span class="math inline">\sum_j p_j^{2}\boldsymbol{\Sigma}_j</span>; see the log-likelihood derivation in <code>article/main.tex</code>) and by <code><a href="../reference/simulate_bulk_mixture.html">simulate_bulk_mixture()</a></code>. Downstream bulk simulation therefore uses</p>
-<p><span class="math display">
-\boldsymbol{y}\mid(\boldsymbol{\zeta},\boldsymbol{p})
-\sim
-\mathcal{N}_{G}\bigl(\boldsymbol{\mu}\boldsymbol{p},
-\textstyle\sum_j p_j^{2}\boldsymbol{\Sigma}_j\bigr).
-</span></p>
-</blockquote>
-</div>
-</div>
-</section><section class="level2"><h3 id="sec-imbalanced">Imbalanced cellular proportions<a class="anchor" aria-label="anchor" href="#sec-imbalanced"></a>
+<p>Two vignettes build the cell-type covariances. Covariances with a prescribed geometry (volume, shape, orientation, low-rank subspaces) and with a target covariance share of the Fisher information are in <a href="04-3-covariance-structures.html">4.3, covariance structures</a>; covariances from sparse gene networks scaled to a target overlap are in <a href="04-4-network-overlap.html">4.4, gene networks</a>. The bulk laws that combine them are in <a href="04-3-covariance-structures.html#sec-cs-laws">4.3, two covariance laws</a>.</p>
+<section class="level2"><h3 id="sec-imbalanced">Imbalanced cellular proportions<a class="anchor" aria-label="anchor" href="#sec-imbalanced"></a>
 </h3>
 <p>Topology and mean design fix the <em>reference</em> moments <span class="math inline">\boldsymbol{\zeta}</span>. Mixture difficulty also depends on how uneven the true composition <span class="math inline">\boldsymbol{p}</span> is. DeCovarT summarises that imbalance with the normalised Shannon entropy <a href="../reference/compute_shannon_entropy.html"><code>compute_shannon_entropy()</code></a>,</p>
 <p><span id="eq-shannon-star"><span class="math display">
@@ -1153,12 +707,12 @@ H^{\star}(\boldsymbol{p})
 =
 \frac{-\sum_{j:p_{j}&gt;0}p_{j}\log p_{j}}{\log J}
 \in[0,1],
-\tag{15}</span></span></p>
+\tag{6}</span></span></p>
 <p>so <span class="math inline">H^{\star}=0</span> for a Dirac mass on one type and <span class="math inline">H^{\star}=1</span> for the uniform vector on <span class="math inline">J</span> types. Zero masses are dropped only inside the sum; the normaliser still uses the full panel size <span class="math inline">J</span>.</p>
 <p>A practical grid therefore crosses network / mean axes with a few composition designs, for example:</p>
 <div id="tbl-entropy-designs" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-entropy-designs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table 6: Composition designs scored by normalised Shannon entropy.
+Table 1: Composition designs scored by normalised Shannon entropy.
 </figcaption><div aria-describedby="tbl-entropy-designs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="table caption-top">
 <colgroup>
@@ -1203,7 +757,7 @@ Table 6: Composition designs scored by normalised Shannon entropy.
 </div>
 </figure>
 </div>
-<p>The Bioconductor package <code>SimBu</code> <span class="citation" data-cites="R-SimBu">(<a href="#ref-R-SimBu" role="doc-biblioref">Dietrich 2024</a>)</span> offers a complementary pseudo-bulk toolkit with six named fraction scenarios (<code>even</code>, <code>random</code>, <code>mirror_db</code>, <code>weighted</code>, <code>pure</code>, <code>custom</code>) when aggregating single-cell profiles; see the <a href="https://bioconductor.org/packages/release/bioc/vignettes/SimBu/inst/doc/SimBu.html" class="external-link">SimBu “Simulate pseudo bulk datasets”</a> section. <a href="#fig-simbu-entropy" class="quarto-xref">Figure 7</a> shows five of those designs for <span class="math inline">J=6</span> types as stacked compositions, labelled by <span class="math inline">H^{\star}(\boldsymbol{p})</span>. High-entropy (<code>even</code>) mixtures spread mass across types; low-entropy (<code>pure</code>) mixtures collapse onto one type. DeCovarT’s Gaussian convolution uses the same idea at the <em>moment</em> layer: supply <code>p</code> (or a <span class="math inline">J\times N</span> matrix of sample-wise ratios) to <code><a href="../reference/simulate_bulk_mixture.html">simulate_bulk_mixture()</a></code>, and report <span class="math inline">H^{\star}</span> alongside overlap or condition-number diagnostics. The hybrid <span class="math inline">J=3</span> manuscript scenario uses <code><a href="../reference/composition_from_entropy.html">composition_from_entropy()</a></code> at <span class="math inline">H^{\star}\in\{1,0.5,0.1\}</span> (<a href="R2-covariance-driven.html#sec-scenario-grid">covariance-driven hybrid</a>).</p>
+<p>The Bioconductor package <code>SimBu</code> <span class="citation" data-cites="R-SimBu">(<a href="#ref-R-SimBu" role="doc-biblioref">Dietrich 2024</a>)</span> offers a complementary pseudo-bulk toolkit with six named fraction scenarios (<code>even</code>, <code>random</code>, <code>mirror_db</code>, <code>weighted</code>, <code>pure</code>, <code>custom</code>) when aggregating single-cell profiles; see the <a href="https://bioconductor.org/packages/release/bioc/vignettes/SimBu/inst/doc/SimBu.html" class="external-link">SimBu “Simulate pseudo bulk datasets”</a> section. <a href="#fig-simbu-entropy" class="quarto-xref">Figure 4</a> shows five of those designs for <span class="math inline">J=6</span> types as stacked compositions, labelled by <span class="math inline">H^{\star}(\boldsymbol{p})</span>. High-entropy (<code>even</code>) mixtures spread mass across types; low-entropy (<code>pure</code>) mixtures collapse onto one type. DeCovarT’s Gaussian convolution uses the same idea at the <em>moment</em> layer: supply <code>p</code> (or a <span class="math inline">J\times N</span> matrix of sample-wise ratios) to <code><a href="../reference/simulate_bulk_mixture.html">simulate_bulk_mixture()</a></code>, and report <span class="math inline">H^{\star}</span> alongside overlap or condition-number diagnostics. The hybrid <span class="math inline">J=3</span> manuscript scenario uses <code><a href="../reference/composition_from_entropy.html">composition_from_entropy()</a></code> at <span class="math inline">H^{\star}\in\{1,0.5,0.1\}</span> (<a href="R2-covariance-driven.html#sec-scenario-grid">covariance-driven hybrid</a>).</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-simbu-entropy" class="quarto-float quarto-figure quarto-figure-center">
@@ -1211,7 +765,7 @@ Table 6: Composition designs scored by normalised Shannon entropy.
 <img src="04-1-synthetic-scenarios_files/figure-html/fig-simbu-entropy-1.png" width="787">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-simbu-entropy-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure 7: Illustrative <span class="math inline">J=6</span> compositions spanning <code>SimBu</code>-style fraction scenarios, ordered by decreasing normalised Shannon entropy <span class="math inline">H^{\star}(\boldsymbol{p})</span>. Each bar is one design; <code>geom_label</code> reports <span class="math inline">H^{\star}</span>. <code>mirror_db</code> is omitted (it copies an empirical atlas rather than a fixed simplex vector).
+Figure 4: Illustrative <span class="math inline">J=6</span> compositions spanning <code>SimBu</code>-style fraction scenarios, ordered by decreasing normalised Shannon entropy <span class="math inline">H^{\star}(\boldsymbol{p})</span>. Each bar is one design; <code>geom_label</code> reports <span class="math inline">H^{\star}</span>. <code>mirror_db</code> is omitted (it copies an empirical atlas rather than a fixed simplex vector).
 </figcaption></figure>
 </div>
 </div>
@@ -1219,12 +773,12 @@ Figure 7: Illustrative <span class="math inline">J=6</span> compositions spanni
 <div style="page-break-after: always;"></div>
 </section></section><section class="section level2"><h2 id="sec-scenario-descriptors">Scenario descriptors collected with the bulk draw<a class="anchor" aria-label="anchor" href="#sec-scenario-descriptors"></a>
 </h2>
-<p><code><a href="../reference/describe_simulation_scenario.html">describe_simulation_scenario()</a></code> records the convolution parameters <span class="math inline">(\boldsymbol{p},\boldsymbol{\mu},\{\boldsymbol{\Sigma}_j\})</span> and a compact geometry table. <code><a href="../reference/run_simulation_benchmark.html">run_simulation_benchmark()</a></code> returns those objects as <code>theta_true</code>, <code>descriptors</code>, <code>supplementary</code>, and <code>call</code> (<code><a href="https://rdrr.io/r/base/match.call.html" class="external-link">match.call()</a></code>). Kept measures stay in six families (<a href="#nte-desc-composition" class="quarto-xref">Note 6</a>, <a href="#nte-desc-mean" class="quarto-xref">Note 7</a>, <a href="#nte-desc-spd" class="quarto-xref">Note 9</a>, <a href="#nte-desc-fisher" class="quarto-xref">Note 10</a>, <a href="#nte-desc-network" class="quarto-xref">Note 11</a>, <a href="#nte-desc-overlap" class="quarto-xref">Note 12</a>). MixSim <code>BarOmega</code> and averaged pairwise Hellinger of the purified Gaussians summarise the same convolution components as the bulk law, so they sit in <code>descriptors</code>. Jeffreys / symmetrised KL is stored in <code>supplementary</code>. There is no composite global score: each column answers a different question.</p>
+<p><code><a href="../reference/describe_simulation_scenario.html">describe_simulation_scenario()</a></code> records the convolution parameters <span class="math inline">(\boldsymbol{p},\boldsymbol{\mu},\{\boldsymbol{\Sigma}_j\})</span> and a compact geometry table. <code><a href="../reference/run_simulation_benchmark.html">run_simulation_benchmark()</a></code> returns those objects as <code>theta_true</code>, <code>descriptors</code>, <code>supplementary</code>, and <code>call</code> (<code><a href="https://rdrr.io/r/base/match.call.html" class="external-link">match.call()</a></code>). Kept measures stay in six families (<a href="#nte-desc-composition" class="quarto-xref">Note 4</a>, <a href="#nte-desc-mean" class="quarto-xref">Note 5</a>, <a href="#nte-desc-spd" class="quarto-xref">Note 7</a>, <a href="#nte-desc-fisher" class="quarto-xref">Note 8</a>, <a href="#nte-desc-network" class="quarto-xref">Note 9</a>, <a href="#nte-desc-overlap" class="quarto-xref">Note 10</a>). MixSim <code>BarOmega</code> and averaged pairwise Hellinger of the purified Gaussians summarise the same convolution components as the bulk law, so they sit in <code>descriptors</code>. Jeffreys / symmetrised KL is stored in <code>supplementary</code>. There is no composite global score: each column answers a different question.</p>
 <p>Compositions on a Shannon grid can be built with <code><a href="../reference/composition_from_entropy.html">composition_from_entropy()</a></code> (one-dominant family <span class="math inline">(1-(J-1)q,q,\ldots,q)</span> matching a target <span class="math inline">H^{\star}</span>).</p>
 <div class="cell">
 <div id="tbl-scenario-descriptors-kept" class="cell quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-scenario-descriptors-kept-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table 7: Kept scenario descriptors from <code><a href="../reference/describe_simulation_scenario.html">describe_simulation_scenario()</a></code> (<code>R/01_03_scenario_descriptors.R</code>). Jeffreys sits on the same <code>ID</code> key in <code>supplementary</code> / the descriptors RDS.
+Table 2: Kept scenario descriptors from <code><a href="../reference/describe_simulation_scenario.html">describe_simulation_scenario()</a></code> (<code>R/01_03_scenario_descriptors.R</code>). Jeffreys sits on the same <code>ID</code> key in <code>supplementary</code> / the descriptors RDS.
 </figcaption><div aria-describedby="tbl-scenario-descriptors-kept-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
 <!-- tinytable mathjax start -->
@@ -1239,37 +793,37 @@ Table 7: Kept scenario descriptors from <code><a href="../reference/describe_si
     };
     </script><!-- tinytable mathjax end --><script src="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.js"></script><script>
       // Create table-specific functions using external factory
-      const tableFns_13bnkkopugi8u8im5tlc = TinyTable.createTableFunctions("tinytable_13bnkkopugi8u8im5tlc");
+      const tableFns_5lul2l58bmja6kergpi3 = TinyTable.createTableFunctions("tinytable_5lul2l58bmja6kergpi3");
       // tinytable span after
-      window.addEventListener('load', function () { tableFns_13bnkkopugi8u8im5tlc.spanCell(28, 1, 1, 5) })
-      window.addEventListener('load', function () { tableFns_13bnkkopugi8u8im5tlc.spanCell(24, 1, 1, 5) })
-      window.addEventListener('load', function () { tableFns_13bnkkopugi8u8im5tlc.spanCell(21, 1, 1, 5) })
-      window.addEventListener('load', function () { tableFns_13bnkkopugi8u8im5tlc.spanCell(16, 1, 1, 5) })
-      window.addEventListener('load', function () { tableFns_13bnkkopugi8u8im5tlc.spanCell(12, 1, 1, 5) })
-      window.addEventListener('load', function () { tableFns_13bnkkopugi8u8im5tlc.spanCell(6, 1, 1, 5) })
-      window.addEventListener('load', function () { tableFns_13bnkkopugi8u8im5tlc.spanCell(1, 1, 1, 5) })
+      window.addEventListener('load', function () { tableFns_5lul2l58bmja6kergpi3.spanCell(28, 1, 1, 5) })
+      window.addEventListener('load', function () { tableFns_5lul2l58bmja6kergpi3.spanCell(24, 1, 1, 5) })
+      window.addEventListener('load', function () { tableFns_5lul2l58bmja6kergpi3.spanCell(21, 1, 1, 5) })
+      window.addEventListener('load', function () { tableFns_5lul2l58bmja6kergpi3.spanCell(16, 1, 1, 5) })
+      window.addEventListener('load', function () { tableFns_5lul2l58bmja6kergpi3.spanCell(12, 1, 1, 5) })
+      window.addEventListener('load', function () { tableFns_5lul2l58bmja6kergpi3.spanCell(6, 1, 1, 5) })
+      window.addEventListener('load', function () { tableFns_5lul2l58bmja6kergpi3.spanCell(1, 1, 1, 5) })
       window.addEventListener('load', function () {
           var cellsToStyle = [
             // tinytable style arrays after
-          { positions: [ { i: '29', j: 1 }, { i: '29', j: 2 }, { i: '29', j: 3 }, { i: '29', j: 4 }, { i: '29', j: 5 } ], css_id: 'tinytable_css_o2sc2ezq4a1sn6niluzb',},
-          { positions: [ { i: '0', j: 1 }, { i: '0', j: 2 }, { i: '0', j: 3 }, { i: '0', j: 4 }, { i: '0', j: 5 } ], css_id: 'tinytable_css_jb3vj2o0hsdeeidllt3p',},
+          { positions: [ { i: '29', j: 1 }, { i: '29', j: 2 }, { i: '29', j: 3 }, { i: '29', j: 4 }, { i: '29', j: 5 } ], css_id: 'tinytable_css_u6vgesael2np4kgux4z8',},
+          { positions: [ { i: '0', j: 1 }, { i: '0', j: 2 }, { i: '0', j: 3 }, { i: '0', j: 4 }, { i: '0', j: 5 } ], css_id: 'tinytable_css_xng2pbq8ecxanz688mg2',},
           ];
 
           // Loop over the arrays to style the cells
           cellsToStyle.forEach(function (group) {
               group.positions.forEach(function (cell) {
-                  tableFns_13bnkkopugi8u8im5tlc.styleCell(cell.i, cell.j, group.css_id);
+                  tableFns_5lul2l58bmja6kergpi3.styleCell(cell.i, cell.j, group.css_id);
               });
           });
       });
     </script><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.css">
 <style>
     /* tinytable css entries after */
-    #tinytable_13bnkkopugi8u8im5tlc td.tinytable_css_o2sc2ezq4a1sn6niluzb, #tinytable_13bnkkopugi8u8im5tlc th.tinytable_css_o2sc2ezq4a1sn6niluzb {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
-    #tinytable_13bnkkopugi8u8im5tlc td.tinytable_css_jb3vj2o0hsdeeidllt3p, #tinytable_13bnkkopugi8u8im5tlc th.tinytable_css_jb3vj2o0hsdeeidllt3p {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
+    #tinytable_5lul2l58bmja6kergpi3 td.tinytable_css_u6vgesael2np4kgux4z8, #tinytable_5lul2l58bmja6kergpi3 th.tinytable_css_u6vgesael2np4kgux4z8 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
+    #tinytable_5lul2l58bmja6kergpi3 td.tinytable_css_xng2pbq8ecxanz688mg2, #tinytable_5lul2l58bmja6kergpi3 th.tinytable_css_xng2pbq8ecxanz688mg2 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
     </style>
 <div class="container">
-      <table class="table tinytable" id="tinytable_13bnkkopugi8u8im5tlc" style="table-layout: fixed; width: 100% !important; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
+      <table class="table tinytable" id="tinytable_5lul2l58bmja6kergpi3" style="table-layout: fixed; width: 100% !important; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
 <thead><tr>
 <th scope="col" data-row="0" data-col="1">Metric</th>
                 <th scope="col" data-row="0" data-col="2">Formula</th>
@@ -1494,7 +1048,7 @@ Table 7: Kept scenario descriptors from <code><a href="../reference/describe_si
 <div id="nte-desc-composition">
 <div class="decovart-callout callout-note">
 <blockquote>
-<p><strong>Note 6: Composition</strong></p>
+<p><strong>Note 4: Composition</strong></p>
 <p>Let <span class="math inline">\boldsymbol{p}\in\Delta^{J-1}</span> with the convention <span class="math inline">0\log 0=0</span>. The normaliser always uses the full panel size <span class="math inline">J</span>, including zeros.</p>
 <ul>
 <li>Normalised Shannon entropy <span class="math inline">H^{\star}(\boldsymbol{p})=H(\boldsymbol{p})/\log J</span>, <span class="math inline">H(\boldsymbol{p})=-\sum_j p_j\log p_j</span>. Zero is a Dirac mass; one is the uniform composition.</li>
@@ -1508,12 +1062,12 @@ Table 7: Kept scenario descriptors from <code><a href="../reference/describe_si
 <div id="nte-desc-mean">
 <div class="decovart-callout callout-note">
 <blockquote>
-<p><strong>Note 7: Mean geometry</strong></p>
+<p><strong>Note 5: Mean geometry</strong></p>
 <p>Columns of <span class="math inline">\boldsymbol{\mu}</span> are built by <code><a href="../reference/generate_mean_signature_matrix.html">generate_mean_signature_matrix()</a></code> so that the Gram of unit columns equals <code>target_gram</code> (or equicorrelation at <code>target_cosine</code>). Euclidean gaps then scale with <code>mean_scale</code> <span class="math inline">s</span>: <span class="math inline">\lVert\boldsymbol{\mu}_{\cdot j}-\boldsymbol{\mu}_{\cdot k}\rVert
 =s\sqrt{2(1-\cos(\boldsymbol{\mu}_{\cdot j},\boldsymbol{\mu}_{\cdot k}))}</span>. Use <code>nonnegative = TRUE</code> for a disjoint-support frame when the downstream solver requires <span class="math inline">\boldsymbol{\mu}\ge 0</span>.</p>
 <ul>
 <li>Mean absolute pairwise cosine and the highest cosine: which types are confusable from first-order signatures alone.</li>
-<li>Mean pairwise Euclidean gap of the signature columns (the quantity the article labels <strong>CLD</strong>; see <a href="#nte-desc-cld" class="quarto-xref">Note 8</a>).</li>
+<li>Mean pairwise Euclidean gap of the signature columns (the quantity the article labels <strong>CLD</strong>; see <a href="#nte-desc-cld" class="quarto-xref">Note 6</a>).</li>
 <li>Condition number <span class="math inline">\kappa(\boldsymbol{\mu})=\sigma_{\max}/\sigma_{\min}</span> of the singular values of <span class="math inline">\boldsymbol{\mu}</span>: near-collinearity of the signature parallelepiped.</li>
 <li>Gram volume <span class="math inline">\prod_{\ell}\sigma_{\ell}(\boldsymbol{\mu})</span> (zero at rank loss).</li>
 </ul>
@@ -1523,7 +1077,7 @@ Table 7: Kept scenario descriptors from <code><a href="../reference/describe_si
 <div id="nte-desc-cld">
 <div class="decovart-callout callout-note">
 <blockquote>
-<p><strong>Note 8: Euclidean centroid gap (CLD)</strong></p>
+<p><strong>Note 6: Euclidean centroid gap (CLD)</strong></p>
 <p><strong>CLD</strong> is a shorthand for <strong>centroid (mean-profile) separation</strong>: how far two signature columns <span class="math inline">\boldsymbol{\mu}_{\cdot 1}</span> and <span class="math inline">\boldsymbol{\mu}_{\cdot 2}</span> sit in gene space. The article uses the same label (“mean centroids (CLD)”). There is no separate named CLD index in the package; <code>mean_euclidean</code> is the mean of those pairwise gaps, the same Euclidean objective <code><a href="../reference/compute_mean_profile_objectives.html">compute_mean_profile_objectives()</a></code> maximises. The signatures are expression means, not simplex compositions, so this is <strong>not</strong> an Aitchison / clr distance.</p>
 <p>The Euclidean gap, the inner product, and the cosine of the angle <span class="math inline">\theta</span> are the same geometry (<a href="https://en.wikipedia.org/wiki/Dot_product#Geometric_definition" class="external-link">dot product, geometric definition</a>):</p>
 <p><span class="math display">
@@ -1586,7 +1140,7 @@ d(\boldsymbol{\mu}_{\cdot 1},\boldsymbol{\mu}_{\cdot 2})
 <div id="nte-desc-spd">
 <div class="decovart-callout callout-note">
 <blockquote>
-<p><strong>Note 9: SPD / numerical conditioning of <span class="math inline">\boldsymbol{\Sigma}(\boldsymbol{p})</span></strong></p>
+<p><strong>Note 7: SPD / numerical conditioning of <span class="math inline">\boldsymbol{\Sigma}(\boldsymbol{p})</span></strong></p>
 <p>These columns describe the <em>mixture</em> covariance, not statistical identifiability of <span class="math inline">\boldsymbol{p}</span>. For a Gaussian, <span class="math inline">\kappa\{\boldsymbol{\Sigma}(\boldsymbol{p})\}
 =\lambda_{\max}/\lambda_{\min}
 =\kappa\{\boldsymbol{\Omega}(\boldsymbol{p})\}</span>.</p>
@@ -1604,7 +1158,7 @@ d(\boldsymbol{\mu}_{\cdot 1},\boldsymbol{\mu}_{\cdot 2})
 <div id="nte-desc-fisher">
 <div class="decovart-callout callout-note">
 <blockquote>
-<p><strong>Note 10: Tangent Fisher information (mean versus covariance)</strong></p>
+<p><strong>Note 8: Tangent Fisher information (mean versus covariance)</strong></p>
 <p>For a real Gaussian <span class="math inline">\boldsymbol{y}\mid\boldsymbol{p}\sim
 \mathcal{N}_{G}(\boldsymbol{\mu}\boldsymbol{p},\boldsymbol{\Sigma}(\boldsymbol{p}))</span>, the ambient Fisher matrix is the Slepian–Bangs formula with two summands: a Mahalanobis (mean) term and a whitened-Frobenius (covariance) term. McCulloch <span class="citation" data-cites="mccullochSymmetricMatrixDerivatives1982">(<a href="#ref-mccullochSymmetricMatrixDerivatives1982" role="doc-biblioref">McCulloch 1982</a>)</span> derives that split for the multivariate normal by treating <span class="math inline">\boldsymbol{\Sigma}</span> as <em>symmetric</em> (<span class="math inline">\mathrm{vech}</span>, not <span class="math inline">\mathrm{vec}</span>), which supplies the factor <span class="math inline">\tfrac12</span> on the covariance block. Besson and Abramovich <span class="citation" data-cites="bessonFisherInformationMatrix2013">(<a href="#ref-bessonFisherInformationMatrix2013" role="doc-biblioref">Besson and Abramovich 2013</a>)</span> extend Slepian–Bangs to elliptically contoured laws: the two Gaussian terms survive, scaled by expectations of the modular variate; the Gaussian case recovers the original formula.</p>
 <p>DeCovarT is that Gaussian special case, with <span class="math inline">\boldsymbol{p}</span> in <em>both</em> the mean <span class="math inline">\boldsymbol{\mu}\boldsymbol{p}</span> and <span class="math inline">\boldsymbol{\Sigma}(\boldsymbol{p})=\sum_j p_j^2\boldsymbol{\Sigma}_j</span>. The two summands therefore mix in every coordinate of <span class="math inline">I(\boldsymbol{p})</span>. Substituting <span class="math inline">\partial(\boldsymbol{\mu}\boldsymbol{p})/\partial p_j=\boldsymbol{\mu}_{\cdot j}</span> and <span class="math inline">\partial\boldsymbol{\Sigma}(\boldsymbol{p})/\partial p_j=2p_j\boldsymbol{\Sigma}_j</span> yields</p>
@@ -1642,7 +1196,7 @@ I_{\mathrm{cov}}(\boldsymbol{d})
   \boldsymbol{\Omega}^{1/2}
 \bigr\|_{F}^{2},
 </span></p>
-<p>where <span class="math inline">D_{\boldsymbol{d}}\boldsymbol{\Sigma}=2\sum_j p_j d_j\boldsymbol{\Sigma}_j</span>. The pair contrast <span class="math inline">\boldsymbol{d}=\mathbf{e}_j-\mathbf{e}_k</span> is the squared Mahalanobis gap of the two mean signatures plus a whitened Frobenius gap of <span class="math inline">p_j\boldsymbol{\Sigma}_j-p_k\boldsymbol{\Sigma}_k</span>. <code><a href="../reference/expected_fisher_unconstrained.html">expected_fisher_unconstrained()</a></code> returns <span class="math inline">I^{\mathrm{mean}}+I^{\mathrm{cov}}</span>; the internal <code>.information_blocks()</code> exposes the two summands. The tangent matrix is <span class="math inline">I_T=\mathbf{V}^{\mathsf{T}}I\mathbf{V}</span> with Helmert basis <span class="math inline">\mathbf{V}</span> (<a href="../reference/helmert_basis.html"><code>helmert_basis()</code></a>). Elliptical (Student) bulk would only rescale these terms <span class="citation" data-cites="bessonFisherInformationMatrix2013">(<a href="#ref-bessonFisherInformationMatrix2013" role="doc-biblioref">Besson and Abramovich 2013</a>)</span>; the descriptors stay Gaussian.</p>
+<p>where <span class="math inline">D_{\boldsymbol{d}}\boldsymbol{\Sigma}=2\sum_j p_j d_j\boldsymbol{\Sigma}_j</span>. The pair contrast <span class="math inline">\boldsymbol{d}=\mathbf{e}_j-\mathbf{e}_k</span> is the squared Mahalanobis gap of the two mean signatures plus a whitened Frobenius gap of <span class="math inline">p_j\boldsymbol{\Sigma}_j-p_k\boldsymbol{\Sigma}_k</span>. <code><a href="../reference/expected_fisher_population.html">expected_fisher_population()</a></code> returns <span class="math inline">I^{\mathrm{mean}}+I^{\mathrm{cov}}</span>; the internal <code>.information_blocks_population()</code> exposes the two summands. The tangent matrix is <span class="math inline">I_T=\mathbf{V}^{\mathsf{T}}I\mathbf{V}</span> with Helmert basis <span class="math inline">\mathbf{V}</span> (<a href="../reference/helmert_basis.html"><code>helmert_basis()</code></a>). Elliptical (Student) bulk would only rescale these terms <span class="citation" data-cites="bessonFisherInformationMatrix2013">(<a href="#ref-bessonFisherInformationMatrix2013" role="doc-biblioref">Besson and Abramovich 2013</a>)</span>; the descriptors stay Gaussian.</p>
 <ul>
 <li>
 <span class="math inline">\lambda_{\min}(I_T)</span>: weakest identifiable simplex contrast.</li>
@@ -1656,11 +1210,11 @@ I_{\mathrm{cov}}(\boldsymbol{d})
 </blockquote>
 </div>
 </div>
-<p><span class="light-content" style="color: #7a1f1f;border-radius: 0.2rem; padding: 0 0.2rem 0 0.2rem;background-color: #f4c7c3;">TODO (reply to Elias, 2026-11-20): make <span class="math inline">f_{\mathrm{cov}}</span> an explicit design factor at fixed <code>BarOmega</code> (vary <span class="math inline">n_i</span> and the scale of <span class="math inline">\boldsymbol\Sigma_B</span>), extend <code>.information_blocks()</code> to the single-cell law, and compare four nested estimators: mean only, diagonal GLS, dense GLS quasi-score, DeCovarT.</span></p>
+<p><span class="light-content" style="color: #7a1f1f;border-radius: 0.2rem; padding: 0 0.2rem 0 0.2rem;background-color: #f4c7c3;">TODO (reply to Elias, 2026-11-20): make <span class="math inline">f_{\mathrm{cov}}</span> an explicit design factor at fixed <code>BarOmega</code> (vary <span class="math inline">n_i</span> and the scale of <span class="math inline">\boldsymbol\Sigma_B</span>), extend <code>.information_blocks_population()</code> to the single-cell law, and compare four nested estimators: mean only, diagonal GLS, dense GLS quasi-score, DeCovarT.</span></p>
 <div id="nte-desc-network">
 <div class="decovart-callout callout-note">
 <blockquote>
-<p><strong>Note 11: Network sparsity</strong></p>
+<p><strong>Note 9: Network sparsity</strong></p>
 <p>When an adjacency array is supplied, density uses that support; otherwise the off-diagonal pattern of each <span class="math inline">\boldsymbol{\Omega}_j</span> is used. Magnitude sparsity is summarised on the bulk correlation matrix <span class="math inline">\boldsymbol{R}_{\mathrm{bulk}}=\mathrm{corr}\{\boldsymbol{\Sigma}(\boldsymbol{p})\}</span>, not on the binary graph.</p>
 <ul>
 <li>Edge density <span class="math inline">2\lvert E\rvert/(G(G-1))</span> (undirected, no loops) and mean degree <span class="math inline">2\lvert E\rvert/G</span>. For fixed <span class="math inline">G</span> these are equivalent up to the factor <span class="math inline">G-1</span>.</li>
@@ -1674,13 +1228,13 @@ I_{\mathrm{cov}}(\boldsymbol{d})
 <img src="figures/fig_hoyer_sparsity.png">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-hoyer-sparsity-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure 8: Hoyer sparsity of a nonnegative edge-weight vector: a flat spectrum scores <span class="math inline">0</span>; a single dominant edge scores <span class="math inline">1</span> <span class="citation" data-cites="hoyerNonnegativeMatrixFactorization2004">(<a href="#ref-hoyerNonnegativeMatrixFactorization2004" role="doc-biblioref">Hoyer 2004</a>)</span>.
+Figure 5: Hoyer sparsity of a nonnegative edge-weight vector: a flat spectrum scores <span class="math inline">0</span>; a single dominant edge scores <span class="math inline">1</span> <span class="citation" data-cites="hoyerNonnegativeMatrixFactorization2004">(<a href="#ref-hoyerNonnegativeMatrixFactorization2004" role="doc-biblioref">Hoyer 2004</a>)</span>.
 </figcaption></figure>
 </div>
 <div id="nte-desc-overlap">
 <div class="decovart-callout callout-note">
 <blockquote>
-<p><strong>Note 12: Component overlap (purified Gaussians)</strong></p>
+<p><strong>Note 10: Component overlap (purified Gaussians)</strong></p>
 <p>These scores describe the <span class="math inline">J</span> reference Gaussians <span class="math inline">\mathcal{N}(\boldsymbol{\mu}_{\cdot j},\boldsymbol{\Sigma}_j)</span> that enter the convolution, not the estimator.</p>
 <ul>
 <li>MixSim average pairwise misclassification overlap <code>BarOmega</code> <span class="citation" data-cites="melnykovMixSimPackageSimulating2012 maitraSimulatingDataStudy2010">(<a href="#ref-melnykovMixSimPackageSimulating2012" role="doc-biblioref">Melnykov et al. 2012</a>; <a href="#ref-maitraSimulatingDataStudy2010" role="doc-biblioref">Maitra and Melnykov 2010</a>)</span>. Full definitions, Hellinger–TV inequalities, affine-invariant Riemannian distance on SPD matrices, and the Sobol Monte Carlo overlap for <span class="math inline">G\ge 4</span> are in <a href="04-2-distances-overlap-metrics.html">distances, overlap, and covariance information</a>.</li>
@@ -1707,7 +1261,7 @@ Figure 8: Hoyer sparsity of a nonnegative edge-weight vector: a flat spectrum s
 <code>optimisation</code>: per-sample KKT residual, convergence flags, log-likelihood regret, elapsed time, and process memory.</li>
 </ul>
 <p>There is <strong>no composite global score</strong>. Absolute, angular, association, inference, and optimisation families answer different questions <span class="citation" data-cites="sturmComprehensiveEvaluationTranscriptomebased2019 faComprehensiveBenchmarkingComputational2020">(<a href="#ref-sturmComprehensiveEvaluationTranscriptomebased2019" role="doc-biblioref">Sturm et al. 2019</a>; <a href="#ref-faComprehensiveBenchmarkingComputational2020" role="doc-biblioref">Avila Cobos et al. 2020</a>)</span>. When <span class="math inline">\boldsymbol{p}^{\star}</span> is unknown, the global block switches to reconstitution of <span class="math inline">\hat{\boldsymbol{y}}=\boldsymbol{\mu}\hat{\boldsymbol{p}}</span> against <span class="math inline">\boldsymbol{y}</span>. <a href="#sec-ademp" class="quarto-xref">Sec. 9</a> maps the same columns onto the ADEMP checklist.</p>
-<p>Every distance below is an <strong>error</strong> unless noted (F1, Pearson, coverage): <span class="math inline">0</span> is ideal whenever a canonical bound exists. <a href="#fig-metrics-families" class="quarto-xref">Figure 9</a> shows how <span class="math inline">L_1</span>, <span class="math inline">L_2</span>, <span class="math inline">L_{\infty}</span>, Aitchison, and angular balls sit on the simplex; <a href="#nte-comp-geometry" class="quarto-xref">Note 13</a> reads that geometry.</p>
+<p>Every distance below is an <strong>error</strong> unless noted (F1, Pearson, coverage): <span class="math inline">0</span> is ideal whenever a canonical bound exists. <a href="#fig-metrics-families" class="quarto-xref">Figure 6</a> shows how <span class="math inline">L_1</span>, <span class="math inline">L_2</span>, <span class="math inline">L_{\infty}</span>, Aitchison, and angular balls sit on the simplex; <a href="#nte-comp-geometry" class="quarto-xref">Note 11</a> reads that geometry.</p>
 <div id="fig-metrics-families" class="quarto-layout-panel">
 <figure class="quarto-float quarto-float-fig"><div aria-describedby="fig-metrics-families-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="quarto-layout-row">
@@ -1734,21 +1288,21 @@ Figure 8: Hoyer sparsity of a nonnegative edge-weight vector: a flat spectrum s
 </div>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-metrics-families-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure 9: Compositional error metrics for <span class="math inline">\boldsymbol{p}</span> on <span class="math inline">\Delta^{J-1}</span>.
+Figure 6: Compositional error metrics for <span class="math inline">\boldsymbol{p}</span> on <span class="math inline">\Delta^{J-1}</span>.
 </figcaption></figure>
 </div>
 <div id="nte-comp-geometry">
 <div class="decovart-callout callout-note">
 <blockquote>
-<p><strong>Note 13: Euclidean versus log-ratio geometry on the simplex</strong></p>
-<p>Compositions live on <span class="math inline">\Delta^{J-1}</span>, not in <span class="math inline">\mathbb{R}^{J}</span> <span class="citation" data-cites="aitchisonStatisticalAnalysisCompositional1982">(<a href="#ref-aitchisonStatisticalAnalysisCompositional1982" role="doc-biblioref">Aitchison 1982</a>)</span>. The same Euclidean vector <span class="math inline">\boldsymbol{e}=\hat{\boldsymbol{p}}-\boldsymbol{p}^{\star}</span> therefore has a different meaning at the barycentre than near a vertex (<a href="#fig-comp-interp" class="quarto-xref">Figure 9 (b)</a>).</p>
+<p><strong>Note 11: Euclidean versus log-ratio geometry on the simplex</strong></p>
+<p>Compositions live on <span class="math inline">\Delta^{J-1}</span>, not in <span class="math inline">\mathbb{R}^{J}</span> <span class="citation" data-cites="aitchisonStatisticalAnalysisCompositional1982">(<a href="#ref-aitchisonStatisticalAnalysisCompositional1982" role="doc-biblioref">Aitchison 1982</a>)</span>. The same Euclidean vector <span class="math inline">\boldsymbol{e}=\hat{\boldsymbol{p}}-\boldsymbol{p}^{\star}</span> therefore has a different meaning at the barycentre than near a vertex (<a href="#fig-comp-interp" class="quarto-xref">Figure 6 (b)</a>).</p>
 <ul>
 <li>
 <strong>RMSE / MAE / MaxAE</strong> treat a <span class="math inline">0.05</span> miss on a type with <span class="math inline">p_j=0.50</span> like a <span class="math inline">0.05</span> miss on a type with <span class="math inline">p_j=0.01</span>. Abundant types dominate. On the simplex the sharp bounds are <span class="math inline">\|\boldsymbol{e}\|_1\le 2</span>, <span class="math inline">\|\boldsymbol{e}\|_2\le\sqrt{2}</span>, <span class="math inline">\|\boldsymbol{e}\|_\infty\le 1</span> (all mass on one type in <span class="math inline">\boldsymbol{p}^{\star}</span> and on a different type in <span class="math inline">\hat{\boldsymbol{p}}</span>), not the coordinate-wise bound of one.</li>
 <li>
 <strong>Total variation</strong> <span class="math inline">d_{\mathrm{TV}}=\tfrac12\|\boldsymbol{e}\|_1</span> is that <span class="math inline">L_1</span> geometry already scaled to <span class="math inline">[0,1]</span>. It is the package default global absolute error (<code>tv</code>); MAE is <span class="math inline">\|\boldsymbol{e}\|_1/J=2\,d_{\mathrm{TV}}/J</span>.</li>
 <li>
-<strong>Aitchison / CLR</strong> scores <em>relative</em> (log-ratio) error, so a two-fold miss on a rare type weighs like a two-fold miss on an abundant type. The distance is unbounded and undefined at exact zeros without a replacement. DeCovarT does <strong>not</strong> return it from <code><a href="../reference/compute_benchmark_metrics.html">compute_benchmark_metrics()</a></code> (<a href="#tbl-metrics-regression-other" class="quarto-xref">Table 9</a>).</li>
+<strong>Aitchison / CLR</strong> scores <em>relative</em> (log-ratio) error, so a two-fold miss on a rare type weighs like a two-fold miss on an abundant type. The distance is unbounded and undefined at exact zeros without a replacement. DeCovarT does <strong>not</strong> return it from <code><a href="../reference/compute_benchmark_metrics.html">compute_benchmark_metrics()</a></code> (<a href="#tbl-metrics-regression-other" class="quarto-xref">Table 4</a>).</li>
 <li>
 <strong>Jensen–Shannon</strong> is a bounded, symmetric disagreement of two discrete distributions <span class="citation" data-cites="linDivergenceMeasuresBased1991">(<a href="#ref-linDivergenceMeasuresBased1991" role="doc-biblioref">Lin 1991</a>)</span>. The associated distance <span class="math inline">\sqrt{\mathrm{JSD}/\log 2}</span> is a metric <span class="citation" data-cites="endresNewMetricProbability2003">(<a href="#ref-endresNewMetricProbability2003" role="doc-biblioref">Endres and Schindelin 2003</a>)</span>. It is gentler than Aitchison on rare types and finite with zeros after a standard convention <span class="math inline">0\log 0=0</span>. It is likewise not a primary package column.</li>
 <li>
@@ -1763,7 +1317,7 @@ Figure 9: Compositional error metrics for <span class="math inline">\boldsymbol
 <div class="cell">
 <div id="tbl-metrics-regression-kept" class="cell quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-metrics-regression-kept-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table 8: Kept composition and regression scores from <code><a href="../reference/compute_benchmark_metrics.html">compute_benchmark_metrics()</a></code> (<code>R/04_04_statistical_metrics.R</code>).
+Table 3: Kept composition and regression scores from <code><a href="../reference/compute_benchmark_metrics.html">compute_benchmark_metrics()</a></code> (<code>R/04_04_statistical_metrics.R</code>).
 </figcaption><div aria-describedby="tbl-metrics-regression-kept-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
 <!-- tinytable mathjax start -->
@@ -1778,36 +1332,36 @@ Table 8: Kept composition and regression scores from <code><a href="../referenc
     };
     </script><!-- tinytable mathjax end --><script src="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.js"></script><script>
       // Create table-specific functions using external factory
-      const tableFns_l9paimsxezkgpfld24r3 = TinyTable.createTableFunctions("tinytable_l9paimsxezkgpfld24r3");
+      const tableFns_uij5l7ids50sl66ow58v = TinyTable.createTableFunctions("tinytable_uij5l7ids50sl66ow58v");
       // tinytable span after
-      window.addEventListener('load', function () { tableFns_l9paimsxezkgpfld24r3.spanCell(14, 1, 1, 5) })
-      window.addEventListener('load', function () { tableFns_l9paimsxezkgpfld24r3.spanCell(11, 1, 1, 5) })
-      window.addEventListener('load', function () { tableFns_l9paimsxezkgpfld24r3.spanCell(9, 1, 1, 5) })
-      window.addEventListener('load', function () { tableFns_l9paimsxezkgpfld24r3.spanCell(6, 1, 1, 5) })
-      window.addEventListener('load', function () { tableFns_l9paimsxezkgpfld24r3.spanCell(4, 1, 1, 5) })
-      window.addEventListener('load', function () { tableFns_l9paimsxezkgpfld24r3.spanCell(1, 1, 1, 5) })
+      window.addEventListener('load', function () { tableFns_uij5l7ids50sl66ow58v.spanCell(14, 1, 1, 5) })
+      window.addEventListener('load', function () { tableFns_uij5l7ids50sl66ow58v.spanCell(11, 1, 1, 5) })
+      window.addEventListener('load', function () { tableFns_uij5l7ids50sl66ow58v.spanCell(9, 1, 1, 5) })
+      window.addEventListener('load', function () { tableFns_uij5l7ids50sl66ow58v.spanCell(6, 1, 1, 5) })
+      window.addEventListener('load', function () { tableFns_uij5l7ids50sl66ow58v.spanCell(4, 1, 1, 5) })
+      window.addEventListener('load', function () { tableFns_uij5l7ids50sl66ow58v.spanCell(1, 1, 1, 5) })
       window.addEventListener('load', function () {
           var cellsToStyle = [
             // tinytable style arrays after
-          { positions: [ { i: '15', j: 1 }, { i: '15', j: 2 }, { i: '15', j: 3 }, { i: '15', j: 4 }, { i: '15', j: 5 } ], css_id: 'tinytable_css_3x716mdrl5wejuf8wjzu',},
-          { positions: [ { i: '0', j: 1 }, { i: '0', j: 2 }, { i: '0', j: 3 }, { i: '0', j: 4 }, { i: '0', j: 5 } ], css_id: 'tinytable_css_mfzrbrfn91cwiqamratx',},
+          { positions: [ { i: '15', j: 1 }, { i: '15', j: 2 }, { i: '15', j: 3 }, { i: '15', j: 4 }, { i: '15', j: 5 } ], css_id: 'tinytable_css_yunq1lyuhlk4x61wiljf',},
+          { positions: [ { i: '0', j: 1 }, { i: '0', j: 2 }, { i: '0', j: 3 }, { i: '0', j: 4 }, { i: '0', j: 5 } ], css_id: 'tinytable_css_s7sdk7axtkel8icg7xhw',},
           ];
 
           // Loop over the arrays to style the cells
           cellsToStyle.forEach(function (group) {
               group.positions.forEach(function (cell) {
-                  tableFns_l9paimsxezkgpfld24r3.styleCell(cell.i, cell.j, group.css_id);
+                  tableFns_uij5l7ids50sl66ow58v.styleCell(cell.i, cell.j, group.css_id);
               });
           });
       });
     </script><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.css">
 <style>
     /* tinytable css entries after */
-    #tinytable_l9paimsxezkgpfld24r3 td.tinytable_css_3x716mdrl5wejuf8wjzu, #tinytable_l9paimsxezkgpfld24r3 th.tinytable_css_3x716mdrl5wejuf8wjzu {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
-    #tinytable_l9paimsxezkgpfld24r3 td.tinytable_css_mfzrbrfn91cwiqamratx, #tinytable_l9paimsxezkgpfld24r3 th.tinytable_css_mfzrbrfn91cwiqamratx {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
+    #tinytable_uij5l7ids50sl66ow58v td.tinytable_css_yunq1lyuhlk4x61wiljf, #tinytable_uij5l7ids50sl66ow58v th.tinytable_css_yunq1lyuhlk4x61wiljf {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
+    #tinytable_uij5l7ids50sl66ow58v td.tinytable_css_s7sdk7axtkel8icg7xhw, #tinytable_uij5l7ids50sl66ow58v th.tinytable_css_s7sdk7axtkel8icg7xhw {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
     </style>
 <div class="container">
-      <table class="table tinytable" id="tinytable_l9paimsxezkgpfld24r3" style="table-layout: fixed; width: 100% !important; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
+      <table class="table tinytable" id="tinytable_uij5l7ids50sl66ow58v" style="table-layout: fixed; width: 100% !important; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
 <thead><tr>
 <th scope="col" data-row="0" data-col="1">Metric</th>
                 <th scope="col" data-row="0" data-col="2">Formula</th>
@@ -1933,7 +1487,7 @@ Table 8: Kept composition and regression scores from <code><a href="../referenc
 <div class="cell">
 <div id="tbl-metrics-regression-other" class="cell quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-metrics-regression-other-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table 9: Related composition scores that are not primary <code><a href="../reference/compute_benchmark_metrics.html">compute_benchmark_metrics()</a></code> columns.
+Table 4: Related composition scores that are not primary <code><a href="../reference/compute_benchmark_metrics.html">compute_benchmark_metrics()</a></code> columns.
 </figcaption><div aria-describedby="tbl-metrics-regression-other-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
 <!-- tinytable mathjax start -->
@@ -1948,36 +1502,36 @@ Table 9: Related composition scores that are not primary <code><a href="../refe
     };
     </script><!-- tinytable mathjax end --><script src="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.js"></script><script>
       // Create table-specific functions using external factory
-      const tableFns_g767y34eijgvntw388i4 = TinyTable.createTableFunctions("tinytable_g767y34eijgvntw388i4");
+      const tableFns_c32l2fc0gbfvvz743rb7 = TinyTable.createTableFunctions("tinytable_c32l2fc0gbfvvz743rb7");
       // tinytable span after
-      window.addEventListener('load', function () { tableFns_g767y34eijgvntw388i4.spanCell(12, 1, 1, 5) })
-      window.addEventListener('load', function () { tableFns_g767y34eijgvntw388i4.spanCell(9, 1, 1, 5) })
-      window.addEventListener('load', function () { tableFns_g767y34eijgvntw388i4.spanCell(7, 1, 1, 5) })
-      window.addEventListener('load', function () { tableFns_g767y34eijgvntw388i4.spanCell(5, 1, 1, 5) })
-      window.addEventListener('load', function () { tableFns_g767y34eijgvntw388i4.spanCell(3, 1, 1, 5) })
-      window.addEventListener('load', function () { tableFns_g767y34eijgvntw388i4.spanCell(1, 1, 1, 5) })
+      window.addEventListener('load', function () { tableFns_c32l2fc0gbfvvz743rb7.spanCell(12, 1, 1, 5) })
+      window.addEventListener('load', function () { tableFns_c32l2fc0gbfvvz743rb7.spanCell(9, 1, 1, 5) })
+      window.addEventListener('load', function () { tableFns_c32l2fc0gbfvvz743rb7.spanCell(7, 1, 1, 5) })
+      window.addEventListener('load', function () { tableFns_c32l2fc0gbfvvz743rb7.spanCell(5, 1, 1, 5) })
+      window.addEventListener('load', function () { tableFns_c32l2fc0gbfvvz743rb7.spanCell(3, 1, 1, 5) })
+      window.addEventListener('load', function () { tableFns_c32l2fc0gbfvvz743rb7.spanCell(1, 1, 1, 5) })
       window.addEventListener('load', function () {
           var cellsToStyle = [
             // tinytable style arrays after
-          { positions: [ { i: '13', j: 1 }, { i: '13', j: 2 }, { i: '13', j: 3 }, { i: '13', j: 4 }, { i: '13', j: 5 } ], css_id: 'tinytable_css_1iqiz34qxojcngt005qh',},
-          { positions: [ { i: '0', j: 1 }, { i: '0', j: 2 }, { i: '0', j: 3 }, { i: '0', j: 4 }, { i: '0', j: 5 } ], css_id: 'tinytable_css_m6xa69g9lljislusdfsy',},
+          { positions: [ { i: '13', j: 1 }, { i: '13', j: 2 }, { i: '13', j: 3 }, { i: '13', j: 4 }, { i: '13', j: 5 } ], css_id: 'tinytable_css_4wbdqjcfllsw0jky8j2v',},
+          { positions: [ { i: '0', j: 1 }, { i: '0', j: 2 }, { i: '0', j: 3 }, { i: '0', j: 4 }, { i: '0', j: 5 } ], css_id: 'tinytable_css_9yonbx1vs7ifuzdisb6w',},
           ];
 
           // Loop over the arrays to style the cells
           cellsToStyle.forEach(function (group) {
               group.positions.forEach(function (cell) {
-                  tableFns_g767y34eijgvntw388i4.styleCell(cell.i, cell.j, group.css_id);
+                  tableFns_c32l2fc0gbfvvz743rb7.styleCell(cell.i, cell.j, group.css_id);
               });
           });
       });
     </script><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.css">
 <style>
     /* tinytable css entries after */
-    #tinytable_g767y34eijgvntw388i4 td.tinytable_css_1iqiz34qxojcngt005qh, #tinytable_g767y34eijgvntw388i4 th.tinytable_css_1iqiz34qxojcngt005qh {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
-    #tinytable_g767y34eijgvntw388i4 td.tinytable_css_m6xa69g9lljislusdfsy, #tinytable_g767y34eijgvntw388i4 th.tinytable_css_m6xa69g9lljislusdfsy {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
+    #tinytable_c32l2fc0gbfvvz743rb7 td.tinytable_css_4wbdqjcfllsw0jky8j2v, #tinytable_c32l2fc0gbfvvz743rb7 th.tinytable_css_4wbdqjcfllsw0jky8j2v {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
+    #tinytable_c32l2fc0gbfvvz743rb7 td.tinytable_css_9yonbx1vs7ifuzdisb6w, #tinytable_c32l2fc0gbfvvz743rb7 th.tinytable_css_9yonbx1vs7ifuzdisb6w {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
     </style>
 <div class="container">
-      <table class="table tinytable" id="tinytable_g767y34eijgvntw388i4" style="table-layout: fixed; width: 100% !important; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
+      <table class="table tinytable" id="tinytable_c32l2fc0gbfvvz743rb7" style="table-layout: fixed; width: 100% !important; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
 <thead><tr>
 <th scope="col" data-row="0" data-col="1">Metric</th>
                 <th scope="col" data-row="0" data-col="2">Formula</th>
@@ -2091,13 +1645,13 @@ Table 9: Related composition scores that are not primary <code><a href="../refe
 <img src="figures/fig_hierarchical_rmse_metrics.png" style="width:70.0%">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-hrrmse-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure 10: Hierarchical relative RMSE (hrRMSE) used when some reference types are missing: residual error is scaled by the biological variance of <span class="math inline">\boldsymbol{p}^{\star}</span> rather than by raw proportion units <span class="citation" data-cites="baWhenLessNot2026">(<a href="#ref-baWhenLessNot2026" role="doc-biblioref">Ba et al. 2026</a>)</span>.
+Figure 7: Hierarchical relative RMSE (hrRMSE) used when some reference types are missing: residual error is scaled by the biological variance of <span class="math inline">\boldsymbol{p}^{\star}</span> rather than by raw proportion units <span class="citation" data-cites="baWhenLessNot2026">(<a href="#ref-baWhenLessNot2026" role="doc-biblioref">Ba et al. 2026</a>)</span>.
 </figcaption></figure>
 </div>
 <div id="nte-angular-metrics">
 <div class="decovart-callout callout-note">
 <blockquote>
-<p><strong>Note 14: Angular distance versus SDID</strong></p>
+<p><strong>Note 12: Angular distance versus SDID</strong></p>
 <p>Both scores are strictly increasing functions of the same angle <span class="math inline">\theta=\arccos(p^{\mathsf{T}}\hat p/(\|p\|_2\|\hat p\|_2))</span>. The normalised angular distance <span class="math inline">d_\theta=2\theta/\pi</span> is a metric on <span class="math inline">[0,1]</span>. SDID is <span class="math inline">\sqrt{\sin\theta}</span> (the HADACA convention implemented in <code><a href="../reference/compute_benchmark_metrics.html">compute_benchmark_metrics()</a></code>). They rank methods identically; report one in the headline panel and keep the other for continuity with HADACA3 <span class="citation" data-cites="barbotPromisesLimitsMultimodal2026">(<a href="#ref-barbotPromisesLimitsMultimodal2026" role="doc-biblioref">Barbot and Richard 2026</a>)</span>.</p>
 </blockquote>
 </div>
@@ -2105,18 +1659,18 @@ Figure 10: Hierarchical relative RMSE (hrRMSE) used when some reference types a
 <div id="nte-simplex-bounds">
 <div class="decovart-callout callout-note">
 <blockquote>
-<p><strong>Note 15: Simplex bounds for <span class="math inline">L_p</span> errors</strong></p>
+<p><strong>Note 13: Simplex bounds for <span class="math inline">L_p</span> errors</strong></p>
 <p>Because <span class="math inline">\boldsymbol{p}</span> and <span class="math inline">\hat{\boldsymbol{p}}</span> both sum to one and are non-negative, <span class="math inline">\boldsymbol{e}</span> is orthogonal to <span class="math inline">\mathbf{1}</span> and cannot put unit mass on two opposite vertices at once without taking it from the other. Hence <span class="math inline">\|\boldsymbol{e}\|_1\le 2</span>, <span class="math inline">\|\boldsymbol{e}\|_2\le\sqrt{2}</span>, and <span class="math inline">\|\boldsymbol{e}\|_\infty\le 1</span>, with equality when all mass sits on one type in <span class="math inline">\boldsymbol{p}</span> and on a different type in <span class="math inline">\hat{\boldsymbol{p}}</span>. Normalised MAE is total variation: <span class="math inline">J\,\mathrm{MAE}/2=d_{\mathrm{TV}}</span>. Raw RMSE still depends on <span class="math inline">J</span>; divide by <span class="math inline">\sqrt{2/J}</span> (equivalently <span class="math inline">\|\boldsymbol{e}\|_2/\sqrt{2}</span>) if a dimension-free <span class="math inline">L_2</span> score is needed.</p>
 </blockquote>
 </div>
 </div>
 </section><section class="level2"><h3 id="sec-metrics-ademp">Monte Carlo (ADEMP) summaries<a class="anchor" aria-label="anchor" href="#sec-metrics-ademp"></a>
 </h3>
-<p>These describe the <strong>estimator as a repeated-sampling procedure</strong>, not the distance between one <span class="math inline">\hat{\boldsymbol{p}}</span> and one <span class="math inline">\boldsymbol{p}^{\star}</span>. Each row of <code>monte_carlo</code> is one cell type. Coverage intervals around the <em>rate</em> <span class="math inline">\hat\pi</span> are derived in <a href="#nte-binomial-coverage-ci" class="quarto-xref">Note 19</a>.</p>
+<p>These describe the <strong>estimator as a repeated-sampling procedure</strong>, not the distance between one <span class="math inline">\hat{\boldsymbol{p}}</span> and one <span class="math inline">\boldsymbol{p}^{\star}</span>. Each row of <code>monte_carlo</code> is one cell type. Coverage intervals around the <em>rate</em> <span class="math inline">\hat\pi</span> are derived in <a href="#nte-binomial-coverage-ci" class="quarto-xref">Note 17</a>.</p>
 <div class="cell">
 <div id="tbl-metrics-mc-kept" class="cell quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-metrics-mc-kept-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table 10: Kept Monte Carlo / ADEMP summaries (<code>monte_carlo</code> block and <code><a href="../reference/coverage_mc_interval.html">coverage_mc_interval()</a></code>).
+Table 5: Kept Monte Carlo / ADEMP summaries (<code>monte_carlo</code> block and <code><a href="../reference/coverage_mc_interval.html">coverage_mc_interval()</a></code>).
 </figcaption><div aria-describedby="tbl-metrics-mc-kept-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
 <!-- tinytable mathjax start -->
@@ -2131,36 +1685,36 @@ Table 10: Kept Monte Carlo / ADEMP summaries (<code>monte_carlo</code> block an
     };
     </script><!-- tinytable mathjax end --><script src="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.js"></script><script>
       // Create table-specific functions using external factory
-      const tableFns_7ynrv9b211g47o3g83qy = TinyTable.createTableFunctions("tinytable_7ynrv9b211g47o3g83qy");
+      const tableFns_autglkfu51lmknl8weo2 = TinyTable.createTableFunctions("tinytable_autglkfu51lmknl8weo2");
       // tinytable span after
-      window.addEventListener('load', function () { tableFns_7ynrv9b211g47o3g83qy.spanCell(12, 1, 1, 5) })
-      window.addEventListener('load', function () { tableFns_7ynrv9b211g47o3g83qy.spanCell(10, 1, 1, 5) })
-      window.addEventListener('load', function () { tableFns_7ynrv9b211g47o3g83qy.spanCell(8, 1, 1, 5) })
-      window.addEventListener('load', function () { tableFns_7ynrv9b211g47o3g83qy.spanCell(6, 1, 1, 5) })
-      window.addEventListener('load', function () { tableFns_7ynrv9b211g47o3g83qy.spanCell(4, 1, 1, 5) })
-      window.addEventListener('load', function () { tableFns_7ynrv9b211g47o3g83qy.spanCell(1, 1, 1, 5) })
+      window.addEventListener('load', function () { tableFns_autglkfu51lmknl8weo2.spanCell(12, 1, 1, 5) })
+      window.addEventListener('load', function () { tableFns_autglkfu51lmknl8weo2.spanCell(10, 1, 1, 5) })
+      window.addEventListener('load', function () { tableFns_autglkfu51lmknl8weo2.spanCell(8, 1, 1, 5) })
+      window.addEventListener('load', function () { tableFns_autglkfu51lmknl8weo2.spanCell(6, 1, 1, 5) })
+      window.addEventListener('load', function () { tableFns_autglkfu51lmknl8weo2.spanCell(4, 1, 1, 5) })
+      window.addEventListener('load', function () { tableFns_autglkfu51lmknl8weo2.spanCell(1, 1, 1, 5) })
       window.addEventListener('load', function () {
           var cellsToStyle = [
             // tinytable style arrays after
-          { positions: [ { i: '15', j: 1 }, { i: '15', j: 2 }, { i: '15', j: 3 }, { i: '15', j: 4 }, { i: '15', j: 5 } ], css_id: 'tinytable_css_mfd9n6ciinx96vjxpeon',},
-          { positions: [ { i: '0', j: 1 }, { i: '0', j: 2 }, { i: '0', j: 3 }, { i: '0', j: 4 }, { i: '0', j: 5 } ], css_id: 'tinytable_css_1zgknmxzhayqnh6t83vb',},
+          { positions: [ { i: '15', j: 1 }, { i: '15', j: 2 }, { i: '15', j: 3 }, { i: '15', j: 4 }, { i: '15', j: 5 } ], css_id: 'tinytable_css_bnfspt5zgtzifshtqvej',},
+          { positions: [ { i: '0', j: 1 }, { i: '0', j: 2 }, { i: '0', j: 3 }, { i: '0', j: 4 }, { i: '0', j: 5 } ], css_id: 'tinytable_css_zoubqj8u096mm5sw4mud',},
           ];
 
           // Loop over the arrays to style the cells
           cellsToStyle.forEach(function (group) {
               group.positions.forEach(function (cell) {
-                  tableFns_7ynrv9b211g47o3g83qy.styleCell(cell.i, cell.j, group.css_id);
+                  tableFns_autglkfu51lmknl8weo2.styleCell(cell.i, cell.j, group.css_id);
               });
           });
       });
     </script><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.css">
 <style>
     /* tinytable css entries after */
-    #tinytable_7ynrv9b211g47o3g83qy td.tinytable_css_mfd9n6ciinx96vjxpeon, #tinytable_7ynrv9b211g47o3g83qy th.tinytable_css_mfd9n6ciinx96vjxpeon {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
-    #tinytable_7ynrv9b211g47o3g83qy td.tinytable_css_1zgknmxzhayqnh6t83vb, #tinytable_7ynrv9b211g47o3g83qy th.tinytable_css_1zgknmxzhayqnh6t83vb {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
+    #tinytable_autglkfu51lmknl8weo2 td.tinytable_css_bnfspt5zgtzifshtqvej, #tinytable_autglkfu51lmknl8weo2 th.tinytable_css_bnfspt5zgtzifshtqvej {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
+    #tinytable_autglkfu51lmknl8weo2 td.tinytable_css_zoubqj8u096mm5sw4mud, #tinytable_autglkfu51lmknl8weo2 th.tinytable_css_zoubqj8u096mm5sw4mud {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
     </style>
 <div class="container">
-      <table class="table tinytable" id="tinytable_7ynrv9b211g47o3g83qy" style="table-layout: fixed; width: 100% !important; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
+      <table class="table tinytable" id="tinytable_autglkfu51lmknl8weo2" style="table-layout: fixed; width: 100% !important; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
 <thead><tr>
 <th scope="col" data-row="0" data-col="1">Metric</th>
                 <th scope="col" data-row="0" data-col="2">Formula</th>
@@ -2287,7 +1841,7 @@ Table 10: Kept Monte Carlo / ADEMP summaries (<code>monte_carlo</code> block an
 <div class="cell">
 <div id="tbl-metrics-mc-other" class="cell quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-metrics-mc-other-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table 11: ADEMP-adjacent diagnostics that are not default columns.
+Table 6: ADEMP-adjacent diagnostics that are not default columns.
 </figcaption><div aria-describedby="tbl-metrics-mc-other-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
 <!-- tinytable mathjax start -->
@@ -2302,35 +1856,35 @@ Table 11: ADEMP-adjacent diagnostics that are not default columns.
     };
     </script><!-- tinytable mathjax end --><script src="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.js"></script><script>
       // Create table-specific functions using external factory
-      const tableFns_0ajgnmzgi0hz7v805n9b = TinyTable.createTableFunctions("tinytable_0ajgnmzgi0hz7v805n9b");
+      const tableFns_t7vnrayzs9b1qvx22h5w = TinyTable.createTableFunctions("tinytable_t7vnrayzs9b1qvx22h5w");
       // tinytable span after
-      window.addEventListener('load', function () { tableFns_0ajgnmzgi0hz7v805n9b.spanCell(10, 1, 1, 5) })
-      window.addEventListener('load', function () { tableFns_0ajgnmzgi0hz7v805n9b.spanCell(8, 1, 1, 5) })
-      window.addEventListener('load', function () { tableFns_0ajgnmzgi0hz7v805n9b.spanCell(6, 1, 1, 5) })
-      window.addEventListener('load', function () { tableFns_0ajgnmzgi0hz7v805n9b.spanCell(3, 1, 1, 5) })
-      window.addEventListener('load', function () { tableFns_0ajgnmzgi0hz7v805n9b.spanCell(1, 1, 1, 5) })
+      window.addEventListener('load', function () { tableFns_t7vnrayzs9b1qvx22h5w.spanCell(10, 1, 1, 5) })
+      window.addEventListener('load', function () { tableFns_t7vnrayzs9b1qvx22h5w.spanCell(8, 1, 1, 5) })
+      window.addEventListener('load', function () { tableFns_t7vnrayzs9b1qvx22h5w.spanCell(6, 1, 1, 5) })
+      window.addEventListener('load', function () { tableFns_t7vnrayzs9b1qvx22h5w.spanCell(3, 1, 1, 5) })
+      window.addEventListener('load', function () { tableFns_t7vnrayzs9b1qvx22h5w.spanCell(1, 1, 1, 5) })
       window.addEventListener('load', function () {
           var cellsToStyle = [
             // tinytable style arrays after
-          { positions: [ { i: '11', j: 1 }, { i: '11', j: 2 }, { i: '11', j: 3 }, { i: '11', j: 4 }, { i: '11', j: 5 } ], css_id: 'tinytable_css_2uj8jsyicxj7lg4p1ins',},
-          { positions: [ { i: '0', j: 1 }, { i: '0', j: 2 }, { i: '0', j: 3 }, { i: '0', j: 4 }, { i: '0', j: 5 } ], css_id: 'tinytable_css_63siw1pgjlq75vg15nla',},
+          { positions: [ { i: '11', j: 1 }, { i: '11', j: 2 }, { i: '11', j: 3 }, { i: '11', j: 4 }, { i: '11', j: 5 } ], css_id: 'tinytable_css_ssk5414i38na5xc3hpz9',},
+          { positions: [ { i: '0', j: 1 }, { i: '0', j: 2 }, { i: '0', j: 3 }, { i: '0', j: 4 }, { i: '0', j: 5 } ], css_id: 'tinytable_css_5st6txtm047vi8nj5qgr',},
           ];
 
           // Loop over the arrays to style the cells
           cellsToStyle.forEach(function (group) {
               group.positions.forEach(function (cell) {
-                  tableFns_0ajgnmzgi0hz7v805n9b.styleCell(cell.i, cell.j, group.css_id);
+                  tableFns_t7vnrayzs9b1qvx22h5w.styleCell(cell.i, cell.j, group.css_id);
               });
           });
       });
     </script><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.css">
 <style>
     /* tinytable css entries after */
-    #tinytable_0ajgnmzgi0hz7v805n9b td.tinytable_css_2uj8jsyicxj7lg4p1ins, #tinytable_0ajgnmzgi0hz7v805n9b th.tinytable_css_2uj8jsyicxj7lg4p1ins {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
-    #tinytable_0ajgnmzgi0hz7v805n9b td.tinytable_css_63siw1pgjlq75vg15nla, #tinytable_0ajgnmzgi0hz7v805n9b th.tinytable_css_63siw1pgjlq75vg15nla {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
+    #tinytable_t7vnrayzs9b1qvx22h5w td.tinytable_css_ssk5414i38na5xc3hpz9, #tinytable_t7vnrayzs9b1qvx22h5w th.tinytable_css_ssk5414i38na5xc3hpz9 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
+    #tinytable_t7vnrayzs9b1qvx22h5w td.tinytable_css_5st6txtm047vi8nj5qgr, #tinytable_t7vnrayzs9b1qvx22h5w th.tinytable_css_5st6txtm047vi8nj5qgr {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
     </style>
 <div class="container">
-      <table class="table tinytable" id="tinytable_0ajgnmzgi0hz7v805n9b" style="table-layout: fixed; width: 100% !important; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
+      <table class="table tinytable" id="tinytable_t7vnrayzs9b1qvx22h5w" style="table-layout: fixed; width: 100% !important; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
 <thead><tr>
 <th scope="col" data-row="0" data-col="1">Metric</th>
                 <th scope="col" data-row="0" data-col="2">Formula</th>
@@ -2386,7 +1940,7 @@ Table 11: ADEMP-adjacent diagnostics that are not default columns.
                   <td data-row="7" data-col="2">\(\max_s\ell_s-\min_s\ell_s\) among converged starts</td>
                   <td data-row="7" data-col="3">\([0,\infty)\)</td>
                   <td data-row="7" data-col="4">Distinct basins of the likelihood</td>
-                  <td data-row="7" data-col="5">Needs multi-start logging (<code><a href="../reference/multistart_decovart.html">multistart_decovart()</a></code>), not default.</td>
+                  <td data-row="7" data-col="5">Needs multi-start logging (<code><a href="../reference/multistart_population.html">multistart_population()</a></code>), not default.</td>
                 </tr>
 <tr>
 <td data-row="8" data-col="1">Constraints</td>
@@ -2429,7 +1983,7 @@ Table 11: ADEMP-adjacent diagnostics that are not default columns.
 <div id="nte-mcse-coverage">
 <div class="decovart-callout callout-note">
 <blockquote>
-<p><strong>Note 16: Monte Carlo standard error of coverage</strong></p>
+<p><strong>Note 14: Monte Carlo standard error of coverage</strong></p>
 <p>Coverage is a mean of i.i.d. Bernoulli indicators <span class="math inline">I_b=\mathbf{1}\{p_j\in\mathrm{CI}_{jb}\}</span>. With <span class="math inline">B</span> independent simulated datasets,</p>
 <p><span class="math display">
 \widehat{\mathrm{MCSE}}
@@ -2442,12 +1996,12 @@ Table 11: ADEMP-adjacent diagnostics that are not default columns.
 </div>
 </section><section class="level2"><h3 id="sec-metrics-optimisation">Execution and optimisation<a class="anchor" aria-label="anchor" href="#sec-metrics-optimisation"></a>
 </h3>
-<p>Numerical convergence is whether the solver returned a finite simplex vector. Theoretical convergence asks whether <span class="math inline">\ell(\hat{\boldsymbol{p}})</span> is within <span class="math inline">10^{-3}</span> of <span class="math inline">\ell(\boldsymbol{p}^{\star})</span> (the generating value, a proxy for the expected global maximum in a well-specified Monte Carlo). The default stationarity diagnostic stored on <code>optimisation$kkt_residual</code> is the <strong>simplex projected-score residual</strong> <code><a href="../reference/kkt_residual.html">kkt_residual()</a></code> (<a href="#nte-kkt-ilr-hessian" class="quarto-xref">Note 17</a>), not the raw ambient gradient and not the ILR score from <code><a href="../reference/boundary_diagnostics.html">boundary_diagnostics()</a></code>.</p>
+<p>Numerical convergence is whether the solver returned a finite simplex vector. Theoretical convergence asks whether <span class="math inline">\ell(\hat{\boldsymbol{p}})</span> is within <span class="math inline">10^{-3}</span> of <span class="math inline">\ell(\boldsymbol{p}^{\star})</span> (the generating value, a proxy for the expected global maximum in a well-specified Monte Carlo). The default stationarity diagnostic stored on <code>optimisation$kkt_residual</code> is the <strong>simplex projected-score residual</strong> <code><a href="../reference/kkt_residual.html">kkt_residual()</a></code> (<a href="#nte-kkt-ilr-hessian" class="quarto-xref">Note 15</a>), not the raw ambient gradient and not the ILR score from <code><a href="../reference/boundary_diagnostics.html">boundary_diagnostics()</a></code>.</p>
 <p>Elapsed time is the per-sample <code><a href="https://rdrr.io/r/base/proc.time.html" class="external-link">proc.time()</a></code> elapsed inside each worker. Memory is process PSS from <code>ps</code> (RSS if PSS is unavailable). Both are stored as <strong>full per-sample vectors</strong> in <code>optimisation</code>.</p>
 <div class="cell">
 <div id="tbl-metrics-opt-kept" class="cell quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-metrics-opt-kept-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table 12: Kept optimisation and runtime scores (<code>optimisation</code> block).
+Table 7: Kept optimisation and runtime scores (<code>optimisation</code> block).
 </figcaption><div aria-describedby="tbl-metrics-opt-kept-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
 <!-- tinytable mathjax start -->
@@ -2462,33 +2016,33 @@ Table 12: Kept optimisation and runtime scores (<code>optimisation</code> block
     };
     </script><!-- tinytable mathjax end --><script src="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.js"></script><script>
       // Create table-specific functions using external factory
-      const tableFns_9py5foj5y4vft4lrvy93 = TinyTable.createTableFunctions("tinytable_9py5foj5y4vft4lrvy93");
+      const tableFns_ua6sy39vped86nfcntx4 = TinyTable.createTableFunctions("tinytable_ua6sy39vped86nfcntx4");
       // tinytable span after
-      window.addEventListener('load', function () { tableFns_9py5foj5y4vft4lrvy93.spanCell(7, 1, 1, 5) })
-      window.addEventListener('load', function () { tableFns_9py5foj5y4vft4lrvy93.spanCell(5, 1, 1, 5) })
-      window.addEventListener('load', function () { tableFns_9py5foj5y4vft4lrvy93.spanCell(1, 1, 1, 5) })
+      window.addEventListener('load', function () { tableFns_ua6sy39vped86nfcntx4.spanCell(7, 1, 1, 5) })
+      window.addEventListener('load', function () { tableFns_ua6sy39vped86nfcntx4.spanCell(5, 1, 1, 5) })
+      window.addEventListener('load', function () { tableFns_ua6sy39vped86nfcntx4.spanCell(1, 1, 1, 5) })
       window.addEventListener('load', function () {
           var cellsToStyle = [
             // tinytable style arrays after
-          { positions: [ { i: '9', j: 1 }, { i: '9', j: 2 }, { i: '9', j: 3 }, { i: '9', j: 4 }, { i: '9', j: 5 } ], css_id: 'tinytable_css_cae042rd5ofosp5oc24z',},
-          { positions: [ { i: '0', j: 1 }, { i: '0', j: 2 }, { i: '0', j: 3 }, { i: '0', j: 4 }, { i: '0', j: 5 } ], css_id: 'tinytable_css_un34ihk1ynbnuni56q1b',},
+          { positions: [ { i: '9', j: 1 }, { i: '9', j: 2 }, { i: '9', j: 3 }, { i: '9', j: 4 }, { i: '9', j: 5 } ], css_id: 'tinytable_css_iedmazn0ssw0hw9404lg',},
+          { positions: [ { i: '0', j: 1 }, { i: '0', j: 2 }, { i: '0', j: 3 }, { i: '0', j: 4 }, { i: '0', j: 5 } ], css_id: 'tinytable_css_1zhkywkhg80jlf0ovcqj',},
           ];
 
           // Loop over the arrays to style the cells
           cellsToStyle.forEach(function (group) {
               group.positions.forEach(function (cell) {
-                  tableFns_9py5foj5y4vft4lrvy93.styleCell(cell.i, cell.j, group.css_id);
+                  tableFns_ua6sy39vped86nfcntx4.styleCell(cell.i, cell.j, group.css_id);
               });
           });
       });
     </script><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.css">
 <style>
     /* tinytable css entries after */
-    #tinytable_9py5foj5y4vft4lrvy93 td.tinytable_css_cae042rd5ofosp5oc24z, #tinytable_9py5foj5y4vft4lrvy93 th.tinytable_css_cae042rd5ofosp5oc24z {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
-    #tinytable_9py5foj5y4vft4lrvy93 td.tinytable_css_un34ihk1ynbnuni56q1b, #tinytable_9py5foj5y4vft4lrvy93 th.tinytable_css_un34ihk1ynbnuni56q1b {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
+    #tinytable_ua6sy39vped86nfcntx4 td.tinytable_css_iedmazn0ssw0hw9404lg, #tinytable_ua6sy39vped86nfcntx4 th.tinytable_css_iedmazn0ssw0hw9404lg {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
+    #tinytable_ua6sy39vped86nfcntx4 td.tinytable_css_1zhkywkhg80jlf0ovcqj, #tinytable_ua6sy39vped86nfcntx4 th.tinytable_css_1zhkywkhg80jlf0ovcqj {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
     </style>
 <div class="container">
-      <table class="table tinytable" id="tinytable_9py5foj5y4vft4lrvy93" style="table-layout: fixed; width: 100% !important; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
+      <table class="table tinytable" id="tinytable_ua6sy39vped86nfcntx4" style="table-layout: fixed; width: 100% !important; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
 <thead><tr>
 <th scope="col" data-row="0" data-col="1">Metric</th>
                 <th scope="col" data-row="0" data-col="2">Formula</th>
@@ -2573,7 +2127,7 @@ Table 12: Kept optimisation and runtime scores (<code>optimisation</code> block
 <div class="cell">
 <div id="tbl-metrics-opt-other" class="cell quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-metrics-opt-other-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table 13: ILR score and Hessian extrema are now stored on <code>optimisation</code>; wall time of the whole job is not.
+Table 8: ILR score and Hessian extrema are now stored on <code>optimisation</code>; wall time of the whole job is not.
 </figcaption><div aria-describedby="tbl-metrics-opt-other-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
 <!-- tinytable mathjax start -->
@@ -2588,34 +2142,34 @@ Table 13: ILR score and Hessian extrema are now stored on <code>optimisation</c
     };
     </script><!-- tinytable mathjax end --><script src="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.js"></script><script>
       // Create table-specific functions using external factory
-      const tableFns_e4zrdp0enrmbhdweihcc = TinyTable.createTableFunctions("tinytable_e4zrdp0enrmbhdweihcc");
+      const tableFns_vtjk015796fse4i0fkd4 = TinyTable.createTableFunctions("tinytable_vtjk015796fse4i0fkd4");
       // tinytable span after
-      window.addEventListener('load', function () { tableFns_e4zrdp0enrmbhdweihcc.spanCell(7, 1, 1, 5) })
-      window.addEventListener('load', function () { tableFns_e4zrdp0enrmbhdweihcc.spanCell(5, 1, 1, 5) })
-      window.addEventListener('load', function () { tableFns_e4zrdp0enrmbhdweihcc.spanCell(3, 1, 1, 5) })
-      window.addEventListener('load', function () { tableFns_e4zrdp0enrmbhdweihcc.spanCell(1, 1, 1, 5) })
+      window.addEventListener('load', function () { tableFns_vtjk015796fse4i0fkd4.spanCell(7, 1, 1, 5) })
+      window.addEventListener('load', function () { tableFns_vtjk015796fse4i0fkd4.spanCell(5, 1, 1, 5) })
+      window.addEventListener('load', function () { tableFns_vtjk015796fse4i0fkd4.spanCell(3, 1, 1, 5) })
+      window.addEventListener('load', function () { tableFns_vtjk015796fse4i0fkd4.spanCell(1, 1, 1, 5) })
       window.addEventListener('load', function () {
           var cellsToStyle = [
             // tinytable style arrays after
-          { positions: [ { i: '8', j: 1 }, { i: '8', j: 2 }, { i: '8', j: 3 }, { i: '8', j: 4 }, { i: '8', j: 5 } ], css_id: 'tinytable_css_9wv29iatra7w9r0oqya7',},
-          { positions: [ { i: '0', j: 1 }, { i: '0', j: 2 }, { i: '0', j: 3 }, { i: '0', j: 4 }, { i: '0', j: 5 } ], css_id: 'tinytable_css_yy9trpzca0wgayma49a6',},
+          { positions: [ { i: '8', j: 1 }, { i: '8', j: 2 }, { i: '8', j: 3 }, { i: '8', j: 4 }, { i: '8', j: 5 } ], css_id: 'tinytable_css_gnjot1fhzqcio1ha7hkg',},
+          { positions: [ { i: '0', j: 1 }, { i: '0', j: 2 }, { i: '0', j: 3 }, { i: '0', j: 4 }, { i: '0', j: 5 } ], css_id: 'tinytable_css_01c7ibwx07ckedeip70h',},
           ];
 
           // Loop over the arrays to style the cells
           cellsToStyle.forEach(function (group) {
               group.positions.forEach(function (cell) {
-                  tableFns_e4zrdp0enrmbhdweihcc.styleCell(cell.i, cell.j, group.css_id);
+                  tableFns_vtjk015796fse4i0fkd4.styleCell(cell.i, cell.j, group.css_id);
               });
           });
       });
     </script><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.css">
 <style>
     /* tinytable css entries after */
-    #tinytable_e4zrdp0enrmbhdweihcc td.tinytable_css_9wv29iatra7w9r0oqya7, #tinytable_e4zrdp0enrmbhdweihcc th.tinytable_css_9wv29iatra7w9r0oqya7 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
-    #tinytable_e4zrdp0enrmbhdweihcc td.tinytable_css_yy9trpzca0wgayma49a6, #tinytable_e4zrdp0enrmbhdweihcc th.tinytable_css_yy9trpzca0wgayma49a6 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
+    #tinytable_vtjk015796fse4i0fkd4 td.tinytable_css_gnjot1fhzqcio1ha7hkg, #tinytable_vtjk015796fse4i0fkd4 th.tinytable_css_gnjot1fhzqcio1ha7hkg {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
+    #tinytable_vtjk015796fse4i0fkd4 td.tinytable_css_01c7ibwx07ckedeip70h, #tinytable_vtjk015796fse4i0fkd4 th.tinytable_css_01c7ibwx07ckedeip70h {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
     </style>
 <div class="container">
-      <table class="table tinytable" id="tinytable_e4zrdp0enrmbhdweihcc" style="table-layout: fixed; width: 100% !important; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
+      <table class="table tinytable" id="tinytable_vtjk015796fse4i0fkd4" style="table-layout: fixed; width: 100% !important; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
 <thead><tr>
 <th scope="col" data-row="0" data-col="1">Metric</th>
                 <th scope="col" data-row="0" data-col="2">Formula</th>
@@ -2694,7 +2248,7 @@ Table 13: ILR score and Hessian extrema are now stored on <code>optimisation</c
 <div id="nte-kkt-ilr-hessian">
 <div class="decovart-callout callout-note">
 <blockquote>
-<p><strong>Note 17: Interior ILR stationarity, projected KKT residual, and Hessian curvature</strong></p>
+<p><strong>Note 15: Interior ILR stationarity, projected KKT residual, and Hessian curvature</strong></p>
 <p>Three numbers are easy to confuse. They answer different questions, and only the second is the default <code>kkt_residual</code> column.</p>
 <p><strong>Ambient score.</strong> DeCovarT differentiates <span class="math inline">\ell(\boldsymbol{p})</span> with <span class="math inline">\boldsymbol{p}</span> treated as free coordinates (<code><a href="../reference/gradient_loglik_unconstrained.html">gradient_loglik_unconstrained()</a></code>). On the simplex that vector need <strong>not</strong> vanish at a maximum. An interior stationary point satisfies <span class="math inline">g_1=\cdots=g_J=\lambda</span>: every feasible direction <span class="math inline">\boldsymbol{d}</span> has <span class="math inline">\mathbf{1}^{\top}\boldsymbol{d}=0</span>, so <span class="math inline">\boldsymbol{g}^{\top}\boldsymbol{d}=0</span> as soon as <span class="math inline">\boldsymbol{g}</span> is constant. Reporting <span class="math inline">\|\nabla_p\ell\|_2</span> is therefore a bad convergence diagnostic.</p>
 <p><strong>Interior ILR score.</strong> Native DeCovarT solvers optimise in isometric log-ratio coordinates <span class="math inline">z=\mathrm{ilr}(\boldsymbol{p})</span> (Helmert chart). The unconstrained first-order condition is <span class="math inline">\nabla_z\tilde\ell(\hat z)=0</span>, implemented as <code>score_norm</code> in <code><a href="../reference/boundary_diagnostics.html">boundary_diagnostics()</a></code>: <span class="math inline">\nabla_z\tilde\ell=J_{\psi}^{\top}\nabla_p\ell</span>. For <span class="math inline">p_j&gt;0</span>, <span class="math inline">J_{\psi}^{\top}g=0</span> if and only if <span class="math inline">P_T g=0</span> with <span class="math inline">P_T=I-J^{-1}\mathbf{1}\mathbf{1}^{\top}</span>, because the columns of <span class="math inline">J_{\psi}</span> span the simplex tangent space. The <strong>norms are not the same</strong>: <span class="math inline">\|J_{\psi}^{\top}g\|_2\neq\|P_T g\|_2</span> in general. Near a face, <span class="math inline">p_j\to 0</span> and <span class="math inline">\|z\|\to\infty</span>; entries of <span class="math inline">J_{\psi}</span> contain factors of <span class="math inline">p_j</span>, so <span class="math inline">\|\nabla_z\tilde\ell\|</span> can look small because the chart is flattening rather than because the ambient KKT violation is small. <code><a href="../reference/boundary_diagnostics.html">boundary_diagnostics()</a></code> therefore <strong>skips</strong> <code>score_norm</code> when <span class="math inline">\min_j\hat p_j</span> is below <code>boundary_tol</code>.</p>
@@ -2713,8 +2267,8 @@ R_{\alpha}(\boldsymbol{p})
 <div id="nte-metric-choice">
 <div class="decovart-callout callout-note">
 <blockquote>
-<p><strong>Note 18: Which metric to report</strong></p>
-<p>Use TV, RMSE, MaxAE, and (optionally) angular distance / SDID as the global panel. Add cell-type Pearson and presence F1 / false-positive mass when rare or absent types matter <span class="citation" data-cites="sturmComprehensiveEvaluationTranscriptomebased2019 faComprehensiveBenchmarkingComputational2020">(<a href="#ref-sturmComprehensiveEvaluationTranscriptomebased2019" role="doc-biblioref">Sturm et al. 2019</a>; <a href="#ref-faComprehensiveBenchmarkingComputational2020" role="doc-biblioref">Avila Cobos et al. 2020</a>)</span>. Report ADEMP bias, empirical SD, SE/SD, coverage (with MCSE and a Wilson interval on the rate), and mean width whenever intervals exist. Quote median and IQR of elapsed time and PSS from the <code>optimisation</code> table rather than a single end-to-end clock. Pair <code>kkt_residual</code> with <code>numerical_converged</code> and <code>theoretical_converged</code>; the three stacked-bar outcomes in <a href="#fig-simulation-outcomes-venn" class="quarto-xref">Figure 11</a> partition every replicate. Quote <code>score_norm</code> / <code>local_maximum</code> only for interior ILR fits, and report both <span class="math inline">\lambda_{\min}(H_z)</span> and <span class="math inline">\lambda_{\max}(H_z)</span> so a saddle (<span class="math inline">\lambda_{\min}&lt;0&lt;\lambda_{\max}</span>) is not mistaken for a maximum.</p>
+<p><strong>Note 16: Which metric to report</strong></p>
+<p>Use TV, RMSE, MaxAE, and (optionally) angular distance / SDID as the global panel. Add cell-type Pearson and presence F1 / false-positive mass when rare or absent types matter <span class="citation" data-cites="sturmComprehensiveEvaluationTranscriptomebased2019 faComprehensiveBenchmarkingComputational2020">(<a href="#ref-sturmComprehensiveEvaluationTranscriptomebased2019" role="doc-biblioref">Sturm et al. 2019</a>; <a href="#ref-faComprehensiveBenchmarkingComputational2020" role="doc-biblioref">Avila Cobos et al. 2020</a>)</span>. Report ADEMP bias, empirical SD, SE/SD, coverage (with MCSE and a Wilson interval on the rate), and mean width whenever intervals exist. Quote median and IQR of elapsed time and PSS from the <code>optimisation</code> table rather than a single end-to-end clock. Pair <code>kkt_residual</code> with <code>numerical_converged</code> and <code>theoretical_converged</code>; the three stacked-bar outcomes in <a href="#fig-simulation-outcomes-venn" class="quarto-xref">Figure 8</a> partition every replicate. Quote <code>score_norm</code> / <code>local_maximum</code> only for interior ILR fits, and report both <span class="math inline">\lambda_{\min}(H_z)</span> and <span class="math inline">\lambda_{\max}(H_z)</span> so a saddle (<span class="math inline">\lambda_{\min}&lt;0&lt;\lambda_{\max}</span>) is not mistaken for a maximum.</p>
 </blockquote>
 </div>
 </div>
@@ -2726,16 +2280,16 @@ R_{\alpha}(\boldsymbol{p})
 </div>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-simulation-outcomes-venn-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure 11: Euler diagram of the three ADEMP solver outcomes. Numerical failure (solver crash or a non-finite simplex) implies theoretical failure, so the red disc sits inside the amber set. Theoretical success is the disjoint green disc. Stacked bars in <code>output/fig02/performance_visualisations/convergence_stacked.pdf</code> and the fig03 counterpart count these three categories on the same corner layout as the Wald forest.
+Figure 8: Euler diagram of the three ADEMP solver outcomes. Numerical failure (solver crash or a non-finite simplex) implies theoretical failure, so the red disc sits inside the amber set. Theoretical success is the disjoint green disc. Stacked bars in <code>output/fig02/performance_visualisations/convergence_stacked.pdf</code> and the fig03 counterpart count these three categories on the same corner layout as the Wald forest.
 </figcaption></figure>
 </div>
 </section><section class="level2"><h3 id="zoom-on-the-coverage-rate-and-derivation-of-the-intervals">Zoom on the coverage rate, and derivation of the intervals<a class="anchor" aria-label="anchor" href="#zoom-on-the-coverage-rate-and-derivation-of-the-intervals"></a>
 </h3>
-<p>Wilson is the default interval around the <em>estimated coverage rate</em> <span class="math inline">\hat\pi=X/N</span>, not the interval for <span class="math inline">\hat p_j</span> <span class="citation" data-cites="wilsonProbableInferenceLaw1927">(<a href="#ref-wilsonProbableInferenceLaw1927" role="doc-biblioref">Wilson 1927</a>)</span>. The interval <em>for</em> <span class="math inline">p_j</span> on an interior composition is the ILR delta-method Wald interval from <a href="../reference/vcov_ilr_delta.html"><code>vcov_ilr_delta()</code></a> / <a href="../reference/fit_decovart.html"><code>confint.decovart_fit()</code></a>: expected Fisher information of the Gaussian convolution, pulled back through the isometric log-ratio chart — not the observed Hessian of a Newton step, and not an ALR chart. Wald and Agresti–Coull <span class="citation" data-cites="agrestiApproximateBetterExact1998">(<a href="#ref-agrestiApproximateBetterExact1998" role="doc-biblioref">Agresti and Coull 1998</a>)</span> are available through <code>coverage_interval</code> for the binomial <em>rate</em>. Bias-eliminated coverage (covering <span class="math inline">\bar{\hat\theta}</span> rather than <span class="math inline">\theta</span>) is not implemented; report ordinary coverage and bias side by side instead. <a href="#nte-binomial-coverage-ci" class="quarto-xref">Note 19</a> summarises exact, asymptotic, and optimisation-based constructions for that binomial rate.</p>
+<p>Wilson is the default interval around the <em>estimated coverage rate</em> <span class="math inline">\hat\pi=X/N</span>, not the interval for <span class="math inline">\hat p_j</span> <span class="citation" data-cites="wilsonProbableInferenceLaw1927">(<a href="#ref-wilsonProbableInferenceLaw1927" role="doc-biblioref">Wilson 1927</a>)</span>. The interval <em>for</em> <span class="math inline">p_j</span> on an interior composition is the ILR delta-method Wald interval from <a href="../reference/vcov_ilr_population.html"><code>vcov_ilr_population()</code></a> / <a href="../reference/fit_population.html"><code>confint.decovart_fit()</code></a>: expected Fisher information of the Gaussian convolution, pulled back through the isometric log-ratio chart — not the observed Hessian of a Newton step, and not an ALR chart. Wald and Agresti–Coull <span class="citation" data-cites="agrestiApproximateBetterExact1998">(<a href="#ref-agrestiApproximateBetterExact1998" role="doc-biblioref">Agresti and Coull 1998</a>)</span> are available through <code>coverage_interval</code> for the binomial <em>rate</em>. Bias-eliminated coverage (covering <span class="math inline">\bar{\hat\theta}</span> rather than <span class="math inline">\theta</span>) is not implemented; report ordinary coverage and bias side by side instead. <a href="#nte-binomial-coverage-ci" class="quarto-xref">Note 17</a> summarises exact, asymptotic, and optimisation-based constructions for that binomial rate.</p>
 <div id="nte-binomial-coverage-ci">
 <div class="decovart-callout callout-note">
 <blockquote>
-<p><strong>Note 19: Intervals for a binomial coverage rate</strong></p>
+<p><strong>Note 17: Intervals for a binomial coverage rate</strong></p>
 <p>The Monte Carlo coverage rate <span class="math inline">\hat\pi=X/N</span> is a binomial proportion on the unit interval. Interval construction for that rate is not a confidence interval for the cell-type vector <span class="math inline">\boldsymbol{p}</span>. Three strategies are in common use <span class="citation" data-cites="agrestiApproximateBetterExact1998 konietschkeExactAsymptoticOptimizationbased2026">(<a href="#ref-agrestiApproximateBetterExact1998" role="doc-biblioref">Agresti and Coull 1998</a>; <a href="#ref-konietschkeExactAsymptoticOptimizationbased2026" role="doc-biblioref">Konietschke and Brunner 2026</a>)</span>.</p>
 <ul>
 <li>
@@ -2759,14 +2313,14 @@ Figure 11: Euler diagram of the three ADEMP solver outcomes. Numerical failure 
 <a href="https://datainterview.com" class="external-link"><img src="figures/fig-qqplot-explainer.png"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-qqplot-explainer-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure 12: Q-Q plots: points hug the diagonal when the normal assumption holds, and curve away when it does not. Normal: points on the line. Heavy tails: S-curve, ends flare. Right-skewed: concave-up bend. Light tails: flatter S-shape.
+Figure 9: Q-Q plots: points hug the diagonal when the normal assumption holds, and curve away when it does not. Normal: points on the line. Heavy tails: S-curve, ends flare. Right-skewed: concave-up bend. Light tails: flatter S-shape.
 </figcaption></figure>
 </div>
 <p>Hazen plotting positions <span class="math inline">p_i=(i-0.5)/n</span> against <span class="math inline">\Phi^{-1}(p_i)</span>, after Aldor-Noiman et al. and the DataInterview explainer. Curvature direction diagnoses tail weight and skew; a 95% band helps separate signal from Monte Carlo wiggle.</p>
 <div id="nte-ks-pvalue-fallacy">
 <div class="decovart-callout callout-warning">
 <blockquote>
-<p><strong>Warning 20: Do not promote a Kolmogorov–Smirnov <span class="math inline">p</span>-value to a verdict</strong></p>
+<p><strong>Warning 18: Do not promote a Kolmogorov–Smirnov <span class="math inline">p</span>-value to a verdict</strong></p>
 <p>The KS lollipops are a companion to the Q-Q books, not a substitute.</p>
 <ul>
 <li>
@@ -2780,7 +2334,7 @@ Figure 12: Q-Q plots: points hug the diagonal when the normal assumption holds,
 <div id="nte-no-coverage-pvalue">
 <div class="decovart-callout callout-note">
 <blockquote>
-<p><strong>Note 21: No <span class="math inline">p</span>-value for the coverage rate</strong></p>
+<p><strong>Note 19: No <span class="math inline">p</span>-value for the coverage rate</strong></p>
 <p>Coverage of a Wald interval is the Monte Carlo mean of the indicator <span class="math inline">I\{\theta_0\in\mathrm{CI}_m\}</span>, not a test of <span class="math inline">|(\hat\theta-\bar{\hat\theta})/s|&lt;1.96</span>. That second quantity studentises against the <em>Monte Carlo</em> mean rather than against <span class="math inline">\theta_0</span>, and the unit-simplex constraint already invalidates a symmetric <span class="math inline">\pm 1.96\,\widehat{\mathrm{SE}}</span> statement near a face. Reporting a <span class="math inline">p</span>-value for the coverage rate would duplicate the indicator without adding a new estimand. Report <span class="math inline">\hat\pi</span>, its Wilson interval, <code>mcse_coverage</code>, and bias side by side instead.</p>
 </blockquote>
 </div>
@@ -2795,14 +2349,14 @@ Figure 12: Q-Q plots: points hug the diagonal when the normal assumption holds,
 <li>
 <strong>Precision graphs.</strong> Draw an undirected skeleton (<code>scale_free</code>, <code>stochastic_block_model</code>, or <code>small_world</code>), assign i.i.d. signed weights (<code>prop_inhibitory</code>), and complete <span class="math inline">\Omega\succ 0</span> by the uniform spectral shift. Report <span class="math inline">\kappa(\Omega)</span> and the partial-correlation sign mix.</li>
 <li>
-<strong>Cellular compositions.</strong> Choose <span class="math inline">\boldsymbol{p}</span> on a Shannon grid from uniform (<span class="math inline">H^{\star}=1</span>) to near-pure (<span class="math inline">H^{\star}\approx 0</span>), matching the <code>SimBu</code> fraction vocabulary when comparing to pseudo-bulk tools (<a href="#fig-simbu-entropy" class="quarto-xref">Figure 7</a>).</li>
+<strong>Cellular compositions.</strong> Choose <span class="math inline">\boldsymbol{p}</span> on a Shannon grid from uniform (<span class="math inline">H^{\star}=1</span>) to near-pure (<span class="math inline">H^{\star}\approx 0</span>), matching the <code>SimBu</code> fraction vocabulary when comparing to pseudo-bulk tools (<a href="#fig-simbu-entropy" class="quarto-xref">Figure 4</a>).</li>
 </ol>
-<p>See <a href="#nte-benchmark-spec" class="quarto-xref">Note 22</a> for a compact factorial checklist.</p>
+<p>See <a href="#nte-benchmark-spec" class="quarto-xref">Note 20</a> for a compact factorial checklist.</p>
 <div id="nte-benchmark-spec">
 <div class="decovart-callout callout-important">
 <blockquote>
-<p><strong>Important 22: Recommended benchmark specification</strong></p>
-<p>Use one pipeline for a given topology of a given cell type’s covariance structure (<a href="#eq-benchmark-pipe" class="quarto-xref">Eq. 16</a>, <a href="#fig-ggm-pipeline" class="quarto-xref">Figure 4</a>):</p>
+<p><strong>Important 20: Recommended benchmark specification</strong></p>
+<p>Use one pipeline for a given topology of a given cell type’s covariance structure (<a href="#eq-benchmark-pipe" class="quarto-xref">Eq. 7</a>, <a href="04-4-network-overlap.html#fig-ggm-pipeline">4.4</a>):</p>
 <p><span id="eq-benchmark-pipe"><span class="math display">
 \text{topology}
 \rightarrow
@@ -2815,15 +2369,15 @@ Figure 12: Q-Q plots: points hug the diagonal when the normal assumption holds,
 \text{latent Gaussian}
 \rightarrow
 \text{observation model}
-\tag{16}</span></span></p>
-<p>Prefer: - uniform spectral shift (<a href="#eq-spectral-shift" class="quarto-xref">Eq. 12</a>) or partial-correlation scaling (<a href="#eq-partial-scale" class="quarto-xref">Eq. 11</a>) when support and signs are exact; <span class="math inline">G</span>-Wishart when support and signs are approximate. - composition grid from uniform (<span class="math inline">H^{\star}=1</span>) to near-pure (<span class="math inline">H^{\star}\approx 0</span>), matching the <code>SimBu</code> fraction vocabulary when comparing to pseudo-bulk tools (<a href="#fig-simbu-entropy" class="quarto-xref">Figure 7</a>). - add the mean layer <strong>independently</strong> of graph generation.</p>
+\tag{7}</span></span></p>
+<p>Prefer: - uniform spectral shift (<a href="04-4-network-overlap.html#eq-spectral-shift">4.4</a>) or partial-correlation scaling (<a href="04-4-network-overlap.html#eq-partial-scale">4.4</a>) when support and signs are exact; <span class="math inline">G</span>-Wishart when support and signs are approximate. - composition grid from uniform (<span class="math inline">H^{\star}=1</span>) to near-pure (<span class="math inline">H^{\star}\approx 0</span>), matching the <code>SimBu</code> fraction vocabulary when comparing to pseudo-bulk tools (<a href="#fig-simbu-entropy" class="quarto-xref">Figure 4</a>). - add the mean layer <strong>independently</strong> of graph generation.</p>
 </blockquote>
 </div>
 </div>
 <div id="nte-parallel-rng">
 <div class="decovart-callout callout-note">
 <blockquote>
-<p><strong>Note 23: Execution: no nested parallelism, <code>furrr</code>, L’Ecuyer streams</strong></p>
+<p><strong>Note 21: Execution: no nested parallelism, <code>furrr</code>, L’Ecuyer streams</strong></p>
 <p>Sample-level workers live only in <a href="../reference/deconvolute_ratios.html"><code>deconvolute_ratios()</code></a>. <code>.map_samples()</code> calls <code>furrr::furrr_options(seed = TRUE)</code>, which is the R <span class="math inline">\ge 4.1</span> / <code>future</code> implementation of independent L’Ecuyer-CMRG streams per worker <span class="citation" data-cites="morrisUsingSimulationStudies2019">(<a href="#ref-morrisUsingSimulationStudies2019" role="doc-biblioref">Morris et al. 2019</a>)</span>. <a href="../reference/run_simulation_benchmark.html"><code>run_simulation_benchmark()</code></a> evaluates scenario rows <strong>sequentially</strong>, so streams are never nested. Do not offset a shared seed by the sample index (<code>set.seed(seed + i)</code>). For an explicit cluster script, set <code>RNGkind("L'Ecuyer-CMRG")</code> once and advance with <code><a href="https://rdrr.io/r/parallel/RngStream.html" class="external-link">parallel::nextRNGStream</a></code>, or keep <code>furrr</code> <code>seed = TRUE</code>.</p>
 <p>That <code>furrr</code> path is the default for long jobs and for <strong>reproducible benchmarks</strong>. <code>mirai</code> (persistent daemons, dynamic dispatch) is reserved for APIs that need a fast interactive response, not for the published Monte Carlo protocol.</p>
 </blockquote>
@@ -2832,7 +2386,7 @@ Figure 12: Q-Q plots: points hug the diagonal when the normal assumption holds,
 <div style="page-break-after: always;"></div>
 </section><section class="section level2"><h2 id="perspectives-on-high-dimensional-or-more-biologically-realistic-designs">Perspectives on high-dimensional or more biologically realistic designs<a class="anchor" aria-label="anchor" href="#perspectives-on-high-dimensional-or-more-biologically-realistic-designs"></a>
 </h2>
-<p>Beyond the families in <a href="#tbl-topologies" class="quarto-xref">Table 1</a>:</p>
+<p>Beyond the families in <a href="04-4-network-overlap.html#tbl-topologies">4.4</a>:</p>
 <ul>
 <li>
 <strong>Degree-prescribed / configuration</strong> graphs separate degree heterogeneity from preferential-attachment <em>mechanisms</em>.</li>
@@ -2873,7 +2427,7 @@ Figure 12: Q-Q plots: points hug the diagonal when the normal assumption holds,
 <div class="cell">
 <div id="tbl-ademp" class="cell quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ademp-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table 14: ADEMP performance measures implemented in <code><a href="../reference/compute_benchmark_metrics.html">compute_benchmark_metrics()</a></code> and <code><a href="../reference/coverage_mc_interval.html">coverage_mc_interval()</a></code>.
+Table 9: ADEMP performance measures implemented in <code><a href="../reference/compute_benchmark_metrics.html">compute_benchmark_metrics()</a></code> and <code><a href="../reference/coverage_mc_interval.html">coverage_mc_interval()</a></code>.
 </figcaption><div aria-describedby="tbl-ademp-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
 <!-- tinytable mathjax start -->
@@ -2888,30 +2442,30 @@ Table 14: ADEMP performance measures implemented in <code><a href="../reference
     };
     </script><!-- tinytable mathjax end --><script src="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.js"></script><script>
       // Create table-specific functions using external factory
-      const tableFns_v1752ibtea7l7w4dertb = TinyTable.createTableFunctions("tinytable_v1752ibtea7l7w4dertb");
+      const tableFns_6xns58s5mdguv6jkmmj0 = TinyTable.createTableFunctions("tinytable_6xns58s5mdguv6jkmmj0");
       // tinytable span after
       window.addEventListener('load', function () {
           var cellsToStyle = [
             // tinytable style arrays after
-          { positions: [ { i: '14', j: 1 }, { i: '14', j: 2 } ], css_id: 'tinytable_css_3mmftkrq4iky4g2msybk',},
-          { positions: [ { i: '0', j: 1 }, { i: '0', j: 2 } ], css_id: 'tinytable_css_tpr5lhton025c0epsjuq',},
+          { positions: [ { i: '14', j: 1 }, { i: '14', j: 2 } ], css_id: 'tinytable_css_4zhj2j1kwhracpnrj3zc',},
+          { positions: [ { i: '0', j: 1 }, { i: '0', j: 2 } ], css_id: 'tinytable_css_3r90fzb09su80hej28x0',},
           ];
 
           // Loop over the arrays to style the cells
           cellsToStyle.forEach(function (group) {
               group.positions.forEach(function (cell) {
-                  tableFns_v1752ibtea7l7w4dertb.styleCell(cell.i, cell.j, group.css_id);
+                  tableFns_6xns58s5mdguv6jkmmj0.styleCell(cell.i, cell.j, group.css_id);
               });
           });
       });
     </script><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.css">
 <style>
     /* tinytable css entries after */
-    #tinytable_v1752ibtea7l7w4dertb td.tinytable_css_3mmftkrq4iky4g2msybk, #tinytable_v1752ibtea7l7w4dertb th.tinytable_css_3mmftkrq4iky4g2msybk {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
-    #tinytable_v1752ibtea7l7w4dertb td.tinytable_css_tpr5lhton025c0epsjuq, #tinytable_v1752ibtea7l7w4dertb th.tinytable_css_tpr5lhton025c0epsjuq {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
+    #tinytable_6xns58s5mdguv6jkmmj0 td.tinytable_css_4zhj2j1kwhracpnrj3zc, #tinytable_6xns58s5mdguv6jkmmj0 th.tinytable_css_4zhj2j1kwhracpnrj3zc {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
+    #tinytable_6xns58s5mdguv6jkmmj0 td.tinytable_css_3r90fzb09su80hej28x0, #tinytable_6xns58s5mdguv6jkmmj0 th.tinytable_css_3r90fzb09su80hej28x0 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
     </style>
 <div class="container">
-      <table class="table tinytable" id="tinytable_v1752ibtea7l7w4dertb" style="table-layout: fixed; width: 100% !important; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
+      <table class="table tinytable" id="tinytable_6xns58s5mdguv6jkmmj0" style="table-layout: fixed; width: 100% !important; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
 <thead><tr>
 <th scope="col" data-row="0" data-col="1">ADEMP</th>
                 <th scope="col" data-row="0" data-col="2">Package</th>
@@ -2931,7 +2485,7 @@ Table 14: ADEMP performance measures implemented in <code><a href="../reference
                 </tr>
 <tr>
 <td data-row="4" data-col="1">Methods</td>
-                  <td data-row="4" data-col="2">deconvolute_ratios() / fit_decovart()</td>
+                  <td data-row="4" data-col="2">deconvolute_ratios() / fit_population()</td>
                 </tr>
 <tr>
 <td data-row="5" data-col="1">Bias</td>
@@ -3000,7 +2554,7 @@ Table 14: ADEMP performance measures implemented in <code><a href="../reference
 <p>Nature Methods requires a reporting summary, a data-availability statement, and promptly available code and protocols. The mapping below is the package counterpart of that editorial checklist.</p>
 <div id="tbl-nmeth" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-nmeth-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table 15: Nature Methods reporting items covered by the simulation API.
+Table 10: Nature Methods reporting items covered by the simulation API.
 </figcaption><div aria-describedby="tbl-nmeth-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="table caption-top">
 <colgroup>
@@ -3030,7 +2584,7 @@ Table 15: Nature Methods reporting items covered by the simulation API.
 <tr class="even">
 <td style="text-align: left;">Random-number streams</td>
 <td style="text-align: left;">
-<code>furrr_options(seed = TRUE)</code>: L’Ecuyer-CMRG per worker (<a href="#nte-parallel-rng" class="quarto-xref">Note 23</a>)</td>
+<code>furrr_options(seed = TRUE)</code>: L’Ecuyer-CMRG per worker (<a href="#nte-parallel-rng" class="quarto-xref">Note 21</a>)</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Code availability</td>
@@ -3057,7 +2611,7 @@ Table 15: Nature Methods reporting items covered by the simulation API.
 <li>
 <strong>General / testing (G*):</strong> input checks and missing-data policy on <code><a href="../reference/deconvolute_ratios.html">deconvolute_ratios()</a></code>; Monte Carlo tests with <code><a href="../reference/simulate_bulk_mixture.html">simulate_bulk_mixture()</a></code> (G5.0, G5.5, G5.6).</li>
 <li>
-<strong>Regression (RE*):</strong> <code><a href="../reference/fit_decovart.html">fit_decovart()</a></code> return value, <code>coef</code> / <code>vcov</code> / <code>confint</code>, convergence, plots (RE4, RE6, RE7).</li>
+<strong>Regression (RE*):</strong> <code><a href="../reference/fit_population.html">fit_population()</a></code> return value, <code>coef</code> / <code>vcov</code> / <code>confint</code>, convergence, plots (RE4, RE6, RE7).</li>
 <li>
 <strong>Probability distributions (PD*):</strong> Gaussian convolution log-likelihood, score, and Hessian.</li>
 </ul>
@@ -3093,9 +2647,6 @@ Avila Cobos, Francisco, José Alquicira-Hernandez, Joseph Powell, Pieter Mestdag
 <div id="ref-baWhenLessNot2026" class="csl-entry" role="listitem">
 Ba, Kalidou, Rodolphe Thiébaut, Xavier Hinaut, and Boris Hejblum. 2026. <em>When <span>Less Is Not More</span>: <span>DICEPro Mitigates</span> the <span>Impact</span> of <span>Incomplete Reference Matrices</span> on <span>Cellular Frequency Deconvolution</span></em>. bioRxiv. <a href="https://doi.org/10.64898/2026.06.17.732876" class="external-link">https://doi.org/10.64898/2026.06.17.732876</a>.
 </div>
-<div id="ref-barabasiEmergenceScalingRandom1999" class="csl-entry" role="listitem">
-Barabási, Albert-László, and Réka Albert. 1999. <span>‘Emergence of <span>Scaling</span> in <span>Random Networks</span>’</span>. <em>Science</em> 286. <a href="https://doi.org/10.1126/science.286.5439.509" class="external-link">https://doi.org/10.1126/science.286.5439.509</a>.
-</div>
 <div id="ref-barbotPromisesLimitsMultimodal2026" class="csl-entry" role="listitem">
 Barbot, Hugo, and Magali Richard. 2026. <span>‘On the <span>Promises</span> and <span>Limits</span> of <span>Multimodal Integration</span> for <span>Deconvolution</span>: <span>The HADACA3 Benchmark</span>’</span>. <em>NeurIPS</em>.
 </div>
@@ -3104,9 +2655,6 @@ Batardière, Bastien, Julien Chiquet, and Mahendra Mariadassou. 2024. <em>Evalua
 </div>
 <div id="ref-bessonFisherInformationMatrix2013" class="csl-entry" role="listitem">
 Besson, Olivier, and Yuri I. Abramovich. 2013. <span>‘On the <span>Fisher Information Matrix</span> for <span>Multivariate Elliptically Contoured Distributions</span>’</span>. <em>IEEE Signal Processing Letters</em> 20 (11): 1130–33. <a href="https://doi.org/10.1109/lsp.2013.2281914" class="external-link">https://doi.org/10.1109/lsp.2013.2281914</a>.
-</div>
-<div id="ref-broidoScalefreeNetworksAre2019" class="csl-entry" role="listitem">
-Broido, Anna D., and Aaron Clauset. 2019. <span>‘Scale-Free Networks Are Rare’</span>. <em>Nature Communications</em> 10. <a href="https://doi.org/10.1038/s41467-019-08746-5" class="external-link">https://doi.org/10.1038/s41467-019-08746-5</a>.
 </div>
 <div id="ref-chiquetVariationalInferenceSparse2018" class="csl-entry" role="listitem">
 Chiquet, Julien, Mahendra Mariadassou, and Stéphane Robin. 2018. <em>Variational Inference for Sparse Network Reconstruction from Count Data</em>. arXiv. <a href="https://doi.org/10.48550/arxiv.1806.03120" class="external-link">https://doi.org/10.48550/arxiv.1806.03120</a>.
@@ -3123,20 +2671,11 @@ Federico, Anthony, Joseph Kern, Xaralabos Varelas, and Stefano Monti. 2023. <spa
 <div id="ref-goodmanTowardEvidenceBased1999" class="csl-entry" role="listitem">
 Goodman, Steven N. 1999. <span>‘Toward <span>Evidence-Based Medical Statistics</span>. 1: <span>The P Value Fallacy</span>’</span>. <em>Annals of Internal Medicine</em> 130 (12): 995–1004. <a href="https://doi.org/10.7326/0003-4819-130-12-199906150-00008" class="external-link">https://doi.org/10.7326/0003-4819-130-12-199906150-00008</a>.
 </div>
-<div id="ref-hollandStochasticBlockmodelsFirst1983" class="csl-entry" role="listitem">
-Holland, Paul W., Kathryn Blackmond Laskey, and Samuel Leinhardt. 1983. <span>‘Stochastic Blockmodels: <span>First</span> Steps’</span>. <em>Social Networks</em> 5. <a href="https://doi.org/10.1016/0378-8733(83)90021-7" class="external-link">https://doi.org/10.1016/0378-8733(83)90021-7</a>.
-</div>
 <div id="ref-hoyerNonnegativeMatrixFactorization2004" class="csl-entry" role="listitem">
 Hoyer, Patrik O. 2004. <span>‘Non-Negative <span>Matrix Factorization</span> with <span>Sparseness Constraints</span>’</span>. <em>The Journal of Machine Learning Research</em> 5: 1457–69. <a href="https://www.jmlr.org/papers/v5/hoyer04a.html" class="external-link">https://www.jmlr.org/papers/v5/hoyer04a.html</a>.
 </div>
-<div id="ref-R-huge" class="csl-entry" role="listitem">
-Jiang, Haoming, Xinyu Fei, Han Liu, et al. 2026. <em>Huge: High-Dimensional Undirected Graph Estimation</em>. <a href="https://github.com/Gatech-Flash/huge" class="external-link">https://github.com/Gatech-Flash/huge</a>.
-</div>
 <div id="ref-konietschkeExactAsymptoticOptimizationbased2026" class="csl-entry" role="listitem">
 Konietschke, Frank, and Edgar Brunner. 2026. <span>‘Beyond Exact and Asymptotic: Optimization-Based Tuning of Confidence Intervals for Proportions’</span>. <em>Statistical Papers</em> 67 (5): 115. <a href="https://doi.org/10.1007/s00362-026-01892-1" class="external-link">https://doi.org/10.1007/s00362-026-01892-1</a>.
-</div>
-<div id="ref-lima-mendezPowerfulLawPower2009" class="csl-entry" role="listitem">
-<span class="nocase">Lima-Mendez, Gipsi, and Jacques van Helden</span>. 2009. <span>‘The Powerful Law of the Power Law and Other Myths in Network Biology1’</span>. <em>Molecular BioSystems(MBS)</em> 5. <a href="https://doi.org/10.1039/b908681a" class="external-link">https://doi.org/10.1039/b908681a</a>.
 </div>
 <div id="ref-linDivergenceMeasuresBased1991" class="csl-entry" role="listitem">
 Lin, J. 1991. <span>‘Divergence Measures Based on the <span>Shannon</span> Entropy’</span>. <em>IEEE Transactions on Information Theory</em> 37 (1): 145–51. <a href="https://doi.org/10.1109/18.61115" class="external-link">https://doi.org/10.1109/18.61115</a>.
@@ -3153,12 +2692,6 @@ McCulloch, Charles E. 1982. <span>‘Symmetric <span>Matrix Derivatives</span> w
 <div id="ref-melnykovMixSimPackageSimulating2012" class="csl-entry" role="listitem">
 Melnykov, Volodymyr, Wei-Chen Chen, and Ranjan Maitra. 2012. <span>‘<span>MixSim</span>: <span>An R Package</span> for <span>Simulating Data</span> to <span>Study Performance</span> of <span>Clustering Algorithms</span>’</span>. <em>Journal of Statistical Software</em> 51. <a href="https://doi.org/10.18637/jss.v051.i12" class="external-link">https://doi.org/10.18637/jss.v051.i12</a>.
 </div>
-<div id="ref-BDgraph2019" class="csl-entry" role="listitem">
-Mohammadi, Reza, and Ernst Wit. 2019. <span>‘<span>BDgraph</span>: An <span>R</span> Package for <span>B</span>ayesian Structure Learning in Graphical Models’</span>. <em>Journal of Statistical Software</em> 89 (3): 1–30. <a href="https://doi.org/10.18637/jss.v089.i03" class="external-link">https://doi.org/10.18637/jss.v089.i03</a>.
-</div>
-<div id="ref-R-BDgraph" class="csl-entry" role="listitem">
-Mohammadi, Reza, and Ernst Wit. 2025. <em>BDgraph: Bayesian Structure Learning in Graphical Models Using Birth-Death MCMC</em>. <a href="https://www.uva.nl/profile/a.mohammadi" class="external-link">https://www.uva.nl/profile/a.mohammadi</a>.
-</div>
 <div id="ref-morrisUsingSimulationStudies2019" class="csl-entry" role="listitem">
 Morris, Tim P., Ian R. White, and Michael J. Crowther. 2019. <span>‘Using Simulation Studies to Evaluate Statistical Methods’</span>. <em>Statistics in Medicine</em> 38 (11): 2074–102. <a href="https://doi.org/10.1002/sim.8086" class="external-link">https://doi.org/10.1002/sim.8086</a>.
 </div>
@@ -3174,12 +2707,6 @@ Schelker, Max, Sonia Feau, Jinyan Du, et al. 2017. <span>‘Estimation of Immune
 <div id="ref-sturmComprehensiveEvaluationTranscriptomebased2019" class="csl-entry" role="listitem">
 Sturm, Gregor, Francesca Finotello, Florent Petitprez, et al. 2019. <span>‘Comprehensive Evaluation of Transcriptome-Based Cell-Type Quantification Methods for Immuno-Oncology’</span>. <em>Bioinformatics (Oxford, England)</em> 35. <a href="https://doi.org/10.1093/bioinformatics/btz363" class="external-link">https://doi.org/10.1093/bioinformatics/btz363</a>.
 </div>
-<div id="ref-takahashiDiscriminatingDifferentClasses2012" class="csl-entry" role="listitem">
-Takahashi, Daniel Yasumasa, João Ricardo Sato, Carlos Eduardo Ferreira, and André Fujita. 2012. <span>‘Discriminating <span>Different Classes</span> of <span>Biological Networks</span> by <span>Analyzing</span> the <span>Graphs Spectra Distribution</span>’</span>. <em>PLOS ONE</em> 7. <a href="https://doi.org/10.1371/journal.pone.0049949" class="external-link">https://doi.org/10.1371/journal.pone.0049949</a>.
-</div>
-<div id="ref-wattsCollectiveDynamicsSmallworld1998" class="csl-entry" role="listitem">
-Watts, Duncan J., and Steven H. Strogatz. 1998. <span>‘Collective Dynamics of <span>“Small-World”</span> Networks’</span>. <em>Nature</em> 393 (6684): 440–42. <a href="https://doi.org/10.1038/30918" class="external-link">https://doi.org/10.1038/30918</a>.
-</div>
 <div id="ref-westlingPredictionFrameworkInference2019" class="csl-entry" role="listitem">
 Westling, Ted, and Tyler H. McCormick. 2019. <em>Beyond Prediction: <span>A</span> Framework for Inference with Variational Approximations in Mixture Models</em>. arXiv. <a href="https://doi.org/10.48550/arxiv.1510.08151" class="external-link">https://doi.org/10.48550/arxiv.1510.08151</a>.
 </div>
@@ -3188,9 +2715,6 @@ Wilson, Edwin B. 1927. <span>‘Probable <span>Inference</span>, the <span>Law</
 </div>
 <div id="ref-wuEstimatingHeterogeneousGene2022" class="csl-entry" role="listitem">
 Wu, Qiuyu, and Xiangyu Luo. 2022. <span>‘Estimating Heterogeneous Gene Regulatory Networks from Zero-Inflated Single-Cell Expression Data’</span>. <em>The Annals of Applied Statistics</em> 16. <a href="https://doi.org/10.1214/21-aoas1582" class="external-link">https://doi.org/10.1214/21-aoas1582</a>.
-</div>
-<div id="ref-zhangSILGGMExtensivePackage2018" class="csl-entry" role="listitem">
-Zhang, Rong, Zhao Ren, and Wei Chen. 2018. <span>‘<span>SILGGM</span>: <span>An</span> Extensive <span>R</span> Package for Efficient Statistical Inference in Large-Scale Gene Networks’</span>. <em>PLOS Computational Biology</em> 14. <a href="https://doi.org/10.1371/journal.pcbi.1006369" class="external-link">https://doi.org/10.1371/journal.pcbi.1006369</a>.
 </div>
 </div>
 </section><script id="quarto-html-after-body" type="application/javascript">

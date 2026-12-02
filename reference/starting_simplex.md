@@ -3,7 +3,7 @@
 The convolution log-likelihood is not globally concave, so the start can
 change which basin the solver enters. Draw several independent Dirichlet
 starts (different RNG streams or
-[`multistart_decovart()`](https://bastienchassagnol.github.io/DeCovarT/reference/multistart_decovart.md))
+[`multistart_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/multistart_population.md))
 rather than a single draw when probing multimodality.
 
 ## Usage
@@ -15,7 +15,8 @@ starting_simplex(
   nms = NULL,
   y = NULL,
   mean_signature_matrix = NULL,
-  dirichlet_alpha = 1
+  dirichlet_alpha = 1,
+  floor = 0.001
 )
 ```
 
@@ -29,18 +30,22 @@ starting_simplex(
 
   One of:
 
-  - `NULL` or `"barycentre"`: equi-balanced \\(1/J,\ldots,1/J)\\;
+  - `NULL` (default): the `"lsei"` start when `y` and
+    `mean_signature_matrix` are given, the barycentre otherwise;
+
+  - `"lsei"` (aliases `"qp"`, `"deconrnaseq"`): mean-only simplex QP
+    from
+    [`deconvolute_ratios_deconrnaseq()`](https://bastienchassagnol.github.io/DeCovarT/reference/deconvolute_ratios_Marquardt_Levenberg.md),
+    floored at `floor` and renormalised, so the start stays off the
+    faces where the ILR chart is flat;
+
+  - `"barycentre"`: equi-balanced \\(1/J,\ldots,1/J)\\;
 
   - a numeric vector of length \\J\\: used as-is after
     [`repair_simplex()`](https://bastienchassagnol.github.io/DeCovarT/reference/repair_simplex.md);
 
   - `"dirichlet"`: one Dirichlet\\(\alpha,\ldots,\alpha)\\ draw (see
-    `dirichlet_alpha`);
-
-  - `"qp"` (aliases `"deconrnaseq"`, `"lsei"`): mean-only simplex QP
-    from
-    [`deconvolute_ratios_deconrnaseq()`](https://bastienchassagnol.github.io/DeCovarT/reference/deconvolute_ratios_Marquardt_Levenberg.md)
-    (`y` and `mean_signature_matrix` required).
+    `dirichlet_alpha`).
 
 - nms:
 
@@ -57,13 +62,19 @@ starting_simplex(
   barycentre; \\\alpha\<1\\ puts extra mass near faces (boundary-biased
   restarts).
 
+- floor:
+
+  Smallest proportion of the `"lsei"` start (default `1e-3`). An exact
+  zero would put the start at an infinite ILR coordinate, where
+  Newton-Raphson stalls.
+
 ## Value
 
 A length-\\J\\ open-simplex vector.
 
 ## See also
 
-[`multistart_decovart()`](https://bastienchassagnol.github.io/DeCovarT/reference/multistart_decovart.md),
+[`multistart_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/multistart_population.md),
 [`deconvolute_ratios_deconrnaseq()`](https://bastienchassagnol.github.io/DeCovarT/reference/deconvolute_ratios_Marquardt_Levenberg.md)
 
 ## Examples
@@ -71,7 +82,10 @@ A length-\\J\\ open-simplex vector.
 ``` r
 starting_simplex(3L)
 #> [1] 0.3333333 0.3333333 0.3333333
-set.seed(1)
+mu <- matrix(c(20, 40, 15, 40, 20, 25), nrow = 3)
+starting_simplex(2L, y = drop(mu %*% c(1, 0)), mean_signature_matrix = mu)
+#> [1] 0.999000999 0.000999001
+withr::local_seed(1)
 starting_simplex(3L, "dirichlet")
-#> [1] 0.04037978 0.48994649 0.46967373
+#> [1] 0.3229683 0.1593014 0.5177302
 ```

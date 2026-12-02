@@ -1,4 +1,4 @@
-# 1.2 Population-level DeCovarT inference: MLE properties, confidence intervals and a GLM formulation
+# 1.2 Population-level DeCovarT inference: MLE properties, confidence intervals and the relation to GLMs
 
 DeCovarT estimates a composition \boldsymbol{p}\in\Delta^{J-1} by
 maximising the Gaussian-convolution log-likelihood
@@ -37,20 +37,20 @@ This vignette asks three questions.
     likelihood ratios on the boundary and the bootstraps.
 3.  **Which model should be fitted to real data?** [Sec. 6](#sec-glm)
     argues for modelling the conditional mean through a link rather than
-    transforming the data, writes DeCovarT as a multivariate
-    quasi-likelihood model, and ends with the recommended model for a
-    single UMI reference and few bulk samples
+    transforming the data, says why DeCovarT is not a generalised linear
+    model and what its quasi-likelihood reading keeps, and ends with the
+    recommended model for a single UMI reference and few bulk samples
     ([Sec. 6.4](#sec-final-choice)).
 
 Two facts frame everything below: the realised log-likelihood is **not**
 concave and its maximiser **need not be unique**, and every Wald-type
 interval is **undefined** on a simplex face. Their remedies are
 implemented in
-[`lrt_decovart()`](https://bastienchassagnol.github.io/DeCovarT/reference/lrt_decovart.md),
-[`confint_profile_decovart()`](https://bastienchassagnol.github.io/DeCovarT/reference/confint_profile_decovart.md),
-[`bootstrap_decovart()`](https://bastienchassagnol.github.io/DeCovarT/reference/bootstrap_decovart.md)
+[`lrt_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/lrt_population.md),
+[`confint_profile_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/confint_profile_population.md),
+[`bootstrap_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/bootstrap_population.md)
 and
-[`reference_bootstrap_decovart()`](https://bastienchassagnol.github.io/DeCovarT/reference/reference_bootstrap_decovart.md).
+[`reference_bootstrap_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/reference_bootstrap_population.md).
 
 > **Notation used in this vignette**
 >
@@ -195,8 +195,19 @@ both mean and covariance. The mean-based condition number
 \kappa(\boldsymbol{\mu}) is therefore a misleading diagnostic in the
 covariance-only regime DeCovarT targets (see the [feature-selection
 vignette](https://bastienchassagnol.github.io/DeCovarT/articles/03-1-feature-selection.html#sec-weighted-kappa)).
+**With free scales.** Adding a mean scale c and a covariance scale \phi
+to the population law, (c\boldsymbol\mu\boldsymbol
+p,\phi\boldsymbol\Sigma(\boldsymbol p)), makes the triples (t\boldsymbol
+p,c/t,\phi/t^2) one law (ledger V55b): the unit sum then identifies the
+scale of \boldsymbol p, a statistical role as well as a biological one.
+The single-cell law has the same ray with \phi/t, and its covariance is
+valid only for non-negative compositions ([single-cell
+identifiability](https://bastienchassagnol.github.io/DeCovarT/articles/02-2-single-cell-inference.html#sec-sc-identifiability)).
+The scaled population law is a proposal ([population
+appendix](https://bastienchassagnol.github.io/DeCovarT/articles/01-1-population-generative-optimisation.html#sec-pop-improve)).
+
 Near-collinear *means* are still reported as a warning by
-[`fit_decovart()`](https://bastienchassagnol.github.io/DeCovarT/reference/fit_decovart.md);
+[`fit_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/fit_population.md);
 that warning does not by itself imply that \boldsymbol{p} is
 unidentifiable. Numerical illustrations live in the [appendix
 simulations](https://bastienchassagnol.github.io/DeCovarT/articles/S1-identifiability.md).
@@ -215,7 +226,7 @@ simulations](https://bastienchassagnol.github.io/DeCovarT/articles/S1-identifiab
 Two practical consequences. First, positive definiteness is preserved
 even when some proportions are exactly zero, which is what allows the
 restricted maximisation of
-[`restricted_mle_decovart()`](https://bastienchassagnol.github.io/DeCovarT/reference/restricted_mle_decovart.md)
+[`restricted_mle_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/restricted_mle_population.md)
 to represent a null such as p_j=0 exactly instead of pushing it through
 a logarithm. Second, the maximiser may lie on the **boundary** of the
 compact set, so first-order conditions \nabla\ell=\boldsymbol{0} are
@@ -330,7 +341,7 @@ P\_{\boldsymbol{p}\_0}\\\Vert\\P\_{\boldsymbol{p}\_0+\boldsymbol{d}}
 o(\lVert\boldsymbol{d}\rVert^{2}) , \tag{5}
 
 with I the expected information of
-[`expected_fisher_unconstrained()`](https://bastienchassagnol.github.io/DeCovarT/reference/expected_fisher_unconstrained.md);
+[`expected_fisher_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/expected_fisher_population.md);
 the Gaussian case is treated in information-geometric terms by Malago
 and Pistone ([2015](#ref-malagoInformationGeometryGaussian2015)). The
 identity is worth checking numerically, since it ties the plug-in `vcov`
@@ -356,7 +367,7 @@ kl_gaussian_convolution <- function(p_ref, p_alt, mu, Sigma) {
 }
 
 p_reference <- c(0.4, 0.6)
-information <- expected_fisher_unconstrained(
+information <- expected_fisher_population(
   p_reference,
   mean_signature,
   Sigma_iso
@@ -537,7 +548,7 @@ when replicates are scarce ([Sec. 3.8](#sec-firth)).
 > makes the recentring cancel and the Mahalanobis residual is invariant.
 
 A z-score computed **once per gene from \boldsymbol{\mu}** is such a
-map, which is why `fit_decovart(standardise = TRUE)` is safe.
+map, which is why `fit_population(standardise = TRUE)` is safe.
 Per-cell-type or per-sample scaling is not, and neither is a logarithm:
 \log is concave, so Jensen’s inequality shifts both moments and
 \log(\boldsymbol{\mu}\boldsymbol{p})
@@ -577,7 +588,7 @@ of the quadratic map
 \boldsymbol{p}\mapsto\boldsymbol{\Sigma}(\boldsymbol{p}). See the
 multivariate-normal formula on [Wikipedia: Fisher
 information](https://en.wikipedia.org/wiki/Fisher_information#Multivariate_normal_distribution).
-[`expected_fisher_unconstrained()`](https://bastienchassagnol.github.io/DeCovarT/reference/expected_fisher_unconstrained.md)
+[`expected_fisher_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/expected_fisher_population.md)
 implements [Eq. 6](#eq-fisher-p).
 
 > **Note 2: Observed versus expected information**
@@ -625,7 +636,7 @@ separately, I\_{\boldsymbol{\rho}}=I\_{\boldsymbol{\rho},\mathrm{mean}}
 2000](#ref-vaartAsymptoticStatistics2000)). The first-order delta method
 ([Oehlert 1992](#ref-oehlertNoteDeltaMethod1992)) then returns the
 simplex covariance used by
-[`vcov.decovart_fit()`](https://bastienchassagnol.github.io/DeCovarT/reference/fit_decovart.md),
+[`vcov.decovart_fit()`](https://bastienchassagnol.github.io/DeCovarT/reference/fit_population.md),
 
 \mathrm{Var}(\hat{\boldsymbol{p}}) \approx
 \mathbf{J}\_{\boldsymbol{\psi}} I\_{\boldsymbol{\rho}}^{-1}
@@ -634,8 +645,8 @@ simplex covariance used by
 Diagonal square roots are asymptotic standard errors; Wald intervals at
 level 1-\alpha are \hat{p}\_{j}\pm z\_{1-\alpha/2}\\\mathrm{SE}\_{j}
 with z\_{q}=\Phi^{-1}(q), as in
-[`confint.decovart_fit()`](https://bastienchassagnol.github.io/DeCovarT/reference/fit_decovart.md).
-[`vcov_ilr_delta()`](https://bastienchassagnol.github.io/DeCovarT/reference/vcov_ilr_delta.md)
+[`confint.decovart_fit()`](https://bastienchassagnol.github.io/DeCovarT/reference/fit_population.md).
+[`vcov_ilr_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/vcov_ilr_population.md)
 implements [Eq. 7](#eq-fisher-rho)–[Eq. 8](#eq-delta-p). Orthogonal
 rotations of \mathbf{V} leave [Eq. 8](#eq-delta-p) unchanged. The
 construction is undefined on the simplex boundary (the log-ratio chart
@@ -747,7 +758,7 @@ n_i^{-1}\boldsymbol{S}\_W(\boldsymbol{p}\_{\cdot i})\bigr), \tag{10}
 so the number of cells n_i plays the role of the index parameter of a
 dispersion model, and 1/n_i that of the dispersion. For a **single**
 observation from a dispersion model, Jørgensen
-([1987](#ref-j%C3%B8rgensenSmallDispersionAsymptotics1987)) proves
+([1987b](#ref-j%C3%B8rgensenSmallDispersionAsymptotics1987)) proves
 consistency, the limit
 n_i^{1/2}(\hat{\boldsymbol{\beta}}-\boldsymbol{\beta}\_0)\rightsquigarrow
 \mathcal{N}(\boldsymbol{0},i(\boldsymbol{\beta}\_0)^{-1}), and \chi^{2}
@@ -765,13 +776,15 @@ this result to DeCovarT.
     information is dominated by its mean part,
     n_i\mathbf{J}\_{\boldsymbol{\psi}}^{\top}\tilde{\boldsymbol{\mu}}^{\top}\boldsymbol{S}\_W^{-1}\tilde{\boldsymbol{\mu}}\mathbf{J}\_{\boldsymbol{\psi}},
     and the quasi-score of [Sec. 6.3](#sec-decovart-glm) becomes
-    efficient in this limit. The proof still has to be written. TODO
-    (reply to Elias, 2026-11-20): write the small-dispersion proof for
-    the single-cell mixture (covariance linear in \boldsymbol p,
-    profiled c and \phi, estimated reference), and state its
-    identifiability condition: with \phi free, equal means and
-    proportional \boldsymbol\Sigma\_{W,j} suffice to break it. Ledger
-    V47a–b gives I^{\mathrm{cov}}/I^{\mathrm{mean}}=O(1/n_i).
+    efficient in this limit. The proof still has to be written. The
+    identifiability condition, including its failure with free \phi,
+    equal means and proportional \boldsymbol\Sigma\_{W,j}, is in the
+    [single-cell inference
+    vignette](https://bastienchassagnol.github.io/DeCovarT/articles/02-2-single-cell-inference.html#sec-sc-identifiability).
+    TODO (reply to Elias, 2026-11-20): write the small-dispersion proof
+    for the single-cell law (covariance linear in \boldsymbol p,
+    profiled c and \phi, estimated reference). Ledger V47a–b gives
+    I^{\mathrm{cov}}/I^{\mathrm{mean}}=O(1/n_i).
 2.  **Every type must grow.** The Gaussian law of the bulk is itself a
     central-limit approximation over the cells of each type, so the
     limit needs every count m\_{ji}=n_ip\_{ji} to grow, not only n_i. A
@@ -785,12 +798,17 @@ this result to DeCovarT.
     (\tilde{\boldsymbol{\mu}},\boldsymbol{\Sigma}\_{W,j}) come from C_j
     cells. Their error does not decrease with n_i and dominates once
     n_i\gg C_j, which
-    [`reference_bootstrap_decovart()`](https://bastienchassagnol.github.io/DeCovarT/reference/reference_bootstrap_decovart.md)
+    [`reference_bootstrap_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/reference_bootstrap_population.md)
     propagates ([Sec. 4.6](#sec-reference-bootstrap)).
 5.  **The released model has no index.** The covariance
     \sum_jp_j^{2}\boldsymbol{\Sigma}\_j of [Eq. 1](#eq-loglik) does not
     scale with a number of cells, so only the replicate limit of
     [Proposition 4](#prp-regularity) is available for it.
+
+The four limits met in these vignettes (cells, bulk samples, reference
+cells, genes) and what each justifies are tabulated in the [single-cell
+inference
+vignette](https://bastienchassagnol.github.io/DeCovarT/articles/02-2-single-cell-inference.html#tbl-sc-regimes).
 
 ### Local geometry of the log-likelihood
 
@@ -939,7 +957,7 @@ level-\alpha test does not reject,
   parameters ([Sec. 3.6](#sec-nuisance)), has simultaneous coverage.
 
 Software.
-[`confint_profile_decovart()`](https://bastienchassagnol.github.io/DeCovarT/reference/confint_profile_decovart.md)
+[`confint_profile_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/confint_profile_population.md)
 inverts [Eq. 20](#eq-lrt) for DeCovarT. For generalised linear models,
 [`stats::confint()`](https://www.rdocumentation.org/packages/stats/versions/3.6.2/topics/confint)
 inverts the signed root of the profile, and
@@ -967,7 +985,7 @@ approximation ([Agresti 2015, sect.
     \operatorname{Var}(\hat{\boldsymbol{p}})\approx\mathbf{J}\_{\boldsymbol{\psi}}I\_{\boldsymbol{\rho}}^{-1}\mathbf{J}\_{\boldsymbol{\psi}}^{\top}
     and \hat p_j\pm z\_{1-\alpha/2}\mathrm{SE}\_j. This is the default
     of
-    [`confint.decovart_fit()`](https://bastienchassagnol.github.io/DeCovarT/reference/fit_decovart.md).
+    [`confint.decovart_fit()`](https://bastienchassagnol.github.io/DeCovarT/reference/fit_population.md).
     It is symmetric, and nothing keeps its endpoints inside \[0,1\].
 2.  **Back-transformation through the ILR chart.** A smooth, monotone
     map preserves quantiles. For J=2,
@@ -1038,7 +1056,7 @@ for (j in seq_len(n_types)) {
 }
 p_true <- c(ct1 = 0.85, ct2 = 0.12, ct3 = 0.03)
 bulk <- simulate_bulk_mixture(mu_cov, Sigma_cov, p = p_true, n = n_rep)$Y
-fit_cov <- fit_decovart(mu_cov, bulk, Sigma = Sigma_cov, itmax = 200)
+fit_cov <- fit_population(mu_cov, bulk, Sigma = Sigma_cov, itmax = 200)
 p_hat <- coef(fit_cov)
 
 z_crit <- qnorm(0.975)
@@ -1046,7 +1064,7 @@ interval_routes <- function(p, n_draws = 2000L) {
   rho <- isometric_log_ratio(p)
   jac <- jacobian_isometric_logistic(rho)
   info_rho <- t(jac) %*%
-    expected_fisher_unconstrained(p, mu_cov, Sigma_cov) %*%
+    expected_fisher_population(p, mu_cov, Sigma_cov) %*%
     jac
   vcov_rho <- solve(info_rho)
   se_p <- sqrt(diag(jac %*% vcov_rho %*% t(jac)))
@@ -1223,7 +1241,7 @@ Both corrections give intervals by the inversion of
 Bartlett correction was the more reliable: r^{\ast} became numerically
 unstable when the log-likelihood was strongly non-Gaussian (their pp. 11
 and 17). For DeCovarT, the restricted simulations of
-[`bootstrap_decovart()`](https://bastienchassagnol.github.io/DeCovarT/reference/bootstrap_decovart.md)
+[`bootstrap_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/bootstrap_population.md)
 already estimate \mathbb{E}(\mathcal{D}), so the Bartlett factor costs
 no extra fit, and `likelihoodAsy::rstar()` needs only the log-likelihood
 and
@@ -1325,14 +1343,34 @@ so the penalised estimate is also a posterior mode ([Bayesian
 vignette](https://bastienchassagnol.github.io/DeCovarT/articles/05-2-bayesian-wiener.html#sec-bw-priors)).
 
 Both models implement the penalty.
-[`fit_firth_decovart()`](https://bastienchassagnol.github.io/DeCovarT/reference/fit_firth_decovart.md)
+[`fit_firth_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/fit_firth_population.md)
 adds \tfrac12\log\det I\_{\boldsymbol{\rho}} with the expected
 information, and
 [`fit_firth_single_cell()`](https://bastienchassagnol.github.io/DeCovarT/reference/fit_firth_single_cell.md)
 uses the observed information of the profile log-likelihood, with the
-two scales concentrated out. `confint_decovart(method = "firth")` and
+two scales concentrated out. `confint_population(method = "firth")` and
 `confint_single_cell(method = "firth")` report a Wald interval at the
 penalised estimate, and map it through the inverse chart as well.
+
+**TODO: curvature of the Fisher metric.**
+
+[Munshi, *Information geometry*, slide
+4](https://dipakmunshi87.github.io/ML_Stat_Notes/bayesian-physics/#geometry/4),
+in [*The physics of Bayesian
+inference*](https://dipakmunshi87.github.io/ML_Stat_Notes/index.html).
+The Fisher matrix is a metric, and Chentsov’s theorem makes it the only
+one, up to scale, that a sufficient statistic leaves unchanged. Distance
+in it counts how many standard deviations separate two models. On a flat
+space some coordinates make the posterior Gaussian, and a Fisher
+forecast is then reliable; strong curvature means no chart does that. A
+singular metric is the geometric form of a degeneracy. The Firth penalty
+\tfrac12\log\det I is the log-volume of this metric (the volume element
+itself is on [slide
+2](https://dipakmunshi87.github.io/ML_Stat_Notes/bayesian-physics/#geometry/2)).
+A Gaussian whose mean and covariance both depend on
+\boldsymbol{\vartheta} is a curved family, which is why the Jeffreys
+penalty does not cancel the O(N^{-1}) bias. The collapse of \det I on a
+face is the singular-metric case.
 
 ### The sandwich for a misspecified convolution
 
@@ -1452,9 +1490,9 @@ available.
 
 The **Wald** statistic is the cheap one: (\hat{p}\_j-c)/\mathrm{SE}\_j
 with \mathrm{SE}\_j the delta-method standard error of
-[`vcov_ilr_delta()`](https://bastienchassagnol.github.io/DeCovarT/reference/vcov_ilr_delta.md),
+[`vcov_ilr_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/vcov_ilr_population.md),
 giving the symmetric interval of
-[`confint.decovart_fit()`](https://bastienchassagnol.github.io/DeCovarT/reference/fit_decovart.md).
+[`confint.decovart_fit()`](https://bastienchassagnol.github.io/DeCovarT/reference/fit_population.md).
 It costs one matrix inversion, but it linearises the isometric log-ratio
 chart at \hat{\boldsymbol{p}} ([Oehlert
 1992](#ref-oehlertNoteDeltaMethod1992)) and is therefore *not* invariant
@@ -1481,7 +1519,7 @@ concentrates out the other J-2 proportions instead. Because a smooth
 bijection leaves likelihood ratios unchanged, [Eq. 20](#eq-lrt) needs
 **no** delta method and respects the simplex automatically. Inverting it
 gives the asymmetric intervals of
-[`confint_profile_decovart()`](https://bastienchassagnol.github.io/DeCovarT/reference/confint_profile_decovart.md).
+[`confint_profile_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/confint_profile_population.md).
 
 Show the code
 
@@ -1516,7 +1554,7 @@ replicates <- simulate_bulk_mixture(
 )$Y
 
 round(
-  confint_profile_decovart(
+  confint_profile_population(
     y = replicates,
     mean_signature_matrix = signature,
     Sigma = Sigma
@@ -1533,7 +1571,7 @@ Show the code
 
 ``` r
 
-lrt_decovart(
+lrt_population(
   y = replicates,
   mean_signature_matrix = signature,
   Sigma = Sigma,
@@ -1571,7 +1609,7 @@ than a vector space, and Wilks’ theorem does not apply.
 
 [`chi_bar_square_pvalue()`](https://bastienchassagnol.github.io/DeCovarT/reference/chi_bar_square_pvalue.md)
 evaluates [Eq. 21](#eq-chibar), and
-[`lrt_decovart()`](https://bastienchassagnol.github.io/DeCovarT/reference/lrt_decovart.md)
+[`lrt_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/lrt_population.md)
 selects it automatically when a tested value reaches 0 or 1.
 
 Show the code
@@ -1586,7 +1624,7 @@ replicates_absent <- simulate_bulk_mixture(
   n = 8
 )$Y
 
-lrt_decovart(
+lrt_population(
   y = replicates_absent,
   mean_signature_matrix = signature,
   Sigma = Sigma,
@@ -1617,7 +1655,7 @@ lrt_decovart(
 >     undefined on the face, and the Hauck–Donner effect ([Yee
 >     2022](#ref-yeeHauckDonnerEffectWald2022)) makes its test
 >     unreliable as the estimate approaches it;
->     [`vcov_ilr_delta()`](https://bastienchassagnol.github.io/DeCovarT/reference/vcov_ilr_delta.md)
+>     [`vcov_ilr_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/vcov_ilr_population.md)
 >     returns `NA` with a warning rather than a plausible-looking
 >     number.
 
@@ -1649,9 +1687,9 @@ observations either: their dependence through
 > - **Pool genuine replicates.** Supply several bulk columns that really
 >   do share one composition (technical replicates, or aliquots of one
 >   tissue) as the columns of the `y` matrix of
->   [`lrt_decovart()`](https://bastienchassagnol.github.io/DeCovarT/reference/lrt_decovart.md)
+>   [`lrt_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/lrt_population.md)
 >   /
->   [`confint_profile_decovart()`](https://bastienchassagnol.github.io/DeCovarT/reference/confint_profile_decovart.md).
+>   [`confint_profile_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/confint_profile_population.md).
 >   Those functions maximise the *summed* log-likelihood over the
 >   replicates, so the limit is taken in the number of replicates.
 > - **Simulate instead of appealing to a limit**
@@ -1661,7 +1699,7 @@ observations either: their dependence through
 > \boldsymbol{\Sigma}\_j are plug-in estimates from purified
 > populations, and none of the intervals above propagate their sampling
 > variability.
-> [`reference_bootstrap_decovart()`](https://bastienchassagnol.github.io/DeCovarT/reference/reference_bootstrap_decovart.md)
+> [`reference_bootstrap_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/reference_bootstrap_population.md)
 > resamples those profiles ([Sec. 4.6](#sec-reference-bootstrap)); see
 > Vellame et al.
 > ([2023](#ref-vellameUncertaintyQuantificationReferencebased2023)) for
@@ -1671,7 +1709,7 @@ observations either: their dependence through
 
 The conditional law of the bulk profile is fully specified, so the
 asymptotic mixture can be replaced by simulation.
-[`bootstrap_decovart()`](https://bastienchassagnol.github.io/DeCovarT/reference/bootstrap_decovart.md)
+[`bootstrap_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/bootstrap_population.md)
 draws
 \boldsymbol{Y}^{(b)}\sim\mathcal{N}\_G(\boldsymbol{\mu}\boldsymbol{p},
 \boldsymbol{\Sigma}(\boldsymbol{p})), refits, and — when `null_value` is
@@ -1689,7 +1727,7 @@ Show the code
 ``` r
 
 set.seed(5)
-calibration <- bootstrap_decovart(
+calibration <- bootstrap_population(
   y = replicates_absent,
   mean_signature_matrix = signature,
   Sigma = Sigma,
@@ -1720,10 +1758,10 @@ specified.
 
 ### Reference-sample bootstrap
 
-[`bootstrap_decovart()`](https://bastienchassagnol.github.io/DeCovarT/reference/bootstrap_decovart.md)
+[`bootstrap_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/bootstrap_population.md)
 treats \boldsymbol{\mu} and \boldsymbol{\Sigma}\_j as known. They are
 not: both are estimated from purified profiles.
-[`reference_bootstrap_decovart()`](https://bastienchassagnol.github.io/DeCovarT/reference/reference_bootstrap_decovart.md)
+[`reference_bootstrap_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/reference_bootstrap_population.md)
 resamples the **experimental units of that labelled reference**,
 rebuilds the plug-in moments, and refits, so reference uncertainty
 appears in the percentile intervals ([Efron
@@ -1744,7 +1782,7 @@ replacement: it shuffles labels to build the distribution of a statistic
 under a null of exchangeability, and serves hypothesis testing rather
 than interval estimation. Shuffling cell-type labels is vacuous here,
 because the likelihood is equivariant under relabelling
-([`equivariance_check_decovart()`](https://bastienchassagnol.github.io/DeCovarT/reference/equivariance_check_decovart.md)
+([`equivariance_check_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/equivariance_check_population.md)
 below).
 
 By default the observed bulk is held fixed (reference uncertainty for a
@@ -1792,7 +1830,7 @@ names(refs) <- colnames(signature)
 donor_ids <- lapply(refs, function(x) {
   rep(paste0("d", 1:3), length.out = ncol(x))
 })
-ref_boot <- reference_bootstrap_decovart(
+ref_boot <- reference_bootstrap_population(
   y = replicates,
   reference_profiles = refs,
   donor_ids = donor_ids,
@@ -1807,7 +1845,7 @@ ref_boot$interval
 #> ct3 0.1866613 0.2235220
 ```
 
-[`equivariance_check_decovart()`](https://bastienchassagnol.github.io/DeCovarT/reference/equivariance_check_decovart.md)
+[`equivariance_check_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/equivariance_check_population.md)
 is a software check of label equivariance: permute the signature
 columns, refit, and confirm that \hat{\boldsymbol{p}} merely relabels.
 It is not the distribution used for confidence intervals.
@@ -1816,7 +1854,7 @@ Show the code
 
 ``` r
 
-eq_check <- equivariance_check_decovart(
+eq_check <- equivariance_check_population(
   y = replicates[, 1],
   mean_signature_matrix = signature,
   Sigma = Sigma,
@@ -1844,7 +1882,7 @@ review](https://bastienchassagnol.github.io/DeCovarT/articles/05-1-review-distri
 
 Because [Note 1](#nte-nonconcave) rules out global guarantees, a single
 optimiser return code carries less information than it appears to.
-[`fit_decovart()`](https://bastienchassagnol.github.io/DeCovarT/reference/fit_decovart.md)
+[`fit_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/fit_population.md)
 therefore records three logically distinct claims, and refuses to
 conflate them:
 
@@ -1865,7 +1903,7 @@ Show the code
 
 ``` r
 
-fit <- fit_decovart(
+fit <- fit_population(
   signature_matrix = signature,
   bulk_expression = replicates[, 1:3],
   Sigma = Sigma,
@@ -1873,13 +1911,13 @@ fit <- fit_decovart(
 )
 do.call(rbind, fit$diagnostics)
 #>          boundary_distance near_boundary   score_norm min_eigenvalue
-#> sample_1         0.1667117         FALSE 6.028243e-06      -170.4695
-#> sample_2         0.2410455         FALSE 6.294137e-05      -154.9372
-#> sample_3         0.2110584         FALSE 1.500411e-04      -162.5574
+#> sample_1         0.1667118         FALSE 1.707407e-05      -170.4695
+#> sample_2         0.2410456         FALSE 1.790977e-07      -154.9371
+#> sample_3         0.2110571         FALSE 3.436766e-07      -162.5577
 #>          max_eigenvalue local_maximum
-#> sample_1      -15.95316          TRUE
-#> sample_2      -29.56308          TRUE
-#> sample_3      -23.72404         FALSE
+#> sample_1      -15.95319          TRUE
+#> sample_2      -29.56312          TRUE
+#> sample_3      -23.72365          TRUE
 ```
 
 Every sample above converged and every curvature is negative, yet
@@ -1907,17 +1945,17 @@ bounds the *objective*, so the two should be tightened together.
 > different purposes and should not share a value.
 
 Multimodality is the one property that restarts address directly.
-[`multistart_decovart()`](https://bastienchassagnol.github.io/DeCovarT/reference/multistart_decovart.md)
+[`multistart_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/multistart_population.md)
 refits from independent Dirichlet(1,\ldots,1) starts and reports the
-spread of attained optima; `fit_decovart(n_starts = )` wires it into the
-S3 workflow and keeps the best mode.
+spread of attained optima; `fit_population(n_starts = )` wires it into
+the S3 workflow and keeps the best mode.
 
 Show the code
 
 ``` r
 
 set.seed(3)
-restarts <- multistart_decovart(
+restarts <- multistart_population(
   y = replicates[, 1],
   mean_signature_matrix = signature,
   Sigma = Sigma,
@@ -1937,7 +1975,7 @@ relative-distance-to-minimum and a negative-definite local Hessian
 together support a **local** maximum, and none of them rules out a
 second, equally good or better mode elsewhere on the simplex.
 
-## A generalised linear model view of DeCovarT
+## DeCovarT and generalised linear models: what carries over
 
 ### Transforming the response versus modelling its mean
 
@@ -2023,10 +2061,37 @@ with inference.
 
 ### DeCovarT as a multivariate quasi-likelihood model
 
+> **Note 7: Not a generalised linear model**
+>
+> A generalised linear model draws the response from an exponential
+> dispersion family and links its mean to a linear predictor ([Agresti
+> 2015, ch. 4](#ref-agrestiFoundationsLinearGeneralized2015)). The
+> Gaussian DeCovarT fit is not one, for either law.
+>
+> - **Not an exponential dispersion model.** At fixed dispersion such a
+>   model has a log-density linear in the response ([Jørgensen
+>   1987a](#ref-jorgensenExponentialDispersionModels1987), Eq. 1.1,
+>   p. 127). In DeCovarT the coefficient -\tfrac12\boldsymbol
+>   V(\boldsymbol p)^{-1} of \boldsymbol y\boldsymbol y^{\top} moves
+>   with \boldsymbol p (ledger V55g).
+> - **A curved Gaussian family.** Both natural parameters, \boldsymbol
+>   V^{-1}\boldsymbol m and -\tfrac12\boldsymbol V^{-1}, are functions
+>   of \boldsymbol p, so the model is, generically, a curved subfamily
+>   of the multivariate normal exponential family ([Efron
+>   1975](#ref-efronDefiningCurvatureStatistical1975)), in any chart
+>   ([2.3](https://bastienchassagnol.github.io/DeCovarT/articles/02-3-population-single-cell-bridge.html#sec-bridge-curved)).
+> - **What is correct.** The mean has an inverse link on the parameter,
+>   and the moment-based quasi-score below is a multivariate
+>   quasi-likelihood with a matrix-valued variance function.
+>   “Quasi-likelihood” describes that estimating equation, not the
+>   Gaussian maximum-likelihood fit, which also uses the determinant and
+>   the covariance derivative.
+
 Write the single-cell-tailored DeCovarT ([single-cell generative
 vignette](https://bastienchassagnol.github.io/DeCovarT/articles/02-1-single-cell-generative-optimisation.html#sec-strategies))
-in GLM terms, for one bulk sample with mean scale c=a n, covariance
-scale \phi=a^{2}n and raw per-cell means \tilde{\boldsymbol{\mu}}:
+with the parts of a GLM (mean, link, variance function), for one bulk
+sample with mean scale c=a n, covariance scale \phi=a^{2}n and raw
+per-cell means \tilde{\boldsymbol{\mu}}:
 
 \mathbb{E}(\boldsymbol{y}\mid\boldsymbol{\rho})=\boldsymbol{\mu}\_{y}(\boldsymbol{\rho})=c\\\tilde{\boldsymbol{\mu}}\\\boldsymbol{\psi}(\boldsymbol{\rho}),
 \qquad
@@ -2047,9 +2112,12 @@ is identified from one bulk sample if and only if the denoised
 \operatorname{diag}(\tilde{\boldsymbol{\mu}}\boldsymbol{p}). The final
 model of [Sec. 6.4](#sec-final-choice) keeps only the first term,
 \boldsymbol{\Sigma}\_{y}(\boldsymbol{\rho})=\phi\boldsymbol{S}\_W(\boldsymbol{\psi}(\boldsymbol{\rho})):
-a known variance function times a dispersion, as in a quasi-likelihood
-GLM. With a raw \boldsymbol{S}\_W this term contains the bulk Poisson
-diagonal exactly when a=\phi/c=1.
+a known matrix-valued variance function times a dispersion. The form
+resembles a quasi-likelihood GLM, but the variance function is a G\times
+G matrix driven by the same \boldsymbol p as the mean, not a scalar
+function of each mean ([Note 7](#nte-not-a-glm)). With a raw
+\boldsymbol{S}\_W this term contains the bulk Poisson diagonal exactly
+when a=\phi/c=1.
 
 Two estimators share [Eq. 22](#eq-decovart-glm).
 
@@ -2074,22 +2142,15 @@ Two estimators share [Eq. 22](#eq-decovart-glm).
   \boldsymbol{S}\_W(\hat{\boldsymbol{p}}) and J free mean parameters
   (J-1 ILR coordinates and c).
 
-**Across samples.** With several bulk samples and covariates
-\boldsymbol{f}\_i, `MEAD` models the composition itself as a GLM,
-\mathbb{E}(\boldsymbol{p}\_{\cdot
-i})=h(\boldsymbol{b}\_0+\boldsymbol{A}\_0^{\top}\boldsymbol{f}\_i) with
-h the identity or the softmax, fitted by the estimating equation
-\frac1N\sum_i\\\hat{\boldsymbol{p}}\_{1:(J-1),i}-h(\boldsymbol{b}+\boldsymbol{A}^{\top}\boldsymbol{f}\_i)\_{1:(J-1)}\\\tilde{\boldsymbol{f}}\_i^{\top}=\boldsymbol{0}
-with \tilde{\boldsymbol{f}}\_i=(1,\boldsymbol{f}\_i) and a sandwich
-variance ([Xie et al. 2026](#ref-xieStatisticalInferenceCell2026)).
-Plugging in estimated proportions is valid when N=o(G); when the number
-of samples approaches the number of genes, estimation errors accumulate,
-and the reported coverage of group differences falls from 0.93 with 86
-samples to 0.81 with 1000. The transformation trap reappears at this
-level: regressing the ILR coordinates \hat{\boldsymbol{\rho}}\_i
-linearly on \boldsymbol{f}\_i targets
-\mathbb{E}(\operatorname{ilr}\boldsymbol{p}), not
-\operatorname{ilr}\mathbb{E}(\boldsymbol{p}).
+**Across samples.** With several bulk samples, `MEAD` models the
+composition itself as a regression on covariates; its relation to the
+two-arm design of the gastruloid application, and what a two-level
+logistic-normal model adds, are in the [single-cell inference
+vignette](https://bastienchassagnol.github.io/DeCovarT/articles/02-2-single-cell-inference.html#sec-sc-groups-mead).
+Regressing the ILR coordinates \hat{\boldsymbol{\rho}}\_i linearly on
+covariates targets \mathbb{E}(\operatorname{ilr}\boldsymbol{p}), not
+\operatorname{ilr}\mathbb{E}(\boldsymbol{p}) ([two
+estimands](https://bastienchassagnol.github.io/DeCovarT/articles/02-2-single-cell-inference.html#sec-sc-groups-estimands)).
 
 ### The final choice for real data
 
@@ -2290,7 +2351,7 @@ is a choice with a reason.
     likelihood-ratio test when absence is the question
     ([Sec. 4.3](#sec-boundary)). With one reference specimen, the
     reference uncertainty comes from
-    `reference_bootstrap_decovart(method = "cells")`.
+    `reference_bootstrap_population(method = "cells")`.
 
 ## Recap: which interval or test to report
 
@@ -2303,22 +2364,22 @@ supports.
 
 | Procedure | What it returns | Calibration | Simplex faces | Replication | Function |
 |:---|:---|:---|:---|:---|:---|
-| Wald (delta method on \boldsymbol{p}) | per-sample CI, may leave \[0,1\] | \mathrm{N}(\boldsymbol{0},I(\hat{\boldsymbol{z}})^{-1}) mapped by \mathbf{J}\_{\boldsymbol{\psi}} | unusable (`NA`) | one bulk column is a plug-in approximation ([Note 5](#nte-replication)) | [`confint()`](https://rdrr.io/r/stats/confint.html) / [`vcov_ilr_delta()`](https://bastienchassagnol.github.io/DeCovarT/reference/vcov_ilr_delta.md) |
-| ILR back-transformation | per-sample CI inside (0,1), jointly a composition | quantiles of \boldsymbol{\psi}(\boldsymbol{\rho}^{(b)}), \boldsymbol{\rho}^{(b)}\sim\mathcal{N}(\hat{\boldsymbol{\rho}},I\_{\boldsymbol{\rho}}^{-1}) ([Sec. 3.5](#sec-wald-routes)) | undefined on a face | as Wald | [`confint_decovart()`](https://bastienchassagnol.github.io/DeCovarT/reference/confint_decovart.md) (default), [`confint_single_cell()`](https://bastienchassagnol.github.io/DeCovarT/reference/confint_single_cell.md) |
+| Wald (delta method on \boldsymbol{p}) | per-sample CI, may leave \[0,1\] | \mathrm{N}(\boldsymbol{0},I(\hat{\boldsymbol{z}})^{-1}) mapped by \mathbf{J}\_{\boldsymbol{\psi}} | unusable (`NA`) | one bulk column is a plug-in approximation ([Note 5](#nte-replication)) | [`confint()`](https://rdrr.io/r/stats/confint.html) / [`vcov_ilr_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/vcov_ilr_population.md) |
+| ILR back-transformation | per-sample CI inside (0,1), jointly a composition | quantiles of \boldsymbol{\psi}(\boldsymbol{\rho}^{(b)}), \boldsymbol{\rho}^{(b)}\sim\mathcal{N}(\hat{\boldsymbol{\rho}},I\_{\boldsymbol{\rho}}^{-1}) ([Sec. 3.5](#sec-wald-routes)) | undefined on a face | as Wald | [`confint_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/confint_population.md) (default), [`confint_single_cell()`](https://bastienchassagnol.github.io/DeCovarT/reference/confint_single_cell.md) |
 | Score-test inversion | asymmetric CI, information at each null value | \chi^2_1 on [Eq. 12](#eq-three-tests) ([Sec. 3.4](#sec-test-inversion)) | defined in \boldsymbol{p} coordinates | as profile | not implemented |
-| Firth-penalised Wald | per-sample CI, estimate always interior | Jeffreys-penalised likelihood ([Sec. 3.8](#sec-firth)) | defined | exact bias removal only for canonical exponential families; simulation check needed here | [`fit_firth_decovart()`](https://bastienchassagnol.github.io/DeCovarT/reference/fit_firth_decovart.md), [`fit_firth_single_cell()`](https://bastienchassagnol.github.io/DeCovarT/reference/fit_firth_single_cell.md) |
+| Firth-penalised Wald | per-sample CI, estimate always interior | Jeffreys-penalised likelihood ([Sec. 3.8](#sec-firth)) | defined | exact bias removal only for canonical exponential families; simulation check needed here | [`fit_firth_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/fit_firth_population.md), [`fit_firth_single_cell()`](https://bastienchassagnol.github.io/DeCovarT/reference/fit_firth_single_cell.md) |
 | Sandwich (Godambe) | per-sample CI robust to a wrong variance | sequential score contributions ([Sec. 3.9](#sec-sandwich)) | interior only | few genes make it noisy | not implemented |
-| Profile likelihood | CI in \[0,1\], lower and upper limits from the signed root | Wilks \chi^2_1 on the deviance (Wilks ([1938](#ref-wilksLargeSampleDistributionLikelihood1938))), nuisance scales profiled out ([Sec. 3.6](#sec-nuisance)) | stays inside the simplex; endpoints on a face need the boundary LRT | pooled replicates, or many cells per type ([Sec. 3.1](#sec-regularity)) | [`confint_profile_decovart()`](https://bastienchassagnol.github.io/DeCovarT/reference/confint_profile_decovart.md) |
+| Profile likelihood | CI in \[0,1\], lower and upper limits from the signed root | Wilks \chi^2_1 on the deviance (Wilks ([1938](#ref-wilksLargeSampleDistributionLikelihood1938))), nuisance scales profiled out ([Sec. 3.6](#sec-nuisance)) | stays inside the simplex; endpoints on a face need the boundary LRT | pooled replicates, or many cells per type ([Sec. 3.1](#sec-regularity)) | [`confint_profile_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/confint_profile_population.md) |
 | r^{\ast} or Bartlett-corrected LRT | CI with O(n^{-3/2}) or O(n^{-2}) error | modified likelihood root, or \mathcal{D} rescaled by its bootstrap mean ([Sec. 3.7](#sec-higher-order)) | not regular on a face | small N or few cells | not implemented (`likelihoodAsy` for r^{\ast}) |
-| Interior LRT | test of p_j=c\in(0,1) | \chi^2_1 | not for c=0 or c=1 | same as profile | [`lrt_decovart()`](https://bastienchassagnol.github.io/DeCovarT/reference/lrt_decovart.md) |
-| Boundary LRT | test of p_j=0 | chi-bar-square \tfrac12\chi^2_0+\tfrac12\chi^2_1 ([Chernoff 1954](#ref-hermanDistributionLikelihoodRatio1954); [Self and Liang 1987](#ref-selfAsymptoticPropertiesMaximum1987)) | designed for this | same as profile | [`lrt_decovart()`](https://bastienchassagnol.github.io/DeCovarT/reference/lrt_decovart.md) (automatic) |
-| Parametric bootstrap | percentile CI and Monte Carlo p-value | \boldsymbol{Y}^{(b)}\sim\mathcal{N}\_G(\boldsymbol{\mu}\boldsymbol{p},\boldsymbol{\Sigma}(\boldsymbol{p})) at the MLE or restricted MLE | automatic (the \tfrac12\chi^2_0 atom is visible) | known plug-in (\boldsymbol{\mu},\boldsymbol{\Sigma}\_j,\boldsymbol{p}) | [`bootstrap_decovart()`](https://bastienchassagnol.github.io/DeCovarT/reference/bootstrap_decovart.md) |
-| Reference-sample bootstrap | percentile CI | resample **donors** (default) or **cells** within each labelled type, with replacement, rebuild (\boldsymbol{\mu},\boldsymbol{\Sigma}\_j), refit ([Efron 1979](#ref-efronBootstrapMethodsAnother1979)) | automatic | uncertainty in the reference, not in \boldsymbol{Y} unless `regenerate_bulk` | [`reference_bootstrap_decovart()`](https://bastienchassagnol.github.io/DeCovarT/reference/reference_bootstrap_decovart.md) |
+| Interior LRT | test of p_j=c\in(0,1) | \chi^2_1 | not for c=0 or c=1 | same as profile | [`lrt_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/lrt_population.md) |
+| Boundary LRT | test of p_j=0 | chi-bar-square \tfrac12\chi^2_0+\tfrac12\chi^2_1 ([Chernoff 1954](#ref-hermanDistributionLikelihoodRatio1954); [Self and Liang 1987](#ref-selfAsymptoticPropertiesMaximum1987)) | designed for this | same as profile | [`lrt_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/lrt_population.md) (automatic) |
+| Parametric bootstrap | percentile CI and Monte Carlo p-value | \boldsymbol{Y}^{(b)}\sim\mathcal{N}\_G(\boldsymbol{\mu}\boldsymbol{p},\boldsymbol{\Sigma}(\boldsymbol{p})) at the MLE or restricted MLE | automatic (the \tfrac12\chi^2_0 atom is visible) | known plug-in (\boldsymbol{\mu},\boldsymbol{\Sigma}\_j,\boldsymbol{p}) | [`bootstrap_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/bootstrap_population.md) |
+| Reference-sample bootstrap | percentile CI | resample **donors** (default) or **cells** within each labelled type, with replacement, rebuild (\boldsymbol{\mu},\boldsymbol{\Sigma}\_j), refit ([Efron 1979](#ref-efronBootstrapMethodsAnother1979)) | automatic | uncertainty in the reference, not in \boldsymbol{Y} unless `regenerate_bulk` | [`reference_bootstrap_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/reference_bootstrap_population.md) |
 
 Table 3: Inferential procedures for DeCovarT proportions.
-[`confint.decovart_fit()`](https://bastienchassagnol.github.io/DeCovarT/reference/fit_decovart.md)
+[`confint.decovart_fit()`](https://bastienchassagnol.github.io/DeCovarT/reference/fit_population.md)
 remains the delta method.
-[`confint_decovart()`](https://bastienchassagnol.github.io/DeCovarT/reference/confint_decovart.md)
+[`confint_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/confint_population.md)
 and
 [`confint_single_cell()`](https://bastienchassagnol.github.io/DeCovarT/reference/confint_single_cell.md)
 default to the ILR back-transformation. Rows marked “not implemented”
@@ -2333,12 +2394,12 @@ previous row:
 2.  If the scientific null is absence (p_j=0), do not report Wald; use
     the chi-bar-square LRT or a restricted parametric bootstrap.
 3.  If the dominant uncertainty is the purified reference, use
-    [`reference_bootstrap_decovart()`](https://bastienchassagnol.github.io/DeCovarT/reference/reference_bootstrap_decovart.md)
+    [`reference_bootstrap_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/reference_bootstrap_population.md)
     with `method = "donors"` when donor labels exist, otherwise
     `method = "cells"`. Do not permute genes or cell-type names: the
     likelihood is equivariant under relabelling, so a label shuffle is
     vacuous, and a gene shuffle is not a sampling model. Use
-    [`equivariance_check_decovart()`](https://bastienchassagnol.github.io/DeCovarT/reference/equivariance_check_decovart.md)
+    [`equivariance_check_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/equivariance_check_population.md)
     only as a software check.
 4.  If the Wald, score and likelihood-ratio intervals disagree, the
     log-likelihood is not quadratic ([Sec. 3.2](#sec-geometry)): report
@@ -2356,7 +2417,7 @@ derives that menu, with its REML calibration for few genes.
 
 ## Outlook: beyond first-order asymptotics
 
-> **Tip 7: Uncertainty quantification beyond Wald**
+> **Tip 8: Uncertainty quantification beyond Wald**
 >
 > Directions that would strengthen DeCovarT intervals, in rough order of
 > implementation cost.
@@ -2370,6 +2431,75 @@ derives that menu, with its REML calibration for few genes.
 >   intervals are usually more stable near a face. A credible interval
 >   is not an exact frequentist interval, and the prior must be
 >   defensible scientifically.
+
+### Propagating the uncertainty of the reference
+
+Every interval of this vignette conditions on the reference moments,
+including the regularised covariances and their shrinkage level \lambda.
+Three ideas are often merged and should be kept apart. *Regularisation*
+changes the estimator of \boldsymbol\Sigma_j, trading bias for variance
+and conditioning. *Plug-in inference* conditions the bulk likelihood on
+the realised
+(\hat{\boldsymbol\mu},\hat{\boldsymbol\Sigma}\_j,\hat\lambda).
+*Propagation* accounts for the fact that these came from a finite
+reference. Regularisation does not propagate anything. Directions, as
+perspectives, with the routes laid out in
+[Figure 2](#fig-uncertainty-routes):
+
+- **What the plug-in drops.** By the law of total covariance over the
+  reference \mathcal R, \operatorname{Cov}(\boldsymbol y)=\mathbb
+  E\_{\mathcal R}\\\operatorname{Cov}(\boldsymbol y\mid\mathcal
+  R)\\+\operatorname{Cov}\_{\mathcal R}\\\mathbb E(\boldsymbol
+  y\mid\mathcal R)\\. A plug-in keeps the first term at the fitted
+  reference and drops the second. For noisy means the second is
+  \sum_jp_j^2\operatorname{Cov}(\hat{\boldsymbol\mu}\_{\cdot j}),
+  quadratic in \boldsymbol p like the population law ([feature
+  selection](https://bastienchassagnol.github.io/DeCovarT/articles/03-1-feature-selection.html#eq-fs-var-d)).
+- **Integrating an uncertain covariance** gives a Gaussian scale
+  mixture, not a Gaussian. A multivariate t predictive law appears only
+  in conjugate constructions (normal–inverse-Wishart), not for an
+  arbitrary shrinkage estimator.
+- **A Wishart reference likelihood** is exact only for the sample
+  covariance of independent Gaussian cells; for UMI counts and for a
+  shrunk covariance it is an approximation to state.
+- **A joint errors-in-variables model** treats \hat{\boldsymbol\mu} and
+  \hat{\boldsymbol\Sigma}\_j as noisy observations of the truth, as
+  `RNA-Sieve` does for the means
+  ([review](https://bastienchassagnol.github.io/DeCovarT/articles/05-1-review-distribution-aware.html#sec-eiv));
+  extending it to \boldsymbol\Sigma_j is open.
+- **The shrinkage level.** A \lambda chosen on the bulk under study
+  gives intervals conditional on that choice; choosing it on the
+  reference alone avoids the circularity. A composition-dependent
+  \lambda(\boldsymbol p) would add
+  \partial\hat{\boldsymbol\Sigma}\_j/\partial\lambda\cdot\partial\lambda/\partial\boldsymbol
+  p to every derivative of the likelihood.
+- **The two-step variance** (Murphy and Topel) and the reference
+  bootstrap are the frequentist routes already written for the
+  single-cell law ([estimated
+  reference](https://bastienchassagnol.github.io/DeCovarT/articles/02-2-single-cell-inference.html#sec-sc-estimated-reference));
+  [`reference_bootstrap_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/reference_bootstrap_population.md)
+  is the implemented one here ([Sec. 4.6](#sec-reference-bootstrap)).
+
+![Diagram. A top box, reference moments mu hat, Sigma hat and lambda hat
+from C_j cells or R donors. A dashed arrow leads down to a box:
+condition on them, the plug-in, current default, which drops the
+covariance over the reference of the conditional mean. Two solid arrows
+lead to two boxes. Frequentist, asymptotic: two-step sandwich of Murphy
+and Topel; reference or donor bootstrap, implemented; joint
+errors-in-variables likelihood as in RNA-Sieve for means; bias-corrected
+estimating equation as in MEAD; lambda chosen on the reference alone.
+Bayesian: normal inverse-Wishart conjugate model with a multivariate t
+predictive; hierarchical Wishart reference likelihood with a prior on
+Sigma_j giving a Gaussian scale-mixture predictive; prior on lambda;
+logistic-normal or Dirichlet prior on p giving a proper posterior on a
+face.](figures/tikz/fig-uncertainty-routes.svg)
+
+Figure 2: Routes from conditioning on the reference to propagating its
+uncertainty. The dashed arrow is the current default, a plug-in that
+keeps only the conditional covariance. Solid arrows lead to the two
+families of propagation; under each, the routes with what they need and
+what they return. None of these routes is implemented for the covariance
+except the reference bootstrap.
 
 ## References
 
@@ -2417,6 +2547,10 @@ Efron, B. 1979. ‘Bootstrap Methods: Another Look at the Jackknife’. *The
 Annals of Statistics* 7 (1): 1–26.
 <https://doi.org/10.1214/aos/1176344552>.
 
+Efron, Bradley. 1975. ‘Defining the Curvature of a Statistical Problem
+(with Applications to Second Order Efficiency)’. *The Annals of
+Statistics* 3 (6): 1189–242. <https://doi.org/10.1214/aos/1176343282>.
+
 Erdmann-Pham, Dan D., Jonathan Fischer, Justin Hong, and Yun S. Song.
 2021. ‘Likelihood-Based Deconvolution of Bulk Gene Expression Data Using
 Single-Cell References’. *Genome Research* 31 (10): 1794–806.
@@ -2425,7 +2559,11 @@ Single-Cell References’. *Genome Research* 31 (10): 1794–806.
 Firth, David. 1993. ‘Bias Reduction of Maximum Likelihood Estimates’.
 *Biometrika* 80 (1): 27–38. <https://doi.org/10.1093/biomet/80.1.27>.
 
-Jørgensen, Bent. 1987. ‘Small Dispersion Asymptotics’. *Brazilian
+Jørgensen, Bent. 1987a. ‘Exponential Dispersion Models’. *Journal of the
+Royal Statistical Society Series B: Statistical Methodology* 49 (2):
+127–45. <https://doi.org/10.1111/j.2517-6161.1987.tb01685.x>.
+
+Jørgensen, Bent. 1987b. ‘Small Dispersion Asymptotics’. *Brazilian
 Journal of Probability and Statistics* 1 (1): 59–90.
 
 Malago, Luigi, and Giovanni Pistone. 2015. ‘Information Geometry of the
@@ -2496,11 +2634,6 @@ Statistics* 9 (1): 60–62. <https://doi.org/10.1214/aoms/1177732360>.
 Wilson, Edwin B. 1927. ‘Probable Inference, the Law of Succession, and
 Statistical Inference’. *Journal of the American Statistical
 Association* 22 (158): 209–12. <https://doi.org/10.2307/2276774>.
-
-Xie, Dongyue, Lin Gui, and Jingshu Wang. 2026. ‘Statistical Inference
-for Cell Type Deconvolution’. *Journal of the Royal Statistical Society
-Series B: Statistical Methodology* 88 (4): 1449–68.
-<https://doi.org/10.1093/jrsssb/qkag054>.
 
 Yee, Thomas William. 2022. ‘On the Hauck-Donner Effect in Wald Tests:
 Detection, Tipping Points, and Parameter Space Characterization’.

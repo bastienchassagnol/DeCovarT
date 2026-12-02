@@ -31,7 +31,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DeCovarT</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">2.7.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">3.0.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -55,12 +55,16 @@
     <li><h6 class="dropdown-header" data-toc-skip>2 · Single-cell references</h6></li>
     <li><a class="dropdown-item" href="../articles/02-1-single-cell-generative-optimisation.html"><span class="fa fa-align-left"></span> 2.1 · Reference moments, alignment strategies and the profile fit</a></li>
     <li><a class="dropdown-item" href="../articles/02-2-single-cell-inference.html"><span class="fa fa-chart-line"></span> 2.2 · Profile information, intervals and the REML calibration</a></li>
+    <li><a class="dropdown-item" href="../articles/02-3-population-single-cell-bridge.html"><span class="fa fa-code-branch"></span> 2.3 · Population and single-cell laws: one class, two mechanisms</a></li>
     <li><h6 class="dropdown-header" data-toc-skip>3 · Estimating the reference: genes and covariances</h6></li>
     <li><a class="dropdown-item" href="../articles/03-1-feature-selection.html"><span class="fa fa-filter"></span> 3.1 · Gene selection for reference-based deconvolution</a></li>
     <li><a class="dropdown-item" href="../articles/03-2-covariance-network-estimation.html"><span class="fa fa-project-diagram"></span> 3.2 · Cell-type covariance for the plug-in</a></li>
+    <li><a class="dropdown-item" href="../articles/03-3-measurement-expression-models.html"><span class="fa fa-microscope"></span> 3.3 · Measurement and expression models of single-cell counts</a></li>
     <li><h6 class="dropdown-header" data-toc-skip>4 · Benchmark design</h6></li>
-    <li><a class="dropdown-item" href="../articles/04-1-synthetic-scenarios.html"><span class="fa fa-flask"></span> 4.1 · Synthetic scenarios (means, covariance, ADEMP)</a></li>
+    <li><a class="dropdown-item" href="../articles/04-1-synthetic-scenarios.html"><span class="fa fa-flask"></span> 4.1 · Synthetic scenarios: mean profiles, descriptors, ADEMP</a></li>
     <li><a class="dropdown-item" href="../articles/04-2-distances-overlap-metrics.html"><span class="fa fa-ruler"></span> 4.2 · Distances, overlap, and covariance information</a></li>
+    <li><a class="dropdown-item" href="../articles/04-3-covariance-structures.html"><span class="fa fa-shapes"></span> 4.3 · Covariance structures and the covariance share of the information</a></li>
+    <li><a class="dropdown-item" href="../articles/04-4-network-overlap.html"><span class="fa fa-circle-nodes"></span> 4.4 · Gene networks with a target overlap</a></li>
     <li><h6 class="dropdown-header" data-toc-skip>5 · Review and perspectives</h6></li>
     <li><a class="dropdown-item" href="../articles/05-1-review-distribution-aware.html"><span class="fa fa-book"></span> 5.1 · Review: deconvolution with reference distributions</a></li>
     <li><a class="dropdown-item" href="../articles/05-2-bayesian-wiener.html"><span class="fa fa-wave-square"></span> 5.2 · Bayesian DeCovarT: latent profiles and the Wiener filter</a></li>
@@ -70,8 +74,9 @@
     <li><h6 class="dropdown-header" data-toc-skip>Simulation study (article §2)</h6></li>
     <li><a class="dropdown-item" href="../articles/R1-bivariate-toy.html"><span class="fa fa-chart-bar"></span> §2.2 · Bivariate toy (J = 2, G = 2)</a></li>
     <li><a class="dropdown-item" href="../articles/R2-covariance-driven.html"><span class="fa fa-network-wired"></span> §2.3 · Covariance-driven hybrid (J = 3, G = 20)</a></li>
-    <li><a class="dropdown-item" href="../articles/R3-bivariate-single-cell.html"><span class="fa fa-chart-column"></span> §2.4 · Bivariate toy, single-cell model (J = 2, G = 2)</a></li>
-    <li><a class="dropdown-item" href="../articles/R4-single-cell-hierarchical.html"><span class="fa fa-sitemap"></span> §2.5 · Single-cell, two lineages (J = 4)</a></li>
+    <li><a class="dropdown-item" href="../articles/R3-bivariate-single-cell.html"><span class="fa fa-chart-column"></span> §2.2 (single-cell law) · Bivariate toy, single-cell model (J = 2, G = 2)</a></li>
+    <li><a class="dropdown-item" href="../articles/R2-matched-core.html"><span class="fa fa-scale-balanced"></span> §2.4 · Matched core, single-cell and population laws (J = 3, G = 20)</a></li>
+    <li><a class="dropdown-item" href="../articles/R4-reference-estimation.html"><span class="fa fa-sliders"></span> §2.4 (continued) · Reference estimation, regularised covariances (J = 3, G = 20 to 200)</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Supplementary appendix</h6></li>
     <li><a class="dropdown-item" href="../articles/S1-identifiability.html"><span class="fa fa-vial"></span> S1 · Identifiability (ch. 1)</a></li>
@@ -80,6 +85,8 @@
     <li><a class="dropdown-item" href="../articles/S4-covariance-modeling.html"><span class="fa fa-layer-group"></span> S4 · Covariance modelling assumptions (ch. 1)</a></li>
     <li><a class="dropdown-item" href="../articles/S5-misspecification.html"><span class="fa fa-triangle-exclamation"></span> S5 · Model misspecification (ch. 4)</a></li>
     <li><a class="dropdown-item" href="../articles/S6-feature-screening-scenario.html"><span class="fa fa-dna"></span> S6 · Gene-screening scenario (ch. 3)</a></li>
+    <li><a class="dropdown-item" href="../articles/S7-single-cell-network-driven.html"><span class="fa fa-sitemap"></span> S7 · Single-cell scenario, network-driven, and technical stress (perspective)</a></li>
+    <li><a class="dropdown-item" href="../articles/S9-hierarchical-bridge-scenario.html"><span class="fa fa-bridge"></span> S9 · Hierarchical bridge between the two laws (perspective)</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html"><span class="fa fa-newspaper"></span> News</a></li>
@@ -108,7 +115,7 @@
       <img src="../logo.svg" class="logo" alt=""><h1>Appendix S5 — Model Mis-specification (Description Only)</h1>
       <p class="subtitle">Planned experiments — not yet implemented</p>
 
-      <p class="date">28 Nov 2026</p>
+      <p class="date">2 Dec 2026</p>
 
       <small class="dont-index">Source: <a href="https://github.com/bastienchassagnol/DeCovarT/blob/main/vignettes/S5-misspecification.qmd" class="external-link"><code>vignettes/S5-misspecification.qmd</code></a></small>
       <div class="d-none name"><code></code></div>
@@ -164,7 +171,7 @@ y'_{gi}=\beta_g\,y_{gi}+\alpha_g,
 <li>
 <strong>One bias for all types and samples.</strong> The map is gene-wise only, the same for every cell type and every bulk sample. It is the map that <code>Bisque</code> learns and inverts; the authors note that the simulation applies it to true counts whereas <code>Bisque</code> learns it from averaged counts (p. 3).</li>
 <li>
-<strong>Amplification only.</strong> Since <span class="math inline">\beta_g\ge 1</span>, the bulk is never attenuated relative to the reference. A gene captured less well in bulk than in cells, a platform ratio <span class="math inline">\tilde b_g&lt;1</span> (<a href="05-1-review-distribution-aware.html#sec-poisson-measurement">5.1, Poisson measurement</a>), is not simulated (our remark).</li>
+<strong>Amplification only.</strong> Since <span class="math inline">\beta_g\ge 1</span>, the bulk is never attenuated relative to the reference. A gene captured less well in bulk than in cells, a platform ratio <span class="math inline">\tilde b_g&lt;1</span> (<a href="03-3-measurement-expression-models.html#sec-poisson-measurement">3.3, Poisson measurement</a>), is not simulated (our remark).</li>
 <li>
 <strong>No covariance mismatch.</strong> The bulk is the sum of the reference’s own nuclei, so the bulk and the reference share their within-type covariance; a wrong <span class="math inline">\boldsymbol{\Sigma}_j</span> (overview item 5) cannot arise (our remark).</li>
 </ul></section><section class="level3"><h3 id="sec-s5-review-decals">DECALS: Gaussian profiles with fixed block correlation<a class="anchor" aria-label="anchor" href="#sec-s5-review-decals"></a>
@@ -185,7 +192,7 @@ y'_{gi}=\beta_g\,y_{gi}+\alpha_g,
 <li>
 <strong>The mean geometry is left to chance.</strong> With i.i.d. <span class="math inline">\mathcal{N}(0,1)</span> entries and <span class="math inline">p=300</span>, the three signature columns are nearly orthogonal. Over 2000 draws (our check, seed 1), the mean absolute pairwise cosine was 0.046 and the median condition number <span class="math inline">\kappa(\boldsymbol{W})</span> was 1.13 (5–95% range 1.06–1.21). Scaling the entries, as supplement A2.4 does with <span class="math inline">\mathcal{N}(0,a^{2})</span>, changes the norms but neither the cosines nor <span class="math inline">\kappa</span>. DeCovarT sets the pairwise cosines through a target Gram and reports <span class="math inline">\kappa(\boldsymbol{\mu})</span> (<a href="04-1-synthetic-scenarios.html#sec-lr-block-mu">4.1, mean signature</a>; <a href="04-1-synthetic-scenarios.html#sec-scenario-descriptors">4.1, descriptors</a>), so collinear signatures, where the covariance should matter most, are a design factor rather than an accident (our remark).</li>
 <li>
-<strong>Two fixed network motifs.</strong> In graph terms every block is a clique. The inverse of an exchangeable block is exchangeable, hence dense. <span class="math inline">R_2=\tfrac29\mathbf{I}+\tfrac79K_{0.9}</span>, with <span class="math inline">K_{0.9}</span> the AR(1) correlation <span class="math inline">0.9^{\lvert j-j'\rvert}</span>; <span class="math inline">K_{0.9}^{-1}</span> is tridiagonal but the inverse of <span class="math inline">R_2</span> is dense (our check). The design is a stochastic block model with fixed blocks, within-block edge probability 1 and between-block probability 0, and its only network factor is the number of blocks (A2.7). DeCovarT draws Erdős–Rényi, scale-free, stochastic-block and small-world skeletons with random signs and controls <span class="math inline">\kappa(\boldsymbol{\Omega})</span> (<a href="04-1-synthetic-scenarios.html#sec-ggm-networks">4.1, networks</a>).</li>
+<strong>Two fixed network motifs.</strong> In graph terms every block is a clique. The inverse of an exchangeable block is exchangeable, hence dense. <span class="math inline">R_2=\tfrac29\mathbf{I}+\tfrac79K_{0.9}</span>, with <span class="math inline">K_{0.9}</span> the AR(1) correlation <span class="math inline">0.9^{\lvert j-j'\rvert}</span>; <span class="math inline">K_{0.9}^{-1}</span> is tridiagonal but the inverse of <span class="math inline">R_2</span> is dense (our check). The design is a stochastic block model with fixed blocks, within-block edge probability 1 and between-block probability 0, and its only network factor is the number of blocks (A2.7). DeCovarT draws Erdős–Rényi, scale-free, stochastic-block and small-world skeletons with random signs and controls <span class="math inline">\kappa(\boldsymbol{\Omega})</span> (<a href="04-4-network-overlap.html#sec-ggm-networks">4.1, networks</a>).</li>
 <li>
 <strong>Gamma margins are univariate and set the variance.</strong> A gamma law is the mixing law of the rate of a negative binomial (Poisson–gamma), not a count law; the margins of section 3.3 are continuous FPKM. Gene–gene dependence enters only through the Gaussian copula, on the latent normal scale. With shape fixed at 0.01, each marginal variance is <span class="math inline">w_{kj}^{2}/0.01=100\,w_{kj}^{2}</span>, set by the mean and not by the diagonal of <span class="math inline">\boldsymbol{\Sigma}_k</span> (our remark, from the A2.6 parameters). As in <a href="#sec-s5-copula" class="quarto-xref">Section 4.3</a>, the count-scale covariance of such draws differs from the copula correlation; the paper does not report it.</li>
 <li>
@@ -220,7 +227,7 @@ y'_{gi}=\beta_g\,y_{gi}+\alpha_g,
 <li>
 <strong>The dropout is shared by bulk and reference.</strong> The bulk is the sum of the same dropped-out cells that build the signature, so the experiment varies the sparsity of the reference, not a contrast between bulk and single-cell libraries. The paper motivates the normalisation test by “technical differences between single-cell and bulk RNA-seq data” (p. 5), which this design does not create (our remark).</li>
 <li>
-<strong>Zero inflation is contested for UMI data.</strong> Spike-in controls show no zero-generating measurement component <span class="citation" data-cites="sarkarSeparatingMeasurementExpression2021">(<a href="#ref-sarkarSeparatingMeasurementExpression2021" role="doc-biblioref">Sarkar and Stephens 2021</a>)</span>, and droplet UMI counts show no zero inflation beyond the negative binomial (Svensson 2020) <span class="light-content" style="color: #7a1f1f;border-radius: 0.2rem; padding: 0 0.2rem 0 0.2rem;background-color: #f4c7c3;">TODO-cite: Svensson 2020, Droplet scRNA-seq is not zero-inflated, Nat. Biotechnol., doi:10.1038/s41587-019-0379-5</span>; see <a href="05-1-review-distribution-aware.html#sec-poisson-measurement">5.1, Poisson measurement</a> and <a href="05-1-review-distribution-aware.html#sec-measurement">5.1, measurement models</a>. The margins of <a href="#sec-s5-margins" class="quarto-xref">Section 4.2</a> have no zero inflation.</li>
+<strong>Zero inflation is contested for UMI data.</strong> Spike-in controls show no zero-generating measurement component <span class="citation" data-cites="sarkarSeparatingMeasurementExpression2021">(<a href="#ref-sarkarSeparatingMeasurementExpression2021" role="doc-biblioref">Sarkar and Stephens 2021</a>)</span>, and droplet UMI counts show no zero inflation beyond the negative binomial (Svensson 2020) <span class="light-content" style="color: #7a1f1f;border-radius: 0.2rem; padding: 0 0.2rem 0 0.2rem;background-color: #f4c7c3;">TODO-cite: Svensson 2020, Droplet scRNA-seq is not zero-inflated, Nat. Biotechnol., doi:10.1038/s41587-019-0379-5</span>; see <a href="03-3-measurement-expression-models.html#sec-poisson-measurement">3.3, Poisson measurement</a> and <a href="03-3-measurement-expression-models.html">3.3, measurement models</a>. The margins of <a href="#sec-s5-margins" class="quarto-xref">Section 4.2</a> have no zero inflation.</li>
 <li>
 <strong>Splatter fixes every law in advance.</strong> <code>Splatter</code> is a parametric gamma–Poisson hierarchy with a logistic dropout, and its genes share only the cell library size: there is no gene–gene correlation to recover. <code>scDesign2</code> and <code>scDesign3</code> instead fit one margin per gene and type and join the genes by a copula (<a href="#sec-s5-simulator" class="quarto-xref">Section 4</a>), so the dependence that DeCovarT models is part of the simulator.</li>
 <li>
@@ -279,13 +286,13 @@ Figure 1: Algorithm 1 of <code>CSNet</code> (supplement A1) as a generative mod
 b_j=\frac{s\phi_j}{1+s\phi_j}.
 \tag{2}</span></span></p>
 <!-- chk: V22a, V22b -->
-<p>The count covariance is <span class="math inline">s^{2}\operatorname{Cov}(\boldsymbol{\theta})+\operatorname{diag}(s\,\mathbb{E}\boldsymbol{\theta})</span>: a latent covariance plus the Poisson diagonal of <a href="05-1-review-distribution-aware.html#sec-poisson-measurement">5.1, Poisson measurement</a>. With <span class="math inline">s=6\times10^{7}</span> and <span class="math inline">\sigma^{2}=e^{8}</span> the attenuation is <span class="math inline">b=0.77</span> (p. 35). The main simulation (pp. 11–13) has two types, <span class="math inline">\pi_{i1}\sim\mathrm{Beta}(2,1)</span>, <span class="math inline">p\in\{100,200\}</span> genes in three equal sets, the first co-expressed in type 1 and the second in type 2, with an MA(1) correlation <span class="math inline">0.5b\approx0.39</span> or an AR-type correlation <span class="math inline">0.70\times0.9^{\lvert g-g'\rvert-1}</span>, <span class="math inline">\log\sigma^{2}_{gg}\in\{7,8\}</span>, <span class="math inline">n\in\{150,600\}</span> bulks and 200 replicates.</p>
+<p>The count covariance is <span class="math inline">s^{2}\operatorname{Cov}(\boldsymbol{\theta})+\operatorname{diag}(s\,\mathbb{E}\boldsymbol{\theta})</span>: a latent covariance plus the Poisson diagonal of <a href="03-3-measurement-expression-models.html#sec-poisson-measurement">3.3, Poisson measurement</a>. With <span class="math inline">s=6\times10^{7}</span> and <span class="math inline">\sigma^{2}=e^{8}</span> the attenuation is <span class="math inline">b=0.77</span> (p. 35). The main simulation (pp. 11–13) has two types, <span class="math inline">\pi_{i1}\sim\mathrm{Beta}(2,1)</span>, <span class="math inline">p\in\{100,200\}</span> genes in three equal sets, the first co-expressed in type 1 and the second in type 2, with an MA(1) correlation <span class="math inline">0.5b\approx0.39</span> or an AR-type correlation <span class="math inline">0.70\times0.9^{\lvert g-g'\rvert-1}</span>, <span class="math inline">\log\sigma^{2}_{gg}\in\{7,8\}</span>, <span class="math inline">n\in\{150,600\}</span> bulks and 200 replicates.</p>
 <p>What the construction offers DeCovarT, and its limits (our remarks):</p>
 <ul>
 <li>
 <strong>A count-scale truth in closed form.</strong> <a href="#eq-s5-csnet-moments" class="quarto-xref">Equation 2</a> gives the covariance of the counts and of the rates exactly, so both the raw and the denoised within-type covariance (<a href="03-2-covariance-network-estimation.html#sec-raw-vs-denoised">3.2, raw or denoised</a>) can be scored without the Monte Carlo truth that the copula simulator needs (<a href="#sec-s5-copula" class="quarto-xref">Section 4.3</a>).</li>
 <li>
-<strong>Non-negative correlations only, in steps of <span class="math inline">1/T</span>.</strong> A sum of shared shocks cannot make two genes vary in opposite directions. The networks of <a href="04-1-synthetic-scenarios.html#sec-ggm-networks">4.1</a> carry random signs and are out of reach.</li>
+<strong>Non-negative correlations only, in steps of <span class="math inline">1/T</span>.</strong> A sum of shared shocks cannot make two genes vary in opposite directions. The networks of <a href="04-4-network-overlap.html#sec-ggm-networks">4.1</a> carry random signs and are out of reach.</li>
 <li>
 <strong>The mean is set by the variance.</strong> <span class="math inline">\mathbb{E}x_{gj}=T(s\phi_j)</span> does not depend on <span class="math inline">s</span> and equals about 678 for <span class="math inline">\log\sigma^{2}=8</span> and <span class="math inline">T=200</span>: the signature <span class="math inline">\boldsymbol{\mu}</span>, hence its overlap and condition number, cannot be chosen apart from the variances (the paper writes that <span class="math inline">\boldsymbol{\mu}^{(k)}</span> “is set to be a function of” <span class="math inline">\boldsymbol{\Sigma}^{(k)}</span>, p. 12).</li>
 <li>
@@ -371,7 +378,7 @@ Table 1: Multivariate count constructions. Sources: Olkin 1994 (pp. 42–46); 
 <p>Fang, Lin and Deng review the construction of multivariate laws (section 4, pp. 20–32) <span class="light-content" style="color: #7a1f1f;border-radius: 0.2rem; padding: 0 0.2rem 0 0.2rem;background-color: #f4c7c3;">TODO-cite: Fang, Lin &amp; Deng 2025, A review: construction of statistical distributions, Entropy 27:1188, doi:10.3390/e27121188</span>. The entries that could serve S5 are:</p>
 <ul>
 <li>
-<strong>Discrete laws</strong> (pp. 20–21): the multinomial, which is independent Poisson counts conditioned on their total, the library-size closure of <a href="05-1-review-distribution-aware.html#sec-poisson-measurement">5.1</a>; the multivariate hypergeometric, the law of counts down-sampled without replacement; and the common-shock multivariate Poisson, “can only account for non-negative correlation”. The review has no multivariate geometric law.</li>
+<strong>Discrete laws</strong> (pp. 20–21): the multinomial, which is independent Poisson counts conditioned on their total, the library-size closure of <a href="03-3-measurement-expression-models.html#sec-poisson-measurement">3.3</a>; the multivariate hypergeometric, the law of counts down-sampled without replacement; and the common-shock multivariate Poisson, “can only account for non-negative correlation”. The review has no multivariate geometric law.</li>
 <li>
 <strong>Elliptical laws</strong> (pp. 22–25): <span class="math inline">\boldsymbol{x}=\boldsymbol{\mu}+R\,\boldsymbol{A}^{\top}\boldsymbol{u}</span>, with <span class="math inline">\boldsymbol{u}</span> uniform on the sphere and a radius <span class="math inline">R</span>; the multivariate <span class="math inline">t</span> and the Pearson type VII law (Table 7, p. 24) keep the covariance shape of <span class="math inline">\boldsymbol{\Sigma}_j</span> and add heavy tails, a graded alternative to the <span class="math inline">t_\nu</span> and contaminated levels of S5a. The Dirichlet law (p. 23), gamma variables divided by their sum, is the usual law of <span class="math inline">\boldsymbol{p}</span>.</li>
 <li>
@@ -524,7 +531,16 @@ Table 2: How five methods stress-test deconvolution, two simulation designs (<c
 <p>Three gaps recur (our remark). No design controls the geometry of the mean signature; no design varies a gene–gene network beyond fixed blocks; and every simulated platform bias is either one gene-wise factor on the bulk (<code>Bisque</code>; <code>ReDeconv</code> Type II) or one rescaling of the reference cells (<code>ReDeconv</code> Type I), never a factor that depends on both gene and cell type or changes between samples. S5f to S5i below address the platform and normalisation gaps, S5j the noise added after mixing; the mean and network factors are already part of <a href="04-1-synthetic-scenarios.html">4.1, synthetic scenarios</a>.</p>
 <hr></section></section><section class="level2"><h2 id="planned-experiments">Planned experiments<a class="anchor" aria-label="anchor" href="#planned-experiments"></a>
 </h2>
-<section class="level3"><h3 id="s5a-observation-noise-model">S5a — Observation noise model<a class="anchor" aria-label="anchor" href="#s5a-observation-noise-model"></a>
+<section class="level3"><h3 id="sec-s5-fixed-profiles">Repeated profiles at a fixed composition<a class="anchor" aria-label="anchor" href="#sec-s5-fixed-profiles"></a>
+</h3>
+<p>Every planned experiment below is run on the frame of the matched core (<a href="R2-matched-core.html">§2.4</a>): <span class="math inline">G=20</span> genes, <span class="math inline">J=3</span> types, the same mean profiles and covariances, and <span class="math inline">B=500</span> to <span class="math inline">1000</span> independent bulks at exactly the same composition <span class="math inline">\boldsymbol p</span>. Repeated bulks at one <span class="math inline">\boldsymbol p</span> estimate the conditional bias, root mean square error and interval coverage,</p>
+<p><span class="math display">
+\mathbb E(\hat{\boldsymbol p}-\boldsymbol p\mid\boldsymbol p,\boldsymbol\theta),
+\qquad
+\mathbb E\{(\hat{\boldsymbol p}-\boldsymbol p)^2\mid\boldsymbol p,\boldsymbol\theta\},
+</span></p>
+<p>the sampling uncertainty of one design point. Only then are the conditional summaries averaged across covariance realisations, which is design heterogeneity. Mixing the two, by drawing a new covariance or a new composition for every bulk, hides a method that fails at some design points behind one that is mediocre everywhere. The misspecification factors are switched on one at a time on that frame: the observation law (S5a), a missing type (S5b), copula and count dependence (S5c), a gene-wise platform ratio <span class="math inline">\tilde b_g</span> applied to the bulk only, a count layer drawn from the fitted simulator of <a href="#sec-s5-simulator" class="quarto-xref">Section 4</a>, and semi-synthetic pseudo-bulks whose donors never appear in the reference. The reference moments are known in this frame; their estimation is the subject of <a href="R4-reference-estimation.html">§2.4, reference estimation</a>.</p>
+</section><section class="level3"><h3 id="s5a-observation-noise-model">S5a — Observation noise model<a class="anchor" aria-label="anchor" href="#s5a-observation-noise-model"></a>
 </h3>
 <table class="table caption-top">
 <colgroup>

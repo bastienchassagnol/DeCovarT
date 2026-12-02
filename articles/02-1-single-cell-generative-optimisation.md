@@ -45,9 +45,11 @@
 > The intervals for that fit, with the technical scales concentrated
 > out, are derived in the [single-cell inference
 > vignette](https://bastienchassagnol.github.io/DeCovarT/articles/02-2-single-cell-inference.md).
-> The final model for real data, written as a generalised linear model,
-> is in the [population inference
+> The final model for real data, and how far it is from a generalised
+> linear model, is in the [population inference
 > vignette](https://bastienchassagnol.github.io/DeCovarT/articles/01-2-population-inference.html#sec-final-choice).
+> The comparison with the population law is in
+> [2.3](https://bastienchassagnol.github.io/DeCovarT/articles/02-3-population-single-cell-bridge.md).
 > The simplex charts of the population vignette apply unchanged to the
 > proportion block of every formulation.
 > [`deconvolute_single_cell()`](https://bastienchassagnol.github.io/DeCovarT/reference/deconvolute_single_cell.md)
@@ -1298,7 +1300,7 @@ constant and `RCTD` with a known depth offset
 
 The mean has the multiplicative form of the Poisson measurement models
 of `RCTD` and of Sarkar and Stephens ([measurement
-models](https://bastienchassagnol.github.io/DeCovarT/articles/05-1-review-distribution-aware.html#sec-measurement)),
+models](https://bastienchassagnol.github.io/DeCovarT/articles/03-3-measurement-expression-models.md)),
 with the rate carried by cell types; the variance comes from
 \boldsymbol{\Sigma}\_{W,j}, not from the Poisson mean–variance law. The
 scale n_i is a number of cells only when bulk and reference share the
@@ -1510,7 +1512,7 @@ fits \boldsymbol{p}\_{\cdot i} with \hat{\boldsymbol{\eta}} held fixed.
 
 | Scale | Plug-in estimator | Source | Methods |
 |----|----|----|----|
-| Technical size factor s^{\mathrm{tech}}\_c, extrinsic noise \nu^{\mathrm{tech}} | spike-ins or ambient RNA; [the Poisson-gene size factor](https://bastienchassagnol.github.io/DeCovarT/articles/05-1-review-distribution-aware.html#eq-poisson-size-factor) estimates the total s_c=s^{\mathrm{bio}}\_cs^{\mathrm{tech}}\_c only | reference cells | Fang and Pachter; [the denoised within-type covariance](https://bastienchassagnol.github.io/DeCovarT/articles/05-1-review-distribution-aware.html#eq-denoised-within) |
+| Technical size factor s^{\mathrm{tech}}\_c, extrinsic noise \nu^{\mathrm{tech}} | spike-ins or ambient RNA; [the Poisson-gene size factor](https://bastienchassagnol.github.io/DeCovarT/articles/03-3-measurement-expression-models.html#eq-poisson-size-factor) estimates the total s_c=s^{\mathrm{bio}}\_cs^{\mathrm{tech}}\_c only | reference cells | Fang and Pachter; [the denoised within-type covariance](https://bastienchassagnol.github.io/DeCovarT/articles/03-3-measurement-expression-models.html#eq-denoised-within) |
 | Cell size S_j | mean UMI total per type; CLTS; RNA-content assay | reference, or external assay | `MuSiC`, `ReDeconv`, `EPIC`, `quanTIseq` |
 | Reference scale a^{\mathrm{ref}}\_r | grand mean of the reference matrix | reference alone | `MEAD` (\hat\gamma_j) |
 | Gene-wise platform ratio \tilde{\boldsymbol{b}} | regression on paired samples; moment matching; pseudo-bulk MLE | paired cohort, or all bulks | `Bisque`, `RCTD` stage 1 |
@@ -1536,7 +1538,7 @@ with
 plugged-in sizes \hat S_j and relative abundances
 \hat{\boldsymbol{\theta}}\_{\cdot j}, and \boldsymbol{S}\_W built from
 [the denoised within-type
-covariance](https://bastienchassagnol.github.io/DeCovarT/articles/05-1-review-distribution-aware.html#eq-denoised-within),
+covariance](https://bastienchassagnol.github.io/DeCovarT/articles/03-3-measurement-expression-models.html#eq-denoised-within),
 whose bulk sampling term belongs in \boldsymbol{D}\_i
 ([Sec. 4.2.4](#sec-raw-vs-denoised)). The tuple of
 [Theorem 1](#thm-score-general) is that of
@@ -1689,7 +1691,7 @@ every cell, so it cancels in the ratios of [Eq. 57](#eq-rna-to-cell);
 the absolute molecule number still needs an external anchor (the paper
 uses smFISH for that check). `Sanity` is the expression-model
 counterpart of the split in [measurement and expression
-models](https://bastienchassagnol.github.io/DeCovarT/articles/05-1-review-distribution-aware.html#sec-measurement):
+models](https://bastienchassagnol.github.io/DeCovarT/articles/03-3-measurement-expression-models.md):
 a Poisson measurement model and a prior on the expression state, with
 the posterior reported as a denoised activity and an error bar, not as a
 molecule count ([Breda et al.
@@ -1953,11 +1955,14 @@ the quadratic programme of `DeconRNASeq` ([Gong and Szustakowski
 In the products w_j=cp_j it is non-negative least squares, solved
 exactly by enumerating the active sets (J\le12). Dividing by
 c^{(0)}=\mathbf{1}^{\top}\boldsymbol{w} restores the sum-to-one
-constraint, and \boldsymbol{p}^{(0)} is floored away from zero. The
-equality \mathbf{1}^{\top}\boldsymbol{p}=1 can be imposed with c fixed
-only when c is known: with an unknown bulk scale, simplex least squares
-at c=1 is misspecified, and the free-scale form is the matching
-baseline.
+constraint, and \boldsymbol{p}^{(0)} is floored at 10^{-3} and
+renormalised: a start with an exact zero has an infinite ILR coordinate,
+where the chart is flat and Newton–Raphson stalls. With known scales the
+start is the `lsei` estimate of \boldsymbol y/c, floored the same way,
+which is also the default of the population solvers. The equality
+\mathbf{1}^{\top}\boldsymbol{p}=1 can be imposed with c fixed only when
+c is known: with an unknown bulk scale, simplex least squares at c=1 is
+misspecified, and the free-scale form is the matching baseline.
 
 \hat\phi\>0 needs residual degrees of freedom, so the fit requires G\>J.
 The maximum-likelihood divisor G biases \hat\phi downwards by about
@@ -1986,6 +1991,16 @@ estimate the ILR coordinates and the Wald covariances are undefined and
 returned as `NA`; the profile interval and the boundary likelihood-ratio
 test remain available. Newton–Raphson on ILR stays the default; both
 solvers return the same estimate when the maximum is interior.
+
+## Population and single-cell variance
+
+The single-cell law of this vignette and the purified-profile
+(population) law are two members of one model class with two generative
+mechanisms: fixed numbers of independent cells added, and random
+population profiles weighted by p_j. Their covariances, the anchor that
+equates them at one composition, the hierarchical limit, and the mean
+and covariance parts of their information are compared in
+[2.3](https://bastienchassagnol.github.io/DeCovarT/articles/02-3-population-single-cell-bridge.html#sec-fisher-bridge).
 
 ## References
 

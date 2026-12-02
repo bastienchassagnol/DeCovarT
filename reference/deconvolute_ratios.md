@@ -157,7 +157,7 @@ attach Wald standard errors (ILR expected Fisher for the population
 model, the profile Hessian for the single-cell model) so `monte_carlo`
 can report coverage, mean model SE, and the SE/SD ratio. Those SEs are
 the expected-Fisher delta-method bounds used by
-[`confint.decovart_fit()`](https://bastienchassagnol.github.io/DeCovarT/reference/fit_decovart.md),
+[`confint.decovart_fit()`](https://bastienchassagnol.github.io/DeCovarT/reference/fit_population.md),
 not diagonal entries of the observed Hessian. Mean-only solvers (NNLS,
 LSEI) leave Wald columns missing: those estimators do not use the
 convolution likelihood.
@@ -204,7 +204,7 @@ Expression Profiles.” *Nature methods*, **12**.
 ## Examples
 
 ``` r
-set.seed(1)
+withr::local_seed(1)
 genes <- paste0("g", 1:2)
 cts <- paste0("ct", 1:2)
 mu <- matrix(c(20, 22, 22, 20), nrow = 2, dimnames = list(genes, cts))
@@ -227,10 +227,10 @@ deconvolute_ratios(
 #> $regression
 #> $regression$global
 #> # A tibble: 2 × 9
-#>   sample_id algorithm      tv    rmse angular  sdid   maxae reconstitution_mae
-#>   <chr>     <chr>       <dbl>   <dbl>   <dbl> <dbl>   <dbl>              <dbl>
-#> 1 sample_1  nnls      0.00646 0.00646 0.00822 0.114 0.00646                 NA
-#> 2 sample_2  nnls      0.364   0.364   0.401   0.767 0.364                   NA
+#>   sample_id algorithm     tv   rmse angular  sdid  maxae reconstitution_mae
+#>   <chr>     <chr>      <dbl>  <dbl>   <dbl> <dbl>  <dbl>              <dbl>
+#> 1 sample_1  nnls      0.0691 0.0691  0.0875 0.370 0.0691                 NA
+#> 2 sample_2  nnls      0.0186 0.0186  0.0237 0.193 0.0186                 NA
 #> # ℹ 1 more variable: reconstitution_cor <dbl>
 #> 
 #> $regression$cell_type
@@ -243,10 +243,10 @@ deconvolute_ratios(
 #> 
 #> $monte_carlo
 #> # A tibble: 2 × 15
-#>   algorithm cell_type   bias empirical_sd mean_model_sd mean_model_se
-#>   <chr>     <chr>      <dbl>        <dbl>         <dbl>         <dbl>
-#> 1 nnls      ct1        0.179        0.262            NA            NA
-#> 2 nnls      ct2       -0.179        0.262            NA            NA
+#>   algorithm cell_type    bias empirical_sd mean_model_sd mean_model_se
+#>   <chr>     <chr>       <dbl>        <dbl>         <dbl>         <dbl>
+#> 1 nnls      ct1        0.0439       0.0357            NA            NA
+#> 2 nnls      ct2       -0.0439       0.0357            NA            NA
 #> # ℹ 9 more variables: se_sd_ratio <dbl>, theoretical_se <dbl>, rmse <dbl>,
 #> #   coverage <dbl>, coverage_lower <dbl>, coverage_upper <dbl>,
 #> #   coverage_interval <chr>, mean_interval_width <dbl>, mcse_coverage <dbl>
@@ -255,8 +255,8 @@ deconvolute_ratios(
 #> # A tibble: 2 × 15
 #>   sample_id algorithm elapsed_sec memory_bytes kkt_residual numerical_converged
 #>   <chr>     <chr>           <dbl>        <dbl>        <dbl> <lgl>              
-#> 1 sample_1  nnls                0    591332352       0.0352 TRUE               
-#> 2 sample_2  nnls                0    597337088       0.974  TRUE               
+#> 1 sample_1  nnls                0   1550450688      0.247   TRUE               
+#> 2 sample_2  nnls                0   1550450688      0.00866 TRUE               
 #> # ℹ 9 more variables: theoretical_converged <lgl>, n_zero <int>,
 #> #   loglik_regret <dbl>, local_maximum <lgl>, min_eigenvalue <dbl>,
 #> #   max_eigenvalue <dbl>, converged <list>, ct1 <dbl>, ct2 <dbl>

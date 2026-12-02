@@ -31,17 +31,17 @@ default, with the PORT trust region of
 and multistarts (`R/02_02_population_decovart_estimate_ratios.R`,
 `R/02_03_population_decovart_fit.R`).
 
-- [`fit_decovart()`](https://bastienchassagnol.github.io/DeCovarT/reference/fit_decovart.md)
-  [`print(`*`<decovart_fit>`*`)`](https://bastienchassagnol.github.io/DeCovarT/reference/fit_decovart.md)
-  [`summary(`*`<decovart_fit>`*`)`](https://bastienchassagnol.github.io/DeCovarT/reference/fit_decovart.md)
-  [`print(`*`<summary.decovart_fit>`*`)`](https://bastienchassagnol.github.io/DeCovarT/reference/fit_decovart.md)
-  [`coef(`*`<decovart_fit>`*`)`](https://bastienchassagnol.github.io/DeCovarT/reference/fit_decovart.md)
-  [`fitted(`*`<decovart_fit>`*`)`](https://bastienchassagnol.github.io/DeCovarT/reference/fit_decovart.md)
-  [`residuals(`*`<decovart_fit>`*`)`](https://bastienchassagnol.github.io/DeCovarT/reference/fit_decovart.md)
-  [`vcov(`*`<decovart_fit>`*`)`](https://bastienchassagnol.github.io/DeCovarT/reference/fit_decovart.md)
-  [`nobs(`*`<decovart_fit>`*`)`](https://bastienchassagnol.github.io/DeCovarT/reference/fit_decovart.md)
-  [`confint(`*`<decovart_fit>`*`)`](https://bastienchassagnol.github.io/DeCovarT/reference/fit_decovart.md)
-  [`plot(`*`<decovart_fit>`*`)`](https://bastienchassagnol.github.io/DeCovarT/reference/fit_decovart.md)
+- [`fit_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/fit_population.md)
+  [`print(`*`<decovart_fit>`*`)`](https://bastienchassagnol.github.io/DeCovarT/reference/fit_population.md)
+  [`summary(`*`<decovart_fit>`*`)`](https://bastienchassagnol.github.io/DeCovarT/reference/fit_population.md)
+  [`print(`*`<summary.decovart_fit>`*`)`](https://bastienchassagnol.github.io/DeCovarT/reference/fit_population.md)
+  [`coef(`*`<decovart_fit>`*`)`](https://bastienchassagnol.github.io/DeCovarT/reference/fit_population.md)
+  [`fitted(`*`<decovart_fit>`*`)`](https://bastienchassagnol.github.io/DeCovarT/reference/fit_population.md)
+  [`residuals(`*`<decovart_fit>`*`)`](https://bastienchassagnol.github.io/DeCovarT/reference/fit_population.md)
+  [`vcov(`*`<decovart_fit>`*`)`](https://bastienchassagnol.github.io/DeCovarT/reference/fit_population.md)
+  [`nobs(`*`<decovart_fit>`*`)`](https://bastienchassagnol.github.io/DeCovarT/reference/fit_population.md)
+  [`confint(`*`<decovart_fit>`*`)`](https://bastienchassagnol.github.io/DeCovarT/reference/fit_population.md)
+  [`plot(`*`<decovart_fit>`*`)`](https://bastienchassagnol.github.io/DeCovarT/reference/fit_population.md)
   : Fit the DeCovarT Gaussian-convolution model
 - [`deconvolute_ratios_cibersort()`](https://bastienchassagnol.github.io/DeCovarT/reference/deconvolute_ratios_Marquardt_Levenberg.md)
   [`deconvolute_ratios_rlm()`](https://bastienchassagnol.github.io/DeCovarT/reference/deconvolute_ratios_Marquardt_Levenberg.md)
@@ -55,7 +55,7 @@ and multistarts (`R/02_02_population_decovart_estimate_ratios.R`,
   : DeCovarT MLE of cellular proportions for one bulk sample
 - [`starting_simplex()`](https://bastienchassagnol.github.io/DeCovarT/reference/starting_simplex.md)
   : Open-simplex start for ILR solvers
-- [`multistart_decovart()`](https://bastienchassagnol.github.io/DeCovarT/reference/multistart_decovart.md)
+- [`multistart_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/multistart_population.md)
   : Refit DeCovarT from several random starts to probe multimodality
 - [`loglik_multivariate()`](https://bastienchassagnol.github.io/DeCovarT/reference/loglik_multivariate.md)
   : Unconstrained DeCovarT log-likelihood
@@ -72,39 +72,39 @@ and multistarts (`R/02_02_population_decovart_estimate_ratios.R`,
 ### Inference
 
 Confidence intervals and tests (`R/03_01` to `R/03_03`): the
-[`confint_decovart()`](https://bastienchassagnol.github.io/DeCovarT/reference/confint_decovart.md)
+[`confint_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/confint_population.md)
 menu (ILR back-transformation by default, Wald, Firth, profile
 likelihood, parametric and reference bootstraps), restricted fits on
 simplex faces and chi-bar-square tests.
 
-- [`confint_decovart()`](https://bastienchassagnol.github.io/DeCovarT/reference/confint_decovart.md)
+- [`confint_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/confint_population.md)
   : Choose a confidence interval for a pooled DeCovarT composition
 - [`confint_ilr_backtransform()`](https://bastienchassagnol.github.io/DeCovarT/reference/confint_ilr_backtransform.md)
   : Confidence intervals by mapping a Wald region through the ILR chart
-- [`expected_fisher_unconstrained()`](https://bastienchassagnol.github.io/DeCovarT/reference/expected_fisher_unconstrained.md)
+- [`expected_fisher_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/expected_fisher_population.md)
   : Expected Fisher information of unconstrained \\\boldsymbol{p}\\
-- [`vcov_ilr_delta()`](https://bastienchassagnol.github.io/DeCovarT/reference/vcov_ilr_delta.md)
+- [`vcov_ilr_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/vcov_ilr_population.md)
   : Cramer–Rao / ILR delta-method covariance of \\\hat{\boldsymbol{p}}\\
-- [`fit_firth_decovart()`](https://bastienchassagnol.github.io/DeCovarT/reference/fit_firth_decovart.md)
+- [`fit_firth_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/fit_firth_population.md)
   : Firth-penalised DeCovarT fit
-- [`confint_profile_decovart()`](https://bastienchassagnol.github.io/DeCovarT/reference/confint_profile_decovart.md)
+- [`confint_profile_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/confint_profile_population.md)
   : Profile-likelihood confidence intervals for cellular ratios
-- [`restricted_mle_decovart()`](https://bastienchassagnol.github.io/DeCovarT/reference/restricted_mle_decovart.md)
+- [`restricted_mle_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/restricted_mle_population.md)
   : Maximum likelihood on the closed simplex, optionally on a face
-- [`lrt_decovart()`](https://bastienchassagnol.github.io/DeCovarT/reference/lrt_decovart.md)
+- [`lrt_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/lrt_population.md)
   : Likelihood-ratio test for cellular ratios
 - [`chi_bar_square_pvalue()`](https://bastienchassagnol.github.io/DeCovarT/reference/chi_bar_square_pvalue.md)
   : Chi-bar-square tail probability for boundary likelihood-ratio tests
 - [`boundary_diagnostics()`](https://bastienchassagnol.github.io/DeCovarT/reference/boundary_diagnostics.md)
   : Boundary and stationarity diagnostics for one DeCovarT fit
-- [`bootstrap_decovart()`](https://bastienchassagnol.github.io/DeCovarT/reference/bootstrap_decovart.md)
+- [`bootstrap_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/bootstrap_population.md)
   : Parametric bootstrap for DeCovarT proportions and boundary tests
-- [`reference_bootstrap_decovart()`](https://bastienchassagnol.github.io/DeCovarT/reference/reference_bootstrap_decovart.md)
+- [`reference_bootstrap_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/reference_bootstrap_population.md)
   : Reference-based bootstrap for signature and composition uncertainty
-- [`equivariance_check_decovart()`](https://bastienchassagnol.github.io/DeCovarT/reference/equivariance_check_decovart.md)
+- [`equivariance_check_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/equivariance_check_population.md)
   : Permutation-equivariance check for a labelled reference
 
-## Single-cell references: mixture of independent cells
+## Single-cell references: fixed-composition aggregation of independent cells
 
 Bulk covariance (*j p_j*{W,j}) with a mean scale (c) and a variance
 scale () (article Section “Single-cell references”).
@@ -151,6 +151,38 @@ menu, with intervals for the composition and for the two scales
 - [`reference_bootstrap_single_cell()`](https://bastienchassagnol.github.io/DeCovarT/reference/reference_bootstrap_single_cell.md)
   : Reference bootstrap for the single-cell mixture
 
+### Group comparisons
+
+Logistic-normal means of several samples, quadrature nodes, and tests
+and contrasts of group compositions
+(`R/03_05_single_cell_group_inference.R`).
+
+- [`standard_normal_nodes()`](https://bastienchassagnol.github.io/DeCovarT/reference/standard_normal_nodes.md)
+  : Fixed nodes of the standard normal in \\d\\ dimensions
+- [`mean_composition_logistic_normal()`](https://bastienchassagnol.github.io/DeCovarT/reference/mean_composition_logistic_normal.md)
+  : Mean composition of a logistic-normal law
+- [`integration_nodes_single_cell()`](https://bastienchassagnol.github.io/DeCovarT/reference/integration_nodes_single_cell.md)
+  : Fixed integration nodes of one bulk's profile likelihood
+- [`fit_composition_groups()`](https://bastienchassagnol.github.io/DeCovarT/reference/fit_composition_groups.md)
+  : Logistic-normal model for two groups of single-cell fits
+- [`test_composition_groups()`](https://bastienchassagnol.github.io/DeCovarT/reference/test_composition_groups.md)
+  : Omnibus test of a composition change between two groups
+- [`contrast_composition_groups()`](https://bastienchassagnol.github.io/DeCovarT/reference/contrast_composition_groups.md)
+  : Two-sided per-type contrasts between two groups
+- [`expected_vcov_single_cell()`](https://bastienchassagnol.github.io/DeCovarT/reference/expected_vcov_single_cell.md)
+  : Expected-information covariance of the single-cell composition
+
+## Fisher information under the two laws
+
+Mean (Mahalanobis) and covariance parts of the expected information,
+their projection on the simplex and the covariance share (f\_{})
+(`R/03_06_fisher_information.R`).
+
+- [`fisher_split()`](https://bastienchassagnol.github.io/DeCovarT/reference/fisher_split.md)
+  : Mean and covariance parts of the expected information
+- [`expected_fisher_single_cell()`](https://bastienchassagnol.github.io/DeCovarT/reference/expected_fisher_single_cell.md)
+  : Expected information of the composition under the single-cell law
+
 ## Generative models
 
 ### Population references
@@ -170,16 +202,61 @@ convolution (`R/01_01_population_toy_simulation.R`,
 ### Single-cell references
 
 Cell-size conventions, the four-scenario design, and bulk samples drawn
-as sums of multinomial counts of cells
+as sums of a fixed number of cells of each type
 (`R/01_01_single_cell_toy_simulation.R`,
 `R/01_02_single_cell_generate_synthetic_networks.R`).
 
 - [`simulate_bulk_from_cells()`](https://bastienchassagnol.github.io/DeCovarT/reference/simulate_bulk_from_cells.md)
   : Simulate a bulk sample as a sum of single cells
+- [`fixed_cell_counts()`](https://bastienchassagnol.github.io/DeCovarT/reference/fixed_cell_counts.md)
+  : Deterministic cell counts of a bulk sample
 - [`rescale_single_cell_moments()`](https://bastienchassagnol.github.io/DeCovarT/reference/rescale_single_cell_moments.md)
   : Cell-size conventions for a single-cell reference
 - [`single_cell_scenario_design()`](https://bastienchassagnol.github.io/DeCovarT/reference/single_cell_scenario_design.md)
   : Four single-cell simulation scenarios
+
+### Covariance structures
+
+Covariances with a prescribed volume, shape and orientation, gene
+modules, low-rank subspaces at given principal angles, and the
+perturbation that targets a covariance share of the information
+(`R/01_07_covariance_structures.R`).
+
+- [`generate_gpcm_covariances()`](https://bastienchassagnol.github.io/DeCovarT/reference/generate_gpcm_covariances.md)
+  : Covariance families of the volume-shape-orientation decomposition
+- [`generate_block_covariance()`](https://bastienchassagnol.github.io/DeCovarT/reference/generate_block_covariance.md)
+  : Gene-module (block) covariances
+- [`generate_factor_covariances()`](https://bastienchassagnol.github.io/DeCovarT/reference/generate_factor_covariances.md)
+  : Low-rank factor covariances with a size direction
+- [`rotate_subspace()`](https://bastienchassagnol.github.io/DeCovarT/reference/rotate_subspace.md)
+  : Rotate a subspace by prescribed principal angles
+- [`principal_angles()`](https://bastienchassagnol.github.io/DeCovarT/reference/principal_angles.md)
+  : Principal angles between two subspaces
+- [`perturb_covariances_fcov()`](https://bastienchassagnol.github.io/DeCovarT/reference/perturb_covariances_fcov.md)
+  : Covariances with a target covariance share of the Fisher information
+- [`fcov_modes()`](https://bastienchassagnol.github.io/DeCovarT/reference/fcov_modes.md)
+  : Random modes for the fixed-mean-information construction
+
+### Covariance estimation
+
+Shrinkage with a penalty chosen by held-out log-score, Gaussian factor
+analysis, and covariance error metrics
+(`R/03_07_covariance_estimation.R`).
+
+- [`estimate_covariance_shrinkage()`](https://bastienchassagnol.github.io/DeCovarT/reference/estimate_covariance_shrinkage.md)
+  : Shrinkage covariance estimate tuned by held-out log-score
+- [`estimate_covariance_factor()`](https://bastienchassagnol.github.io/DeCovarT/reference/estimate_covariance_factor.md)
+  : Maximum-likelihood Gaussian factor analysis by EM
+- [`estimate_covariance_family()`](https://bastienchassagnol.github.io/DeCovarT/reference/estimate_covariance_family.md)
+  : Covariance estimate under a known covariance family
+- [`family_minimum_cells()`](https://bastienchassagnol.github.io/DeCovarT/reference/family_minimum_cells.md)
+  : Free parameters and minimum cells of a Celeux-Govaert family
+- [`max_latent_dimension()`](https://bastienchassagnol.github.io/DeCovarT/reference/max_latent_dimension.md)
+  : Largest identifiable number of latent factors
+- [`heldout_gaussian_logscore()`](https://bastienchassagnol.github.io/DeCovarT/reference/heldout_gaussian_logscore.md)
+  : Held-out Gaussian log-score
+- [`covariance_error()`](https://bastienchassagnol.github.io/DeCovarT/reference/covariance_error.md)
+  : Error of a covariance estimate against a known truth
 
 ### Reference panels
 
@@ -203,6 +280,38 @@ Fit every algorithm to every bulk sample, over a scenario grid
   : Simulate bulk mixtures and benchmark deconvolution algorithms
 - [`describe_simulation_scenario()`](https://bastienchassagnol.github.io/DeCovarT/reference/describe_simulation_scenario.md)
   : Describe a Gaussian-convolution simulation scenario
+
+### Baselines and competitors
+
+Frozen-covariance least squares
+(`R/02_01_first_generation_deconvolution.R`) and wrappers of published
+methods (`R/02_04_competitor_deconvolution.R`; third-party packages in
+Suggests, Python runners in `inst/python`).
+
+- [`deconvolute_ratios_gls()`](https://bastienchassagnol.github.io/DeCovarT/reference/deconvolute_ratios_gls.md)
+  [`deconvolute_ratios_wls()`](https://bastienchassagnol.github.io/DeCovarT/reference/deconvolute_ratios_gls.md)
+  : Generalised and weighted least squares with a frozen covariance
+- [`deconvolute_decals()`](https://bastienchassagnol.github.io/DeCovarT/reference/deconvolute_decals.md)
+  : DECALS: constrained least squares with a sandwich interval
+- [`deconvolute_dwls()`](https://bastienchassagnol.github.io/DeCovarT/reference/deconvolute_dwls.md)
+  : DWLS: dampened weighted least squares
+- [`deconvolute_demixsc()`](https://bastienchassagnol.github.io/DeCovarT/reference/deconvolute_demixsc.md)
+  : DeMixSC weighted non-negative least squares
+- [`deconvolute_scdc()`](https://bastienchassagnol.github.io/DeCovarT/reference/deconvolute_scdc.md)
+  : SCDC with a single-cell reference
+- [`deconvolute_music()`](https://bastienchassagnol.github.io/DeCovarT/reference/deconvolute_music.md)
+  : MuSiC: multi-subject single-cell deconvolution
+- [`deconvolute_bayesprism()`](https://bastienchassagnol.github.io/DeCovarT/reference/deconvolute_bayesprism.md)
+  : BayesPrism on raw counts
+- [`deconvolute_mead()`](https://bastienchassagnol.github.io/DeCovarT/reference/deconvolute_mead.md)
+  [`pseudo_individuals()`](https://bastienchassagnol.github.io/DeCovarT/reference/deconvolute_mead.md)
+  : MEAD: estimation with between-individual covariance
+- [`deconvolute_rnasieve()`](https://bastienchassagnol.github.io/DeCovarT/reference/deconvolute_rnasieve.md)
+  : RNA-Sieve: likelihood deconvolution with marginal intervals
+- [`deconvolute_redeconv()`](https://bastienchassagnol.github.io/DeCovarT/reference/deconvolute_redeconv.md)
+  : ReDeconv: deconvolution with reference moments
+- [`run_competitor_batch()`](https://bastienchassagnol.github.io/DeCovarT/reference/run_competitor_batch.md)
+  : Run MEAD, RNA-Sieve and ReDeconv on a batch of scenarios
 
 ### Metrics
 

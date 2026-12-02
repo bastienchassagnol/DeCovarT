@@ -9,7 +9,7 @@ already stored on `monte_carlo`
 \\p_j\\. Bias is referenced at 0; coverage at 0.95; SE/SD
 (`se_sd_ratio`, mean model SE / empirical SD) at 1. Interior Wald SEs
 come from
-[`vcov_ilr_delta()`](https://bastienchassagnol.github.io/DeCovarT/reference/vcov_ilr_delta.md).
+[`vcov_ilr_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/vcov_ilr_population.md).
 Pairwise algorithm contrasts (MAE differences versus a reference solver
 on the same Monte Carlo replicates) can be read from the raincloud of
 paired errors; they do not need a second bootstrap.
@@ -66,13 +66,13 @@ Association*, **22**(158), 209–212. ISSN 0162-1459.
 
 [`plot_mc_raincloud()`](https://bastienchassagnol.github.io/DeCovarT/reference/plot_mc_raincloud.md),
 [`coverage_mc_interval()`](https://bastienchassagnol.github.io/DeCovarT/reference/coverage_mc_interval.md),
-[`vcov_ilr_delta()`](https://bastienchassagnol.github.io/DeCovarT/reference/vcov_ilr_delta.md),
+[`vcov_ilr_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/vcov_ilr_population.md),
 [`theme_decovart_facets()`](https://bastienchassagnol.github.io/DeCovarT/reference/theme_decovart_facets.md)
 
 ## Examples
 
 ``` r
-set.seed(1)
+withr::local_seed(1)
 genes <- paste0("g", 1:2)
 cts <- paste0("ct", 1:2)
 mu <- matrix(c(20, 22, 22, 20), nrow = 2, dimnames = list(genes, cts))

@@ -16,7 +16,8 @@
 > vignette](https://bastienchassagnol.github.io/DeCovarT/articles/01-2-population-inference.md).
 >
 > 1.  [Sec. 1](#sec-sc-setting) states the model and its scale
->     equivariance.
+>     equivariance, and [Sec. 1.1](#sec-sc-identifiability) its
+>     identifiability, existence and consistency.
 > 2.  [Sec. 2](#sec-sc-information) gives the information matrix and the
 >     Schur complement that carries the cost of estimating the scales.
 > 3.  [Sec. 3](#sec-sc-small-dispersion) states the limit that justifies
@@ -26,8 +27,14 @@
 >     and [Sec. 4.1](#sec-sc-reml) the calibration for few genes.
 > 5.  [Sec. 5](#sec-sc-nuisance) gives the intervals for the scales,
 >     [Sec. 6](#sec-sc-tests) the likelihood-ratio tests and the
->     boundary, and [Sec. 7](#sec-sc-limits) what none of these
->     intervals covers.
+>     boundary, with several absent types and the calibration by
+>     simulation, [Sec. 7](#sec-sc-estimated-reference) the effect of an
+>     estimated, regularised reference covariance, and
+>     [Sec. 8](#sec-sc-groups) the comparison of two groups of bulk
+>     samples: an omnibus test, then one two-sided contrast per type.
+> 6.  [Sec. 9](#sec-sc-limits) says what none of these intervals covers,
+>     and [Group procedures to avoid](#sec-sc-groups-avoid) lists the
+>     group procedures not to use.
 
 > **Notation used in this vignette**
 >
@@ -131,8 +138,8 @@
 
 ## Model and scale equivariance
 
-For bulk sample i with n_i cells and capture ratio a_i, the averaged
-mixture of independent cells is
+For bulk sample i with n_i cells and capture ratio a_i, the average of
+independent cells with fixed counts is
 
 \boldsymbol{y}\mid\boldsymbol{p}
 \sim\mathcal{N}\_G\bigl(c\\\tilde{\boldsymbol{\mu}}\boldsymbol{p},\\\phi\\\boldsymbol{S}\_W(\boldsymbol{p})\bigr),
@@ -172,6 +179,65 @@ move to (k\hat c,k^{2}\hat\phi). The capture ratio and the number of
 cells enter only through c and \phi. A fixed capture ratio is therefore
 a relabelling of the scales and cannot change the composition, which is
 why a simulation study need not cross it with the other factors.
+
+### Identifiability, existence and consistency
+
+This section mirrors the [population
+properties](https://bastienchassagnol.github.io/DeCovarT/articles/01-2-population-inference.html#sec-mle-properties)
+for the law [Eq. 1](#eq-sc-model), whose parameter-to-law map is
+(\boldsymbol p,c,\phi)\mapsto\bigl(c\tilde{\boldsymbol\mu}\boldsymbol
+p,\\ \phi\boldsymbol S_W(\boldsymbol p)\bigr).
+
+**The domain is the non-negative cone.** \boldsymbol S_W(\boldsymbol p)
+is a linear combination of covariances; with a negative weight it can
+lose positive definiteness. The population covariance
+\sum_jp_j^2\boldsymbol\Sigma\_{B,j} stays valid for any signed
+\boldsymbol p\neq\boldsymbol 0, because squares are non-negative. Only
+non-negative compositions define a single-cell law, and if every
+\boldsymbol\Sigma\_{W,j} is positive definite every non-zero \boldsymbol
+p\ge\boldsymbol 0 does.
+
+**The unit sum identifies the composition.** Without \mathbf
+1^{\top}\boldsymbol p=1, the triples (t\boldsymbol p,\\c/t,\\\phi/t),
+t\>0, all give the same law (ledger V55b): a whole ray of parameters is
+one distribution. With free scales, the simplex is therefore a
+statistical identification constraint, not only the biological statement
+that fractions add to one. The scaled population analogue has the same
+ray with \phi/t^2 ([population
+appendix](https://bastienchassagnol.github.io/DeCovarT/articles/01-1-population-generative-optimisation.html#sec-pop-improve));
+the population law without scales has no such ray, because its mean
+fixes the scale of \boldsymbol p.
+
+**Injectivity on the simplex.** On the simplex, a full-rank
+\tilde{\boldsymbol\mu} makes the mean map injective once c is profiled:
+c\tilde{\boldsymbol\mu}\boldsymbol p=c'\tilde{\boldsymbol\mu}\boldsymbol
+p' gives c\boldsymbol p=c'\boldsymbol p', and the unit sum gives c=c'.
+As in the population case the condition is sufficient, not necessary:
+the covariances can separate types whose means coincide. The free scale
+\phi removes part of that help. With equal means and proportional
+within-type covariances,
+\boldsymbol\Sigma\_{W,j}=\kappa_j\boldsymbol\Sigma_0, the law depends on
+\boldsymbol p only through \sum_j\kappa_jp_j, which \phi absorbs, so no
+composition is identified (ledger V55b). The population law with the
+same covariances, which has no \phi, still separates compositions up to
+the level sets of \sum_j\kappa_jp_j^2 ([population
+identifiability](https://bastienchassagnol.github.io/DeCovarT/articles/01-2-population-inference.html#sec-identifiability)).
+
+**Existence.** If every \boldsymbol\Sigma\_{W,j} is positive definite,
+\boldsymbol S_W(\boldsymbol p) is positive definite on the closed
+simplex, and the profile log-likelihood [Eq. 2](#eq-sc-profile-recap) is
+finite and continuous there as long as Q(\boldsymbol p)\>0, which needs
+G\>J ([start and
+identifiability](https://bastienchassagnol.github.io/DeCovarT/articles/02-1-single-cell-generative-optimisation.html#sec-profile-start)).
+A maximiser then exists on the compact simplex.
+
+**Consistency.** The Kullback–Leibler argument of the [population
+theorem](https://bastienchassagnol.github.io/DeCovarT/articles/01-2-population-inference.html#thm-population)
+applies to the single-cell law with (c,\phi) added: under the
+identifiability above, the truth is the unique maximiser of the expected
+log-likelihood. The limit in which the maximiser converges to it is the
+small-dispersion limit of [Sec. 3](#sec-sc-small-dispersion), not a
+limit in the number of genes.
 
 ## Information and the Schur complement
 
@@ -237,7 +303,7 @@ independent replicates either. Divide the bulk by c: the per-cell bulk
 
 a family whose dispersion 1/n shrinks as the number of cells grows. That
 is the small-dispersion limit of Jørgensen
-([1987](#ref-j%C3%B8rgensenSmallDispersionAsymptotics1987)). Under it
+([1987b](#ref-j%C3%B8rgensenSmallDispersionAsymptotics1987)). Under it
 the maximum-likelihood estimate is asymptotically normal around the
 realised composition, with covariance the inverse of
 [Eq. 5](#eq-sc-schur), and the likelihood-ratio statistic is
@@ -247,6 +313,35 @@ through the residual degrees of freedom of the covariance scale
 ([Sec. 4.1](#sec-sc-reml)). With Gaussian cells the sum is exactly
 Gaussian at any n; with counts, [Eq. 7](#eq-sc-per-cell) is a
 central-limit approximation that needs every m_j to be large.
+
+The analogy with exponential dispersion models is exact on one point and
+only an analogy on another. Jørgensen
+([1987a](#ref-jorgensenExponentialDispersionModels1987), Eq. 2.10,
+p. 131) shows that the average of n independent draws from an
+exponential dispersion model keeps its law with dispersion divided by n,
+and that small-dispersion limits give normal estimates and \chi^2
+deviances (Eqs 4.1–4.3, p. 135). [Eq. 7](#eq-sc-per-cell) has the same
+1/n dispersion, but it is not an exponential dispersion model: its
+covariance is not \sigma^2 times the variance function of a cumulant
+generating function
+([2.3](https://bastienchassagnol.github.io/DeCovarT/articles/02-3-population-single-cell-bridge.html#sec-bridge-curved)).
+The limit applies by analogy only; the [population inference
+vignette](https://bastienchassagnol.github.io/DeCovarT/articles/01-2-population-inference.html#sec-regularity)
+lists what carries over from Jørgensen’s single-observation theorems
+([Jørgensen 1987b](#ref-j%C3%B8rgensenSmallDispersionAsymptotics1987))
+and what does not.
+
+Four limits appear across these vignettes, and a statement proved in one
+does not carry over to another.
+
+| What grows | What it justifies | Where it is used |
+|:---|:---|:---|
+| Cells of every type, m_j=np_j\to\infty | a Gaussian bulk for fixed counts; intervals for one bulk (small dispersion) | this section; `RNA-Sieve`, `ReDeconv` |
+| Independent bulk samples, N\to\infty | the usual likelihood-ratio and Wald theory; composition regressions | [population regularity](https://bastienchassagnol.github.io/DeCovarT/articles/01-2-population-inference.html#sec-regularity), [Sec. 8](#sec-sc-groups), `MEAD` Sect. 5 |
+| Reference cells or donors, C_j\to\infty | consistency of the plug-in moments; the reference term of the variance vanishes | [Sec. 7](#sec-sc-estimated-reference) |
+| Genes, G\to\infty | only under sparse dependence between genes: `MEAD`, `DECALS`; not for dense correlation | [CLT flavours](https://bastienchassagnol.github.io/DeCovarT/articles/03-1-feature-selection.html#sec-fs-clt-flavours) |
+
+Table 1: Four asymptotic regimes and what each justifies.
 
 ## Intervals for the composition
 
@@ -264,7 +359,7 @@ optimises, before any conversion between cell and transcript fractions.
 | `"bootstrap"` | parametric percentile | yes | automatic |
 | `"reference"` | percentile over resampled references | yes | automatic |
 
-Table 1: Composition intervals of the single-cell mixture.
+Table 2: Composition intervals of the single-cell mixture.
 
 **Delta method.** The `"wald"` interval uses the diagonal of
 [Eq. 6](#eq-sc-vcov). It is symmetric and can leave \[0,1\] for a rare
@@ -317,10 +412,10 @@ refits the profile model, and returns percentile intervals for the
 composition and for both scales ([Efron
 1979](#ref-efronBootstrapMethodsAnother1979)). The reference moments
 stay fixed. When the true composition lies on a face of the simplex, the
-bootstrap distribution of the estimate is not consistent
-([**andrewsInconsistencyBootstrapWhen2000?**](#ref-andrewsInconsistencyBootstrapWhen2000));
-a type that may be absent is tested with [Sec. 6](#sec-sc-tests) rather
-than read from a percentile interval.
+bootstrap distribution of the estimate is not consistent ([Andrews
+2000](#ref-andrewsInconsistencyBootstrapWhen2000)); a type that may be
+absent is tested with [Sec. 6](#sec-sc-tests) rather than read from a
+percentile interval.
 
 **Reference bootstrap.** The `"reference"` interval
 ([`reference_bootstrap_single_cell()`](https://bastienchassagnol.github.io/DeCovarT/reference/reference_bootstrap_single_cell.md))
@@ -411,12 +506,12 @@ counts the null proportions on the boundary and switches to the
 chi-bar-square calibration automatically. The chi-bar-square law is a
 limit. With one bulk and few genes, it can be checked by simulating
 bulks under the restricted fit, recomputing the statistic on each, and
-reporting the Monte Carlo p-value (1+\\\\T_b\ge T\\)/(B+1)
-([**northNoteCalculationEmpirical2002?**](#ref-northNoteCalculationEmpirical2002)).
-That simulation is under the null, not a resampling of the estimate,
-which is not consistent at the boundary
-([**andrewsInconsistencyBootstrapWhen2000?**](#ref-andrewsInconsistencyBootstrapWhen2000)).
-The restricted fit on a face,
+reporting the Monte Carlo p-value (1+\\\\T_b\ge T\\)/(B+1) ([North et
+al. 2002](#ref-northNoteCalculationEmpirical2002)). That simulation is
+under the null, not a resampling of the estimate, which is not
+consistent at the boundary ([Andrews
+2000](#ref-andrewsInconsistencyBootstrapWhen2000)). The restricted fit
+on a face,
 [`restricted_mle_single_cell()`](https://bastienchassagnol.github.io/DeCovarT/reference/restricted_mle_single_cell.md),
 uses the same trust-region Newton driver on the remaining coordinates,
 with the scales concentrated out. The theory and the chi-bar-square
@@ -430,9 +525,537 @@ covariances and the Wald and ILR intervals are undefined (`NA`); the
 profile interval and the boundary test are the procedures that remain
 valid.
 
-TODO (reply to Elias, 2026-11-20): an omnibus likelihood-ratio test of a
-composition change between groups of bulk samples, followed by per-type
-post hoc tests.
+### Several absent types
+
+A null with k\ge2 absent types, p_j=0 for j\in\mathcal A, puts the truth
+on a face of codimension k. The local parameter space is then a cone,
+the nonnegative orthant of the k free directions, and the limit of the
+likelihood-ratio statistic is a chi-bar-square mixture
+\sum\_{u=0}^{k}w_u\chi^2_u ([Self and Liang
+1987](#ref-selfAsymptoticPropertiesMaximum1987)). The weights are the
+probabilities that the projection of a Gaussian vector onto the cone has
+u positive components, the Gaussian having the inverse of the active
+block of the (efficient) information as covariance. They equal the
+binomial weights \binom ku2^{-k} of [the population
+vignette](https://bastienchassagnol.github.io/DeCovarT/articles/01-2-population-inference.html#sec-boundary)
+only when that block is diagonal, that is when the absent types carry
+independent signal. Two absent types with correlated mean profiles, the
+usual case for sibling cell types, do not. The weights can be computed
+by Monte Carlo, drawing the Gaussian, projecting it on the cone by a
+nonnegative least-squares fit in the information metric and counting the
+positive components, and passed to
+[`chi_bar_square_pvalue()`](https://bastienchassagnol.github.io/DeCovarT/reference/chi_bar_square_pvalue.md)
+as `weights`. With estimated scales the active block is the Schur
+complement of [Eq. 5](#eq-sc-schur) restricted to \mathcal A.
+
+### Calibration by simulation under the null
+
+The chi-bar-square law is a limit in the number of cells of every
+present type ([Sec. 3](#sec-sc-small-dispersion)), with weights that
+depend on the information at the unknown truth. With one bulk and few
+genes, the primary calibration is a parametric bootstrap under the null
+boundary:
+
+1.  fit the restricted model, with p_j=0 for j\in\mathcal A;
+2.  draw B bulks from that fit, with the reference moments fixed;
+3.  refit both the full and the restricted model on each draw and record
+    the statistic T_b;
+4.  report (1+\\\\T_b\ge T\\)/(B+1) ([North et al.
+    2002](#ref-northNoteCalculationEmpirical2002)).
+
+When the scales are known and the null fixes every free coordinate (for
+instance J=2 and p_2=0), the null law has no nuisance parameter and the
+test is exact up to its Monte Carlo error. Otherwise the restricted fit
+supplies the nuisance values, and the test is asymptotically valid
+because it simulates under a law that satisfies the null; resampling the
+unrestricted estimate instead is not consistent at the boundary
+([Andrews 2000](#ref-andrewsInconsistencyBootstrapWhen2000)). The full
+fit inside each replicate must start in the interior of the simplex: a
+solver started on the null face can stop there, return T_b=0 and make
+the test conservative. In the bivariate single-cell benchmark, a start
+at the vertex chosen by non-negative least squares produced exactly that
+on 5% of the null bulks
+([R3](https://bastienchassagnol.github.io/DeCovarT/articles/R3-bivariate-single-cell.html#sec-scb-boundary-results)).
+
+## An estimated, regularised reference covariance
+
+Every interval above treats the reference moments as known. In practice
+\boldsymbol\Sigma\_{W,j} is estimated from the C_j reference cells of
+type j, and with C_j close to or below G the sample covariance is
+singular; the plug-in is a regularised estimate
+([3.2](https://bastienchassagnol.github.io/DeCovarT/articles/03-2-covariance-network-estimation.html#sec-cov-estimators)).
+Three consequences follow.
+
+**The fitted law is the wrong one, by a known amount.** With
+\hat{\boldsymbol\Sigma}\_{W,j}=(1-\lambda)\boldsymbol
+V_j+\lambda\boldsymbol T_j, shrinkage towards a target \boldsymbol T_j
+(the diagonal of \boldsymbol V_j, or \bar v\mathbf I), the plug-in
+mixture \hat{\boldsymbol S}\_W(\boldsymbol
+p)=\sum_jp_j\hat{\boldsymbol\Sigma}\_{W,j} is biased towards the target.
+The maximum-likelihood estimate under a wrong covariance converges to
+the composition that minimises the Kullback–Leibler divergence to the
+true law, not to the truth, and the observed information no longer
+equals the variance of the score: a sandwich, or a bootstrap, is needed
+for honest intervals.
+
+**Shrinkage attenuates the covariance information.** With a diagonal
+target and one \lambda for every type, the off-diagonal entries of the
+differences
+\hat{\boldsymbol\Sigma}\_{W,j}-\hat{\boldsymbol\Sigma}\_{W,k} are
+(1-\lambda) times those of \boldsymbol V_j-\boldsymbol V_k, while the
+diagonal entries are unchanged (ledger V52e). The derivative
+\partial\boldsymbol S_W/\partial\boldsymbol p along a contrast is built
+from those differences, so the off-diagonal (correlation) part of the
+covariance information is attenuated, and the fit leans more on the
+means and the gene variances. A diagonal target also rotates the
+eigenvectors of \boldsymbol V_j, because the two matrices need not
+commute; an isotropic target \bar v\mathbf I keeps them.
+
+**The plug-in interval misses the reference error.** The variance of
+\hat{\boldsymbol p} has a second term, from the sampling error of the
+reference moments, that no interval of [Sec. 4](#sec-sc-intervals)
+contains. With \boldsymbol\vartheta the reference moments and \mathbf
+C=\mathbb
+E\[-\partial^2\ell/\partial\boldsymbol\rho\\\partial\boldsymbol\vartheta^{\top}\],
+the first-order two-step variance is \mathbf I^{-1}+\mathbf
+I^{-1}\mathbf C\operatorname{Var}(\hat{\boldsymbol\vartheta})\mathbf
+C^{\top}\mathbf I^{-1}. TODO-cite: Murphy & Topel 1985, J. Bus. Econ.
+Stat. 3(4):370–379, doi:10.1080/07350015.1985.10509471, for two-step
+estimators; not in inst/REFERENCES.bib. The second term shrinks as
+1/C_j, so it matters for rare types and for C_j of the order of G. The
+reference bootstrap
+([`reference_bootstrap_single_cell()`](https://bastienchassagnol.github.io/DeCovarT/reference/reference_bootstrap_single_cell.md),
+[Sec. 4](#sec-sc-intervals)) estimates it by re-estimating
+\boldsymbol\vartheta, shrinkage level included, on resampled reference
+cells. The penalty \lambda is chosen on the reference cells alone, by
+held-out Gaussian log-score; choosing it on the bulks under study, or on
+their true compositions in a simulation, would leak the answer into the
+plug-in.
+
+The reference-estimation experiment ([§2.4, reference
+estimation](https://bastienchassagnol.github.io/DeCovarT/articles/R4-reference-estimation.md))
+measures these effects on known covariances: the error of each estimator
+against C_j and G, and what it costs the composition.
+
+### Parametric bootstrap at fixed parameters
+
+A parametric bootstrap that redraws bulks from the fitted law, with the
+reference moments fixed, measures the **sampling** uncertainty of
+\hat{\boldsymbol p} for that composition and that reference. It does not
+measure **design heterogeneity**: the spread of performance across
+covariance structures or across references, which is a property of a
+simulation design, not of one bulk. A simulation keeps the two apart. It
+draws many bulks at exactly the same \boldsymbol p and the same
+covariances (conditional bias, root mean square error and coverage), and
+only then averages the conditional summaries across covariance
+realisations. Methods that model several bulks jointly, such as MEAD or
+RNA-Sieve, estimate a cross-sample variance from the cohort; with bulks
+drawn at one fixed composition, that cohort variance is the sampling
+variance, and their intervals are scored against it.
+
+## Comparing two groups of bulk samples
+
+The intervals above describe one bulk sample. A treatment effect is a
+statement about several gastruloids. This section builds an omnibus test
+of a composition change between two groups of bulk samples, then one
+two-sided test and one marginal interval per cell type, from the fits of
+[`deconvolute_single_cell()`](https://bastienchassagnol.github.io/DeCovarT/reference/deconvolute_single_cell.md).
+There is no multiplicity adjustment: each per-type interval answers its
+own question. The application, early-Wnt against standard-Wnt mouse
+gastruloids at three time points, is in the [reproducibility
+book](https://bastienchassagnol.github.io/DeCovarT_reproducibility/05-early-wnt-inference.html).
+
+### Design and target
+
+Each time point is analysed on its own: the reference, the gene panel
+and the shrinkage level change with time, so time is not a covariate.
+The general composition regression with sample covariates, of which this
+design is the two-arm case, and its extension to repeated samples of one
+individual are in the [extensions
+roadmap](https://bastienchassagnol.github.io/DeCovarT/articles/05-3-extensions-roadmap.html#sec-covariates).
+At one time, bulk sample i=1,\ldots,N carries the indicator
+
+D_i=\mathbb{I}(\text{bulk } i \text{ is treated})
+=\begin{cases}1&\text{treated arm (early Wnt)},\\0&\text{reference arm
+(standard Wnt)},\end{cases} \qquad N_d=\\\\i:D_i=d\\, \tag{9}
+
+so that an intercept is the reference-arm mean and a slope is the
+treated-minus-reference difference. The independent unit is the bulk
+sample, one gastruloid (or one pool), not a gene and not a cell. The G
+genes sharpen each \hat{\boldsymbol{p}}\_{\cdot i}
+([Sec. 3](#sec-sc-small-dispersion)) but add no replicate: with
+N_0=N_1=3 the between-sample degrees of freedom are those of six
+observations.
+
+Each composition is a draw from an arm-specific law,
+\boldsymbol{p}\_{\cdot i}\mid D_i=d\sim\mathcal{P}\_d, and the target is
+the difference of arm means. Inference is conditional on the reference:
+\tilde{\boldsymbol{\mu}}, \boldsymbol{\Sigma}\_{W,j} and the shrinkage
+level \lambda are plug-in quantities, as everywhere in this vignette
+except the reference bootstrap.
+
+### Two estimands
+
+Write \boldsymbol{\pi}\_d=E(\boldsymbol{p}\_{\cdot i}\mid D_i=d) for the
+arithmetic mean composition of arm d. The two candidate estimands are
+
+\boldsymbol{\vartheta}=\boldsymbol{\pi}\_1-\boldsymbol{\pi}\_0, \qquad
+\boldsymbol{\beta}\_1=E(\boldsymbol{\rho}\_i\mid
+D_i=1)-E(\boldsymbol{\rho}\_i\mid D_i=0), \tag{10}
+
+with \boldsymbol{\rho}\_i=\mathbf{V}^{\top}\log\boldsymbol{p}\_{\cdot i}
+the ILR coordinates. \mathbf{1}^{\top}\boldsymbol{\vartheta}=0, so
+\boldsymbol{\vartheta} has J-1 free components, as many as
+\boldsymbol{\beta}\_1.
+
+|  | \boldsymbol{\vartheta}, mean proportions | \boldsymbol{\beta}\_1, mean ILR coordinates | \operatorname{alr}\boldsymbol\pi_1-\operatorname{alr}\boldsymbol\pi_0, log-ratio of mean proportions |
+|:---|:---|:---|:---|
+| Unit | percentage points of cells | log-ratios between balances of types | log-ratios of arm-mean shares |
+| Per-type reading | absolute: type j gains \vartheta_j | relative to the other types | relative to the reference type |
+| Geometry | closed: one gain is another’s loss | Euclidean (Aitchison) | Euclidean in alr coordinates |
+| A type at zero | allowed | undefined | allowed in a sample, not in an arm mean |
+| Heteroscedastic arms | unaffected | null differs from \boldsymbol{\vartheta}=\mathbf{0} | null equals \boldsymbol{\vartheta}=\mathbf{0} |
+
+Table 3: The estimands of a composition change. The third column is
+`MEAD`’s coefficient under a softmax link
+([Sec. 8.5](#sec-sc-groups-mead)).
+
+Under the logistic-normal law \boldsymbol{\rho}\_i\mid
+D_i=d\sim\mathcal{N}\_{J-1}(\boldsymbol{\beta}\_0+\boldsymbol{\beta}\_1d,\boldsymbol{\Xi}\_d)
+([Aitchison and Shen 1980,
+261–72](#ref-aitchisonLogisticnormalDistributionsProperties1980)),
+
+\boldsymbol{\pi}\_d=\int\boldsymbol{\psi}(\boldsymbol{z})\\
+\varphi\_{J-1}(\boldsymbol{z};\boldsymbol{\beta}\_0+\boldsymbol{\beta}\_1d,\boldsymbol{\Xi}\_d)\\d\boldsymbol{z}
+\neq\boldsymbol{\psi}(\boldsymbol{\beta}\_0+\boldsymbol{\beta}\_1d)
+\tag{11}
+
+as soon as \boldsymbol{\Xi}\_d\neq\mathbf{0}, because \boldsymbol{\psi}
+is not linear (Jensen’s inequality). An interval for
+\boldsymbol{\beta}\_1 mapped through \boldsymbol{\psi} is therefore not
+an interval for \boldsymbol{\vartheta}, even with the same data and the
+same model.
+
+The two global nulls coincide when the arms share one covariance.
+\Phi(\boldsymbol{b})=E\log\sum_je^{(\mathbf{V}(\boldsymbol{b}+\boldsymbol{\varepsilon}))\_j},
+\boldsymbol{\varepsilon}\sim\mathcal{N}(\mathbf{0},\boldsymbol{\Xi}),
+has gradient \mathbf{V}^{\top}\boldsymbol{\pi}(\boldsymbol{b}) and
+Hessian E\\\mathbf{V}^{\top}\mathbf{S}(\boldsymbol{p})\mathbf{V}\\,
+positive definite because
+\mathbf{S}(\boldsymbol{p})=\operatorname{diag}(\boldsymbol{p})-\boldsymbol{p}\boldsymbol{p}^{\top}
+has kernel \operatorname{span}(\mathbf{1}) and
+\mathbf{V}^{\top}\mathbf{1}=\mathbf{0}. A strictly convex function has
+an injective gradient, so with \boldsymbol{\Xi}\_0=\boldsymbol{\Xi}\_1,
+\boldsymbol{\vartheta}=\mathbf{0} if and only if
+\boldsymbol{\beta}\_1=\mathbf{0}. With
+\boldsymbol{\Xi}\_0\neq\boldsymbol{\Xi}\_1 the two nulls differ: two
+arms can share their mean log-ratios and still differ in mean
+proportions. The same convexity makes
+\boldsymbol{b}\mapsto\boldsymbol{\pi}(\boldsymbol{b}) invertible by
+Newton’s method, which is how the proportion null is imposed when the
+covariances differ.
+
+A per-type ILR contrast does not escape the relative reading. Rotating
+\mathbf{V} so that its first column is
+\boldsymbol{u}\_j\propto\mathbf{V}^{\top}(\boldsymbol{e}\_j-\mathbf{1}/J)
+gives the pivot coordinate of type j ([Fišerová and Hron 2011,
+455–68](#ref-fiserovaInterpretationOrthonormalCoordinates2011)), and
+
+\boldsymbol{u}\_j^{\top}\boldsymbol{\rho}=\sqrt{\tfrac{J}{J-1}}\\
+\operatorname{clr}\_j(\boldsymbol{p}) =\sqrt{\tfrac{J}{J-1}}\Bigl\\\log
+p_j-\tfrac1J\textstyle\sum\_\ell\log p\_\ell\Bigr\\. \tag{12}
+
+A pivot contrast is a rescaled centred log-ratio contrast: it can be
+positive while p_j falls, if the other types fall faster. The benefit of
+the ILR chart is a full-rank omnibus in J-1 coordinates, not an absolute
+per-type effect; only \vartheta_j has that reading.
+
+An additive log-ratio \log(p_j/p_r) against a reference type r reads as
+an odds ratio and would be the natural per-type scale if one type kept
+its share across arms. On the gastruloid estimates no type does (the
+[book](https://bastienchassagnol.github.io/DeCovarT_reproducibility/05-early-wnt-inference.html#sec-ewnt-design)
+gives the numbers), so it stays a remark.
+
+### Strategies for the omnibus test
+
+The two-level model separates the two sources of variation:
+
+\boldsymbol{\rho}\_i\mid
+D_i\sim\mathcal{N}\_{J-1}\bigl(\boldsymbol{\beta}\_0+\boldsymbol{\beta}\_1D_i,\\\boldsymbol{\Xi}\_{D_i}\bigr),
+\qquad
+\hat{\boldsymbol{\rho}}\_i\mid\boldsymbol{\rho}\_i\approx\mathcal{N}\_{J-1}\bigl(\boldsymbol{\rho}\_i,\\\boldsymbol{U}\_i\bigr),
+\qquad
+\boldsymbol{U}\_i=\widehat{\operatorname{Var}}(\hat{\boldsymbol{\rho}}\_i),
+\tag{13}
+
+where \boldsymbol{\Xi}\_d is the between-gastruloid covariance of arm d
+and \boldsymbol{U}\_i is `vcov_rho` of [Eq. 6](#eq-sc-vcov). Three
+strategies differ in what they do with \boldsymbol{U}\_i.
+
+1.  **Plug-in.** \boldsymbol{U}\_i=\mathbf{0}:
+    \hat{\boldsymbol{\rho}}\_i is treated as observed. The
+    between-sample spread absorbs the deconvolution error, with no way
+    to tell the two apart.
+2.  **Propagated.** \boldsymbol{U}\_i enters once. It is the inverse of
+    a Schur complement ([Eq. 5](#eq-sc-schur)), so the estimation of c_i
+    and \phi_i is already in it; adding a variance for c_i, \phi_i, or
+    for a_i=\phi_i/c_i and n_i=c_i^2/\phi_i, counts it twice.
+3.  **Ignored.** The proportions \hat{\boldsymbol{p}}\_{\cdot i} are
+    compared directly, for example with a Welch test per type
+    ([Sec. 8.4](#sec-sc-groups-glh)). Their spread mixes both sources.
+
+**Marginalising \boldsymbol{\rho}\_i.** With the Gaussian measurement
+layer of [Eq. 13](#eq-sc-groups-model),
+
+\hat{\boldsymbol{\rho}}\_i\sim\mathcal{N}\_{J-1}\bigl(\boldsymbol{\beta}\_0+\boldsymbol{\beta}\_1D_i,\\\boldsymbol{\Xi}\_{D_i}+\boldsymbol{U}\_i\bigr).
+\tag{14}
+
+This closed form assumes a quadratic profile log-likelihood around
+\hat{\boldsymbol{\rho}}\_i, the regime of
+[Sec. 3](#sec-sc-small-dispersion). The exact alternative integrates the
+profile likelihood of each bulk itself,
+
+L_i(\boldsymbol{\beta},\boldsymbol{\Xi})=\int
+\exp\bigl\\\ell^{\ast}\_i(\boldsymbol{\rho})-\ell^{\ast}\_i(\hat{\boldsymbol{\rho}}\_i)\bigr\\\\
+\varphi\_{J-1}(\boldsymbol{\rho};\boldsymbol{\beta}\_0+\boldsymbol{\beta}\_1D_i,\boldsymbol{\Xi}\_{D_i})\\d\boldsymbol{\rho},
+\tag{15}
+
+an integrated profile likelihood: \ell^{\ast}\_i is not a density in
+\boldsymbol{\rho}, so [Eq. 15](#eq-sc-groups-integrated) is a
+pseudo-likelihood. It needs numerical integration in J-1 dimensions:
+Laplace’s method at the mode of the integrand ([Tierney and Kadane 1986,
+82–86](#ref-tierneyAccurateApproximationsPosterior1986)), adaptive
+Gauss–Hermite quadrature ([Pinheiro and Bates 1995,
+12–35](#ref-pinheiroApproximationsLogLikelihoodFunction1995)), or
+quasi-Monte Carlo importance sampling. Fixing the nodes
+\boldsymbol{\rho}\_{ik} once per bulk turns
+[Eq. 15](#eq-sc-groups-integrated) into a weighted sum,
+\sum_k\omega\_{ik}\varphi(\boldsymbol{\rho}\_{ik};\cdot), so
+\ell^{\ast}\_i is evaluated once per node and never inside the
+second-stage optimiser. The arm means [Eq. 11](#eq-sc-groups-mean) are
+also fixed-node sums. On a face of the simplex the profile likelihood is
+flat along the face direction: \hat{\boldsymbol{\rho}}\_i is at infinity
+and \boldsymbol{U}\_i does not exist, so
+[Eq. 14](#eq-sc-groups-gaussian) is undefined, while
+[Eq. 15](#eq-sc-groups-integrated) stays finite because \varphi decays.
+Such a bulk needs a broad proposal for its nodes rather than one built
+from \boldsymbol{U}\_i. The logistic-normal law itself puts no mass on a
+face: a type that is truly absent in an arm needs a zero-augmented
+model.
+
+**A part at zero in one arm.** The Gaussian routes stay available on the
+sub-composition of the K parts present in every bulk. Log-ratios among
+kept parts do not depend on the parts left out, which is
+subcompositional coherence ([Aitchison 1982,
+139–60](#ref-aitchisonStatisticalAnalysisCompositional1982)). An
+interior bulk gives
+\hat{\boldsymbol{\rho}}^{K}\_i=\mathbf{V}\_K^{\top}\log\hat{\boldsymbol{p}}\_{K,i}
+and, by the delta method,
+\boldsymbol{U}^{K}\_i=\mathbf{A}\boldsymbol{U}\_i\mathbf{A}^{\top} with
+\mathbf{A}=\mathbf{V}\_K^{\top}\mathbf{E}\_K(\mathbf{I}-\mathbf{1}\hat{\boldsymbol{p}}\_{\cdot
+i}^{\top})\mathbf{V}, \mathbf{E}\_K the rows of the kept parts. A bulk
+on the face of the dropped parts is the maximum-likelihood fit of the
+reduced model without them, so its \boldsymbol{U}^{K}\_i is the observed
+covariance of that reduced fit. The dropped part is tested on its own,
+by the boundary likelihood-ratio test of [Sec. 6](#sec-sc-tests). When
+fewer than two parts remain in an arm (a vertex: one type alone), no
+log-ratio contrast exists, and an interval for that type would need a
+zero model or a prior; none is given. The expected information
+([`expected_vcov_single_cell()`](https://bastienchassagnol.github.io/DeCovarT/reference/expected_vcov_single_cell.md))
+is a check of the observed \boldsymbol{U}\_i at interior points; it is
+singular on a face for the same reason.
+
+**The between-sample covariance.** Within one arm of three samples the
+centred empirical covariance has rank at most N_d-1=2; pooled over two
+arms, at most N-2=4. An unrestricted \boldsymbol{\Xi}\_d is not
+estimable for J-1\>2. Three structures are used, from one to J-1
+parameters: \tau^2\mathbf{I}, \tau_d^2\mathbf{I} (one per arm), and a
+common diagonal. With \tau^2\mathbf{I} the two nulls of
+[Sec. 8.2](#sec-sc-groups-estimands) coincide; with \tau_d^2\mathbf{I}
+they do not.
+
+**Reference laws.** The likelihood-ratio statistic
+T\_{\mathrm{LR}}=2\\\ell(\hat{\boldsymbol{\theta}})-\ell(\hat{\boldsymbol{\theta}}\_0)\\
+is referred to \chi^2\_{J-1} by Wilks’ theorem ([Wilks 1938,
+60–62](#ref-wilksLargeSampleDistributionLikelihood1938)), a limit in the
+number of samples, not of genes. Classical MANOVA on
+\hat{\boldsymbol{\rho}}\_i (plug-in, homoscedastic Gaussian errors)
+offers four statistics built from the eigenvalues of
+\mathbf{E}^{-1}\mathbf{H}, with \mathbf{H} and \mathbf{E} the hypothesis
+and error cross-product matrices:
+
+| Statistic | Measures | Usual strength |
+|:---|:---|:---|
+| Pillai’s trace | between-group share of the total variation | most robust to unequal covariances |
+| Wilks’ \Lambda | share of variation not explained by groups | classical benchmark when assumptions hold |
+| Hotelling–Lawley trace | sum of between/within ratios | power when the effect lies on one direction |
+| Roy’s largest root | the largest ratio only | most powerful on one direction, liberal otherwise |
+
+Table 4: The four MANOVA statistics.
+
+With two groups \mathbf{H} has rank one, so the four statistics are
+monotone functions of Hotelling’s
+T^2=\frac{N_0N_1}{N}\bar{\boldsymbol{\delta}}^{\top}\mathbf{S}\_{\mathrm{pooled}}^{-1}\bar{\boldsymbol{\delta}}
+([Hotelling 1931,
+360–78](#ref-hotellingGeneralizationStudentsRatio1931)) and give one
+exact F\_{J-1,\\N-J} p-value. Pillai’s robustness buys nothing in a
+two-arm design, Box’s test of equal covariances cannot be computed with
+rank-two arm covariances, and with J-1=4 and N=6 the reference law is
+F\_{4,1}. Heteroscedastic alternatives calibrate the statistic by
+resampling: the bootstrap MANOVA of Konietschke et al. ([2015,
+291–301](#ref-konietschkeParametricNonparametricBootstrap2015)), or a
+parametric bootstrap under the fitted null with Monte Carlo p-value
+(1+\\\\T_b\ge T\\)/(B+1) ([North et al. 2002,
+439](#ref-northNoteCalculationEmpirical2002)). The parametric bootstrap
+is either conditional (summary level: draw
+\hat{\boldsymbol{\rho}}\_i^{(b)} from [Eq. 14](#eq-sc-groups-gaussian)
+with \boldsymbol{U}\_i fixed) or full (draw bulks from the fitted
+single-cell model, refit each one). Neither is consistent when the true
+composition sits on a face ([Andrews 2000,
+399–405](#ref-andrewsInconsistencyBootstrapWhen2000)).
+
+### General linear hypothesis and per-type contrasts
+
+Stack
+\boldsymbol{\theta}=(\boldsymbol{\beta}\_0^{\top},\boldsymbol{\beta}\_1^{\top})^{\top}\in\mathbb{R}^{2(J-1)}.
+The ILR global null is linear,
+
+H_0:\mathbf{L}\boldsymbol{\theta}=\mathbf{0},\qquad
+\mathbf{L}=\begin{pmatrix}\mathbf{0}\_{(J-1)\times(J-1)}&\mathbf{I}\_{J-1}\end{pmatrix},
+\qquad\operatorname{rank}\mathbf{L}=J-1, \tag{16}
+
+with Wald statistic
+T\_{\mathrm{W}}=(\mathbf{L}\hat{\boldsymbol{\theta}})^{\top}\\\mathbf{L}\widehat{\operatorname{Var}}(\hat{\boldsymbol{\theta}})\mathbf{L}^{\top}\\^{-1}\mathbf{L}\hat{\boldsymbol{\theta}}
+and the likelihood-ratio statistic of
+[Sec. 8.3](#sec-sc-groups-strategies). Writing all J equalities
+\pi\_{1j}=\pi\_{0j} adds one redundant row: the proportion null has J-1
+independent constraints,
+H_0:\mathbf{V}^{\top}(\boldsymbol{\pi}\_1-\boldsymbol{\pi}\_0)=\mathbf{0},
+nonlinear in
+(\boldsymbol{\beta}\_0,\boldsymbol{\beta}\_1,\boldsymbol{\Xi}\_0,\boldsymbol{\Xi}\_1).
+
+For type j, H\_{0j}:\vartheta_j=0 against \vartheta_j\neq0, with three
+routes to a 95 % marginal interval and a two-sided p-value.
+
+1.  **Delta method.** h_j(\boldsymbol{\theta})=\pi\_{1j}-\pi\_{0j} and
+    \widehat{\operatorname{Var}}(\hat\vartheta_j)=\nabla
+    h_j^{\top}\widehat{\operatorname{Var}}(\hat{\boldsymbol{\theta}})\nabla
+    h_j. Cheap, symmetric, and calibrated by a normal limit that six
+    samples do not reach; a diagnostic.
+
+2.  **Profile inversion.** Fix \vartheta_j=v, refit the other parameters
+    (the constraint is solved along the pivot direction
+    \boldsymbol{u}\_j, along which p_j increases strictly), and keep the
+    v whose deviance stays below \chi^2\_{1;0.95}
+    ([Sec. 4](#sec-sc-intervals)). The interval respects
+    \vartheta_j\in(-1,1); its calibration can be checked by a bootstrap.
+
+3.  **Welch test on the proportions.** \hat\vartheta_j=\bar p\_{1j}-\bar
+    p\_{0j}, \widehat{\operatorname{se}}^2=s\_{1j}^2/N_1+s\_{0j}^2/N_0
+    and
+
+    \nu_j=\frac{\bigl(s\_{1j}^2/N_1+s\_{0j}^2/N_0\bigr)^2}
+    {\frac{(s\_{1j}^2/N_1)^2}{N_1-1}+\frac{(s\_{0j}^2/N_0)^2}{N_0-1}}
+    \tag{17}
+
+    degrees of freedom ([Welch 1947,
+    28–35](#ref-welchGeneralizationStudentsProblem1947); [Satterthwaite
+    1946,
+    110–14](#ref-satterthwaiteApproximateDistributionEstimates1946)). It
+    assumes Gaussian proportions with unequal variances. The empirical
+    variance s\_{dj}^2 already holds both biological and deconvolution
+    variation, so no Fisher variance is added to it. Splitting the two,
+    \hat\tau\_{dj}^2=\max\\0,s\_{dj}^2-N_d^{-1}\sum\_{i:D_i=d}\widehat{\operatorname{Var}}(\hat
+    p\_{ji})\\ and
+    \widehat{\operatorname{Var}}(\hat\vartheta_j)=\sum_d\\\hat\tau\_{dj}^2/N_d+N_d^{-2}\sum\_{i:D_i=d}\widehat{\operatorname{Var}}(\hat
+    p\_{ji})\\, subtracts two noisy numbers when N_d=3; the two-level
+    model does the same split by likelihood.
+
+A Monte Carlo alternative to routes 1 and 2 is the percentile interval
+of a parametric bootstrap from the full fit, with the p-value that
+inverts it,
+\min\\1,2\min(\\\\\vartheta_j^{(b)}\le0\\+1,\\\\\vartheta_j^{(b)}\ge0\\+1)/(B+1)\\,
+so that interval and p-value agree.
+
+The \boldsymbol{U}\_i used throughout are observed information. The
+expected counterpart follows from the Gaussian information formula
+applied to [Eq. 1](#eq-sc-model): the block missing from
+[Eq. 4](#eq-sc-information) is
+
+I\_{p_jp_k}=\frac{c^2}{\phi}\tilde{\boldsymbol{\mu}}\_{\cdot
+j}^{\top}\boldsymbol{W}\tilde{\boldsymbol{\mu}}\_{\cdot k}
++\frac12\operatorname{tr}\bigl(\boldsymbol{W}\boldsymbol{\Sigma}\_{W,j}\boldsymbol{W}\boldsymbol{\Sigma}\_{W,k}\bigr),
+\tag{18}
+
+and
+I\_{\boldsymbol{\rho}\boldsymbol{\rho}}=\mathbf{J}\_{\boldsymbol{\psi}}^{\top}I\_{\boldsymbol{p}\boldsymbol{p}}\mathbf{J}\_{\boldsymbol{\psi}},
+I\_{\boldsymbol{\rho}\boldsymbol{\eta}}=\mathbf{J}\_{\boldsymbol{\psi}}^{\top}I\_{\boldsymbol{p}\boldsymbol{\eta}}
+before the Schur complement [Eq. 5](#eq-sc-schur).
+
+### Relation to MEAD’s composition regression
+
+`MEAD` regresses the composition on sample covariates, \mathbb
+E\boldsymbol p\_{\cdot i}=h(\boldsymbol b_0+\mathbf
+A_0^{\top}\boldsymbol f_i), with h “the identity or softmax”, and fits
+it by the estimating equation \tfrac1N\sum_i\\\hat{\boldsymbol
+p}\_{1:(J-1),i}-h(\boldsymbol b+\mathbf A^{\top}\boldsymbol
+f_i)\_{1:(J-1)}\\\tilde{\boldsymbol f}\_i^{\top}=\mathbf 0,
+\tilde{\boldsymbol f}\_i=(1,\boldsymbol f_i^{\top})^{\top}, with a
+sandwich variance ([Xie et al.
+2026](#ref-xieStatisticalInferenceCell2026), Eqs 8–10, pp. 14–16). Its
+compositions are random (“the GLM framework assumes that they are
+random”, Remark 4, p. 15), independent across individuals (Assumption
+7), with no law stated; the simulations draw them from a Dirichlet law
+(p. 21). With the arm indicator as the only covariate, \boldsymbol
+f_i=D_i, the model reduces to our design.
+
+- **Identity link.** \mathbf A_0=\boldsymbol\vartheta, our proportion
+  estimand. The estimating equation gives \hat{\mathbf
+  A}=\bar{\boldsymbol p}\_1-\bar{\boldsymbol p}\_0 (MEAD centres
+  \boldsymbol f_i, which changes \boldsymbol b only), and the sandwich
+  with the empirical plug-in of \operatorname{Cov}(\boldsymbol p\_{\cdot
+  i}) is \hat\sigma\_{1j}^2/N_1+\hat\sigma\_{0j}^2/N_0 with divisor N_d:
+  the Welch route 3 of [Sec. 8.4](#sec-sc-groups-glh) with variances
+  shrunk by (N_d-1)/N_d, two thirds when N_d=3 (ledger V55e).
+- **Softmax link.** With the last logit fixed at zero (the paper does
+  not state its parametrisation), \mathbf A_0 is the additive log-ratio
+  difference of the arm-mean compositions,
+  \operatorname{alr}\boldsymbol\pi_1-\operatorname{alr}\boldsymbol\pi_0
+  (ledger V55e). It targets a log-ratio of means, not the mean log-ratio
+  \boldsymbol\beta_1, so its null is \boldsymbol\vartheta=\mathbf 0
+  whatever the arm covariances ([Table 3](#tbl-sc-groups-estimands)).
+- **Tests.** `MEAD` tests the global null H_0:\mathbf A_0=\mathbf 0
+  (p. 17), and its group comparisons use “a naive two-sample t-test”
+  (p. 24); it gives no contrast matrix. Its validity needs N=o(G)
+  (Theorem 4, pp. 16–17), easily met with N=6 bulks; its reported
+  coverage of group differences falls from 0.93 with 86 samples to 0.81
+  with 1000 (Table 5, p. 27).
+
+The two-level logistic-normal model of
+[Sec. 8.3](#sec-sc-groups-strategies) adds four things to that
+regression. (a) The general linear hypothesis
+[Eq. 16](#eq-sc-groups-glh) gives both the omnibus test and one contrast
+and interval per type. (b) The measurement layer \boldsymbol U_i
+separates the deconvolution error from the spread between gastruloids,
+\boldsymbol\Xi_d; `MEAD` plugs \hat{\boldsymbol p}\_{\cdot i} in, so its
+sandwich mixes the two, as the “ignored” strategy does. (c) Arm-specific
+covariances \boldsymbol\Xi_d are allowed. (d) The proportion null is
+imposed exactly, through the Newton inversion of \boldsymbol
+b\mapsto\boldsymbol\pi(\boldsymbol b). “Logistic-normal” names the law
+of the compositions; “multinomial” is kept for cell counts ([random
+compositions](https://bastienchassagnol.github.io/DeCovarT/articles/02-3-population-single-cell-bridge.html#sec-bridge-random-composition)).
+
+### Functions
+
+| Step | Function |
+|:---|:---|
+| per-bulk \hat{\boldsymbol{\rho}}\_i, \boldsymbol{U}\_i | [`deconvolute_single_cell()`](https://bastienchassagnol.github.io/DeCovarT/reference/deconvolute_single_cell.md) (`rho`, `vcov_rho`) |
+| arm means [Eq. 11](#eq-sc-groups-mean) | [`mean_composition_logistic_normal()`](https://bastienchassagnol.github.io/DeCovarT/reference/mean_composition_logistic_normal.md), [`standard_normal_nodes()`](https://bastienchassagnol.github.io/DeCovarT/reference/standard_normal_nodes.md) |
+| two-level fit, Gaussian or integrated marginal | [`fit_composition_groups()`](https://bastienchassagnol.github.io/DeCovarT/reference/fit_composition_groups.md), [`integration_nodes_single_cell()`](https://bastienchassagnol.github.io/DeCovarT/reference/integration_nodes_single_cell.md) |
+| omnibus test, \chi^2 or bootstrap | [`test_composition_groups()`](https://bastienchassagnol.github.io/DeCovarT/reference/test_composition_groups.md) |
+| per-type contrasts | [`contrast_composition_groups()`](https://bastienchassagnol.github.io/DeCovarT/reference/contrast_composition_groups.md) |
+
+Table 5: Functions of the group comparison.
 
 ## What these intervals do not cover
 
@@ -447,8 +1070,8 @@ post hoc tests.
 - **The variance function must be right.** The determinant term of the
   likelihood adds information only if
   \phi\\\boldsymbol{S}\_W(\boldsymbol{p}) is the true covariance.
-  Otherwise the quasi-score of the [generalised linear model
-  view](https://bastienchassagnol.github.io/DeCovarT/articles/01-2-population-inference.html#sec-glm)
+  Otherwise the quasi-score of the [quasi-likelihood
+  view](https://bastienchassagnol.github.io/DeCovarT/articles/01-2-population-inference.html#sec-decovart-glm)
   is the safer estimator.
 - **Gaussian cells.** The sum of Gaussian cells is exactly Gaussian. For
   count data, [Eq. 7](#eq-sc-per-cell) is a central-limit approximation
@@ -463,10 +1086,121 @@ post hoc tests.
 | no trust in the asymptotics | parametric bootstrap | [`bootstrap_single_cell()`](https://bastienchassagnol.github.io/DeCovarT/reference/bootstrap_single_cell.md) |
 | uncertainty of the reference | reference bootstrap | [`reference_bootstrap_single_cell()`](https://bastienchassagnol.github.io/DeCovarT/reference/reference_bootstrap_single_cell.md) |
 | capture ratio and number of cells | log-scale Wald or REML chi-square | `confint_single_cell()$nuisance` |
+| did the composition change between two arms? | likelihood-ratio test of the two-level model | [`test_composition_groups()`](https://bastienchassagnol.github.io/DeCovarT/reference/test_composition_groups.md) |
+| which types changed, and by how much? | per-type contrast of mean proportions | [`contrast_composition_groups()`](https://bastienchassagnol.github.io/DeCovarT/reference/contrast_composition_groups.md) |
 
-Table 2: Which single-cell procedure answers which question.
+Table 6: Which single-cell procedure answers which question.
+
+## Group procedures to avoid
+
+Each procedure below has been proposed for a composition change between
+arms with few replicates. Each answers another question, or answers this
+one with a wrong calibration.
+
+> **Centred log-ratio contrasts with a replicate bootstrap**
+>
+> The contrast
+> \overline{\operatorname{clr}}\_{1j}-\overline{\operatorname{clr}}\_{0j},
+> with
+> \operatorname{clr}\_j(\boldsymbol{p})=\log(p_j+\varepsilon)-J^{-1}\sum\_\ell\log(p\_\ell+\varepsilon),
+> and a percentile bootstrap of the replicates within each arm, makes a
+> good picture and a poor test.
+>
+> 1.  The N_0N_1=9 early-minus-standard pairwise differences come from
+>     six samples: they span a space of dimension N-1=5, so they are not
+>     nine observations, and their range is not an interval.
+> 2.  A bootstrap of three values per arm has ten distinct resamples per
+>     arm; its percentile interval has no claim to 95 % coverage.
+> 3.  It treats \hat{\boldsymbol{p}}\_{\cdot i} as exact and drops
+>     \boldsymbol{U}\_i, so deconvolution error and biological variation
+>     are not separated.
+> 4.  \sum_j\operatorname{clr}\_j=0, so the J\times J covariance of the
+>     centred log-ratios has rank J-1 and cannot be inverted for a
+>     multivariate test; the ILR coordinates remove the redundant
+>     direction.
+> 5.  The pseudo-count changes the estimand,
+>     \log(p_j+\varepsilon)-\overline{\log(\boldsymbol{p}+\varepsilon)}
+>     \neq\operatorname{clr}\_j(\boldsymbol{p}), most for rare types and
+>     for exact zeros.
+>
+> A centred log-ratio contrast is also relative
+> ([Eq. 12](#eq-sc-groups-pivot)): a type can come out “up” because the
+> others went down, with its own share unchanged or lower.
+
+> **Chi-square independence test on pooled pseudo-counts**
+>
+> Turning \hat{\boldsymbol{p}}\_{\cdot i} into counts
+> N_i\hat{\boldsymbol{p}}\_{\cdot i} and testing independence in the
+> 2\times J table of arm by type ([Agresti 2013, sect.
+> 3.2](#ref-agrestiCategoricalDataAnalysis2013)), or fitting the
+> equivalent log-linear or multinomial-logit model, invents the total
+> N_i: the p-value shrinks without limit as N_i grows. Pooling the three
+> gastruloids of an arm replaces biological replication by cells, a
+> pseudo-replication. Bulk RNA-seq observes no cell counts.
+
+> **scCODA and voomCLR on deconvolution estimates**
+>
+> scCODA ([Büttner et al. 2021, 1](#ref-buttnerScCODABayesianModel2021))
+> and voomCLR ([Assefa et al.
+> 2024](#ref-assefaAssessingDifferentialCell2024), abstract) model
+> observed cell-type counts of single-cell experiments, with low sample
+> sizes in mind. Their likelihoods and variance models are those of
+> counts; fed with estimated fractions they inherit the invented totals
+> of the previous callout and ignore \boldsymbol{U}\_i. They are
+> references for the design question, not tools for DeCovarT output.
+
+> **Exact permutation with three samples per arm**
+>
+> There are \binom{6}{3}=20 allocations of the labels; a symmetric
+> two-sided permutation test has smallest p-value 2/20=0.1 and cannot
+> reject at 5 %. Its exactness also needs equal laws under the null,
+> which unequal arm variances break.
+
+> **Unconstrained arm covariances and classical MANOVA**
+>
+> An arm of three samples has a covariance of rank at most two. A model
+> with two unrestricted \boldsymbol{\Xi}\_d, or a MANOVA that needs one
+> covariance per arm, is not estimable once J-1\>2; any apparent
+> arm-specific correlation is set by the penalty or the prior, not by
+> the data.
+
+> **Wilks’ chi-square justified by the number of genes**
+>
+> The genes sharpen each per-sample estimate; they are not replicates of
+> the treatment effect. A \chi^2\_{J-1} reference for six samples is an
+> approximation to check by simulation or to replace by a bootstrap.
+
+> **Variance counted twice**
+>
+> Adding the per-sample Fisher variances to the empirical variance of
+> \hat{\boldsymbol{p}}\_{\cdot i}, or adding a variance for c_i and
+> \phi_i to \boldsymbol{U}\_i, counts the deconvolution error twice
+> ([Sec. 8.3](#sec-sc-groups-strategies)).
 
 ## References
+
+Agresti, Alan. 2013. *Categorical Data Analysis*. 3rd edn. Wiley.
+
+Aitchison, J. 1982. ‘The Statistical Analysis of Compositional Data’.
+*Journal of the Royal Statistical Society: Series B (Methodological)* 44
+(2): 139–60. <https://doi.org/10.1111/j.2517-6161.1982.tb01195.x>.
+
+Aitchison, J., and S. M. Shen. 1980. ‘Logistic-Normal Distributions:
+Some Properties and Uses’. *Biometrika* 67 (2): 261–72.
+<https://doi.org/10.1093/biomet/67.2.261>.
+
+Andrews, Donald W. K. 2000. ‘Inconsistency of the Bootstrap When a
+Parameter Is on the Boundary of the Parameter Space’. *Econometrica* 68
+(2): 399–405. <https://doi.org/10.1111/1468-0262.00114>.
+
+Assefa, Alemu Takele et al. 2024. ‘Assessing Differential Cell
+Composition in Single-Cell Studies Using voomCLR’. *bioRxiv*, ahead of
+print. <https://doi.org/10.1101/2024.09.12.612645>.
+
+Büttner, M., J. Ostner, C. L. Müller, F. J. Theis, and B. Schubert.
+2021. ‘scCODA Is a Bayesian Model for Compositional Single-Cell Data
+Analysis’. *Nature Communications* 12: 6876.
+<https://doi.org/10.1038/s41467-021-27150-6>.
 
 Chernoff, Herman. 1954. ‘On the Distribution of the Likelihood Ratio’.
 *The Annals of Mathematical Statistics* 25 (3): 573–78.
@@ -489,12 +1223,44 @@ Single-Cell References’. *Genome Research* 31 (10): 1794–806.
 Firth, David. 1993. ‘Bias Reduction of Maximum Likelihood Estimates’.
 *Biometrika* 80 (1): 27–38. <https://doi.org/10.1093/biomet/80.1.27>.
 
-Jørgensen, Bent. 1987. ‘Small Dispersion Asymptotics’. *Brazilian
+Fišerová, Eva, and Karel Hron. 2011. ‘On the Interpretation of
+Orthonormal Coordinates for Compositional Data’. *Mathematical
+Geosciences* 43 (4): 455–68.
+<https://doi.org/10.1007/s11004-011-9333-x>.
+
+Hotelling, Harold. 1931. ‘The Generalization of Student’s Ratio’. *The
+Annals of Mathematical Statistics* 2 (3): 360–78.
+<https://doi.org/10.1214/aoms/1177732979>.
+
+Jørgensen, Bent. 1987a. ‘Exponential Dispersion Models’. *Journal of the
+Royal Statistical Society Series B: Statistical Methodology* 49 (2):
+127–45. <https://doi.org/10.1111/j.2517-6161.1987.tb01685.x>.
+
+Jørgensen, Bent. 1987b. ‘Small Dispersion Asymptotics’. *Brazilian
 Journal of Probability and Statistics* 1 (1): 59–90.
+
+Konietschke, Frank, Arne C. Bathke, Solomon W. Harrar, and Markus Pauly.
+2015. ‘Parametric and Nonparametric Bootstrap Methods for General
+MANOVA’. *Journal of Multivariate Analysis* 140: 291–301.
+<https://doi.org/10.1016/j.jmva.2015.05.001>.
 
 Morris, Tim P., Ian R. White, and Michael J. Crowther. 2019. ‘Using
 Simulation Studies to Evaluate Statistical Methods’. *Statistics in
 Medicine* 38 (11): 2074–102. <https://doi.org/10.1002/sim.8086>.
+
+North, B. V., D. Curtis, and P. C. Sham. 2002. ‘A Note on the
+Calculation of Empirical p Values from Monte Carlo Procedures’. *The
+American Journal of Human Genetics* 71 (2): 439–41.
+<https://doi.org/10.1086/341527>.
+
+Pinheiro, José C., and Douglas M. Bates. 1995. ‘Approximations to the
+Log-Likelihood Function in the Nonlinear Mixed-Effects Model’. *Journal
+of Computational and Graphical Statistics* 4 (1): 12–35.
+<https://doi.org/10.1080/10618600.1995.10474663>.
+
+Satterthwaite, F. E. 1946. ‘An Approximate Distribution of Estimates of
+Variance Components’. *Biometrics Bulletin* 2 (6): 110–14.
+<https://doi.org/10.2307/3002019>.
 
 Self, Steven G., and Kung-Yee Liang. 1987. ‘Asymptotic Properties of
 Maximum Likelihood Estimators and Likelihood Ratio Tests Under
@@ -502,6 +1268,20 @@ Nonstandard Conditions’. *Journal of the American Statistical
 Association* 82 (398): 605–10.
 <https://doi.org/10.1080/01621459.1987.10478472>.
 
+Tierney, Luke, and Joseph B. Kadane. 1986. ‘Accurate Approximations for
+Posterior Moments and Marginal Densities’. *Journal of the American
+Statistical Association* 81 (393): 82–86.
+<https://doi.org/10.1080/01621459.1986.10478240>.
+
+Welch, B. L. 1947. ‘The Generalization of “Student’s” Problem When
+Several Different Population Variances Are Involved’. *Biometrika* 34
+(1–2): 28–35. <https://doi.org/10.1093/biomet/34.1-2.28>.
+
 Wilks, S. S. 1938. ‘The Large-Sample Distribution of the Likelihood
 Ratio for Testing Composite Hypotheses’. *The Annals of Mathematical
 Statistics* 9 (1): 60–62. <https://doi.org/10.1214/aoms/1177732360>.
+
+Xie, Dongyue, Lin Gui, and Jingshu Wang. 2026. ‘Statistical Inference
+for Cell Type Deconvolution’. *Journal of the Royal Statistical Society
+Series B: Statistical Methodology* 88 (4): 1449–68.
+<https://doi.org/10.1093/jrsssb/qkag054>.

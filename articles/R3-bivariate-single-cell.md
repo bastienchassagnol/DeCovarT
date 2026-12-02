@@ -1,4 +1,4 @@
-# §2.4 Bivariate toy, single-cell model (G = 2, J = 2)
+# §2.2 (single-cell law) Bivariate toy, single-cell model (G = 2, J = 2)
 
 Show the code
 
@@ -231,8 +231,8 @@ Table 3: Methods of the bivariate single-cell benchmark.
   DECALS rely on asymptotics in the number of genes, and DECALS’ point
   estimate is `lsei`. BayesPrism, SCDC and DeMixSC need count data or
   many genes. RNA-Sieve and ReDeconv estimate or read the reference from
-  a cell panel; they are compared in
-  [§2.5](https://bastienchassagnol.github.io/DeCovarT/articles/R4-single-cell-hierarchical.md),
+  a cell panel; they are compared in the [matched
+  core](https://bastienchassagnol.github.io/DeCovarT/articles/R2-matched-core.md),
   where the reference is part of the problem. None of these runs here,
   as in §2.2.
 
@@ -275,15 +275,14 @@ rejection rate on the bulks of the main run. Size is measured on the
 eight null scenarios, with N=5000 bulks each, under two calibrations:
 the chi-bar-square limit, and a Monte Carlo test that compares each
 statistic with B=4999 statistics simulated under the null, with p-value
-(1+\\\\T_b\ge T\\)/(B+1)
-([**northNoteCalculationEmpirical2002?**](#ref-northNoteCalculationEmpirical2002)).
-The null \boldsymbol p=(1,0) has no free parameter at known scales, so
-one simulated sample serves every bulk of a scenario and the Monte Carlo
-test is exact up to its Monte Carlo error. It simulates under the null;
-it does not resample the estimate, a bootstrap that is not consistent at
-the boundary
-([**andrewsInconsistencyBootstrapWhen2000?**](#ref-andrewsInconsistencyBootstrapWhen2000)).
-On the first 200 bulks of each null scenario,
+(1+\\\\T_b\ge T\\)/(B+1) ([North et al.
+2002](#ref-northNoteCalculationEmpirical2002)). The null \boldsymbol
+p=(1,0) has no free parameter at known scales, so one simulated sample
+serves every bulk of a scenario and the Monte Carlo test is exact up to
+its Monte Carlo error. It simulates under the null; it does not resample
+the estimate, a bootstrap that is not consistent at the boundary
+([Andrews 2000](#ref-andrewsInconsistencyBootstrapWhen2000)). On the
+first 200 bulks of each null scenario,
 [`lrt_single_cell()`](https://bastienchassagnol.github.io/DeCovarT/reference/lrt_single_cell.md)
 at the known scales is run as a cross-check of the scalar statistic.
 
@@ -730,9 +729,12 @@ scalar MLE.
   covariance grow with the bulk size. It holds the component laws of
   §2.2 fixed; it is not a model of cells.
 - Every fit reads the true moments and the true scales. The cost of an
-  unknown cell count, of a platform scale and of an estimated reference
-  is studied in
-  [§2.5](https://bastienchassagnol.github.io/DeCovarT/articles/R4-single-cell-hierarchical.md).
+  unknown cell count and of a platform scale is a perspective of
+  [Appendix
+  S7](https://bastienchassagnol.github.io/DeCovarT/articles/S7-single-cell-network-driven.html#sec-s7-stress);
+  the cost of an estimated reference is the subject of the reference
+  estimation experiment ([§2.4, reference
+  estimation](https://bastienchassagnol.github.io/DeCovarT/articles/R4-reference-estimation.md)).
 - Each estimate uses one bulk of two genes. The Wald and
   likelihood-ratio intervals are then one-observation approximations,
   whose calibration is what the coverage measures.
@@ -745,10 +747,14 @@ scalar MLE.
   optimisation](https://bastienchassagnol.github.io/DeCovarT/articles/02-1-single-cell-generative-optimisation.md)
 - Single-cell intervals and tests:
   [inference](https://bastienchassagnol.github.io/DeCovarT/articles/02-2-single-cell-inference.md)
-- Two lineages, many genes:
-  [§2.5](https://bastienchassagnol.github.io/DeCovarT/articles/R4-single-cell-hierarchical.md)
+- Twenty genes, three types, both laws: [matched
+  core](https://bastienchassagnol.github.io/DeCovarT/articles/R2-matched-core.md)
 
 ### References
+
+Andrews, Donald W. K. 2000. ‘Inconsistency of the Bootstrap When a
+Parameter Is on the Boundary of the Parameter Space’. *Econometrica* 68
+(2): 399–405. <https://doi.org/10.1111/1468-0262.00114>.
 
 Byrd, Richard H., Peihuang Lu, Jorge Nocedal, and Ciyou Zhu. 1995. ‘A
 Limited Memory Algorithm for Bound Constrained Optimization’. *SIAM
@@ -780,6 +786,11 @@ Applied Mathematics* 11. <https://doi.org/10.1137/0111030>.
 Morris, Tim P., Ian R. White, and Michael J. Crowther. 2019. ‘Using
 Simulation Studies to Evaluate Statistical Methods’. *Statistics in
 Medicine* 38 (11): 2074–102. <https://doi.org/10.1002/sim.8086>.
+
+North, B. V., D. Curtis, and P. C. Sham. 2002. ‘A Note on the
+Calculation of Empirical p Values from Monte Carlo Procedures’. *The
+American Journal of Human Genetics* 71 (2): 439–41.
+<https://doi.org/10.1086/341527>.
 
 Philipps, Viviane, Cecile Proust-Lima, Melanie Prague, Boris Hejblum,
 Daniel Commenges, and Amadou Diakite. 2023. *marqLevAlg: A Parallelized

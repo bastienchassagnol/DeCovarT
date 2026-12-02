@@ -32,6 +32,19 @@ from the bundle rules.
   when exports, `_pkgdown.yml`, vignettes or docs workflows change.
   Before a CRAN submission follow `dev/package-dev-notes.md` (CRAN
   incoming section).
+- **Package checks go to Cursor; simulations stay in Claude Code.**
+  [`pkgdown::build_site()`](https://pkgdown.r-lib.org/reference/build_site.html),
+  `quarto render` (vignettes, article, slides), `devtools::document()`,
+  `devtools::test()`, `devtools::check()` and `pkgcheck::pkgcheck()` are
+  run by the Cursor native agent (Grok). Claude Code runs narrow checks
+  (one test file with
+  [`testthat::test_file()`](https://testthat.r-lib.org/reference/test_file.html),
+  smoke runs, the verification ledger) and the long simulations
+  themselves (`scripts/fig*.R`, `scripts/run_figure_benchmarks.sh`), as
+  background bash jobs with a log under `logs/` and a monitor. A stage
+  that includes simulations reaches its checkpoint only after its full
+  runs have finished; Claude Code then hands over the exact
+  package-check commands to run in Cursor.
 - **pre-commit.** `pre-commit clean`, stage everything,
   `pre-commit run`, re-stage autofixes, commit. Autofix hooks fail once
   by design. No `--no-verify` unless asked. The project does not use

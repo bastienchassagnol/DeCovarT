@@ -194,8 +194,7 @@ Since [\#798](https://github.com/ropensci/software-review/issues/798),
 the package has also gained:
 
 - Dirichlet / QP / multi-start initialisation and explicit
-  local-vs-global diagnostics
-  ([`multistart_decovart()`](https://bastienchassagnol.github.io/DeCovarT/reference/multistart_decovart.md),
+  local-vs-global diagnostics (`multistart_decovart()`,
   [`boundary_diagnostics()`](https://bastienchassagnol.github.io/DeCovarT/reference/boundary_diagnostics.md)),
   because the finite-sample log-likelihood is not globally concave;
 

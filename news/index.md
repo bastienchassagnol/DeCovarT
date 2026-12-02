@@ -1,6 +1,232 @@
 # Changelog
 
+## DeCovarT 3.0.0
+
+### Breaking changes
+
+- Population-level functions are renamed with a `_population` suffix,
+  with no alias, so that a population function cannot be mistaken for
+  its single-cell counterpart: `fit_decovart()` -\>
+  [`fit_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/fit_population.md),
+  `confint_decovart()` -\>
+  [`confint_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/confint_population.md),
+  `confint_profile_decovart()` -\>
+  [`confint_profile_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/confint_profile_population.md),
+  `fit_firth_decovart()` -\>
+  [`fit_firth_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/fit_firth_population.md),
+  `restricted_mle_decovart()` -\>
+  [`restricted_mle_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/restricted_mle_population.md),
+  `lrt_decovart()` -\>
+  [`lrt_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/lrt_population.md),
+  `bootstrap_decovart()` -\>
+  [`bootstrap_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/bootstrap_population.md),
+  `reference_bootstrap_decovart()` -\>
+  [`reference_bootstrap_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/reference_bootstrap_population.md),
+  `multistart_decovart()` -\>
+  [`multistart_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/multistart_population.md),
+  `equivariance_check_decovart()` -\>
+  [`equivariance_check_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/equivariance_check_population.md),
+  `expected_fisher_unconstrained()` -\>
+  [`expected_fisher_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/expected_fisher_population.md),
+  `vcov_ilr_delta()` -\>
+  [`vcov_ilr_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/vcov_ilr_population.md).
+- [`simulate_bulk_from_cells()`](https://bastienchassagnol.github.io/DeCovarT/reference/simulate_bulk_from_cells.md)
+  no longer draws the cell counts from a multinomial law: they are set
+  to `n * p` by the largest-remainder rule
+  ([`fixed_cell_counts()`](https://bastienchassagnol.github.io/DeCovarT/reference/fixed_cell_counts.md)),
+  so repeated bulks vary through the expression of the cells only, and
+  `p_realised` equals `p` up to rounding.
+- [`describe_simulation_scenario()`](https://bastienchassagnol.github.io/DeCovarT/reference/describe_simulation_scenario.md)
+  computes `f_cov` on the tangent space of the simplex, and gains
+  `law = c("population", "single_cell")` and `n_cells`.
+- The default start of the likelihood solvers is the `lsei` estimate,
+  floored at `1e-3` and renormalised, under both laws:
+  `starting_simplex(initial_p = NULL)` (with `y` and the signature),
+  [`deconvolute_ratios_Newton_Raphson()`](https://bastienchassagnol.github.io/DeCovarT/reference/deconvolute_ratios_Marquardt_Levenberg.md),
+  [`deconvolute_ratios_L_BFGS_B()`](https://bastienchassagnol.github.io/DeCovarT/reference/deconvolute_ratios_Marquardt_Levenberg.md),
+  [`multistart_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/multistart_population.md)
+  (first start) and
+  [`deconvolute_single_cell()`](https://bastienchassagnol.github.io/DeCovarT/reference/deconvolute_single_cell.md)
+  with known scales. The population solvers started at the barycentre
+  and the single-cell solver at the free-scale NNLS estimate, whose
+  exact zeros put Newton-Raphson on a face where the ILR chart is flat.
+  The barycentre remains available with `initial_p = "barycentre"`.
+- [`covariance_error()`](https://bastienchassagnol.github.io/DeCovarT/reference/covariance_error.md)
+  no longer returns Stein’s loss: it needs with a non-singular estimate,
+  which fails as soon as a type has fewer reference cells than genes.
+  The relative Frobenius error, the log-determinant ratio, the condition
+  number and the principal angle remain.
+- [`estimate_covariance_family()`](https://bastienchassagnol.github.io/DeCovarT/reference/estimate_covariance_family.md)
+  accepts every Celeux-Govaert family of `mclust` and `"best"` (family
+  chosen by BIC), and returns `NULL` without calling `mclust` when the
+  estimate does not exist for the panel sizes. New
+  [`family_minimum_cells()`](https://bastienchassagnol.github.io/DeCovarT/reference/family_minimum_cells.md)
+  gives the free covariance parameters (Table 1 of Celeux and
+  Govaert, 1995) and the existence condition with known labels; new
+  [`max_latent_dimension()`](https://bastienchassagnol.github.io/DeCovarT/reference/max_latent_dimension.md)
+  gives the Ledermann bound (diagonal residual) or (isotropic residual)
+  on the number of factors, now enforced by
+  [`estimate_covariance_factor()`](https://bastienchassagnol.github.io/DeCovarT/reference/estimate_covariance_factor.md)
+  and
+  [`generate_factor_covariances()`](https://bastienchassagnol.github.io/DeCovarT/reference/generate_factor_covariances.md).
+  [`generate_gpcm_covariances()`](https://bastienchassagnol.github.io/DeCovarT/reference/generate_gpcm_covariances.md)
+  gains the varying-volume families VEI and VEE. The `mclust` M-step is
+  run on data scaled to unit mean variance and the covariances are
+  scaled back: the iterative M-steps (VEE, VVE) returned non-finite
+  covariances for variances near 1000 and 100 genes.
+- [`run_simulation_benchmark()`](https://bastienchassagnol.github.io/DeCovarT/reference/run_simulation_benchmark.md)
+  describes each scenario under the law of its `likelihood`: with
+  [`single_cell_likelihood()`](https://bastienchassagnol.github.io/DeCovarT/reference/population_likelihood.md),
+  the descriptors (`f_cov` and the Fisher terms) use the single-cell law
+  and the scenario’s `n_cells`.
+
+### Fisher information under the two laws
+
+- [`fisher_split()`](https://bastienchassagnol.github.io/DeCovarT/reference/fisher_split.md)
+  returns the mean and covariance parts of the expected information
+  under the population or the single-cell law, their projection on the
+  simplex, the covariance share `f_cov`, a directional split, and the
+  efficient information when the scales are estimated.
+- [`expected_fisher_single_cell()`](https://bastienchassagnol.github.io/DeCovarT/reference/expected_fisher_single_cell.md)
+  is the single-cell counterpart of
+  [`expected_fisher_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/expected_fisher_population.md).
+
+### Covariance structures and estimation
+
+- New generators:
+  [`generate_gpcm_covariances()`](https://bastienchassagnol.github.io/DeCovarT/reference/generate_gpcm_covariances.md)
+  (volume, shape and orientation families),
+  [`generate_block_covariance()`](https://bastienchassagnol.github.io/DeCovarT/reference/generate_block_covariance.md)
+  (gene modules),
+  [`generate_factor_covariances()`](https://bastienchassagnol.github.io/DeCovarT/reference/generate_factor_covariances.md)
+  (size direction, low-rank subspace and isotropic residual),
+  [`rotate_subspace()`](https://bastienchassagnol.github.io/DeCovarT/reference/rotate_subspace.md)
+  and
+  [`principal_angles()`](https://bastienchassagnol.github.io/DeCovarT/reference/principal_angles.md).
+- [`perturb_covariances_fcov()`](https://bastienchassagnol.github.io/DeCovarT/reference/perturb_covariances_fcov.md)
+  and
+  [`fcov_modes()`](https://bastienchassagnol.github.io/DeCovarT/reference/fcov_modes.md)
+  build covariances that reach a target covariance share of the
+  information at fixed mean information. `fcov_modes(spectrum = "flat")`
+  draws two anticommuting modes with eigenvalues +/- 1/sqrt(G): on an
+  isotropic base the perturbed covariances form an EEV family with t_max
+  = sqrt(3G/2).
+- [`estimate_covariance_family()`](https://bastienchassagnol.github.io/DeCovarT/reference/estimate_covariance_family.md)
+  fits the covariances under a known family (Celeux-Govaert families by
+  the mclust M-step, gene modules, factor models at a given rank).
+- New estimators:
+  [`estimate_covariance_shrinkage()`](https://bastienchassagnol.github.io/DeCovarT/reference/estimate_covariance_shrinkage.md)
+  (diagonal or isotropic target, penalty chosen by held-out Gaussian
+  log-score on a grid) and
+  [`estimate_covariance_factor()`](https://bastienchassagnol.github.io/DeCovarT/reference/estimate_covariance_factor.md)
+  (Gaussian factor analysis by EM), with
+  [`heldout_gaussian_logscore()`](https://bastienchassagnol.github.io/DeCovarT/reference/heldout_gaussian_logscore.md)
+  and
+  [`covariance_error()`](https://bastienchassagnol.github.io/DeCovarT/reference/covariance_error.md).
+
+### Baselines and competitors
+
+- [`deconvolute_ratios_gls()`](https://bastienchassagnol.github.io/DeCovarT/reference/deconvolute_ratios_gls.md)
+  and
+  [`deconvolute_ratios_wls()`](https://bastienchassagnol.github.io/DeCovarT/reference/deconvolute_ratios_gls.md):
+  least squares on the simplex with a covariance frozen at a given
+  composition.
+- Wrappers of published methods, moved from the analysis scripts into
+  the package:
+  [`deconvolute_decals()`](https://bastienchassagnol.github.io/DeCovarT/reference/deconvolute_decals.md),
+  [`deconvolute_dwls()`](https://bastienchassagnol.github.io/DeCovarT/reference/deconvolute_dwls.md),
+  [`deconvolute_demixsc()`](https://bastienchassagnol.github.io/DeCovarT/reference/deconvolute_demixsc.md),
+  [`deconvolute_scdc()`](https://bastienchassagnol.github.io/DeCovarT/reference/deconvolute_scdc.md),
+  [`deconvolute_music()`](https://bastienchassagnol.github.io/DeCovarT/reference/deconvolute_music.md),
+  [`deconvolute_bayesprism()`](https://bastienchassagnol.github.io/DeCovarT/reference/deconvolute_bayesprism.md),
+  [`deconvolute_mead()`](https://bastienchassagnol.github.io/DeCovarT/reference/deconvolute_mead.md),
+  [`deconvolute_rnasieve()`](https://bastienchassagnol.github.io/DeCovarT/reference/deconvolute_rnasieve.md),
+  [`deconvolute_redeconv()`](https://bastienchassagnol.github.io/DeCovarT/reference/deconvolute_redeconv.md)
+  and
+  [`run_competitor_batch()`](https://bastienchassagnol.github.io/DeCovarT/reference/run_competitor_batch.md).
+  Third-party packages are in Suggests; the Python runners are in
+  `inst/python`.
+
+### Vignettes
+
+- The single-cell scenario with two lineages (former §2.5) is archived
+  as appendix S7, with the technical stress test planned on top of the
+  matched core; appendix S9 plans the hierarchical bridge.
+- New 03-3 (measurement and expression models, moved from 05-1), 04-3
+  (covariance structures and the covariance share of the information)
+  and 04-4 (gene networks with a target overlap, moved from 04-1).
+- 02-2 gains several absent types, calibration by simulation under the
+  null, an estimated regularised reference, and the parametric bootstrap
+  at fixed parameters; 03-2 drops the graphical lasso and the
+  nonparanormal route.
+- New 02-3 (population and single-cell laws: one model class, two
+  generative mechanisms). It names the class shared by both laws
+  (heteroscedastic multivariate Gaussian regression with
+  composition-dependent mean and covariance), shows that both are curved
+  Gaussian exponential subfamilies rather than generalised linear
+  models, derives the random-profile and fixed-composition mechanisms,
+  discusses random labels and random compositions, and receives the
+  bridge section moved from 02-1 (labels unchanged).
+- Terminology aligned across vignettes and the article: random-profile
+  model (population), fixed-composition aggregation model (single cell);
+  “mixture of cells” kept for random cell labels; the GLM sections of
+  01-2 and 05-1 now say what does and does not carry over.
+- 01-1 gains an appendix on technical scales and on dependent profiles
+  and random compositions for the population law; 01-2 gains
+  perspectives on propagating the uncertainty of the reference; 02-2
+  gains identifiability, existence and consistency for the single-cell
+  law, a table of four asymptotic regimes, and the relation to `MEAD`’s
+  composition regression.
+- 03-1 gains the asymptotic flavours behind its tail statements (cells,
+  small dispersion, genes on a dependency graph, samples, reference
+  cells), the residual-based gene removal and spillover compensation of
+  `cellGeometry`, and corrected statements on `ReDeconv` and `MEAD`;
+  04-3 names the Slepian–Bangs formula and the score split behind
+  `f_cov`; 05-1 separates the errors-in-variables problem from the three
+  methods that model it and revises the `RNA-Sieve` and `ReDeconv`
+  comparisons; 05-3 links its composition regression to the two-arm
+  contrasts and summarises `imply` for repeated bulks of one individual.
+- Simulation vignettes are numbered by the article subsection they
+  support: §2.2 (bivariate toy, and its single-cell law), §2.3
+  (covariance-driven scenario), §2.4 (matched core, and its continuation
+  on reference estimation).
+- Ledger checks V55 (model class, scales, information, MEAD, ReDeconv,
+  random labels, Markov versus dependency graphs) and V56 (signature
+  spillover and compensation).
+
 ## DeCovarT 2.7.0
+
+### Comparing two groups of bulk samples
+
+- New two-level logistic-normal model for two groups of single-cell
+  fits:
+  [`fit_composition_groups()`](https://bastienchassagnol.github.io/DeCovarT/reference/fit_composition_groups.md),
+  [`test_composition_groups()`](https://bastienchassagnol.github.io/DeCovarT/reference/test_composition_groups.md)
+  (omnibus likelihood ratio, chi-square or parametric bootstrap),
+  [`contrast_composition_groups()`](https://bastienchassagnol.github.io/DeCovarT/reference/contrast_composition_groups.md)
+  (per-type contrasts of mean proportions: delta method, profile
+  inversion, bootstrap),
+  [`mean_composition_logistic_normal()`](https://bastienchassagnol.github.io/DeCovarT/reference/mean_composition_logistic_normal.md),
+  [`standard_normal_nodes()`](https://bastienchassagnol.github.io/DeCovarT/reference/standard_normal_nodes.md)
+  and
+  [`integration_nodes_single_cell()`](https://bastienchassagnol.github.io/DeCovarT/reference/integration_nodes_single_cell.md)
+  (integrated profile likelihood on fixed nodes). Theory in
+  [`vignette("02-2-single-cell-inference")`](https://bastienchassagnol.github.io/DeCovarT/articles/02-2-single-cell-inference.md),
+  section “Comparing two groups”.
+- The profile intervals of
+  [`contrast_composition_groups()`](https://bastienchassagnol.github.io/DeCovarT/reference/contrast_composition_groups.md)
+  start from the delta-method standard error, stay inside the feasible
+  range and return `lower_type`/`upper_type`: `"boundary"` when the
+  profile is flat up to a face of the simplex.
+- The summary-level bootstrap of
+  [`test_composition_groups()`](https://bastienchassagnol.github.io/DeCovarT/reference/test_composition_groups.md)
+  and
+  [`contrast_composition_groups()`](https://bastienchassagnol.github.io/DeCovarT/reference/contrast_composition_groups.md)
+  also works with one ILR coordinate (J = 2).
+- [`expected_vcov_single_cell()`](https://bastienchassagnol.github.io/DeCovarT/reference/expected_vcov_single_cell.md)
+  returns the expected-information covariance of the composition (Schur
+  complement over the two scales), the counterpart of the observed
+  [`vcov_single_cell()`](https://bastienchassagnol.github.io/DeCovarT/reference/vcov_single_cell.md).
 
 ### Starting points of the Newton fit
 
@@ -189,9 +415,7 @@
     log-likelihood units below the maximum (0.0008 at most for the
     closure chart).
   - `deconvolute_single_cell(optimiser = "lbfgsb")` maximises the
-    profile log-likelihood on the same chart;
-    [`bootstrap_decovart()`](https://bastienchassagnol.github.io/DeCovarT/reference/bootstrap_decovart.md)
-    and
+    profile log-likelihood on the same chart; `bootstrap_decovart()` and
     [`bootstrap_single_cell()`](https://bastienchassagnol.github.io/DeCovarT/reference/bootstrap_single_cell.md)
     gain `optimiser`, so bootstrap refits use the optimiser of the
     estimate.
@@ -259,20 +483,15 @@
   checks the information matrices against independent computations and
   the coverage of every interval method (300 replicates).
 
-  - [`restricted_mle_decovart()`](https://bastienchassagnol.github.io/DeCovarT/reference/restricted_mle_decovart.md)
-    and
+  - `restricted_mle_decovart()` and
     [`restricted_mle_single_cell()`](https://bastienchassagnol.github.io/DeCovarT/reference/restricted_mle_single_cell.md)
     used BFGS from the barycentre; with pooled columns the first step
     could jump to a vertex, where the likelihood is flat, and stop there
     (an estimate of (1, 0) for a true (0.7, 0.3)). Both now run the
     trust-region Newton driver on the face with the pooled analytic
-    Hessian (`.fit_on_face()`). This affects
-    [`lrt_decovart()`](https://bastienchassagnol.github.io/DeCovarT/reference/lrt_decovart.md),
-    [`confint_profile_decovart()`](https://bastienchassagnol.github.io/DeCovarT/reference/confint_profile_decovart.md),
-    [`bootstrap_decovart()`](https://bastienchassagnol.github.io/DeCovarT/reference/bootstrap_decovart.md)
-    and the pooled
-    [`confint_decovart()`](https://bastienchassagnol.github.io/DeCovarT/reference/confint_decovart.md)
-    menu.
+    Hessian (`.fit_on_face()`). This affects `lrt_decovart()`,
+    `confint_profile_decovart()`, `bootstrap_decovart()` and the pooled
+    `confint_decovart()` menu.
   - A profile interval whose upper end reaches the face returned the
     estimate instead of 1; a failed refit now gives `NA` with a warning.
   - A null `p_j = 1` fixes J - 1 coordinates on faces; the
@@ -307,15 +526,14 @@
   [`MASS::mvrnorm()`](https://rdrr.io/pkg/MASS/man/mvrnorm.html) in
   their draws, so benchmarks must be rerun.
 
-- **Confidence intervals for both mixture models.**
-  [`confint_decovart()`](https://bastienchassagnol.github.io/DeCovarT/reference/confint_decovart.md)
+- **Confidence intervals for both mixture models.** `confint_decovart()`
   chooses an interval for the population convolution. The default maps a
   Wald interval for the ILR coordinate through the inverse chart
   ([`confint_ilr_backtransform()`](https://bastienchassagnol.github.io/DeCovarT/reference/confint_ilr_backtransform.md)).
   `wald` is the delta method, `firth` is a Jeffreys-penalised Wald
   interval, `profile` inverts the likelihood ratio, and `bootstrap` /
   `reference` are the existing resamples.
-  [`confint.decovart_fit()`](https://bastienchassagnol.github.io/DeCovarT/reference/fit_decovart.md)
+  [`confint.decovart_fit()`](https://bastienchassagnol.github.io/DeCovarT/reference/fit_population.md)
   is unchanged and remains the per-column delta method.
   [`confint_single_cell()`](https://bastienchassagnol.github.io/DeCovarT/reference/confint_single_cell.md)
   uses the same names for the profile likelihood. Intervals for the
@@ -397,8 +615,7 @@
   filled its lower triangle with `H[lower.tri(H)] <- H[upper.tri(H)]`,
   which pairs the wrong entries as soon as (J): the returned matrix was
   neither symmetric nor the Hessian. Newton–Raphson (the
-  [`fit_decovart()`](https://bastienchassagnol.github.io/DeCovarT/reference/fit_decovart.md)
-  default), Marquardt–Levenberg,
+  `fit_decovart()` default), Marquardt–Levenberg,
   [`hessian_loglik_constrained()`](https://bastienchassagnol.github.io/DeCovarT/reference/hessian_loglik_constrained.md)
   and the eigenvalues of
   [`boundary_diagnostics()`](https://bastienchassagnol.github.io/DeCovarT/reference/boundary_diagnostics.md)
@@ -418,35 +635,31 @@
   imported.
 
 - **Fixed-covariance GLS competitor removed.** `fixed_gls_covariance()`
-  and `deconvolute_ratios_gls()` leave the package; the S4 script and
-  the S1 vignette compute the mean-only GLS fit locally.
+  and
+  [`deconvolute_ratios_gls()`](https://bastienchassagnol.github.io/DeCovarT/reference/deconvolute_ratios_gls.md)
+  leave the package; the S4 script and the S1 vignette compute the
+  mean-only GLS fit locally.
 
 - **Inference split by geometry.** `R/03_01_interior_intervals.R` (Wald
   and profile-likelihood intervals), `R/03_02_boundary_tests.R`
   (restricted MLE on faces, chi-bar-square, likelihood-ratio tests,
   boundary diagnostics) and `R/03_03_resampling_inference.R` (parametric
-  and reference bootstraps, equivariance check).
-  [`multistart_decovart()`](https://bastienchassagnol.github.io/DeCovarT/reference/multistart_decovart.md)
+  and reference bootstraps, equivariance check). `multistart_decovart()`
   moves next to
   [`starting_simplex()`](https://bastienchassagnol.github.io/DeCovarT/reference/starting_simplex.md).
 
-- **Simpler inference interface.**
-  [`restricted_mle_decovart()`](https://bastienchassagnol.github.io/DeCovarT/reference/restricted_mle_decovart.md)
-  is now the single fitting engine: `y` may be a vector or a (GN) matrix
-  of replicates, and `fixed = NULL` gives the unrestricted MLE on the
-  closed simplex. The `bulk_expression` argument of
-  [`lrt_decovart()`](https://bastienchassagnol.github.io/DeCovarT/reference/lrt_decovart.md),
-  [`confint_profile_decovart()`](https://bastienchassagnol.github.io/DeCovarT/reference/confint_profile_decovart.md),
-  [`bootstrap_decovart()`](https://bastienchassagnol.github.io/DeCovarT/reference/bootstrap_decovart.md),
-  [`equivariance_check_decovart()`](https://bastienchassagnol.github.io/DeCovarT/reference/equivariance_check_decovart.md)
-  and
-  [`reference_bootstrap_decovart()`](https://bastienchassagnol.github.io/DeCovarT/reference/reference_bootstrap_decovart.md)
+- **Simpler inference interface.** `restricted_mle_decovart()` is now
+  the single fitting engine: `y` may be a vector or a (GN) matrix of
+  replicates, and `fixed = NULL` gives the unrestricted MLE on the
+  closed simplex. The `bulk_expression` argument of `lrt_decovart()`,
+  `confint_profile_decovart()`, `bootstrap_decovart()`,
+  `equivariance_check_decovart()` and `reference_bootstrap_decovart()`
   is removed: pass replicates as the columns of `y`. Constrained ratios
   must be named by cell types (integer indices are no longer accepted).
-  [`reference_bootstrap_decovart()`](https://bastienchassagnol.github.io/DeCovarT/reference/reference_bootstrap_decovart.md)
-  takes a named list of purified matrices only (`cell_type_labels`
-  removed). `profile_loglik_decovart()` and the internal
-  `.inner_product()` are removed.
+  `reference_bootstrap_decovart()` takes a named list of purified
+  matrices only (`cell_type_labels` removed).
+  `profile_loglik_decovart()` and the internal `.inner_product()` are
+  removed.
 
 - **File layout and dropped ALR helpers.** Source files now follow the
   article: `01_` simulations, `02_` optimisation and estimation, `03_`
@@ -472,14 +685,13 @@
   perspectives into modelling, optimisation and estimating-equation
   inference (GEE, GMM, HC corrections).
 
-- **[`reference_bootstrap_decovart()`](https://bastienchassagnol.github.io/DeCovarT/reference/reference_bootstrap_decovart.md)
-  loses `method = "dirichlet"`.** The Dirichlet composition sweep
-  measured performance across random mixtures, not uncertainty for one
-  observed bulk, so it is removed together with its `dirichlet_alpha`
-  argument and `p_simulated` output. The function now always needs `y`
-  or `bulk_expression` and resamples donors (default) or cells within
-  each cell type, with replacement. Random Dirichlet starting points of
-  the solvers are unchanged.
+- **`reference_bootstrap_decovart()` loses `method = "dirichlet"`.** The
+  Dirichlet composition sweep measured performance across random
+  mixtures, not uncertainty for one observed bulk, so it is removed
+  together with its `dirichlet_alpha` argument and `p_simulated` output.
+  The function now always needs `y` or `bulk_expression` and resamples
+  donors (default) or cells within each cell type, with replacement.
+  Random Dirichlet starting points of the solvers are unchanged.
 
 - **Fig02 performance books.** Twelve meta-scenario pages (small then
   large CLD; homoscedastic then heteroscedastic; balanced / moderately /
@@ -519,13 +731,12 @@
   per cell type) alongside `true_theta`, plus realised `BarOmega`,
   f\_{\mathrm{cov}}, and pairwise AIRM distance. Convolution-likelihood
   solvers attach interior simplex standard errors from
-  [`vcov_ilr_delta()`](https://bastienchassagnol.github.io/DeCovarT/reference/vcov_ilr_delta.md)
-  inside
+  `vcov_ilr_delta()` inside
   [`deconvolute_ratios()`](https://bastienchassagnol.github.io/DeCovarT/reference/deconvolute_ratios.md)
   (the same object as
-  [`vcov.decovart_fit()`](https://bastienchassagnol.github.io/DeCovarT/reference/fit_decovart.md)
+  [`vcov.decovart_fit()`](https://bastienchassagnol.github.io/DeCovarT/reference/fit_population.md)
   /
-  [`confint.decovart_fit()`](https://bastienchassagnol.github.io/DeCovarT/reference/fit_decovart.md)).
+  [`confint.decovart_fit()`](https://bastienchassagnol.github.io/DeCovarT/reference/fit_population.md)).
   Mean-only solvers (NNLS, LSEI) leave coverage, mean model SE, and
   `se_sd_ratio` missing. The ALR helper `vcov_alr_delta()` has been
   removed.
@@ -653,31 +864,30 @@
   independent draws for multistarts), or a mean-only simplex QP
   (`initial_p = "qp"` via
   [`deconvolute_ratios_deconrnaseq()`](https://bastienchassagnol.github.io/DeCovarT/reference/deconvolute_ratios_Marquardt_Levenberg.md)).
-  [`multistart_decovart()`](https://bastienchassagnol.github.io/DeCovarT/reference/multistart_decovart.md)
-  uses the Dirichlet path.
+  `multistart_decovart()` uses the Dirichlet path.
 
-- **Fixed-covariance GLS competitor.** `deconvolute_ratios_gls()` wraps
-  [`MASS::lm.gls()`](https://rdrr.io/pkg/MASS/man/lm.gls.html) with a
-  known G\times G residual covariance; `fixed_gls_covariance()` builds
-  the global-diagonal W at a declared p (default 1/J). Unconstrained OLS
-  (`deconvolute_ratios_lsfit`) has been removed.
+- **Fixed-covariance GLS competitor.**
+  [`deconvolute_ratios_gls()`](https://bastienchassagnol.github.io/DeCovarT/reference/deconvolute_ratios_gls.md)
+  wraps [`MASS::lm.gls()`](https://rdrr.io/pkg/MASS/man/lm.gls.html)
+  with a known G\times G residual covariance; `fixed_gls_covariance()`
+  builds the global-diagonal W at a declared p (default 1/J).
+  Unconstrained OLS (`deconvolute_ratios_lsfit`) has been removed.
 
 - **ILR / Helmert simplex chart.** Frequentist solvers and
-  [`vcov.decovart_fit()`](https://bastienchassagnol.github.io/DeCovarT/reference/fit_decovart.md)
+  [`vcov.decovart_fit()`](https://bastienchassagnol.github.io/DeCovarT/reference/fit_population.md)
   now use isometric log-ratio coordinates on a Helmert basis
   ([`helmert_basis()`](https://bastienchassagnol.github.io/DeCovarT/reference/helmert_basis.md),
   [`isometric_logistic()`](https://bastienchassagnol.github.io/DeCovarT/reference/isometric_logistic.md),
   [`isometric_log_ratio()`](https://bastienchassagnol.github.io/DeCovarT/reference/isometric_logistic.md),
   [`jacobian_isometric_logistic()`](https://bastienchassagnol.github.io/DeCovarT/reference/jacobian_isometric_logistic.md),
   [`hessian_isometric_logistic()`](https://bastienchassagnol.github.io/DeCovarT/reference/hessian_isometric_logistic.md),
-  [`vcov_ilr_delta()`](https://bastienchassagnol.github.io/DeCovarT/reference/vcov_ilr_delta.md)).
-  No cell type is pinned as a reference; changing the ILR basis by an
-  orthogonal rotation leaves (), (()) and (()) unchanged. Additive
-  log-ratio maps remain exported for the derivatives vignette appendix.
-  Restricted MLE assembly treats a fully constrained face without
-  calling ILR on an empty coordinate, and an unrestricted fit that sits
-  near a face is compared with the exact-face restricted MLE so the
-  reported point can be the closed-simplex supremum.
+  `vcov_ilr_delta()`). No cell type is pinned as a reference; changing
+  the ILR basis by an orthogonal rotation leaves (), (()) and (())
+  unchanged. Additive log-ratio maps remain exported for the derivatives
+  vignette appendix. Restricted MLE assembly treats a fully constrained
+  face without calling ILR on an empty coordinate, and an unrestricted
+  fit that sits near a face is compared with the exact-face restricted
+  MLE so the reported point can be the closed-simplex supremum.
 
 - **Gram-matrix mean signatures.**
   [`generate_mean_signature_matrix()`](https://bastienchassagnol.github.io/DeCovarT/reference/generate_mean_signature_matrix.md)
@@ -767,39 +977,32 @@
   and
   [`hessian_loglik_unconstrained()`](https://bastienchassagnol.github.io/DeCovarT/reference/hessian_loglik_unconstrained.md)
   halve their determinant terms accordingly; residual terms and
-  [`expected_fisher_unconstrained()`](https://bastienchassagnol.github.io/DeCovarT/reference/expected_fisher_unconstrained.md)
-  are unchanged. Reported log-likelihood values, AIC and
-  likelihood-ratio statistics all change; point estimates move only
-  slightly. The article and the derivatives vignette were updated in
-  step.
+  `expected_fisher_unconstrained()` are unchanged. Reported
+  log-likelihood values, AIC and likelihood-ratio statistics all change;
+  point estimates move only slightly. The article and the derivatives
+  vignette were updated in step.
 
-- **Likelihood-ratio and boundary inference.** New
-  [`lrt_decovart()`](https://bastienchassagnol.github.io/DeCovarT/reference/lrt_decovart.md),
-  [`confint_profile_decovart()`](https://bastienchassagnol.github.io/DeCovarT/reference/confint_profile_decovart.md),
-  `profile_loglik_decovart()`,
-  [`restricted_mle_decovart()`](https://bastienchassagnol.github.io/DeCovarT/reference/restricted_mle_decovart.md),
+- **Likelihood-ratio and boundary inference.** New `lrt_decovart()`,
+  `confint_profile_decovart()`, `profile_loglik_decovart()`,
+  `restricted_mle_decovart()`,
   [`chi_bar_square_pvalue()`](https://bastienchassagnol.github.io/DeCovarT/reference/chi_bar_square_pvalue.md)
-  and
-  [`bootstrap_decovart()`](https://bastienchassagnol.github.io/DeCovarT/reference/bootstrap_decovart.md).
-  Testing the absence of a cell type puts the null on a simplex face,
-  where Wilks’ theorem fails and ALR Wald intervals are undefined; the
-  null law is the chi-bar-square mixture of Chernoff (1954) and Self and
-  Liang (1987), with a restricted parametric bootstrap when the binomial
-  weights cannot be justified. Profile intervals are
-  reparametrisation-invariant and stay inside .
-  [`reference_bootstrap_decovart()`](https://bastienchassagnol.github.io/DeCovarT/reference/reference_bootstrap_decovart.md)
-  resamples the experimental units of a *labelled* reference: donors
-  within each cell type (default), cells within each cell type, or
-  Dirichlet draws of the composition. Gene-order and cell-type-label
-  shuffles of an averaged signature are not inferential procedures;
-  [`equivariance_check_decovart()`](https://bastienchassagnol.github.io/DeCovarT/reference/equivariance_check_decovart.md)
-  only verifies that permuting signature columns relabels .
+  and `bootstrap_decovart()`. Testing the absence of a cell type puts
+  the null on a simplex face, where Wilks’ theorem fails and ALR Wald
+  intervals are undefined; the null law is the chi-bar-square mixture of
+  Chernoff (1954) and Self and Liang (1987), with a restricted
+  parametric bootstrap when the binomial weights cannot be justified.
+  Profile intervals are reparametrisation-invariant and stay inside .
+  `reference_bootstrap_decovart()` resamples the experimental units of a
+  *labelled* reference: donors within each cell type (default), cells
+  within each cell type, or Dirichlet draws of the composition.
+  Gene-order and cell-type-label shuffles of an averaged signature are
+  not inferential procedures; `equivariance_check_decovart()` only
+  verifies that permuting signature columns relabels .
 
 - **Boundary and multimodality diagnostics.** New
   [`boundary_diagnostics()`](https://bastienchassagnol.github.io/DeCovarT/reference/boundary_diagnostics.md)
-  and
-  [`multistart_decovart()`](https://bastienchassagnol.github.io/DeCovarT/reference/multistart_decovart.md),
-  wired into `fit_decovart(n_starts =, boundary_tol =)` and stored in
+  and `multistart_decovart()`, wired into
+  `fit_decovart(n_starts =, boundary_tol =)` and stored in
   `fit$diagnostics`. The realised log-likelihood is not globally concave
   (a worked indefinite-Hessian counterexample is in the new vignette),
   so `converged`, `local_maximum`, `near_boundary` and `multimodal` are
@@ -838,20 +1041,17 @@
 
 ## DeCovarT 2.2.0
 
-- **Model-fit wrapper.** Added
-  [`fit_decovart()`](https://bastienchassagnol.github.io/DeCovarT/reference/fit_decovart.md),
-  an S3 wrapper in the style of standard R model fits (`print`,
-  `summary`, `coef`, `fitted`, `residuals`, `vcov`, `nobs`, `confint`,
-  `plot`). This makes DeCovarT more versatile and easier for the R
-  statistical community to adopt.
+- **Model-fit wrapper.** Added `fit_decovart()`, an S3 wrapper in the
+  style of standard R model fits (`print`, `summary`, `coef`, `fitted`,
+  `residuals`, `vcov`, `nobs`, `confint`, `plot`). This makes DeCovarT
+  more versatile and easier for the R statistical community to adopt.
   [`deconvolute_ratios()`](https://bastienchassagnol.github.io/DeCovarT/reference/deconvolute_ratios.md)
   remains the multi-algorithm benchmark tibble. There is no `formula` /
   [`predict()`](https://rdrr.io/r/stats/predict.html) method: the
   estimator is a variance model, not OLS for bulk expression.
 
-- **[`fit_decovart()`](https://bastienchassagnol.github.io/DeCovarT/reference/fit_decovart.md)
-  solvers.** Marquardt–Levenberg, L-BFGS-B and Newton–Raphson only; ALR
-  maps already land on the simplex (no
+- **`fit_decovart()` solvers.** Marquardt–Levenberg, L-BFGS-B and
+  Newton–Raphson only; ALR maps already land on the simplex (no
   [`repair_simplex()`](https://bastienchassagnol.github.io/DeCovarT/reference/repair_simplex.md)
   on these three).
 

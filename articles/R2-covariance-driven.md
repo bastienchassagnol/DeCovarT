@@ -125,9 +125,9 @@ undirected skeleton from one of two generators, then completes a signed
 precision with
 [`build_normalised_precision()`](https://bastienchassagnol.github.io/DeCovarT/reference/build_normalised_precision.md)
 ([GGM
-networks](https://bastienchassagnol.github.io/DeCovarT/articles/04-1-synthetic-scenarios.html#sec-ggm-networks);
+networks](https://bastienchassagnol.github.io/DeCovarT/articles/04-4-network-overlap.html#sec-ggm-networks);
 topology families in [the topology
-table](https://bastienchassagnol.github.io/DeCovarT/articles/04-1-synthetic-scenarios.html#tbl-topologies)):
+table](https://bastienchassagnol.github.io/DeCovarT/articles/04-4-network-overlap.html#tbl-topologies)):
 
 - **Scale-free** (`graph_model = "scale_free"`): Barabási–Albert
   preferential attachment (`power = 1`, `edges_per_node = 1`).
@@ -246,8 +246,8 @@ switched off everywhere: all G=20 genes enter every fit.
 | CIBERSORT (\nu-SVR) | [`deconvolute_ratios_cibersort()`](https://bastienchassagnol.github.io/DeCovarT/reference/deconvolute_ratios_Marquardt_Levenberg.md) | true means | none |
 | Newton–Raphson | [`deconvolute_ratios_Newton_Raphson()`](https://bastienchassagnol.github.io/DeCovarT/reference/deconvolute_ratios_Marquardt_Levenberg.md) | true moments | Wald, ILR, profile, oracle |
 | L-BFGS-B | [`deconvolute_ratios_L_BFGS_B()`](https://bastienchassagnol.github.io/DeCovarT/reference/deconvolute_ratios_Marquardt_Levenberg.md) | true moments | Wald, ILR |
-| Firth | [`fit_firth_decovart()`](https://bastienchassagnol.github.io/DeCovarT/reference/fit_firth_decovart.md) | true moments | Wald, ILR |
-| MEAD | `MEAD::MEAD()` (GitHub, commit `d66fa10`) | reference panel, cohort of N bulks | native sandwich interval |
+| Firth | [`fit_firth_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/fit_firth_population.md) | true moments | Wald, ILR |
+| MEAD | [`MEAD::MEAD()`](https://rdrr.io/pkg/MEAD/man/MEAD.html) (GitHub, commit `d66fa10`) | reference panel, cohort of N bulks | native sandwich interval |
 | RNA-Sieve | `rnasieve` 0.1.4 (Python) | reference panel, cohort of N bulks | released, Fisher and Godambe (see below) |
 | ReDeconv | `redeconv` 1.2.1 (Python) | true means and standard deviations | none |
 
@@ -276,11 +276,11 @@ Table 5: Methods of the covariance-driven benchmark.
   for both optimisers, so it appears once.
 - **Second-generation methods** run from their authors’ code, with gene
   selection and preprocessing filters off and the other defaults kept
-  (`scripts/benchmark_metrics/second_generation_methods.R`; the Python
-  ones through a `uv` project in `scripts/benchmark_metrics/python/`,
-  exchanging CSV files with R). MEAD and RNA-Sieve read a reference
-  panel of R purified profiles per type drawn **independently** of the
-  bulks
+  ([`run_competitor_batch()`](https://bastienchassagnol.github.io/DeCovarT/reference/run_competitor_batch.md);
+  the Python ones through a `uv` project in `inst/python/` of the
+  package, exchanging CSV files with R). MEAD and RNA-Sieve read a
+  reference panel of R purified profiles per type drawn
+  **independently** of the bulks
   ([`simulate_reference_replicates()`](https://bastienchassagnol.github.io/DeCovarT/reference/simulate_reference_replicates.md),
   its own seed), and are fitted on the cohort of the N bulks of a
   scenario, whereas DeCovarT fits one bulk at a time.
@@ -579,16 +579,16 @@ benchmarked as its own method
 With N=1, the honest frequentist statement for a rare type is still the
 restricted LRT / parametric bootstrap of the MLE article, not a Wald
 ellipse from
-[`vcov_ilr_delta()`](https://bastienchassagnol.github.io/DeCovarT/reference/vcov_ilr_delta.md).
+[`vcov_ilr_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/vcov_ilr_population.md).
 
 ### See also
 
 - Bivariate toy:
   [§2.2](https://bastienchassagnol.github.io/DeCovarT/articles/R1-bivariate-toy.md)
-- Bivariate toy on the single-cell model:
-  [§2.4](https://bastienchassagnol.github.io/DeCovarT/articles/R3-bivariate-single-cell.md)
-- Single-cell, two lineages:
-  [§2.5](https://bastienchassagnol.github.io/DeCovarT/articles/R4-single-cell-hierarchical.md)
+- Bivariate toy on the single-cell model: [§2.2, single-cell
+  law](https://bastienchassagnol.github.io/DeCovarT/articles/R3-bivariate-single-cell.md)
+- The same means and compositions under both laws: [matched
+  core](https://bastienchassagnol.github.io/DeCovarT/articles/R2-matched-core.md)
 - Moment generator: [How to build synthetic
   scenarios](https://bastienchassagnol.github.io/DeCovarT/articles/04-1-synthetic-scenarios.md)
 - Overlap and SPD distances: [Distances, overlap, and covariance

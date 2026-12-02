@@ -23,50 +23,20 @@
 
 | Extension | What changes in DeCovarT | Section |
 |----|----|----|
-| Lineage hierarchy | parent–child equality or penalty on \boldsymbol{p} | [Sec. 2](#sec-hierarchical-deconvolution) |
-| Sample covariates | \boldsymbol{p}\_{\cdot i} or \boldsymbol{\mu} depend on covariates | [Sec. 3](#sec-covariates) |
-| Incomplete reference | one unknown component | [Sec. 4](#sec-semi-reference) |
-| Isoforms, proteins, other modalities | stacked features, block covariance | [Sec. 5](#sec-isoforms), [Sec. 6](#sec-multiomics) |
-| Spatial spots | neighbouring spots share information | [Sec. 7](#sec-spatial) |
-| Time-resolved composition | \boldsymbol{p} evolves along time | [Sec. 8](#sec-dynamics) |
-| Continuous states | archetypes instead of discrete types | [Sec. 9](#sec-archetypes) |
-| Ensembles | combine several estimators | [Sec. 10](#sec-ensembles) |
-| Three covariance layers | within-donor, between-donor, measurement noise | [Sec. 1](#sec-tracks) |
-| Gene-wise platform scale | \tilde b_g fitted off the sample being deconvolved | [Sec. 1.1](#sec-platform-scale) |
-| Weights and robust losses | GLS, gene weights, robust regression | [Sec. 11](#sec-robust-gls) |
-| Gene compositions | a second simplex for genes | [Sec. 12](#sec-logit-normal-compositional) |
+| Lineage hierarchy | parent–child equality or penalty on \boldsymbol{p} | [Sec. 1](#sec-hierarchical-deconvolution) |
+| Sample covariates | \boldsymbol{p}\_{\cdot i} or \boldsymbol{\mu} depend on covariates | [Sec. 2](#sec-covariates) |
+| Incomplete reference | one unknown component | [Sec. 3](#sec-semi-reference) |
+| Isoforms, proteins, other modalities | stacked features, block covariance | [Sec. 4](#sec-isoforms), [Sec. 5](#sec-multiomics) |
+| Spatial spots | neighbouring spots share information | [Sec. 6](#sec-spatial) |
+| Time-resolved composition | \boldsymbol{p} evolves along time | [Sec. 7](#sec-dynamics) |
+| Continuous states | archetypes instead of discrete types | [Sec. 8](#sec-archetypes) |
+| Ensembles | combine several estimators | [Sec. 9](#sec-ensembles) |
+| Three covariance layers | within-donor, between-donor, measurement noise | **?@sec-tracks** |
+| Gene-wise platform scale | \tilde b_g fitted off the sample being deconvolved | **?@sec-platform-scale** |
+| Weights and robust losses | GLS, gene weights, robust regression | [Sec. 10](#sec-robust-gls) |
+| Gene compositions | a second simplex for genes | [Sec. 11](#sec-logit-normal-compositional) |
 
 Table 1: Extensions and the part of the model each one changes.
-
-## Three covariance layers
-
-With R\ge 2 reference donors the single-cell model separates three
-covariance layers that one donor cannot ([reference
-moments](https://bastienchassagnol.github.io/DeCovarT/articles/02-1-single-cell-generative-optimisation.html#sec-reference)).
-Independent cells add, so the within-donor covariance is linear in
-\boldsymbol{p}. One population profile per type is shared by its cells,
-so the between-donor covariance is quadratic in \boldsymbol{p}. A third
-term is the diagonal measurement noise \boldsymbol{D}\_i. The population
-plug-in keeps the quadratic layer. The released single-cell fit keeps
-the linear layer. Mean-only and weighted least-squares engines share the
-linear mean and the simplex, not this covariance.
-
-### Gene-wise platform scale
-
-A protocol shift can be gene-specific, y\_{gi}\approx\tilde b_g\\ a_i
-n_i\sum_j p\_{ji}\tilde\mu\_{gj}. Fitting \tilde{\boldsymbol{b}} on the
-bulk sample being deconvolved lets the scale absorb the residual, and
-\boldsymbol{p}\_{\cdot i} is then unidentified. The ratio is estimated
-on an external paired cohort, or it is not estimated. The argument is in
-the [single-cell generative
-vignette](https://bastienchassagnol.github.io/DeCovarT/articles/02-1-single-cell-generative-optimisation.md)
-(gene-wise platform ratio).
-
-Notation: gene g, cell type j, bulk sample i; \boldsymbol{y}\_{\cdot i}
-the bulk profile; \boldsymbol{p}\_{\cdot i} the cell fractions;
-\boldsymbol{\mu}\_{\cdot j} and \boldsymbol{\Sigma}\_j the reference
-moments; \boldsymbol{x}\_{\cdot j,i} the purified profile of type j in
-sample i.
 
 ## Lineage-aware hierarchical deconvolution
 
@@ -222,7 +192,7 @@ tree idea to spots with an `RCTD` back-end ([Zou et al.
 lineage prior for differential expression rather than for \boldsymbol{p}
 ([Xu et al. 2025](#ref-xuScdetectNovelStatisticalModel2025)). Archetypes
 and cell states (type versus shared gene-expression programmes) are
-taken up in [Sec. 9](#sec-archetypes).
+taken up in [Sec. 8](#sec-archetypes).
 
 ## Sample-level covariates
 
@@ -258,7 +228,54 @@ with \psi the [additive logistic
 map](https://bastienchassagnol.github.io/DeCovarT/articles/01-1-population-generative-optimisation.html#eq-alr-maps).
 This is the setting in which a future
 [`predict()`](https://rdrr.io/r/stats/predict.html) method on new
-\boldsymbol{z} would be meaningful.
+\boldsymbol{z} would be meaningful. The two-arm comparison of the
+single-cell inference vignette is its simplest case: \boldsymbol
+z_i=(1,D_i)^{\top}, a random effect \boldsymbol u_i\sim\mathcal
+N(\boldsymbol 0,\boldsymbol\Xi\_{D_i}) with arm-specific covariance, and
+a measurement layer \boldsymbol U_i for the deconvolution error
+([two-level
+model](https://bastienchassagnol.github.io/DeCovarT/articles/02-2-single-cell-inference.html#sec-sc-groups-strategies)).
+Its omnibus test and per-type contrasts are a general linear hypothesis
+\mathbf L\operatorname{vec}(B)=\boldsymbol 0
+([contrasts](https://bastienchassagnol.github.io/DeCovarT/articles/02-2-single-cell-inference.html#sec-sc-groups-glh));
+a longer \boldsymbol z_i (time, batch, sex) adds rows to B and columns
+to \mathbf L without changing the machinery. ALR coordinates, as here,
+or ILR coordinates, as in 2.2, differ by a change of basis; the real
+choice is between a regression of the mean coordinates and a regression
+of the mean proportions, two different estimands ([two
+estimands](https://bastienchassagnol.github.io/DeCovarT/articles/02-2-single-cell-inference.html#sec-sc-groups-estimands)).
+
+> **Note 1: Repeated bulks of one individual: `imply`**
+>
+> `imply` uses repeated bulk samples of the same subjects, for instance
+> several regions of one brain or several visits ([Meng et al.
+> 2024](#ref-mengImplyImprovingCelltype2024)). Its stage II fits, gene
+> by gene, a linear mixed model whose fixed effects are the group-wise
+> average expression of each cell type and whose random effects are the
+> subject-level deviations from it, \mathbb
+> E(y\_{g,ni})=\sum_j(m\_{gj}+\beta\_{gj}z_n+u\_{gjn})\hat\theta\_{j,ni},
+> with the stage-I proportions as covariates, by penalised least squares
+> with REML (pp. 4–5); r\_{gjn}=\hat m\_{gj}+z_n\hat\beta\_{gj}+\hat
+> u\_{gjn} is the subject’s own reference, used in stage III to
+> deconvolve that subject’s samples again. The repeated samples of one
+> subject are assumed to share one reference and to differ only in
+> composition (p. 4), so time enters only through the composition; the
+> authors list variation of the reference between time points as future
+> work (pp. 13–14). They present `imply` as the only method that
+> re-estimates proportions with subject-specific references from
+> longitudinal bulk data, and credit ISLET with the first
+> individual-specific references from repeated samples (p. 12). The
+> details and our reading are in the
+> [review](https://bastienchassagnol.github.io/DeCovarT/articles/05-1-review-distribution-aware.html#sec-imply).
+>
+> For time-resolved compositions, the two ideas combine: a subject
+> random effect on the reference, as in `imply`, and a time-dependent
+> composition model [Eq. 8](#eq-covariate-composition) with \boldsymbol
+> z\_{ni} holding the visit time, tested with the contrasts above. It
+> needs the same individual sampled repeatedly. Bulks at successive
+> times taken from different specimens, as with destructive sampling,
+> have no subject to share a random effect, and time is then one more
+> column of \boldsymbol z_i.
 
 A known sequencing exposure s\_{i} is a **multiplicative** scale,
 \boldsymbol{y}\_{\cdot
@@ -378,7 +395,7 @@ per spot ([Lobo et al.
 **cell-type mismatch**, missing types are mostly absorbed by the most
 similar column of \boldsymbol{\mu} ([Mahamune et al.
 2025](#ref-mahamuneSystematicEvaluationRobustnessDeconvolution2025)) —
-the spatial counterpart of [Sec. 4](#sec-semi-reference).
+the spatial counterpart of [Sec. 3](#sec-semi-reference).
 
 ## Time-resolved composition
 
@@ -740,6 +757,11 @@ McGregor, Kevin, Nneka Okaeme, Reihane Khorasaniha, et al. 2026.
 ‘Proportionality-Based Association Metrics in Count Compositional Data’.
 *NAR Genomics and Bioinformatics* 8 (3): lqag102.
 <https://doi.org/10.1093/nargab/lqag102>.
+
+Meng, Guanqun, Yue Pan, Wen Tang, et al. 2024. ‘Imply: Improving
+Cell-Type Deconvolution Accuracy Using Personalized Reference Profiles’.
+*Genome Medicine* 16 (1): 65.
+<https://doi.org/10.1186/s13073-024-01338-z>.
 
 Mohammadi, Shahin, Jose Davila-Velderrain, and Manolis Kellis. 2020. ‘A
 Multiresolution Framework to Characterize Single-Cell State Landscapes’.

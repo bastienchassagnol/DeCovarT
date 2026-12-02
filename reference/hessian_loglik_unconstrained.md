@@ -51,7 +51,7 @@ unchanged. Taking expectations under
 \boldsymbol{\Sigma}(\boldsymbol{p}))\\ cancels the determinant and
 residual traces, leaving exactly
 \\\mathbb{E}\[-\mathbf{H}\]=I(\boldsymbol{p})\\ of
-[`expected_fisher_unconstrained()`](https://bastienchassagnol.github.io/DeCovarT/reference/expected_fisher_unconstrained.md).
+[`expected_fisher_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/expected_fisher_population.md).
 
 ## Examples
 

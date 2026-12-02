@@ -114,9 +114,8 @@ deconvolute_ratios_gradient_descent(
 
 - initial_p:
 
-  Optional start: `NULL` / `"barycentre"` (default equi-balanced), a
-  length-\\J\\ numeric vector, `"dirichlet"`, or `"qp"` (mean-only
-  simplex QP). See
+  Optional start: `NULL` (default, the floored `lsei` estimate),
+  `"barycentre"`, a length-\\J\\ numeric vector, or `"dirichlet"`. See
   [`starting_simplex()`](https://bastienchassagnol.github.io/DeCovarT/reference/starting_simplex.md).
   Starts on a simplex face are nudged into the interior so the ILR map
   is defined (ILR methods) and so L-BFGS-B does not start on a
@@ -127,7 +126,7 @@ deconvolute_ratios_gradient_descent(
   Dirichlet concentration when `initial_p = "dirichlet"` (default `1`:
   uniform on the simplex; \\\alpha\>1\\ centre-biased; \\\alpha\<1\\
   face-biased). Independent draws are independent restarts; use
-  [`multistart_decovart()`](https://bastienchassagnol.github.io/DeCovarT/reference/multistart_decovart.md)
+  [`multistart_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/multistart_population.md)
   to sequence several.
 
 ## Value
@@ -182,7 +181,7 @@ recovering sample-specific latents is a Bayesian / MAP problem
   log-likelihood at which the solver stops
   (`factr = epsilon / .Machine$double.eps`). Wald standard errors use
   the ILR expected-Fisher map
-  [`vcov_ilr_delta()`](https://bastienchassagnol.github.io/DeCovarT/reference/vcov_ilr_delta.md)
+  [`vcov_ilr_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/vcov_ilr_population.md)
   and are undefined on a face.
 
 - `deconvolute_ratios_Newton_Raphson()`: Newton–Raphson on ILR
@@ -213,7 +212,7 @@ Deconvolution of Human Immune Cell Types.” *Cell Reports*, **26**.
 ## Examples
 
 ``` r
-set.seed(1)
+withr::local_seed(1)
 genes <- paste0("g", 1:2)
 cts <- paste0("ct", 1:2)
 mu <- matrix(c(20, 22, 22, 20), nrow = 2, dimnames = list(genes, cts))
@@ -225,5 +224,5 @@ Sigma <- array(
 y <- drop(mu %*% c(0.6, 0.4) + rnorm(2, sd = 0.1))
 deconvolute_ratios_Marquardt_Levenberg(y, mu, Sigma, itmax = 50)
 #>       ct1       ct2 
-#> 0.5805233 0.4194767 
+#> 0.5796937 0.4203063 
 ```

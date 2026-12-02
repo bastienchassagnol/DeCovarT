@@ -94,15 +94,19 @@ deconvolute_single_cell(
 
 - initial_p:
 
-  Optional start. `NULL` uses the free-scale least-squares start; a
-  length-\\J\\ numeric vector is moved into the open simplex with
+  Optional start. `NULL` uses, with known scales, the `lsei` estimate on
+  the bulk per cell \\\boldsymbol y/c\\ (as the population solvers,
+  [`starting_simplex()`](https://bastienchassagnol.github.io/DeCovarT/reference/starting_simplex.md))
+  and otherwise the free-scale least-squares start, both floored at
+  `1e-3` off the faces; a length-\\J\\ numeric vector is moved into the
+  open simplex with
   [`repair_simplex()`](https://bastienchassagnol.github.io/DeCovarT/reference/repair_simplex.md);
   `"lbfgsb"` first fits the model with `optimiser = "lbfgsb"` (same
   scales and tolerances) and starts from that fit. Newton is sensitive
   to its start: from the least-squares start it can stop early at a
   lower likelihood, while a warm start from L-BFGS-B polishes that
   optimum with second-order steps.
-  [`multistart_decovart()`](https://bastienchassagnol.github.io/DeCovarT/reference/multistart_decovart.md)
+  [`multistart_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/multistart_population.md)
   with `solver = deconvolute_single_cell` refits from several starts.
 
 - mean_scale, variance_scale:
@@ -160,7 +164,7 @@ mu <- matrix(
 sigma <- array(0, c(4, 4, 2), dimnames = list(genes, genes, cts))
 sigma[,, 1] <- diag(0.05, 4)
 sigma[,, 2] <- diag(0.05, 4)
-set.seed(1)
+withr::local_seed(1)
 sim <- simulate_bulk_from_cells(
   mu,
   sigma,
@@ -170,6 +174,6 @@ sim <- simulate_bulk_from_cells(
 )
 fit <- deconvolute_single_cell(sim$Y[, 1], mu, sigma)
 round(fit$p, 3)
-#>   ct1   ct2 
-#> 0.798 0.202 
+#> ct1 ct2 
+#> 0.8 0.2 
 ```

@@ -31,7 +31,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DeCovarT</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">2.7.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">3.0.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -55,12 +55,16 @@
     <li><h6 class="dropdown-header" data-toc-skip>2 · Single-cell references</h6></li>
     <li><a class="dropdown-item" href="../articles/02-1-single-cell-generative-optimisation.html"><span class="fa fa-align-left"></span> 2.1 · Reference moments, alignment strategies and the profile fit</a></li>
     <li><a class="dropdown-item" href="../articles/02-2-single-cell-inference.html"><span class="fa fa-chart-line"></span> 2.2 · Profile information, intervals and the REML calibration</a></li>
+    <li><a class="dropdown-item" href="../articles/02-3-population-single-cell-bridge.html"><span class="fa fa-code-branch"></span> 2.3 · Population and single-cell laws: one class, two mechanisms</a></li>
     <li><h6 class="dropdown-header" data-toc-skip>3 · Estimating the reference: genes and covariances</h6></li>
     <li><a class="dropdown-item" href="../articles/03-1-feature-selection.html"><span class="fa fa-filter"></span> 3.1 · Gene selection for reference-based deconvolution</a></li>
     <li><a class="dropdown-item" href="../articles/03-2-covariance-network-estimation.html"><span class="fa fa-project-diagram"></span> 3.2 · Cell-type covariance for the plug-in</a></li>
+    <li><a class="dropdown-item" href="../articles/03-3-measurement-expression-models.html"><span class="fa fa-microscope"></span> 3.3 · Measurement and expression models of single-cell counts</a></li>
     <li><h6 class="dropdown-header" data-toc-skip>4 · Benchmark design</h6></li>
-    <li><a class="dropdown-item" href="../articles/04-1-synthetic-scenarios.html"><span class="fa fa-flask"></span> 4.1 · Synthetic scenarios (means, covariance, ADEMP)</a></li>
+    <li><a class="dropdown-item" href="../articles/04-1-synthetic-scenarios.html"><span class="fa fa-flask"></span> 4.1 · Synthetic scenarios: mean profiles, descriptors, ADEMP</a></li>
     <li><a class="dropdown-item" href="../articles/04-2-distances-overlap-metrics.html"><span class="fa fa-ruler"></span> 4.2 · Distances, overlap, and covariance information</a></li>
+    <li><a class="dropdown-item" href="../articles/04-3-covariance-structures.html"><span class="fa fa-shapes"></span> 4.3 · Covariance structures and the covariance share of the information</a></li>
+    <li><a class="dropdown-item" href="../articles/04-4-network-overlap.html"><span class="fa fa-circle-nodes"></span> 4.4 · Gene networks with a target overlap</a></li>
     <li><h6 class="dropdown-header" data-toc-skip>5 · Review and perspectives</h6></li>
     <li><a class="dropdown-item" href="../articles/05-1-review-distribution-aware.html"><span class="fa fa-book"></span> 5.1 · Review: deconvolution with reference distributions</a></li>
     <li><a class="dropdown-item" href="../articles/05-2-bayesian-wiener.html"><span class="fa fa-wave-square"></span> 5.2 · Bayesian DeCovarT: latent profiles and the Wiener filter</a></li>
@@ -70,8 +74,9 @@
     <li><h6 class="dropdown-header" data-toc-skip>Simulation study (article §2)</h6></li>
     <li><a class="dropdown-item" href="../articles/R1-bivariate-toy.html"><span class="fa fa-chart-bar"></span> §2.2 · Bivariate toy (J = 2, G = 2)</a></li>
     <li><a class="dropdown-item" href="../articles/R2-covariance-driven.html"><span class="fa fa-network-wired"></span> §2.3 · Covariance-driven hybrid (J = 3, G = 20)</a></li>
-    <li><a class="dropdown-item" href="../articles/R3-bivariate-single-cell.html"><span class="fa fa-chart-column"></span> §2.4 · Bivariate toy, single-cell model (J = 2, G = 2)</a></li>
-    <li><a class="dropdown-item" href="../articles/R4-single-cell-hierarchical.html"><span class="fa fa-sitemap"></span> §2.5 · Single-cell, two lineages (J = 4)</a></li>
+    <li><a class="dropdown-item" href="../articles/R3-bivariate-single-cell.html"><span class="fa fa-chart-column"></span> §2.2 (single-cell law) · Bivariate toy, single-cell model (J = 2, G = 2)</a></li>
+    <li><a class="dropdown-item" href="../articles/R2-matched-core.html"><span class="fa fa-scale-balanced"></span> §2.4 · Matched core, single-cell and population laws (J = 3, G = 20)</a></li>
+    <li><a class="dropdown-item" href="../articles/R4-reference-estimation.html"><span class="fa fa-sliders"></span> §2.4 (continued) · Reference estimation, regularised covariances (J = 3, G = 20 to 200)</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Supplementary appendix</h6></li>
     <li><a class="dropdown-item" href="../articles/S1-identifiability.html"><span class="fa fa-vial"></span> S1 · Identifiability (ch. 1)</a></li>
@@ -80,6 +85,8 @@
     <li><a class="dropdown-item" href="../articles/S4-covariance-modeling.html"><span class="fa fa-layer-group"></span> S4 · Covariance modelling assumptions (ch. 1)</a></li>
     <li><a class="dropdown-item" href="../articles/S5-misspecification.html"><span class="fa fa-triangle-exclamation"></span> S5 · Model misspecification (ch. 4)</a></li>
     <li><a class="dropdown-item" href="../articles/S6-feature-screening-scenario.html"><span class="fa fa-dna"></span> S6 · Gene-screening scenario (ch. 3)</a></li>
+    <li><a class="dropdown-item" href="../articles/S7-single-cell-network-driven.html"><span class="fa fa-sitemap"></span> S7 · Single-cell scenario, network-driven, and technical stress (perspective)</a></li>
+    <li><a class="dropdown-item" href="../articles/S9-hierarchical-bridge-scenario.html"><span class="fa fa-bridge"></span> S9 · Hierarchical bridge between the two laws (perspective)</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html"><span class="fa fa-newspaper"></span> News</a></li>
@@ -108,7 +115,7 @@
       <img src="../logo.svg" class="logo" alt=""><h1>Appendix S1 — Regular-case MLE properties and identifiability</h1>
       <p class="subtitle">Full script: <code>scripts/supp_S1_identifiability.R</code></p>
       <p class="author">Bastien Chassagnol</p>
-      <p class="date">28 Nov 2026</p>
+      <p class="date">2 Dec 2026</p>
 
       <small class="dont-index">Source: <a href="https://github.com/bastienchassagnol/DeCovarT/blob/main/vignettes/S1-identifiability.qmd" class="external-link"><code>vignettes/S1-identifiability.qmd</code></a></small>
       <div class="d-none name"><code></code></div>
@@ -153,7 +160,7 @@
 </div>
 <section class="section level2"><h2 id="sec-interior-regular">Regular case: interior of the simplex<a class="anchor" aria-label="anchor" href="#sec-interior-regular"></a>
 </h2>
-<p>The generating composition below is strictly positive. That is the setting in which <code><a href="../reference/fit_decovart.html">fit_decovart()</a></code> Wald intervals are defined and the score equations of <a href="01-2-population-inference.html#eq-loglik">the convolution log-likelihood</a> are regular.</p>
+<p>The generating composition below is strictly positive. That is the setting in which <code><a href="../reference/fit_population.html">fit_population()</a></code> Wald intervals are defined and the score equations of <a href="01-2-population-inference.html#eq-loglik">the convolution log-likelihood</a> are regular.</p>
 <section class="level2"><h3 id="sec-affine">Gene-wise affine equivariance<a class="anchor" aria-label="anchor" href="#sec-affine"></a>
 </h3>
 <p>Let <span class="math inline">D=\mathrm{diag}(s_1,\ldots,s_G)</span> with <span class="math inline">s_g\neq 0</span> and <span class="math inline">\boldsymbol{m}\in\mathbb{R}^{G}</span>. The same gene-wise map applied to bulk, means and covariances, <span class="math display">
@@ -171,7 +178,7 @@
 <p>A logarithm is not affine. It is concave, so Jensen’s inequality changes first and second moments, and <span class="math inline">\log(\boldsymbol{\mu}\boldsymbol{p})\neq(\log\boldsymbol{\mu})\boldsymbol{p}</span>. <code>CIBERSORT</code> therefore requires non-negative expression, no missing values, and a non-log linear scale <span class="citation" data-cites="newmanRobustEnumerationCell2015">(<a href="#ref-newmanRobustEnumerationCell2015" role="doc-biblioref">Newman et al. 2015</a>)</span>.</p>
 <div class="cell">
 <details class="code-fold"><summary>Show the code</summary><div class="sourceCode cell-code" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">fit_raw</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/fit_decovart.html">fit_decovart</a></span><span class="op">(</span></span>
+<code class="sourceCode R"><span><span class="va">fit_raw</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/fit_population.html">fit_population</a></span><span class="op">(</span></span>
 <span>  <span class="va">mu</span>,</span>
 <span>  <span class="va">y</span>,</span>
 <span>  Sigma <span class="op">=</span> <span class="va">Sigma</span>,</span>
@@ -194,7 +201,7 @@
 <span>  <span class="va">Sigma_star</span>,</span>
 <span>  itmax <span class="op">=</span> <span class="fl">80</span></span>
 <span><span class="op">)</span></span>
-<span><span class="va">fit_z</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/fit_decovart.html">fit_decovart</a></span><span class="op">(</span></span>
+<span><span class="va">fit_z</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/fit_population.html">fit_population</a></span><span class="op">(</span></span>
 <span>  <span class="va">mu</span>,</span>
 <span>  <span class="va">y</span>,</span>
 <span>  Sigma <span class="op">=</span> <span class="va">Sigma</span>,</span>
@@ -245,7 +252,7 @@
 <span><span class="op">}</span></span>
 <span></span>
 <span><span class="va">fit_spec</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">y</span>, <span class="va">S</span><span class="op">)</span> <span class="op">{</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/base/drop.html" class="external-link">drop</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/coef.html" class="external-link">coef</a></span><span class="op">(</span><span class="fu"><a href="../reference/fit_decovart.html">fit_decovart</a></span><span class="op">(</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/drop.html" class="external-link">drop</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/coef.html" class="external-link">coef</a></span><span class="op">(</span><span class="fu"><a href="../reference/fit_population.html">fit_population</a></span><span class="op">(</span></span>
 <span>    <span class="va">mu</span>,</span>
 <span>    <span class="va">y</span>,</span>
 <span>    Sigma <span class="op">=</span> <span class="va">S</span>,</span>
@@ -262,18 +269,18 @@
 <span><span class="va">rmse</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/apply.html" class="external-link">apply</a></span><span class="op">(</span><span class="va">est</span>, <span class="fl">2</span>, <span class="kw">function</span><span class="op">(</span><span class="va">p_hat</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/MathFun.html" class="external-link">sqrt</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="op">(</span><span class="va">p_hat</span> <span class="op">-</span> <span class="va">p_true</span><span class="op">)</span><span class="op">^</span><span class="fl">2</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>estimates <span class="op">=</span> <span class="va">est</span>, rmse_to_truth <span class="op">=</span> <span class="va">rmse</span><span class="op">)</span></span>
 <span><span class="co">#&gt; $estimates</span></span>
-<span><span class="co">#&gt;          full celltype_diagonal gls_fixed</span></span>
-<span><span class="co">#&gt; ct1 0.6112459         0.6112459 0.6121588</span></span>
-<span><span class="co">#&gt; ct2 0.3887541         0.3887541 0.3878412</span></span>
+<span><span class="co">#&gt;         full celltype_diagonal gls_fixed</span></span>
+<span><span class="co">#&gt; ct1 0.611246          0.611246 0.6121588</span></span>
+<span><span class="co">#&gt; ct2 0.388754          0.388754 0.3878412</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; $rmse_to_truth</span></span>
 <span><span class="co">#&gt;              full celltype_diagonal         gls_fixed </span></span>
-<span><span class="co">#&gt;        0.01124588        0.01124588        0.01215877</span></span></code></pre></div>
+<span><span class="co">#&gt;        0.01124598        0.01124598        0.01215877</span></span></code></pre></div>
 </details>
 </div>
 </section><section class="level2"><h3 id="sec-init-seeds">Random ILR starts<a class="anchor" aria-label="anchor" href="#sec-init-seeds"></a>
 </h3>
-<p>Marquardt–Levenberg and Newton–Raphson maximise the convolution log-likelihood with analytic Hessians. That is cheaper per step than a first-order quasi-Newton map, but a start near a simplex face can stall on a plateau. Three Dirichlet<span class="math inline">(1,1)</span> draws (<code>starting_simplex(..., "dirichlet")</code>, seeds 11, 22 and 33) are passed as <code>initial_p</code> on the same perturbed bulk. Concentration <span class="math inline">\alpha=1</span> is uniform on the simplex; <span class="math inline">\alpha&gt;1</span> is centre-biased and <span class="math inline">\alpha&lt;1</span> is face-biased. Sequence several draws (or <a href="../reference/multistart_decovart.html"><code>multistart_decovart()</code></a>) rather than a single random start. A QP warm start is <code>initial_p = "qp"</code>. On this well-conditioned interior toy the second-order estimates should agree; a spread of several percentage points is a warning that the start has trapped the solver.</p>
+<p>Marquardt–Levenberg and Newton–Raphson maximise the convolution log-likelihood with analytic Hessians. That is cheaper per step than a first-order quasi-Newton map, but a start near a simplex face can stall on a plateau. Three Dirichlet<span class="math inline">(1,1)</span> draws (<code>starting_simplex(..., "dirichlet")</code>, seeds 11, 22 and 33) are passed as <code>initial_p</code> on the same perturbed bulk. Concentration <span class="math inline">\alpha=1</span> is uniform on the simplex; <span class="math inline">\alpha&gt;1</span> is centre-biased and <span class="math inline">\alpha&lt;1</span> is face-biased. Sequence several draws (or <a href="../reference/multistart_population.html"><code>multistart_population()</code></a>) rather than a single random start. A QP warm start is <code>initial_p = "qp"</code>. On this well-conditioned interior toy the second-order estimates should agree; a spread of several percentage points is a warning that the start has trapped the solver.</p>
 <div class="cell">
 <details class="code-fold"><summary>Show the code</summary><div class="sourceCode cell-code" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">seeds</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">11L</span>, <span class="fl">22L</span>, <span class="fl">33L</span><span class="op">)</span></span>
@@ -334,13 +341,13 @@
 <p>Standard deconvolution theory assumes that the mean signature <span class="math inline">\boldsymbol{\mu}</span> has full column rank. That is <strong>sufficient</strong> for identifiability of <span class="math inline">\boldsymbol{p}</span> but <strong>not necessary</strong>: the convolution law also depends on <span class="math inline">\boldsymbol{\Sigma}(\boldsymbol{p})=\sum_{j}p_{j}^{2}\boldsymbol{\Sigma}_{j}</span> (<a href="01-2-population-inference.html#prp-identifiability">proposition</a>). Identical means with distinct covariances remain identifiable; the negative control is identical means <em>and</em> proportional covariances.</p>
 <section class="level2"><h3 id="sec-collinearity">Collinear mean columns<a class="anchor" aria-label="anchor" href="#sec-collinearity"></a>
 </h3>
-<p><code><a href="../reference/fit_decovart.html">fit_decovart()</a></code> flags collinear mean columns as a numerical hazard even when the covariance tensor separates the types.</p>
+<p><code><a href="../reference/fit_population.html">fit_population()</a></code> flags collinear mean columns as a numerical hazard even when the covariance tensor separates the types.</p>
 <div class="cell">
 <details class="code-fold"><summary>Show the code</summary><div class="sourceCode cell-code" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">mu2</span> <span class="op">&lt;-</span> <span class="va">mu</span></span>
 <span><span class="va">mu2</span><span class="op">[</span>, <span class="fl">2</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="va">mu2</span><span class="op">[</span>, <span class="fl">1</span><span class="op">]</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/conditions.html" class="external-link">tryCatch</a></span><span class="op">(</span></span>
-<span>  <span class="fu"><a href="../reference/fit_decovart.html">fit_decovart</a></span><span class="op">(</span></span>
+<span>  <span class="fu"><a href="../reference/fit_population.html">fit_population</a></span><span class="op">(</span></span>
 <span>    <span class="va">mu2</span>,</span>
 <span>    <span class="va">y</span>,</span>
 <span>    Sigma <span class="op">=</span> <span class="va">Sigma</span>,</span>
@@ -372,7 +379,7 @@
 <span><span class="fu"><a href="https://rdrr.io/r/base/qr.html" class="external-link">qr</a></span><span class="op">(</span><span class="va">mu3</span><span class="op">)</span><span class="op">$</span><span class="va">rank</span></span>
 <span><span class="co">#&gt; [1] 2</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/conditions.html" class="external-link">tryCatch</a></span><span class="op">(</span></span>
-<span>  <span class="fu"><a href="../reference/fit_decovart.html">fit_decovart</a></span><span class="op">(</span></span>
+<span>  <span class="fu"><a href="../reference/fit_population.html">fit_population</a></span><span class="op">(</span></span>
 <span>    <span class="va">mu3</span>,</span>
 <span>    <span class="va">y3</span>,</span>
 <span>    Sigma <span class="op">=</span> <span class="va">Sigma3</span>,</span>
@@ -438,7 +445,7 @@
 </h4>
 <ul>
 <li>
-<strong>S1a (boundary):</strong> NNLS clips to zero by construction. Wald intervals from <code><a href="../reference/fit_decovart.html">confint.decovart_fit()</a></code> are undefined on a face; use <a href="../reference/lrt_decovart.html"><code>lrt_decovart()</code></a> / <a href="../reference/confint_profile_decovart.html"><code>confint_profile_decovart()</code></a> with chi-bar-square calibration (<a href="01-2-population-inference.html#sec-boundary">boundary nulls</a>).</li>
+<strong>S1a (boundary):</strong> NNLS clips to zero by construction. Wald intervals from <code><a href="../reference/fit_population.html">confint.decovart_fit()</a></code> are undefined on a face; use <a href="../reference/lrt_population.html"><code>lrt_population()</code></a> / <a href="../reference/confint_profile_population.html"><code>confint_profile_population()</code></a> with chi-bar-square calibration (<a href="01-2-population-inference.html#sec-boundary">boundary nulls</a>).</li>
 <li>
 <strong>S1b (same means):</strong> RMSE decreases as covariance separation grows. Below <span class="math inline">\varrho_{12}=0</span> (identical diagonal <span class="math inline">\boldsymbol{\Sigma}_j</span>) the pair is a negative control. DeCovarT’s advantage is largest when means are uninformative.</li>
 <li>

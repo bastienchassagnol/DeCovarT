@@ -54,7 +54,7 @@ y <- matrix(
 
 The generating composition below is strictly positive. That is the
 setting in which
-[`fit_decovart()`](https://bastienchassagnol.github.io/DeCovarT/reference/fit_decovart.md)
+[`fit_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/fit_population.md)
 Wald intervals are defined and the score equations of [the convolution
 log-likelihood](https://bastienchassagnol.github.io/DeCovarT/articles/01-2-population-inference.html#eq-loglik)
 are regular.
@@ -89,7 +89,7 @@ Show the code
 
 ``` r
 
-fit_raw <- fit_decovart(
+fit_raw <- fit_population(
   mu,
   y,
   Sigma = Sigma,
@@ -112,7 +112,7 @@ p_star <- deconvolute_ratios_Marquardt_Levenberg(
   Sigma_star,
   itmax = 80
 )
-fit_z <- fit_decovart(
+fit_z <- fit_population(
   mu,
   y,
   Sigma = Sigma,
@@ -177,7 +177,7 @@ gls_fixed <- function(y, mu, W) {
 }
 
 fit_spec <- function(y, S) {
-  drop(coef(fit_decovart(
+  drop(coef(fit_population(
     mu,
     y,
     Sigma = S,
@@ -194,13 +194,13 @@ est <- cbind(
 rmse <- apply(est, 2, function(p_hat) sqrt(mean((p_hat - p_true)^2)))
 list(estimates = est, rmse_to_truth = rmse)
 #> $estimates
-#>          full celltype_diagonal gls_fixed
-#> ct1 0.6112459         0.6112459 0.6121588
-#> ct2 0.3887541         0.3887541 0.3878412
+#>         full celltype_diagonal gls_fixed
+#> ct1 0.611246          0.611246 0.6121588
+#> ct2 0.388754          0.388754 0.3878412
 #> 
 #> $rmse_to_truth
 #>              full celltype_diagonal         gls_fixed 
-#>        0.01124588        0.01124588        0.01215877
+#>        0.01124598        0.01124598        0.01215877
 ```
 
 ### Random ILR starts
@@ -213,7 +213,7 @@ on a plateau. Three Dirichlet(1,1) draws
 as `initial_p` on the same perturbed bulk. Concentration \alpha=1 is
 uniform on the simplex; \alpha\>1 is centre-biased and \alpha\<1 is
 face-biased. Sequence several draws (or
-[`multistart_decovart()`](https://bastienchassagnol.github.io/DeCovarT/reference/multistart_decovart.md))
+[`multistart_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/multistart_population.md))
 rather than a single random start. A QP warm start is
 `initial_p = "qp"`. On this well-conditioned interior toy the
 second-order estimates should agree; a spread of several percentage
@@ -291,7 +291,7 @@ negative control is identical means *and* proportional covariances.
 
 ### Collinear mean columns
 
-[`fit_decovart()`](https://bastienchassagnol.github.io/DeCovarT/reference/fit_decovart.md)
+[`fit_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/fit_population.md)
 flags collinear mean columns as a numerical hazard even when the
 covariance tensor separates the types.
 
@@ -302,7 +302,7 @@ Show the code
 mu2 <- mu
 mu2[, 2] <- mu2[, 1]
 tryCatch(
-  fit_decovart(
+  fit_population(
     mu2,
     y,
     Sigma = Sigma,
@@ -336,7 +336,7 @@ dimnames(y3) <- list(genes3, "s1")
 qr(mu3)$rank
 #> [1] 2
 tryCatch(
-  fit_decovart(
+  fit_population(
     mu3,
     y3,
     Sigma = Sigma3,
@@ -382,11 +382,11 @@ N_REPLICATES <- as.integer(Sys.getenv("N_REPLICATES", unset = "1000"))
 
 - **S1a (boundary):** NNLS clips to zero by construction. Wald intervals
   from
-  [`confint.decovart_fit()`](https://bastienchassagnol.github.io/DeCovarT/reference/fit_decovart.md)
+  [`confint.decovart_fit()`](https://bastienchassagnol.github.io/DeCovarT/reference/fit_population.md)
   are undefined on a face; use
-  [`lrt_decovart()`](https://bastienchassagnol.github.io/DeCovarT/reference/lrt_decovart.md)
+  [`lrt_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/lrt_population.md)
   /
-  [`confint_profile_decovart()`](https://bastienchassagnol.github.io/DeCovarT/reference/confint_profile_decovart.md)
+  [`confint_profile_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/confint_profile_population.md)
   with chi-bar-square calibration ([boundary
   nulls](https://bastienchassagnol.github.io/DeCovarT/articles/01-2-population-inference.html#sec-boundary)).
 - **S1b (same means):** RMSE decreases as covariance separation grows.

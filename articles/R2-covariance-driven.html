@@ -32,7 +32,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DeCovarT</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">2.7.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">3.0.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -56,12 +56,16 @@
     <li><h6 class="dropdown-header" data-toc-skip>2 · Single-cell references</h6></li>
     <li><a class="dropdown-item" href="../articles/02-1-single-cell-generative-optimisation.html"><span class="fa fa-align-left"></span> 2.1 · Reference moments, alignment strategies and the profile fit</a></li>
     <li><a class="dropdown-item" href="../articles/02-2-single-cell-inference.html"><span class="fa fa-chart-line"></span> 2.2 · Profile information, intervals and the REML calibration</a></li>
+    <li><a class="dropdown-item" href="../articles/02-3-population-single-cell-bridge.html"><span class="fa fa-code-branch"></span> 2.3 · Population and single-cell laws: one class, two mechanisms</a></li>
     <li><h6 class="dropdown-header" data-toc-skip>3 · Estimating the reference: genes and covariances</h6></li>
     <li><a class="dropdown-item" href="../articles/03-1-feature-selection.html"><span class="fa fa-filter"></span> 3.1 · Gene selection for reference-based deconvolution</a></li>
     <li><a class="dropdown-item" href="../articles/03-2-covariance-network-estimation.html"><span class="fa fa-project-diagram"></span> 3.2 · Cell-type covariance for the plug-in</a></li>
+    <li><a class="dropdown-item" href="../articles/03-3-measurement-expression-models.html"><span class="fa fa-microscope"></span> 3.3 · Measurement and expression models of single-cell counts</a></li>
     <li><h6 class="dropdown-header" data-toc-skip>4 · Benchmark design</h6></li>
-    <li><a class="dropdown-item" href="../articles/04-1-synthetic-scenarios.html"><span class="fa fa-flask"></span> 4.1 · Synthetic scenarios (means, covariance, ADEMP)</a></li>
+    <li><a class="dropdown-item" href="../articles/04-1-synthetic-scenarios.html"><span class="fa fa-flask"></span> 4.1 · Synthetic scenarios: mean profiles, descriptors, ADEMP</a></li>
     <li><a class="dropdown-item" href="../articles/04-2-distances-overlap-metrics.html"><span class="fa fa-ruler"></span> 4.2 · Distances, overlap, and covariance information</a></li>
+    <li><a class="dropdown-item" href="../articles/04-3-covariance-structures.html"><span class="fa fa-shapes"></span> 4.3 · Covariance structures and the covariance share of the information</a></li>
+    <li><a class="dropdown-item" href="../articles/04-4-network-overlap.html"><span class="fa fa-circle-nodes"></span> 4.4 · Gene networks with a target overlap</a></li>
     <li><h6 class="dropdown-header" data-toc-skip>5 · Review and perspectives</h6></li>
     <li><a class="dropdown-item" href="../articles/05-1-review-distribution-aware.html"><span class="fa fa-book"></span> 5.1 · Review: deconvolution with reference distributions</a></li>
     <li><a class="dropdown-item" href="../articles/05-2-bayesian-wiener.html"><span class="fa fa-wave-square"></span> 5.2 · Bayesian DeCovarT: latent profiles and the Wiener filter</a></li>
@@ -71,8 +75,9 @@
     <li><h6 class="dropdown-header" data-toc-skip>Simulation study (article §2)</h6></li>
     <li><a class="dropdown-item" href="../articles/R1-bivariate-toy.html"><span class="fa fa-chart-bar"></span> §2.2 · Bivariate toy (J = 2, G = 2)</a></li>
     <li><a class="dropdown-item" href="../articles/R2-covariance-driven.html"><span class="fa fa-network-wired"></span> §2.3 · Covariance-driven hybrid (J = 3, G = 20)</a></li>
-    <li><a class="dropdown-item" href="../articles/R3-bivariate-single-cell.html"><span class="fa fa-chart-column"></span> §2.4 · Bivariate toy, single-cell model (J = 2, G = 2)</a></li>
-    <li><a class="dropdown-item" href="../articles/R4-single-cell-hierarchical.html"><span class="fa fa-sitemap"></span> §2.5 · Single-cell, two lineages (J = 4)</a></li>
+    <li><a class="dropdown-item" href="../articles/R3-bivariate-single-cell.html"><span class="fa fa-chart-column"></span> §2.2 (single-cell law) · Bivariate toy, single-cell model (J = 2, G = 2)</a></li>
+    <li><a class="dropdown-item" href="../articles/R2-matched-core.html"><span class="fa fa-scale-balanced"></span> §2.4 · Matched core, single-cell and population laws (J = 3, G = 20)</a></li>
+    <li><a class="dropdown-item" href="../articles/R4-reference-estimation.html"><span class="fa fa-sliders"></span> §2.4 (continued) · Reference estimation, regularised covariances (J = 3, G = 20 to 200)</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Supplementary appendix</h6></li>
     <li><a class="dropdown-item" href="../articles/S1-identifiability.html"><span class="fa fa-vial"></span> S1 · Identifiability (ch. 1)</a></li>
@@ -81,6 +86,8 @@
     <li><a class="dropdown-item" href="../articles/S4-covariance-modeling.html"><span class="fa fa-layer-group"></span> S4 · Covariance modelling assumptions (ch. 1)</a></li>
     <li><a class="dropdown-item" href="../articles/S5-misspecification.html"><span class="fa fa-triangle-exclamation"></span> S5 · Model misspecification (ch. 4)</a></li>
     <li><a class="dropdown-item" href="../articles/S6-feature-screening-scenario.html"><span class="fa fa-dna"></span> S6 · Gene-screening scenario (ch. 3)</a></li>
+    <li><a class="dropdown-item" href="../articles/S7-single-cell-network-driven.html"><span class="fa fa-sitemap"></span> S7 · Single-cell scenario, network-driven, and technical stress (perspective)</a></li>
+    <li><a class="dropdown-item" href="../articles/S9-hierarchical-bridge-scenario.html"><span class="fa fa-bridge"></span> S9 · Hierarchical bridge between the two laws (perspective)</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html"><span class="fa fa-newspaper"></span> News</a></li>
@@ -109,7 +116,7 @@
       <img src="../logo.svg" class="logo" alt=""><h1>§2.3 Covariance-driven scenario (G = 20, J = 3)</h1>
       <p class="subtitle">Full script: <code>scripts/fig03_variance_covariance_driven.R</code></p>
       <p class="author">Bastien Chassagnol</p>
-      <p class="date">28 Nov 2026</p>
+      <p class="date">2 Dec 2026</p>
 
       <small class="dont-index">Source: <a href="https://github.com/bastienchassagnol/DeCovarT/blob/main/vignettes/R2-covariance-driven.qmd" class="external-link"><code>vignettes/R2-covariance-driven.qmd</code></a></small>
       <div class="d-none name"><code></code></div>
@@ -245,7 +252,7 @@ Table 1: Exact pairwise geometry of the <span class="math inline">20\times 3</s
 </div>
 </figure>
 </div>
-<p>Each of the mean-collinear types (CT1, CT2) independently draws an undirected skeleton from one of two generators, then completes a signed precision with <code><a href="../reference/build_normalised_precision.html">build_normalised_precision()</a></code> (<a href="04-1-synthetic-scenarios.html#sec-ggm-networks">GGM networks</a>; topology families in <a href="04-1-synthetic-scenarios.html#tbl-topologies">the topology table</a>):</p>
+<p>Each of the mean-collinear types (CT1, CT2) independently draws an undirected skeleton from one of two generators, then completes a signed precision with <code><a href="../reference/build_normalised_precision.html">build_normalised_precision()</a></code> (<a href="04-4-network-overlap.html#sec-ggm-networks">GGM networks</a>; topology families in <a href="04-4-network-overlap.html#tbl-topologies">the topology table</a>):</p>
 <ul>
 <li>
 <strong>Scale-free</strong> (<code>graph_model = "scale_free"</code>): Barabási–Albert preferential attachment (<code>power = 1</code>, <code>edges_per_node = 1</code>).</li>
@@ -446,14 +453,14 @@ Table 5: Methods of the covariance-driven benchmark.
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Firth</td>
-<td style="text-align: left;"><code><a href="../reference/fit_firth_decovart.html">fit_firth_decovart()</a></code></td>
+<td style="text-align: left;"><code><a href="../reference/fit_firth_population.html">fit_firth_population()</a></code></td>
 <td style="text-align: left;">true moments</td>
 <td style="text-align: left;">Wald, ILR</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">MEAD</td>
 <td style="text-align: left;">
-<code>MEAD::MEAD()</code> (GitHub, commit <code>d66fa10</code>)</td>
+<code><a href="https://rdrr.io/pkg/MEAD/man/MEAD.html" class="external-link">MEAD::MEAD()</a></code> (GitHub, commit <code>d66fa10</code>)</td>
 <td style="text-align: left;">reference panel, cohort of <span class="math inline">N</span> bulks</td>
 <td style="text-align: left;">native sandwich interval</td>
 </tr>
@@ -485,7 +492,7 @@ Table 5: Methods of the covariance-driven benchmark.
 <li>
 <strong>Firth</strong> maximises the Jeffreys-penalised likelihood <span class="citation" data-cites="firthBiasReductionMaximum1993">(<a href="#ref-firthBiasReductionMaximum1993" role="doc-biblioref">Firth 1993</a>)</span>; its estimate is the same for both optimisers, so it appears once.</li>
 <li>
-<strong>Second-generation methods</strong> run from their authors’ code, with gene selection and preprocessing filters off and the other defaults kept (<code>scripts/benchmark_metrics/second_generation_methods.R</code>; the Python ones through a <code>uv</code> project in <code>scripts/benchmark_metrics/python/</code>, exchanging CSV files with R). MEAD and RNA-Sieve read a reference panel of <span class="math inline">R</span> purified profiles per type drawn <strong>independently</strong> of the bulks (<code><a href="../reference/simulate_reference_replicates.html">simulate_reference_replicates()</a></code>, its own seed), and are fitted on the cohort of the <span class="math inline">N</span> bulks of a scenario, whereas DeCovarT fits one bulk at a time.
+<strong>Second-generation methods</strong> run from their authors’ code, with gene selection and preprocessing filters off and the other defaults kept (<code><a href="../reference/run_competitor_batch.html">run_competitor_batch()</a></code>; the Python ones through a <code>uv</code> project in <code>inst/python/</code> of the package, exchanging CSV files with R). MEAD and RNA-Sieve read a reference panel of <span class="math inline">R</span> purified profiles per type drawn <strong>independently</strong> of the bulks (<code><a href="../reference/simulate_reference_replicates.html">simulate_reference_replicates()</a></code>, its own seed), and are fitted on the cohort of the <span class="math inline">N</span> bulks of a scenario, whereas DeCovarT fits one bulk at a time.
 <ul>
 <li>MEAD rescales every reference profile to a unit total, so its proportions are transcript fractions; its intervals are scored against both the cell and the transcript fractions.</li>
 <li>The released interval code of RNA-Sieve returns <span class="math inline">[0,1]</span> whenever its averaged Hessian has a condition number above <span class="math inline">10^{6}</span> (<code>stats.py</code>, lines 224 and 234 of version 0.1.4): it then computes <span class="math inline">\boldsymbol H\boldsymbol B\boldsymbol H^{\top}</span> instead of <span class="math inline">\boldsymbol H^{-1}\boldsymbol B\boldsymbol H^{-\top}</span> on a gene subsample. The runner also returns the two intervals of the paper, recomputed on all genes with the package’s own per-gene scores and averaged Hessian: Fisher (<span class="math inline">\boldsymbol B^{-1}/G</span>, the empirical Fisher information) and Godambe (<span class="math inline">\boldsymbol H^{-1}\boldsymbol B\boldsymbol H^{-\top}/G</span>), with <span class="math inline">\alpha_K=1-\sum_{k&lt;K}\alpha_k</span>. In the latest dry run the faulty branch never fired, so the released and Godambe intervals coincide; RNA-Sieve’s solver converged in all 36 scenarios of that run, but failed in one to three of them in earlier draws (recorded as a numerical failure, a grey tile in the heatmaps).</li>
@@ -714,15 +721,15 @@ Table 7: Plot books of the covariance-driven scenario.
 <p>DeCovarT solvers maximise the Gaussian convolution. <code>Newton-Raphson</code> and <code>Marquardt-Levenberg</code> do so in ILR, with a full Hessian versus Marquardt damping plus RDM <span class="citation" data-cites="marquardtAlgorithmLeastSquaresEstimation1963 commengesNewtonLikeAlgorithmLikelihood2006 philippsRobustEfficientOptimization2021 R-marqLevAlg">(<a href="#ref-marquardtAlgorithmLeastSquaresEstimation1963" role="doc-biblioref">Marquardt 1963</a>; <a href="#ref-commengesNewtonLikeAlgorithmLikelihood2006" role="doc-biblioref">Commenges et al. 2006</a>; <a href="#ref-philippsRobustEfficientOptimization2021" role="doc-biblioref">Philipps et al. 2021</a>, <a href="#ref-R-marqLevAlg" role="doc-biblioref">2023</a>)</span>. <code>L-BFGS-B</code> uses a limited-memory inverse Hessian on the closure chart <span class="math inline">\boldsymbol p=\boldsymbol w/\mathbf 1^{\top}\boldsymbol w</span>, <span class="math inline">\boldsymbol w\ge0</span> <span class="citation" data-cites="byrdLimitedMemoryAlgorithm1995 zhuAlgorithm778LBFGSB1997">(<a href="#ref-byrdLimitedMemoryAlgorithm1995" role="doc-biblioref">Byrd et al. 1995</a>; <a href="#ref-zhuAlgorithm778LBFGSB1997" role="doc-biblioref">Zhu et al. 1997</a>)</span>. The same caveats as in <a href="R1-bivariate-toy.html#sec-bivariate-findings">the bivariate interpretation</a> apply: Boyd’s local-quadratic Newton rate needs a locally strongly concave <span class="math inline">\ell</span>; RDM stops when further ILR steps are smaller than statistical error; the archived box-constrained BFGS, which renormalised a free-scale fit, could sit on a face that is not a stationary point of <span class="math inline">\ell</span> (the closure chart now used cannot). All of this is still <span class="math inline">N=1</span> per bulk (<a href="01-2-population-inference.html#sec-finite-sample">finite-sample MLE</a>).</p>
 </section><section class="level3"><h4 id="ridges-in-the-ilr-slices">Ridges in the ILR slices<a class="anchor" aria-label="anchor" href="#ridges-in-the-ilr-slices"></a>
 </h4>
-<p><code>ilr_loglik_profiles.csv</code> slices <span class="math inline">\ell(\rho_1,\rho_2)</span> at <span class="math inline">\boldsymbol{y}=\boldsymbol{\mu}\boldsymbol{p}^{\star}</span>. High <span class="math inline">\bar\varpi</span> produces ridges along the type-1/type-2 contrast (the collinear mean direction): many <span class="math inline">(\rho_1,\rho_2)</span> give almost the same convolution Gaussian. Newton follows the ridge until the Hessian in the remaining well-identified direction (type 3 versus <span class="math inline">\{1,2\}</span>) stops it. Marquardt stops earlier when RDM sees no inferential gain. <code>L-BFGS-B</code>, stepping in <span class="math inline">p</span> with only box bounds, can leave the simplex during the line search and land near a face after <span class="math inline">p/\sum p</span>, which is the raincloud’s <span class="math inline">26\%</span> bound rate. None of these paths is the Godambe sandwich or a Firth penalty <span class="citation" data-cites="firthBiasReductionMaximum1993">(<a href="#ref-firthBiasReductionMaximum1993" role="doc-biblioref">Firth 1993</a>)</span>; the Firth fit is now benchmarked as its own method (<a href="01-2-population-inference.html#sec-firth">Firth</a>). With <span class="math inline">N=1</span>, the honest frequentist statement for a rare type is still the restricted LRT / parametric bootstrap of the MLE article, not a Wald ellipse from <code><a href="../reference/vcov_ilr_delta.html">vcov_ilr_delta()</a></code>.</p>
+<p><code>ilr_loglik_profiles.csv</code> slices <span class="math inline">\ell(\rho_1,\rho_2)</span> at <span class="math inline">\boldsymbol{y}=\boldsymbol{\mu}\boldsymbol{p}^{\star}</span>. High <span class="math inline">\bar\varpi</span> produces ridges along the type-1/type-2 contrast (the collinear mean direction): many <span class="math inline">(\rho_1,\rho_2)</span> give almost the same convolution Gaussian. Newton follows the ridge until the Hessian in the remaining well-identified direction (type 3 versus <span class="math inline">\{1,2\}</span>) stops it. Marquardt stops earlier when RDM sees no inferential gain. <code>L-BFGS-B</code>, stepping in <span class="math inline">p</span> with only box bounds, can leave the simplex during the line search and land near a face after <span class="math inline">p/\sum p</span>, which is the raincloud’s <span class="math inline">26\%</span> bound rate. None of these paths is the Godambe sandwich or a Firth penalty <span class="citation" data-cites="firthBiasReductionMaximum1993">(<a href="#ref-firthBiasReductionMaximum1993" role="doc-biblioref">Firth 1993</a>)</span>; the Firth fit is now benchmarked as its own method (<a href="01-2-population-inference.html#sec-firth">Firth</a>). With <span class="math inline">N=1</span>, the honest frequentist statement for a rare type is still the restricted LRT / parametric bootstrap of the MLE article, not a Wald ellipse from <code><a href="../reference/vcov_ilr_population.html">vcov_ilr_population()</a></code>.</p>
 </section></section><section class="level2"><h3 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a>
 </h3>
 <ul>
 <li>Bivariate toy: <a href="R1-bivariate-toy.html">§2.2</a>
 </li>
-<li>Bivariate toy on the single-cell model: <a href="R3-bivariate-single-cell.html">§2.4</a>
+<li>Bivariate toy on the single-cell model: <a href="R3-bivariate-single-cell.html">§2.2, single-cell law</a>
 </li>
-<li>Single-cell, two lineages: <a href="R4-single-cell-hierarchical.html">§2.5</a>
+<li>The same means and compositions under both laws: <a href="R2-matched-core.html">matched core</a>
 </li>
 <li>Moment generator: <a href="04-1-synthetic-scenarios.html">How to build synthetic scenarios</a>
 </li>

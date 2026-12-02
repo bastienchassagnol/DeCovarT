@@ -56,25 +56,25 @@ List with `p`, `ols_scale` (the least-squares \\c^{(0)}\\, or `NA` when
 ``` r
 mu <- matrix(c(2, 0.2, 0.2, 2, 0.2, 3, 0.2, 3), nrow = 4)
 sigma <- array(rep(diag(0.05, 4), 2), c(4, 4, 2))
-set.seed(1)
+withr::local_seed(1)
 y <- 30 * drop(mu %*% c(0.6, 0.4)) + rnorm(4, sd = 0.5)
 single_cell_nuisance_scales(y, mu, sigma)
 #> $p
-#> [1] 0.596913 0.403087
+#> [1] 0.5985712 0.4014288
 #> 
 #> $ols_scale
-#> [1] 30.13053
+#> [1] 29.72188
 #> 
 #> $mean_scale
-#> [1] 30.13053
+#> [1] 29.72188
 #> 
 #> $variance_scale
-#> [1] 2.82171
+#> [1] 3.132438
 #> 
 #> $platform_scale
-#> [1] 0.09364953
+#> [1] 0.1053917
 #> 
 #> $n_cells
-#> [1] 321.7371
+#> [1] 282.0136
 #> 
 ```

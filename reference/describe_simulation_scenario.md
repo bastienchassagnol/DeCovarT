@@ -20,7 +20,9 @@ describe_simulation_scenario(
   true_theta,
   adjacency = NULL,
   active_tol = 1e-08,
-  include_mixsim = TRUE
+  include_mixsim = TRUE,
+  law = c("population", "single_cell"),
+  n_cells = 1
 )
 ```
 
@@ -44,6 +46,21 @@ describe_simulation_scenario(
 
   Logical. If `TRUE` (default), compute MixSim BarOmega and MaxOmega in
   one overlap pass. Set `FALSE` to skip.
+
+- law:
+
+  Covariance law of the bulk: `"population"` (default),
+  \\\sum_jp_j^2\boldsymbol\Sigma_j\\, or `"single_cell"`, \\\boldsymbol
+  S_W(\boldsymbol p)/n\\, with `sigma` holding the per-cell covariances
+  \\\boldsymbol\Sigma\_{W,j}\\. It sets \\\boldsymbol\Sigma(\boldsymbol
+  p)\\ and the Fisher split
+  ([`fisher_split()`](https://bastienchassagnol.github.io/DeCovarT/reference/fisher_split.md));
+  the overlap and distance columns describe the component laws and do
+  not depend on it.
+
+- n_cells:
+
+  Number of cells \\n\\ of the bulk (single-cell law).
 
 ## Value
 
@@ -72,7 +89,7 @@ A list with:
 ## See also
 
 [`run_simulation_benchmark()`](https://bastienchassagnol.github.io/DeCovarT/reference/run_simulation_benchmark.md),
-[`expected_fisher_unconstrained()`](https://bastienchassagnol.github.io/DeCovarT/reference/expected_fisher_unconstrained.md),
+[`expected_fisher_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/expected_fisher_population.md),
 [`compute_shannon_entropy()`](https://bastienchassagnol.github.io/DeCovarT/reference/compute_shannon_entropy.md),
 [`composition_from_entropy()`](https://bastienchassagnol.github.io/DeCovarT/reference/composition_from_entropy.md),
 [`helmert_basis()`](https://bastienchassagnol.github.io/DeCovarT/reference/helmert_basis.md),

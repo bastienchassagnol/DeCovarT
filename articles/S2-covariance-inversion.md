@@ -261,9 +261,9 @@ G.
 
 Covariance inversion is one callback. The MLE loop repeats that callback
 until a convergence test fires.
-[`fit_decovart()`](https://bastienchassagnol.github.io/DeCovarT/reference/fit_decovart.md)
+[`fit_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/fit_population.md)
 exposes three second-order or quasi-Newton paths
-([`fit_decovart()`](https://bastienchassagnol.github.io/DeCovarT/reference/fit_decovart.md)):
+([`fit_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/fit_population.md)):
 Newton–Raphson / `nlminb` in ILR coordinates (the default),
 Marquardt–Levenberg via `marqLevAlg` ([Philipps et al.
 2023](#ref-R-marqLevAlg); [Commenges et al.
