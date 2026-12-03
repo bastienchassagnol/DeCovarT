@@ -104,6 +104,8 @@ graphify-out/
 article/*.pdf
 # Figure design references (e.g. article/figs/*/inspiration)
 **/inspiration/
+# Panels dropped from a figure, kept for reference (one SVG + PDF per plot)
+article/figs/*/archive/
 output/manual/
 
 # scripts/generate_random_markov_network.R: exploratory outputs (gene

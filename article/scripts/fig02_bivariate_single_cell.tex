@@ -1,0 +1,183 @@
+% Figure 2 of article/main_layout.tex: the bivariate toy on the single-cell
+% law (vignettes/R3-bivariate-single-cell.qmd), on one portrait A4 page.
+%
+%   a    simulation pipeline: cells summed into a bulk, design, methods
+%        (theory: vignettes/02-1-single-cell-generative-optimisation.qmd,
+%        population contrast: vignettes/R1-bivariate-toy.qmd)
+%   b    small centroid gap, balanced composition: L-BFGS-B RMSE on the
+%        (rho_1, rho_2) grid; four tiles zoomed into circular insets of the
+%        per-cell density; next to each, the interval forest and the Monte
+%        Carlo law of p_1 hat; one colour per zoomed configuration links the
+%        tile, the inset and the panel (after ggforce::facet_zoom and
+%        article/figs/fig02_toy_model/inspiration/zooming_effect*.jpeg)
+%   c    the same at the moderately unbalanced composition
+%   d    log2(RMSE L-BFGS-B / RMSE lsei) on the (rho_1, rho_2) grid
+%   e    that ratio against the covariance contrast and the MixSim overlap
+%
+% Glyphs: article/scripts/fig02_bivariate_single_cell.R. Build, from the
+% DeCovarT repository root:
+%   Rscript --no-save --no-restore article/scripts/fig02_bivariate_single_cell.R
+%   cd article/scripts && latexmk -lualatex -outdir=../figs fig02_bivariate_single_cell.tex
+%   latexmk -c -outdir=../figs fig02_bivariate_single_cell.tex
+%   cd ../figs && pdftocairo -svg fig02_bivariate_single_cell.pdf fig02_bivariate_single_cell.svg
+\documentclass[border=0pt]{standalone}
+\usepackage{iftex}
+\ifPDFTeX
+  \PackageError{fig02}{Use LuaLaTeX}{}
+\fi
+\usepackage{fontspec}
+\setmainfont{Noto Sans}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\input{../macros.tex}
+\graphicspath{{../figs/fig02_bivariate_single_cell/}}
+
+\definecolor{ink}{HTML}{1C2B24}
+\definecolor{series}{HTML}{1D4E89}
+\definecolor{accent}{HTML}{D55E00}
+\definecolor{latfill}{HTML}{DAE9FB}
+\definecolor{latdraw}{HTML}{4477B5}
+\definecolor{obsfill}{HTML}{C9CDD3}
+\definecolor{obsdraw}{HTML}{747B86}
+% zoomed configurations; keep in step with zoom_colours in the R script
+\definecolor{zoomnw}{HTML}{E16A86}
+\definecolor{zoomne}{HTML}{909800}
+\definecolor{zoomsw}{HTML}{00AD9A}
+\definecolor{zoomse}{HTML}{9183E6}
+\definecolor{ctone}{HTML}{E41A1C}
+\definecolor{cttwo}{HTML}{4DAF4A}
+
+\hyphenpenalty=10000 % no hyphenated words in titles and boxes
+\newcommand{\sevenpt}{\fontsize{7}{8.4}\selectfont}
+\newcommand{\sixpt}{\fontsize{6}{7.2}\selectfont}
+\newcommand{\bmu}{\tilde{\boldsymbol{\mu}}}
+
+\tikzset{
+  every node/.style={text=ink},
+  box/.style={rectangle, rounded corners=2.5pt, draw=ink, fill=white, line width=0.6pt,
+    align=flush center, inner sep=1.2mm, font=\sevenpt, minimum height=17mm},
+  keybox/.style={box, draw=latdraw, fill=latfill},
+  dimbox/.style={box, draw=obsdraw, fill=obsfill!45, dashed},
+  edge/.style={-{Stealth[length=2mm]}, line width=0.6pt, draw=ink},
+  letter/.style={font=\bfseries\fontsize{8}{9.6}\selectfont, anchor=north west, inner sep=0pt},
+  rowtitle/.style={font=\bfseries\sevenpt, align=center, inner sep=0pt, anchor=north},
+  small/.style={font=\sixpt, align=center, inner sep=0.6pt},
+  chip/.style={font=\bfseries\sixpt, anchor=south west, inner sep=0pt},
+}
+
+% Lens on a zoomed tile at (#1,#2), radius #3, ring in colour #4.
+\newcommand{\lensring}[4]{%
+  \fill[white, opacity=0.3] (#1,#2) circle (#3);
+  \draw[#4, line width=1pt] (#1,#2) circle (#3);
+  \draw[white, line width=0.5pt, opacity=0.9] ([shift={(120:#3-0.6)}]#1,#2) arc (120:165:#3-0.6);}
+% Zoom link from the circle (#1,#2) radius #3 to the circle (#4,#5) radius #6:
+% the two outer tangents in colour #7 and a light fill between them.
+\newcommand{\zoomlink}[7]{%
+  \pgfmathsetmacro{\zdx}{#4-#1}\pgfmathsetmacro{\zdy}{#5-#2}
+  \pgfmathsetmacro{\zth}{atan2(\zdy,\zdx)}
+  \pgfmathsetmacro{\zbe}{acos((#3-#6)/sqrt(\zdx*\zdx+\zdy*\zdy))}
+  \coordinate (za1) at ($(#1,#2)+(\zth+\zbe:#3)$);
+  \coordinate (za2) at ($(#4,#5)+(\zth+\zbe:#6)$);
+  \coordinate (zb1) at ($(#1,#2)+(\zth-\zbe:#3)$);
+  \coordinate (zb2) at ($(#4,#5)+(\zth-\zbe:#6)$);
+  \fill[#7, opacity=0.10] (za1) -- (za2) -- (zb2) -- (zb1) -- cycle;
+  \draw[#7, line width=0.5pt] (za1) -- (za2) (zb1) -- (zb2);}
+% Circular inset of glyph #1 centred at (#2,#3), radius #4, ring colour #5.
+\newcommand{\circleinset}[5]{%
+  \begin{scope}
+    \clip (#2,#3) circle (#4);
+    \node[inner sep=0pt] at (#2,#3) {\includegraphics{#1}};
+  \end{scope}
+  \draw[#5, line width=1.2pt] (#2,#3) circle (#4);}
+% Forest + dots glyph #1 with its south-west corner at (#2,#3) (62 x 44 mm),
+% under a rule in colour #4 and the label #5.
+\newcommand{\scenariopanel}[5]{%
+  \node[anchor=south west, inner sep=0pt] at (#2,#3) {\includegraphics{#1}};
+  \draw[#4, line width=1.4pt] (#2,#3+44.6) -- ++(62,0);
+  \fill[#4] (#2+1.2,#3+46.6) circle (1.1);
+  \node[chip] at (#2+3,#3+45.4) {#5};}
+
+% One row (b or c), in row coordinates: x 0-210 mm, y 0-100 mm.
+% #1 prefix of the glyphs, #2 letter, #3 title lines.
+\newcommand{\scenariorow}[3]{%
+  % zoom links under everything: tile lens -> circular inset
+  \zoomlink{89}{64}{2.9}{75}{82}{11.5}{zoomnw}
+  \zoomlink{121}{64}{2.9}{135}{82}{11.5}{zoomne}
+  \zoomlink{89}{32}{2.9}{75}{16}{11.5}{zoomsw}
+  \zoomlink{105}{48}{2.9}{135}{16}{11.5}{zoomse}
+  % heatmap, axes and colour bar
+  \node[anchor=south west, inner sep=0pt] at (87,30) {\includegraphics{panel_#1_heat.pdf}};
+  \foreach \v/\l in {89/$-$0.8, 105/0, 121/0.8} {
+    \node[small, anchor=north] at (\v,29.4) {\l};
+    \node[small, anchor=east] at (86.4,\v-57) {\l};
+  }
+  \node[small, anchor=north] at (105,26.6) {$\rho_1$, correlation in cell type 1};
+  \node[small, anchor=south, rotate=90] at (82.2,48) {$\rho_2$, cell type 2};
+  \node[anchor=south west, inner sep=0pt] at (90,13.5) {\includegraphics{panel_#1_heatbar.pdf}};
+  \node[small, anchor=north] at (105,13.2) {RMSE of $\hat p_1$, L-BFGS-B};
+  \node[rowtitle, text width=36mm] at (105,99.5) {{\fontsize{8}{9.6}\selectfont #2}\enspace #3};
+  % circular insets of the per-cell density
+  \circleinset{panel_#1_dens_nw.pdf}{75}{82}{11.5}{zoomnw}
+  \circleinset{panel_#1_dens_ne.pdf}{135}{82}{11.5}{zoomne}
+  \circleinset{panel_#1_dens_sw.pdf}{75}{16}{11.5}{zoomsw}
+  \circleinset{panel_#1_dens_se.pdf}{135}{16}{11.5}{zoomse}
+  % lenses on the tiles
+  \lensring{89}{64}{2.9}{zoomnw}
+  \lensring{121}{64}{2.9}{zoomne}
+  \lensring{89}{32}{2.9}{zoomsw}
+  \lensring{105}{48}{2.9}{zoomse}
+  % forest + dots of each zoomed configuration
+  \scenariopanel{panel_#1_pan_nw.pdf}{0.5}{51}{zoomnw}{$(\rho_1,\rho_2)=(-0.8,\,0.8)$}
+  \scenariopanel{panel_#1_pan_sw.pdf}{0.5}{1}{zoomsw}{$(\rho_1,\rho_2)=(-0.8,\,-0.8)$}
+  \scenariopanel{panel_#1_pan_ne.pdf}{147.5}{51}{zoomne}{$(\rho_1,\rho_2)=(0.8,\,0.8)$}
+  \scenariopanel{panel_#1_pan_se.pdf}{147.5}{1}{zoomse}{$(\rho_1,\rho_2)=(0,\,0)$}}
+
+\begin{document}
+\begin{tikzpicture}[x=1mm, y=1mm]
+\useasboundingbox (0,0) rectangle (210,297);
+
+% ===================== a. simulation pipeline ==============================
+\node[letter] at (3,295) {a};
+\node[font=\bfseries\sevenpt, anchor=north west, inner sep=0pt] at (8,295)
+  {Two genes, two cell types: a bulk is the sum of its cells};
+\node[keybox, text width=50mm] (T) at (30,279)
+  {$m_j=np_j$ cells, each $\sim\mathcal N(\bmu_{\cdot j},\boldsymbol\Sigma_{W,j})$, summed into the bulk $\boldsymbol y$\\[2pt]
+   per cell, $\boldsymbol z=\boldsymbol y/n\sim\mathcal N\bigl(\bmu\boldsymbol p,\;p_1\boldsymbol R_1+p_2\boldsymbol R_2\bigr)$\\[1pt]
+   {\sixpt population law: $p_1^2\boldsymbol R_1+p_2^2\boldsymbol R_2$}};
+\node[box, text width=33mm] (D) at (85,279)
+  {2 centroid gaps\\ $\times$ 3 compositions\\ $\times$ $9\times9$ pairs $(\rho_1,\rho_2)$\\ $=486$ scenarios};
+\node[dimbox, text width=33mm, minimum height=9mm, font=\sixpt] (F) at (85,260)
+  {fixed: $n=1000$, $\boldsymbol\Sigma_{W,j}=n\boldsymbol R_j$, scales $c=\phi=n$ known};
+\node[box, text width=24mm] (S) at (127,279) {$N=2000$ bulks\\ per scenario};
+\node[box, text width=30mm] (M) at (164,279)
+  {mean only: \texttt{lsei}, NNLS\\[2pt] likelihood: Newton--Raphson (NR), L-BFGS-B, Marquardt--Levenberg (ML)};
+\node[box, text width=15mm, font=\sixpt] (R) at (198,279) {RMSE,\\ interval coverage,\\ law of $\hat p_1$};
+\draw[edge] (T) -- (D);
+\draw[edge, dashed, draw=obsdraw] (F) -- (D);
+\draw[edge] (D) -- (S);
+\draw[edge] (S) -- (M);
+\draw[edge] (M) -- (R);
+
+% ===================== b, c. two compositions ==============================
+\begin{scope}[shift={(0,150)}]
+  \scenariorow{b}{b}{Small centroid gap, balanced $\boldsymbol p^\star=(0.5,0.5)$: RMSE lowest when both types correlate positively}
+\end{scope}
+\begin{scope}[shift={(0,48)}]
+  \scenariorow{c}{c}{Moderately unbalanced $\boldsymbol p^\star=(0.85,0.15)$: $\rho_1$ of the dominant type sets the RMSE}
+\end{scope}
+
+% ===================== d, e. L-BFGS-B against lsei ===========================
+\node[letter] at (3,46.5) {d};
+\node[font=\bfseries\sevenpt, anchor=north west, inner sep=0pt] at (8,46.5)
+  {$\log_2$(RMSE L-BFGS-B / RMSE \texttt{lsei}) on the same bulks, small centroid gap};
+\node[anchor=south west, inner sep=0pt] at (2,0.5) {\includegraphics{panel_d1_ratio.pdf}};
+\node[letter] at (104,46.5) {e};
+\node[font=\bfseries\sevenpt, anchor=north west, inner sep=0pt] at (109,46.5)
+  {The same ratio against the covariance contrast and the overlap};
+\node[anchor=south west, inner sep=0pt] at (103,0.5) {\includegraphics{panel_e1_contrast.pdf}};
+\node[anchor=south west, inner sep=0pt] at (156.5,0.5) {\includegraphics{panel_e2_overlap.pdf}};
+\end{tikzpicture}
+\end{document}

@@ -1,12 +1,13 @@
 % Figure 4 of article/main_layout.tex: DeCovarT on the Suppinger gastruloids,
-% on one portrait A4 page (210 x 297 mm).
+% on one portrait page 210 mm wide.
 %   a  gastruloids           Wnt timing and the two 96 h outcomes (moved from
-%                            Figure 1); compositions from the R script
-%                            (panel_a_composition, DeCovarT final model)
+%                            Figure 1); their compositions are panel k
 %   b  design of the series  DeCovarT_reproducibility/docs/01-data-suppinger.qmd
 %                            (fig-suppinger-design)
 %                            matched pairs coloured by time (values.tex)
-%   c-j                      ggplot2 block from article/scripts/fig04_suppinger.R
+%   c-l                      ggplot2 block from article/scripts/fig04_suppinger.R
+% The page is 210 x 360 mm (taller than A4); at print it is scaled to the
+% page height, so the 7 pt type prints at about 5.8 pt.
 %
 % Build, from the DeCovarT repository root:
 %   Rscript --no-save --no-restore article/scripts/fig04_suppinger.R
@@ -71,17 +72,20 @@
 
 \begin{document}
 \begin{tikzpicture}[x=1mm, y=1mm]
-\useasboundingbox (0,0) rectangle (210,297);
+\useasboundingbox (0,0) rectangle (210,360);
+% Panels a and b were laid out on A4; they sit 63 mm higher on this page.
+\begin{scope}[yshift=63mm]
 
 % ---------------------------------------------------------------------------
-% a. Gastruloids: Wnt timing (left) and the two 96 h outcomes with their
-%    DeCovarT compositions (right; plot from the R script).
+% a. Gastruloids: Wnt timing and the two 96 h outcomes (their compositions
+%    are panel k of the block).
 \node[letter] at (8,289) {a};
 \begin{scope}[shift={(5.1,238.1)}, scale=0.85]
+  % left: standard Wnt timeline
   \foreach \t/\x in {0/17,24/27,48/37,72/47,96/60} {
-    \node[font=\sixpt, inner sep=0pt] at (\x,16.5) {\t\,h};
+    \node[font=\sixpt, inner sep=0pt] at (\x,34) {\t\,h};
   }
-  \draw[ink!40, line width=0.4pt] (14,19) -- (66,19);
+  \draw[ink!40, line width=0.4pt] (14,36.5) -- (66,36.5);
   % standard row: pulse at 48 h, elongated trunk at 96 h
   \node[font=\sevenpt, anchor=east, text=series, align=right] at (15,45) {standard\\ Wnt};
   \foreach \dx/\dy in {0/0,1.1/0.4,0.5/-0.9,-0.8/0.6,-0.4/-0.7} {\fill[gastrodark] (17+\dx,45+\dy) circle (0.35);}
@@ -89,43 +93,42 @@
   \blob{37}{45}{2.6}
   \blob{47}{45}{3.2}
   \wntpulse{37}{48.2}{series}
-  \shade[left color=ctPSM!45, right color=ctCaudal!80, draw=ctPSM!70!black, line width=0.3pt]
-    plot[smooth cycle, tension=0.8] coordinates {(54,44) (56,47.4) (60,48.4) (65,47.6) (66.4,45) (64.5,42.8) (60,43.3) (56,42.2)};
-  % early row: pulse at 24 h, ovoid with a pluripotent core at 96 h
-  \node[font=\sevenpt, anchor=east, text=accent, align=right] at (15,28) {early\\ Wnt};
-  \foreach \dx/\dy in {0/0,1.1/0.4,0.5/-0.9,-0.8/0.6,-0.4/-0.7} {\fill[gastrodark] (17+\dx,28+\dy) circle (0.35);}
-  \blob{27}{28}{1.8}
-  \blob{37}{28}{2.6}
-  \blob{47}{28}{3.2}
-  \wntpulse{27}{30.9}{accent}
-  \shade[inner color=ctPSM!35, outer color=ctCaudal!70, draw=ctPSM!70!black, line width=0.3pt]
-    plot[smooth cycle, tension=0.9] coordinates {(55.5,28) (57,31.6) (61,32.6) (64.6,30.6) (65,26.6) (61.6,24.2) (57,24.6)};
-  \fill[ctEctopic!85] plot[smooth cycle, tension=0.9] coordinates {(57.8,28.4) (59.4,30.8) (62,30.4) (62.6,27.4) (60.4,26)};
-  \foreach \y in {45,28} {\draw[edge, ink!45, line width=0.4pt] (50.6,\y) -- (53.4,\y);}
+  % 96 h: elongated, trunk-like (somites, gut tube)
+  \begin{scope}[shift={(60.5,45)}, scale=0.37]
+    \shade[left color=ctPSM!40, right color=ctCaudal!85, draw=ctPSM!70!black, line width=0.4pt]
+      plot[smooth cycle, tension=0.75] coordinates {(-17,-1.5) (-14,3.6) (-6,6) (4,6.2) (12,5) (17.5,1.8) (18,-2.4) (13,-5) (4,-4.8) (-6,-5.6) (-14,-5.2)};
+    \draw[ctGut, line width=0.8pt, line cap=round] plot[smooth, tension=0.7] coordinates {(-12,-0.6) (-4,0.6) (5,0.2) (12,-0.4)};
+    \foreach \x in {-13,-9.6,-6.2} {\draw[ctSomite!80!black, line width=0.3pt, fill=ctSomite!40] (\x,3.0) circle (1.1); \draw[ctSomite!80!black, line width=0.3pt, fill=ctSomite!40] (\x,-3.6) circle (1.1);}
+  \end{scope}
+  \node[font=\sixpt, text=series, anchor=west] at (68.2,45) {elongated, trunk-like};
+  \draw[edge, ink!45, line width=0.4pt] (50.6,45) -- (53.4,45);
   \node[font=\sixpt, text=series, anchor=west] at (38.4,53.6) {Wnt};
-  \node[font=\sixpt, text=accent, anchor=west] at (28.4,36.3) {Wnt};
+  % right: early Wnt timeline (abnormal development), same layout
+  \begin{scope}[shift={(110,17)}]
+    \foreach \t/\x in {0/17,24/27,48/37,72/47,96/60} {
+      \node[font=\sixpt, inner sep=0pt] at (\x,17) {\t\,h};
+    }
+    \draw[ink!40, line width=0.4pt] (14,19.5) -- (66,19.5);
+    % early row: pulse at 24 h, ovoid with a pluripotent core at 96 h
+    \node[font=\sevenpt, anchor=east, text=accent, align=right] at (15,28) {early\\ Wnt};
+    \foreach \dx/\dy in {0/0,1.1/0.4,0.5/-0.9,-0.8/0.6,-0.4/-0.7} {\fill[gastrodark] (17+\dx,28+\dy) circle (0.35);}
+    \blob{27}{28}{1.8}
+    \blob{37}{28}{2.6}
+    \blob{47}{28}{3.2}
+    \wntpulse{27}{30.9}{accent}
+    % 96 h: ovoid, with an ectopic pluripotent core
+    \begin{scope}[shift={(60.2,28)}, scale=0.42]
+      \shade[inner color=ctPSM!30, outer color=ctCaudal!75, draw=ctPSM!70!black, line width=0.4pt]
+        plot[smooth cycle, tension=0.9] coordinates {(-12,0) (-9,5.4) (0,7) (9,5.6) (12.4,0.4) (9,-5.4) (0,-6.6) (-9,-5.2)};
+      \fill[ctEctopic!85, draw=ctEctopic!70!black, line width=0.3pt]
+        plot[smooth cycle, tension=0.9] coordinates {(-7,0.6) (-4.6,4.4) (1.4,4.8) (5.6,2) (5,-2.8) (0.4,-4.4) (-5,-3)};
+      \draw[ctGut, line width=0.7pt, line cap=round] plot[smooth, tension=0.7] coordinates {(6.4,3.4) (8.6,0.4) (7.4,-3)};
+    \end{scope}
+    \node[font=\sixpt, text=accent, anchor=west, align=left] at (66.4,28) {ovoid, ectopic\\ pluripotent core};
+    \draw[edge, ink!45, line width=0.4pt] (50.6,28) -- (53.4,28);
+    \node[font=\sixpt, text=accent, anchor=west] at (28.4,36.3) {Wnt};
+  \end{scope}
 \end{scope}
-% the two 96 h outcomes, above their facets
-\begin{scope}[shift={(122,282.5)}, scale=0.42]
-  \shade[left color=ctPSM!40, right color=ctCaudal!85, draw=ctPSM!70!black, line width=0.4pt]
-    plot[smooth cycle, tension=0.75] coordinates {(-17,-1.5) (-14,3.6) (-6,6) (4,6.2) (12,5) (17.5,1.8) (18,-2.4) (13,-5) (4,-4.8) (-6,-5.6) (-14,-5.2)};
-  \draw[ctGut, line width=0.8pt, line cap=round] plot[smooth, tension=0.7] coordinates {(-12,-0.6) (-4,0.6) (5,0.2) (12,-0.4)};
-  \foreach \x in {-13,-9.6,-6.2} {\draw[ctSomite!80!black, line width=0.3pt, fill=ctSomite!40] (\x,3.0) circle (1.1); \draw[ctSomite!80!black, line width=0.3pt, fill=ctSomite!40] (\x,-3.6) circle (1.1);}
-  \node[font=\sixpt, text=series, anchor=west] at (20,0) {elongated, trunk-like};
-\end{scope}
-\begin{scope}[shift={(170,282.5)}, scale=0.42]
-  \shade[inner color=ctPSM!30, outer color=ctCaudal!75, draw=ctPSM!70!black, line width=0.4pt]
-    plot[smooth cycle, tension=0.9] coordinates {(-12,0) (-9,5.4) (0,7) (9,5.6) (12.4,0.4) (9,-5.4) (0,-6.6) (-9,-5.2)};
-  \fill[ctEctopic!85, draw=ctEctopic!70!black, line width=0.3pt]
-    plot[smooth cycle, tension=0.9] coordinates {(-7,0.6) (-4.6,4.4) (1.4,4.8) (5.6,2) (5,-2.8) (0.4,-4.4) (-5,-3)};
-  \draw[ctGut, line width=0.7pt, line cap=round] plot[smooth, tension=0.7] coordinates {(6.4,3.4) (8.6,0.4) (7.4,-3)};
-  \node[font=\sixpt, text=accent, anchor=west, align=left] at (14,0) {ovoid, ectopic\\ pluripotent core};
-\end{scope}
-\node[note, anchor=north west, align=left, text width=27mm] at (66,288.5)
-  {96\,h, DeCovarT (shrinkage, $\hat\lambda$ on the bulk, \nGenesA\ genes).\\[1pt]
-   $\Diamond$\,: single-cell reference, standard protocol.};
-\node[anchor=south west, inner sep=0pt] at (72,247) {\includegraphics{panel_a_composition.pdf}};
-
 % ---------------------------------------------------------------------------
 % b. Design of the two GEO series (book coordinates, rescaled to the width).
 \node[letter] at (8,246) {b};
@@ -176,9 +179,10 @@
 \node[note, anchor=west] at (-0.75,2.85) {bulk time point, 3 biological replicates};
 \node[note, anchor=east] at (16.55,-1.15) {outline colour: the matched single-cell slot};
 \end{scope}
+\end{scope}
 
 % ---------------------------------------------------------------------------
-% c-j. ggplot2 block (cowplot), written at 194 x 195 mm by the R script.
+% c-l. ggplot2 block (cowplot), written at 194 x 258 mm by the R script.
 \node[anchor=south west, inner sep=0pt] at (8,8) {\includegraphics{panel_block.pdf}};
 \end{tikzpicture}
 \end{document}

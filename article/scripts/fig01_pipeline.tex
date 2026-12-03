@@ -9,10 +9,15 @@
 %        dashed detail panels on the right, after scConcept Fig. 1
 %        (Bahrami et al., bioRxiv 2025, p. 4)
 %   b    gene selection: presence gate, omnibus test per gene (one-way ANOVA shown), FDR control
-%   c    regularised covariance; lambda chosen on the bulk likelihood
-%   d    ladder of noise models (vignettes/05-1-review-distribution-aware.qmd,
-%        fig-ladder) and the selected model (answer_elias.qmd), in bayesnet
-%   e    downstream tests, as cards hung on a line (style of
+%   c    noise model and regularisation. Trunk: compact copy of the model
+%        taxonomy (vignettes/02-3-population-single-cell-bridge.qmd,
+%        fig-model-taxonomy). Panel: lambda path (log-likelihood, RMSE,
+%        effective rank), after DeCovarT_reproducibility regularisation
+%        figures; magnifier zooms on lambda = 0, 1 and hat-lambda; cards in
+%        the style of figs/fig01_pipeline/inspiration/rounded_grid.svg. Card 2
+%        is drawn after the layout of Fang and Pachter, bioRxiv 2025,
+%        doi:10.1101/2025.05.11.653373, Fig. 1b (style only, redrawn).
+%   d    downstream tests, as cards hung on a line (style of
 %        article/figs/fig01_pipeline/inspiration/hanging_line.svg)
 %
 % The glyphs come from article/scripts/fig01_pipeline.R; the logo is
@@ -54,6 +59,12 @@
 \definecolor{cardtwo}{HTML}{F6A623}
 \definecolor{cardthree}{HTML}{FDD835}
 \definecolor{rope}{HTML}{B9770E}
+% model taxonomy: population (random profiles) and single-cell (used here)
+\definecolor{popred}{HTML}{B23A2E}
+\definecolor{scgreen}{HTML}{2E7D4F}
+\definecolor{ctone}{HTML}{9183E6}
+\definecolor{cttwo}{HTML}{00AD9A}
+\definecolor{ctthree}{HTML}{909800}
 
 \hyphenpenalty=50 % allow hyphens so justified captions stay compact
 \exhyphenpenalty=50
@@ -125,6 +136,26 @@
   \fill[black!85] ({#1-3.5},{\cardtop-1.6}) -- ({#1+3.5},{\cardtop-1.6}) -- ({#1+2.8},{\cardtop+2.2}) -- ({#1-2.8},{\cardtop+2.2}) -- cycle;
   \fill[black!55] ({#1-3.5},{\cardtop-1.6}) rectangle ({#1+3.5},{\cardtop-0.9});}
 
+% A card in the rounded_grid style: thick coloured frame over a tinted header.
+% \gridcard{x0}{x1}{y top}{y bottom}{colour}{title}
+\newcommand{\gridcard}[6]{%
+  \fill[#5!7, rounded corners=2pt] (#1,#4) rectangle (#2,{#3-8});
+  \fill[#5, rounded corners=2.4pt] (#1,{#3-8.6}) rectangle (#2,#3);
+  \fill[white] ({#1+1.2},{#3-8.6}) rectangle ({#2-1.2},{#3-7});
+  \fill[#5!35!white, rounded corners=1.6pt] ({#1+1.2},{#3-7}) rectangle ({#2-1.2},{#3-1.2});
+  \node[font=\bfseries\sevenpt, inner sep=0pt] at ({(#1+#2)/2},{#3-4.1}) {#6};}
+% Magnifier lens at (#1,#2), radius #3: translucent glass and ring, no handle.
+\newcommand{\lensring}[3]{%
+  \fill[white, opacity=0.35] (#1,#2) circle (#3);
+  \draw[ink!65, line width=0.9pt] (#1,#2) circle (#3);
+  \draw[white, line width=0.5pt, opacity=0.9] ([shift={(120:#3-0.7)}]#1,#2) arc (120:165:#3-0.7);}
+% Translucent cone of a lens: from the lens's left and right edges to a segment.
+% \lenscone{cx}{cy}{r}{x left}{x right}{y target}
+\newcommand{\lenscone}[6]{%
+  \fill[ink, opacity=0.07] ({#1-#3},#2) -- (#4,#6) -- (#5,#6) -- ({#1+#3},#2) -- cycle;}
+\newcommand{\cardarrow}[2]{%
+  \draw[-{Triangle[length=2.2mm, width=3.6mm]}, line width=1.8pt, draw=ink!40] (#1,#2) -- ++(3,0);}
+
 \begin{document}
 \begin{tikzpicture}[x=1mm, y=1mm]
 \useasboundingbox (0,0) rectangle (210,297);
@@ -163,16 +194,13 @@
 
 % gradient wedges, under the boxes and panels
 \wedgeshape{68}{193}{243}{84}{189}{248}
-\wedgeshape{68}{145}{181}{84}{141}{185}
-\wedgeshape{68}{88}{97}{84}{61}{137}
+\wedgeshape{66}{121}{147}{84}{61}{185}
 \wedgeshape{68}{12}{53}{84}{8}{57}
 
 \draw[stepbox] (12,193) rectangle (68,243);
-\draw[stepbox] (12,145) rectangle (68,181);
-\draw[stepbox] (12,65) rectangle (68,133);
+\draw[stepbox] (12,65) rectangle (68,181);
 \draw[stepbox] (12,12) rectangle (68,53);
 \draw[flow] (40,193) -- (40,181);
-\draw[flow] (40,145) -- (40,133);
 \draw[flow] (40,65) -- (40,53);
 
 % ---- b step: funnel of gene sets ------------------------------------------
@@ -183,41 +211,37 @@
 \fill[series!85] (28,216) -- (52,216) -- (47,208) -- (33,208) -- cycle;
 \node[small] at (40,230) {$\mathcal{G}$: all genes};
 \node[small] at (40,221) {$\mathcal{G}_{+}$: presence gate};
-\node[small, text=white] at (40,212) {$\mathcal{G}^{\star}$: omnibus test + FDR};
+\node[small, text=white, align=center] at (40,212) {$\mathcal{G}^{\star}$: omnibus test\\ + FDR};
 \node[small] at (40,201) {$\mathcal{G}^{\star}\subset\mathcal{G}_{+}\subset\mathcal{G}$,\enspace $|\mathcal{G}^{\star}|=G$ genes};
 
-% ---- c step: reference moments and the bulk likelihood --------------------
+% ---- c step: the two Gaussian laws (compact model taxonomy) -------------
 \node[letter] at (13.5,179.5) {c};
-\node[steptitle] at (19,179.5) {Reference moments};
-\node[small, anchor=north west, text width=50mm, align=justify] at (15,173)
-  {cells of type $j$ $\;\longrightarrow\;$ mean $\bmu_{\cdot j}$,\\[1pt]
-   regularised covariance $\SigW(\lambda)$};
-\draw[thin] (40,162.5) -- (40,158.5);
-\node[small, anchor=north west, text width=50mm, align=justify] at (15,156.5)
-  {bulk likelihood with free scales;\\[1pt]
-   $\lambda$ chosen on the bulk samples};
-
-% ---- d step: ladder of noise models ---------------------------------------
-\node[letter] at (13.5,131.5) {d};
-\node[steptitle] at (19,131.5) {Noise model of the bulk};
-\begin{scope}
-  \def\ladderlabels{{"OLS / NNLS","weighted LS","mean--variance GLM","variance linear in $\boldsymbol{p}$","GLS, dense $G\times G$","sandwich / GEE","GLMM"}}
-  \draw[ink, line width=1.1pt] (16,68) -- (16,123);
-  \draw[ink, line width=1.1pt] (26,68) -- (26,123);
-  \foreach \k in {1,...,7} {
-    \pgfmathsetmacro{\yy}{62.5+7.5*\k}
-    \pgfmathsetmacro{\lab}{\ladderlabels[\k-1]}
-    \ifnum\k=4
-      \fill[latfill, draw=latdraw, line width=0.6pt, rounded corners=1.5pt] (14.5,\yy-2.8) rectangle (67,\yy+2.8);
-    \fi
-    \draw[ink, line width=0.8pt] (16,\yy) -- (26,\yy);
-    \node[font=\sevenpt, anchor=west, inner sep=0pt] at (28,\yy) {\k\enspace\lab};
-  }
-  \node[small, anchor=north] at (40,127.5) {more of the covariance modelled $\uparrow$};
+\node[steptitle] at (19,179.5) {Bulk noise model};
+\begin{scope}[tax/.style={rectangle, rounded corners=2pt, line width=0.6pt, align=center,
+    font=\sixpt, inner sep=1.1mm, text width=#1}, tax/.default=23.5mm]
+  \node[tax=46mm, draw=obsdraw, fill=obsfill!45] (umb) at (40,167)
+    {\textbf{Heteroscedastic Gaussian regression}\\[1pt]
+     \mbox{$\boldsymbol y\mid\boldsymbol p\sim\mathcal N_G\{c\,\bmu\boldsymbol p,\ \boldsymbol V(\boldsymbol p)\}$}};
+  \node[tax, draw=popred, fill=popred!10, anchor=north] (pop) at (25.6,147)
+    {\textbf{Random profiles},\\ population\\[2pt]
+     \mbox{$\boldsymbol y=\sum_jp_j\boldsymbol Z_j$}\\[2pt]
+     \mbox{$\boldsymbol V=\sum_jp_j^{2}\boldsymbol\Sigma_{B,j}$}\\[1pt] degree two in $\boldsymbol p$};
+  \node[tax, draw=scgreen, fill=scgreen!12, line width=1.2pt, anchor=north] (sc) at (54.4,147)
+    {\textbf{Fixed-composition}\\ \textbf{aggregation}, single cell\\[2pt]
+     \mbox{$\boldsymbol y=a\sum_j\sum_{c=1}^{np_j}\boldsymbol X_{jc}$}\\[2pt]
+     \mbox{$\boldsymbol V=\phi\sum_jp_j\boldsymbol\Sigma_{W,j}$}\\[1pt] degree one in $\boldsymbol p$};
+  \draw[thin] (umb.south) ++(-6,0) -- (pop.north) node[midway, left=0.5pt, font=\sixpt\itshape] {member};
+  \draw[thin] (umb.south) ++(6,0) -- (sc.north) node[midway, right=0.5pt, font=\sixpt\itshape] {member};
+  \node[font=\sixpt\bfseries, text=scgreen, anchor=north] at (sc.south) {used by DeCovarT};
+  \node[small, font=\sevenpt, text width=50mm, align=center, anchor=north] at (40,112)
+    {random profiles weighted by $p_j$ add $p_j^{2}\boldsymbol\Sigma_{B,j}$;
+     a fixed number $np_j$ of independent cells adds $np_j\boldsymbol\Sigma_{W,j}$.};
+  \node[small, font=\sevenpt, text width=50mm, anchor=north] at (40,94)
+    {a bulk is a sum of independent cells:\\ its covariance is linear in $\boldsymbol p$};
 \end{scope}
 
 % ---- e step: diagnose organoids -------------------------------------------
-\node[letter] at (13.5,51.5) {e};
+\node[letter] at (13.5,51.5) {d};
 \node[steptitle] at (19,51.5) {Diagnose organoids};
 \normalorganoid{27}{36}{1.25}
 \divergentorganoid{53}{36}{1.25}
@@ -228,8 +252,7 @@
 
 % ===================== right panels ========================================
 \draw[panel] (84,189) rectangle (202,248);
-\draw[panel] (84,141) rectangle (202,185);
-\draw[panel] (84,61) rectangle (202,137);
+\draw[panel] (84,61) rectangle (202,185);
 \draw[panel] (84,8) rectangle (202,57);
 
 % ---- b panel: presence gate, omnibus test, FDR control ------------------
@@ -250,68 +273,100 @@
 \node[small, anchor=north west, align=justify, text width=31mm] at (169,207)
   {histogram of the raw $p$-values; the Benjamini--Hochberg procedure then sets the cut-off};
 
-% ---- c panel: regularisation and the bulk likelihood ----------------------
-\node[paneltitle] at (88,183) {Covariance regularised toward its diagonal, level chosen on the bulk};
-\node[small, anchor=north west, align=left] at (88,179)
-  {$\SigW(\lambda)=\boldsymbol{\Delta}_j^{1/2}\{(1-\lambda)\boldsymbol{R}_j+\lambda\mathbf{I}\}\boldsymbol{\Delta}_j^{1/2}$};
-\node[anchor=south west, inner sep=0pt] at (87,151.5) {\includegraphics{panel_b1_shrinkage.pdf}};
-\node[small, anchor=north west, align=justify, text width=62mm] at (88,151)
-  {$\boldsymbol{m}_i=c_i\,\bmu\,\boldsymbol{p}_{\cdot i}$,\quad
-   $\boldsymbol{\Sigma}_i=\phi_i\textstyle\sum_j p_{ji}\SigW(\lambda)$\\[2pt]
-   free scales $c_i=a_in_i$ and $\phi_i=a_i^{2}n_i$, profiled out in closed form};
-\node[anchor=south west, inner sep=0pt] at (150,145) {\includegraphics{panel_b2_loglik.pdf}};
+% ---- c panel: regularisation path, zooms and the fit at one level -------
+\node[paneltitle] at (88,183.5) {Covariance regularisation, level chosen by the bulk likelihood};
+% cones first, so plots and text sit on top
+\lenscone{143}{100}{4}{90}{196}{125.5}
+\lenscone{89.2}{93.5}{3.2}{93}{110}{81.5}
+\lenscone{196.6}{112.5}{3.2}{176}{193}{81.5}
+% three plots against lambda
+\foreach \x/\ttl/\fml/\nt in {
+  88/{summed profile log-likelihood}/{$\ell(\lambda)=\sum_i\log L_i(\hat{\boldsymbol p}_{\cdot i},\hat c_i,\hat\phi_i;\lambda)$}/{maximum at $\hat\lambda$},
+  126/{RMSE of the composition}/{$\{N^{-1}\sum_i(\hat p_{ji}-p_{ji})^2\}^{1/2}$}/{needs the true $\boldsymbol p$; not used for $\hat\lambda$},
+  164/{effective rank}/{$(\sum_g\nu_g)^2/(G\sum_g\nu_g^2)$}/{$\nu_g$: eigenvalues of $\boldsymbol R_j(\lambda)$}} {
+  \node[font=\bfseries\sixpt, anchor=north, inner sep=0pt] at (\x+17,122.5) {\ttl};
+  \node[font=\fontsize{5.5}{6.6}\selectfont, anchor=north, inner sep=0pt] at (\x+17,119.6) {\fml};
+  \node[font=\fontsize{5.5}{6.6}\selectfont\itshape, anchor=north, inner sep=0pt, text=ink!75] at (\x+17,116.6) {\nt};
+}
+\node[anchor=south west, inner sep=0pt] at (88,89.5) {\includegraphics{panel_c1_loglik.pdf}};
+\node[anchor=south west, inner sep=0pt] at (126,89.5) {\includegraphics{panel_c2_rmse.pdf}};
+\node[anchor=south west, inner sep=0pt] at (164,89.5) {\includegraphics{panel_c3_effrank.pdf}};
+\node[small] at (143,86.6) {regularisation level $\lambda$};
+% the covariance at both ends of the path
+\node[anchor=south west, inner sep=0pt] at (93,64) {\includegraphics{panel_c4_cov0.pdf}};
+\node[anchor=south west, inner sep=0pt] at (176,64) {\includegraphics{panel_c5_cov1.pdf}};
+\node[small, anchor=west, align=left] at (111.5,72.5) {$\lambda=0$:\\ sample correlation};
+\node[small, anchor=east, align=right] at (174.5,72.5) {$\lambda=1$:\\ diagonal};
+\foreach \k/\c/\y in {1/ctone/78, 2/cttwo/74.5, 3/ctthree/71} {
+  \draw[\c, line width=1pt] (136,\y) -- (141,\y);
+  \node[font=\sixpt, anchor=west, inner sep=0pt] at (142,\y) {CT\k};
+}
+\node[small, anchor=north, text width=40mm] at (143,68)
+  {one curve per cell type; dashed: $\hat\lambda$};
+\lensring{143}{100}{4}
+\lensring{89.2}{93.5}{3.2}
+\lensring{196.6}{112.5}{3.2}
 
-% ---- d panel: selected DeCovarT model (bayesnet) --------------------------
-\node[paneltitle] at (88,135) {Selected model: a bulk is a sum of independent cells};
-\begin{scope}[every node/.append style={font=\small}]
-  % reference side
-  \node[obs] (x) at (104,106) {$\boldsymbol{x}_{\cdot c}$};
-  \plate[inner sep=2.2mm]{cells}{(x)}{$c=1,\ldots,C_j$};
-  \node[det] (mu) at (127,117) {$\bmu_{\cdot j}$};
-  \node[det] (sw) at (127,99) {$\SigW$};
-  \node[eqnote, font=\scriptsize, anchor=west] (nsw) at (91.5,91) {$\boldsymbol{\Delta}_j^{1/2}\{(1-\lambda)\boldsymbol{R}_j+\lambda\mathbf{I}\}\boldsymbol{\Delta}_j^{1/2}$};
+% cards: the fit at one level of the grid
+\gridcard{88}{112}{178}{126}{cardone}{Regularise}
+\gridcard{116}{143}{178}{126}{cardtwo}{Profile out scales}
+\gridcard{147}{198}{178}{126}{cardthree}{Fit the composition}
+\cardarrow{112.4}{150}
+\cardarrow{143.4}{150}
+% card 1
+\node[font=\fontsize{5.5}{6.6}\selectfont, anchor=north, align=center, inner sep=0pt] at (100,167.5)
+  {\mbox{$\boldsymbol R_j(\lambda)=(1-\lambda)\boldsymbol R_j+\lambda\mathbf I$}\\[2pt]
+   \mbox{$\hat{\boldsymbol\Sigma}_{W,j}=\boldsymbol\Delta_j^{1/2}\boldsymbol R_j(\lambda)\boldsymbol\Delta_j^{1/2}$}};
+\node[inner sep=0pt] at (100,150) {\includegraphics{panel_c6_cov_hat.pdf}};
+\node[small, anchor=north] at (100,141.8) {$\boldsymbol R_j(\hat\lambda)$};
+\node[small, anchor=north, text width=21mm] at (100,137.5) {per-type mean $\bmu_{\cdot j}$ kept as is};
+% card 2: a bulk of n_i cells, sequenced at depth a_i per cell
+\fill[obsfill!55, draw=obsdraw, line width=0.4pt] (123,159.5) circle (5.6);
+\foreach \dx/\dy/\c in {-2.6/1.8/ctone, 0/3.2/cttwo, 2.7/1.6/ctone, -3.2/-1.2/ctthree, -0.4/0.4/cttwo,
+                        2.4/-1.4/ctthree, -1.4/-3.4/ctone, 1.2/-3.2/cttwo, 3.6/0.1/cttwo} {
+  \fill[\c, draw=white, line width=0.2pt] (123+\dx,159.5+\dy) circle (0.95);}
+\node[small] at (123,152) {$n_i$ cells};
+\draw[thin] (129.3,159.5) -- (134.6,159.5) node[midway, above=0.3pt, font=\sixpt] {$a_i$};
+\foreach \k/\shade in {0/70, 1/35, 2/85, 3/20, 4/55, 5/40} {
+  \fill[series!\shade, draw=white, line width=0.2pt] (135.6,165-\k*2.2) rectangle (139.6,167.2-\k*2.2);}
+\node[small] at (137.6,152) {$\boldsymbol y_{\cdot i}$};
+\node[small, anchor=north, text width=24mm] at (129.5,148.5)
+  {\mbox{$c_i=a_in_i$}\\ \mbox{$\phi_i=a_i^{2}n_i$}\\[2pt] closed form at each $\boldsymbol p$, plugged into the likelihood};
+% card 3: the selected model (bayesnet), without its equation notes
+\begin{scope}[every node/.append style={font=\scriptsize}]
+  \node[obs, minimum size=13pt, inner sep=0.5pt] (x) at (154,153) {$\boldsymbol{x}_{\cdot c}$};
+  \plate[inner sep=1.4mm, font=\fontsize{5}{6}\selectfont]{cells}{(x)}{$c\le C_j$};
+  \node[det, minimum size=14pt, inner sep=0.3pt] (mu) at (166,161.5) {$\bmu_{\cdot j}$};
+  \node[det, minimum size=14pt, inner sep=0.3pt] (sw) at (166,148.6) {$\hat{\boldsymbol\Sigma}_{W\!,j}$};
   \draw[->] (cells) -- (mu);
   \draw[->] (cells) -- (sw);
-  \plate[inner sep=2.2mm]{types}{(cells)(cells-caption)(mu)(sw)(nsw)}{$j=1,\ldots,J$};
-  \node[fixedpar] (lam) at (141,91) {$\lambda$};
+  \plate[inner sep=1.4mm, font=\fontsize{5}{6}\selectfont]{types}{(cells)(cells-caption)(mu)(sw)}{$j\le J$};
+  \node[fixedpar, minimum size=10pt, inner sep=1pt, font=\scriptsize] (lam) at (156,135.2) {$\lambda$};
   \draw[->] (lam) -- (sw);
-  % bulk side
-  \node[fixedpar] (p) at (155,124) {$\boldsymbol{p}_{\cdot i}$};
-  \node[fixedpar, draw=scalecol] (a) at (168,124) {$a_i$};
-  \node[fixedpar, draw=scalecol] (n) at (181,124) {$n_i$};
-  \node[det] (m) at (160,113) {$\boldsymbol{m}_i$};
-  \node[det] (S) at (160,99) {$\boldsymbol{\Sigma}_i$};
-  \node[obs] (y) at (186,106) {$\boldsymbol{y}_{\cdot i}$};
-  \node[eqnote, font=\scriptsize, align=left, anchor=north west] (nb) at (150,93)
-    {$\boldsymbol{y}_{\cdot i}\sim\mathcal{N}_G(\boldsymbol{m}_i,\boldsymbol{\Sigma}_i)$\\[1pt]
-     $\boldsymbol{m}_i=a_in_i\,\bmu\,\boldsymbol{p}_{\cdot i}$\\[1pt]
-     $\boldsymbol{\Sigma}_i=a_i^{2}n_i\sum_j p_{ji}\SigW$};
+  \node[fixedpar, minimum size=10pt, inner sep=1pt, font=\scriptsize] (p) at (178,166) {$\boldsymbol{p}_{\cdot i}$};
+  \node[fixedpar, minimum size=10pt, inner sep=1pt, font=\scriptsize, draw=scalecol] (a) at (186,166) {$a_i$};
+  \node[fixedpar, minimum size=10pt, inner sep=1pt, font=\scriptsize, draw=scalecol] (n) at (193.5,166) {$n_i$};
+  \node[det, minimum size=13pt, inner sep=0.3pt] (m) at (182,156.5) {$\boldsymbol{m}_i$};
+  \node[det, minimum size=13pt, inner sep=0.3pt] (S) at (182,145.5) {$\boldsymbol{\Sigma}_i$};
+  \node[obs, minimum size=13pt, inner sep=0.5pt] (y) at (193,151) {$\boldsymbol{y}_{\cdot i}$};
   \foreach \s in {p,a,n} {\draw[->] (\s) -- (m); \draw[->] (\s) -- (S);}
   \draw[->] (mu) -- (m);
   \draw[->] (sw) -- (S);
   \draw[->] (m) -- (y);
   \draw[->] (S) -- (y);
-  \plate[inner sep=2.2mm]{bulk}{(p)(a)(n)(m)(S)(y)(nb)}{$i=1,\ldots,N$};
+  \plate[inner sep=1.4mm, font=\fontsize{5}{6}\selectfont]{bulk}{(p)(a)(n)(m)(S)(y)}{$i\le N$};
 \end{scope}
-% key: node types (bayesnet styles), then the variables
-\node[obs, dagkey] at (91,72.8) {};
-\node[small, anchor=west] at (93.5,72.8) {observed};
-\node[det, dagkey] at (110,72.8) {};
-\node[small, anchor=west] at (112.5,72.8) {computed};
-\node[fixedpar, dagkey] at (130,72.8) {};
-\node[small, anchor=west] at (132.5,72.8) {fixed or estimated};
-\node[fixedpar, dagkey, draw=scalecol] at (158,72.8) {};
-\node[small, anchor=west] at (160.5,72.8) {technical scale};
-\draw[rounded corners=1pt, line width=0.4pt] (180.5,71.1) rectangle (184.5,74.5);
-\node[small, anchor=west] at (185.5,72.8) {repeated};
-\node[small, anchor=north west, align=justify, text width=112mm] at (88,69.8)
-  {$\boldsymbol{x}_{\cdot c}$ counts of cell $c$;\enspace
-   $\bmu_{\cdot j}$, $\SigW$ mean and regularised covariance of type $j$;\enspace
-   $\lambda$ regularisation level;\enspace
-   $\boldsymbol{p}_{\cdot i}$ composition of bulk $i$;\enspace
-   $a_i$, $n_i$ depth per cell and cell count;\enspace
-   $\boldsymbol{m}_i$, $\boldsymbol{\Sigma}_i$ bulk mean and covariance;\enspace
-   $\boldsymbol{y}_{\cdot i}$ bulk counts of the $G$ genes};
+% key: node types, then the variables
+\begin{scope}[font=\fontsize{5.5}{6.6}\selectfont]
+  \node[obs, dagkey, minimum size=6pt] at (149.5,131.3) {};
+  \node[anchor=west, inner sep=0pt] at (151,131.3) {observed};
+  \node[det, dagkey, minimum size=7pt] at (162,131.3) {};
+  \node[anchor=west, inner sep=0pt] at (163.5,131.3) {computed};
+  \node[fixedpar, dagkey, minimum size=6pt] at (175,131.3) {};
+  \node[anchor=west, inner sep=0pt] at (176.5,131.3) {fixed or estimated};
+  \node[fixedpar, dagkey, minimum size=6pt, draw=scalecol] at (149.5,128.0) {};
+  \node[anchor=west, inner sep=0pt] at (151,128.0) {technical scale: $a_i$ depth per cell, $n_i$ cell count};
+\end{scope}
 
 % ---- e panel: downstream tests, hung on a line ----------------------------
 \node[paneltitle] at (88,55) {Downstream tests on the estimated compositions (illustrative)};

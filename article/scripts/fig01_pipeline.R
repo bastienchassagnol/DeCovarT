@@ -12,8 +12,10 @@
 #   a2  one-way ANOVA          a gene that fails and a gene that passes, with
 #                              the split of the sum of squares (SS_B, SS_W)
 #   a3  unadjusted p-values    histogram, flat null part and a spike near 0
-#   b1  regularised R_j        correlation tiles at three shrinkage levels
-#   b2  bulk log-likelihood    profile log-likelihood against lambda
+#   c1  bulk log-likelihood    summed profile log-likelihood against lambda
+#   c2  RMSE                   per type, against lambda (needs the true p)
+#   c3  effective rank         per type, exact for three toy R_j
+#   c4-c6 regularised R        correlation tiles at lambda 0, 1 and hat
 #   e1  omnibus test           compositions of a normal and a test group
 #   e2  contrasts              log-ratio per type with an interval
 #   e3  presence of a type     boundary LRT, null 1/2 chi2_0 + 1/2 chi2_1
@@ -268,69 +270,83 @@ panel_a3 <- ggplot(a2_bins) +
   theme_slide() +
   theme(axis.text.y = element_blank(), panel.grid.major = element_blank())
 
-# --- b1: regularisation of a correlation matrix -----------------------------
+# --- c: the regularisation path, three toy cell types -----------------------
+# R_j: correlation of G = 40 genes from k_j latent factors plus noise. The
+# effective rank (sum nu)^2 / sum nu^2 of (1 - lambda) R_j + lambda I is exact;
+# the log-likelihood and the RMSE curves are symbolic shapes.
 
-b1_r <- withr::with_seed(20261126L, {
-  g <- 8L
-  loadings <- matrix(stats::rnorm(g * 2L), g, 2L)
-  s <- tcrossprod(loadings) + diag(stats::runif(g, 0.3, 0.8))
-  stats::cov2cor(s)
-})
-lambdas <- c(0, 0.5, 1)
-b1_data <- do.call(rbind, lapply(lambdas, function(lam) {
-  r <- (1 - lam) * b1_r + lam * diag(nrow(b1_r))
-  d <- expand.grid(row = seq_len(nrow(r)), col = seq_len(ncol(r)))
-  d$value <- r[cbind(d$row, d$col)]
-  d$lambda <- lam
-  d
+c_genes <- 40L
+c_types <- stats::setNames(sprintf("CT%d", 1:3), sprintf("CT%d", 1:3))
+c_colours <- stats::setNames(unname(generic_colours[1:3]), c_types)
+c_r <- withr::with_seed(20261126L, lapply(c(CT1 = 2L, CT2 = 3L, CT3 = 5L), function(k) {
+  loadings <- matrix(stats::rnorm(c_genes * k), c_genes, k)
+  stats::cov2cor(tcrossprod(loadings) + diag(stats::runif(c_genes, 0.05, 0.3)))
 }))
-b1_data$lambda <- factor(
-  b1_data$lambda, levels = lambdas,
-  labels = paste0("lambda == ", lambdas)
+c_lambda <- seq(0, 1, by = 0.01)
+shrink <- function(r, lam) (1 - lam) * r + lam * diag(nrow(r))
+eff_rank <- function(m) {
+  nu <- eigen(m, symmetric = TRUE, only.values = TRUE)$values
+  sum(nu)^2 / sum(nu^2) / nrow(m)
+}
+
+c_loglik <- data.frame(lambda = c_lambda, ll = -(1.6 * (c_lambda - 0.5)^2 + 2.2 * exp(-18 * c_lambda)))
+lambda_hat <- c_lambda[which.max(c_loglik$ll)]
+c_rmse <- do.call(rbind, Map(function(type, centre, depth) {
+  data.frame(
+    type = type, lambda = c_lambda,
+    rmse = depth + 1.2 * (c_lambda - centre)^2 + 0.6 * exp(-14 * c_lambda)
+  )
+}, c_types, c(0.45, 0.52, 0.62), c(0.05, 0.1, 0.16)))
+c_eff <- do.call(rbind, lapply(c_types, function(type) {
+  data.frame(
+    type = type, lambda = c_lambda,
+    rank = vapply(c_lambda, function(l) eff_rank(shrink(c_r[[type]], l)), numeric(1))
+  )
+}))
+stopifnot(
+  all(c_eff$rank >= 1 / c_genes - 1e-9, c_eff$rank <= 1 + 1e-9),
+  isTRUE(all.equal(c_eff$rank[c_eff$lambda == 1], rep(1, 3L))),
+  lambda_hat == c_loglik$lambda[which.max(c_loglik$ll)]
 )
-panel_b1 <- ggplot(b1_data, aes(col, -row, fill = value)) +
-  geom_tile(colour = "white", linewidth = 0.2) +
-  facet_wrap(~lambda, nrow = 1L, labeller = label_parsed) +
-  scale_fill_gradient2(
-    low = colour_series, mid = "#f7f5f0", high = colour_mark,
-    midpoint = 0, limits = c(-1, 1)
-  ) +
-  coord_equal() +
-  labs(x = NULL, y = NULL) +
+message("lambda_hat = ", lambda_hat)
+
+c_theme <- function() {
   theme_slide() +
-  theme(axis.text = element_blank(), panel.grid.major = element_blank(), panel.spacing = unit(2, "mm"))
+    theme(axis.text.y = element_blank(), axis.title = element_blank(), panel.grid.major.x = element_blank())
+}
+c_x <- scale_x_continuous(breaks = c(0, lambda_hat, 1), labels = c("0", "hat(lambda)", "1") |> parse(text = _), expand = expansion(add = 0.02))
+c_vline <- geom_vline(xintercept = lambda_hat, colour = colour_mark, linetype = "dashed", linewidth = 0.4)
 
-# --- b2: profile log-likelihood of the bulk against lambda ------------------
-# Shape only: a concave curve with its maximum inside (0, 1). The grid of
-# points mimics the swept levels; the y axis carries no values.
+panel_c1 <- ggplot(c_loglik, aes(lambda, ll)) +
+  c_vline +
+  geom_line(colour = colour_ink, linewidth = 0.6) +
+  annotate("point", x = lambda_hat, y = max(c_loglik$ll), colour = colour_mark, size = 1.6) +
+  c_x + c_theme()
+panel_c2 <- ggplot(c_rmse, aes(lambda, rmse, colour = type)) +
+  c_vline +
+  geom_line(linewidth = 0.6) +
+  scale_colour_manual(values = c_colours) +
+  scale_y_continuous(limits = c(0, NA)) +
+  c_x + c_theme()
+panel_c3 <- ggplot(c_eff, aes(lambda, rank, colour = type)) +
+  c_vline +
+  geom_line(linewidth = 0.6) +
+  scale_colour_manual(values = c_colours) +
+  scale_y_continuous(limits = c(0, 1)) +
+  c_x + c_theme()
 
-b2_grid <- c(0, 0.1, 0.25, 0.375, 0.5, 0.625, 0.75, 0.9, 1)
-b2_fun <- function(lam) -(1.6 * (lam - 0.5)^2 + 2.2 * exp(-18 * lam))
-b2_curve <- data.frame(lambda = seq(0, 1, length.out = 201L))
-b2_curve$ll <- b2_fun(b2_curve$lambda)
-b2_points <- data.frame(lambda = b2_grid, ll = b2_fun(b2_grid))
-lambda_hat <- b2_points$lambda[which.max(b2_points$ll)]
-
-panel_b2 <- ggplot(b2_curve, aes(lambda, ll)) +
-  geom_vline(xintercept = lambda_hat, colour = colour_mark, linetype = "dashed", linewidth = 0.4) +
-  geom_line(colour = colour_series, linewidth = 0.6) +
-  geom_point(data = b2_points, colour = colour_series, size = 1) +
-  geom_point(
-    data = b2_points[b2_points$lambda == lambda_hat, ],
-    colour = colour_mark, size = 1.8
-  ) +
-  annotate(
-    "text", x = lambda_hat + 0.03, y = min(b2_curve$ll), hjust = 0, vjust = 0,
-    label = "hat(lambda)", parse = TRUE, size = mm_text * 1.15,
-    colour = colour_mark, family = font_family
-  ) +
-  scale_x_continuous(breaks = c(0, 0.5, 1), labels = c("0", "0.5", "1"), expand = expansion(add = 0.02)) +
-  labs(
-    x = expression(paste("regularisation level ", lambda)),
-    y = "profile log-likelihood\nof the bulk samples"
-  ) +
-  theme_slide() +
-  theme(axis.text.y = element_blank())
+# Correlation tiles of CT1 (first 10 genes) at one regularisation level
+c_tiles <- function(lam, genes = 10L) {
+  r <- shrink(c_r$CT1, lam)[seq_len(genes), seq_len(genes)]
+  d <- expand.grid(row = seq_len(genes), col = seq_len(genes))
+  d$value <- r[cbind(d$row, d$col)]
+  ggplot(d, aes(col, -row, fill = value)) +
+    geom_tile(colour = "white", linewidth = 0.2) +
+    scale_fill_gradient2(low = colour_series, mid = "#f7f5f0", high = colour_mark, midpoint = 0, limits = c(-1, 1)) +
+    coord_equal(expand = FALSE) +
+    theme_void() +
+    theme(legend.position = "none", plot.margin = margin(0, 0, 0, 0))
+}
 
 # --- e1: omnibus test, compositions of a normal and a test group ------------
 
@@ -409,8 +425,12 @@ panel_e3 <- ggplot(e3_curve, aes(x, density)) +
 save_panel(panel_a1, "a1_presence", 33, 28)
 save_panel(panel_a2, "a2_anova", 38, 36)
 save_panel(panel_a3, "a3_pvalues", 31, 28)
-save_panel(panel_b1, "b1_shrinkage", 60, 24)
-save_panel(panel_b2, "b2_loglik", 50, 34)
+save_panel(panel_c1, "c1_loglik", 34, 24)
+save_panel(panel_c2, "c2_rmse", 34, 24)
+save_panel(panel_c3, "c3_effrank", 34, 24)
+save_panel(c_tiles(0), "c4_cov0", 17, 17)
+save_panel(c_tiles(1), "c5_cov1", 17, 17)
+save_panel(c_tiles(lambda_hat), "c6_cov_hat", 15, 15)
 save_panel(panel_e1, "e1_composition", 32, 17)
 save_panel(panel_e2, "e2_contrast", 32, 17)
 save_panel(panel_e3, "e3_boundary", 32, 17)
