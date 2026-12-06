@@ -141,6 +141,7 @@ GROUPS = {
     "V44": "Library-normalised signatures estimate transcript fractions",
     "V45": "Bulk depth per cell",
     "V51": "Two groups of bulk samples: estimands, MANOVA, Welch and the centred log-ratio",
+    "V57": "Complement to Figs 2 and 3: profiling, Fisher split under ILR and nuisances, bridge numbers",
 }
 
 
