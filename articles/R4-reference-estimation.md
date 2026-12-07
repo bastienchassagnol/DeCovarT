@@ -86,6 +86,22 @@ genes), the log-determinant and condition number, the largest principal
 angle of the leading subspace at the oracle rank, and the participation
 and entropic effective ranks.
 
+![Three design factors, 12 covariance truths, four gene counts and four
+reference panel sizes, with fixed settings brought by a dashed arrow,
+feed 20 reference panels per setting: reference cells in the single-cell
+arm, purified profiles in the population arm. Five covariance estimators
+follow, oracle, isotropic and diagonal shrinkage, oracle family and EDDA
+with BIC; each estimate is plugged into DeCovarT and GLS frozen at the
+barycentre with NNLS as floor, and scored by relative Frobenius error,
+RMSE ratio to the true covariance and leading-subspace
+angle.](figures/tikz/fig-reference-estimation-design.svg)
+
+Figure 1: Reference-estimation design: 12 covariance truths, four gene
+counts and four panel sizes; 20 reference panels per setting in each
+arm. Each covariance estimate is plugged into DeCovarT and frozen GLS,
+with NNLS as floor, and scored on the covariance itself and on the
+deconvolution error.
+
 ## Results
 
 ### How much covariance information the truths carry
@@ -180,7 +196,7 @@ over panels.
 
 Isotropic shrinkage has the smallest error at C_j=10 and 20, and the
 oracle family at C_j=50 and 200 ([Table 4](#tbl-re-frobenius),
-[Fig. 1](#fig-re-frobenius)). The oracle-family medians cover only the
+[Fig. 2](#fig-re-frobenius)). The oracle-family medians cover only the
 panels where its estimate exists, which leaves out the ellipsoidal
 families at most G up to C_j=50; at C_j=10 its error is driven by the
 probabilistic PCA fits of the factor truths. Diagonal shrinkage
@@ -235,7 +251,7 @@ estimated covariance has a lower median RMSE than NNLS.
 - The oracle family reaches the oracle RMSE at C_j=200 in both arms
   (ratios 1.01 and 1.00), but it beats NNLS less often than isotropic
   shrinkage there (0.91 and 0.87 against 0.96 and 0.94;
-  [Fig. 2](#fig-re-rmse)).
+  [Fig. 3](#fig-re-rmse)).
 
 ### Latent structure and the angle bias
 
@@ -244,7 +260,7 @@ to C_j=20 the oracle family (probabilistic PCA at the true rank) gives
 an angle between 68° and 88° whatever the true angle (medians per G). At
 C_j=200 it recovers 35.5°, 39.2°, 44.8° and 55.5° for a true 30° at
 G=20,50,100,200, between 63° and 72° for a true 60°, and 88° to 89° for
-a true 90° ([Fig. 3](#fig-re-angle)). Isotropic shrinkage keeps the
+a true 90° ([Fig. 4](#fig-re-angle)). Isotropic shrinkage keeps the
 eigenvectors of the sample covariance, as probabilistic PCA does, so
 where its leading subspace is defined its angle is the same; on small
 panels it shrinks to a sphere and the subspace is undefined.
@@ -266,7 +282,7 @@ median largest principal angle between them is 83° to 88° for G=20 to
 random-subspace angle, so it alone looks unbiased.
 
 `scripts/fig08_angle_bias.R` quantifies the bias on the low-rank truths
-(spikes 7 and 4, 200 panels per cell, [Fig. 4](#fig-re-angle-bias)). The
+(spikes 7 and 4, 200 panels per cell, [Fig. 5](#fig-re-angle-bias)). The
 median bias, estimated minus true angle, is +48° (G=20) to +58° (G=200)
 for a true 30° at C_j=10, and +5° to +25° at C_j=200; for a true 60°,
 +22° to +28° and +3° to +12°; for a true 90°, -5° to -1°. The
@@ -281,7 +297,7 @@ cells per type on log scales, one line and marker shape per estimator,
 rows by covariance truth and columns by gene
 count.](figures/fig08/fig08a_frobenius_reference.svg)
 
-Figure 1: Relative Frobenius error of each estimator against the number
+Figure 2: Relative Frobenius error of each estimator against the number
 of reference cells per type, median over 20 panels with the
 interquartile range, single-cell arm; rows: covariance truth; columns:
 number of genes; both axes on log scales.
@@ -290,7 +306,7 @@ number of genes; both axes on log scales.
 per estimator, with dashed oracle and dotted NNLS reference
 lines.](figures/fig08/fig08b_rmse_reference.svg)
 
-Figure 2: RMSE of DeCovarT with each estimated covariance against the
+Figure 3: RMSE of DeCovarT with each estimated covariance against the
 number of reference cells per type; dashed line: oracle covariance;
 dotted line: NNLS. Rows: truth; columns: arm and number of genes.
 
@@ -298,7 +314,7 @@ dotted line: NNLS. Rows: truth; columns: arm and number of genes.
 identity line, by reference size and gene count, coloured and shaped by
 estimator.](figures/fig08/fig08c_latent_angle.svg)
 
-Figure 3: Angle between the leading two-dimensional subspaces of the
+Figure 4: Angle between the leading two-dimensional subspaces of the
 estimated type-1 and type-2 covariances, against the true angle, for the
 low-rank truths; dashed line: identity. Points are dodged horizontally;
 isotropic shrinkage and the oracle family coincide where both are
@@ -311,7 +327,7 @@ fall from near 90 degrees towards the true angle as reference cells
 grow, above an orange prediction line, with a dotted line near 85 to 88
 degrees for random subspaces.](figures/fig08/fig08d_angle_bias.svg)
 
-Figure 4: Bias of the estimated angle on the low-rank truths: median
+Figure 5: Bias of the estimated angle on the low-rank truths: median
 (points) and interquartile range over 200 panels of the largest
 principal angle between the leading two-dimensional sample subspaces of
 types 1 and 2 (blue), the spiked-covariance prediction (orange line),

@@ -62,8 +62,16 @@ from the bundle rules.
   tikz-bayesnet), the pandoc-ext/diagram filter with `TIKZ_BIN` pointing
   at `scripts/dev/tikz-lualatex.sh` could compile the blocks at render
   time instead.
+- **Terminology.** Say “omnibus test” for the per-gene test of the
+  cell-type effect in gene selection, not “ANOVA” or “Welch”; name
+  one-way ANOVA only where a figure illustrates that specific test.
 - **Plots.** Faceted `ggplot2` figures use
   [`theme_decovart_facets()`](https://bastienchassagnol.github.io/DeCovarT/reference/theme_decovart_facets.md).
+  Confidence intervals use
+  [`ggdist::geom_pointinterval()`](https://mjskay.github.io/ggdist/reference/geom_pointinterval.html)
+  on precomputed bounds (`x`, `xmin`, `xmax`, `.width`); when two levels
+  exist, show the 50% and 95% intervals nested (the 50% bar thicker),
+  not `geom_errorbar()`.
 - **Two citation streams, never mixed.** Literature: Zotero export into
   `inst/REFERENCES.bib` and `article/decovart_library.bib`, checked with
   `scripts/curate_bibliography/check_bibliography.py --clean`. Software:

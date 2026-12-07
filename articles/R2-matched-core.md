@@ -226,6 +226,24 @@ N(\tilde{\boldsymbol\mu}\_{\cdot j},\boldsymbol\Sigma\_{B,j}). The
 overlap is a secondary descriptor
 ([4.3](https://bastienchassagnol.github.io/DeCovarT/articles/04-3-covariance-structures.html#sec-cs-fcov)).
 
+![Four design factors, two covariance families EEV and VII, four target
+shares, three compositions and five realisations, combine into 120
+covariance-composition cells; a dashed arrow brings the fixed settings:
+20 genes, 3 cell types, cosines 0.8 and 0.1, covariances calibrated at
+1,000 cells and the barycentre. The cells feed a single-cell arm with
+three cell counts, 360 scenarios, and a population arm, 120 scenarios.
+Both arms draw 1,000 bulks per scenario, analysed by nested methods from
+mean-only to DeCovarT, with competitors on realisation 1; read-outs are
+the covariance share, the RMSE gain over GLS at the true composition,
+and coverage.](figures/tikz/fig-matched-core-design.svg)
+
+Figure 1: Matched-core design: two covariance families, four target
+shares, three compositions and five realisations give 120
+covariance–composition cells. The single-cell arm crosses them with
+three cell counts (360 scenarios), the population arm does not depend on
+the cell count (120 scenarios). Every method fits the same 1,000 bulks
+of a scenario.
+
 ## Methods
 
 Every method of an arm fits the same bulks, with the true means and
@@ -356,8 +374,8 @@ Figures are drawn by `render_matched_core_figures()` and
 `output/fig07/fig07_benchmark.rds`. RMSE values are medians over the
 five covariance realisations; brackets give the median Monte Carlo
 standard error. Each family has its own figures: EEV in
-[Fig. 1](#fig-mc-information) to [Fig. 4](#fig-mc-mosaic), VII in
-[Fig. 5](#fig-mc-information-vii) to [Fig. 8](#fig-mc-mosaic-vii).
+[Fig. 2](#fig-mc-information) to [Fig. 5](#fig-mc-mosaic), VII in
+[Fig. 6](#fig-mc-information-vii) to [Fig. 9](#fig-mc-mosaic-vii).
 
 ### The pre-specified face rule
 
@@ -391,12 +409,12 @@ barycentre is 0.093, 0.174 and 0.308 at f^\star=0.025,0.05,0.10 in both
 families, equal to 4f^\star/(1+3f^\star). At f^\star=0 it is zero at the
 barycentre and 0.33 and 0.37 at the two unbalanced compositions: the
 concentration signal (expectations 1 and 6,
-[Fig. 1](#fig-mc-information)). Away from the barycentre the population
+[Fig. 2](#fig-mc-information)). Away from the barycentre the population
 share is not monotone in f^\star for EEV (0.33 at f^\star=0, 0.16 at
 0.10, moderately unbalanced), and it grows for VII (0.33 to 0.41). Over
 the same targets the trace of the tangent information grows from 91 to
 150 for EEV and falls from 91 to 80 for VII (medians over realisations,
-[Fig. 4](#fig-mc-mosaic), [Fig. 8](#fig-mc-mosaic-vii)).
+[Fig. 5](#fig-mc-mosaic), [Fig. 9](#fig-mc-mosaic-vii)).
 
 ### What the covariance derivative adds under the single-cell law
 
@@ -422,11 +440,11 @@ in absolute value.
   ILR chart is flat; the floored `lsei` start removes the gap.
 - The gain grows with f^\star and shrinks by a factor of 4 or more per
   decade of n (expectation 3, [Table 3](#tbl-mc-gain),
-  [Fig. 2](#fig-mc-delta), [Fig. 6](#fig-mc-delta-vii)). Its Spearman
+  [Fig. 3](#fig-mc-delta), [Fig. 7](#fig-mc-delta-vii)). Its Spearman
   correlation with f\_{\mathrm{cov}} is -0.89, -0.82, -0.67 for EEV and
   -0.78, -0.79, -0.58 for VII at n=10^2,10^3,10^4.
 - Expectation 4 is not supported. The RMSE rises with the overlap of the
-  component laws in every panel of [Fig. 3](#fig-mc-overlap), but at a
+  component laws in every panel of [Fig. 4](#fig-mc-overlap), but at a
   given overlap the scenarios with the largest shares (single-cell law,
   n=10^2) do not lie below the others.
 - VII concentrates the gain on its volume direction \boldsymbol w_r
@@ -575,7 +593,7 @@ v points along a direction the means already identify, and by 97% when
 it points along a poorly identified one (ledger V54e). The concentration
 signal and the VII volumes are rank-one terms of this kind.
 
-[Fig. 9](#fig-mc-predicted) compares the observed gain with the
+[Fig. 10](#fig-mc-predicted) compares the observed gain with the
 Cramér–Rao prediction \sqrt{\operatorname{tr}\mathbf
 I\_{\mathrm{full}}^{-1}/J}-\sqrt{\operatorname{tr}\mathbf
 I\_{\mathrm{mean}}^{-1}/J}.
@@ -642,7 +660,7 @@ column at every target; the population column keeps a covariance share,
 positive even at target
 zero.](figures/fig07/fig07a_information_share.svg)
 
-Figure 1: Share of the Fisher information of the contrast p_1-p_2
+Figure 2: Share of the Fisher information of the contrast p_1-p_2
 carried by the covariance (orange) and by the means (blue), realisation
 1, at the true composition. Columns: single-cell law at
 n=10^2,10^3,10^4, and the population law; rows: composition; x axis:
@@ -653,7 +671,7 @@ share, one grey line per covariance realisation, in a grid of law and
 cell count by composition, with a horizontal reference line at
 zero.](figures/fig07/fig07b_delta_rmse.svg)
 
-Figure 2: RMSE of DeCovarT (Newton–Raphson) minus RMSE of GLS frozen at
+Figure 3: RMSE of DeCovarT (Newton–Raphson) minus RMSE of GLS frozen at
 the true composition, against the realised covariance share, with \pm2
 Monte Carlo standard errors (paired delta method). Grey lines join the
 four targets of one covariance realisation. Columns: law and n; rows:
@@ -664,7 +682,7 @@ composition, points coloured by covariance share on a viridis scale,
 circles for the single-cell law and triangles for the population
 law.](figures/fig07/fig07c_rmse_overlap.svg)
 
-Figure 3: RMSE of DeCovarT (Newton–Raphson) against the `MixSim` overlap
+Figure 4: RMSE of DeCovarT (Newton–Raphson) against the `MixSim` overlap
 of the component laws at the bulk scale, both on log scales, coloured by
 the realised covariance share; filled circles: single-cell law, open
 triangles: population law. One panel per composition.
@@ -674,7 +692,7 @@ type, each split into a blue mean part and an orange covariance part;
 the orange parts shrink from n = 100 to n = 10,000 under the single-cell
 law.](figures/fig07/fig07d_information_mosaic.svg)
 
-Figure 4: Absolute and relative information per cell type, at the true
+Figure 5: Absolute and relative information per cell type, at the true
 composition. In each panel, one bar per cell type j: its width is the
 information along \boldsymbol e_j-\mathbf 1/J (type j against the
 others), its height splits that information into the mean part (blue)
@@ -686,39 +704,39 @@ count in columns and composition in rows; the orange covariance share
 shrinks with n under the single-cell
 law.](figures/fig07/fig07a_information_share_vii.svg)
 
-Figure 5: VII arm: share of the Fisher information of the contrast
+Figure 6: VII arm: share of the Fisher information of the contrast
 p_1-p_2 carried by the covariance (orange) and by the means (blue),
 realisation 1, at the true composition; layout as
-[Fig. 1](#fig-mc-information).
+[Fig. 2](#fig-mc-information).
 
 ![Points with error bars of the RMSE difference against the covariance
 share for the VII arm, one grey line per realisation, by law and cell
 count and by composition.](figures/fig07/fig07b_delta_rmse_vii.svg)
 
-Figure 6: VII arm: RMSE of DeCovarT minus RMSE of GLS at the true
+Figure 7: VII arm: RMSE of DeCovarT minus RMSE of GLS at the true
 composition against the realised covariance share, with \pm2 Monte Carlo
-standard errors; layout as [Fig. 2](#fig-mc-delta).
+standard errors; layout as [Fig. 3](#fig-mc-delta).
 
 ![Scatter of RMSE against overlap on log scales for the VII arm, three
 panels by composition, coloured by covariance
 share.](figures/fig07/fig07c_rmse_overlap_vii.svg)
 
-Figure 7: VII arm: RMSE of DeCovarT against the `MixSim` overlap,
+Figure 8: VII arm: RMSE of DeCovarT against the `MixSim` overlap,
 coloured by the realised covariance share; layout as
-[Fig. 3](#fig-mc-overlap).
+[Fig. 4](#fig-mc-overlap).
 
 ![Mosaic plots for the VII arm: three bars per panel, one per cell type,
 split into mean and covariance
 parts.](figures/fig07/fig07d_information_mosaic_vii.svg)
 
-Figure 8: VII arm: information per cell type at the true composition,
-f^\star=0.10, realisation 1; layout as [Fig. 4](#fig-mc-mosaic).
+Figure 9: VII arm: information per cell type at the true composition,
+f^\star=0.10, realisation 1; layout as [Fig. 5](#fig-mc-mosaic).
 
 ![Grid of scatter plots of observed against predicted RMSE difference
 with a dashed identity line, EEV in blue and VII in orange, by law and
 cell count and by composition.](figures/fig07/fig07e_predicted_gain.svg)
 
-Figure 9: Observed RMSE difference (DeCovarT minus GLS at the true
+Figure 10: Observed RMSE difference (DeCovarT minus GLS at the true
 composition) against the Cramér–Rao prediction
 \sqrt{\operatorname{tr}\mathbf
 I\_{\mathrm{full}}^{-1}/J}-\sqrt{\operatorname{tr}\mathbf

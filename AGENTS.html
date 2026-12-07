@@ -102,7 +102,9 @@
 <li>
 <strong>Diagrams (TikZ).</strong> Sources stay in the vignette inside <code>::: {.content-hidden}</code>; the SVG is pre-compiled locally with <code>Rscript scripts/dev/compile_vignette_tikz.R</code> (needs LuaLaTeX with tikz-bayesnet, <code>gs</code>, <code>pdftocairo</code>) and committed under <code>vignettes/figures/tikz/</code> (preamble: <code>vignettes/figures/tikz/preamble.tex</code>). CI never compiles TikZ. If CI ever gets a TeX distribution (e.g. a cached TinyTeX with tikz-bayesnet), the pandoc-ext/diagram filter with <code>TIKZ_BIN</code> pointing at <code>scripts/dev/tikz-lualatex.sh</code> could compile the blocks at render time instead.</li>
 <li>
-<strong>Plots.</strong> Faceted <code>ggplot2</code> figures use <code><a href="reference/theme_decovart_facets.html">theme_decovart_facets()</a></code>.</li>
+<strong>Terminology.</strong> Say “omnibus test” for the per-gene test of the cell-type effect in gene selection, not “ANOVA” or “Welch”; name one-way ANOVA only where a figure illustrates that specific test.</li>
+<li>
+<strong>Plots.</strong> Faceted <code>ggplot2</code> figures use <code><a href="reference/theme_decovart_facets.html">theme_decovart_facets()</a></code>. Confidence intervals use <code><a href="https://mjskay.github.io/ggdist/reference/geom_pointinterval.html" class="external-link">ggdist::geom_pointinterval()</a></code> on precomputed bounds (<code>x</code>, <code>xmin</code>, <code>xmax</code>, <code>.width</code>); when two levels exist, show the 50% and 95% intervals nested (the 50% bar thicker), not <code>geom_errorbar()</code>.</li>
 <li>
 <strong>Two citation streams, never mixed.</strong> Literature: Zotero export into <code>inst/REFERENCES.bib</code> and <code>article/decovart_library.bib</code>, checked with <code>scripts/curate_bibliography/check_bibliography.py --clean</code>. Software: <code>packages.bib</code> from <code>scripts/curate_bibliography/generate_packages_bib.R</code>. Never invent citekeys, DOIs or BibTeX.</li>
 <li>

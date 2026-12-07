@@ -135,6 +135,32 @@ Table 1: Share f\_{\mathrm{cov}}=I\_{\mathrm{cov}}/I of the Fisher
 information of p_1 carried by the covariances, over the 81 correlation
 pairs of each page (median) and at the opposite-sign corner.
 
+For the single-cell law of this design, both parts have a closed form.
+The centroid difference is \boldsymbol d=(-\delta,\delta), with \delta=2
+(small gap) or \delta=20 (large gap), and the genes have unit variances.
+Write \bar\varrho=p_1\varrho_1+p_2\varrho_2 for the composition-weighted
+correlation, so that \boldsymbol V\_{\mathrm{sc}} has off-diagonal entry
+\bar\varrho. Then (ledger V58a, V58b)
+
+I\_{\mathrm{mean}}(p_1)=\frac{2\delta^2}{1-\bar\varrho}, \tag{3}
+
+I\_{\mathrm{cov}}(p_1)=\frac{(\varrho_1-\varrho_2)^2}{2}
+\left\[\frac{1}{(1+\bar\varrho)^2}+\frac{1}{(1-\bar\varrho)^2}\right\].
+\tag{4}
+
+The contrast \|\varrho_1-\varrho_2\| scales the covariance part and is
+absent from the mean part. The weighted correlation \bar\varrho enters
+both. A positive \bar\varrho shrinks the per-cell variance 1-\bar\varrho
+along \boldsymbol d\propto(-1,1) and raises the mean part. Any
+\bar\varrho far from 0 raises the covariance part. At the corner
+(-0.8,0.8) the balanced composition gives \bar\varrho=0,
+I\_{\mathrm{mean}}=8, I\_{\mathrm{cov}}=2.56 and f\_{\mathrm{cov}}=0.24.
+At p_1=0.85, \bar\varrho=-0.56 lies close to \varrho_1=-0.8 of the
+dominant type: I\_{\mathrm{mean}}=5.13, I\_{\mathrm{cov}}=7.14 and
+f\_{\mathrm{cov}}=0.58, the values of [Table 1](#tbl-scb-fcov) (ledger
+V58c). At this corner, an unbalanced composition pushes \bar\varrho away
+from 0 and raises the covariance part.
+
 With uncorrelated genes, \boldsymbol V\_{\mathrm{sc}}=\boldsymbol I and
 the single-cell information is \boldsymbol d^\top\boldsymbol d=8 (small
 gap) or 800 (large gap) at every composition: a standard error of p_1 of
@@ -530,47 +556,6 @@ error of one scenario’s coverage: 0.005.
   \[0.88, 0.90\] moderately unbalanced. The Wald interval covers 0.76
   and 0.60 at the same two scenarios.
 
-#### Boundary test of an absent cell type
-
-![Top panel: rejection rates by composition and centroid gap. Large gap:
-1.00 balanced, about 0.98 moderately unbalanced, about 0.10 highly
-unbalanced. Small gap: about 0.49 balanced with scenarios spread from
-0.28 to 0.94, about 0.14 moderately unbalanced, about 0.05 highly
-unbalanced. Bottom panel: size per null scenario between 0.04 and 0.07
-with both calibrations; the chi-bar-square rate is 0.068 at small gap,
-correlations (-0.8, 0.8), where the Monte Carlo rate is
-0.052.](figures/fig05/performance_visualisations__boundary_lrt__boundary_lrt.svg)
-
-Figure 5: Boundary likelihood-ratio test of p_2=0 at 5%. Top: rejection
-rate on the bulks of the main run, one small dot per scenario, large
-point and bar: pooled rate with its Wilson 95% interval. Bottom:
-rejection rate on the eight null scenarios \boldsymbol p^\star=(1,0),
-chi-bar-square limit (purple) and Monte Carlo test with B=4999 (green).
-
-- With the large gap, the test detects type 2 in every balanced bulk and
-  in 98.5% of the moderately unbalanced ones; at p_2=0.01 the rate is
-  0.096 \[0.095, 0.098\]. With the small gap the rates are 0.49, 0.14
-  and 0.054, the last one indistinguishable from the size.
-- Under the null, pooled over the eight scenarios, the chi-bar-square
-  limit rejects 0.052 \[0.050, 0.055\] and the Monte Carlo test 0.051
-  \[0.049, 0.053\]. The two calibrations part at the small gap with
-  opposite-sign correlations: 0.068 \[0.061, 0.075\] for the
-  chi-bar-square limit and 0.052 \[0.046, 0.059\] for the Monte Carlo
-  test. There T=0 in 57% of the bulks instead of the limiting 50%, and
-  P(T\>2.71\mid T\>0)=0.068/0.427=0.16 instead of 0.10: the limit’s
-  mixture weight and its \chi^2_1 tail are both off, and the Monte Carlo
-  test absorbs both.
-- On the first 200 bulks of each null scenario,
-  [`lrt_single_cell()`](https://bastienchassagnol.github.io/DeCovarT/reference/lrt_single_cell.md)
-  at the known scales matches the scalar statistic to 10^{-4} in 94.75%
-  of the 1,600 bulks; in the other 84 it returns 0 while the scalar
-  statistic is positive (median 0.13, maximum 4.27). In all 84 the NNLS
-  start lies on the vertex \boldsymbol p=(1,0), Newton–Raphson in the
-  ILR coordinate stops after one iteration because the ILR chart
-  flattens the score there, and a restart from (\tfrac12,\tfrac12)
-  recovers the scalar MLE. The package test is therefore conservative on
-  these bulks; the size and power above use the scalar statistic.
-
 #### Paired comparison with the population law
 
 ![Two heat maps of the log2 RMSE ratio over the correlations of the two
@@ -579,7 +564,7 @@ cell types, all red. Scalar MLE: about 0.18 along the diagonal, darkest
 and type 2 -0.8. lsei: lighter, from about 0.1 to 0.45, with the same
 orientation.](figures/fig05/performance_visualisations__heatmap_rmse_ratio_population__small_centroid_gap_moderately_unbalanced.svg)
 
-Figure 6: \log_2 of the RMSE under the single-cell law over the RMSE
+Figure 5: \log_2 of the RMSE under the single-cell law over the RMSE
 under the population law on the same random draws, small gap, moderately
 unbalanced composition. Red: the population bulk is estimated better.
 Left: scalar MLE of each law; right: `lsei`.
@@ -613,7 +598,7 @@ share of scenarios in which the single-cell bulk is estimated better.
   composition, the population bulk is estimated better in every
   scenario. For the moderately unbalanced composition the scalar-MLE
   ratio rises from 0.18 on the diagonal \varrho_1=\varrho_2 to 0.40 at
-  the largest contrast ([Fig. 6](#fig-scb-paired)): the quadratic law
+  the largest contrast ([Fig. 5](#fig-scb-paired)): the quadratic law
   extracts more from contrasted correlations than the linear law.
 - In the highly unbalanced composition the single-cell bulk is estimated
   better in 95% (small gap) and 89% (large gap) of the scenarios, by up
@@ -642,7 +627,7 @@ uncorrelated genes, and about 3 for the population law and 6 to 7 for
 the single-cell law with correlations (-0.8,
 0.8).](figures/fig05/density_visualisations__loglik_mean_shift_slice__small_centroid_gap_moderately_unbalanced.svg)
 
-Figure 7: Mean collision, small gap, moderately unbalanced composition.
+Figure 6: Mean collision, small gap, moderately unbalanced composition.
 Top: expected \log\_{10}(L/\max L) over (p_1,t) while the mean of type 1
 slides onto that of type 2, population law (left) and single-cell law
 (right); white contour: expected 95% likelihood-ratio region; dashed:
@@ -650,7 +635,7 @@ p_1^\star. Bottom: Fisher information of p_1 at p_1^\star, mean part,
 covariance part and total.
 
 When the two means collide (t\to1), only the covariance part of
-[Eq. 2](#eq-scb-fisher) remains ([Fig. 7](#fig-scb-collision)). With
+[Eq. 2](#eq-scb-fisher) remains ([Fig. 6](#fig-scb-collision)). With
 uncorrelated genes, it is 4(2p_1-1)^2/(p_1^2+p_2^2)^2=3.5 at \boldsymbol
 p^\star=(0.85,0.15) for the population law and zero for the single-cell
 law, so only the population model still locates p_1 when the means
@@ -663,7 +648,7 @@ against the working correlation for both laws, overlapping curves
 between about 0.41 and
 0.54.](figures/fig05/density_visualisations__loglik_correlation_slice__small_centroid_gap_balanced.svg)
 
-Figure 8: Working-covariance sensitivity, small gap, balanced
+Figure 7: Working-covariance sensitivity, small gap, balanced
 composition. Data from the true (\boldsymbol
 p^\star,\varrho_1^\star,\varrho_2), model with a working \varrho_1 on
 the vertical axis. Top: expected \log\_{10}(L/\max L); red dotted:
@@ -673,7 +658,7 @@ maximiser of each row. Bottom: that maximiser against the working
 A wrong working correlation of type 1 moves the maximiser of the
 expected log-likelihood. At the balanced composition the two laws react
 alike: the maximiser stays within \[0.41,0.54\] over working
-correlations from -0.95 to 0.95 ([Fig. 8](#fig-scb-sensitivity)). Away
+correlations from -0.95 to 0.95 ([Fig. 7](#fig-scb-sensitivity)). Away
 from the balanced composition the population law reacts more, because it
 draws more of its information from the covariance. With uncorrelated
 genes at the small gap, the maximiser ranges over \[0.53,1\]
@@ -692,7 +677,7 @@ V'\_{\mathrm{sc}}=\boldsymbol R_1-\boldsymbol R_2 is zero at every
 composition, while the population derivative 2p_1\boldsymbol
 R_1-2p_2\boldsymbol R_2 vanishes only at p_1=\tfrac12. The population
 model can read p_1 from the overall bulk variance; the single-cell model
-cannot. [Fig. 7](#fig-scb-collision) shows the consequence once the
+cannot. [Fig. 6](#fig-scb-collision) shows the consequence once the
 means coincide. In the factorial, where the means differ, this extra
 information does not lower the population RMSE on the diagonal of the
 small gap, where a third to a half of the estimates sit on a face and
