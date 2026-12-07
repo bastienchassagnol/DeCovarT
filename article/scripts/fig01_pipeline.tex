@@ -3,7 +3,7 @@
 % page (210 x 297 mm). Illustrative cell types CT1-CT3 (CT4 only where a
 % type is removed or absent); nothing is read from a study.
 %
-%   left   three coloured banners listing the eight steps, after
+%   left   three coloured banners naming the stages, after
 %          figs/fig01_pipeline/inspiration/recantgle_banner_coloured.png,
 %          joined by wedges to dashed panels in the banner colour
 %   a      gating strategy: gene and cell-type selection, after
@@ -16,9 +16,10 @@
 %   c      downstream tests, as cards hung on a line (style of
 %          figs/fig01_pipeline/inspiration/hanging_line.svg)
 %
-% The glyphs come from article/scripts/fig01_pipeline.R; the logo is
-% inst/logo/decovart_hex_icon.png (transparent outside the hexagon).
-% Build, from the DeCovarT repository root:
+% The glyphs come from article/scripts/fig01_pipeline.R. The gate icons are
+% TikZ redraws after figs/fig01_pipeline/inspiration/closed_gate.png and
+% open_gate.jpeg; the card numbers after inspiration/icon_number.svg.
+% Build, from the DeCovarT repository root (the R script writes relative to it):
 %   Rscript --no-save --no-restore article/scripts/fig01_pipeline.R
 %   cd article/scripts && latexmk -lualatex -outdir=../figs fig01_pipeline.tex
 %   latexmk -c -outdir=../figs fig01_pipeline.tex
@@ -36,7 +37,7 @@
 \usepackage{tikz}
 \usetikzlibrary{bayesnet,arrows.meta,positioning,fit,calc,backgrounds,shapes.geometric}
 \input{../macros.tex}
-\graphicspath{{../figs/fig01_pipeline/}{../../inst/logo/}}
+\graphicspath{{../figs/fig01_pipeline/}}
 
 \definecolor{ink}{HTML}{1C2B24}
 \definecolor{series}{HTML}{1D4E89}
@@ -89,9 +90,10 @@
 % A banner of the left column: rounded fill, rotated text.
 % \banner{y bottom}{y top}{colour}{content}
 \newcommand{\banner}[4]{%
-  \fill[#3, rounded corners=3pt] (8,#1) rectangle (27,#2);
-  \pgfmathsetmacro{\bw}{#2-#1-5}
-  \node[rotate=90, align=center, text width=\bw mm, inner sep=0pt, font=\sixpt] at (17.5,{(#1+#2)/2}) {#4};}
+  \fill[#3, rounded corners=7pt] (8,#1) rectangle (27,#2);
+  \pgfmathsetmacro{\bw}{#2-#1-6}
+  \node[rotate=90, align=center, text width=\bw mm, inner sep=0pt,
+        font=\bfseries\fontsize{8}{9.6}\selectfont] at (17.5,{(#1+#2)/2}) {#4};}
 % A wedge from a banner (x 27) to its panel (x 34), graded to white.
 % \wedgeshape{banner bottom}{banner top}{panel bottom}{panel top}{colour}
 \newcommand{\wedgeshape}[5]{%
@@ -152,31 +154,58 @@
   \fill[#7, opacity=0.09] ({#1-#3},#2) -- (#4,#6) -- (#5,#6) -- ({#1+#3},#2) -- cycle;}
 \newcommand{\cardarrow}[2]{%
   \draw[-{Triangle[length=2.2mm, width=3.6mm]}, line width=1.8pt, draw=ink!40] (#1,#2) -- ++(3.4,0);}
+% Number of a card, after inspiration/icon_number.svg: white disc, open ring.
+% \cardnum{x}{y}{n}{colour}
+\newcommand{\cardnum}[4]{%
+  \fill[white] (#1,#2) circle (2.5);
+  \draw[#4, line width=0.9pt, line cap=round] ([shift={(105:2.5)}]#1,#2) arc (105:440:2.5);
+  \node[font=\bfseries\sevenpt, text=#4, inner sep=0pt] at (#1,#2) {#3};}
+% Closed gate (rejected), after inspiration/closed_gate.png, about 7 mm wide
+% at scale 1: two capped posts, arched rail, bars, keyhole plate.
+% \closedgate{x}{y}{scale}{colour}
+\newcommand{\closedgate}[4]{%
+  \begin{scope}[shift={(#1,#2)}, scale=#3]
+    \fill[#4] (-3.5,-3) rectangle (-2.8,1.9) (2.8,-3) rectangle (3.5,1.9);
+    \fill[#4] (-3.15,2.4) circle (0.55) (3.15,2.4) circle (0.55);
+    \begin{scope}
+      \clip (-2.8,-2.7) -- (-2.8,1.3) to[out=10, in=180] (0,2.4) to[out=0, in=170] (2.8,1.3) -- (2.8,-2.7) -- cycle;
+      \foreach \bx in {-2.2,-1.5,-0.8,0.8,1.5,2.2} {\fill[#4] (\bx-0.18,-2.7) rectangle (\bx+0.18,3);}
+    \end{scope}
+    \draw[#4, line width=0.5pt] (-2.8,1.3) to[out=10, in=180] (0,2.4) to[out=0, in=170] (2.8,1.3);
+    \fill[#4] (-2.8,-2.75) rectangle (2.8,-2.35) (-2.8,-0.75) rectangle (2.8,-0.4);
+    \fill[#4] (-0.5,-2.6) rectangle (0.5,2.2);
+    \fill[white] (0,0.3) circle (0.22) (-0.1,0.3) -- (0.1,0.3) -- (0.17,-0.35) -- (-0.17,-0.35) -- cycle;
+  \end{scope}}
+% Open barrier (selected), after inspiration/open_gate.jpeg: post with a
+% keyhole, raised striped arm. \opengate{x}{y}{scale}{colour}
+\newcommand{\opengate}[4]{%
+  \begin{scope}[shift={(#1,#2)}, scale=#3]
+    \fill[#4, rounded corners=0.4mm] (-2.4,-2.6) rectangle (-0.6,1.8);
+    \fill[#4] (-2.8,-3) rectangle (-0.2,-2.5);
+    \fill[white] (-1.5,0.4) circle (0.25) (-1.6,0.4) -- (-1.4,0.4) -- (-1.3,-0.35) -- (-1.7,-0.35) -- cycle;
+    \begin{scope}[shift={(-0.6,1.1)}, rotate=28]
+      \draw[#4, fill=white, line width=0.5pt] (0,-0.5) rectangle (5.4,0.5);
+      \foreach \sx in {0.5,1.9,3.3,4.7} {\fill[#4] (\sx,-0.5) -- (\sx+0.5,-0.5) -- (\sx+0.9,0.5) -- (\sx+0.4,0.5) -- cycle;}
+    \end{scope}
+  \end{scope}}
 
 \begin{document}
 \begin{tikzpicture}[x=1mm, y=1mm]
 \useasboundingbox (0,0) rectangle (210,297);
 
 % ===================== logo, banners, wedges, panels ======================
-\node[inner sep=0pt] at (17.5,279.5) {\includegraphics[width=17mm]{decovart_hex_icon.png}};
 
-\wedgeshape{224}{268}{222}{289}{bngate}
-\wedgeshape{92}{210}{84}{218}{bndecon}
-\wedgeshape{14}{74}{8}{80}{bndowns}
+\wedgeshape{226}{285}{222}{289}{bngate}
+\wedgeshape{88}{214}{84}{218}{bndecon}
+\wedgeshape{12}{76}{8}{80}{bndowns}
 
 \draw[panel, draw=bngate!55!black] (34,222) rectangle (202,289);
 \draw[panel, draw=bndecon!55!black] (34,84) rectangle (202,218);
 \draw[panel, draw=bndowns!55!black] (34,8) rectangle (202,80);
 
-\banner{224}{268}{bngate}{{\bfseries\fontsize{8}{9.6}\selectfont Gating strategy}\\[1.5pt]
-  1\enspace reference single-cell RNA-seq\\ 2\enspace cell and gene quality control\\
-  3\enspace gene and cell-type selection}
-\banner{92}{210}{bndecon}{{\bfseries\fontsize{8}{9.6}\selectfont Deconvolution}\\[1.5pt]
-  4\enspace per-type mean and regularised covariance\\ 5\enspace bulk RNA-seq samples\\
-  6\enspace profile likelihood of the scaling factors\\ 7\enspace composition estimate\\[1pt]
-  {\itshape steps 4--7 repeated for each $\lambda$; the best bulk likelihood is kept}}
-\banner{14}{74}{bndowns}{{\bfseries\fontsize{8}{9.6}\selectfont Downstream tests}\\[1.5pt]
-  8\enspace compare compositions\\ between conditions}
+\banner{226}{285}{bngate}{Preprocessing and feature selection\\ (cell types and genes)}
+\banner{88}{214}{bndecon}{Deconvolution}
+\banner{12}{76}{bndowns}{Downstream analysis}
 
 % ===================== a. gene and cell-type selection ====================
 \node[letter] at (36.5,288) {a};
@@ -209,10 +238,12 @@
 \node[rule, fill=white, draw=bngate!70!black, line width=0.3pt, text width=28mm] at (100,270.3)
   {remove types with\\ fewer than 20 cells};
 \cluster{97.6}{257.2}{1.9}{ctfour}{3}
-\draw[ctfour, line width=1.1pt] (101.6,255.6) -- (104.8,258.8) (101.6,258.8) -- (104.8,255.6);
+\draw[accent, line width=1.1pt] (95.6,255.2) -- (99.6,259.2) (95.6,259.2) -- (99.6,255.2);
+\closedgate{108}{257.4}{0.85}{accent}
 \node[pill, fill=ctfour] at (100,251.6) {CT4};
 \node[small, text=ctfour] at (100,248.7) {8 cells: removed};
 \draw[-{Triangle[length=1.6mm, width=2.6mm]}, draw=bngate!70!black, line width=1.1pt] (100,246.4) -- (100,242.6);
+\opengate{106.6}{244.3}{0.5}{scgreen}
 \cluster{89.5}{237}{3}{ctone}{10}
 \cluster{100}{237}{2.6}{cttwo}{7}
 \cluster{110.5}{237}{2.1}{ctthree}{5}
@@ -228,10 +259,13 @@
   \node[font=\sixpt, text=ink!75, inner sep=0pt] at (124.8,\y) {g\g};
   \mcell{130.5}{\y}{\va}\mcell{137.5}{\y}{\vb}\mcell{144.5}{\y}{\vc}}
 \foreach \y in {247.4, 243.8} {\draw[accent, line width=0.6pt, rounded corners=1pt] (126.7,\y-1.75) rectangle (148.3,\y+1.75);}
-\node[font=\fivept, text=accent, anchor=west, inner sep=0pt] at (149.2,247.4) {$\times$ null};
-\node[font=\fivept, text=accent, anchor=west, align=left, inner sep=0pt] at (149.2,243.6) {$\times$ perfect\\ \phantom{$\times$} marker};
+\closedgate{150.7}{247.4}{0.36}{accent}
+\node[font=\fivept, text=accent, anchor=west, inner sep=0pt] at (152.3,247.4) {null};
+\closedgate{150.7}{243.8}{0.36}{accent}
+\node[font=\fivept, text=accent, anchor=west, align=left, inner sep=0pt] at (152.3,243.6) {perfect\\ marker};
 \draw[scgreen, line width=0.6pt] (149,241.9) -- (150,241.9) -- (150,234.9) -- (149,234.9);
-\node[font=\fivept, text=scgreen, anchor=west, inner sep=0pt] at (150.6,238.4) {$\checkmark$ kept};
+\opengate{152.6}{238.3}{0.42}{scgreen}
+\node[font=\fivept, text=scgreen, anchor=west, inner sep=0pt] at (154.4,236) {kept};
 
 % ---- column 4: the omnibus test on the two genes kept by gate 2
 \node[anchor=north, inner sep=0pt] at (182.5,277) {\includegraphics{panel_a2_anova.pdf}};
@@ -240,78 +274,77 @@
 \node[letter] at (36.5,217) {b};
 \node[paneltitle] at (41,217) {Covariance regularisation, level chosen by the bulk likelihood};
 % cones first, so plots and text sit on top
-\lenscone{118}{122.67}{2.4}{37}{199}{149}{lamhalf}
-\lenscone{40.68}{120.69}{2.4}{40}{58}{107.2}{lamzero}
-\lenscone{195.32}{137.78}{2.4}{178}{196}{107.2}{lamone}
+\lenscone{120.7}{122.67}{2.4}{37}{199}{149}{lamhalf}
+\lenscone{44.64}{120.69}{2.4}{40}{58}{107.2}{lamzero}
+\lenscone{195.57}{137.78}{2.4}{178}{196}{107.2}{lamone}
 
 % cards: the fit at one level of the grid
 \gridcard{37}{76}{212}{149}{cardone}{Regularise}
 \gridcard{81}{139}{212}{149}{cardtwo}{Profile likelihood}
 \gridcard{144}{199}{212}{149}{cardthree}{Fit the composition}
+\cardnum{72.4}{207.9}{1}{cardone!75!black}
+\cardnum{135.4}{207.9}{2}{cardtwo!75!black}
+\cardnum{195.4}{207.9}{3}{cardthree!55!black}
 \cardarrow{76.6}{180}
 \cardarrow{139.6}{180}
 % card 1: shrink each correlation matrix towards the identity
-\node[font=\fivept, anchor=north, align=center, inner sep=0pt] at (56.5,201)
+\node[font=\fivept, anchor=north, align=center, inner sep=0pt] at (56.5,200.5)
   {\mbox{$\boldsymbol R_j(\lambda)=(1-\lambda)\boldsymbol R_j+\lambda\mathbf I$}\\[2pt]
-   \mbox{$\SigW=\boldsymbol\Delta_j^{1/2}\boldsymbol R_j(\lambda)\boldsymbol\Delta_j^{1/2}$}\\[3pt]
-   $\boldsymbol R_j$: sample correlation of type $j$\\ $\boldsymbol\Delta_j$: its gene variances};
-\node[inner sep=0pt] (tilehalf) at (56.5,171) {\includegraphics{panel_c6_cov_hat.pdf}};
+   $\boldsymbol R_j$: sample correlation of type $j$};
+\node[inner sep=0pt] (tilehalf) at (56.5,173.5) {\includegraphics{panel_c6_cov_hat.pdf}};
 \draw[lamhalf, line width=1pt] (tilehalf.south west) rectangle (tilehalf.north east);
 \node[font=\bfseries\sixpt, text=lamhalf, anchor=north] at (tilehalf.south) {$\boldsymbol\lambda$\,=\,0.5};
 % card 2: closed-form scales, before and after, in two genes
 \node[anchor=north, inner sep=0pt] at (110,202.6) {\includegraphics{panel_c7_profile.pdf}};
-\node[font=\fivept, anchor=north, align=center, text width=55mm, inner sep=0pt] at (110,177.6)
-  {\mbox{$\boldsymbol\mu_{\boldsymbol p}=\bmu\boldsymbol p$,\enspace
+\foreach \nx/\n in {90.6/1, 119.2/2}
+  {\node[draw=cardtwo!75!black, fill=white, line width=0.7pt, rounded corners=1pt, minimum size=3.4mm,
+         inner sep=0pt, font=\bfseries\sixpt, text=cardtwo!75!black] at (\nx,198.6) {\n};}
+\node[font=\fivept, anchor=north, align=center, text width=55mm, inner sep=0pt] at (110,169.4)
+  {{\color{series}\rule[0.1ex]{2.2mm}{1.3mm}}\,pseudo-bulk model\quad
+   {\color{accent}\rule[0.1ex]{2.2mm}{1.3mm}}\,bulk sample $\boldsymbol y_{\cdot i}$\\[3pt]
+   \mbox{$\boldsymbol\mu_{\boldsymbol p}=\bmu\boldsymbol p$,\enspace
          $\boldsymbol S_W(\boldsymbol p)=\sum_jp_j\SigW$,\enspace
-         $\boldsymbol\Omega=\boldsymbol S_W(\boldsymbol p)^{-1}$}\\[2pt]
+         $\boldsymbol\Omega=\boldsymbol S_W(\boldsymbol p)^{-1}$}\\[3pt]
    \mbox{$\hat c_i=\boldsymbol\mu_{\boldsymbol p}^{\top}\boldsymbol\Omega\boldsymbol y_{\cdot i}/
-          \boldsymbol\mu_{\boldsymbol p}^{\top}\boldsymbol\Omega\boldsymbol\mu_{\boldsymbol p}$,\enspace
-         $\hat\phi_i=d_i^2/G$}\\[2pt]
-   \mbox{$d_i^2=\min_c(\boldsymbol y_{\cdot i}-c\boldsymbol\mu_{\boldsymbol p})^{\top}\boldsymbol\Omega
-          (\boldsymbol y_{\cdot i}-c\boldsymbol\mu_{\boldsymbol p})$}\\[2pt]
-   \mbox{$\ell_i(\boldsymbol p)=-\tfrac G2\log d_i^2-\tfrac12\log|\boldsymbol S_W(\boldsymbol p)|+\mathrm{const}$}\\[3pt]
-   up to $\log|\boldsymbol S_W(\boldsymbol p)|$, maximising $\ell_i$ minimises $d_i$, the Mahalanobis
-   distance from the bulk to the scaled pseudo-bulk. $\hat c_i$ moves the mean and $\hat\phi_i$ scales
-   the total variance; the orientation of $\boldsymbol S_W(\boldsymbol p)$ is unchanged.};
+          \boldsymbol\mu_{\boldsymbol p}^{\top}\boldsymbol\Omega\boldsymbol\mu_{\boldsymbol p}$}\\[3pt]
+   \mbox{$\hat\phi_i=(\boldsymbol y_{\cdot i}-\hat c_i\boldsymbol\mu_{\boldsymbol p})^{\top}\boldsymbol\Omega
+          (\boldsymbol y_{\cdot i}-\hat c_i\boldsymbol\mu_{\boldsymbol p})/G$}};
 % card 3: the selected model (bayesnet), at 6 pt so it fits the card
 \begin{scope}[every node/.append style={font=\fontsize{6}{7}\selectfont}]
-  \node[obs, minimum size=10pt, inner sep=0.4pt] (x) at (153.1,190) {$\boldsymbol{x}_{\cdot c}$};
+  \node[obs, minimum size=10pt, inner sep=0.4pt] (x) at (151,184) {$\boldsymbol{x}_{\cdot c}$};
   \plate[inner sep=1.1mm, font=\fontsize{5}{6}\selectfont]{cells}{(x)}{$c\le C_j$};
-  \node[det, minimum size=10.5pt, inner sep=0.2pt] (mu) at (164,197) {$\bmu_{\cdot j}$};
-  \node[det, minimum size=10.5pt, inner sep=0.2pt] (sw) at (164,187) {$\hat{\boldsymbol\Sigma}_{W\!,j}$};
+  \node[det, minimum size=10.5pt, inner sep=0.2pt] (mu) at (163.2,193) {$\bmu_{\cdot j}$};
+  \node[det, minimum size=10.5pt, inner sep=0.1pt] (sw) at (163.2,175) {$\boldsymbol\Sigma^{(\lambda)}_{W\!,j}$};
   \draw[->] (cells) -- (mu);
   \draw[->] (cells) -- (sw);
   \plate[inner sep=1.1mm, font=\fontsize{5}{6}\selectfont]{types}{(cells)(cells-caption)(mu)(sw)}{$j\le J$};
-  \node[fixedpar, minimum size=8.5pt, inner sep=0.8pt] (lam) at (157.5,172.1) {$\lambda$};
-  \draw[->] (lam) -- (sw);
-  \node[fixedpar, minimum size=8.5pt, inner sep=0.8pt] (p) at (178.4,198.6) {$\boldsymbol{p}_{\cdot i}$};
-  \node[fixedpar, minimum size=8.5pt, inner sep=0.8pt, draw=scalecol] (a) at (185.6,198.6) {$a_i$};
-  \node[fixedpar, minimum size=8.5pt, inner sep=0.8pt, draw=scalecol] (n) at (192.6,198.6) {$n_i$};
-  \node[det, minimum size=10pt, inner sep=0.2pt] (m) at (182,191) {$\boldsymbol{m}_i$};
-  \node[det, minimum size=10pt, inner sep=0.2pt] (S) at (182,182.6) {$\boldsymbol{\Sigma}_i$};
-  \node[obs, minimum size=10pt, inner sep=0.4pt] (y) at (193.2,186.8) {$\boldsymbol{y}_{\cdot i}$};
-  \foreach \s in {p,a,n} {\draw[->] (\s) -- (m); \draw[->] (\s) -- (S);}
+  \node[det, minimum size=10pt, inner sep=0.2pt] (m) at (180,193) {$\boldsymbol{m}_i$};
+  \node[det, minimum size=10pt, inner sep=0.2pt] (S) at (180,175) {$\boldsymbol{\Sigma}_i$};
+  \node[fixedpar, minimum size=8.5pt, inner sep=0.8pt] (p) at (186,184) {$\boldsymbol{p}_{\cdot i}$};
+  \node[fixedpar, minimum size=8.5pt, inner sep=0.8pt, draw=scalecol] (c) at (189,199.5) {$c_i$};
+  \node[fixedpar, minimum size=8.5pt, inner sep=0.8pt, draw=scalecol] (phi) at (189,168.5) {$\phi_i$};
+  \node[obs, minimum size=10pt, inner sep=0.4pt] (y) at (194.2,184) {$\boldsymbol{y}_{\cdot i}$};
+  \draw[->] (p) -- (m);
+  \draw[->] (p) -- (S);
+  \draw[->] (c) -- (m);
+  \draw[->] (phi) -- (S);
   \draw[->] (mu) -- (m);
   \draw[->] (sw) -- (S);
   \draw[->] (m) -- (y);
   \draw[->] (S) -- (y);
-  \plate[inner sep=1.1mm, font=\fontsize{5}{6}\selectfont]{bulk}{(p)(a)(n)(m)(S)(y)}{$i\le N$};
+  \plate[inner sep=1.1mm, font=\fontsize{5}{6}\selectfont]{bulk}{(c)(phi)(m)(S)(p)(y)}{$i\le N$};
 \end{scope}
 \begin{scope}[font=\fivept]
-  \node[obs, dagkey, minimum size=6pt] at (147.5,169.1) {};
-  \node[anchor=west, inner sep=0pt] at (149,169.1) {observed};
-  \node[det, dagkey, minimum size=7pt] at (160,169.1) {};
-  \node[anchor=west, inner sep=0pt] at (161.5,169.1) {computed};
-  \node[fixedpar, dagkey, minimum size=6pt] at (173,169.1) {};
-  \node[anchor=west, inner sep=0pt] at (174.5,169.1) {fixed or estimated};
-  \node[fixedpar, dagkey, minimum size=6pt, draw=scalecol] at (147.5,166.1) {};
-  \node[anchor=west, inner sep=0pt] at (149,166.1) {technical scale: $a_i$ depth per cell, $n_i$ cell count};
+  \node[obs, dagkey, minimum size=6pt] at (150,157.6) {};
+  \node[anchor=west, inner sep=0pt] at (151.5,157.6) {observed};
+  \node[det, dagkey, minimum size=7pt] at (164,157.6) {};
+  \node[anchor=west, inner sep=0pt] at (165.5,157.6) {computed};
+  \node[fixedpar, dagkey, minimum size=6pt] at (179,157.6) {};
+  \node[anchor=west, inner sep=0pt] at (180.5,157.6) {estimated};
 \end{scope}
-\node[font=\fivept, anchor=north, align=center, text width=53mm, inner sep=0pt] at (171.5,162.9)
+\node[font=\fivept, anchor=south, align=center, inner sep=0pt] at (171.5,150.8)
   {\mbox{$\boldsymbol y_{\cdot i}\mid\boldsymbol p\sim\mathcal N_G\{\hat c_i(\boldsymbol p)\,\bmu\boldsymbol p,\
-          \hat\phi_i(\boldsymbol p)\textstyle\sum_jp_j\SigW\}$}\\[2pt]
-   maximised over $\boldsymbol p$ in the simplex\\
-   {\itshape optimisers: Newton--Raphson in ILR coordinates, or L-BFGS-B}};
+          \hat\phi_i(\boldsymbol p)\textstyle\sum_jp_j\SigW\}$}};
 
 % three plots against lambda
 \foreach \x/\ttl/\fml in {
@@ -335,20 +368,20 @@
       font=\sixpt, inner sep=1.4mm, text width=70mm] at (118,98.5)
   {\textbf{Bulk noise model: a fixed-composition sum of single cells}\\[2pt]
    \mbox{$\boldsymbol y_{\cdot i}=a_i\sum_j\sum_{c=1}^{n_ip_{ji}}\boldsymbol X_{jc}$,\quad
-         $\boldsymbol V_i=\phi_i\sum_jp_{ji}\boldsymbol\Sigma_{W,j}$}\\[2pt]
+         $\boldsymbol\Sigma_i=\phi_i\sum_jp_{ji}\boldsymbol\Sigma_{W,j}$}\\[2pt]
    independent cells: the covariance is linear in $\boldsymbol p$};
 
-\lensring{118}{122.67}{2.4}{lamhalf}
-\lensring{40.68}{120.69}{2.4}{lamzero}
-\lensring{195.32}{137.78}{2.4}{lamone}
+\lensring{120.7}{122.67}{2.4}{lamhalf}
+\lensring{44.64}{120.69}{2.4}{lamzero}
+\lensring{195.57}{137.78}{2.4}{lamone}
 
 % ===================== c. downstream tests ================================
 \node[letter] at (36.5,79) {c};
-\node[paneltitle] at (41,79) {Compare compositions between conditions (illustrative)};
+\node[paneltitle] at (41,79) {Compare compositions between conditions};
 \draw[rope, line width=0.6pt] (36,72) -- (200,67);
 \hangcard{60}{71.27}{cardone}{Contrasts}{panel_e2_contrast.pdf}{22}
 \hangcard{108}{69.80}{cardtwo}{Omnibus test}{panel_e1_composition.pdf}{22}
-\hangcard{166.5}{68.02}{cardthree}{Presence of a type}{panel_e4_simplex.pdf}{32.5}
+\hangcard{166.5}{68.02}{cardthree}{Testing for absent cell types}{panel_e4_simplex.pdf}{32.5}
 
 \end{tikzpicture}
 \end{document}

@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' ?>
-<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='175.75pt' height='113.39pt' viewBox='0 0 175.75 113.39'>
+<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='175.75pt' height='102.05pt' viewBox='0 0 175.75 102.05'>
 <g class='svglite'>
 <defs>
   <style type='text/css'><![CDATA[
@@ -21,112 +21,57 @@
 </defs>
 <rect width='100%' height='100%' style='stroke: none; fill: none;'/>
 <defs>
-  <clipPath id='cpMC4wMHwxNzUuNzV8MC4wMHwxMTMuMzk='>
-    <rect x='0.00' y='0.00' width='175.75' height='113.39' />
+  <clipPath id='cpMC4wMHwxNzUuNzV8MC4wMHwxMDIuMDU='>
+    <rect x='0.00' y='0.00' width='175.75' height='102.05' />
   </clipPath>
 </defs>
-<g clip-path='url(#cpMC4wMHwxNzUuNzV8MC4wMHwxMTMuMzk=)'>
+<g clip-path='url(#cpMC4wMHwxNzUuNzV8MC4wMHwxMDIuMDU=)'>
 </g>
 <defs>
-  <clipPath id='cpMC4wMHwxNzUuNzV8OC44MXwxMDQuNTg='>
-    <rect x='0.00' y='8.81' width='175.75' height='95.77' />
+  <clipPath id='cpMC4wMHwxNzUuNzV8Ny42M3w5NC40Mg=='>
+    <rect x='0.00' y='7.63' width='175.75' height='86.79' />
   </clipPath>
 </defs>
-<g clip-path='url(#cpMC4wMHwxNzUuNzV8OC44MXwxMDQuNTg=)'>
-<rect x='0.00' y='8.81' width='175.75' height='95.77' style='stroke-width: 0.00; stroke: none;' />
+<g clip-path='url(#cpMC4wMHwxNzUuNzV8Ny42M3w5NC40Mg==)'>
+<rect x='0.00' y='7.63' width='175.75' height='86.79' style='stroke-width: 0.00; stroke: none;' />
 </g>
-<g clip-path='url(#cpMC4wMHwxNzUuNzV8MC4wMHwxMTMuMzk=)'>
-<polygon points='11.10,79.08 69.85,79.08 43.41,61.46 ' style='stroke-width: 0.58; stroke: none; stroke-linecap: butt; fill: #B2182B; fill-opacity: 0.16;' />
-<line x1='11.10' y1='79.08' x2='69.85' y2='79.08' style='stroke-width: 0.64; stroke: #4D4D4D; stroke-opacity: 0.70; stroke-linecap: butt;' />
-<line x1='11.10' y1='79.08' x2='43.41' y2='61.46' style='stroke-width: 0.64; stroke: #4D4D4D; stroke-opacity: 0.70; stroke-dasharray: 2.00,2.00; stroke-linecap: butt;' />
-<line x1='11.10' y1='79.08' x2='40.47' y2='29.15' style='stroke-width: 0.64; stroke: #4D4D4D; stroke-opacity: 0.70; stroke-linecap: butt;' />
-<line x1='69.85' y1='79.08' x2='43.41' y2='61.46' style='stroke-width: 0.64; stroke: #4D4D4D; stroke-opacity: 0.70; stroke-dasharray: 2.00,2.00; stroke-linecap: butt;' />
-<line x1='69.85' y1='79.08' x2='40.47' y2='29.15' style='stroke-width: 0.64; stroke: #4D4D4D; stroke-opacity: 0.70; stroke-linecap: butt;' />
-<line x1='43.41' y1='61.46' x2='40.47' y2='29.15' style='stroke-width: 0.64; stroke: #4D4D4D; stroke-opacity: 0.70; stroke-dasharray: 2.00,2.00; stroke-linecap: butt;' />
-<circle cx='11.10' cy='79.08' r='1.37' style='stroke-width: 0.39; stroke: #9183E6; fill: #9183E6;' />
-<circle cx='69.85' cy='79.08' r='1.37' style='stroke-width: 0.39; stroke: #00AD9A; fill: #00AD9A;' />
-<circle cx='43.41' cy='61.46' r='1.37' style='stroke-width: 0.39; stroke: #909800; fill: #909800;' />
-<circle cx='40.47' cy='29.15' r='1.37' style='stroke-width: 0.39; stroke: #C45C26; fill: #C45C26;' />
-<text x='6.40' y='86.89' text-anchor='middle' style='font-size: 6.00px; font-weight: bold;fill: #9183E6; font-family: "Noto Sans";' textLength='10.73px' lengthAdjust='spacingAndGlyphs'>CT1</text>
-<text x='74.55' y='86.89' text-anchor='middle' style='font-size: 6.00px; font-weight: bold;fill: #00AD9A; font-family: "Noto Sans";' textLength='10.73px' lengthAdjust='spacingAndGlyphs'>CT2</text>
-<text x='52.69' y='60.57' text-anchor='middle' style='font-size: 6.00px; font-weight: bold;fill: #909800; font-family: "Noto Sans";' textLength='10.73px' lengthAdjust='spacingAndGlyphs'>CT3</text>
-<text x='40.47' y='23.09' text-anchor='middle' style='font-size: 6.00px; font-weight: bold;fill: #C45C26; font-family: "Noto Sans";' textLength='10.73px' lengthAdjust='spacingAndGlyphs'>CT4</text>
-<circle cx='35.18' cy='75.56' r='2.11' style='stroke-width: 0.39; stroke: #B2182B; fill: #B2182B;' />
-<text x='32.88' y='92.25' style='font-size: 6.00px;fill: #4D4D4D; font-family: "Noto Sans";' textLength='3.69px' lengthAdjust='spacingAndGlyphs'>q</text>
-<text x='38.09' y='92.25' style='font-size: 6.00px;fill: #4D4D4D; font-family: "DejaVu Sans";' textLength='5.03px' lengthAdjust='spacingAndGlyphs'>=</text>
-<text x='44.63' y='92.25' style='font-size: 6.00px;fill: #4D4D4D; font-family: "Noto Sans";' textLength='3.44px' lengthAdjust='spacingAndGlyphs'>1</text>
-<text x='20.80' y='101.71' style='font-size: 6.00px;fill: #B2182B; font-family: "Noto Sans";' textLength='3.44px' lengthAdjust='spacingAndGlyphs'>1</text>
-<polyline points='25.04,102.60 26.65,96.53 ' style='stroke-width: 0.75; stroke: #B2182B;' />
-<text x='27.45' y='101.71' style='font-size: 6.00px;fill: #B2182B; font-family: "Noto Sans";' textLength='3.44px' lengthAdjust='spacingAndGlyphs'>2</text>
-<text x='30.89' y='101.71' style='font-size: 6.00px;fill: #B2182B; font-family: "DejaVu Sans";' textLength='3.47px' lengthAdjust='spacingAndGlyphs'>χ</text>
-<text x='34.35' y='103.63' style='font-size: 4.20px;fill: #B2182B; font-family: "Noto Sans";' textLength='2.39px' lengthAdjust='spacingAndGlyphs'>0</text>
-<text x='34.35' y='98.65' style='font-size: 4.20px;fill: #B2182B; font-family: "Noto Sans";' textLength='2.39px' lengthAdjust='spacingAndGlyphs'>2</text>
-<text x='37.96' y='101.71' style='font-size: 6.00px;fill: #B2182B; font-family: "DejaVu Sans";' textLength='5.03px' lengthAdjust='spacingAndGlyphs'>+</text>
-<text x='44.19' y='101.71' style='font-size: 6.00px;fill: #B2182B; font-family: "Noto Sans";' textLength='3.44px' lengthAdjust='spacingAndGlyphs'>1</text>
-<polyline points='48.43,102.60 50.04,96.53 ' style='stroke-width: 0.75; stroke: #B2182B;' />
-<text x='50.85' y='101.71' style='font-size: 6.00px;fill: #B2182B; font-family: "Noto Sans";' textLength='3.44px' lengthAdjust='spacingAndGlyphs'>2</text>
-<text x='54.28' y='101.71' style='font-size: 6.00px;fill: #B2182B; font-family: "DejaVu Sans";' textLength='3.47px' lengthAdjust='spacingAndGlyphs'>χ</text>
-<text x='57.74' y='103.63' style='font-size: 4.20px;fill: #B2182B; font-family: "Noto Sans";' textLength='2.39px' lengthAdjust='spacingAndGlyphs'>1</text>
-<text x='57.74' y='98.65' style='font-size: 4.20px;fill: #B2182B; font-family: "Noto Sans";' textLength='2.39px' lengthAdjust='spacingAndGlyphs'>2</text>
-<line x1='105.90' y1='79.08' x2='164.65' y2='79.08' style='stroke-width: 0.64; stroke: #4D4D4D; stroke-opacity: 0.70; stroke-linecap: butt;' />
-<line x1='105.90' y1='79.08' x2='138.21' y2='61.46' style='stroke-width: 0.64; stroke: #4D4D4D; stroke-opacity: 0.70; stroke-dasharray: 2.00,2.00; stroke-linecap: butt;' />
-<line x1='105.90' y1='79.08' x2='135.28' y2='29.15' style='stroke-width: 0.64; stroke: #4D4D4D; stroke-opacity: 0.70; stroke-linecap: butt;' />
-<line x1='164.65' y1='79.08' x2='138.21' y2='61.46' style='stroke-width: 0.64; stroke: #4D4D4D; stroke-opacity: 0.70; stroke-dasharray: 2.00,2.00; stroke-linecap: butt;' />
-<line x1='164.65' y1='79.08' x2='135.28' y2='29.15' style='stroke-width: 0.64; stroke: #4D4D4D; stroke-opacity: 0.70; stroke-linecap: butt;' />
-<line x1='138.21' y1='61.46' x2='135.28' y2='29.15' style='stroke-width: 0.64; stroke: #4D4D4D; stroke-opacity: 0.70; stroke-dasharray: 2.00,2.00; stroke-linecap: butt;' />
-<line x1='105.90' y1='79.08' x2='164.65' y2='79.08' style='stroke-width: 2.35; stroke: #B2182B; stroke-linecap: butt;' />
-<circle cx='105.90' cy='79.08' r='1.37' style='stroke-width: 0.39; stroke: #9183E6; fill: #9183E6;' />
-<circle cx='164.65' cy='79.08' r='1.37' style='stroke-width: 0.39; stroke: #00AD9A; fill: #00AD9A;' />
-<circle cx='138.21' cy='61.46' r='1.37' style='stroke-width: 0.39; stroke: #909800; fill: #909800;' />
-<circle cx='135.28' cy='29.15' r='1.37' style='stroke-width: 0.39; stroke: #C45C26; fill: #C45C26;' />
-<text x='101.20' y='86.89' text-anchor='middle' style='font-size: 6.00px; font-weight: bold;fill: #9183E6; font-family: "Noto Sans";' textLength='10.73px' lengthAdjust='spacingAndGlyphs'>CT1</text>
-<text x='169.35' y='86.89' text-anchor='middle' style='font-size: 6.00px; font-weight: bold;fill: #00AD9A; font-family: "Noto Sans";' textLength='10.73px' lengthAdjust='spacingAndGlyphs'>CT2</text>
-<text x='147.50' y='60.57' text-anchor='middle' style='font-size: 6.00px; font-weight: bold;fill: #909800; font-family: "Noto Sans";' textLength='10.73px' lengthAdjust='spacingAndGlyphs'>CT3</text>
-<text x='135.28' y='23.09' text-anchor='middle' style='font-size: 6.00px; font-weight: bold;fill: #C45C26; font-family: "Noto Sans";' textLength='10.73px' lengthAdjust='spacingAndGlyphs'>CT4</text>
-<circle cx='129.40' cy='79.08' r='2.11' style='stroke-width: 0.39; stroke: #B2182B; fill: #B2182B;' />
-<text x='127.69' y='92.29' style='font-size: 6.00px;fill: #4D4D4D; font-family: "Noto Sans";' textLength='3.69px' lengthAdjust='spacingAndGlyphs'>q</text>
-<text x='132.89' y='92.29' style='font-size: 6.00px;fill: #4D4D4D; font-family: "DejaVu Sans";' textLength='5.03px' lengthAdjust='spacingAndGlyphs'>=</text>
-<text x='139.43' y='92.29' style='font-size: 6.00px;fill: #4D4D4D; font-family: "Noto Sans";' textLength='3.44px' lengthAdjust='spacingAndGlyphs'>2</text>
-<text x='103.91' y='101.71' style='font-size: 6.00px;fill: #B2182B; font-family: "Noto Sans";' textLength='3.44px' lengthAdjust='spacingAndGlyphs'>1</text>
-<polyline points='108.15,102.60 109.76,96.53 ' style='stroke-width: 0.75; stroke: #B2182B;' />
-<text x='110.56' y='101.71' style='font-size: 6.00px;fill: #B2182B; font-family: "Noto Sans";' textLength='3.44px' lengthAdjust='spacingAndGlyphs'>4</text>
-<text x='114.00' y='101.71' style='font-size: 6.00px;fill: #B2182B; font-family: "DejaVu Sans";' textLength='3.47px' lengthAdjust='spacingAndGlyphs'>χ</text>
-<text x='117.46' y='103.63' style='font-size: 4.20px;fill: #B2182B; font-family: "Noto Sans";' textLength='2.39px' lengthAdjust='spacingAndGlyphs'>0</text>
-<text x='117.46' y='98.65' style='font-size: 4.20px;fill: #B2182B; font-family: "Noto Sans";' textLength='2.39px' lengthAdjust='spacingAndGlyphs'>2</text>
-<text x='121.07' y='101.71' style='font-size: 6.00px;fill: #B2182B; font-family: "DejaVu Sans";' textLength='5.03px' lengthAdjust='spacingAndGlyphs'>+</text>
-<text x='127.30' y='101.71' style='font-size: 6.00px;fill: #B2182B; font-family: "Noto Sans";' textLength='3.44px' lengthAdjust='spacingAndGlyphs'>1</text>
-<polyline points='131.54,102.60 133.15,96.53 ' style='stroke-width: 0.75; stroke: #B2182B;' />
-<text x='133.96' y='101.71' style='font-size: 6.00px;fill: #B2182B; font-family: "Noto Sans";' textLength='3.44px' lengthAdjust='spacingAndGlyphs'>2</text>
-<text x='137.39' y='101.71' style='font-size: 6.00px;fill: #B2182B; font-family: "DejaVu Sans";' textLength='3.47px' lengthAdjust='spacingAndGlyphs'>χ</text>
-<text x='140.85' y='103.63' style='font-size: 4.20px;fill: #B2182B; font-family: "Noto Sans";' textLength='2.39px' lengthAdjust='spacingAndGlyphs'>1</text>
-<text x='140.85' y='98.65' style='font-size: 4.20px;fill: #B2182B; font-family: "Noto Sans";' textLength='2.39px' lengthAdjust='spacingAndGlyphs'>2</text>
-<text x='144.46' y='101.71' style='font-size: 6.00px;fill: #B2182B; font-family: "DejaVu Sans";' textLength='5.03px' lengthAdjust='spacingAndGlyphs'>+</text>
-<text x='150.70' y='101.71' style='font-size: 6.00px;fill: #B2182B; font-family: "Noto Sans";' textLength='3.44px' lengthAdjust='spacingAndGlyphs'>1</text>
-<polyline points='154.94,102.60 156.54,96.53 ' style='stroke-width: 0.75; stroke: #B2182B;' />
-<text x='157.35' y='101.71' style='font-size: 6.00px;fill: #B2182B; font-family: "Noto Sans";' textLength='3.44px' lengthAdjust='spacingAndGlyphs'>4</text>
-<text x='160.78' y='101.71' style='font-size: 6.00px;fill: #B2182B; font-family: "DejaVu Sans";' textLength='3.47px' lengthAdjust='spacingAndGlyphs'>χ</text>
-<text x='164.25' y='103.63' style='font-size: 4.20px;fill: #B2182B; font-family: "Noto Sans";' textLength='2.39px' lengthAdjust='spacingAndGlyphs'>2</text>
-<text x='164.25' y='98.65' style='font-size: 4.20px;fill: #B2182B; font-family: "Noto Sans";' textLength='2.39px' lengthAdjust='spacingAndGlyphs'>2</text>
-</g>
-<defs>
-  <clipPath id='cpMi45OXw3Ny45NXw5LjgxfDE3LjAx'>
-    <rect x='2.99' y='9.81' width='74.96' height='7.20' />
-  </clipPath>
-</defs>
-<g clip-path='url(#cpMi45OXw3Ny45NXw5LjgxfDE3LjAx)'>
-<text x='40.47' y='15.23' text-anchor='middle' style='font-size: 6.50px; font-weight: bold;fill: #1C2B24; font-family: "Noto Sans";' textLength='69.38px' lengthAdjust='spacingAndGlyphs'>face: one type absent</text>
-</g>
-<g clip-path='url(#cpMC4wMHwxNzUuNzV8MC4wMHwxMTMuMzk=)'>
-</g>
-<defs>
-  <clipPath id='cpOTcuODB8MTcyLjc2fDkuODF8MTcuMDE='>
-    <rect x='97.80' y='9.81' width='74.96' height='7.20' />
-  </clipPath>
-</defs>
-<g clip-path='url(#cpOTcuODB8MTcyLjc2fDkuODF8MTcuMDE=)'>
-<text x='135.28' y='15.23' text-anchor='middle' style='font-size: 6.50px; font-weight: bold;fill: #1C2B24; font-family: "Noto Sans";' textLength='75.17px' lengthAdjust='spacingAndGlyphs'>edge: two types absent</text>
-</g>
-<g clip-path='url(#cpMC4wMHwxNzUuNzV8MC4wMHwxMTMuMzk=)'>
+<g clip-path='url(#cpMC4wMHwxNzUuNzV8MC4wMHwxMDIuMDU=)'>
+<polygon points='11.10,84.57 69.85,84.57 43.41,66.94 ' style='stroke-width: 0.58; stroke: none; stroke-linecap: butt; fill: #B2182B; fill-opacity: 0.16;' />
+<line x1='11.10' y1='84.57' x2='69.85' y2='84.57' style='stroke-width: 0.64; stroke: #4D4D4D; stroke-opacity: 0.70; stroke-linecap: butt;' />
+<line x1='11.10' y1='84.57' x2='43.41' y2='66.94' style='stroke-width: 0.64; stroke: #4D4D4D; stroke-opacity: 0.70; stroke-dasharray: 2.00,2.00; stroke-linecap: butt;' />
+<line x1='11.10' y1='84.57' x2='40.47' y2='34.63' style='stroke-width: 0.64; stroke: #4D4D4D; stroke-opacity: 0.70; stroke-linecap: butt;' />
+<line x1='69.85' y1='84.57' x2='43.41' y2='66.94' style='stroke-width: 0.64; stroke: #4D4D4D; stroke-opacity: 0.70; stroke-dasharray: 2.00,2.00; stroke-linecap: butt;' />
+<line x1='69.85' y1='84.57' x2='40.47' y2='34.63' style='stroke-width: 0.64; stroke: #4D4D4D; stroke-opacity: 0.70; stroke-linecap: butt;' />
+<line x1='43.41' y1='66.94' x2='40.47' y2='34.63' style='stroke-width: 0.64; stroke: #4D4D4D; stroke-opacity: 0.70; stroke-dasharray: 2.00,2.00; stroke-linecap: butt;' />
+<circle cx='11.10' cy='84.57' r='1.37' style='stroke-width: 0.39; stroke: #9183E6; fill: #9183E6;' />
+<circle cx='69.85' cy='84.57' r='1.37' style='stroke-width: 0.39; stroke: #00AD9A; fill: #00AD9A;' />
+<circle cx='43.41' cy='66.94' r='1.37' style='stroke-width: 0.39; stroke: #909800; fill: #909800;' />
+<circle cx='40.47' cy='34.63' r='1.37' style='stroke-width: 0.39; stroke: #C45C26; fill: #C45C26;' />
+<text x='6.40' y='92.37' text-anchor='middle' style='font-size: 6.00px; font-weight: bold;fill: #9183E6; font-family: "Noto Sans";' textLength='10.73px' lengthAdjust='spacingAndGlyphs'>CT1</text>
+<text x='74.55' y='92.37' text-anchor='middle' style='font-size: 6.00px; font-weight: bold;fill: #00AD9A; font-family: "Noto Sans";' textLength='10.73px' lengthAdjust='spacingAndGlyphs'>CT2</text>
+<text x='52.69' y='66.05' text-anchor='middle' style='font-size: 6.00px; font-weight: bold;fill: #909800; font-family: "Noto Sans";' textLength='10.73px' lengthAdjust='spacingAndGlyphs'>CT3</text>
+<text x='40.47' y='28.57' text-anchor='middle' style='font-size: 6.00px; font-weight: bold;fill: #C45C26; font-family: "Noto Sans";' textLength='10.73px' lengthAdjust='spacingAndGlyphs'>CT4</text>
+<circle cx='35.18' cy='81.04' r='2.11' style='stroke-width: 0.39; stroke: #B2182B; fill: #B2182B;' />
+<line x1='105.90' y1='84.57' x2='164.65' y2='84.57' style='stroke-width: 0.64; stroke: #4D4D4D; stroke-opacity: 0.70; stroke-linecap: butt;' />
+<line x1='105.90' y1='84.57' x2='138.21' y2='66.94' style='stroke-width: 0.64; stroke: #4D4D4D; stroke-opacity: 0.70; stroke-dasharray: 2.00,2.00; stroke-linecap: butt;' />
+<line x1='105.90' y1='84.57' x2='135.28' y2='34.63' style='stroke-width: 0.64; stroke: #4D4D4D; stroke-opacity: 0.70; stroke-linecap: butt;' />
+<line x1='164.65' y1='84.57' x2='138.21' y2='66.94' style='stroke-width: 0.64; stroke: #4D4D4D; stroke-opacity: 0.70; stroke-dasharray: 2.00,2.00; stroke-linecap: butt;' />
+<line x1='164.65' y1='84.57' x2='135.28' y2='34.63' style='stroke-width: 0.64; stroke: #4D4D4D; stroke-opacity: 0.70; stroke-linecap: butt;' />
+<line x1='138.21' y1='66.94' x2='135.28' y2='34.63' style='stroke-width: 0.64; stroke: #4D4D4D; stroke-opacity: 0.70; stroke-dasharray: 2.00,2.00; stroke-linecap: butt;' />
+<line x1='105.90' y1='84.57' x2='164.65' y2='84.57' style='stroke-width: 2.35; stroke: #B2182B; stroke-linecap: butt;' />
+<circle cx='105.90' cy='84.57' r='1.37' style='stroke-width: 0.39; stroke: #9183E6; fill: #9183E6;' />
+<circle cx='164.65' cy='84.57' r='1.37' style='stroke-width: 0.39; stroke: #00AD9A; fill: #00AD9A;' />
+<circle cx='138.21' cy='66.94' r='1.37' style='stroke-width: 0.39; stroke: #909800; fill: #909800;' />
+<circle cx='135.28' cy='34.63' r='1.37' style='stroke-width: 0.39; stroke: #C45C26; fill: #C45C26;' />
+<text x='101.20' y='92.37' text-anchor='middle' style='font-size: 6.00px; font-weight: bold;fill: #9183E6; font-family: "Noto Sans";' textLength='10.73px' lengthAdjust='spacingAndGlyphs'>CT1</text>
+<text x='169.35' y='92.37' text-anchor='middle' style='font-size: 6.00px; font-weight: bold;fill: #00AD9A; font-family: "Noto Sans";' textLength='10.73px' lengthAdjust='spacingAndGlyphs'>CT2</text>
+<text x='147.50' y='66.05' text-anchor='middle' style='font-size: 6.00px; font-weight: bold;fill: #909800; font-family: "Noto Sans";' textLength='10.73px' lengthAdjust='spacingAndGlyphs'>CT3</text>
+<text x='135.28' y='28.57' text-anchor='middle' style='font-size: 6.00px; font-weight: bold;fill: #C45C26; font-family: "Noto Sans";' textLength='10.73px' lengthAdjust='spacingAndGlyphs'>CT4</text>
+<circle cx='129.40' cy='84.57' r='2.11' style='stroke-width: 0.39; stroke: #B2182B; fill: #B2182B;' />
+<text x='40.47' y='14.05' text-anchor='middle' style='font-size: 6.50px; font-weight: bold;fill: #1C2B24; font-family: "Noto Sans";' textLength='66.16px' lengthAdjust='spacingAndGlyphs'>1 type tested absent</text>
+<text x='40.47' y='21.46' text-anchor='middle' style='font-size: 6.50px; font-weight: bold;fill: #1C2B24; font-family: "Noto Sans";' textLength='16.03px' lengthAdjust='spacingAndGlyphs'>(CT4)</text>
+<text x='135.28' y='14.05' text-anchor='middle' style='font-size: 6.50px; font-weight: bold;fill: #1C2B24; font-family: "Noto Sans";' textLength='69.39px' lengthAdjust='spacingAndGlyphs'>2 types tested absent</text>
+<text x='135.28' y='21.46' text-anchor='middle' style='font-size: 6.50px; font-weight: bold;fill: #1C2B24; font-family: "Noto Sans";' textLength='31.20px' lengthAdjust='spacingAndGlyphs'>(CT3, CT4)</text>
 </g>
 </g>
 </svg>

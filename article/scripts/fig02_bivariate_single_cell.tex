@@ -94,15 +94,15 @@
     \node[inner sep=0pt] at (#2,#3) {\includegraphics{#1}};
   \end{scope}
   \draw[#5, line width=1.2pt] (#2,#3) circle (#4);}
-% Forest + dots glyph #1 with its south-west corner at (#2,#3) (62 x 44 mm),
+% Forest + dots glyph #1 with its south-west corner at (#2,#3) (62 x 47 mm),
 % under a rule in colour #4 and the label #5.
 \newcommand{\scenariopanel}[5]{%
   \node[anchor=south west, inner sep=0pt] at (#2,#3) {\includegraphics{#1}};
-  \draw[#4, line width=1.4pt] (#2,#3+44.6) -- ++(62,0);
-  \fill[#4] (#2+1.2,#3+46.6) circle (1.1);
-  \node[chip] at (#2+3,#3+45.4) {#5};}
+  \draw[#4, line width=1.4pt] (#2,#3+47.6) -- ++(62,0);
+  \fill[#4] (#2+1.2,#3+49.6) circle (1.1);
+  \node[chip] at (#2+3,#3+48.4) {#5};}
 
-% One row (b or c), in row coordinates: x 0-210 mm, y 0-100 mm.
+% One row (b or c), in row coordinates: x 0-210 mm, y 0-103 mm.
 % #1 prefix of the glyphs, #2 letter, #3 title lines.
 \newcommand{\scenariorow}[3]{%
   % zoom links under everything: tile lens -> circular inset
@@ -120,7 +120,7 @@
   \node[small, anchor=south, rotate=90] at (82.2,48) {$\rho_2$, cell type 2};
   \node[anchor=south west, inner sep=0pt] at (90,13.5) {\includegraphics{panel_#1_heatbar.pdf}};
   \node[small, anchor=north] at (105,13.2) {RMSE of $\hat p_1$, L-BFGS-B};
-  \node[rowtitle, text width=36mm] at (105,99.5) {{\fontsize{8}{9.6}\selectfont #2}\enspace #3};
+  \node[rowtitle, text width=36mm] at (105,102.5) {{\fontsize{8}{9.6}\selectfont #2}\enspace #3};
   % circular insets of the per-cell density
   \circleinset{panel_#1_dens_nw.pdf}{75}{82}{11.5}{zoomnw}
   \circleinset{panel_#1_dens_ne.pdf}{135}{82}{11.5}{zoomne}
@@ -132,9 +132,9 @@
   \lensring{89}{32}{2.9}{zoomsw}
   \lensring{105}{48}{2.9}{zoomse}
   % forest + dots of each zoomed configuration
-  \scenariopanel{panel_#1_pan_nw.pdf}{0.5}{51}{zoomnw}{$(\rho_1,\rho_2)=(-0.8,\,0.8)$}
+  \scenariopanel{panel_#1_pan_nw.pdf}{0.5}{54}{zoomnw}{$(\rho_1,\rho_2)=(-0.8,\,0.8)$}
   \scenariopanel{panel_#1_pan_sw.pdf}{0.5}{1}{zoomsw}{$(\rho_1,\rho_2)=(-0.8,\,-0.8)$}
-  \scenariopanel{panel_#1_pan_ne.pdf}{147.5}{51}{zoomne}{$(\rho_1,\rho_2)=(0.8,\,0.8)$}
+  \scenariopanel{panel_#1_pan_ne.pdf}{147.5}{54}{zoomne}{$(\rho_1,\rho_2)=(0.8,\,0.8)$}
   \scenariopanel{panel_#1_pan_se.pdf}{147.5}{1}{zoomse}{$(\rho_1,\rho_2)=(0,\,0)$}}
 
 \begin{document}
@@ -165,7 +165,7 @@
 \draw[edge] (M.east) -- (I.west);
 
 % ===================== b, c. two compositions ==============================
-\begin{scope}[shift={(0,150)}]
+\begin{scope}[shift={(0,155)}]
   \scenariorow{b}{b}{Small centroid separation, balanced $\boldsymbol p^\star=(0.5,0.5)$: RMSE lowest when both types correlate positively}
 \end{scope}
 \begin{scope}[shift={(0,48)}]
@@ -177,6 +177,7 @@
 \node[font=\bfseries\sevenpt, anchor=north west, inner sep=0pt] at (8,46.5)
   {What sets the error of L-BFGS-B, small centroid separation};
 \node[anchor=north west, inner sep=0pt] at (112,46.8) {\includegraphics{panel_d_key.pdf}};
+\node[anchor=north west, inner sep=0pt] at (150,48.2) {\includegraphics{panel_d_rho2.pdf}};
 \foreach \k/\x in {i/2, ii/54, iii/106, iv/158}
   \node[anchor=south west, inner sep=0pt] at (\x,0.5) {\includegraphics{panel_d_\k.pdf}};
 \end{tikzpicture}

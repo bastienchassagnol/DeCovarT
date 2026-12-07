@@ -29,8 +29,8 @@
 <rect x='0.00' y='0.0000000000000018' width='96.38' height='11.34' style='stroke-width: 0.00; stroke: none;' />
 <line x1='1.18' y1='5.67' x2='12.98' y2='5.67' style='stroke-width: 1.17; stroke: #6A3D9A; stroke-linecap: butt;' />
 <line x1='52.32' y1='5.67' x2='64.12' y2='5.67' style='stroke-width: 1.17; stroke: #8C510A; stroke-linecap: butt;' />
-<circle cx='7.08' cy='5.67' r='1.28' style='stroke-width: 0.00; stroke: none; fill: #6A3D9A;' />
-<polygon points='58.22,3.68 59.94,6.66 56.50,6.66 ' style='stroke-width: 0.00; stroke: none; fill: #8C510A;' />
+<circle cx='7.08' cy='5.67' r='1.28' style='stroke-width: 0.00; stroke: none; fill: #1C2B24;' />
+<polygon points='58.22,3.68 59.94,6.66 56.50,6.66 ' style='stroke-width: 0.00; stroke: none; fill: #1C2B24;' />
 <text x='15.34' y='7.83' style='font-size: 6.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='3.69px' lengthAdjust='spacingAndGlyphs'>p</text>
 <text x='19.04' y='9.76' style='font-size: 4.20px;fill: #1C2B24; font-family: "Noto Sans";' textLength='2.39px' lengthAdjust='spacingAndGlyphs'>1</text>
 <text x='19.04' y='4.77' style='font-size: 4.20px;fill: #1C2B24; font-family: "Noto Sans";' textLength='2.31px' lengthAdjust='spacingAndGlyphs'>*</text>

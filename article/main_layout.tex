@@ -525,20 +525,45 @@ estimate some of these terms from the bulk cohort, DeCovarT plugs in
 
 \begin{figure}[ht]
   \centering
-  \includegraphics[width=\textwidth]{"figs/Figure 1_ DeCovarT overview.png"}
-  \caption{Overview of DeCovarT.
-    Top: plate diagram.
-    The soft-max map \(\psi\) sends \(\boldsymbol{\rho}_{i}\) to a composition \(\boldsymbol{p}_{i}\).
-    Latent profiles \(\boldsymbol{x}_{\cdot j}\) are independent
-    \(\mathcal{N}(\boldsymbol{\mu}_{j},\boldsymbol{\Sigma}_{j})\).
-    The bulk is the mixture \(\boldsymbol{y}_{i}=\boldsymbol{X}\boldsymbol{p}_{i}\)
-    and, marginally, the Gaussian convolution.
-    Bottom left: three ways to build a bulk
-    (one population; shared cell-size ratios; library-size ratios),
-    and the further assumption required before \(\boldsymbol{p}\) is a cell fraction.
-    Bottom centre: three types, with RNA content \(\mu_{g}\) times cell fraction \(p_{j}\).
-    Bottom right: reference means and gene-regulatory graphs, the bulk matrix,
-    and the same linear reconstruction.}
+  \includegraphics[width=\textwidth]{figs/fig01_pipeline.pdf}
+  \caption{The DeCovarT pipeline, from a single-cell reference to the comparison of compositions
+    between conditions. Cell types CT1--CT4, genes g1--g4 and all values are illustrative.
+    Arrows show the flow of data from one step to the next.
+    \textbf{a}, Preprocessing and feature selection.
+    Gate~1 removes cell types with fewer than 20 cells in the reference (CT4, 8 cells).
+    Gate~2 removes null genes (no expression in any type) and perfect markers (expression in one type only).
+    The remaining genes then go through an omnibus test of the cell-type effect, which splits the
+    total sum of squares into between-type (\(\mathrm{SS}_B\)) and within-type (\(\mathrm{SS}_W\)) parts;
+    g3 is dropped and g4 is kept.
+    \textbf{b}, Deconvolution. Steps 1--3 are repeated for each regularisation level \(\lambda\),
+    and the \(\lambda\) with the highest summed profile log-likelihood of the bulk samples is kept.
+    (1)~Each sample correlation matrix \(\boldsymbol{R}_j\) is shrunk towards the identity.
+    (2)~Profile likelihood, in two genes. With
+    \(d_i^2=\min_c(\boldsymbol{y}_{\cdot i}-c\boldsymbol{\mu}_{\boldsymbol{p}})^{\top}\boldsymbol{\Omega}
+    (\boldsymbol{y}_{\cdot i}-c\boldsymbol{\mu}_{\boldsymbol{p}})\), the squared Mahalanobis distance from the
+    bulk sample to the scaled pseudo-bulk, \(\hat c_i\) attains the minimum and \(\hat\phi_i=d_i^2/G\);
+    the bulk sample then lies on the Mahalanobis contour of radius \(\sqrt{G}\) of the rescaled pseudo-bulk
+    (blue ellipse, solid). The profile log-likelihood is
+    \(\ell_i(\boldsymbol{p})=-\tfrac{G}{2}\log d_i^2-\tfrac12\log|\boldsymbol{S}_W(\boldsymbol{p})|+\mathrm{const}\),
+    so that, up to \(\log|\boldsymbol{S}_W(\boldsymbol{p})|\), maximising \(\ell_i\) minimises the distance
+    from the bulk sample to the scaled pseudo-bulk. The linear shift by \(\hat c_i\) moves the mean (box~1);
+    the dispersion \(\hat\phi_i\) scales the total variance (box~2, dashed: \(\boldsymbol{S}_W(\boldsymbol{p})\);
+    solid: \(\hat\phi_i\boldsymbol{S}_W(\boldsymbol{p})\)), and the orientation of
+    \(\boldsymbol{S}_W(\boldsymbol{p})\) is unchanged. Orange: bulk sample \(\boldsymbol{y}_{\cdot i}\) and its spread.
+    (3)~Plate diagram of the model: grey circles are observed, diamonds computed, squares estimated.
+    The Gaussian law is maximised over \(\boldsymbol{p}\) in the simplex, by Newton--Raphson in
+    isometric log-ratio coordinates or by L-BFGS-B.
+    Middle row: summed profile log-likelihood, root-mean-square error of the composition and effective rank
+    of the regularised correlation, against \(\lambda\); the lenses mark \(\lambda=0\) (sample correlation),
+    \(\lambda=0.5\) (selected) and \(\lambda=1\) (diagonal). The root-mean-square error needs the true
+    composition and is shown for illustration only.
+    Bottom row: the bulk noise model, a fixed-composition sum of independent single cells,
+    whose covariance \(\boldsymbol{\Sigma}_i\) is linear in \(\boldsymbol{p}\).
+    \textbf{c}, Downstream analysis: contrasts (log-ratio of treatment to control per type, with an interval),
+    an omnibus test of the composition between conditions, and tests for absent cell types.
+    Under the null hypothesis, the likelihood-ratio statistic follows
+    \(\tfrac12\chi^2_0+\tfrac12\chi^2_1\) when one type is tested absent (a face of the simplex), and
+    \(\tfrac14\chi^2_0+\tfrac12\chi^2_1+\tfrac14\chi^2_2\) when two types are tested absent (an edge).}
   \label{fig:overview}
 \end{figure}
 
@@ -655,23 +680,26 @@ estimate some of these terms from the bulk cohort, DeCovarT plugs in
     the tile, the inset and the side panel.
     Side panels: 50 quantile dots of the Monte Carlo distribution of \(\hat p_{1}\) for \texttt{lsei},
     Newton--Raphson (NR) and L-BFGS-B (top), and three \(95\%\) intervals around the L-BFGS-B estimate,
-    ordered and coloured from yellow to red by increasing mean width (bottom); dashed line, \(p_{1}^{\star}\);
+    ordered and coloured from yellow to red by increasing mean width, each label in the colour of its
+    interval, open circle at the mean estimate (bottom); dashed line, \(p_{1}^{\star}\);
     arrows, interval cut at the panel edge.
     LR inversion and the bootstrap reuse the NR fit: in each bulk, both solvers return the same maximiser
     (median difference below \(10^{-5}\)).
     \textbf{c},~As \textbf{b} at \(\boldsymbol p^{\star}=(0.85,0.15)\).
     \textbf{d},~Small centroid separation, L-BFGS-B, one point per \((\rho_{1},\rho_{2})\) pair (81 per
-    composition); colour and shape, composition; lines, loess fits per composition.
+    composition); point colour, \(\rho_{2}\); shape and line colour, composition; lines, least-squares fits
+    of \(\log\) RMSE per composition, with their \(R^{2}\).
     The highly unbalanced composition \(p_{1}^{\star}=0.99\) is left out: it lies 0.01 from the bound, so the
     Gaussian limit \(\mathcal N(p_{1}^{\star},1/I)\) puts 47--49\% of its mass above 1.
     (i)~RMSE against \(\rho_{1}\): for the unbalanced composition, \(\rho_{1}\) of the dominant type predicts
-    the error (Spearman \(-0.99\), against \(-0.72\) when balanced).
+    the error (quadratic fit, \(R^{2}=0.98\); linear fit when balanced, \(R^{2}=0.43\)).
     (ii)~RMSE against the MixSim overlap: for the balanced composition, the overlap predicts the error
-    (Spearman \(0.91\), against \(0.56\) when unbalanced).
-    (iii)~Mean width of the LR-inversion interval against the Fisher information \(I(p_{1})\); dashed,
-    asymptotic width \(2\times1.96/\sqrt{I}\); dotted, the width 1 of \([0,1]\), which caps every interval;
-    thin paths join the pairs that share \(\rho_{1}\), by increasing \(\rho_{2}\).
-    (iv)~RMSE against the Cramér--Rao standard deviation \(1/\sqrt{I}\); dashed, identity.
+    (linear fit on log--log axes, \(R^{2}=0.93\), against \(0.40\) when unbalanced).
+    (iii)~Mean width of the LR-inversion interval against the Fisher information \(I(p_{1})\). Each path
+    joins the pairs that share \(\rho_{1}\) (labelled at its end for \(\rho_{1}\ge0.4\), unbalanced
+    composition), by increasing \(\rho_{2}\): the width falls as \(\rho_{2}\) rises.
+    (iv)~RMSE against the Cramér--Rao standard deviation \(1/\sqrt{I}\); dashed, identity; linear fits on
+    log--log axes (\(R^{2}=0.89\) balanced, \(0.85\) unbalanced).
     Estimates are kept in \([0,1]\), so the RMSE can fall below this bound.}
   \label{fig:bivariate}
 \end{figure}

@@ -134,7 +134,7 @@ forest_rows <- tibble::tribble(
 )
 # yellow to red by increasing mean width (the row order)
 forest_rows$colour <- colorspace::sequential_hcl(7L, palette = "YlOrRd", rev = TRUE)[c(3L, 5L, 6L)]
-forest_rows$label <- forest_rows$ci_name # ink text: gold is unreadable as text on white
+forest_rows$label <- sprintf("{%s %s}", colorspace::darken(forest_rows$colour, 0.3), forest_rows$ci_name) # marquee, interval colour darkened for text contrast
 stopifnot(!anyNA(forest_rows$colour), !anyDuplicated(forest_rows$label))
 # marquee label of a solver short name, in its method colour
 method_label <- function(short) {
@@ -269,7 +269,6 @@ for (row in names(rows)) {
     cut_arrow <- grid::arrow(length = unit(0.9, "mm"), type = "closed")
     forest <- ggplot(ci, aes(y = label, colour = colour)) +
       true_line +
-      geom_segment(aes(x = lo, xend = hi, yend = label), linewidth = 0.6) +
       geom_segment(
         data = ci[ci$mean_lower < x_range[[1L]], ],
         aes(x = mean_estimate, xend = lo, yend = label), linewidth = 0.6, arrow = cut_arrow
@@ -278,7 +277,11 @@ for (row in names(rows)) {
         data = ci[ci$mean_upper > x_range[[2L]], ],
         aes(x = mean_estimate, xend = hi, yend = label), linewidth = 0.6, arrow = cut_arrow
       ) +
-      geom_point(aes(x = mean_estimate, fill = colour), shape = 21, size = 0.55, stroke = 0.2, colour = colour_ink) +
+      # shortcut: only the 95% bounds are stored; nest a 50% interval (.width) once the benchmark saves it
+      ggdist::geom_pointinterval(
+        aes(x = mean_estimate, xmin = lo, xmax = hi), linewidth = 0.6, point_size = 1.5,
+        shape = 21, stroke = 0.5, point_fill = "white", point_colour = colour_ink
+      ) +
       scale_colour_identity() +
       scale_fill_identity() +
       scale_x_continuous(breaks = c(0, 0.5, 1), labels = c("0", "0.5", "1"), expand = c(0, 0)) +
@@ -291,14 +294,14 @@ for (row in names(rows)) {
         axis.line.x = element_line(colour = colour_ink, linewidth = 0.25),
         axis.ticks.x = element_line(colour = colour_ink, linewidth = 0.25),
         axis.ticks.length.x = unit(0.6, "mm"),
-        axis.text.y = element_text(size = 6, colour = colour_ink, margin = margin(0, 0.8, 0, 0, "mm")),
+        axis.text.y = marquee::element_marquee(family = font_family, size = 6, colour = colour_ink, margin = margin(0, 0.8, 0, 0, "mm")),
         axis.title.x = element_text(size = 6, margin = margin(0, 0, 0, 0))
       )
     no_fill <- theme(plot.background = element_rect(fill = NA, colour = NA))
-    panel <- patchwork::wrap_plots(dots, forest, ncol = 1L, heights = c(1.15, 1)) +
+    panel <- patchwork::wrap_plots(dots, forest, ncol = 1L, heights = c(1.6, 1)) +
       patchwork::plot_annotation(theme = no_fill) &
       theme(plot.margin = margin(2.8, 1, 0.3, 0.3, "mm"))
-    save_panel(panel, paste0(row, "_pan_", ids$zoom[[k]]), 62, 44)
+    save_panel(panel, paste0(row, "_pan_", ids$zoom[[k]]), 62, 47)
   }
 
   cat(sprintf(
@@ -340,16 +343,35 @@ composition_label <- c("balanced" = "p[1]^'*' == 0.5", "moderately unbalanced" =
 composition_colour <- c("balanced" = "#6A3D9A", "moderately unbalanced" = "#8C510A")
 composition_shape <- c("balanced" = 16, "moderately unbalanced" = 17)
 rmse_y <- scale_y_log10(limits = range(geo$rmse) * c(0.9, 1.1), breaks = c(0.15, 0.2, 0.3)) # shared by d_i, d_ii, d_iv (#47)
-composition_scales <- list(
-  scale_colour_manual(values = composition_colour),
-  scale_shape_manual(values = composition_shape)
+# points: colour = rho_2 (diverging, centred at 0), shape = composition;
+# fitted lines carry the composition colour (constant per layer, no second colour scale)
+rho2_scale <- colorspace::scale_colour_continuous_diverging(
+  palette = "Blue-Red 3", mid = 0, limits = c(-0.8, 0.8), guide = "none"
 )
-geo_points <- function(position = "identity", alpha = 0.75) {
-  geom_point(aes(colour = composition, shape = composition), size = 0.8, alpha = alpha, stroke = 0, position = position)
+composition_scales <- list(rho2_scale, scale_shape_manual(values = composition_shape, guide = "none"))
+geo_points <- function(position = "identity", alpha = 0.85) {
+  geom_point(aes(colour = correlation_celltype2, shape = composition), size = 0.8, alpha = alpha, stroke = 0, position = position)
 }
-geo_smooth <- function() {
-  geom_smooth(aes(colour = composition), method = "loess", formula = y ~ x, span = 0.9, se = FALSE, linewidth = 0.55)
+# One least-squares line per composition on the plotted (log) scales, with its
+# R^2 printed in the composition colour at (label_x, label_y[k]) in data units.
+# x_fun is the transform of the x scale (identity or log10); formulas per composition.
+geo_fits <- function(x, x_fun, formulas, label_x, label_y, hjust = 0) {
+  layers <- list()
+  r2 <- c()
+  for (k in names(formulas)) {
+    d <- geo[geo$composition == k, ]
+    fit_data <- data.frame(x = x_fun(d[[x]]), y = log10(d$rmse))
+    r2[[k]] <- summary(stats::lm(formulas[[k]], data = fit_data))$r.squared
+    layers <- c(layers, list(
+      geom_smooth(data = d, aes(.data[[x]], rmse), method = "lm", formula = formulas[[k]], se = FALSE, colour = composition_colour[[k]], linewidth = 0.55),
+      annotate("text", x = label_x, y = label_y[[k]], label = sprintf("R^2 == %.2f", r2[[k]]), parse = TRUE,
+               hjust = hjust, size = 6 / .pt, family = font_family, colour = composition_colour[[k]])
+    ))
+  }
+  cat(sprintf("d fit on %s: %s\n", x, paste(sprintf("%s R2 = %.3f", names(r2), unlist(r2)), collapse = "; ")))
+  layers
 }
+linear <- y ~ x
 geo_theme <- function() {
   theme_slide(6) +
     theme(
@@ -360,10 +382,12 @@ geo_theme <- function() {
 }
 y_rmse <- expression("RMSE of " * hat(p)[1])
 
-# d_i: RMSE against rho_1, the correlation of the dominant type 1
+# d_i: RMSE against rho_1; linear fit when balanced, quadratic at p_1* = 0.85
 panel_d_i <- ggplot(geo, aes(correlation_celltype1, rmse)) +
   geo_points(position_jitter(width = 0.03, height = 0, seed = 1L)) + # 9 pairs share each rho_1 (#61)
-  geo_smooth() +
+  geo_fits("correlation_celltype1", identity,
+           list("balanced" = linear, "moderately unbalanced" = y ~ poly(x, 2)),
+           label_x = -0.85, label_y = c("balanced" = 0.155, "moderately unbalanced" = 0.135)) +
   composition_scales +
   scale_x_continuous(breaks = seq(-0.8, 0.8, 0.4), labels = scales::label_number(drop0trailing = TRUE)) +
   rmse_y +
@@ -371,10 +395,11 @@ panel_d_i <- ggplot(geo, aes(correlation_celltype1, rmse)) +
   geo_theme()
 save_panel(panel_d_i, "d_i", 50, 34)
 
-# d_ii: RMSE against the MixSim overlap
+# d_ii: RMSE against the MixSim overlap, one straight line per composition (log-log)
 panel_d_ii <- ggplot(geo, aes(overlap, rmse)) +
   geo_points() +
-  geo_smooth() +
+  geo_fits("overlap", log10, list("balanced" = linear, "moderately unbalanced" = linear),
+           label_x = min(geo$overlap), label_y = c("balanced" = 0.36, "moderately unbalanced" = 0.31)) +
   composition_scales +
   scale_x_log10(labels = scales::label_number(drop0trailing = TRUE)) +
   rmse_y +
@@ -382,58 +407,74 @@ panel_d_ii <- ggplot(geo, aes(overlap, rmse)) +
   geo_theme()
 save_panel(panel_d_ii, "d_ii", 50, 34)
 
-# d_iii: LR-inversion width against the information; dashed: 2 * 1.96 / sqrt(I),
-# kept below the width 1 of [0, 1] (dotted). Thin paths join the pairs of one
-# rho_1 by increasing rho_2: I is U-shaped along them, the width monotone (V59b).
-info_grid <- tibble::tibble(fisher_total = 10^seq(log10((2 * stats::qnorm(0.975))^2), log10(max(geo$fisher_total)), length.out = 60L))
-info_grid$mean_width <- 2 * stats::qnorm(0.975) / sqrt(info_grid$fisher_total)
+# d_iii: LR-inversion width against the information. Each path is one rho_1
+# (labelled at its high-rho_2 end), walked by increasing rho_2 (point colour):
+# I is U-shaped along it, the width monotone (V59b).
 paths <- dplyr::arrange(geo, .data$composition, .data$correlation_celltype1, .data$correlation_celltype2)
+path_ends <- paths[paths$correlation_celltype2 == max(paths$correlation_celltype2) & paths$composition == "moderately unbalanced" &
+  paths$correlation_celltype1 >= 0.4, ] # lower rho_1 ends crowd at I ~ 9
 panel_d_iii <- ggplot(geo, aes(fisher_total, mean_width)) +
-  geom_hline(yintercept = 1, linetype = "11", linewidth = 0.35, colour = colour_ink) +
-  geom_line(data = info_grid, linetype = "22", linewidth = 0.4, colour = colour_ink) +
   geom_path(
-    data = paths, aes(colour = composition, group = interaction(composition, correlation_celltype1)),
-    linewidth = 0.3, alpha = 0.55
+    data = paths, aes(group = interaction(composition, correlation_celltype1), linetype = composition),
+    colour = "grey55", linewidth = 0.3
   ) +
-  geo_points(alpha = 0.9) +
-  annotate("text", x = 16.5, y = 1.04, label = "2 %*% 1.96 / sqrt(I)", parse = TRUE, hjust = 0, vjust = 0, size = 6 / .pt, family = font_family, colour = colour_ink) +
-  annotate("text", x = min(geo$fisher_total), y = 1.04, label = "width of [0, 1]", hjust = 0, vjust = 0, size = 6 / .pt, family = font_family, colour = colour_ink) +
+  geo_points(alpha = 0.95) +
+  geom_text(
+    data = path_ends, aes(label = scales::label_number(drop0trailing = TRUE)(correlation_celltype1)),
+    hjust = -0.25, size = 5 / .pt, family = font_family, colour = composition_colour[["moderately unbalanced"]]
+  ) +
   composition_scales +
-  scale_x_log10() +
-  scale_y_log10(limits = c(NA, 1.15)) +
+  scale_linetype_manual(values = c("balanced" = "solid", "moderately unbalanced" = "22"), guide = "none") +
+  scale_x_log10(expand = expansion(mult = c(0.03, 0.1))) +
+  scale_y_log10() +
   labs(
-    title = "iii  Interval width against information",
+    title = expression(bold("iii  Width falls as " * rho[2] * " rises; paths: fixed " * rho[1])),
     x = expression("Fisher information " * I(p[1]) * " (log scale)"), y = "mean LR-inversion width"
   ) +
   geo_theme()
 save_panel(panel_d_iii, "d_iii", 50, 34)
 
-# d_iv: RMSE against the Cramer-Rao SD 1 / sqrt(I); dashed: identity
+# d_iv: RMSE against the Cramer-Rao SD 1 / sqrt(I); dashed: identity; one line per composition
 panel_d_iv <- ggplot(geo, aes(cr_sd, rmse)) +
   geom_abline(slope = 1, intercept = 0, linetype = "22", linewidth = 0.4, colour = colour_ink) +
   geo_points() +
-  annotate("text", x = 0.2, y = 0.3, label = "RMSE = SD", hjust = 0.5, size = 6 / .pt, family = font_family, colour = colour_ink) +
+  geo_fits("cr_sd", log10, list("balanced" = linear, "moderately unbalanced" = linear),
+           label_x = max(geo$cr_sd), label_y = c("balanced" = 0.155, "moderately unbalanced" = 0.135), hjust = 1) +
   composition_scales +
   scale_x_log10() +
   rmse_y +
   labs(
     title = "iv  Error against the Cramér–Rao bound",
-    x = expression("Cramér–Rao SD " * 1 / sqrt(I(p[1]))), y = y_rmse
+    x = "Cramér–Rao SD (log scale)", y = y_rmse
   ) +
   geo_theme()
 save_panel(panel_d_iv, "d_iv", 50, 34)
 
-# d_key: composition colours and shapes, one line
+# d_key: composition = shape + line colour; rho_2 colour bar
 key <- tibble::tibble(composition = factor(names(composition_label), names(composition_label)), x = c(0, 1.3))
 panel_d_key <- ggplot(key, aes(x, 0)) +
   geom_segment(aes(x = x - 0.02, xend = x + 0.28, yend = 0, colour = composition), linewidth = 0.55) +
-  geom_point(aes(x = x + 0.13, colour = composition, shape = composition), size = 1.2, stroke = 0) +
+  geom_point(aes(x = x + 0.13, shape = composition), size = 1.2, stroke = 0, colour = colour_ink) +
   geom_text(aes(x = x + 0.34, label = composition_label[as.character(composition)]), parse = TRUE, hjust = 0, size = 6 / .pt, family = font_family, colour = colour_ink) +
-  composition_scales +
+  scale_colour_manual(values = composition_colour) +
+  scale_shape_manual(values = composition_shape) +
   scale_x_continuous(limits = c(-0.05, 2.4), expand = c(0, 0)) +
   theme_void() +
   theme(legend.position = "none", plot.margin = margin(0, 0, 0, 0))
 save_panel(panel_d_key, "d_key", 34, 4)
+bar <- tibble::tibble(rho_2 = seq(-0.8, 0.8, length.out = 81L))
+panel_d_rho2 <- ggplot(bar, aes(rho_2, 0, fill = rho_2)) +
+  geom_raster() +
+  colorspace::scale_fill_continuous_diverging(palette = "Blue-Red 3", mid = 0, guide = "none") +
+  scale_x_continuous(breaks = c(-0.8, 0, 0.8), labels = c("−0.8", "0", "0.8"), expand = c(0, 0)) +
+  labs(x = expression("point colour: " * rho[2]), y = NULL) +
+  theme_void() +
+  theme(
+    axis.text.x = element_text(size = 5.5, family = font_family, colour = colour_ink, margin = margin(0.4, 0, 0, 0, "mm")),
+    axis.title.x = element_text(size = 5.5, family = font_family, colour = colour_ink, margin = margin(0.3, 0, 0, 0, "mm")),
+    plot.margin = margin(0, 1, 0, 1, "mm")
+  )
+save_panel(panel_d_rho2, "d_rho2", 26, 8)
 
 geo_all |>
   dplyr::mutate(rho_1 = .data$correlation_celltype1) |>

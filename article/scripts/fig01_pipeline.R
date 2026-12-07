@@ -129,10 +129,7 @@ for (g in a2_ss$gene) {
 }
 stopifnot(a2_ss$p[1] > 0.1, a2_ss$p[2] < 0.001)
 
-a2_ss$label <- sprintf(
-  "g%d: %s, F = %s", as.integer(a2_ss$gene) + 2L, c("dropped", "kept"),
-  ifelse(a2_ss$f < 10, sprintf("%.1f", a2_ss$f), sprintf("%.0f", a2_ss$f))
-)
+a2_ss$label <- sprintf("g%d: %s", as.integer(a2_ss$gene) + 2L, c("dropped", "kept"))
 a2_label <- function(gene) factor(a2_ss$label[match(gene, a2_ss$gene)], levels = a2_ss$label)
 a2_cells$label <- a2_label(a2_cells$gene)
 a2_means <- unique(a2_cells[c("gene", "label", "type", "type_mean", "grand")])
@@ -260,7 +257,12 @@ c_plot <- function(d, y, ylim = NULL) {
     scale_x_continuous(breaks = c(0, 0.5, 1), labels = c("0", "0.5", "1"), expand = expansion(add = 0.04)) +
     scale_y_continuous(limits = ylim, expand = expansion(mult = 0.08)) +
     theme_slide() +
-    theme(axis.text.y = element_blank(), axis.title = element_blank(), panel.grid.major.x = element_blank())
+    theme(
+      axis.title = element_blank(), panel.grid.major.x = element_blank(),
+      axis.line.y = element_line(colour = colour_ink, linewidth = 0.3),
+      axis.ticks.y = element_line(colour = colour_ink, linewidth = 0.3),
+      axis.ticks.length.y = unit(0.8, "mm")
+    )
 }
 panel_c1 <- c_plot(c_loglik, "ll")
 panel_c2 <- c_plot(c_rmse, "rmse", c(0, NA))
@@ -319,26 +321,41 @@ c7_tag <- function(d, stage, role) {
   d$role <- role
   d
 }
+# Before: mean shift by c_hat (two vectors from the origin). After: at
+# c_hat mu_p, the ellipse of S (outline) and of phi_hat S (filled).
 c7_ell <- rbind(
   c7_tag(ellipse_df(c7_mu, c7_s, sqrt(c7_g)), "before", "model"),
   c7_tag(ellipse_df(c_hat * c7_mu, phi_hat * c7_s, sqrt(c7_g)), "after", "model"),
-  c7_tag(ellipse_df(c7_mu, c7_s, sqrt(c7_g)), "after", "ghost"),
+  c7_tag(ellipse_df(c_hat * c7_mu, c7_s, sqrt(c7_g)), "after", "undispersed"),
   do.call(rbind, lapply(c7_stage, function(st) {
-    c7_tag(ellipse_df(c7_y, matrix(c(0.10, -0.055, -0.055, 0.07), 2), 1), st, "bulk")
+    c7_tag(ellipse_df(c7_y, 1.6 * matrix(c(0.10, -0.055, -0.055, 0.07), 2), 1), st, "bulk")
   }))
 )
-c7_ray <- data.frame(x = 0, y = 0, xend = 1.12 * c_hat * c7_mu[1], yend = 1.12 * c_hat * c7_mu[2])
-c7_centre <- data.frame(
-  stage = factor(c7_stage, levels = c7_stage),
-  x = c(c7_mu[1], c_hat * c7_mu[1]), y = c(c7_mu[2], c_hat * c7_mu[2]),
-  label = c("mu[p]", "\"\u0109\"[i]*mu[p]")
+c7_vec <- data.frame(
+  stage = factor("before", levels = c7_stage), x = 0, y = 0,
+  xend = c(c7_mu[1], c_hat * c7_mu[1]), yend = c(c7_mu[2], c_hat * c7_mu[2]),
+  shift = c("mu", "c")
 )
+c7_centre <- data.frame(
+  stage = factor(c("before", "before", "after"), levels = c7_stage),
+  x = c(c7_mu[1], c_hat * c7_mu[1], c_hat * c7_mu[1]), y = c(c7_mu[2], c_hat * c7_mu[2], c_hat * c7_mu[2]),
+  label = c("mu[p]", "\"\u0109\"[i]*mu[p]", "")
+)
+c7_ell$cov <- ifelse(c7_ell$stage == "after" & c7_ell$role == "model", "scaled", "unscaled")
 
 panel_c7 <- ggplot() +
-  geom_segment(data = c7_ray, aes(x, y, xend = xend, yend = yend), linetype = "22", colour = "#8a857c", linewidth = 0.3) +
   geom_polygon(data = c7_ell[c7_ell$role == "bulk", ], aes(x, y, group = stage), fill = colour_mark, alpha = 0.2, colour = colour_mark, linewidth = 0.4) +
-  geom_polygon(data = c7_ell[c7_ell$role == "ghost", ], aes(x, y), fill = NA, colour = colour_series, linetype = "22", linewidth = 0.3) +
-  geom_polygon(data = c7_ell[c7_ell$role == "model", ], aes(x, y, group = stage), fill = colour_series, alpha = 0.2, colour = colour_series, linewidth = 0.5) +
+  geom_polygon(data = c7_ell[c7_ell$role == "model", ], aes(x, y, group = stage, linetype = cov), key_glyph = "path", fill = colour_series, alpha = 0.2, colour = colour_series, linewidth = 0.5) +
+  geom_polygon(data = c7_ell[c7_ell$role == "undispersed", ], aes(x, y, linetype = cov), key_glyph = "path", fill = NA, colour = colour_series, linewidth = 0.5) +
+  scale_linetype_manual(
+    values = c(unscaled = "22", scaled = "solid"), breaks = c("unscaled", "scaled"), name = NULL,
+    labels = c(unscaled = expression(bold(S)[W](bold(p))), scaled = expression(hat(phi)[i] * bold(S)[W](bold(p))))
+  ) +
+  geom_segment(
+    data = c7_vec, aes(x, y, xend = xend, yend = yend, linewidth = shift), colour = colour_ink,
+    arrow = grid::arrow(length = unit(1.1, "mm"), type = "closed")
+  ) +
+  scale_linewidth_manual(values = c(mu = 0.3, c = 0.55), guide = "none") +
   geom_point(data = c7_centre, aes(x, y), colour = colour_series, size = 1.2) +
   geom_text(data = c7_centre, aes(x, y, label = label), parse = TRUE, hjust = 0, vjust = 1.6, nudge_x = 0.12, size = mm_text * 6 / 7, colour = colour_series, family = font_family) +
   annotate("point", x = c7_y[1], y = c7_y[2], colour = colour_mark, size = 1.3) +
@@ -351,8 +368,12 @@ panel_c7 <- ggplot() +
     axis.text = element_blank(), panel.grid.major = element_blank(),
     axis.line = element_line(colour = colour_ink, linewidth = 0.3),
     strip.text = element_text(face = "bold", colour = colour_ink, size = 6.5),
-    panel.spacing = unit(2.5, "mm")
-  )
+    panel.spacing = unit(2.5, "mm"),
+    legend.position = "bottom", legend.text = element_text(size = 6, colour = colour_series),
+    legend.key.width = unit(5, "mm"), legend.key.height = unit(2.5, "mm"),
+    legend.margin = margin(0, 0, 0, 0), legend.box.spacing = unit(0.5, "mm")
+  ) +
+  guides(linetype = guide_legend(override.aes = list(fill = NA, colour = colour_series, alpha = 1)))
 
 # --- e1: omnibus test, compositions of control and treatment ----------------
 
@@ -385,10 +406,14 @@ panel_e2 <- ggplot(e2_data, aes(estimate, type, colour = type)) +
   geom_vline(xintercept = 0, linetype = "dashed", colour = colour_ink, linewidth = 0.35) +
   geom_errorbar(aes(xmin = estimate - half, xmax = estimate + half), width = 0, linewidth = 0.6, orientation = "y") +
   geom_point(size = 1.6) +
-  scale_colour_manual(values = ct_colours) +
+  scale_colour_manual(values = ct_colours, guide = "none") +
+  scale_y_discrete(labels = function(k) sprintf("{%s **%s**}", ct_colours[k], k)) +
   labs(x = "log-ratio, treatment / control", y = NULL) +
   theme_slide() +
-  theme(axis.text.x = element_blank(), panel.grid.major.y = element_blank())
+  theme(
+    axis.text.x = element_blank(), panel.grid.major.y = element_blank(),
+    axis.text.y = marquee::element_marquee(size = pt, family = font_family, hjust = 1)
+  )
 
 # --- e4: presence of a type, two strata of the tetrahedron ------------------
 # Face: CT4 absent (q = 1); edge: CT3 and CT4 absent (q = 2). The null law of
@@ -406,6 +431,7 @@ mixture_label <- function(q) {
   paste(sprintf("%s*chi[%d]^2", MASS::fractions(w), 0:q), collapse = " + ")
 }
 stopifnot(mixture_label(1L) == "1/2*chi[0]^2 + 1/2*chi[1]^2")
+message("caption, null laws: ", mixture_label(1L), " | ", mixture_label(2L))
 e4_vertices <- data.frame(
   x = tetrahedron[, 1], y = tetrahedron[, 2], type = rownames(tetrahedron),
   lx = tetrahedron[, 1] * 1.16 + c(0, 0, 0.3, 0), ly = tetrahedron[, 2] * 1.16 + c(-0.1, -0.1, 0.1, 0.1)
@@ -417,8 +443,8 @@ e4_edges <- data.frame(
   hidden = apply(e4_pairs, 2, function(k) 3L %in% k)
 )
 e4_strata <- list(
-  list(label = "face: one type absent", p = c(0.5, 0.3, 0.2, 0), q = 1L, hl = 1:3),
-  list(label = "edge: two types absent", p = c(0.6, 0.4, 0, 0), q = 2L, hl = 1:2)
+  list(label = "1 type tested absent\n(CT4)", p = c(0.5, 0.3, 0.2, 0), q = 1L, hl = 1:3),
+  list(label = "2 types tested absent\n(CT3, CT4)", p = c(0.6, 0.4, 0, 0), q = 2L, hl = 1:2)
 )
 e4_levels <- vapply(e4_strata, `[[`, "", "label")
 e4_frame <- function(f) do.call(rbind, lapply(e4_strata, function(s) {
@@ -441,12 +467,10 @@ panel_e4 <- ggplot() +
   geom_text(data = e4_frame(function(s) e4_vertices), aes(lx, ly, label = type, colour = type), size = mm_text * 6 / 7, family = font_family, fontface = "bold") +
   scale_colour_manual(values = ct_colours, guide = "none") +
   geom_point(data = e4_frame(function(s) embed(s$p)), aes(x, y), colour = e4_hl, size = 1.8) +
-  geom_text(data = e4_frame(function(s) data.frame(x = 0, y = -0.98, text = sprintf("q == %d", s$q))), aes(x, y, label = text), parse = TRUE, size = mm_text * 6 / 7, colour = e4_ctx, family = font_family) +
-  geom_text(data = e4_frame(function(s) data.frame(x = 0, y = -1.28, text = mixture_label(s$q))), aes(x, y, label = text), parse = TRUE, size = mm_text * 6 / 7, colour = e4_hl, family = font_family) +
   facet_wrap(~panel, nrow = 1L) +
   coord_equal(clip = "off") +
   theme_void(base_size = 6, base_family = font_family) +
-  theme(strip.text = element_text(face = "bold", size = 6.5, colour = colour_ink, margin = margin(b = 1)), plot.margin = margin(1, 3, 1, 3), panel.spacing = unit(7, "mm"))
+  theme(strip.clip = "off", strip.text = element_text(face = "bold", size = 6.5, lineheight = 0.95, colour = colour_ink, margin = margin(b = 1)), plot.margin = margin(1, 3, 1, 3), panel.spacing = unit(7, "mm"))
 
 # --- Write the glyphs at their slot sizes (mm) ------------------------------
 
@@ -456,10 +480,10 @@ save_panel(panel_c2, "c2_rmse", 50, 24)
 save_panel(panel_c3, "c3_effrank", 50, 24)
 save_panel(c_tiles(0), "c4_cov0", 18, 18)
 save_panel(c_tiles(1), "c5_cov1", 18, 18)
-save_panel(c_tiles(0.5), "c6_cov_hat", 21, 21)
-save_panel(panel_c7, "c7_profile", 54, 24)
+save_panel(c_tiles(0.5), "c6_cov_hat", 25, 25)
+save_panel(panel_c7, "c7_profile", 56, 32)
 save_panel(panel_e1, "e1_composition", 40, 42)
 save_panel(panel_e2, "e2_contrast", 40, 42)
-save_panel(panel_e4, "e4_simplex", 62, 40)
+save_panel(panel_e4, "e4_simplex", 62, 36)
 
 sessioninfo::session_info(pkgs = "attached")
