@@ -1,0 +1,53 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='147.40pt' height='11.34pt' viewBox='0 0 147.40 11.34'>
+<g class='svglite'>
+<defs>
+  <style type='text/css'><![CDATA[
+    .svglite line, .svglite polyline, .svglite polygon, .svglite path, .svglite rect, .svglite circle {
+      fill: none;
+      stroke: #000000;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-miterlimit: 10.00;
+    }
+    .svglite text {
+      white-space: pre;
+    }
+    .svglite g.glyphgroup path {
+      fill: inherit;
+      stroke: none;
+    }
+  ]]></style>
+</defs>
+<rect width='100%' height='100%' style='stroke: none; fill: none;'/>
+<defs>
+  <clipPath id='cpMC4wMHwxNDcuNDB8MC4wMHwxMS4zNA=='>
+    <rect x='0.00' y='0.00' width='147.40' height='11.34' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMC4wMHwxNDcuNDB8MC4wMHwxMS4zNA==)'>
+<rect x='0.00' y='0.0000000000000018' width='147.40' height='11.34' style='stroke-width: 0.00; stroke: none;' />
+<line x1='1.18' y1='5.67' x2='12.97' y2='5.67' style='stroke-width: 0.85; stroke: #1C2B24; stroke-linecap: butt;' />
+<line x1='50.31' y1='5.67' x2='62.11' y2='5.67' style='stroke-width: 0.85; stroke: #1C2B24; stroke-dasharray: 4.55,2.28; stroke-linecap: butt;' />
+<line x1='103.38' y1='5.67' x2='115.17' y2='5.67' style='stroke-width: 0.85; stroke: #1C2B24; stroke-dasharray: 1.14,1.14; stroke-linecap: butt;' />
+<circle cx='7.08' cy='5.67' r='1.28' style='stroke-width: 0.00; stroke: none; fill: #595959;' />
+<polygon points='56.21,3.68 57.93,6.66 54.48,6.66 ' style='stroke-width: 0.00; stroke: none; fill: #595959;' />
+<polygon points='107.99,6.95 110.55,6.95 110.55,4.39 107.99,4.39 ' style='stroke-width: 0.00; stroke: none; fill: #595959;' />
+<text x='15.33' y='7.83' style='font-size: 6.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='3.69px' lengthAdjust='spacingAndGlyphs'>p</text>
+<text x='19.02' y='9.76' style='font-size: 4.20px;fill: #1C2B24; font-family: "Noto Sans";' textLength='2.39px' lengthAdjust='spacingAndGlyphs'>1</text>
+<text x='19.02' y='4.77' style='font-size: 4.20px;fill: #1C2B24; font-family: "Noto Sans";' textLength='2.31px' lengthAdjust='spacingAndGlyphs'>*</text>
+<text x='22.93' y='7.83' style='font-size: 6.00px;fill: #1C2B24; font-family: "DejaVu Sans";' textLength='5.03px' lengthAdjust='spacingAndGlyphs'>=</text>
+<text x='29.47' y='7.83' style='font-size: 6.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='8.48px' lengthAdjust='spacingAndGlyphs'>0.5</text>
+<text x='64.46' y='7.83' style='font-size: 6.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='3.69px' lengthAdjust='spacingAndGlyphs'>p</text>
+<text x='68.16' y='9.76' style='font-size: 4.20px;fill: #1C2B24; font-family: "Noto Sans";' textLength='2.39px' lengthAdjust='spacingAndGlyphs'>1</text>
+<text x='68.16' y='4.77' style='font-size: 4.20px;fill: #1C2B24; font-family: "Noto Sans";' textLength='2.31px' lengthAdjust='spacingAndGlyphs'>*</text>
+<text x='72.07' y='7.83' style='font-size: 6.00px;fill: #1C2B24; font-family: "DejaVu Sans";' textLength='5.03px' lengthAdjust='spacingAndGlyphs'>=</text>
+<text x='78.60' y='7.83' style='font-size: 6.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='11.92px' lengthAdjust='spacingAndGlyphs'>0.85</text>
+<text x='117.53' y='7.83' style='font-size: 6.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='3.69px' lengthAdjust='spacingAndGlyphs'>p</text>
+<text x='121.22' y='9.76' style='font-size: 4.20px;fill: #1C2B24; font-family: "Noto Sans";' textLength='2.39px' lengthAdjust='spacingAndGlyphs'>1</text>
+<text x='121.22' y='4.77' style='font-size: 4.20px;fill: #1C2B24; font-family: "Noto Sans";' textLength='2.31px' lengthAdjust='spacingAndGlyphs'>*</text>
+<text x='125.13' y='7.83' style='font-size: 6.00px;fill: #1C2B24; font-family: "DejaVu Sans";' textLength='5.03px' lengthAdjust='spacingAndGlyphs'>=</text>
+<text x='131.67' y='7.83' style='font-size: 6.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='11.92px' lengthAdjust='spacingAndGlyphs'>0.99</text>
+</g>
+</g>
+</svg>

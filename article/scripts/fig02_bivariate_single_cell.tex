@@ -1,18 +1,20 @@
 % Figure 2 of article/main_layout.tex: the bivariate toy on the single-cell
 % law (vignettes/R3-bivariate-single-cell.qmd), on one portrait A4 page.
 %
-%   a    simulation pipeline: cells summed into a bulk, design, methods
-%        (theory: vignettes/02-1-single-cell-generative-optimisation.qmd,
-%        population contrast: vignettes/R1-bivariate-toy.qmd)
+%   a    simulation pipeline: cells summed into a bulk, design, methods,
+%        performance and inference metrics
+%        (theory: vignettes/02-1-single-cell-generative-optimisation.qmd)
 %   b    small centroid gap, balanced composition: L-BFGS-B RMSE on the
 %        (rho_1, rho_2) grid; four tiles zoomed into circular insets of the
-%        per-cell density; next to each, the interval forest and the Monte
-%        Carlo law of p_1 hat; one colour per zoomed configuration links the
+%        per-cell density; next to each, the Monte Carlo law of p_1 hat
+%        (lsei, NR, L-BFGS-B) above the three L-BFGS-B intervals; one colour per zoomed configuration links the
 %        tile, the inset and the panel (after ggforce::facet_zoom and
 %        article/figs/fig02_toy_model/inspiration/zooming_effect*.jpeg)
 %   c    the same at the moderately unbalanced composition
-%   d    log2(RMSE L-BFGS-B / RMSE lsei) on the (rho_1, rho_2) grid
-%   e    that ratio against the covariance contrast and the MixSim overlap
+%   d    small gap, L-BFGS-B, one point per (rho_1, rho_2) pair coloured by
+%        the covariance share of the Fisher information: RMSE against the
+%        contrast (i) and the overlap (ii), LR-inversion width against the
+%        information (iii), RMSE against the Cramer-Rao SD (iv)
 %
 % Glyphs: article/scripts/fig02_bivariate_single_cell.R. Build, from the
 % DeCovarT repository root:
@@ -70,8 +72,8 @@
 
 % Lens on a zoomed tile at (#1,#2), radius #3, ring in colour #4.
 \newcommand{\lensring}[4]{%
-  \fill[white, opacity=0.3] (#1,#2) circle (#3);
-  \draw[#4, line width=1pt] (#1,#2) circle (#3);
+  \fill[white, opacity=0.15] (#1,#2) circle (#3);
+  \draw[#4, line width=1.3pt] (#1,#2) circle (#3);
   \draw[white, line width=0.5pt, opacity=0.9] ([shift={(120:#3-0.6)}]#1,#2) arc (120:165:#3-0.6);}
 % Zoom link from the circle (#1,#2) radius #3 to the circle (#4,#5) radius #6:
 % the two outer tangents in colour #7 and a light fill between them.
@@ -83,8 +85,8 @@
   \coordinate (za2) at ($(#4,#5)+(\zth+\zbe:#6)$);
   \coordinate (zb1) at ($(#1,#2)+(\zth-\zbe:#3)$);
   \coordinate (zb2) at ($(#4,#5)+(\zth-\zbe:#6)$);
-  \fill[#7, opacity=0.10] (za1) -- (za2) -- (zb2) -- (zb1) -- cycle;
-  \draw[#7, line width=0.5pt] (za1) -- (za2) (zb1) -- (zb2);}
+  \fill[#7, opacity=0.25] (za1) -- (za2) -- (zb2) -- (zb1) -- cycle;
+  \draw[#7, line width=0.8pt] (za1) -- (za2) (zb1) -- (zb2);}
 % Circular inset of glyph #1 centred at (#2,#3), radius #4, ring colour #5.
 \newcommand{\circleinset}[5]{%
   \begin{scope}
@@ -144,22 +146,25 @@
 \node[font=\bfseries\sevenpt, anchor=north west, inner sep=0pt] at (8,295)
   {Two genes, two cell types: a bulk is the sum of its cells};
 \node[keybox, text width=50mm] (T) at (30,279)
-  {$m_j=np_j$ cells, each $\sim\mathcal N(\bmu_{\cdot j},\boldsymbol\Sigma_{W,j})$, summed into the bulk $\boldsymbol y$\\[2pt]
-   per cell, $\boldsymbol z=\boldsymbol y/n\sim\mathcal N\bigl(\bmu\boldsymbol p,\;p_1\boldsymbol R_1+p_2\boldsymbol R_2\bigr)$\\[1pt]
-   {\sixpt population law: $p_1^2\boldsymbol R_1+p_2^2\boldsymbol R_2$}};
+  {$n=1000$ cells per bulk, $m_j=np_j$ of type $j$, each $\sim\mathcal N(\bmu_{\cdot j},\boldsymbol\Sigma_{W,j})$, summed into the bulk $\boldsymbol y$\\[2pt]
+   per cell, $\boldsymbol z=\boldsymbol y/n\sim\mathcal N\bigl(\bmu\boldsymbol p,\;p_1\boldsymbol R_1+p_2\boldsymbol R_2\bigr)$};
 \node[box, text width=33mm] (D) at (85,279)
   {2 centroid gaps\\ $\times$ 3 compositions\\ $\times$ $9\times9$ pairs $(\rho_1,\rho_2)$\\ $=486$ scenarios};
 \node[dimbox, text width=33mm, minimum height=9mm, font=\sixpt] (F) at (85,260)
-  {fixed: $n=1000$, $\boldsymbol\Sigma_{W,j}=n\boldsymbol R_j$, scales $c=\phi=n$ known};
-\node[box, text width=24mm] (S) at (127,279) {$N=2000$ bulks\\ per scenario};
-\node[box, text width=30mm] (M) at (164,279)
-  {mean only: \texttt{lsei}, NNLS\\[2pt] likelihood: Newton--Raphson (NR), L-BFGS-B, Marquardt--Levenberg (ML)};
-\node[box, text width=15mm, font=\sixpt] (R) at (198,279) {RMSE,\\ interval coverage,\\ law of $\hat p_1$};
+  {fixed: $n=1000$ cells per bulk, $\boldsymbol\Sigma_{W,j}=n\boldsymbol R_j$};
+\node[box, text width=18mm] (S) at (123,279) {$N=2000$ bulks\\ per scenario};
+\node[box, text width=24mm] (M) at (154,279)
+  {mean only: \texttt{lsei}\\[2pt] likelihood: Newton--Raphson (NR), L-BFGS-B};
+\node[box, text width=23mm, font=\sixpt, minimum height=11mm] (P) at (193,287)
+  {\textbf{performance}\\ RMSE, bias,\\ Monte Carlo law of $\hat p_1$};
+\node[box, text width=23mm, font=\sixpt, minimum height=14mm] (I) at (193,270)
+  {\textbf{inference}\\ interval coverage, width:\\ LR inversion, bootstrap, Wald\\ Gaussian limit, Fisher information $I$};
 \draw[edge] (T) -- (D);
 \draw[edge, dashed, draw=obsdraw] (F) -- (D);
 \draw[edge] (D) -- (S);
 \draw[edge] (S) -- (M);
-\draw[edge] (M) -- (R);
+\draw[edge] (M.east) -- (P.west);
+\draw[edge] (M.east) -- (I.west);
 
 % ===================== b, c. two compositions ==============================
 \begin{scope}[shift={(0,150)}]
@@ -169,15 +174,13 @@
   \scenariorow{c}{c}{Moderately unbalanced $\boldsymbol p^\star=(0.85,0.15)$: $\rho_1$ of the dominant type sets the RMSE}
 \end{scope}
 
-% ===================== d, e. L-BFGS-B against lsei ===========================
+% ===================== d. geometry, information and error ===================
 \node[letter] at (3,46.5) {d};
 \node[font=\bfseries\sevenpt, anchor=north west, inner sep=0pt] at (8,46.5)
-  {$\log_2$(RMSE L-BFGS-B / RMSE \texttt{lsei}) on the same bulks, small centroid gap};
-\node[anchor=south west, inner sep=0pt] at (2,0.5) {\includegraphics{panel_d1_ratio.pdf}};
-\node[letter] at (104,46.5) {e};
-\node[font=\bfseries\sevenpt, anchor=north west, inner sep=0pt] at (109,46.5)
-  {The same ratio against the covariance contrast and the overlap};
-\node[anchor=south west, inner sep=0pt] at (103,0.5) {\includegraphics{panel_e1_contrast.pdf}};
-\node[anchor=south west, inner sep=0pt] at (156.5,0.5) {\includegraphics{panel_e2_overlap.pdf}};
+  {Geometry, information and error of L-BFGS-B, small centroid gap};
+\node[anchor=north west, inner sep=0pt] at (8,42) {\includegraphics{panel_d_key.pdf}};
+\node[anchor=south west, inner sep=0pt] at (122,35) {\includegraphics{panel_d_bar.pdf}};
+\foreach \k/\x in {i/2, ii/54, iii/106, iv/158}
+  \node[anchor=south west, inner sep=0pt] at (\x,0.5) {\includegraphics{panel_d_\k.pdf}};
 \end{tikzpicture}
 \end{document}

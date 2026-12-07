@@ -1,6 +1,6 @@
 {
   "meta": {
-    "date": "2026-12-04",
+    "date": "2026-12-07",
     "sympy": "1.14.0",
     "numpy": "2.5.4",
     "python": "3.14.3"
@@ -373,8 +373,8 @@
       "claim": "With the mean estimated, $\\operatorname{rank}\\bm V=\\operatorname{rank}\\bm X_c\\le\\min(C-1,G)$, with equality for data in general position; $\\bm V\\succ0$ needs $C\\ge G+1$",
       "kind": "exact",
       "status": "pass",
-      "detail": "$G=3$, symbolic data: $\\det\\bm V\\equiv0$ at $C=3$; at $C=4$, $\\det\\bm V$ is a non-zero polynomial (value $\\frac{1428025}{144}$ at a rational point); exact ranks at rational points for $C=2,\\dots,6$: 1, 2, 3, 3, 3",
-      "detail_full": "det V (G=3, C=3, symbolic) == 0: True; det V (G=3, C=4) at a rational point = 1428025/144; rank(I - 11'/5) = 4: True; ranks of V (= ranks of X_c) for C=2..6: {2: 1, 3: 2, 4: 3, 5: 3, 6: 3}",
+      "detail": "$G=3$, symbolic data: $\\det\\bm V\\equiv0$ at $C=3$; at $C=4$, $\\det\\bm V$ is a non-zero polynomial (value $\\frac{1034973241}{331776}$ at a rational point); exact ranks at rational points for $C=2,\\dots,6$: 1, 2, 3, 3, 3",
+      "detail_full": "det V (G=3, C=3, symbolic) == 0: True; det V (G=3, C=4) at a rational point = 1034973241/331776; rank(I - 11'/5) = 4: True; ranks of V (= ranks of X_c) for C=2..6: {2: 1, 3: 2, 4: 3, 5: 3, 6: 3}",
       "tex_line": "298, 319, 642",
       "script": "verification/sympy/check_V10_empirical_covariance_rank.py",
       "qmd_lines": [
@@ -1634,7 +1634,7 @@
       "script": "verification/sympy/check_V46_tail_scale.py",
       "qmd_lines": [
         "03-1:1971",
-        "retour_figure_2_and_3:283"
+        "retour_figure_2_and_3:313"
       ]
     },
     {
@@ -1714,7 +1714,7 @@
       "qmd_lines": [
         "answer_elias:853",
         "answer_elias:952",
-        "retour_figure_2_and_3:623"
+        "retour_figure_2_and_3:782"
       ]
     },
     {
@@ -1729,7 +1729,7 @@
       "qmd_lines": [
         "answer_elias:853",
         "answer_elias:952",
-        "retour_figure_2_and_3:749"
+        "retour_figure_2_and_3:919"
       ]
     },
     {
@@ -1848,7 +1848,7 @@
       "qmd_lines": [
         "answer_elias:770",
         "answer_elias:1396",
-        "retour_figure_2_and_3:713"
+        "retour_figure_2_and_3:873"
       ]
     },
     {
@@ -2008,7 +2008,7 @@
       "qmd_lines": [
         "02-2:941",
         "R3-bivariate:160",
-        "retour_figure_2_and_3:634"
+        "retour_figure_2_and_3:793"
       ]
     },
     {
@@ -2241,7 +2241,7 @@
       "qmd_lines": [
         "02-2:941",
         "R3-bivariate:160",
-        "retour_figure_2_and_3:634"
+        "retour_figure_2_and_3:793"
       ]
     },
     {
@@ -2255,7 +2255,7 @@
       "script": "verification/sympy/check_V51_group_inference.py",
       "qmd_lines": [
         "02-2:937",
-        "retour_figure_2_and_3:623"
+        "retour_figure_2_and_3:782"
       ]
     },
     {
@@ -2480,7 +2480,7 @@
       "qmd_lines": [
         "02-3:501",
         "R2-matched:188",
-        "retour_figure_2_and_3:749"
+        "retour_figure_2_and_3:919"
       ]
     },
     {
@@ -2495,7 +2495,7 @@
       "qmd_lines": [
         "04-3:436",
         "answer_elias:1578",
-        "retour_figure_2_and_3:588"
+        "retour_figure_2_and_3:733"
       ]
     },
     {
@@ -2511,7 +2511,7 @@
         "04-3:448",
         "R2-matched:161",
         "answer_elias:1578",
-        "retour_figure_2_and_3:588"
+        "retour_figure_2_and_3:733"
       ]
     },
     {
@@ -2528,7 +2528,7 @@
         "04-3:458",
         "R2-matched:165",
         "answer_elias:1578",
-        "retour_figure_2_and_3:588"
+        "retour_figure_2_and_3:733"
       ]
     },
     {
@@ -2560,7 +2560,7 @@
         "02-3:501",
         "R2-matched:188",
         "answer_elias:1578",
-        "retour_figure_2_and_3:749"
+        "retour_figure_2_and_3:919"
       ]
     },
     {
@@ -2731,7 +2731,7 @@
         "01-1:1974",
         "02-3:672",
         "02-3:697",
-        "retour_figure_2_and_3:713"
+        "retour_figure_2_and_3:873"
       ]
     },
     {
@@ -2863,7 +2863,7 @@
       "detail_full": "both compositions reduce to the identity",
       "script": "verification/sympy/check_V57_complement_fig23.py",
       "qmd_lines": [
-        "retour_figure_2_and_3:283"
+        "retour_figure_2_and_3:313"
       ]
     },
     {
@@ -2876,7 +2876,7 @@
       "detail_full": "both partial derivatives vanish at $(\\hat c,\\hat\\phi)$; constant $-\\tfrac G2+\\tfrac G2\\log G$ ($G=2$, symbolic $\\bm y,\\bm m,\\bm W$)",
       "script": "verification/sympy/check_V57_complement_fig23.py",
       "qmd_lines": [
-        "retour_figure_2_and_3:305"
+        "retour_figure_2_and_3:335"
       ]
     },
     {
@@ -2889,7 +2889,7 @@
       "detail_full": "exact derivative of the profile against the formula at 3 rational $(\\bm p,\\bm y,\\tilde{\\bm\\mu},\\bm\\Sigma_{W,j})$, $G=3$, $J=2$",
       "script": "verification/sympy/check_V57_complement_fig23.py",
       "qmd_lines": [
-        "retour_figure_2_and_3:329"
+        "retour_figure_2_and_3:422"
       ]
     },
     {
@@ -2902,7 +2902,7 @@
       "detail_full": "chain rule with $\\partial p_j/\\partial w_k=(\\delta_{jk}-p_j)/\\mathbf 1^\\top\\bm w$, $J=3$",
       "script": "verification/sympy/check_V57_complement_fig23.py",
       "qmd_lines": [
-        "retour_figure_2_and_3:343"
+        "retour_figure_2_and_3:443"
       ]
     },
     {
@@ -2915,7 +2915,7 @@
       "detail_full": "information from the rho-derivatives against the congruence, max abs error 8.77e-193 (40 digits, G = 2, J = 3, n = 50)",
       "script": "verification/sympy/check_V57_complement_fig23.py",
       "qmd_lines": [
-        "retour_figure_2_and_3:634"
+        "retour_figure_2_and_3:793"
       ]
     },
     {
@@ -2928,7 +2928,7 @@
       "detail_full": "trace ratio $\\frac{4}{9}$, after the Jacobian $\\frac{7}{15}$, after a rotation $\\frac{4}{9}$; directional $\\frac{13}{17}$ in both",
       "script": "verification/sympy/check_V57_complement_fig23.py",
       "qmd_lines": [
-        "retour_figure_2_and_3:661"
+        "retour_figure_2_and_3:821"
       ]
     },
     {
@@ -2951,7 +2951,7 @@
       "detail_full": "full $4\\times4$ information of $(p_1,p_2,c,\\phi)$ at 3 rational points, $G=3$, $J=2$; $I_{\\phi\\phi}=G/2\\phi^2$",
       "script": "verification/sympy/check_V57_complement_fig23.py",
       "qmd_lines": [
-        "retour_figure_2_and_3:713"
+        "retour_figure_2_and_3:873"
       ]
     },
     {
@@ -2964,7 +2964,7 @@
       "detail_full": "$\\bm S_W(\\bm p_0)=\\kappa\\mathbf I$ and traceless modes ($G=4$, symbolic $\\kappa,t$)",
       "script": "verification/sympy/check_V57_complement_fig23.py",
       "qmd_lines": [
-        "retour_figure_2_and_3:726"
+        "retour_figure_2_and_3:886"
       ]
     },
     {
@@ -2977,7 +2977,7 @@
       "detail_full": "independent unit-variance $t_c,\\bm z_c$; $G=3$, $d_{\\mathrm{lat}}=2$",
       "script": "verification/sympy/check_V57_complement_fig23.py",
       "qmd_lines": [
-        "retour_figure_2_and_3:598"
+        "retour_figure_2_and_3:758"
       ]
     },
     {
@@ -2990,7 +2990,7 @@
       "detail_full": "symbolic $2\\times2$ covariances and means, $\\bm p=(1/3,2/3)$",
       "script": "verification/sympy/check_V57_complement_fig23.py",
       "qmd_lines": [
-        "retour_figure_2_and_3:851"
+        "retour_figure_2_and_3:1020"
       ]
     },
     {
@@ -3003,7 +3003,7 @@
       "detail_full": "$4f/(1+3f)$: [0.0930, 0.174, 0.308]; $f/(f+(1-f)n/n_0)$: [0.526, 0.100, 0.0110]",
       "script": "verification/sympy/check_V57_complement_fig23.py",
       "qmd_lines": [
-        "retour_figure_2_and_3:749"
+        "retour_figure_2_and_3:919"
       ]
     },
     {
@@ -3016,7 +3016,46 @@
       "detail_full": "$(\\mathrm{diag}\\,\\bm p_0-\\bm p_0\\bm p_0^\\top)\\mathbf V=\\mathbf V/3$ since $\\mathbf 1^\\top\\mathbf V=\\mathbf 0$; trace ratios equal for a rational pair, $J=3$",
       "script": "verification/sympy/check_V57_complement_fig23.py",
       "qmd_lines": [
-        "retour_figure_2_and_3:678"
+        "retour_figure_2_and_3:838"
+      ]
+    },
+    {
+      "id": "V58a",
+      "claim": "Mean part: $\\boldsymbol d^\\top\\boldsymbol V^{-1}\\boldsymbol d=2\\delta^2/(1-\\bar\\varrho)$, $\\bar\\varrho=p_1\\varrho_1+p_2\\varrho_2$",
+      "kind": "exact",
+      "status": "pass",
+      "detail": "symbolic $p_1,\\varrho_1,\\varrho_2,\\delta$; $\\boldsymbol d=(-\\delta,\\delta)$, unit variances",
+      "tex_line": "qmd",
+      "detail_full": "symbolic $p_1,\\varrho_1,\\varrho_2,\\delta$; $\\boldsymbol d=(-\\delta,\\delta)$, unit variances",
+      "script": "verification/sympy/check_V58_bivariate_fisher.py",
+      "qmd_lines": [
+        "R3-bivariate:185"
+      ]
+    },
+    {
+      "id": "V58b",
+      "claim": "Covariance part: $\\tfrac12\\operatorname{tr}[(\\boldsymbol V^{-1}(\\boldsymbol R_1-\\boldsymbol R_2))^2]=\\tfrac12(\\varrho_1-\\varrho_2)^2[(1+\\bar\\varrho)^{-2}+(1-\\bar\\varrho)^{-2}]$",
+      "kind": "exact",
+      "status": "pass",
+      "detail": "symbolic $p_1,\\varrho_1,\\varrho_2$",
+      "tex_line": "qmd",
+      "detail_full": "symbolic $p_1,\\varrho_1,\\varrho_2$",
+      "script": "verification/sympy/check_V58_bivariate_fisher.py",
+      "qmd_lines": [
+        "R3-bivariate:185"
+      ]
+    },
+    {
+      "id": "V58c",
+      "claim": "At $(\\varrho_1,\\varrho_2)=(-0.8,0.8)$, $\\delta=2$: $f_{\\mathrm{cov}}=0.24$ (balanced) and $0.58$ ($p_1=0.85$), as in the table",
+      "kind": "numeric",
+      "status": "pass",
+      "detail": "$p_1=1/2$: $I_{\\mathrm{mean}}=8$, $I_{\\mathrm{cov}}=\\frac{64}{25}$, $f=0.2424$; $p_1=17/20$: $I_{\\mathrm{mean}}=\\frac{200}{39}$, $I_{\\mathrm{cov}}=\\frac{1313600}{184041}$, $f=0.5819$",
+      "tex_line": "qmd",
+      "detail_full": "$p_1=1/2$: $I_{\\mathrm{mean}}=8$, $I_{\\mathrm{cov}}=\\frac{64}{25}$, $f=0.2424$; $p_1=17/20$: $I_{\\mathrm{mean}}=\\frac{200}{39}$, $I_{\\mathrm{cov}}=\\frac{1313600}{184041}$, $f=0.5819$",
+      "script": "verification/sympy/check_V58_bivariate_fisher.py",
+      "qmd_lines": [
+        "R3-bivariate:206"
       ]
     }
   ]
