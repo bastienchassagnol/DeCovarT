@@ -4,21 +4,22 @@
 # glyphs only; the layout, the pipeline and the coloured zoom links are drawn
 # by article/scripts/fig02_bivariate_single_cell.tex.
 #
-#   b_*, c_*   small centroid gap, balanced (b) and moderately unbalanced (c):
+#   b_*, c_*   small centroid separation, balanced (b) and moderately
+#              unbalanced (c):
 #     heat     L-BFGS-B RMSE of p_1 on the (rho_1, rho_2) grid, panel only
-#              (axes drawn in TikZ), colour limits of that panel
+#              (axes drawn in TikZ), colour limits shared by b and c
 #     heatbar  its colour bar
 #     dens_*   per-cell density sum_j p_j N(mu_j, R_j) at four tiles, with
 #              the 95 % ellipses of the two types (clipped to a circle in TikZ)
 #     pan_*    50 quantile dots of p_1 hat for lsei, NR and L-BFGS-B (top)
 #              and the three L-BFGS-B intervals (bottom: LR inversion,
-#              bootstrap, Wald; bias at the right), one scenario
-#   d_i..d_iv  small gap, L-BFGS-B, one point per (rho_1, rho_2) pair,
-#              coloured by the covariance share f_cov of the Fisher
-#              information: RMSE against |rho_1 - rho_2| (i) and the MixSim
-#              overlap (ii), LR-inversion width against the information
-#              (iii), RMSE against the Cramer-Rao SD (iv)
-#   d_bar, d_key  the shared f_cov colour bar and the composition key
+#              bootstrap, Wald, by increasing width), one scenario
+#   d_i..d_iv  small separation, L-BFGS-B, p_1* = 0.5 and 0.85, one point
+#              per (rho_1, rho_2) pair: RMSE against rho_1 (i) and the
+#              MixSim overlap (ii), LR-inversion width against the
+#              information with the iso-rho_1 paths (iii), RMSE against the
+#              Cramer-Rao SD (iv)
+#   d_key      the composition key
 #
 # Data: output/fig05/fig05_benchmark.rds written by
 # scripts/fig05_bivariate_single_cell.R (N = 2000 bulks per scenario).
@@ -131,10 +132,9 @@ forest_rows <- tibble::tribble(
   "Newton-Raphson", "bootstrap", "bootstrap",
   "L-BFGS-B", "wald", "Wald"
 )
-forest_rows$colour <- unname(.ci_palette[ifelse(
-  forest_rows$ci_method == "profile", "LR inversion, known scales", .ci_labels[forest_rows$ci_method]
-)])
-forest_rows$label <- sprintf("{%s %s}", forest_rows$colour, forest_rows$ci_name)
+# yellow to red by increasing mean width (the row order)
+forest_rows$colour <- colorspace::sequential_hcl(7L, palette = "YlOrRd", rev = TRUE)[c(3L, 5L, 6L)]
+forest_rows$label <- forest_rows$ci_name # ink text: gold is unreadable as text on white
 stopifnot(!anyNA(forest_rows$colour), !anyDuplicated(forest_rows$label))
 # marquee label of a solver short name, in its method colour
 method_label <- function(short) {
@@ -143,23 +143,17 @@ method_label <- function(short) {
 # One border colour per zoomed covariance configuration, shared with the TikZ
 # zoom links (colorspace "Dark 3"; keep in step with zoomnw..zoomse in the .tex).
 zoom_colours <- c(nw = "#E16A86", ne = "#909800", sw = "#00AD9A", se = "#9183E6")
-x_range <- c(-0.25, 1.25) # the simplex [0, 1] is the white band; arrows: bound cut
-
-simplex_band <- function() {
-  list(
-    ggplot2::annotate("rect", xmin = -Inf, xmax = 0, ymin = -Inf, ymax = Inf, fill = "grey93"),
-    ggplot2::annotate("rect", xmin = 1, xmax = Inf, ymin = -Inf, ymax = Inf, fill = "grey93")
-  )
-}
+x_range <- c(-0.25, 1.25) # arrows: interval cut at the panel edge
 
 # --- b, c: heatmap, colour bar, densities, forest + dots ------------------------
 
 densities <- .data_gene_densities(benchmark, layout, figure = "fig05")
 
+# one RMSE colour scale for both heatmaps (b and c)
+limits <- range(rmse$rmse[rmse$algorithm == "L-BFGS-B" & rmse$proportions %in% rows])
 for (row in names(rows)) {
   page <- paste("small centroid gap", rows[[row]], sep = " / ")
   heat <- rmse[rmse$algorithm == "L-BFGS-B" & rmse$proportions == rows[[row]], ]
-  limits <- range(heat$rmse)
   fill_scale <- colorspace::scale_fill_continuous_sequential(
     palette = "Plasma", rev = FALSE, limits = limits
   )
@@ -241,23 +235,21 @@ for (row in names(rows)) {
   for (k in seq_len(nrow(ids))) {
     id <- ids$ID[[k]]
     p1_star <- ids$p1_star[[k]]
-    true_line <- geom_vline(xintercept = p1_star, linetype = "22", linewidth = 0.35, colour = colour_mark)
+    true_line <- geom_vline(xintercept = p1_star, linetype = "22", linewidth = 0.35, colour = colour_ink)
     est <- opt[opt$ID == id & opt$algorithm %in% shown_methods, ]
     est$method <- factor(method_short[est$algorithm], rev(method_short))
-    dots <- ggplot(est, aes(celltype_1, method, fill = algorithm, colour = algorithm)) +
-      simplex_band() +
+    dots <- ggplot(est, aes(celltype_1, method, fill = algorithm)) +
       true_line +
       ggdist::stat_dots(
-        quantiles = 50L, side = "top", scale = 0.95, linewidth = 0,
-        binwidth = unit(1.1, "mm"), overflow = "compress"
+        quantiles = 50L, side = "top", scale = 0.95, linewidth = 0.15, colour = "white",
+        binwidth = unit(0.85, "mm"), overflow = "compress"
       ) +
       # the value to reach, named above the dots in the colour of its line
       annotate(
         "text", x = p1_star, y = Inf, label = "p[1]^'*'", parse = TRUE,
-        vjust = -0.15, size = 6.5 / .pt, family = font_family, colour = colour_mark
+        vjust = -0.15, size = 6.5 / .pt, family = font_family, colour = colour_ink
       ) +
       scale_fill_manual(values = .base_method_palette) +
-      scale_colour_manual(values = .base_method_palette) +
       scale_x_continuous(expand = c(0, 0)) +
       scale_y_discrete(labels = method_label) +
       coord_cartesian(xlim = x_range, expand = FALSE, clip = "off") +
@@ -265,19 +257,17 @@ for (row in names(rows)) {
       theme_slide(6) +
       theme(
         axis.text.x = element_blank(),
-        panel.grid.major.y = element_blank(),
+        panel.grid.major = element_blank(),
         axis.text.y = marquee::element_marquee(
           family = font_family, size = 6, colour = colour_ink, margin = margin(0, 0.8, 0, 0, "mm")
         )
       )
     ci <- intervals[intervals$ID == id, ]
     ci$label <- factor(ci$label, rev(forest_rows$label))
-    ci$bias <- ci$mean_estimate - ci$mean_truth
     ci$lo <- pmax(ci$mean_lower, x_range[[1L]])
     ci$hi <- pmin(ci$mean_upper, x_range[[2L]])
     cut_arrow <- grid::arrow(length = unit(0.9, "mm"), type = "closed")
     forest <- ggplot(ci, aes(y = label, colour = colour)) +
-      simplex_band() +
       true_line +
       geom_segment(aes(x = lo, xend = hi, yend = label), linewidth = 0.6) +
       geom_segment(
@@ -288,17 +278,9 @@ for (row in names(rows)) {
         data = ci[ci$mean_upper > x_range[[2L]], ],
         aes(x = mean_estimate, xend = hi, yend = label), linewidth = 0.6, arrow = cut_arrow
       ) +
-      geom_point(aes(x = mean_estimate), size = 0.9) +
-      # bias of the point estimate, mean p_1 hat - p_1*, right of the panel
-      geom_text(
-        aes(x = x_range[[2L]], label = sprintf("%+.3f", bias)),
-        hjust = -0.15, size = 6 / .pt, family = font_family, colour = colour_ink
-      ) +
-      annotate(
-        "text", x = x_range[[2L]], y = Inf, label = "bias", hjust = -0.6, vjust = -0.3,
-        size = 6 / .pt, family = font_family, colour = colour_ink, fontface = "italic"
-      ) +
+      geom_point(aes(x = mean_estimate, fill = colour), shape = 21, size = 0.55, stroke = 0.2, colour = colour_ink) +
       scale_colour_identity() +
+      scale_fill_identity() +
       scale_x_continuous(breaks = c(0, 0.5, 1), labels = c("0", "0.5", "1"), expand = c(0, 0)) +
       scale_y_discrete(expand = expansion(add = c(0.6, 0.9))) +
       coord_cartesian(xlim = x_range, clip = "off") +
@@ -306,15 +288,16 @@ for (row in names(rows)) {
       theme_slide(6) +
       theme(
         panel.grid.major = element_blank(),
-        axis.text.y = marquee::element_marquee(
-          family = font_family, size = 6, colour = colour_ink, margin = margin(0, 0.8, 0, 0, "mm")
-        ),
+        axis.line.x = element_line(colour = colour_ink, linewidth = 0.25),
+        axis.ticks.x = element_line(colour = colour_ink, linewidth = 0.25),
+        axis.ticks.length.x = unit(0.6, "mm"),
+        axis.text.y = element_text(size = 6, colour = colour_ink, margin = margin(0, 0.8, 0, 0, "mm")),
         axis.title.x = element_text(size = 6, margin = margin(0, 0, 0, 0))
       )
     no_fill <- theme(plot.background = element_rect(fill = NA, colour = NA))
     panel <- patchwork::wrap_plots(dots, forest, ncol = 1L, heights = c(1.15, 1)) +
       patchwork::plot_annotation(theme = no_fill) &
-      theme(plot.margin = margin(2.8, 7, 0.3, 0.3, "mm"))
+      theme(plot.margin = margin(2.8, 1, 0.3, 0.3, "mm"))
     save_panel(panel, paste0(row, "_pan_", ids$zoom[[k]]), 62, 44)
   }
 
@@ -325,45 +308,47 @@ for (row in names(rows)) {
   ))
 }
 
-# --- d: geometry, information and error of L-BFGS-B, small gap -----------------
+# --- d: what sets the error of L-BFGS-B, small centroid separation ------------
 
-geo <- rmse[rmse$algorithm == "L-BFGS-B", ] |>
+geo_all <- rmse[rmse$algorithm == "L-BFGS-B", ] |>
   dplyr::mutate(
     composition = factor(.data$proportions, levels(layout$proportions)),
     fisher_total = .data$fisher_mean_sc + .data$fisher_cov_sc,
-    f_cov = .data$fisher_cov_sc / .data$fisher_total,
-    cr_sd = 1 / sqrt(.data$fisher_total),
-    # round: |rho_1 - rho_2| carries floating-point noise (0.4 vs 0.4000001)
-    contrast = round(.data$covariance_contrast, 1)
+    cr_sd = 1 / sqrt(.data$fisher_total)
   )
 # The config columns match the closed form of the vignette (d = (-2, 2)).
-rho_bar <- geo$p1_star * geo$correlation_celltype1 + (1 - geo$p1_star) * geo$correlation_celltype2
+rho_bar <- geo_all$p1_star * geo_all$correlation_celltype1 + (1 - geo_all$p1_star) * geo_all$correlation_celltype2
 closed_mean <- 8 / (1 - rho_bar)
-closed_cov <- 0.5 * (geo$correlation_celltype1 - geo$correlation_celltype2)^2 * ((1 + rho_bar)^-2 + (1 - rho_bar)^-2)
+closed_cov <- 0.5 * (geo_all$correlation_celltype1 - geo_all$correlation_celltype2)^2 * ((1 + rho_bar)^-2 + (1 - rho_bar)^-2)
 stopifnot(
-  nrow(geo) == 243L,
-  all(abs(closed_mean - geo$fisher_mean_sc) <= 1e-6 * geo$fisher_total),
-  all(abs(closed_cov - geo$fisher_cov_sc) <= 1e-6 * geo$fisher_total)
+  nrow(geo_all) == 243L,
+  all(abs(closed_mean - geo_all$fisher_mean_sc) <= 1e-6 * geo_all$fisher_total),
+  all(abs(closed_cov - geo_all$fisher_cov_sc) <= 1e-6 * geo_all$fisher_total)
 )
+# p_1* = 0.99 is left out: it sits 0.01 from the bound, so the Gaussian limit
+# N(p_1*, 1 / I) puts about half its mass above 1 (ledger V59d).
+geo <- droplevels(geo_all[geo_all$proportions != "highly unbalanced", ])
 lr <- benchmark$intervals[
   benchmark$intervals$algorithm == "Newton-Raphson" & benchmark$intervals$ci_method == "profile" &
     benchmark$intervals$parameter == "celltype_1",
   c("ID", "mean_width", "coverage")
 ]
 geo <- dplyr::left_join(geo, lr, by = "ID")
-stopifnot(!anyNA(geo$mean_width))
+stopifnot(nrow(geo) == 162L, !anyNA(geo$mean_width))
 
-composition_label <- c("balanced" = "p[1]^'*' == 0.5", "moderately unbalanced" = "p[1]^'*' == 0.85", "highly unbalanced" = "p[1]^'*' == 0.99")
-composition_shape <- c("balanced" = 16, "moderately unbalanced" = 17, "highly unbalanced" = 15)
-composition_line <- c("balanced" = "solid", "moderately unbalanced" = "42", "highly unbalanced" = "11")
-fcov_scale <- scale_colour_viridis_c(
-  option = "G", direction = -1, begin = 0.1, end = 0.85, transform = "sqrt",
-  limits = c(0, max(geo$f_cov)), breaks = c(0, 0.05, 0.25, 0.5, 0.75),
-  labels = scales::label_percent()
+composition_label <- c("balanced" = "p[1]^'*' == 0.5", "moderately unbalanced" = "p[1]^'*' == 0.85")
+composition_colour <- c("balanced" = "#6A3D9A", "moderately unbalanced" = "#8C510A")
+composition_shape <- c("balanced" = 16, "moderately unbalanced" = 17)
+rmse_y <- scale_y_log10(limits = range(geo$rmse) * c(0.9, 1.1), breaks = c(0.15, 0.2, 0.3)) # shared by d_i, d_ii, d_iv (#47)
+composition_scales <- list(
+  scale_colour_manual(values = composition_colour),
+  scale_shape_manual(values = composition_shape)
 )
-rmse_y <- scale_y_log10(limits = range(geo$rmse) * c(0.9, 1.1)) # shared by d_i, d_ii, d_iv (#47)
-geo_points <- function(position = "identity") {
-  geom_point(aes(colour = f_cov, shape = composition), size = 0.85, alpha = 0.9, stroke = 0, position = position)
+geo_points <- function(position = "identity", alpha = 0.75) {
+  geom_point(aes(colour = composition, shape = composition), size = 0.8, alpha = alpha, stroke = 0, position = position)
+}
+geo_smooth <- function() {
+  geom_smooth(aes(colour = composition), method = "loess", formula = y ~ x, span = 0.9, se = FALSE, linewidth = 0.55)
 }
 geo_theme <- function() {
   theme_slide(6) +
@@ -373,70 +358,49 @@ geo_theme <- function() {
       plot.margin = margin(0.5, 3, 0.5, 0.5, "mm")
     )
 }
-# label at the right end of each composition line, pushed apart on the log y axis
-end_labels <- function(lines, x, gap = 0.07) {
-  ends <- lines |>
-    dplyr::slice_max(.data[[x]], by = "composition") |>
-    dplyr::arrange(.data$rmse)
-  for (i in seq_len(nrow(ends))[-1L]) {
-    ends$rmse[[i]] <- max(ends$rmse[[i]], ends$rmse[[i - 1L]] * 10^gap)
-  }
-  ends
-}
-composition_text <- function(ends) {
-  geom_text(
-    data = ends, aes(label = composition_label[as.character(composition)]),
-    parse = TRUE, hjust = 0, nudge_x = 0.04, size = 6 / .pt, family = font_family, colour = colour_ink
-  )
-}
+y_rmse <- expression("RMSE of " * hat(p)[1])
 
-# d_i: RMSE against the covariance contrast, median per contrast and composition
-medians <- geo |>
-  dplyr::summarise(rmse = stats::median(.data$rmse), .by = c("composition", "contrast"))
-panel_d_i <- ggplot(geo, aes(contrast, rmse)) +
-  geom_line(data = medians, aes(linetype = composition), linewidth = 0.4, colour = colour_ink) +
-  geo_points(position_jitter(width = 0.04, height = 0, seed = 1L)) + # 27 pairs share each contrast (#61)
-  composition_text(end_labels(medians, "contrast", gap = 0.1)) +
-  fcov_scale +
-  scale_shape_manual(values = composition_shape) +
-  scale_linetype_manual(values = composition_line) +
-  scale_x_continuous(breaks = seq(0, 1.6, 0.4)) +
+# d_i: RMSE against rho_1, the correlation of the dominant type 1
+panel_d_i <- ggplot(geo, aes(correlation_celltype1, rmse)) +
+  geo_points(position_jitter(width = 0.03, height = 0, seed = 1L)) + # 9 pairs share each rho_1 (#61)
+  geo_smooth() +
+  composition_scales +
+  scale_x_continuous(breaks = seq(-0.8, 0.8, 0.4), labels = scales::label_number(drop0trailing = TRUE)) +
   rmse_y +
-  coord_cartesian(clip = "off") +
-  labs(
-    title = "i  Error against covariance contrast",
-    x = expression(group("|", rho[1] - rho[2], "|")), y = expression("RMSE of " * hat(p)[1])
-  ) +
-  geo_theme() +
-  theme(plot.margin = margin(0.5, 10, 0.5, 0.5, "mm"))
+  labs(title = expression(bold("i  Unbalanced: " * rho[1] * " sets the error")), x = expression(rho[1] * ", correlation in cell type 1"), y = y_rmse) +
+  geo_theme()
 save_panel(panel_d_i, "d_i", 50, 34)
 
-# d_ii: RMSE against the MixSim overlap (points only: a smoother bends on the
-# mixed sub-structures of the unbalanced pages)
+# d_ii: RMSE against the MixSim overlap
 panel_d_ii <- ggplot(geo, aes(overlap, rmse)) +
   geo_points() +
-  fcov_scale +
-  scale_shape_manual(values = composition_shape) +
+  geo_smooth() +
+  composition_scales +
   scale_x_log10(labels = scales::label_number(drop0trailing = TRUE)) +
   rmse_y +
-  labs(title = "ii  Error against overlap", x = "MixSim overlap (log scale)", y = expression("RMSE of " * hat(p)[1])) +
+  labs(title = "ii  Balanced: overlap sets the error", x = "MixSim overlap (log scale)", y = y_rmse) +
   geo_theme()
 save_panel(panel_d_ii, "d_ii", 50, 34)
 
-# d_iii: LR-inversion width against the information; dashed: 2 * 1.96 / sqrt(I)
-info_grid <- tibble::tibble(fisher_total = 10^seq(log10(min(geo$fisher_total)), log10(max(geo$fisher_total)), length.out = 60L))
+# d_iii: LR-inversion width against the information; dashed: 2 * 1.96 / sqrt(I),
+# kept below the width 1 of [0, 1] (dotted). Thin paths join the pairs of one
+# rho_1 by increasing rho_2: I is U-shaped along them, the width monotone (V59b).
+info_grid <- tibble::tibble(fisher_total = 10^seq(log10((2 * stats::qnorm(0.975))^2), log10(max(geo$fisher_total)), length.out = 60L))
 info_grid$mean_width <- 2 * stats::qnorm(0.975) / sqrt(info_grid$fisher_total)
+paths <- dplyr::arrange(geo, .data$composition, .data$correlation_celltype1, .data$correlation_celltype2)
 panel_d_iii <- ggplot(geo, aes(fisher_total, mean_width)) +
+  geom_hline(yintercept = 1, linetype = "11", linewidth = 0.35, colour = colour_ink) +
   geom_line(data = info_grid, linetype = "22", linewidth = 0.4, colour = colour_ink) +
-  geo_points() +
-  annotate(
-    "text", x = 13, y = 1.45, label = "2 %*% 1.96 / sqrt(I)", parse = TRUE,
-    hjust = 0, size = 6 / .pt, family = font_family, colour = colour_ink
+  geom_path(
+    data = paths, aes(colour = composition, group = interaction(composition, correlation_celltype1)),
+    linewidth = 0.3, alpha = 0.55
   ) +
-  fcov_scale +
-  scale_shape_manual(values = composition_shape) +
+  geo_points(alpha = 0.9) +
+  annotate("text", x = 16.5, y = 1.04, label = "2 %*% 1.96 / sqrt(I)", parse = TRUE, hjust = 0, vjust = 0, size = 6 / .pt, family = font_family, colour = colour_ink) +
+  annotate("text", x = min(geo$fisher_total), y = 1.04, label = "width of [0, 1]", hjust = 0, vjust = 0, size = 6 / .pt, family = font_family, colour = colour_ink) +
+  composition_scales +
   scale_x_log10() +
-  scale_y_log10() +
+  scale_y_log10(limits = c(NA, 1.15)) +
   labs(
     title = "iii  Interval width against information",
     x = expression("Fisher information " * I(p[1]) * " (log scale)"), y = "mean LR-inversion width"
@@ -448,60 +412,39 @@ save_panel(panel_d_iii, "d_iii", 50, 34)
 panel_d_iv <- ggplot(geo, aes(cr_sd, rmse)) +
   geom_abline(slope = 1, intercept = 0, linetype = "22", linewidth = 0.4, colour = colour_ink) +
   geo_points() +
-  annotate(
-    "text", x = 0.15, y = 0.26, label = "RMSE = SD",
-    hjust = 0.5, size = 6 / .pt, family = font_family, colour = colour_ink
-  ) +
-  fcov_scale +
-  scale_shape_manual(values = composition_shape) +
+  annotate("text", x = 0.2, y = 0.3, label = "RMSE = SD", hjust = 0.5, size = 6 / .pt, family = font_family, colour = colour_ink) +
+  composition_scales +
   scale_x_log10() +
   rmse_y +
   labs(
     title = "iv  Error against the Cramér–Rao bound",
-    x = expression("Cramér–Rao SD " * 1 / sqrt(I(p[1]))), y = expression("RMSE of " * hat(p)[1])
+    x = expression("Cramér–Rao SD " * 1 / sqrt(I(p[1]))), y = y_rmse
   ) +
   geo_theme()
 save_panel(panel_d_iv, "d_iv", 50, 34)
 
-# d_bar: the shared f_cov colour bar
-edges <- seq(0, sqrt(max(geo$f_cov)), length.out = 301L)^2 # even steps on the sqrt axis
-fbar <- tibble::tibble(lo = head(edges, -1L), hi = edges[-1L], f_cov = (lo + hi) / 2)
-panel_d_bar <- ggplot(fbar, aes(xmin = lo, xmax = hi, ymin = 0, ymax = 1, fill = f_cov)) +
-  geom_rect() +
-  scale_fill_viridis_c(option = "G", direction = -1, begin = 0.1, end = 0.85, transform = "sqrt", limits = c(0, max(geo$f_cov))) +
-  scale_x_sqrt(breaks = c(0, 0.05, 0.25, 0.5, 0.75), labels = scales::label_percent(), expand = c(0, 0)) +
-  scale_y_continuous(expand = c(0, 0)) +
-  labs(x = expression("Covariance share of the information, " * f[cov] == I[cov] / I * " (square-root scale)"), y = NULL) +
-  theme_slide(6) +
-  theme(
-    axis.text.y = element_blank(), panel.grid.major = element_blank(),
-    axis.ticks.x = element_line(colour = colour_ink, linewidth = 0.25),
-    axis.ticks.length.x = unit(0.8, "mm"),
-    plot.margin = margin(0.5, 2.5, 0.5, 2.5, "mm")
-  )
-save_panel(panel_d_bar, "d_bar", 70, 9)
-
-# d_key: composition shapes and line types, one line
-key <- tibble::tibble(composition = factor(names(composition_label), names(composition_label)), x = c(0, 1.25, 2.6))
+# d_key: composition colours and shapes, one line
+key <- tibble::tibble(composition = factor(names(composition_label), names(composition_label)), x = c(0, 1.3))
 panel_d_key <- ggplot(key, aes(x, 0)) +
-  geom_segment(aes(x = x - 0.02, xend = x + 0.28, yend = 0, linetype = composition), linewidth = 0.4, colour = colour_ink) +
-  geom_point(aes(x = x + 0.13, shape = composition), size = 1.2, colour = "grey35", stroke = 0) +
+  geom_segment(aes(x = x - 0.02, xend = x + 0.28, yend = 0, colour = composition), linewidth = 0.55) +
+  geom_point(aes(x = x + 0.13, colour = composition, shape = composition), size = 1.2, stroke = 0) +
   geom_text(aes(x = x + 0.34, label = composition_label[as.character(composition)]), parse = TRUE, hjust = 0, size = 6 / .pt, family = font_family, colour = colour_ink) +
-  scale_shape_manual(values = composition_shape) +
-  scale_linetype_manual(values = composition_line) +
-  scale_x_continuous(limits = c(-0.05, 3.7), expand = c(0, 0)) +
+  composition_scales +
+  scale_x_continuous(limits = c(-0.05, 2.4), expand = c(0, 0)) +
   theme_void() +
   theme(legend.position = "none", plot.margin = margin(0, 0, 0, 0))
-save_panel(panel_d_key, "d_key", 52, 4)
+save_panel(panel_d_key, "d_key", 34, 4)
 
-geo |>
+geo_all |>
+  dplyr::mutate(rho_1 = .data$correlation_celltype1) |>
   dplyr::summarise(
-    spearman_rmse_info = stats::cor(.data$rmse, .data$fisher_total, method = "spearman"),
-    median_rmse_over_cr = stats::median(.data$rmse / .data$cr_sd),
-    range_rmse_over_cr = sprintf("[%.2f, %.2f]", min(.data$rmse / .data$cr_sd), max(.data$rmse / .data$cr_sd)),
-    lr_coverage = sprintf("[%.3f, %.3f]", min(.data$coverage), max(.data$coverage)),
-    max_f_cov = max(.data$f_cov),
+    spearman_rho1 = stats::cor(.data$rmse, .data$rho_1, method = "spearman"),
+    spearman_overlap = stats::cor(.data$rmse, .data$overlap, method = "spearman"),
+    r2_log_I_mean = summary(stats::lm(log(rmse) ~ log(fisher_mean_sc)))$r.squared,
+    r2_log_I = summary(stats::lm(log(rmse) ~ log(fisher_total)))$r.squared,
+    rmse_over_cr = sprintf("[%.2f, %.2f]", min(.data$rmse / .data$cr_sd), max(.data$rmse / .data$cr_sd)),
     .by = "composition"
   ) |>
   as.data.frame() |>
   print(digits = 3)
+cat(sprintf("LR-inversion coverage, d: [%.3f, %.3f]\n", min(geo$coverage), max(geo$coverage)))

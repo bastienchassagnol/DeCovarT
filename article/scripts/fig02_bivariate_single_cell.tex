@@ -4,17 +4,17 @@
 %   a    simulation pipeline: cells summed into a bulk, design, methods,
 %        performance and inference metrics
 %        (theory: vignettes/02-1-single-cell-generative-optimisation.qmd)
-%   b    small centroid gap, balanced composition: L-BFGS-B RMSE on the
+%   b    small centroid separation, balanced composition: L-BFGS-B RMSE on the
 %        (rho_1, rho_2) grid; four tiles zoomed into circular insets of the
 %        per-cell density; next to each, the Monte Carlo law of p_1 hat
 %        (lsei, NR, L-BFGS-B) above the three L-BFGS-B intervals; one colour per zoomed configuration links the
 %        tile, the inset and the panel (after ggforce::facet_zoom and
 %        article/figs/fig02_toy_model/inspiration/zooming_effect*.jpeg)
 %   c    the same at the moderately unbalanced composition
-%   d    small gap, L-BFGS-B, one point per (rho_1, rho_2) pair coloured by
-%        the covariance share of the Fisher information: RMSE against the
-%        contrast (i) and the overlap (ii), LR-inversion width against the
-%        information (iii), RMSE against the Cramer-Rao SD (iv)
+%   d    small separation, L-BFGS-B, p_1* = 0.5 and 0.85, one point per
+%        (rho_1, rho_2) pair coloured by composition: RMSE against rho_1 (i)
+%        and the overlap (ii), LR-inversion width against the information
+%        with the iso-rho_1 paths (iii), RMSE against the Cramer-Rao SD (iv)
 %
 % Glyphs: article/scripts/fig02_bivariate_single_cell.R. Build, from the
 % DeCovarT repository root:
@@ -145,22 +145,20 @@
 \node[letter] at (3,295) {a};
 \node[font=\bfseries\sevenpt, anchor=north west, inner sep=0pt] at (8,295)
   {Two genes, two cell types: a bulk is the sum of its cells};
-\node[keybox, text width=50mm] (T) at (30,279)
-  {$n=1000$ cells per bulk, $m_j=np_j$ of type $j$, each $\sim\mathcal N(\bmu_{\cdot j},\boldsymbol\Sigma_{W,j})$, summed into the bulk $\boldsymbol y$\\[2pt]
-   per cell, $\boldsymbol z=\boldsymbol y/n\sim\mathcal N\bigl(\bmu\boldsymbol p,\;p_1\boldsymbol R_1+p_2\boldsymbol R_2\bigr)$};
+\node[keybox, text width=52mm] (T) at (31,279)
+  {$n=1000$ cells, $m_j=np_j$ of type $j$,\\
+   each $\sim\mathcal N(\bmu_{\cdot j},\,n\boldsymbol R_j)$, summed into the bulk\\
+   $\boldsymbol y\sim\mathcal N\bigl(n\bmu\boldsymbol p,\;n^2(p_1\boldsymbol R_1+p_2\boldsymbol R_2)\bigr)$};
 \node[box, text width=33mm] (D) at (85,279)
-  {2 centroid gaps\\ $\times$ 3 compositions\\ $\times$ $9\times9$ pairs $(\rho_1,\rho_2)$\\ $=486$ scenarios};
-\node[dimbox, text width=33mm, minimum height=9mm, font=\sixpt] (F) at (85,260)
-  {fixed: $n=1000$ cells per bulk, $\boldsymbol\Sigma_{W,j}=n\boldsymbol R_j$};
+  {2 centroid separations\\ $\times$ 3 compositions\\ $\times$ $9\times9$ pairs $(\rho_1,\rho_2)$\\ $=486$ scenarios};
 \node[box, text width=18mm] (S) at (123,279) {$N=2000$ bulks\\ per scenario};
 \node[box, text width=24mm] (M) at (154,279)
   {mean only: \texttt{lsei}\\[2pt] likelihood: Newton--Raphson (NR), L-BFGS-B};
 \node[box, text width=23mm, font=\sixpt, minimum height=11mm] (P) at (193,287)
-  {\textbf{performance}\\ RMSE, bias,\\ Monte Carlo law of $\hat p_1$};
-\node[box, text width=23mm, font=\sixpt, minimum height=14mm] (I) at (193,270)
-  {\textbf{inference}\\ interval coverage, width:\\ LR inversion, bootstrap, Wald\\ Gaussian limit, Fisher information $I$};
+  {\textbf{performance}\\ RMSE, bias};
+\node[box, text width=23mm, font=\sixpt, minimum height=11mm] (I) at (193,271)
+  {\textbf{inference}\\ interval coverage,\\ width, unsigned bias};
 \draw[edge] (T) -- (D);
-\draw[edge, dashed, draw=obsdraw] (F) -- (D);
 \draw[edge] (D) -- (S);
 \draw[edge] (S) -- (M);
 \draw[edge] (M.east) -- (P.west);
@@ -168,7 +166,7 @@
 
 % ===================== b, c. two compositions ==============================
 \begin{scope}[shift={(0,150)}]
-  \scenariorow{b}{b}{Small centroid gap, balanced $\boldsymbol p^\star=(0.5,0.5)$: RMSE lowest when both types correlate positively}
+  \scenariorow{b}{b}{Small centroid separation, balanced $\boldsymbol p^\star=(0.5,0.5)$: RMSE lowest when both types correlate positively}
 \end{scope}
 \begin{scope}[shift={(0,48)}]
   \scenariorow{c}{c}{Moderately unbalanced $\boldsymbol p^\star=(0.85,0.15)$: $\rho_1$ of the dominant type sets the RMSE}
@@ -177,9 +175,8 @@
 % ===================== d. geometry, information and error ===================
 \node[letter] at (3,46.5) {d};
 \node[font=\bfseries\sevenpt, anchor=north west, inner sep=0pt] at (8,46.5)
-  {Geometry, information and error of L-BFGS-B, small centroid gap};
-\node[anchor=north west, inner sep=0pt] at (8,42) {\includegraphics{panel_d_key.pdf}};
-\node[anchor=south west, inner sep=0pt] at (122,35) {\includegraphics{panel_d_bar.pdf}};
+  {What sets the error of L-BFGS-B, small centroid separation};
+\node[anchor=north west, inner sep=0pt] at (112,46.8) {\includegraphics{panel_d_key.pdf}};
 \foreach \k/\x in {i/2, ii/54, iii/106, iv/158}
   \node[anchor=south west, inner sep=0pt] at (\x,0.5) {\includegraphics{panel_d_\k.pdf}};
 \end{tikzpicture}

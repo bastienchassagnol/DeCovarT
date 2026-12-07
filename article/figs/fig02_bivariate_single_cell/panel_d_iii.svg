@@ -35,272 +35,209 @@
 </defs>
 <g clip-path='url(#cpMTkuODF8MTMzLjIzfDguNjJ8NzYuNDg=)'>
 <rect x='19.81' y='8.62' width='113.42' height='67.86' style='stroke-width: 0.58; stroke: none;' />
-<polyline points='19.81,58.81 133.23,58.81 ' style='stroke-width: 0.53; stroke: #E6E1D8; stroke-linecap: butt;' />
-<polyline points='19.81,33.95 133.23,33.95 ' style='stroke-width: 0.53; stroke: #E6E1D8; stroke-linecap: butt;' />
-<polyline points='19.81,9.09 133.23,9.09 ' style='stroke-width: 0.53; stroke: #E6E1D8; stroke-linecap: butt;' />
-<polyline points='29.50,76.48 29.50,8.62 ' style='stroke-width: 0.53; stroke: #E6E1D8; stroke-linecap: butt;' />
-<polyline points='56.16,76.48 56.16,8.62 ' style='stroke-width: 0.53; stroke: #E6E1D8; stroke-linecap: butt;' />
-<polyline points='98.41,76.48 98.41,8.62 ' style='stroke-width: 0.53; stroke: #E6E1D8; stroke-linecap: butt;' />
-<polyline points='118.06,76.48 118.06,8.62 ' style='stroke-width: 0.53; stroke: #E6E1D8; stroke-linecap: butt;' />
-<polyline points='24.97,11.70 26.71,12.52 28.46,13.33 30.21,14.15 31.96,14.96 33.70,15.78 35.45,16.59 37.20,17.41 38.95,18.22 40.69,19.04 42.44,19.85 44.19,20.67 45.94,21.48 47.68,22.30 49.43,23.11 51.18,23.93 52.93,24.74 54.67,25.56 56.42,26.37 58.17,27.19 59.92,28.00 61.66,28.82 63.41,29.63 65.16,30.45 66.91,31.26 68.66,32.08 70.40,32.89 72.15,33.71 73.90,34.52 75.65,35.34 77.39,36.15 79.14,36.97 80.89,37.78 82.64,38.60 84.38,39.41 86.13,40.23 87.88,41.04 89.63,41.85 91.37,42.67 93.12,43.48 94.87,44.30 96.62,45.11 98.36,45.93 100.11,46.74 101.86,47.56 103.61,48.37 105.35,49.19 107.10,50.00 108.85,50.82 110.60,51.63 112.34,52.45 114.09,53.26 115.84,54.08 117.59,54.89 119.34,55.71 121.08,56.52 122.83,57.34 124.58,58.15 126.33,58.97 128.07,59.78 ' style='stroke-width: 0.85; stroke: #1C2B24; stroke-dasharray: 2.28,2.28; stroke-linecap: butt;' />
-<circle cx='24.97' cy='36.83' r='0.91' style='stroke-width: 0.00; stroke: none; fill: #84D9B1; fill-opacity: 0.90;' />
-<circle cx='28.99' cy='37.07' r='0.91' style='stroke-width: 0.00; stroke: none; fill: #3CADAC; fill-opacity: 0.90;' />
-<circle cx='33.38' cy='37.63' r='0.91' style='stroke-width: 0.00; stroke: none; fill: #3896A8; fill-opacity: 0.90;' />
-<circle cx='37.35' cy='38.00' r='0.91' style='stroke-width: 0.00; stroke: none; fill: #358AA6; fill-opacity: 0.90;' />
-<circle cx='41.13' cy='38.36' r='0.91' style='stroke-width: 0.00; stroke: none; fill: #3683A5; fill-opacity: 0.90;' />
-<circle cx='44.94' cy='39.14' r='0.91' style='stroke-width: 0.00; stroke: none; fill: #377DA3; fill-opacity: 0.90;' />
-<circle cx='48.95' cy='39.95' r='0.91' style='stroke-width: 0.00; stroke: none; fill: #3877A2; fill-opacity: 0.90;' />
-<circle cx='53.33' cy='40.65' r='0.91' style='stroke-width: 0.00; stroke: none; fill: #3972A1; fill-opacity: 0.90;' />
-<circle cx='58.25' cy='41.93' r='0.91' style='stroke-width: 0.00; stroke: none; fill: #396CA0; fill-opacity: 0.90;' />
-<circle cx='28.99' cy='37.36' r='0.91' style='stroke-width: 0.00; stroke: none; fill: #3CADAC; fill-opacity: 0.90;' />
-<circle cx='29.50' cy='37.33' r='0.91' style='stroke-width: 0.00; stroke: none; fill: #84D9B1; fill-opacity: 0.90;' />
-<circle cx='32.61' cy='37.62' r='0.91' style='stroke-width: 0.00; stroke: none; fill: #57BFAE; fill-opacity: 0.90;' />
-<circle cx='36.36' cy='37.81' r='0.91' style='stroke-width: 0.00; stroke: none; fill: #3CAEAC; fill-opacity: 0.90;' />
-<circle cx='40.33' cy='38.19' r='0.91' style='stroke-width: 0.00; stroke: none; fill: #3AA0AA; fill-opacity: 0.90;' />
-<circle cx='44.52' cy='39.09' r='0.91' style='stroke-width: 0.00; stroke: none; fill: #3896A8; fill-opacity: 0.90;' />
-<circle cx='49.00' cy='39.65' r='0.91' style='stroke-width: 0.00; stroke: none; fill: #358CA7; fill-opacity: 0.90;' />
-<circle cx='53.94' cy='40.48' r='0.91' style='stroke-width: 0.00; stroke: none; fill: #3583A5; fill-opacity: 0.90;' />
-<circle cx='59.50' cy='42.04' r='0.91' style='stroke-width: 0.00; stroke: none; fill: #387AA3; fill-opacity: 0.90;' />
-<circle cx='33.38' cy='37.73' r='0.91' style='stroke-width: 0.00; stroke: none; fill: #3896A8; fill-opacity: 0.90;' />
-<circle cx='32.61' cy='37.28' r='0.91' style='stroke-width: 0.00; stroke: none; fill: #57BFAE; fill-opacity: 0.90;' />
-<circle cx='34.63' cy='37.70' r='0.91' style='stroke-width: 0.00; stroke: none; fill: #84D9B1; fill-opacity: 0.90;' />
-<circle cx='37.81' cy='37.84' r='0.91' style='stroke-width: 0.00; stroke: none; fill: #65C6AF; fill-opacity: 0.90;' />
-<circle cx='41.59' cy='38.50' r='0.91' style='stroke-width: 0.00; stroke: none; fill: #48B9AE; fill-opacity: 0.90;' />
-<circle cx='45.82' cy='38.86' r='0.91' style='stroke-width: 0.00; stroke: none; fill: #3CACAC; fill-opacity: 0.90;' />
-<circle cx='50.53' cy='39.09' r='0.91' style='stroke-width: 0.00; stroke: none; fill: #3A9FAA; fill-opacity: 0.90;' />
-<circle cx='55.84' cy='40.45' r='0.91' style='stroke-width: 0.00; stroke: none; fill: #3793A8; fill-opacity: 0.90;' />
-<circle cx='61.95' cy='42.13' r='0.91' style='stroke-width: 0.00; stroke: none; fill: #3487A6; fill-opacity: 0.90;' />
-<circle cx='37.35' cy='38.03' r='0.91' style='stroke-width: 0.00; stroke: none; fill: #358AA6; fill-opacity: 0.90;' />
-<circle cx='36.36' cy='37.75' r='0.91' style='stroke-width: 0.00; stroke: none; fill: #3CAEAC; fill-opacity: 0.90;' />
-<circle cx='37.81' cy='37.81' r='0.91' style='stroke-width: 0.00; stroke: none; fill: #65C6AF; fill-opacity: 0.90;' />
-<circle cx='40.56' cy='38.01' r='0.91' style='stroke-width: 0.00; stroke: none; fill: #84D9B1; fill-opacity: 0.90;' />
-<circle cx='44.12' cy='38.52' r='0.91' style='stroke-width: 0.00; stroke: none; fill: #6BCAB0; fill-opacity: 0.90;' />
-<circle cx='48.33' cy='38.98' r='0.91' style='stroke-width: 0.00; stroke: none; fill: #52BDAE; fill-opacity: 0.90;' />
-<circle cx='53.20' cy='39.52' r='0.91' style='stroke-width: 0.00; stroke: none; fill: #3DB0AC; fill-opacity: 0.90;' />
-<circle cx='58.84' cy='40.60' r='0.91' style='stroke-width: 0.00; stroke: none; fill: #3BA2AA; fill-opacity: 0.90;' />
-<circle cx='65.48' cy='42.55' r='0.91' style='stroke-width: 0.00; stroke: none; fill: #3894A8; fill-opacity: 0.90;' />
-<circle cx='41.13' cy='38.44' r='0.91' style='stroke-width: 0.00; stroke: none; fill: #3683A5; fill-opacity: 0.90;' />
-<circle cx='40.33' cy='38.01' r='0.91' style='stroke-width: 0.00; stroke: none; fill: #3AA0AA; fill-opacity: 0.90;' />
-<circle cx='41.59' cy='38.15' r='0.91' style='stroke-width: 0.00; stroke: none; fill: #48B9AE; fill-opacity: 0.90;' />
-<circle cx='44.12' cy='38.36' r='0.91' style='stroke-width: 0.00; stroke: none; fill: #6BCAB0; fill-opacity: 0.90;' />
-<circle cx='47.57' cy='38.82' r='0.91' style='stroke-width: 0.00; stroke: none; fill: #84D9B1; fill-opacity: 0.90;' />
-<circle cx='51.80' cy='39.42' r='0.91' style='stroke-width: 0.00; stroke: none; fill: #6ECBB0; fill-opacity: 0.90;' />
-<circle cx='56.84' cy='39.84' r='0.91' style='stroke-width: 0.00; stroke: none; fill: #55BEAE; fill-opacity: 0.90;' />
-<circle cx='62.85' cy='41.19' r='0.91' style='stroke-width: 0.00; stroke: none; fill: #3DB1AD; fill-opacity: 0.90;' />
-<circle cx='70.14' cy='42.94' r='0.91' style='stroke-width: 0.00; stroke: none; fill: #3AA0AA; fill-opacity: 0.90;' />
-<circle cx='44.94' cy='39.07' r='0.91' style='stroke-width: 0.00; stroke: none; fill: #377DA3; fill-opacity: 0.90;' />
-<circle cx='44.52' cy='38.58' r='0.91' style='stroke-width: 0.00; stroke: none; fill: #3896A8; fill-opacity: 0.90;' />
-<circle cx='45.82' cy='38.66' r='0.91' style='stroke-width: 0.00; stroke: none; fill: #3CACAC; fill-opacity: 0.90;' />
-<circle cx='48.33' cy='38.90' r='0.91' style='stroke-width: 0.00; stroke: none; fill: #52BDAE; fill-opacity: 0.90;' />
-<circle cx='51.80' cy='39.50' r='0.91' style='stroke-width: 0.00; stroke: none; fill: #6ECBB0; fill-opacity: 0.90;' />
-<circle cx='56.16' cy='39.59' r='0.91' style='stroke-width: 0.00; stroke: none; fill: #84D9B1; fill-opacity: 0.90;' />
-<circle cx='61.47' cy='40.44' r='0.91' style='stroke-width: 0.00; stroke: none; fill: #6ECBB0; fill-opacity: 0.90;' />
-<circle cx='67.97' cy='41.57' r='0.91' style='stroke-width: 0.00; stroke: none; fill: #53BDAE; fill-opacity: 0.90;' />
-<circle cx='76.11' cy='43.89' r='0.91' style='stroke-width: 0.00; stroke: none; fill: #3CACAC; fill-opacity: 0.90;' />
-<circle cx='48.95' cy='39.76' r='0.91' style='stroke-width: 0.00; stroke: none; fill: #3877A2; fill-opacity: 0.90;' />
-<circle cx='49.00' cy='39.49' r='0.91' style='stroke-width: 0.00; stroke: none; fill: #358CA7; fill-opacity: 0.90;' />
-<circle cx='50.53' cy='39.16' r='0.91' style='stroke-width: 0.00; stroke: none; fill: #3A9FAA; fill-opacity: 0.90;' />
-<circle cx='53.20' cy='39.40' r='0.91' style='stroke-width: 0.00; stroke: none; fill: #3DB0AC; fill-opacity: 0.90;' />
-<circle cx='56.84' cy='39.81' r='0.91' style='stroke-width: 0.00; stroke: none; fill: #55BEAE; fill-opacity: 0.90;' />
-<circle cx='61.47' cy='40.17' r='0.91' style='stroke-width: 0.00; stroke: none; fill: #6ECBB0; fill-opacity: 0.90;' />
-<circle cx='67.22' cy='40.95' r='0.91' style='stroke-width: 0.00; stroke: none; fill: #84D9B1; fill-opacity: 0.90;' />
-<circle cx='74.45' cy='42.45' r='0.91' style='stroke-width: 0.00; stroke: none; fill: #6BCAB0; fill-opacity: 0.90;' />
-<circle cx='83.82' cy='45.02' r='0.91' style='stroke-width: 0.00; stroke: none; fill: #49B9AE; fill-opacity: 0.90;' />
-<circle cx='53.33' cy='40.67' r='0.91' style='stroke-width: 0.00; stroke: none; fill: #3972A1; fill-opacity: 0.90;' />
-<circle cx='53.94' cy='40.48' r='0.91' style='stroke-width: 0.00; stroke: none; fill: #3583A5; fill-opacity: 0.90;' />
-<circle cx='55.84' cy='40.50' r='0.91' style='stroke-width: 0.00; stroke: none; fill: #3793A8; fill-opacity: 0.90;' />
-<circle cx='58.84' cy='40.42' r='0.91' style='stroke-width: 0.00; stroke: none; fill: #3BA2AA; fill-opacity: 0.90;' />
-<circle cx='62.85' cy='41.00' r='0.91' style='stroke-width: 0.00; stroke: none; fill: #3DB1AD; fill-opacity: 0.90;' />
-<circle cx='67.97' cy='41.33' r='0.91' style='stroke-width: 0.00; stroke: none; fill: #53BDAE; fill-opacity: 0.90;' />
-<circle cx='74.45' cy='42.44' r='0.91' style='stroke-width: 0.00; stroke: none; fill: #6BCAB0; fill-opacity: 0.90;' />
-<circle cx='82.81' cy='44.06' r='0.91' style='stroke-width: 0.00; stroke: none; fill: #84D9B1; fill-opacity: 0.90;' />
-<circle cx='94.21' cy='47.13' r='0.91' style='stroke-width: 0.00; stroke: none; fill: #65C6AF; fill-opacity: 0.90;' />
-<circle cx='58.25' cy='41.88' r='0.91' style='stroke-width: 0.00; stroke: none; fill: #396CA0; fill-opacity: 0.90;' />
-<circle cx='59.50' cy='41.93' r='0.91' style='stroke-width: 0.00; stroke: none; fill: #387AA3; fill-opacity: 0.90;' />
-<circle cx='61.95' cy='42.25' r='0.91' style='stroke-width: 0.00; stroke: none; fill: #3487A6; fill-opacity: 0.90;' />
-<circle cx='65.48' cy='42.33' r='0.91' style='stroke-width: 0.00; stroke: none; fill: #3894A8; fill-opacity: 0.90;' />
-<circle cx='70.14' cy='42.75' r='0.91' style='stroke-width: 0.00; stroke: none; fill: #3AA0AA; fill-opacity: 0.90;' />
-<circle cx='76.11' cy='43.59' r='0.91' style='stroke-width: 0.00; stroke: none; fill: #3CACAC; fill-opacity: 0.90;' />
-<circle cx='83.82' cy='44.78' r='0.91' style='stroke-width: 0.00; stroke: none; fill: #49B9AE; fill-opacity: 0.90;' />
-<circle cx='94.21' cy='47.33' r='0.91' style='stroke-width: 0.00; stroke: none; fill: #65C6AF; fill-opacity: 0.90;' />
-<circle cx='109.47' cy='52.06' r='0.91' style='stroke-width: 0.00; stroke: none; fill: #84D9B1; fill-opacity: 0.90;' />
-<polygon points='24.97,37.69 26.19,39.81 23.74,39.81 ' style='stroke-width: 0.00; stroke: none; fill: #84D9B1; fill-opacity: 0.90;' />
-<polygon points='28.75,38.49 29.97,40.60 27.53,40.60 ' style='stroke-width: 0.00; stroke: none; fill: #3A9DAA; fill-opacity: 0.90;' />
-<polygon points='35.25,39.31 36.48,41.43 34.03,41.43 ' style='stroke-width: 0.00; stroke: none; fill: #3874A2; fill-opacity: 0.90;' />
-<polygon points='41.77,40.35 42.99,42.47 40.55,42.47 ' style='stroke-width: 0.00; stroke: none; fill: #3A5B9A; fill-opacity: 0.90;' />
-<polygon points='47.57,41.02 48.80,43.14 46.35,43.14 ' style='stroke-width: 0.00; stroke: none; fill: #3D4C87; fill-opacity: 0.90;' />
-<polygon points='52.59,42.02 53.81,44.13 51.36,44.13 ' style='stroke-width: 0.00; stroke: none; fill: #3E417A; fill-opacity: 0.90;' />
-<polygon points='56.91,42.76 58.13,44.88 55.69,44.88 ' style='stroke-width: 0.00; stroke: none; fill: #3E3A71; fill-opacity: 0.90;' />
-<polygon points='60.68,44.25 61.90,46.37 59.46,46.37 ' style='stroke-width: 0.00; stroke: none; fill: #3E356B; fill-opacity: 0.90;' />
-<polygon points='64.01,45.80 65.23,47.92 62.79,47.92 ' style='stroke-width: 0.00; stroke: none; fill: #3C3263; fill-opacity: 0.90;' />
-<polygon points='29.97,37.95 31.19,40.06 28.74,40.06 ' style='stroke-width: 0.00; stroke: none; fill: #43B6AD; fill-opacity: 0.90;' />
-<polygon points='29.50,38.14 30.72,40.26 28.27,40.26 ' style='stroke-width: 0.00; stroke: none; fill: #84D9B1; fill-opacity: 0.90;' />
-<polygon points='31.09,38.84 32.31,40.95 29.87,40.95 ' style='stroke-width: 0.00; stroke: none; fill: #4EBBAE; fill-opacity: 0.90;' />
-<polygon points='33.90,39.64 35.12,41.75 32.68,41.75 ' style='stroke-width: 0.00; stroke: none; fill: #3AA0AA; fill-opacity: 0.90;' />
-<polygon points='37.31,40.74 38.53,42.86 36.09,42.86 ' style='stroke-width: 0.00; stroke: none; fill: #3489A6; fill-opacity: 0.90;' />
-<polygon points='40.95,41.75 42.17,43.86 39.73,43.86 ' style='stroke-width: 0.00; stroke: none; fill: #3877A2; fill-opacity: 0.90;' />
-<polygon points='44.62,42.83 45.84,44.94 43.39,44.94 ' style='stroke-width: 0.00; stroke: none; fill: #39699F; fill-opacity: 0.90;' />
-<polygon points='48.20,44.00 49.42,46.11 46.98,46.11 ' style='stroke-width: 0.00; stroke: none; fill: #395E9C; fill-opacity: 0.90;' />
-<polygon points='51.66,46.28 52.88,48.40 50.44,48.40 ' style='stroke-width: 0.00; stroke: none; fill: #3C5592; fill-opacity: 0.90;' />
-<polygon points='35.15,38.77 36.37,40.88 33.93,40.88 ' style='stroke-width: 0.00; stroke: none; fill: #3CA9AB; fill-opacity: 0.90;' />
-<polygon points='34.30,38.50 35.52,40.61 33.08,40.61 ' style='stroke-width: 0.00; stroke: none; fill: #5DC2AF; fill-opacity: 0.90;' />
-<polygon points='34.63,38.93 35.85,41.05 33.41,41.05 ' style='stroke-width: 0.00; stroke: none; fill: #84D9B1; fill-opacity: 0.90;' />
-<polygon points='35.86,39.81 37.09,41.92 34.64,41.92 ' style='stroke-width: 0.00; stroke: none; fill: #61C5AF; fill-opacity: 0.90;' />
-<polygon points='37.76,40.88 38.98,43.00 36.54,43.00 ' style='stroke-width: 0.00; stroke: none; fill: #3DB2AD; fill-opacity: 0.90;' />
-<polygon points='40.11,41.86 41.34,43.98 38.89,43.98 ' style='stroke-width: 0.00; stroke: none; fill: #3AA0AA; fill-opacity: 0.90;' />
-<polygon points='42.78,43.12 44.00,45.23 41.56,45.23 ' style='stroke-width: 0.00; stroke: none; fill: #368FA7; fill-opacity: 0.90;' />
-<polygon points='45.64,45.38 46.87,47.50 44.42,47.50 ' style='stroke-width: 0.00; stroke: none; fill: #3682A5; fill-opacity: 0.90;' />
-<polygon points='48.64,46.18 49.86,48.29 47.42,48.29 ' style='stroke-width: 0.00; stroke: none; fill: #3876A2; fill-opacity: 0.90;' />
-<polygon points='40.56,39.18 41.78,41.29 39.34,41.29 ' style='stroke-width: 0.00; stroke: none; fill: #3BA1AA; fill-opacity: 0.90;' />
-<polygon points='39.86,38.92 41.08,41.04 38.63,41.04 ' style='stroke-width: 0.00; stroke: none; fill: #43B6AD; fill-opacity: 0.90;' />
-<polygon points='39.89,39.53 41.11,41.65 38.67,41.65 ' style='stroke-width: 0.00; stroke: none; fill: #68C8AF; fill-opacity: 0.90;' />
-<polygon points='40.56,40.05 41.78,42.17 39.34,42.17 ' style='stroke-width: 0.00; stroke: none; fill: #84D9B1; fill-opacity: 0.90;' />
-<polygon points='41.78,41.22 43.00,43.34 40.56,43.34 ' style='stroke-width: 0.00; stroke: none; fill: #69C9AF; fill-opacity: 0.90;' />
-<polygon points='43.45,41.87 44.67,43.99 42.23,43.99 ' style='stroke-width: 0.00; stroke: none; fill: #4CBAAE; fill-opacity: 0.90;' />
-<polygon points='45.50,43.77 46.72,45.89 44.28,45.89 ' style='stroke-width: 0.00; stroke: none; fill: #3CABAC; fill-opacity: 0.90;' />
-<polygon points='47.86,45.73 49.08,47.84 46.64,47.84 ' style='stroke-width: 0.00; stroke: none; fill: #3A9CA9; fill-opacity: 0.90;' />
-<polygon points='50.47,47.59 51.69,49.71 49.25,49.71 ' style='stroke-width: 0.00; stroke: none; fill: #368FA7; fill-opacity: 0.90;' />
-<polygon points='46.65,39.39 47.88,41.51 45.43,41.51 ' style='stroke-width: 0.00; stroke: none; fill: #399AA9; fill-opacity: 0.90;' />
-<polygon points='46.14,39.51 47.37,41.63 44.92,41.63 ' style='stroke-width: 0.00; stroke: none; fill: #3CACAC; fill-opacity: 0.90;' />
-<polygon points='46.15,40.08 47.37,42.20 44.93,42.20 ' style='stroke-width: 0.00; stroke: none; fill: #50BCAE; fill-opacity: 0.90;' />
-<polygon points='46.63,40.28 47.86,42.40 45.41,42.40 ' style='stroke-width: 0.00; stroke: none; fill: #6CCBB0; fill-opacity: 0.90;' />
-<polygon points='47.57,41.55 48.79,43.66 46.35,43.66 ' style='stroke-width: 0.00; stroke: none; fill: #84D9B1; fill-opacity: 0.90;' />
-<polygon points='48.93,43.17 50.15,45.28 47.71,45.28 ' style='stroke-width: 0.00; stroke: none; fill: #6DCBB0; fill-opacity: 0.90;' />
-<polygon points='50.68,44.14 51.90,46.25 49.46,46.25 ' style='stroke-width: 0.00; stroke: none; fill: #54BEAE; fill-opacity: 0.90;' />
-<polygon points='52.78,46.56 54.00,48.67 51.56,48.67 ' style='stroke-width: 0.00; stroke: none; fill: #3DB0AC; fill-opacity: 0.90;' />
-<polygon points='55.22,49.02 56.44,51.14 54.00,51.14 ' style='stroke-width: 0.00; stroke: none; fill: #3BA2AA; fill-opacity: 0.90;' />
-<polygon points='53.89,39.94 55.11,42.05 52.67,42.05 ' style='stroke-width: 0.00; stroke: none; fill: #3792A8; fill-opacity: 0.90;' />
-<polygon points='53.56,40.31 54.78,42.42 52.34,42.42 ' style='stroke-width: 0.00; stroke: none; fill: #3BA1AA; fill-opacity: 0.90;' />
-<polygon points='53.62,40.29 54.84,42.40 52.40,42.40 ' style='stroke-width: 0.00; stroke: none; fill: #3DB1AD; fill-opacity: 0.90;' />
-<polygon points='54.07,41.02 55.29,43.14 52.85,43.14 ' style='stroke-width: 0.00; stroke: none; fill: #55BEAE; fill-opacity: 0.90;' />
-<polygon points='54.91,42.25 56.13,44.36 53.69,44.36 ' style='stroke-width: 0.00; stroke: none; fill: #6ECBB0; fill-opacity: 0.90;' />
-<polygon points='56.16,44.24 57.38,46.36 54.93,46.36 ' style='stroke-width: 0.00; stroke: none; fill: #84D9B1; fill-opacity: 0.90;' />
-<polygon points='57.80,45.69 59.02,47.81 56.58,47.81 ' style='stroke-width: 0.00; stroke: none; fill: #6ECBB0; fill-opacity: 0.90;' />
-<polygon points='59.85,47.63 61.07,49.75 58.62,49.75 ' style='stroke-width: 0.00; stroke: none; fill: #55BEAE; fill-opacity: 0.90;' />
-<polygon points='62.30,49.97 63.52,52.09 61.08,52.09 ' style='stroke-width: 0.00; stroke: none; fill: #3DB1AD; fill-opacity: 0.90;' />
-<polygon points='62.92,40.62 64.14,42.74 61.70,42.74 ' style='stroke-width: 0.00; stroke: none; fill: #3487A6; fill-opacity: 0.90;' />
-<polygon points='62.77,40.71 63.99,42.82 61.55,42.82 ' style='stroke-width: 0.00; stroke: none; fill: #3894A8; fill-opacity: 0.90;' />
-<polygon points='62.92,41.50 64.14,43.62 61.70,43.62 ' style='stroke-width: 0.00; stroke: none; fill: #3BA2AA; fill-opacity: 0.90;' />
-<polygon points='63.41,42.01 64.64,44.13 62.19,44.13 ' style='stroke-width: 0.00; stroke: none; fill: #3DB1AD; fill-opacity: 0.90;' />
-<polygon points='64.27,43.23 65.49,45.34 63.05,45.34 ' style='stroke-width: 0.00; stroke: none; fill: #54BEAE; fill-opacity: 0.90;' />
-<polygon points='65.53,44.83 66.75,46.95 64.31,46.95 ' style='stroke-width: 0.00; stroke: none; fill: #6DCBB0; fill-opacity: 0.90;' />
-<polygon points='67.22,46.87 68.44,48.99 66.00,48.99 ' style='stroke-width: 0.00; stroke: none; fill: #84D9B1; fill-opacity: 0.90;' />
-<polygon points='69.39,49.30 70.61,51.42 68.17,51.42 ' style='stroke-width: 0.00; stroke: none; fill: #6CCBB0; fill-opacity: 0.90;' />
-<polygon points='72.07,51.74 73.29,53.85 70.85,53.85 ' style='stroke-width: 0.00; stroke: none; fill: #51BCAE; fill-opacity: 0.90;' />
-<polygon points='74.84,41.08 76.06,43.20 73.62,43.20 ' style='stroke-width: 0.00; stroke: none; fill: #3878A2; fill-opacity: 0.90;' />
-<polygon points='74.92,41.55 76.15,43.66 73.70,43.66 ' style='stroke-width: 0.00; stroke: none; fill: #3583A5; fill-opacity: 0.90;' />
-<polygon points='75.27,42.77 76.49,44.88 74.05,44.88 ' style='stroke-width: 0.00; stroke: none; fill: #368FA7; fill-opacity: 0.90;' />
-<polygon points='75.91,43.22 77.13,45.34 74.69,45.34 ' style='stroke-width: 0.00; stroke: none; fill: #3A9DAA; fill-opacity: 0.90;' />
-<polygon points='76.91,45.10 78.13,47.21 75.69,47.21 ' style='stroke-width: 0.00; stroke: none; fill: #3CACAC; fill-opacity: 0.90;' />
-<polygon points='78.34,46.49 79.56,48.61 77.12,48.61 ' style='stroke-width: 0.00; stroke: none; fill: #4DBBAE; fill-opacity: 0.90;' />
-<polygon points='80.27,49.14 81.49,51.25 79.05,51.25 ' style='stroke-width: 0.00; stroke: none; fill: #6AC9AF; fill-opacity: 0.90;' />
-<polygon points='82.81,51.73 84.04,53.84 81.59,53.84 ' style='stroke-width: 0.00; stroke: none; fill: #84D9B1; fill-opacity: 0.90;' />
-<polygon points='86.09,54.87 87.31,56.98 84.86,56.98 ' style='stroke-width: 0.00; stroke: none; fill: #68C8AF; fill-opacity: 0.90;' />
-<polygon points='91.89,43.11 93.11,45.23 90.66,45.23 ' style='stroke-width: 0.00; stroke: none; fill: #39639D; fill-opacity: 0.90;' />
-<polygon points='92.50,43.58 93.73,45.69 91.28,45.69 ' style='stroke-width: 0.00; stroke: none; fill: #396CA0; fill-opacity: 0.90;' />
-<polygon points='93.37,44.65 94.59,46.77 92.14,46.77 ' style='stroke-width: 0.00; stroke: none; fill: #3876A2; fill-opacity: 0.90;' />
-<polygon points='94.53,45.82 95.75,47.93 93.31,47.93 ' style='stroke-width: 0.00; stroke: none; fill: #3682A5; fill-opacity: 0.90;' />
-<polygon points='96.08,47.55 97.30,49.66 94.86,49.66 ' style='stroke-width: 0.00; stroke: none; fill: #3690A7; fill-opacity: 0.90;' />
-<polygon points='98.14,50.09 99.36,52.21 96.92,52.21 ' style='stroke-width: 0.00; stroke: none; fill: #3A9FAA; fill-opacity: 0.90;' />
-<polygon points='100.87,53.40 102.09,55.51 99.65,55.51 ' style='stroke-width: 0.00; stroke: none; fill: #3DB2AD; fill-opacity: 0.90;' />
-<polygon points='104.52,56.43 105.74,58.54 103.30,58.54 ' style='stroke-width: 0.00; stroke: none; fill: #60C4AF; fill-opacity: 0.90;' />
-<polygon points='109.47,61.30 110.70,63.42 108.25,63.42 ' style='stroke-width: 0.00; stroke: none; fill: #84D9B1; fill-opacity: 0.90;' />
-<polygon points='24.06,41.62 25.87,41.62 25.87,39.80 24.06,39.80 ' style='stroke-width: 0.00; stroke: none; fill: #84D9B1; fill-opacity: 0.90;' />
-<polygon points='28.17,42.98 29.98,42.98 29.98,41.16 28.17,41.16 ' style='stroke-width: 0.00; stroke: none; fill: #3895A8; fill-opacity: 0.90;' />
-<polygon points='38.09,44.38 39.91,44.38 39.91,42.57 38.09,42.57 ' style='stroke-width: 0.00; stroke: none; fill: #395E9C; fill-opacity: 0.90;' />
-<polygon points='50.14,45.10 51.96,45.10 51.96,43.29 50.14,43.29 ' style='stroke-width: 0.00; stroke: none; fill: #3E3E76; fill-opacity: 0.90;' />
-<polygon points='62.13,46.89 63.95,46.89 63.95,45.08 62.13,45.08 ' style='stroke-width: 0.00; stroke: none; fill: #382D59; fill-opacity: 0.90;' />
-<polygon points='73.24,48.31 75.05,48.31 75.05,46.50 73.24,46.50 ' style='stroke-width: 0.00; stroke: none; fill: #312345; fill-opacity: 0.90;' />
-<polygon points='83.27,48.40 85.08,48.40 85.08,46.59 83.27,46.59 ' style='stroke-width: 0.00; stroke: none; fill: #2C1E38; fill-opacity: 0.90;' />
-<polygon points='92.27,50.59 94.09,50.59 94.09,48.77 92.27,48.77 ' style='stroke-width: 0.00; stroke: none; fill: #291A30; fill-opacity: 0.90;' />
-<polygon points='100.37,52.84 102.18,52.84 102.18,51.02 100.37,51.02 ' style='stroke-width: 0.00; stroke: none; fill: #26172A; fill-opacity: 0.90;' />
-<polygon points='29.56,42.48 31.37,42.48 31.37,40.66 29.56,40.66 ' style='stroke-width: 0.00; stroke: none; fill: #49B9AE; fill-opacity: 0.90;' />
-<polygon points='28.59,42.87 30.40,42.87 30.40,41.06 28.59,41.06 ' style='stroke-width: 0.00; stroke: none; fill: #84D9B1; fill-opacity: 0.90;' />
-<polygon points='29.63,43.64 31.45,43.64 31.45,41.82 29.63,41.82 ' style='stroke-width: 0.00; stroke: none; fill: #4AB9AE; fill-opacity: 0.90;' />
-<polygon points='32.49,44.69 34.31,44.69 34.31,42.88 32.49,42.88 ' style='stroke-width: 0.00; stroke: none; fill: #3897A9; fill-opacity: 0.90;' />
-<polygon points='36.75,46.41 38.56,46.41 38.56,44.60 36.75,44.60 ' style='stroke-width: 0.00; stroke: none; fill: #3879A3; fill-opacity: 0.90;' />
-<polygon points='41.93,47.86 43.75,47.86 43.75,46.05 41.93,46.05 ' style='stroke-width: 0.00; stroke: none; fill: #39619D; fill-opacity: 0.90;' />
-<polygon points='47.63,49.25 49.45,49.25 49.45,47.43 47.63,47.43 ' style='stroke-width: 0.00; stroke: none; fill: #3D4F8A; fill-opacity: 0.90;' />
-<polygon points='53.54,50.48 55.35,50.48 55.35,48.67 53.54,48.67 ' style='stroke-width: 0.00; stroke: none; fill: #3E4179; fill-opacity: 0.90;' />
-<polygon points='59.44,52.49 61.25,52.49 61.25,50.68 59.44,50.68 ' style='stroke-width: 0.00; stroke: none; fill: #3E366C; fill-opacity: 0.90;' />
-<polygon points='35.37,42.96 37.18,42.96 37.18,41.14 35.37,41.14 ' style='stroke-width: 0.00; stroke: none; fill: #3CAEAC; fill-opacity: 0.90;' />
-<polygon points='34.11,43.32 35.93,43.32 35.93,41.51 34.11,41.51 ' style='stroke-width: 0.00; stroke: none; fill: #5FC3AF; fill-opacity: 0.90;' />
-<polygon points='33.72,44.14 35.54,44.14 35.54,42.33 33.72,42.33 ' style='stroke-width: 0.00; stroke: none; fill: #84D9B1; fill-opacity: 0.90;' />
-<polygon points='34.22,45.11 36.03,45.11 36.03,43.29 34.22,43.29 ' style='stroke-width: 0.00; stroke: none; fill: #60C4AF; fill-opacity: 0.90;' />
-<polygon points='35.54,46.39 37.36,46.39 37.36,44.58 35.54,44.58 ' style='stroke-width: 0.00; stroke: none; fill: #3DAEAC; fill-opacity: 0.90;' />
-<polygon points='37.61,48.12 39.42,48.12 39.42,46.31 37.61,46.31 ' style='stroke-width: 0.00; stroke: none; fill: #3998A9; fill-opacity: 0.90;' />
-<polygon points='40.29,49.36 42.10,49.36 42.10,47.54 40.29,47.54 ' style='stroke-width: 0.00; stroke: none; fill: #3584A5; fill-opacity: 0.90;' />
-<polygon points='43.45,51.05 45.26,51.05 45.26,49.24 43.45,49.24 ' style='stroke-width: 0.00; stroke: none; fill: #3972A1; fill-opacity: 0.90;' />
-<polygon points='46.95,52.63 48.77,52.63 48.77,50.82 46.95,50.82 ' style='stroke-width: 0.00; stroke: none; fill: #39629D; fill-opacity: 0.90;' />
-<polygon points='41.76,43.74 43.58,43.74 43.58,41.92 41.76,41.92 ' style='stroke-width: 0.00; stroke: none; fill: #3BA7AB; fill-opacity: 0.90;' />
-<polygon points='40.56,43.67 42.38,43.67 42.38,41.85 40.56,41.85 ' style='stroke-width: 0.00; stroke: none; fill: #48B8AE; fill-opacity: 0.90;' />
-<polygon points='39.85,44.52 41.66,44.52 41.66,42.70 39.85,42.70 ' style='stroke-width: 0.00; stroke: none; fill: #69C8AF; fill-opacity: 0.90;' />
-<polygon points='39.65,45.33 41.47,45.33 41.47,43.51 39.65,43.51 ' style='stroke-width: 0.00; stroke: none; fill: #84D9B1; fill-opacity: 0.90;' />
-<polygon points='39.98,47.06 41.79,47.06 41.79,45.24 39.98,45.24 ' style='stroke-width: 0.00; stroke: none; fill: #69C9AF; fill-opacity: 0.90;' />
-<polygon points='40.80,48.28 42.62,48.28 42.62,46.47 40.80,46.47 ' style='stroke-width: 0.00; stroke: none; fill: #49B9AE; fill-opacity: 0.90;' />
-<polygon points='42.09,49.91 43.91,49.91 43.91,48.10 42.09,48.10 ' style='stroke-width: 0.00; stroke: none; fill: #3CA7AB; fill-opacity: 0.90;' />
-<polygon points='43.81,52.20 45.62,52.20 45.62,50.38 43.81,50.38 ' style='stroke-width: 0.00; stroke: none; fill: #3896A8; fill-opacity: 0.90;' />
-<polygon points='45.88,54.28 47.69,54.28 47.69,52.47 45.88,52.47 ' style='stroke-width: 0.00; stroke: none; fill: #3487A6; fill-opacity: 0.90;' />
-<polygon points='49.34,44.62 51.16,44.62 51.16,42.80 49.34,42.80 ' style='stroke-width: 0.00; stroke: none; fill: #3A9FAA; fill-opacity: 0.90;' />
-<polygon points='48.14,44.49 49.95,44.49 49.95,42.68 48.14,42.68 ' style='stroke-width: 0.00; stroke: none; fill: #3DAFAC; fill-opacity: 0.90;' />
-<polygon points='47.28,45.43 49.09,45.43 49.09,43.62 47.28,43.62 ' style='stroke-width: 0.00; stroke: none; fill: #52BDAE; fill-opacity: 0.90;' />
-<polygon points='46.78,46.38 48.59,46.38 48.59,44.56 46.78,44.56 ' style='stroke-width: 0.00; stroke: none; fill: #6DCBB0; fill-opacity: 0.90;' />
-<polygon points='46.67,47.94 48.48,47.94 48.48,46.12 46.67,46.12 ' style='stroke-width: 0.00; stroke: none; fill: #84D9B1; fill-opacity: 0.90;' />
-<polygon points='46.93,49.80 48.75,49.80 48.75,47.98 46.93,47.98 ' style='stroke-width: 0.00; stroke: none; fill: #6DCBB0; fill-opacity: 0.90;' />
-<polygon points='47.58,50.97 49.39,50.97 49.39,49.15 47.58,49.15 ' style='stroke-width: 0.00; stroke: none; fill: #52BDAE; fill-opacity: 0.90;' />
-<polygon points='48.58,53.60 50.39,53.60 50.39,51.78 48.58,51.78 ' style='stroke-width: 0.00; stroke: none; fill: #3DAFAC; fill-opacity: 0.90;' />
-<polygon points='49.91,55.48 51.73,55.48 51.73,53.67 49.91,53.67 ' style='stroke-width: 0.00; stroke: none; fill: #3A9FAA; fill-opacity: 0.90;' />
-<polygon points='58.88,45.44 60.70,45.44 60.70,43.62 58.88,43.62 ' style='stroke-width: 0.00; stroke: none; fill: #3894A8; fill-opacity: 0.90;' />
-<polygon points='57.55,45.90 59.36,45.90 59.36,44.08 57.55,44.08 ' style='stroke-width: 0.00; stroke: none; fill: #3BA2AA; fill-opacity: 0.90;' />
-<polygon points='56.49,46.39 58.31,46.39 58.31,44.58 56.49,44.58 ' style='stroke-width: 0.00; stroke: none; fill: #3DB1AD; fill-opacity: 0.90;' />
-<polygon points='55.74,47.71 57.56,47.71 57.56,45.90 55.74,45.90 ' style='stroke-width: 0.00; stroke: none; fill: #55BEAE; fill-opacity: 0.90;' />
-<polygon points='55.33,48.60 57.14,48.60 57.14,46.79 55.33,46.79 ' style='stroke-width: 0.00; stroke: none; fill: #6ECBB0; fill-opacity: 0.90;' />
-<polygon points='55.25,50.52 57.06,50.52 57.06,48.71 55.25,48.71 ' style='stroke-width: 0.00; stroke: none; fill: #84D9B1; fill-opacity: 0.90;' />
-<polygon points='55.52,53.02 57.33,53.02 57.33,51.20 55.52,51.20 ' style='stroke-width: 0.00; stroke: none; fill: #6ECBB0; fill-opacity: 0.90;' />
-<polygon points='56.13,55.30 57.94,55.30 57.94,53.49 56.13,53.49 ' style='stroke-width: 0.00; stroke: none; fill: #55BEAE; fill-opacity: 0.90;' />
-<polygon points='57.07,57.96 58.88,57.96 58.88,56.15 57.07,56.15 ' style='stroke-width: 0.00; stroke: none; fill: #3DB1AD; fill-opacity: 0.90;' />
-<polygon points='71.78,45.70 73.59,45.70 73.59,43.88 71.78,43.88 ' style='stroke-width: 0.00; stroke: none; fill: #3584A5; fill-opacity: 0.90;' />
-<polygon points='70.11,46.82 71.92,46.82 71.92,45.00 70.11,45.00 ' style='stroke-width: 0.00; stroke: none; fill: #3792A8; fill-opacity: 0.90;' />
-<polygon points='68.70,47.78 70.52,47.78 70.52,45.96 68.70,45.96 ' style='stroke-width: 0.00; stroke: none; fill: #3AA0AA; fill-opacity: 0.90;' />
-<polygon points='67.59,49.52 69.41,49.52 69.41,47.71 67.59,47.71 ' style='stroke-width: 0.00; stroke: none; fill: #3DAFAC; fill-opacity: 0.90;' />
-<polygon points='66.81,50.69 68.62,50.69 68.62,48.88 66.81,48.88 ' style='stroke-width: 0.00; stroke: none; fill: #53BDAE; fill-opacity: 0.90;' />
-<polygon points='66.37,52.93 68.19,52.93 68.19,51.12 66.37,51.12 ' style='stroke-width: 0.00; stroke: none; fill: #6DCBB0; fill-opacity: 0.90;' />
-<polygon points='66.31,55.44 68.13,55.44 68.13,53.62 66.31,53.62 ' style='stroke-width: 0.00; stroke: none; fill: #84D9B1; fill-opacity: 0.90;' />
-<polygon points='66.63,57.54 68.44,57.54 68.44,55.73 66.63,55.73 ' style='stroke-width: 0.00; stroke: none; fill: #6DCBB0; fill-opacity: 0.90;' />
-<polygon points='67.32,61.02 69.14,61.02 69.14,59.21 67.32,59.21 ' style='stroke-width: 0.00; stroke: none; fill: #53BDAE; fill-opacity: 0.90;' />
-<polygon points='91.15,47.40 92.96,47.40 92.96,45.59 91.15,45.59 ' style='stroke-width: 0.00; stroke: none; fill: #396CA0; fill-opacity: 0.90;' />
-<polygon points='88.83,48.67 90.65,48.67 90.65,46.86 88.83,46.86 ' style='stroke-width: 0.00; stroke: none; fill: #3879A3; fill-opacity: 0.90;' />
-<polygon points='86.75,50.26 88.57,50.26 88.57,48.45 86.75,48.45 ' style='stroke-width: 0.00; stroke: none; fill: #3487A6; fill-opacity: 0.90;' />
-<polygon points='84.97,52.29 86.78,52.29 86.78,50.48 84.97,50.48 ' style='stroke-width: 0.00; stroke: none; fill: #3897A9; fill-opacity: 0.90;' />
-<polygon points='83.54,53.65 85.35,53.65 85.35,51.84 83.54,51.84 ' style='stroke-width: 0.00; stroke: none; fill: #3CA8AB; fill-opacity: 0.90;' />
-<polygon points='82.52,56.39 84.34,56.39 84.34,54.57 82.52,54.57 ' style='stroke-width: 0.00; stroke: none; fill: #49B9AE; fill-opacity: 0.90;' />
-<polygon points='81.97,58.87 83.78,58.87 83.78,57.05 81.97,57.05 ' style='stroke-width: 0.00; stroke: none; fill: #69C9AF; fill-opacity: 0.90;' />
-<polygon points='81.91,62.08 83.72,62.08 83.72,60.27 81.91,60.27 ' style='stroke-width: 0.00; stroke: none; fill: #84D9B1; fill-opacity: 0.90;' />
-<polygon points='82.36,65.59 84.17,65.59 84.17,63.78 82.36,63.78 ' style='stroke-width: 0.00; stroke: none; fill: #69C9AF; fill-opacity: 0.90;' />
-<polygon points='127.17,50.85 128.98,50.85 128.98,49.03 127.17,49.03 ' style='stroke-width: 0.00; stroke: none; fill: #3E4882; fill-opacity: 0.90;' />
-<polygon points='123.57,52.75 125.39,52.75 125.39,50.94 123.57,50.94 ' style='stroke-width: 0.00; stroke: none; fill: #3C528F; fill-opacity: 0.90;' />
-<polygon points='120.10,54.27 121.91,54.27 121.91,52.46 120.10,52.46 ' style='stroke-width: 0.00; stroke: none; fill: #395F9C; fill-opacity: 0.90;' />
-<polygon points='116.83,57.16 118.65,57.16 118.65,55.35 116.83,55.35 ' style='stroke-width: 0.00; stroke: none; fill: #396EA0; fill-opacity: 0.90;' />
-<polygon points='113.91,59.47 115.72,59.47 115.72,57.65 113.91,57.65 ' style='stroke-width: 0.00; stroke: none; fill: #3680A4; fill-opacity: 0.90;' />
-<polygon points='111.47,62.95 113.28,62.95 113.28,61.13 111.47,61.13 ' style='stroke-width: 0.00; stroke: none; fill: #3895A8; fill-opacity: 0.90;' />
-<polygon points='109.67,66.08 111.48,66.08 111.48,64.27 109.67,64.27 ' style='stroke-width: 0.00; stroke: none; fill: #3CACAC; fill-opacity: 0.90;' />
-<polygon points='108.66,69.49 110.48,69.49 110.48,67.67 108.66,67.67 ' style='stroke-width: 0.00; stroke: none; fill: #5EC3AF; fill-opacity: 0.90;' />
-<polygon points='108.57,74.30 110.38,74.30 110.38,72.49 108.57,72.49 ' style='stroke-width: 0.00; stroke: none; fill: #84D9B1; fill-opacity: 0.90;' />
-<text x='66.25' y='22.96' style='font-size: 6.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='3.44px' lengthAdjust='spacingAndGlyphs'>2</text>
-<text x='70.89' y='22.96' style='font-size: 6.00px;fill: #1C2B24; font-family: "DejaVu Sans";' textLength='5.03px' lengthAdjust='spacingAndGlyphs'>×</text>
-<text x='77.13' y='22.96' style='font-size: 6.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='11.92px' lengthAdjust='spacingAndGlyphs'>1.96</text>
-<polyline points='89.85,23.86 91.46,17.79 ' style='stroke-width: 0.75; stroke: #1C2B24;' />
-<polyline points='92.27,21.25 93.04,20.82 93.81,22.96 94.84,17.39 97.82,17.39 ' style='stroke-width: 0.75; stroke: #1C2B24;' />
-<text x='95.48' y='22.96' style='font-size: 6.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='2.03px' lengthAdjust='spacingAndGlyphs'>I</text>
+<polyline points='19.81,66.27 133.23,66.27 ' style='stroke-width: 0.53; stroke: #E6E1D8; stroke-linecap: butt;' />
+<polyline points='19.81,44.23 133.23,44.23 ' style='stroke-width: 0.53; stroke: #E6E1D8; stroke-linecap: butt;' />
+<polyline points='19.81,20.86 133.23,20.86 ' style='stroke-width: 0.53; stroke: #E6E1D8; stroke-linecap: butt;' />
+<polyline points='30.49,76.48 30.49,8.62 ' style='stroke-width: 0.53; stroke: #E6E1D8; stroke-linecap: butt;' />
+<polyline points='63.02,76.48 63.02,8.62 ' style='stroke-width: 0.53; stroke: #E6E1D8; stroke-linecap: butt;' />
+<polyline points='114.57,76.48 114.57,8.62 ' style='stroke-width: 0.53; stroke: #E6E1D8; stroke-linecap: butt;' />
+<line x1='19.81' y1='20.86' x2='133.23' y2='20.86' style='stroke-width: 0.75; stroke: #1C2B24; stroke-dasharray: 1.00,1.00; stroke-linecap: butt;' />
+<polyline points='83.18,20.86 83.94,21.39 84.70,21.92 85.46,22.45 86.22,22.98 86.98,23.52 87.74,24.05 88.50,24.58 89.26,25.11 90.03,25.64 90.79,26.17 91.55,26.70 92.31,27.23 93.07,27.76 93.83,28.30 94.59,28.83 95.35,29.36 96.11,29.89 96.87,30.42 97.64,30.95 98.40,31.48 99.16,32.01 99.92,32.55 100.68,33.08 101.44,33.61 102.20,34.14 102.96,34.67 103.72,35.20 104.48,35.73 105.24,36.26 106.01,36.79 106.77,37.33 107.53,37.86 108.29,38.39 109.05,38.92 109.81,39.45 110.57,39.98 111.33,40.51 112.09,41.04 112.85,41.57 113.61,42.11 114.38,42.64 115.14,43.17 115.90,43.70 116.66,44.23 117.42,44.76 118.18,45.29 118.94,45.82 119.70,46.35 120.46,46.89 121.22,47.42 121.99,47.95 122.75,48.48 123.51,49.01 124.27,49.54 125.03,50.07 125.79,50.60 126.55,51.14 127.31,51.67 128.07,52.20 ' style='stroke-width: 0.85; stroke: #1C2B24; stroke-dasharray: 2.28,2.28; stroke-linecap: butt;' />
+<polyline points='24.97,26.11 29.88,26.55 35.23,27.57 40.08,28.26 44.69,28.92 49.33,30.33 54.23,31.82 59.58,33.10 65.58,35.43 ' style='stroke-width: 0.64; stroke: #6A3D9A; stroke-opacity: 0.55; stroke-linecap: butt;' />
+<polyline points='24.97,30.26 29.58,31.72 37.52,33.23 45.47,35.12 52.55,36.35 58.66,38.17 63.94,39.53 68.54,42.25 72.60,45.08 ' style='stroke-width: 0.64; stroke: #8C510A; stroke-opacity: 0.55; stroke-linecap: butt;' />
+<polyline points='29.88,27.09 30.49,27.02 34.30,27.56 38.87,27.91 43.72,28.59 48.82,30.25 54.29,31.26 60.32,32.78 67.10,35.64 ' style='stroke-width: 0.64; stroke: #6A3D9A; stroke-opacity: 0.55; stroke-linecap: butt;' />
+<polyline points='31.07,30.73 30.49,31.09 32.44,32.36 35.87,33.82 40.03,35.83 44.47,37.67 48.94,39.65 53.31,41.78 57.53,45.96 ' style='stroke-width: 0.64; stroke: #8C510A; stroke-opacity: 0.55; stroke-linecap: butt;' />
+<polyline points='35.23,27.75 34.30,26.94 36.76,27.70 40.64,27.96 45.25,29.16 50.41,29.82 56.16,30.25 62.64,32.72 70.09,35.79 ' style='stroke-width: 0.64; stroke: #6A3D9A; stroke-opacity: 0.55; stroke-linecap: butt;' />
+<polyline points='37.39,32.23 36.36,31.74 36.76,32.53 38.26,34.13 40.57,36.09 43.45,37.88 46.70,40.18 50.20,44.32 53.85,45.76 ' style='stroke-width: 0.64; stroke: #8C510A; stroke-opacity: 0.55; stroke-linecap: butt;' />
+<polyline points='40.08,28.30 38.87,27.80 40.64,27.92 43.99,28.26 48.34,29.20 53.48,30.05 59.41,31.03 66.29,33.01 74.40,36.56 ' style='stroke-width: 0.64; stroke: #6A3D9A; stroke-opacity: 0.55; stroke-linecap: butt;' />
+<polyline points='43.99,32.98 43.13,32.51 43.17,33.63 43.99,34.57 45.48,36.71 47.52,37.91 50.02,41.37 52.90,44.94 56.09,48.35 ' style='stroke-width: 0.64; stroke: #8C510A; stroke-opacity: 0.55; stroke-linecap: butt;' />
+<polyline points='44.69,29.06 43.72,28.27 45.25,28.52 48.34,28.91 52.55,29.76 57.71,30.84 63.86,31.61 71.19,34.08 80.08,37.27 ' style='stroke-width: 0.64; stroke: #6A3D9A; stroke-opacity: 0.55; stroke-linecap: butt;' />
+<polyline points='51.43,33.38 50.81,33.59 50.81,34.63 51.40,35.00 52.55,37.31 54.21,40.26 56.34,42.04 58.90,46.46 61.88,50.96 ' style='stroke-width: 0.64; stroke: #8C510A; stroke-opacity: 0.55; stroke-linecap: butt;' />
+<polyline points='49.33,30.21 48.82,29.32 50.41,29.47 53.48,29.89 57.71,30.99 63.02,31.16 69.50,32.71 77.44,34.78 87.36,39.01 ' style='stroke-width: 0.64; stroke: #6A3D9A; stroke-opacity: 0.55; stroke-linecap: butt;' />
+<polyline points='60.26,34.36 59.86,35.04 59.93,35.01 60.47,36.35 61.50,38.59 63.02,42.24 65.02,44.87 67.52,48.43 70.52,52.70 ' style='stroke-width: 0.64; stroke: #8C510A; stroke-opacity: 0.55; stroke-linecap: butt;' />
+<polyline points='54.23,31.48 54.29,30.98 56.16,30.37 59.41,30.81 63.86,31.56 69.50,32.23 76.52,33.65 85.33,36.38 96.78,41.08 ' style='stroke-width: 0.64; stroke: #6A3D9A; stroke-opacity: 0.55; stroke-linecap: butt;' />
+<polyline points='71.28,35.62 71.09,35.78 71.28,37.22 71.88,38.16 72.92,40.38 74.45,43.31 76.52,47.04 79.16,51.47 82.44,55.92 ' style='stroke-width: 0.64; stroke: #8C510A; stroke-opacity: 0.55; stroke-linecap: butt;' />
+<polyline points='59.58,33.12 60.32,32.79 62.64,32.82 66.29,32.68 71.19,33.74 77.44,34.33 85.33,36.36 95.55,39.33 109.45,44.94 ' style='stroke-width: 0.64; stroke: #6A3D9A; stroke-opacity: 0.55; stroke-linecap: butt;' />
+<polyline points='85.82,36.46 85.92,37.31 86.34,39.53 87.12,40.37 88.35,43.79 90.09,46.34 92.44,51.17 95.55,55.90 99.54,61.64 ' style='stroke-width: 0.64; stroke: #8C510A; stroke-opacity: 0.55; stroke-linecap: butt;' />
+<polyline points='65.58,35.35 67.10,35.43 70.09,36.02 74.40,36.16 80.08,36.92 87.36,38.46 96.78,40.63 109.45,45.29 128.07,53.93 ' style='stroke-width: 0.64; stroke: #6A3D9A; stroke-opacity: 0.55; stroke-linecap: butt;' />
+<polyline points='106.61,40.17 107.37,41.02 108.42,42.98 109.84,45.11 111.73,48.26 114.24,52.91 117.57,58.95 122.03,64.48 128.07,73.39 ' style='stroke-width: 0.64; stroke: #8C510A; stroke-opacity: 0.55; stroke-linecap: butt;' />
+<circle cx='24.97' cy='26.11' r='0.85' style='stroke-width: 0.00; stroke: none; fill: #6A3D9A; fill-opacity: 0.90;' />
+<circle cx='29.88' cy='26.55' r='0.85' style='stroke-width: 0.00; stroke: none; fill: #6A3D9A; fill-opacity: 0.90;' />
+<circle cx='35.23' cy='27.57' r='0.85' style='stroke-width: 0.00; stroke: none; fill: #6A3D9A; fill-opacity: 0.90;' />
+<circle cx='40.08' cy='28.26' r='0.85' style='stroke-width: 0.00; stroke: none; fill: #6A3D9A; fill-opacity: 0.90;' />
+<circle cx='44.69' cy='28.92' r='0.85' style='stroke-width: 0.00; stroke: none; fill: #6A3D9A; fill-opacity: 0.90;' />
+<circle cx='49.33' cy='30.33' r='0.85' style='stroke-width: 0.00; stroke: none; fill: #6A3D9A; fill-opacity: 0.90;' />
+<circle cx='54.23' cy='31.82' r='0.85' style='stroke-width: 0.00; stroke: none; fill: #6A3D9A; fill-opacity: 0.90;' />
+<circle cx='59.58' cy='33.10' r='0.85' style='stroke-width: 0.00; stroke: none; fill: #6A3D9A; fill-opacity: 0.90;' />
+<circle cx='65.58' cy='35.43' r='0.85' style='stroke-width: 0.00; stroke: none; fill: #6A3D9A; fill-opacity: 0.90;' />
+<circle cx='29.88' cy='27.09' r='0.85' style='stroke-width: 0.00; stroke: none; fill: #6A3D9A; fill-opacity: 0.90;' />
+<circle cx='30.49' cy='27.02' r='0.85' style='stroke-width: 0.00; stroke: none; fill: #6A3D9A; fill-opacity: 0.90;' />
+<circle cx='34.30' cy='27.56' r='0.85' style='stroke-width: 0.00; stroke: none; fill: #6A3D9A; fill-opacity: 0.90;' />
+<circle cx='38.87' cy='27.91' r='0.85' style='stroke-width: 0.00; stroke: none; fill: #6A3D9A; fill-opacity: 0.90;' />
+<circle cx='43.72' cy='28.59' r='0.85' style='stroke-width: 0.00; stroke: none; fill: #6A3D9A; fill-opacity: 0.90;' />
+<circle cx='48.82' cy='30.25' r='0.85' style='stroke-width: 0.00; stroke: none; fill: #6A3D9A; fill-opacity: 0.90;' />
+<circle cx='54.29' cy='31.26' r='0.85' style='stroke-width: 0.00; stroke: none; fill: #6A3D9A; fill-opacity: 0.90;' />
+<circle cx='60.32' cy='32.78' r='0.85' style='stroke-width: 0.00; stroke: none; fill: #6A3D9A; fill-opacity: 0.90;' />
+<circle cx='67.10' cy='35.64' r='0.85' style='stroke-width: 0.00; stroke: none; fill: #6A3D9A; fill-opacity: 0.90;' />
+<circle cx='35.23' cy='27.75' r='0.85' style='stroke-width: 0.00; stroke: none; fill: #6A3D9A; fill-opacity: 0.90;' />
+<circle cx='34.30' cy='26.94' r='0.85' style='stroke-width: 0.00; stroke: none; fill: #6A3D9A; fill-opacity: 0.90;' />
+<circle cx='36.76' cy='27.70' r='0.85' style='stroke-width: 0.00; stroke: none; fill: #6A3D9A; fill-opacity: 0.90;' />
+<circle cx='40.64' cy='27.96' r='0.85' style='stroke-width: 0.00; stroke: none; fill: #6A3D9A; fill-opacity: 0.90;' />
+<circle cx='45.25' cy='29.16' r='0.85' style='stroke-width: 0.00; stroke: none; fill: #6A3D9A; fill-opacity: 0.90;' />
+<circle cx='50.41' cy='29.82' r='0.85' style='stroke-width: 0.00; stroke: none; fill: #6A3D9A; fill-opacity: 0.90;' />
+<circle cx='56.16' cy='30.25' r='0.85' style='stroke-width: 0.00; stroke: none; fill: #6A3D9A; fill-opacity: 0.90;' />
+<circle cx='62.64' cy='32.72' r='0.85' style='stroke-width: 0.00; stroke: none; fill: #6A3D9A; fill-opacity: 0.90;' />
+<circle cx='70.09' cy='35.79' r='0.85' style='stroke-width: 0.00; stroke: none; fill: #6A3D9A; fill-opacity: 0.90;' />
+<circle cx='40.08' cy='28.30' r='0.85' style='stroke-width: 0.00; stroke: none; fill: #6A3D9A; fill-opacity: 0.90;' />
+<circle cx='38.87' cy='27.80' r='0.85' style='stroke-width: 0.00; stroke: none; fill: #6A3D9A; fill-opacity: 0.90;' />
+<circle cx='40.64' cy='27.92' r='0.85' style='stroke-width: 0.00; stroke: none; fill: #6A3D9A; fill-opacity: 0.90;' />
+<circle cx='43.99' cy='28.26' r='0.85' style='stroke-width: 0.00; stroke: none; fill: #6A3D9A; fill-opacity: 0.90;' />
+<circle cx='48.34' cy='29.20' r='0.85' style='stroke-width: 0.00; stroke: none; fill: #6A3D9A; fill-opacity: 0.90;' />
+<circle cx='53.48' cy='30.05' r='0.85' style='stroke-width: 0.00; stroke: none; fill: #6A3D9A; fill-opacity: 0.90;' />
+<circle cx='59.41' cy='31.03' r='0.85' style='stroke-width: 0.00; stroke: none; fill: #6A3D9A; fill-opacity: 0.90;' />
+<circle cx='66.29' cy='33.01' r='0.85' style='stroke-width: 0.00; stroke: none; fill: #6A3D9A; fill-opacity: 0.90;' />
+<circle cx='74.40' cy='36.56' r='0.85' style='stroke-width: 0.00; stroke: none; fill: #6A3D9A; fill-opacity: 0.90;' />
+<circle cx='44.69' cy='29.06' r='0.85' style='stroke-width: 0.00; stroke: none; fill: #6A3D9A; fill-opacity: 0.90;' />
+<circle cx='43.72' cy='28.27' r='0.85' style='stroke-width: 0.00; stroke: none; fill: #6A3D9A; fill-opacity: 0.90;' />
+<circle cx='45.25' cy='28.52' r='0.85' style='stroke-width: 0.00; stroke: none; fill: #6A3D9A; fill-opacity: 0.90;' />
+<circle cx='48.34' cy='28.91' r='0.85' style='stroke-width: 0.00; stroke: none; fill: #6A3D9A; fill-opacity: 0.90;' />
+<circle cx='52.55' cy='29.76' r='0.85' style='stroke-width: 0.00; stroke: none; fill: #6A3D9A; fill-opacity: 0.90;' />
+<circle cx='57.71' cy='30.84' r='0.85' style='stroke-width: 0.00; stroke: none; fill: #6A3D9A; fill-opacity: 0.90;' />
+<circle cx='63.86' cy='31.61' r='0.85' style='stroke-width: 0.00; stroke: none; fill: #6A3D9A; fill-opacity: 0.90;' />
+<circle cx='71.19' cy='34.08' r='0.85' style='stroke-width: 0.00; stroke: none; fill: #6A3D9A; fill-opacity: 0.90;' />
+<circle cx='80.08' cy='37.27' r='0.85' style='stroke-width: 0.00; stroke: none; fill: #6A3D9A; fill-opacity: 0.90;' />
+<circle cx='49.33' cy='30.21' r='0.85' style='stroke-width: 0.00; stroke: none; fill: #6A3D9A; fill-opacity: 0.90;' />
+<circle cx='48.82' cy='29.32' r='0.85' style='stroke-width: 0.00; stroke: none; fill: #6A3D9A; fill-opacity: 0.90;' />
+<circle cx='50.41' cy='29.47' r='0.85' style='stroke-width: 0.00; stroke: none; fill: #6A3D9A; fill-opacity: 0.90;' />
+<circle cx='53.48' cy='29.89' r='0.85' style='stroke-width: 0.00; stroke: none; fill: #6A3D9A; fill-opacity: 0.90;' />
+<circle cx='57.71' cy='30.99' r='0.85' style='stroke-width: 0.00; stroke: none; fill: #6A3D9A; fill-opacity: 0.90;' />
+<circle cx='63.02' cy='31.16' r='0.85' style='stroke-width: 0.00; stroke: none; fill: #6A3D9A; fill-opacity: 0.90;' />
+<circle cx='69.50' cy='32.71' r='0.85' style='stroke-width: 0.00; stroke: none; fill: #6A3D9A; fill-opacity: 0.90;' />
+<circle cx='77.44' cy='34.78' r='0.85' style='stroke-width: 0.00; stroke: none; fill: #6A3D9A; fill-opacity: 0.90;' />
+<circle cx='87.36' cy='39.01' r='0.85' style='stroke-width: 0.00; stroke: none; fill: #6A3D9A; fill-opacity: 0.90;' />
+<circle cx='54.23' cy='31.48' r='0.85' style='stroke-width: 0.00; stroke: none; fill: #6A3D9A; fill-opacity: 0.90;' />
+<circle cx='54.29' cy='30.98' r='0.85' style='stroke-width: 0.00; stroke: none; fill: #6A3D9A; fill-opacity: 0.90;' />
+<circle cx='56.16' cy='30.37' r='0.85' style='stroke-width: 0.00; stroke: none; fill: #6A3D9A; fill-opacity: 0.90;' />
+<circle cx='59.41' cy='30.81' r='0.85' style='stroke-width: 0.00; stroke: none; fill: #6A3D9A; fill-opacity: 0.90;' />
+<circle cx='63.86' cy='31.56' r='0.85' style='stroke-width: 0.00; stroke: none; fill: #6A3D9A; fill-opacity: 0.90;' />
+<circle cx='69.50' cy='32.23' r='0.85' style='stroke-width: 0.00; stroke: none; fill: #6A3D9A; fill-opacity: 0.90;' />
+<circle cx='76.52' cy='33.65' r='0.85' style='stroke-width: 0.00; stroke: none; fill: #6A3D9A; fill-opacity: 0.90;' />
+<circle cx='85.33' cy='36.38' r='0.85' style='stroke-width: 0.00; stroke: none; fill: #6A3D9A; fill-opacity: 0.90;' />
+<circle cx='96.78' cy='41.08' r='0.85' style='stroke-width: 0.00; stroke: none; fill: #6A3D9A; fill-opacity: 0.90;' />
+<circle cx='59.58' cy='33.12' r='0.85' style='stroke-width: 0.00; stroke: none; fill: #6A3D9A; fill-opacity: 0.90;' />
+<circle cx='60.32' cy='32.79' r='0.85' style='stroke-width: 0.00; stroke: none; fill: #6A3D9A; fill-opacity: 0.90;' />
+<circle cx='62.64' cy='32.82' r='0.85' style='stroke-width: 0.00; stroke: none; fill: #6A3D9A; fill-opacity: 0.90;' />
+<circle cx='66.29' cy='32.68' r='0.85' style='stroke-width: 0.00; stroke: none; fill: #6A3D9A; fill-opacity: 0.90;' />
+<circle cx='71.19' cy='33.74' r='0.85' style='stroke-width: 0.00; stroke: none; fill: #6A3D9A; fill-opacity: 0.90;' />
+<circle cx='77.44' cy='34.33' r='0.85' style='stroke-width: 0.00; stroke: none; fill: #6A3D9A; fill-opacity: 0.90;' />
+<circle cx='85.33' cy='36.36' r='0.85' style='stroke-width: 0.00; stroke: none; fill: #6A3D9A; fill-opacity: 0.90;' />
+<circle cx='95.55' cy='39.33' r='0.85' style='stroke-width: 0.00; stroke: none; fill: #6A3D9A; fill-opacity: 0.90;' />
+<circle cx='109.45' cy='44.94' r='0.85' style='stroke-width: 0.00; stroke: none; fill: #6A3D9A; fill-opacity: 0.90;' />
+<circle cx='65.58' cy='35.35' r='0.85' style='stroke-width: 0.00; stroke: none; fill: #6A3D9A; fill-opacity: 0.90;' />
+<circle cx='67.10' cy='35.43' r='0.85' style='stroke-width: 0.00; stroke: none; fill: #6A3D9A; fill-opacity: 0.90;' />
+<circle cx='70.09' cy='36.02' r='0.85' style='stroke-width: 0.00; stroke: none; fill: #6A3D9A; fill-opacity: 0.90;' />
+<circle cx='74.40' cy='36.16' r='0.85' style='stroke-width: 0.00; stroke: none; fill: #6A3D9A; fill-opacity: 0.90;' />
+<circle cx='80.08' cy='36.92' r='0.85' style='stroke-width: 0.00; stroke: none; fill: #6A3D9A; fill-opacity: 0.90;' />
+<circle cx='87.36' cy='38.46' r='0.85' style='stroke-width: 0.00; stroke: none; fill: #6A3D9A; fill-opacity: 0.90;' />
+<circle cx='96.78' cy='40.63' r='0.85' style='stroke-width: 0.00; stroke: none; fill: #6A3D9A; fill-opacity: 0.90;' />
+<circle cx='109.45' cy='45.29' r='0.85' style='stroke-width: 0.00; stroke: none; fill: #6A3D9A; fill-opacity: 0.90;' />
+<circle cx='128.07' cy='53.93' r='0.85' style='stroke-width: 0.00; stroke: none; fill: #6A3D9A; fill-opacity: 0.90;' />
+<polygon points='24.97,28.94 26.11,30.93 23.82,30.93 ' style='stroke-width: 0.00; stroke: none; fill: #8C510A; fill-opacity: 0.90;' />
+<polygon points='29.58,30.39 30.73,32.38 28.44,32.38 ' style='stroke-width: 0.00; stroke: none; fill: #8C510A; fill-opacity: 0.90;' />
+<polygon points='37.52,31.90 38.67,33.89 36.37,33.89 ' style='stroke-width: 0.00; stroke: none; fill: #8C510A; fill-opacity: 0.90;' />
+<polygon points='45.47,33.80 46.62,35.79 44.32,35.79 ' style='stroke-width: 0.00; stroke: none; fill: #8C510A; fill-opacity: 0.90;' />
+<polygon points='52.55,35.02 53.70,37.01 51.40,37.01 ' style='stroke-width: 0.00; stroke: none; fill: #8C510A; fill-opacity: 0.90;' />
+<polygon points='58.66,36.84 59.81,38.83 57.52,38.83 ' style='stroke-width: 0.00; stroke: none; fill: #8C510A; fill-opacity: 0.90;' />
+<polygon points='63.94,38.20 65.09,40.19 62.79,40.19 ' style='stroke-width: 0.00; stroke: none; fill: #8C510A; fill-opacity: 0.90;' />
+<polygon points='68.54,40.92 69.69,42.91 67.39,42.91 ' style='stroke-width: 0.00; stroke: none; fill: #8C510A; fill-opacity: 0.90;' />
+<polygon points='72.60,43.75 73.75,45.75 71.45,45.75 ' style='stroke-width: 0.00; stroke: none; fill: #8C510A; fill-opacity: 0.90;' />
+<polygon points='31.07,29.41 32.22,31.40 29.92,31.40 ' style='stroke-width: 0.00; stroke: none; fill: #8C510A; fill-opacity: 0.90;' />
+<polygon points='30.49,29.76 31.64,31.75 29.34,31.75 ' style='stroke-width: 0.00; stroke: none; fill: #8C510A; fill-opacity: 0.90;' />
+<polygon points='32.44,31.03 33.59,33.02 31.29,33.02 ' style='stroke-width: 0.00; stroke: none; fill: #8C510A; fill-opacity: 0.90;' />
+<polygon points='35.87,32.49 37.02,34.48 34.72,34.48 ' style='stroke-width: 0.00; stroke: none; fill: #8C510A; fill-opacity: 0.90;' />
+<polygon points='40.03,34.51 41.18,36.50 38.88,36.50 ' style='stroke-width: 0.00; stroke: none; fill: #8C510A; fill-opacity: 0.90;' />
+<polygon points='44.47,36.35 45.62,38.34 43.32,38.34 ' style='stroke-width: 0.00; stroke: none; fill: #8C510A; fill-opacity: 0.90;' />
+<polygon points='48.94,38.32 50.09,40.31 47.79,40.31 ' style='stroke-width: 0.00; stroke: none; fill: #8C510A; fill-opacity: 0.90;' />
+<polygon points='53.31,40.46 54.46,42.45 52.16,42.45 ' style='stroke-width: 0.00; stroke: none; fill: #8C510A; fill-opacity: 0.90;' />
+<polygon points='57.53,44.63 58.68,46.62 56.38,46.62 ' style='stroke-width: 0.00; stroke: none; fill: #8C510A; fill-opacity: 0.90;' />
+<polygon points='37.39,30.90 38.54,32.89 36.24,32.89 ' style='stroke-width: 0.00; stroke: none; fill: #8C510A; fill-opacity: 0.90;' />
+<polygon points='36.36,30.41 37.51,32.40 35.21,32.40 ' style='stroke-width: 0.00; stroke: none; fill: #8C510A; fill-opacity: 0.90;' />
+<polygon points='36.76,31.20 37.91,33.19 35.61,33.19 ' style='stroke-width: 0.00; stroke: none; fill: #8C510A; fill-opacity: 0.90;' />
+<polygon points='38.26,32.80 39.41,34.79 37.11,34.79 ' style='stroke-width: 0.00; stroke: none; fill: #8C510A; fill-opacity: 0.90;' />
+<polygon points='40.57,34.77 41.72,36.76 39.42,36.76 ' style='stroke-width: 0.00; stroke: none; fill: #8C510A; fill-opacity: 0.90;' />
+<polygon points='43.45,36.56 44.60,38.55 42.30,38.55 ' style='stroke-width: 0.00; stroke: none; fill: #8C510A; fill-opacity: 0.90;' />
+<polygon points='46.70,38.85 47.85,40.84 45.55,40.84 ' style='stroke-width: 0.00; stroke: none; fill: #8C510A; fill-opacity: 0.90;' />
+<polygon points='50.20,42.99 51.35,44.98 49.05,44.98 ' style='stroke-width: 0.00; stroke: none; fill: #8C510A; fill-opacity: 0.90;' />
+<polygon points='53.85,44.44 55.00,46.43 52.70,46.43 ' style='stroke-width: 0.00; stroke: none; fill: #8C510A; fill-opacity: 0.90;' />
+<polygon points='43.99,31.65 45.14,33.65 42.84,33.65 ' style='stroke-width: 0.00; stroke: none; fill: #8C510A; fill-opacity: 0.90;' />
+<polygon points='43.13,31.19 44.28,33.18 41.98,33.18 ' style='stroke-width: 0.00; stroke: none; fill: #8C510A; fill-opacity: 0.90;' />
+<polygon points='43.17,32.31 44.32,34.30 42.02,34.30 ' style='stroke-width: 0.00; stroke: none; fill: #8C510A; fill-opacity: 0.90;' />
+<polygon points='43.99,33.25 45.14,35.24 42.84,35.24 ' style='stroke-width: 0.00; stroke: none; fill: #8C510A; fill-opacity: 0.90;' />
+<polygon points='45.48,35.38 46.63,37.38 44.33,37.38 ' style='stroke-width: 0.00; stroke: none; fill: #8C510A; fill-opacity: 0.90;' />
+<polygon points='47.52,36.58 48.67,38.57 46.37,38.57 ' style='stroke-width: 0.00; stroke: none; fill: #8C510A; fill-opacity: 0.90;' />
+<polygon points='50.02,40.04 51.17,42.03 48.87,42.03 ' style='stroke-width: 0.00; stroke: none; fill: #8C510A; fill-opacity: 0.90;' />
+<polygon points='52.90,43.61 54.05,45.60 51.75,45.60 ' style='stroke-width: 0.00; stroke: none; fill: #8C510A; fill-opacity: 0.90;' />
+<polygon points='56.09,47.02 57.24,49.01 54.94,49.01 ' style='stroke-width: 0.00; stroke: none; fill: #8C510A; fill-opacity: 0.90;' />
+<polygon points='51.43,32.05 52.58,34.04 50.28,34.04 ' style='stroke-width: 0.00; stroke: none; fill: #8C510A; fill-opacity: 0.90;' />
+<polygon points='50.81,32.26 51.95,34.25 49.66,34.25 ' style='stroke-width: 0.00; stroke: none; fill: #8C510A; fill-opacity: 0.90;' />
+<polygon points='50.81,33.31 51.96,35.30 49.66,35.30 ' style='stroke-width: 0.00; stroke: none; fill: #8C510A; fill-opacity: 0.90;' />
+<polygon points='51.40,33.67 52.55,35.66 50.25,35.66 ' style='stroke-width: 0.00; stroke: none; fill: #8C510A; fill-opacity: 0.90;' />
+<polygon points='52.55,35.98 53.70,37.97 51.40,37.97 ' style='stroke-width: 0.00; stroke: none; fill: #8C510A; fill-opacity: 0.90;' />
+<polygon points='54.21,38.94 55.35,40.93 53.06,40.93 ' style='stroke-width: 0.00; stroke: none; fill: #8C510A; fill-opacity: 0.90;' />
+<polygon points='56.34,40.71 57.48,42.71 55.19,42.71 ' style='stroke-width: 0.00; stroke: none; fill: #8C510A; fill-opacity: 0.90;' />
+<polygon points='58.90,45.13 60.05,47.12 57.75,47.12 ' style='stroke-width: 0.00; stroke: none; fill: #8C510A; fill-opacity: 0.90;' />
+<polygon points='61.88,49.63 63.03,51.63 60.73,51.63 ' style='stroke-width: 0.00; stroke: none; fill: #8C510A; fill-opacity: 0.90;' />
+<polygon points='60.26,33.04 61.41,35.03 59.11,35.03 ' style='stroke-width: 0.00; stroke: none; fill: #8C510A; fill-opacity: 0.90;' />
+<polygon points='59.86,33.71 61.01,35.70 58.71,35.70 ' style='stroke-width: 0.00; stroke: none; fill: #8C510A; fill-opacity: 0.90;' />
+<polygon points='59.93,33.68 61.08,35.67 58.78,35.67 ' style='stroke-width: 0.00; stroke: none; fill: #8C510A; fill-opacity: 0.90;' />
+<polygon points='60.47,35.02 61.62,37.02 59.32,37.02 ' style='stroke-width: 0.00; stroke: none; fill: #8C510A; fill-opacity: 0.90;' />
+<polygon points='61.50,37.26 62.65,39.25 60.35,39.25 ' style='stroke-width: 0.00; stroke: none; fill: #8C510A; fill-opacity: 0.90;' />
+<polygon points='63.02,40.91 64.17,42.90 61.87,42.90 ' style='stroke-width: 0.00; stroke: none; fill: #8C510A; fill-opacity: 0.90;' />
+<polygon points='65.02,43.55 66.17,45.54 63.87,45.54 ' style='stroke-width: 0.00; stroke: none; fill: #8C510A; fill-opacity: 0.90;' />
+<polygon points='67.52,47.10 68.67,49.09 66.37,49.09 ' style='stroke-width: 0.00; stroke: none; fill: #8C510A; fill-opacity: 0.90;' />
+<polygon points='70.52,51.37 71.67,53.36 69.37,53.36 ' style='stroke-width: 0.00; stroke: none; fill: #8C510A; fill-opacity: 0.90;' />
+<polygon points='71.28,34.29 72.42,36.28 70.13,36.28 ' style='stroke-width: 0.00; stroke: none; fill: #8C510A; fill-opacity: 0.90;' />
+<polygon points='71.09,34.45 72.24,36.44 69.94,36.44 ' style='stroke-width: 0.00; stroke: none; fill: #8C510A; fill-opacity: 0.90;' />
+<polygon points='71.28,35.90 72.43,37.89 70.13,37.89 ' style='stroke-width: 0.00; stroke: none; fill: #8C510A; fill-opacity: 0.90;' />
+<polygon points='71.88,36.83 73.03,38.82 70.73,38.82 ' style='stroke-width: 0.00; stroke: none; fill: #8C510A; fill-opacity: 0.90;' />
+<polygon points='72.92,39.05 74.07,41.04 71.77,41.04 ' style='stroke-width: 0.00; stroke: none; fill: #8C510A; fill-opacity: 0.90;' />
+<polygon points='74.45,41.98 75.60,43.97 73.31,43.97 ' style='stroke-width: 0.00; stroke: none; fill: #8C510A; fill-opacity: 0.90;' />
+<polygon points='76.52,45.71 77.67,47.70 75.37,47.70 ' style='stroke-width: 0.00; stroke: none; fill: #8C510A; fill-opacity: 0.90;' />
+<polygon points='79.16,50.15 80.31,52.14 78.01,52.14 ' style='stroke-width: 0.00; stroke: none; fill: #8C510A; fill-opacity: 0.90;' />
+<polygon points='82.44,54.59 83.59,56.58 81.29,56.58 ' style='stroke-width: 0.00; stroke: none; fill: #8C510A; fill-opacity: 0.90;' />
+<polygon points='85.82,35.13 86.97,37.13 84.67,37.13 ' style='stroke-width: 0.00; stroke: none; fill: #8C510A; fill-opacity: 0.90;' />
+<polygon points='85.92,35.98 87.07,37.97 84.77,37.97 ' style='stroke-width: 0.00; stroke: none; fill: #8C510A; fill-opacity: 0.90;' />
+<polygon points='86.34,38.21 87.49,40.20 85.19,40.20 ' style='stroke-width: 0.00; stroke: none; fill: #8C510A; fill-opacity: 0.90;' />
+<polygon points='87.12,39.04 88.27,41.03 85.97,41.03 ' style='stroke-width: 0.00; stroke: none; fill: #8C510A; fill-opacity: 0.90;' />
+<polygon points='88.35,42.46 89.50,44.45 87.20,44.45 ' style='stroke-width: 0.00; stroke: none; fill: #8C510A; fill-opacity: 0.90;' />
+<polygon points='90.09,45.02 91.24,47.01 88.94,47.01 ' style='stroke-width: 0.00; stroke: none; fill: #8C510A; fill-opacity: 0.90;' />
+<polygon points='92.44,49.84 93.59,51.83 91.30,51.83 ' style='stroke-width: 0.00; stroke: none; fill: #8C510A; fill-opacity: 0.90;' />
+<polygon points='95.55,54.58 96.70,56.57 94.40,56.57 ' style='stroke-width: 0.00; stroke: none; fill: #8C510A; fill-opacity: 0.90;' />
+<polygon points='99.54,60.31 100.69,62.30 98.39,62.30 ' style='stroke-width: 0.00; stroke: none; fill: #8C510A; fill-opacity: 0.90;' />
+<polygon points='106.61,38.84 107.76,40.83 105.46,40.83 ' style='stroke-width: 0.00; stroke: none; fill: #8C510A; fill-opacity: 0.90;' />
+<polygon points='107.37,39.69 108.52,41.68 106.22,41.68 ' style='stroke-width: 0.00; stroke: none; fill: #8C510A; fill-opacity: 0.90;' />
+<polygon points='108.42,41.65 109.57,43.65 107.27,43.65 ' style='stroke-width: 0.00; stroke: none; fill: #8C510A; fill-opacity: 0.90;' />
+<polygon points='109.84,43.78 110.99,45.77 108.69,45.77 ' style='stroke-width: 0.00; stroke: none; fill: #8C510A; fill-opacity: 0.90;' />
+<polygon points='111.73,46.94 112.88,48.93 110.58,48.93 ' style='stroke-width: 0.00; stroke: none; fill: #8C510A; fill-opacity: 0.90;' />
+<polygon points='114.24,51.59 115.39,53.58 113.09,53.58 ' style='stroke-width: 0.00; stroke: none; fill: #8C510A; fill-opacity: 0.90;' />
+<polygon points='117.57,57.62 118.72,59.61 116.42,59.61 ' style='stroke-width: 0.00; stroke: none; fill: #8C510A; fill-opacity: 0.90;' />
+<polygon points='122.03,63.15 123.18,65.15 120.88,65.15 ' style='stroke-width: 0.00; stroke: none; fill: #8C510A; fill-opacity: 0.90;' />
+<polygon points='128.07,72.07 129.22,74.06 126.92,74.06 ' style='stroke-width: 0.00; stroke: none; fill: #8C510A; fill-opacity: 0.90;' />
+<text x='86.52' y='17.40' style='font-size: 6.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='3.44px' lengthAdjust='spacingAndGlyphs'>2</text>
+<text x='91.16' y='17.40' style='font-size: 6.00px;fill: #1C2B24; font-family: "DejaVu Sans";' textLength='5.03px' lengthAdjust='spacingAndGlyphs'>×</text>
+<text x='97.40' y='17.40' style='font-size: 6.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='11.92px' lengthAdjust='spacingAndGlyphs'>1.96</text>
+<polyline points='110.12,18.29 111.73,12.22 ' style='stroke-width: 0.75; stroke: #1C2B24;' />
+<polyline points='112.54,15.68 113.31,15.26 114.08,17.40 115.11,11.83 118.09,11.83 ' style='stroke-width: 0.75; stroke: #1C2B24;' />
+<text x='115.75' y='17.40' style='font-size: 6.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='2.03px' lengthAdjust='spacingAndGlyphs'>I</text>
+<text x='24.97' y='18.29' style='font-size: 6.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='38.62px' lengthAdjust='spacingAndGlyphs'>width of [0, 1]</text>
 </g>
 <g clip-path='url(#cpMC4wMHwxNDEuNzN8MC4wMHw5Ni4zOA==)'>
-<text x='17.12' y='60.96' text-anchor='end' style='font-size: 6.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='8.48px' lengthAdjust='spacingAndGlyphs'>0.5</text>
-<text x='17.12' y='36.09' text-anchor='end' style='font-size: 6.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='8.48px' lengthAdjust='spacingAndGlyphs'>1.0</text>
-<text x='17.12' y='11.23' text-anchor='end' style='font-size: 6.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='8.48px' lengthAdjust='spacingAndGlyphs'>2.0</text>
-<text x='29.50' y='83.45' text-anchor='middle' style='font-size: 6.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='3.44px' lengthAdjust='spacingAndGlyphs'>5</text>
-<text x='56.16' y='83.45' text-anchor='middle' style='font-size: 6.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='6.88px' lengthAdjust='spacingAndGlyphs'>10</text>
-<text x='98.41' y='83.45' text-anchor='middle' style='font-size: 6.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='6.88px' lengthAdjust='spacingAndGlyphs'>30</text>
-<text x='118.06' y='83.45' text-anchor='middle' style='font-size: 6.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='6.88px' lengthAdjust='spacingAndGlyphs'>50</text>
+<text x='17.12' y='68.41' text-anchor='end' style='font-size: 6.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='8.48px' lengthAdjust='spacingAndGlyphs'>0.5</text>
+<text x='17.12' y='46.37' text-anchor='end' style='font-size: 6.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='8.48px' lengthAdjust='spacingAndGlyphs'>0.7</text>
+<text x='17.12' y='23.00' text-anchor='end' style='font-size: 6.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='8.48px' lengthAdjust='spacingAndGlyphs'>1.0</text>
+<text x='30.49' y='83.45' text-anchor='middle' style='font-size: 6.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='3.44px' lengthAdjust='spacingAndGlyphs'>5</text>
+<text x='63.02' y='83.45' text-anchor='middle' style='font-size: 6.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='6.88px' lengthAdjust='spacingAndGlyphs'>10</text>
+<text x='114.57' y='83.45' text-anchor='middle' style='font-size: 6.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='6.88px' lengthAdjust='spacingAndGlyphs'>30</text>
 <text x='27.88' y='92.08' style='font-size: 6.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='53.67px' lengthAdjust='spacingAndGlyphs'>Fisher information </text>
 <text x='81.55' y='92.08' style='font-size: 6.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='2.03px' lengthAdjust='spacingAndGlyphs'>I</text>
 <text x='83.59' y='92.08' style='font-size: 7.50px;fill: #1C2B24; font-family: "DejaVu Sans";' textLength='2.92px' lengthAdjust='spacingAndGlyphs'>(</text>

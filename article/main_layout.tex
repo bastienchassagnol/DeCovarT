@@ -642,15 +642,37 @@ estimate some of these terms from the bulk cohort, DeCovarT plugs in
 
 \begin{figure}[ht]
   \centering
-  \includegraphics[width=\textwidth]{"figs/Figure 3, panel A.png"}
-  \caption{Bivariate toy, panel~A.
-    Centre: root-mean-square error of the estimated fractions on the \((\rho_{1},\rho_{2})\) grid
-    (colour scale about \(0.10\) to \(0.20\)); the lower the error, the less noisy and biased the estimate.
-    Four insets: two-gene densities at the correlation corners, with the \(95\%\) ellipses of the purified types
-    and their centroids.
-    Outer panels: Monte Carlo distributions of \(\hat{\boldsymbol{p}}\) as rainclouds, for \texttt{lsei},
-    Newton--Raphson, L-BFGS-B and the Firth fit.
-    Black squares and arrows mark which grid cell each density belongs to.}
+  \includegraphics[width=\textwidth]{figs/fig02_bivariate_single_cell.pdf}
+  \caption{Two genes, two cell types: what sets the error of the estimated fraction \(\hat p_{1}\).
+    \textbf{a},~Simulation design. A bulk sums \(n=1000\) cells, \(m_{j}=np_{j}\) of type \(j\), each drawn
+    from \(\mathcal N(\boldsymbol\mu_{j},n\boldsymbol R_{j})\); 2 centroid separations \(\times\) 3 compositions
+    \(\times\) \(9\times9\) correlation pairs \((\rho_{1},\rho_{2})\), \(N=2000\) bulks per scenario.
+    Every fit uses the raw bulk \(\boldsymbol y\); dividing by \(n\) would not change the Fisher information.
+    \textbf{b},~Small centroid separation, balanced composition \(\boldsymbol p^{\star}=(0.5,0.5)\).
+    Centre: RMSE of \(\hat p_{1}\) (L-BFGS-B) on the \((\rho_{1},\rho_{2})\) grid; one colour scale for
+    \textbf{b} and \textbf{c} (0.13 to 0.36).
+    Insets: per-cell density at four tiles, with the \(95\%\) ellipses of the two types; the ring colour links
+    the tile, the inset and the side panel.
+    Side panels: 50 quantile dots of the Monte Carlo distribution of \(\hat p_{1}\) for \texttt{lsei},
+    Newton--Raphson (NR) and L-BFGS-B (top), and three \(95\%\) intervals around the L-BFGS-B estimate,
+    ordered and coloured from yellow to red by increasing mean width (bottom); dashed line, \(p_{1}^{\star}\);
+    arrows, interval cut at the panel edge.
+    LR inversion and the bootstrap reuse the NR fit: in each bulk, both solvers return the same maximiser
+    (median difference below \(10^{-5}\)).
+    \textbf{c},~As \textbf{b} at \(\boldsymbol p^{\star}=(0.85,0.15)\).
+    \textbf{d},~Small centroid separation, L-BFGS-B, one point per \((\rho_{1},\rho_{2})\) pair (81 per
+    composition); colour and shape, composition; lines, loess fits per composition.
+    The highly unbalanced composition \(p_{1}^{\star}=0.99\) is left out: it lies 0.01 from the bound, so the
+    Gaussian limit \(\mathcal N(p_{1}^{\star},1/I)\) puts 47--49\% of its mass above 1.
+    (i)~RMSE against \(\rho_{1}\): for the unbalanced composition, \(\rho_{1}\) of the dominant type predicts
+    the error (Spearman \(-0.99\), against \(-0.72\) when balanced).
+    (ii)~RMSE against the MixSim overlap: for the balanced composition, the overlap predicts the error
+    (Spearman \(0.91\), against \(0.56\) when unbalanced).
+    (iii)~Mean width of the LR-inversion interval against the Fisher information \(I(p_{1})\); dashed,
+    asymptotic width \(2\times1.96/\sqrt{I}\); dotted, the width 1 of \([0,1]\), which caps every interval;
+    thin paths join the pairs that share \(\rho_{1}\), by increasing \(\rho_{2}\).
+    (iv)~RMSE against the Cramér--Rao standard deviation \(1/\sqrt{I}\); dashed, identity.
+    Estimates are kept in \([0,1]\), so the RMSE can fall below this bound.}
   \label{fig:bivariate}
 \end{figure}
 
