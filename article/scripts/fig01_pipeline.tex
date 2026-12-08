@@ -1,23 +1,29 @@
-% Figure 1 of article/main_layout.tex: the DeCovarT pipeline applied to the
-% Suppinger gastruloids, on one portrait A4 page (210 x 297 mm).
-% Layout after scConcept Fig. 1 (Bahrami et al., bioRxiv 2025, p. 4): the main
-% steps on a grey trunk on the left, the details in dashed panels on the right,
-% each step joined to its panel by a grey gradient wedge.
+% Figure 1 of article/main_layout.tex: the DeCovarT pipeline for any study
+% that compares cell compositions between conditions, on one portrait A4
+% page (210 x 297 mm). Illustrative cell types CT1-CT3 (CT4 only where a
+% type is removed or absent); nothing is read from a study.
 %
-% The ggplot2 panels and values.tex come from article/scripts/fig01_pipeline.R.
-% Build, from the DeCovarT repository root:
+%   left   three coloured banners naming the stages, after
+%          figs/fig01_pipeline/inspiration/recantgle_banner_coloured.png,
+%          joined by wedges to dashed panels in the banner colour
+%   a      gating strategy: gene and cell-type selection, after
+%          figs/fig01_pipeline/inspiration/gating_strategy.png
+%   b      deconvolution: regularise, profile likelihood, fit (cards in the
+%          style of figs/fig01_pipeline/inspiration/rounded_grid.svg), the
+%          lambda path with magnifier lenses at lambda 0, 0.5 and 1, and the
+%          single-cell bulk noise model (vignettes/02-3-population-single-
+%          cell-bridge.qmd, fig-model-taxonomy, green branch only)
+%   c      downstream tests, as cards hung on a line (style of
+%          figs/fig01_pipeline/inspiration/hanging_line.svg)
+%
+% The glyphs come from article/scripts/fig01_pipeline.R. The gate icons are
+% TikZ redraws after figs/fig01_pipeline/inspiration/closed_gate.png and
+% open_gate.jpeg; the card numbers after inspiration/icon_number.svg.
+% Build, from the DeCovarT repository root (the R script writes relative to it):
 %   Rscript --no-save --no-restore article/scripts/fig01_pipeline.R
 %   cd article/scripts && latexmk -lualatex -outdir=../figs fig01_pipeline.tex
 %   latexmk -c -outdir=../figs fig01_pipeline.tex
 %   cd ../figs && pdftocairo -svg fig01_pipeline.pdf fig01_pipeline.svg
-% Sources of the content:
-%   a  DeCovarT_reproducibility/docs/02-feature-selection.qmd (tiers i-ii),
-%      vignettes/03-1-feature-selection.qmd (fig-fs-tiers)
-%   b  DeCovarT_reproducibility/docs/03-covariance-estimation.qmd,
-%      docs/04-deconvolution-pipeline.qmd (sec-deconv-selection)
-%   c  vignettes/05-1-review-distribution-aware.qmd (fig-ladder),
-%      review-decovart-bastien-elias-marielle-anais/answer_elias.qmd (selected model)
-%   d  DeCovarT_reproducibility/docs/05-biological-insights.qmd
 \documentclass[border=0pt]{standalone}
 \usepackage{iftex}
 \ifPDFTeX
@@ -30,256 +36,352 @@
 \usepackage{xcolor}
 \usepackage{tikz}
 \usetikzlibrary{bayesnet,arrows.meta,positioning,fit,calc,backgrounds,shapes.geometric}
-\input{../figs/fig01_pipeline/values.tex}
+\input{../macros.tex}
 \graphicspath{{../figs/fig01_pipeline/}}
 
-% scalecol, fixedpar and eqnote repeat article/macros.tex (that file also
-% defines \strong, which clashes here, so it is not \input).
-\definecolor{scalecol}{HTML}{C45C26}
 \definecolor{ink}{HTML}{1C2B24}
 \definecolor{series}{HTML}{1D4E89}
 \definecolor{accent}{HTML}{C45C26}
-\definecolor{trunk}{HTML}{EEEDEA}
-\definecolor{trunkdraw}{HTML}{B9B4AA}
-\definecolor{latfill}{HTML}{DAE9FB}
-\definecolor{latdraw}{HTML}{4477B5}
-\definecolor{gastrolight}{HTML}{C9D5E0}
-\definecolor{gastrodark}{HTML}{5F7F99}
+\definecolor{obsfill}{HTML}{C9CDD3}
+\definecolor{obsdraw}{HTML}{747B86}
+% banners, one per panel
+\definecolor{bngate}{HTML}{F8CBAD}
+\definecolor{bndecon}{HTML}{C5E0B4}
+\definecolor{bndowns}{HTML}{BDD7EE}
+% cards of panels b and c: the warm sequence of the hanging-line style
+\definecolor{cardone}{HTML}{F2604A}
+\definecolor{cardtwo}{HTML}{F6A623}
+\definecolor{cardthree}{HTML}{FDD835}
+\definecolor{rope}{HTML}{B9770E}
+\definecolor{scgreen}{HTML}{2E7D4F}
+% cell types (as in fig01_pipeline.R) and the absent level of the gating matrices
+\definecolor{ctone}{HTML}{9183E6}
+\definecolor{cttwo}{HTML}{00AD9A}
+\definecolor{ctthree}{HTML}{909800}
+\definecolor{ctfour}{HTML}{C45C26}
+\definecolor{absent}{HTML}{4D4D4D}
+% the three regularisation levels (fig01_pipeline.R, lambda_colours)
+\definecolor{lamzero}{HTML}{0072B2}
+\definecolor{lamhalf}{HTML}{D55E00}
+\definecolor{lamone}{HTML}{CC79A7}
 
-\hyphenpenalty=10000
-\exhyphenpenalty=10000
+\hyphenpenalty=50
+\exhyphenpenalty=50
 
+\newcommand{\sevenpt}{\fontsize{7}{8.4}\selectfont}
+\newcommand{\sixpt}{\fontsize{6}{7.2}\selectfont}
+\newcommand{\fivept}{\fontsize{5.5}{6.6}\selectfont}
 \newcommand{\bmu}{\tilde{\boldsymbol{\mu}}}
 \newcommand{\SigW}{\hat{\boldsymbol{\Sigma}}_{W,j}}
 
 \tikzset{
   every node/.style={text=ink},
-  fixedpar/.style={const, draw, minimum size=16pt, inner sep=2pt, font=\small},
-  eqnote/.style={font=\scriptsize, align=center, inner sep=1pt},
-  stepbox/.style={draw=trunkdraw, fill=white, rounded corners=3pt, line width=0.6pt},
-  steptitle/.style={font=\bfseries\small, anchor=north west, inner sep=0pt},
-  panel/.style={draw=ink!55, dashed, rounded corners=4pt, line width=0.5pt, fill=white},
-  paneltitle/.style={font=\bfseries\footnotesize, anchor=north west, inner sep=0pt, text width=108mm},
-  letter/.style={font=\bfseries\large, anchor=north west, inner sep=0pt},
-  small/.style={font=\scriptsize, align=center, inner sep=1pt},
-  flow/.style={-{Stealth[length=2.2mm]}, line width=0.8pt, draw=ink!70},
+  panel/.style={dashed, rounded corners=4pt, line width=0.6pt, fill=white},
+  paneltitle/.style={font=\bfseries\sevenpt, anchor=north west, inner sep=0pt},
+  letter/.style={font=\bfseries\fontsize{8}{9.6}\selectfont, anchor=north west, inner sep=0pt},
+  small/.style={font=\sixpt, align=center, inner sep=1pt},
   thin/.style={-{Stealth[length=1.6mm]}, line width=0.5pt, draw=ink!70},
-  wnt/.style={-{Stealth[length=1.5mm]}, line width=0.7pt},
-  % gradient wedge from a step (narrow, left) to its panel (wide, right)
-  wedge/.style={left color=black!22, right color=white, draw=none},
+  card/.style={rounded corners=1pt, draw=none},
+  pill/.style={rounded corners=1.2mm, text=white, font=\bfseries\sixpt, inner xsep=1mm,
+    inner ysep=0.45mm, minimum height=2.7mm},
+  rule/.style={rounded corners=2pt, font=\sixpt, align=center, inner sep=1.1mm},
 }
 
-% \wedge{x0}{y0 bottom}{y0 top}{x1}{y1 bottom}{y1 top}
-\newcommand{\wedgeshape}[6]{%
-  \shade[wedge] (#1,#2) -- (#4,#5) -- (#4,#6) -- (#1,#3) -- cycle;}
+% A banner of the left column: rounded fill, rotated text.
+% \banner{y bottom}{y top}{colour}{content}
+\newcommand{\banner}[4]{%
+  \fill[#3, rounded corners=7pt] (8,#1) rectangle (27,#2);
+  \pgfmathsetmacro{\bw}{#2-#1-6}
+  \node[rotate=90, align=center, text width=\bw mm, inner sep=0pt,
+        font=\bfseries\fontsize{8}{9.6}\selectfont] at (17.5,{(#1+#2)/2}) {#4};}
+% A wedge from a banner (x 27) to its panel (x 34), graded to white.
+% \wedgeshape{banner bottom}{banner top}{panel bottom}{panel top}{colour}
+\newcommand{\wedgeshape}[5]{%
+  \shade[left color=#5, right color=#5!25, draw=none] (27,#1) -- (34.3,#3) -- (34.3,#4) -- (27,#2) -- cycle;}
 
-% A gastruloid stage of the timeline: a disc of radius #3 at (#1,#2)
-\newcommand{\blob}[3]{%
-  \shade[inner color=gastrolight, outer color=gastrodark, draw=gastrodark!80!black, line width=0.3pt]
-    (#1,#2) circle (#3);}
+% A cluster of #5 cells at (#1,#2), radius #3, colour #4 (sunflower layout).
+\newcommand{\cluster}[5]{%
+  \foreach \k in {1,...,#5} {
+    \pgfmathsetmacro{\ang}{\k*137.508}
+    \pgfmathsetmacro{\rad}{#3*sqrt((\k-0.5)/#5)}
+    \fill[#4, draw=white, line width=0.25pt] ($(#1,#2)+(\ang:\rad)$) circle (0.72);}}
+% One cell of a gating matrix: \mcell{x}{y}{shade of series, 0 = absent}
+\newcommand{\mcell}[3]{%
+  \ifnum#3=0
+    \fill[absent, draw=white, line width=0.4pt] ({#1-3.5},{#2-1.6}) rectangle ({#1+3.5},{#2+1.6});
+    \node[font=\fivept, text=white, inner sep=0pt] at (#1,#2) {0};
+  \else
+    \fill[series!#3, draw=white, line width=0.4pt] ({#1-3.5},{#2-1.6}) rectangle ({#1+3.5},{#2+1.6});
+  \fi}
+% A column of panel a: rounded frame with a tinted header.
+% \gatecol{x0}{x1}{title}
+\newcommand{\gatecol}[3]{%
+  \fill[bngate!12, draw=bngate!70!black, line width=0.4pt, rounded corners=3pt] (#1,224.5) rectangle (#2,284);
+  \fill[bngate!70, rounded corners=2.4pt] ({#1+0.6},277.6) rectangle ({#2-0.6},283.4);
+  \node[font=\bfseries\sevenpt, inner sep=0pt] at ({(#1+#2)/2},280.5) {#3};}
+\newcommand{\gatearrow}[2]{%
+  \draw[-{Triangle[length=2mm, width=3.4mm]}, line width=1.7pt, draw=bngate!70!black] (#1,#2) -- ++(3.2,0);}
 
-% Wnt pulse: a short zigzag arrow ending at (#1,#2), colour #3
-\newcommand{\wntpulse}[3]{%
-  \draw[wnt, draw=#3] ($(#1,#2)+(0.6,6.2)$) -- ++(-1.2,-2) -- ++(1.4,-0.4) -- ++(-0.8,-2.3);}
+% A card hanging from the rope, held by a binder clip.
+% \hangcard{centre x}{rope y at x}{fill}{title}{glyph}{half width}
+\newcommand{\hangcard}[6]{%
+  \pgfmathsetmacro{\cardtop}{#2-6}
+  \fill[card, fill=#3!32] ({#1-#6},12) rectangle ({#1+#6},\cardtop);
+  \node[font=\bfseries\sevenpt, anchor=north, inner sep=0pt] at (#1,{\cardtop-2.4}) {#4};
+  \node[anchor=north, inner sep=0pt] at (#1,{\cardtop-6.2}) {\includegraphics{#5}};
+  % binder clip: wire loop over the rope, then a black body over the card edge
+  \draw[black!75, line width=0.5pt, rounded corners=0.6mm]
+    ({#1-2.3},{\cardtop+2.2}) -- ({#1-1.1},{#2+0.9}) -- ({#1+1.1},{#2+0.9}) -- ({#1+2.3},{\cardtop+2.2});
+  \fill[black!85] ({#1-3.5},{\cardtop-1.6}) -- ({#1+3.5},{\cardtop-1.6}) -- ({#1+2.8},{\cardtop+2.2}) -- ({#1-2.8},{\cardtop+2.2}) -- cycle;
+  \fill[black!55] ({#1-3.5},{\cardtop-1.6}) rectangle ({#1+3.5},{\cardtop-0.9});}
+
+% A card in the rounded_grid style: thick coloured frame over a tinted header.
+% \gridcard{x0}{x1}{y top}{y bottom}{colour}{title}
+\newcommand{\gridcard}[6]{%
+  \fill[#5!7, rounded corners=2pt] (#1,#4) rectangle (#2,{#3-8});
+  \fill[#5, rounded corners=2.4pt] (#1,{#3-8.6}) rectangle (#2,#3);
+  \fill[white] ({#1+1.2},{#3-8.6}) rectangle ({#2-1.2},{#3-7});
+  \fill[#5!35!white, rounded corners=1.6pt] ({#1+1.2},{#3-7}) rectangle ({#2-1.2},{#3-1.2});
+  \node[font=\bfseries\sevenpt, inner sep=0pt] at ({(#1+#2)/2},{#3-4.1}) {#6};}
+% Magnifier lens at (#1,#2), radius #3, ring colour #4: translucent glass, no handle.
+\newcommand{\lensring}[4]{%
+  \fill[white, opacity=0.35] (#1,#2) circle (#3);
+  \draw[#4, line width=1pt] (#1,#2) circle (#3);
+  \draw[white, line width=0.5pt, opacity=0.9] ([shift={(120:#3-0.7)}]#1,#2) arc (120:165:#3-0.7);}
+% Translucent cone of a lens: from the lens's left and right edges to a segment.
+% \lenscone{cx}{cy}{r}{x left}{x right}{y target}{colour}
+\newcommand{\lenscone}[7]{%
+  \fill[#7, opacity=0.09] ({#1-#3},#2) -- (#4,#6) -- (#5,#6) -- ({#1+#3},#2) -- cycle;}
+\newcommand{\cardarrow}[2]{%
+  \draw[-{Triangle[length=2.2mm, width=3.6mm]}, line width=1.8pt, draw=ink!40] (#1,#2) -- ++(3.4,0);}
+% Number of a card, after inspiration/icon_number.svg: white disc, open ring.
+% \cardnum{x}{y}{n}{colour}
+\newcommand{\cardnum}[4]{%
+  \fill[white] (#1,#2) circle (2.5);
+  \draw[#4, line width=0.9pt, line cap=round] ([shift={(105:2.5)}]#1,#2) arc (105:440:2.5);
+  \node[font=\bfseries\sevenpt, text=#4, inner sep=0pt] at (#1,#2) {#3};}
+% Closed gate (rejected), after inspiration/closed_gate.png, about 7 mm wide
+% at scale 1: two capped posts, arched rail, bars, keyhole plate.
+% \closedgate{x}{y}{scale}{colour}
+\newcommand{\closedgate}[4]{%
+  \begin{scope}[shift={(#1,#2)}, scale=#3]
+    \fill[#4] (-3.5,-3) rectangle (-2.8,1.9) (2.8,-3) rectangle (3.5,1.9);
+    \fill[#4] (-3.15,2.4) circle (0.55) (3.15,2.4) circle (0.55);
+    \begin{scope}
+      \clip (-2.8,-2.7) -- (-2.8,1.3) to[out=10, in=180] (0,2.4) to[out=0, in=170] (2.8,1.3) -- (2.8,-2.7) -- cycle;
+      \foreach \bx in {-2.2,-1.5,-0.8,0.8,1.5,2.2} {\fill[#4] (\bx-0.18,-2.7) rectangle (\bx+0.18,3);}
+    \end{scope}
+    \draw[#4, line width=0.5pt] (-2.8,1.3) to[out=10, in=180] (0,2.4) to[out=0, in=170] (2.8,1.3);
+    \fill[#4] (-2.8,-2.75) rectangle (2.8,-2.35) (-2.8,-0.75) rectangle (2.8,-0.4);
+    \fill[#4] (-0.5,-2.6) rectangle (0.5,2.2);
+    \fill[white] (0,0.3) circle (0.22) (-0.1,0.3) -- (0.1,0.3) -- (0.17,-0.35) -- (-0.17,-0.35) -- cycle;
+  \end{scope}}
+% Open barrier (selected), after inspiration/open_gate.jpeg: post with a
+% keyhole, raised striped arm. \opengate{x}{y}{scale}{colour}
+\newcommand{\opengate}[4]{%
+  \begin{scope}[shift={(#1,#2)}, scale=#3]
+    \fill[#4, rounded corners=0.4mm] (-2.4,-2.6) rectangle (-0.6,1.8);
+    \fill[#4] (-2.8,-3) rectangle (-0.2,-2.5);
+    \fill[white] (-1.5,0.4) circle (0.25) (-1.6,0.4) -- (-1.4,0.4) -- (-1.3,-0.35) -- (-1.7,-0.35) -- cycle;
+    \begin{scope}[shift={(-0.6,1.1)}, rotate=28]
+      \draw[#4, fill=white, line width=0.5pt] (0,-0.5) rectangle (5.4,0.5);
+      \foreach \sx in {0.5,1.9,3.3,4.7} {\fill[#4] (\sx,-0.5) -- (\sx+0.5,-0.5) -- (\sx+0.9,0.5) -- (\sx+0.4,0.5) -- cycle;}
+    \end{scope}
+  \end{scope}}
 
 \begin{document}
 \begin{tikzpicture}[x=1mm, y=1mm]
 \useasboundingbox (0,0) rectangle (210,297);
 
-% ===================== left trunk ==========================================
-\fill[trunk, rounded corners=6pt] (8,8) rectangle (72,289);
-\node[font=\bfseries\small, anchor=north, text=ink!80] at (40,287.5) {DeCovarT pipeline};
+% ===================== logo, banners, wedges, panels ======================
 
-% step boxes: A 226-278, B 157-201, C 81-137, D 13-63
-\coordinate (A-b) at (12,226); \coordinate (A-t) at (68,278);
-\coordinate (B-b) at (12,157); \coordinate (B-t) at (68,201);
-\coordinate (C-b) at (12,81);  \coordinate (C-t) at (68,137);
-\coordinate (D-b) at (12,13);  \coordinate (D-t) at (68,63);
+\wedgeshape{226}{285}{222}{289}{bngate}
+\wedgeshape{88}{214}{84}{218}{bndecon}
+\wedgeshape{12}{76}{8}{80}{bndowns}
 
-% gradient wedges (drawn first, under the boxes and panels)
-\wedgeshape{68}{226}{278}{84}{213}{289}
-\wedgeshape{68}{157}{201}{84}{149}{209}
-\wedgeshape{68}{100.5}{109.5}{84}{73}{145}
-\wedgeshape{68}{13}{63}{84}{8}{69}
+\draw[panel, draw=bngate!55!black] (34,222) rectangle (202,289);
+\draw[panel, draw=bndecon!55!black] (34,84) rectangle (202,218);
+\draw[panel, draw=bndowns!55!black] (34,8) rectangle (202,80);
 
-\foreach \s in {A,B,C,D} {\draw[stepbox] (\s-b) rectangle (\s-t);}
-\draw[flow] (40,226) -- (40,201);
-\draw[flow] (40,157) -- (40,137);
-\draw[flow] (40,81) -- (40,63);
+\banner{226}{285}{bngate}{Preprocessing and feature selection\\ (cell types and genes)}
+\banner{88}{214}{bndecon}{Deconvolution}
+\banner{12}{76}{bndowns}{Downstream analysis}
 
-% ---- A step: gene selection funnel ----------------------------------------
-\node[letter] at (13.5,276.5) {a};
-\node[steptitle] at (19,276.5) {Gene selection};
-\begin{scope}
-  \fill[series!25] (18,265) -- (62,265) -- (56,257) -- (24,257) -- cycle;
-  \fill[series!50] (24,256) -- (56,256) -- (51,248) -- (29,248) -- cycle;
-  \fill[series!75] (29,247) -- (51,247) -- (47,239) -- (33,239) -- cycle;
-  \fill[accent] (33,238) -- (47,238) -- (45,232) -- (35,232) -- cycle;
-  \node[small] at (40,261) {\nDeposited\ genes};
-  \node[small] at (40,252) {(1) presence};
-  \node[small, text=white] at (40,243) {(2) Welch $G$};
-  \node[small, text=white] at (40,235) {(3) BH};
-  \node[small, anchor=west] at (48.5,235) {\nUnion};
-\end{scope}
+% ===================== a. gene and cell-type selection ====================
+\node[letter] at (36.5,288) {a};
+\node[paneltitle] at (41,288) {Gene and cell-type selection};
+\gatecol{36}{78}{Initial reference}
+\gatecol{83}{117}{Gate 1: cell types}
+\gatecol{122}{160}{Gate 2: genes}
+\gatecol{165}{200}{Omnibus test per gene}
+\gatearrow{78.9}{254}
+\gatearrow{117.9}{254}
+\gatearrow{160.9}{254}
 
-% ---- B step: reference moments and scale-free bulk likelihood -------------
-\node[letter] at (13.5,199.5) {b};
-\node[steptitle] at (19,199.5) {Reference moments};
-\node[small, anchor=north west, text width=50mm, align=left] at (15,193)
-  {cells of type $j$ $\;\longrightarrow\;$ mean $\bmu_{\cdot j}$,\\[1pt]
-   shrunk covariance $\SigW(\lambda)$};
-\draw[thin] (40,180) -- (40,175);
-\node[small, anchor=north west, text width=50mm, align=left] at (15,173)
-  {bulk likelihood with free scales\\[1pt]
-   $\lambda$ chosen on the bulk replicates};
+% ---- column 1: four types, one too small, and the expression matrix
+\fill[ctfour!12, rounded corners=2pt] (59.5,244) rectangle (75,259.3);
+\cluster{47}{269.5}{4}{ctone}{13}
+\cluster{67}{269.5}{3.4}{cttwo}{9}
+\cluster{47}{254}{2.8}{ctthree}{6}
+\cluster{67}{254}{1.9}{ctfour}{3}
+\fill[ctfour] (71.2,255.2) -- (74.4,255.2) -- (72.8,258.2) -- cycle;
+\node[font=\bfseries\fontsize{4.5}{5}\selectfont, text=white, inner sep=0pt] at (72.8,256.1) {!};
+\foreach \x/\y/\c/\k/\n in {47/263.2/ctone/1/85, 67/263.2/cttwo/2/46, 47/248.6/ctthree/3/23, 67/248.6/ctfour/4/8} {
+  \node[pill, fill=\c] at (\x,\y) {CT\k};
+  \node[small] at (\x,\y-2.9) {\n\ cells};}
+\foreach \x/\c/\k in {48/ctone/1, 55/cttwo/2, 62/ctthree/3, 69/ctfour/4} {\node[pill, fill=\c] at (\x,241.3) {CT\k};}
+\foreach \g/\y/\va/\vb/\vc/\vd in {1/237.6/0/0/0/0, 2/234.4/85/0/0/0, 3/231.2/45/55/35/30, 4/228/20/80/50/35} {
+  \node[font=\sixpt, text=ink!75, inner sep=0pt] at (41.5,\y) {g\g};
+  \mcell{48}{\y}{\va}\mcell{55}{\y}{\vb}\mcell{62}{\y}{\vc}\mcell{69}{\y}{\vd}}
 
-% ---- C step: ladder of noise models ---------------------------------------
-\node[letter] at (13.5,135.5) {c};
-\node[steptitle] at (19,135.5) {Noise model of the bulk};
-\begin{scope}
-  \def\ladderlabels{{"OLS / NNLS","weighted LS","mean--variance GLM","variance linear in $\boldsymbol{p}$","GLS, dense $G\times G$","sandwich / GEE","GLMM"}}
-  \draw[ink, line width=1.1pt] (16,83) -- (16,129);
-  \draw[ink, line width=1.1pt] (26,83) -- (26,129);
-  \foreach \k in {1,...,7} {
-    \pgfmathsetmacro{\yy}{80+6*\k}
-    \pgfmathsetmacro{\lab}{\ladderlabels[\k-1]}
-    \ifnum\k=4
-      \fill[latfill, draw=latdraw, line width=0.6pt, rounded corners=1.5pt] (14.5,\yy-2.6) rectangle (67,\yy+2.6);
-    \fi
-    \draw[ink, line width=0.8pt] (16,\yy) -- (26,\yy);
-    \node[font=\scriptsize, anchor=west, inner sep=0pt] at (28,\yy) {\k\enspace\lab};
-  }
-\end{scope}
+% ---- column 2: gate 1 removes the type with too few cells
+\node[rule, fill=white, draw=bngate!70!black, line width=0.3pt, text width=28mm] at (100,270.3)
+  {remove types with\\ fewer than 20 cells};
+\cluster{97.6}{257.2}{1.9}{ctfour}{3}
+\draw[accent, line width=1.1pt] (95.6,255.2) -- (99.6,259.2) (95.6,259.2) -- (99.6,255.2);
+\closedgate{108}{257.4}{0.85}{accent}
+\node[pill, fill=ctfour] at (100,251.6) {CT4};
+\node[small, text=ctfour] at (100,248.7) {8 cells: removed};
+\draw[-{Triangle[length=1.6mm, width=2.6mm]}, draw=bngate!70!black, line width=1.1pt] (100,246.4) -- (100,242.6);
+\opengate{106.6}{244.3}{0.5}{scgreen}
+\cluster{89.5}{237}{3}{ctone}{10}
+\cluster{100}{237}{2.6}{cttwo}{7}
+\cluster{110.5}{237}{2.1}{ctthree}{5}
+\foreach \x/\c/\k/\n in {89.5/ctone/1/85, 100/cttwo/2/46, 110.5/ctthree/3/23} {
+  \node[pill, fill=\c] at (\x,231.4) {CT\k};
+  \node[small] at (\x,228.5) {\n\ cells};}
 
-% ---- D step: gastruloid timeline, two Wnt timings -------------------------
-\node[letter] at (13.5,61.5) {d};
-\node[steptitle] at (19,61.5) {Gastruloids: Wnt timing};
-\begin{scope}
-  \foreach \t/\x in {0/17,24/27,48/37,72/47,96/60} {
-    \node[font=\tiny, inner sep=0pt] at (\x,16.5) {\t\,h};
-  }
-  \draw[ink!40, line width=0.4pt] (14,19) -- (66,19);
-  % standard row: pulse at 48 h, elongated trunk at 96 h
-  \node[font=\scriptsize, anchor=west, text=series] at (14,53.5) {standard};
-  \foreach \dx/\dy in {0/0,1.1/0.4,0.5/-0.9,-0.8/0.6,-0.4/-0.7} {\fill[gastrodark] (17+\dx,45+\dy) circle (0.35);}
-  \blob{27}{45}{1.8}
-  \blob{37}{45}{2.6}
-  \blob{47}{45}{3.2}
-  \wntpulse{37}{48.2}{series}
-  \shade[left color=ctPSM!45, right color=ctCaudal!80, draw=ctPSM!70!black, line width=0.3pt]
-    plot[smooth cycle, tension=0.8] coordinates {(54,44) (56,47.4) (60,48.4) (65,47.6) (66.4,45) (64.5,42.8) (60,43.3) (56,42.2)};
-  % early row: pulse at 24 h, ovoid with a pluripotent core at 96 h
-  \node[font=\scriptsize, anchor=west, text=accent] at (14,36.5) {early};
-  \foreach \dx/\dy in {0/0,1.1/0.4,0.5/-0.9,-0.8/0.6,-0.4/-0.7} {\fill[gastrodark] (17+\dx,28+\dy) circle (0.35);}
-  \blob{27}{28}{1.8}
-  \blob{37}{28}{2.6}
-  \blob{47}{28}{3.2}
-  \wntpulse{27}{30.9}{accent}
-  \shade[inner color=ctPSM!35, outer color=ctCaudal!70, draw=ctPSM!70!black, line width=0.3pt]
-    plot[smooth cycle, tension=0.9] coordinates {(55.5,28) (57,31.6) (61,32.6) (64.6,30.6) (65,26.6) (61.6,24.2) (57,24.6)};
-  \fill[ctEctopic!85] plot[smooth cycle, tension=0.9] coordinates {(57.8,28.4) (59.4,30.8) (62,30.4) (62.6,27.4) (60.4,26)};
-  \foreach \y in {45,28} {\draw[thin, ink!45] (50.6,\y) -- (53.4,\y);}
-  \node[font=\tiny, text=series] at (37,55.8) {Wnt};
-  \node[font=\tiny, text=accent] at (27,38.5) {Wnt};
-\end{scope}
+% ---- column 3: gate 2 removes null genes and perfect markers
+\node[rule, fill=white, draw=bngate!70!black, line width=0.3pt, text width=34mm] at (141,267.2)
+  {remove null genes and perfect\\ markers, expressed in one type only};
+\foreach \x/\c/\k in {130.5/ctone/1, 137.5/cttwo/2, 144.5/ctthree/3} {\node[pill, fill=\c] at (\x,251.4) {CT\k};}
+\foreach \g/\y/\va/\vb/\vc in {1/247.4/0/0/0, 2/243.8/85/0/0, 3/240.2/45/55/35, 4/236.6/20/80/50} {
+  \node[font=\sixpt, text=ink!75, inner sep=0pt] at (124.8,\y) {g\g};
+  \mcell{130.5}{\y}{\va}\mcell{137.5}{\y}{\vb}\mcell{144.5}{\y}{\vc}}
+\foreach \y in {247.4, 243.8} {\draw[accent, line width=0.6pt, rounded corners=1pt] (126.7,\y-1.75) rectangle (148.3,\y+1.75);}
+\closedgate{150.7}{247.4}{0.36}{accent}
+\node[font=\fivept, text=accent, anchor=west, inner sep=0pt] at (152.3,247.4) {null};
+\closedgate{150.7}{243.8}{0.36}{accent}
+\node[font=\fivept, text=accent, anchor=west, align=left, inner sep=0pt] at (152.3,243.6) {perfect\\ marker};
+\draw[scgreen, line width=0.6pt] (149,241.9) -- (150,241.9) -- (150,234.9) -- (149,234.9);
+\opengate{152.6}{238.3}{0.42}{scgreen}
+\node[font=\fivept, text=scgreen, anchor=west, inner sep=0pt] at (154.4,236) {kept};
 
-% ===================== right panels ========================================
-\draw[panel] (84,213) rectangle (202,289);
-\draw[panel] (84,149) rectangle (202,209);
-\draw[panel] (84,73) rectangle (202,145);
-\draw[panel] (84,8) rectangle (202,69);
+% ---- column 4: the omnibus test on the two genes kept by gate 2
+\node[anchor=north, inner sep=0pt] at (182.5,277) {\includegraphics{panel_a2_anova.pdf}};
 
-% ---- A panel: three gates, then the gene counts ---------------------------
-\node[paneltitle] at (88,287) {Three gates, applied at 48, 72 and 96 h on the single-cell reference};
-\foreach \x/\lab in {88/{(1) present in every type}, 126/{(2) permuted Welch $G$}, 164/{(3) Benjamini--Hochberg}} {
-  \node[font=\scriptsize\bfseries, anchor=south west, inner sep=0pt] at (\x,278.6) {\lab};
-}
-\node[anchor=south west, inner sep=0pt] at (88,254) {\includegraphics{panel_a1_presence.pdf}};
-\node[anchor=south west, inner sep=0pt] at (126,254) {\includegraphics{panel_a2_welch.pdf}};
-\node[anchor=south west, inner sep=0pt] at (164,254) {\includegraphics{panel_a3_bh.pdf}};
-\draw[flow] (122.3,265.5) -- (125.7,265.5);
-\draw[flow] (160.3,265.5) -- (163.7,265.5);
-\node[small, anchor=north west, align=left, text width=36mm] at (88,253.5)
-  {$\ge 20$ cells; $\ge 2$ cells and variance $>0$ in every type: drops markers and null genes};
-\node[small, anchor=north west, align=left, text width=36mm] at (126,253.5)
-  {type effect, $B=2000$ label permutations;\\ $p=(1+\#\{G^{*}\ge G\})/(B+1)$};
-\node[small, anchor=north west, align=left, text width=36mm] at (164,253.5)
-  {false discovery rate at $0.05$ over the genes tested};
-\node[anchor=south west, inner sep=0pt] at (88,214.5) {\includegraphics{panel_a4_funnel.pdf}};
+% ===================== b. deconvolution ===================================
+\node[letter] at (36.5,217) {b};
+\node[paneltitle] at (41,217) {Covariance regularisation, level chosen by the bulk likelihood};
+% cones first, so plots and text sit on top
+\lenscone{120.7}{122.67}{2.4}{37}{199}{149}{lamhalf}
+\lenscone{44.64}{120.69}{2.4}{40}{58}{107.2}{lamzero}
+\lenscone{195.57}{137.78}{2.4}{178}{196}{107.2}{lamone}
 
-% ---- B panel: shrinkage and the scale-free bulk likelihood ----------------
-\node[paneltitle] at (88,206.5) {Covariance shrunk toward its diagonal, level chosen on the bulk};
-\node[small, anchor=north west, align=left] at (88,200)
-  {$\SigW(\lambda)=\boldsymbol{\Delta}_j^{1/2}\{(1-\lambda)\boldsymbol{R}_j+\lambda\mathbf{I}\}\boldsymbol{\Delta}_j^{1/2}$};
-\node[anchor=south west, inner sep=0pt] at (87,169) {\includegraphics{panel_b1_shrinkage.pdf}};
-\node[small, anchor=north west, align=left, text width=60mm] at (88,167.5)
-  {$\boldsymbol{m}_i=c_i\,\bmu\,\boldsymbol{p}_{\cdot i}$,\quad
-   $\boldsymbol{\Sigma}_i=\phi_i\textstyle\sum_j p_{ji}\SigW(\lambda)$\\[2pt]
-   mean scale $c_i=a_in_i$ and variance scale $\phi_i=a_i^{2}n_i$ profiled out in closed form: no cell count or library size is needed};
-\node[anchor=south west, inner sep=0pt] at (150,165) {\includegraphics{panel_b2_loglik.pdf}};
-\node[small, anchor=north west, align=left, text width=50mm] at (150,163)
-  {$\hat\lambda$ maximises the profile likelihood summed over the three bulk replicates; the composition is never read (curve symbolic)};
-
-% ---- C panel: selected DeCovarT model -------------------------------------
-\node[paneltitle] at (88,142.5) {Selected model: a bulk is a sum of independent cells};
-\begin{scope}[every node/.append style={font=\small}]
-  % reference side
-  \node[obs] (x) at (99,111) {$\boldsymbol{x}_{\cdot c}$};
-  \plate[inner sep=2.2mm]{cells}{(x)}{$c=1,\ldots,C_j$};
-  \node[det] (mu) at (124,122) {$\bmu_{\cdot j}$};
-  \node[det] (sw) at (124,100) {$\SigW$};
-  \node[eqnote, font=\scriptsize, anchor=west] (nsw) at (90.5,89) {$\boldsymbol{\Delta}_j^{1/2}\{(1-\lambda)\boldsymbol{R}_j+\lambda\mathbf{I}\}\boldsymbol{\Delta}_j^{1/2}$};
+% cards: the fit at one level of the grid
+\gridcard{37}{76}{212}{149}{cardone}{Regularise}
+\gridcard{81}{139}{212}{149}{cardtwo}{Profile likelihood}
+\gridcard{144}{199}{212}{149}{cardthree}{Fit the composition}
+\cardnum{72.4}{207.9}{1}{cardone!75!black}
+\cardnum{135.4}{207.9}{2}{cardtwo!75!black}
+\cardnum{195.4}{207.9}{3}{cardthree!55!black}
+\cardarrow{76.6}{180}
+\cardarrow{139.6}{180}
+% card 1: shrink each correlation matrix towards the identity
+\node[font=\fivept, anchor=north, align=center, inner sep=0pt] at (56.5,200.5)
+  {\mbox{$\boldsymbol R_j(\lambda)=(1-\lambda)\boldsymbol R_j+\lambda\mathbf I$}\\[2pt]
+   $\boldsymbol R_j$: sample correlation of type $j$};
+\node[inner sep=0pt] (tilehalf) at (56.5,173.5) {\includegraphics{panel_c6_cov_hat.pdf}};
+\draw[lamhalf, line width=1pt] (tilehalf.south west) rectangle (tilehalf.north east);
+\node[font=\bfseries\sixpt, text=lamhalf, anchor=north] at (tilehalf.south) {$\boldsymbol\lambda$\,=\,0.5};
+% card 2: closed-form scales, before and after, in two genes
+\node[anchor=north, inner sep=0pt] at (110,202.6) {\includegraphics{panel_c7_profile.pdf}};
+\foreach \nx/\n in {90.6/1, 119.2/2}
+  {\node[draw=cardtwo!75!black, fill=white, line width=0.7pt, rounded corners=1pt, minimum size=3.4mm,
+         inner sep=0pt, font=\bfseries\sixpt, text=cardtwo!75!black] at (\nx,198.6) {\n};}
+\node[font=\fivept, anchor=north, align=center, text width=55mm, inner sep=0pt] at (110,169.4)
+  {{\color{series}\rule[0.1ex]{2.2mm}{1.3mm}}\,pseudo-bulk model\quad
+   {\color{accent}\rule[0.1ex]{2.2mm}{1.3mm}}\,bulk sample $\boldsymbol y_{\cdot i}$\\[3pt]
+   \mbox{$\boldsymbol\mu_{\boldsymbol p}=\bmu\boldsymbol p$,\enspace
+         $\boldsymbol S_W(\boldsymbol p)=\sum_jp_j\SigW$,\enspace
+         $\boldsymbol\Omega=\boldsymbol S_W(\boldsymbol p)^{-1}$}\\[3pt]
+   \mbox{$\hat c_i=\boldsymbol\mu_{\boldsymbol p}^{\top}\boldsymbol\Omega\boldsymbol y_{\cdot i}/
+          \boldsymbol\mu_{\boldsymbol p}^{\top}\boldsymbol\Omega\boldsymbol\mu_{\boldsymbol p}$}\\[3pt]
+   \mbox{$\hat\phi_i=(\boldsymbol y_{\cdot i}-\hat c_i\boldsymbol\mu_{\boldsymbol p})^{\top}\boldsymbol\Omega
+          (\boldsymbol y_{\cdot i}-\hat c_i\boldsymbol\mu_{\boldsymbol p})/G$}};
+% card 3: the selected model (bayesnet), at 6 pt so it fits the card
+\begin{scope}[every node/.append style={font=\fontsize{6}{7}\selectfont}]
+  \node[obs, minimum size=10pt, inner sep=0.4pt] (x) at (151,184) {$\boldsymbol{x}_{\cdot c}$};
+  \plate[inner sep=1.1mm, font=\fontsize{5}{6}\selectfont]{cells}{(x)}{$c\le C_j$};
+  \node[det, minimum size=10.5pt, inner sep=0.2pt] (mu) at (163.2,193) {$\bmu_{\cdot j}$};
+  \node[det, minimum size=10.5pt, inner sep=0.1pt] (sw) at (163.2,175) {$\boldsymbol\Sigma^{(\lambda)}_{W\!,j}$};
   \draw[->] (cells) -- (mu);
   \draw[->] (cells) -- (sw);
-  \plate[inner sep=2.2mm]{types}{(cells)(cells-caption)(mu)(sw)(nsw)}{$j=1,\ldots,J$};
-  \node[fixedpar] (lam) at (139.5,88) {$\lambda$};
-  \draw[->] (lam) -- (sw);
-  % bulk side
-  \node[fixedpar] (p) at (153,132) {$\boldsymbol{p}_{\cdot i}$};
-  \node[fixedpar, draw=scalecol] (a) at (167,132) {$a_i$};
-  \node[fixedpar, draw=scalecol] (n) at (181,132) {$n_i$};
-  \node[det] (m) at (158,116) {$\boldsymbol{m}_i$};
-  \node[det] (S) at (158,100) {$\boldsymbol{\Sigma}_i$};
-  \node[obs] (y) at (185,108) {$\boldsymbol{y}_{\cdot i}$};
-  \node[eqnote, font=\scriptsize, align=left, anchor=north west] (nb) at (147,91)
-    {$\boldsymbol{y}_{\cdot i}\sim\mathcal{N}_G(\boldsymbol{m}_i,\boldsymbol{\Sigma}_i)$\\[1pt]
-     $\boldsymbol{m}_i=a_in_i\,\bmu\,\boldsymbol{p}_{\cdot i}$\\[1pt]
-     $\boldsymbol{\Sigma}_i=a_i^{2}n_i\sum_j p_{ji}\SigW$};
-  \foreach \s in {p,a,n} {\draw[->] (\s) -- (m); \draw[->] (\s) -- (S);}
+  \plate[inner sep=1.1mm, font=\fontsize{5}{6}\selectfont]{types}{(cells)(cells-caption)(mu)(sw)}{$j\le J$};
+  \node[det, minimum size=10pt, inner sep=0.2pt] (m) at (180,193) {$\boldsymbol{m}_i$};
+  \node[det, minimum size=10pt, inner sep=0.2pt] (S) at (180,175) {$\boldsymbol{\Sigma}_i$};
+  \node[fixedpar, minimum size=8.5pt, inner sep=0.8pt] (p) at (186,184) {$\boldsymbol{p}_{\cdot i}$};
+  \node[fixedpar, minimum size=8.5pt, inner sep=0.8pt, draw=scalecol] (c) at (189,199.5) {$c_i$};
+  \node[fixedpar, minimum size=8.5pt, inner sep=0.8pt, draw=scalecol] (phi) at (189,168.5) {$\phi_i$};
+  \node[obs, minimum size=10pt, inner sep=0.4pt] (y) at (194.2,184) {$\boldsymbol{y}_{\cdot i}$};
+  \draw[->] (p) -- (m);
+  \draw[->] (p) -- (S);
+  \draw[->] (c) -- (m);
+  \draw[->] (phi) -- (S);
   \draw[->] (mu) -- (m);
   \draw[->] (sw) -- (S);
   \draw[->] (m) -- (y);
   \draw[->] (S) -- (y);
-  \plate[inner sep=2.2mm]{bulk}{(p)(a)(n)(m)(S)(y)(nb)}{$i=1,\ldots,N$};
+  \plate[inner sep=1.1mm, font=\fontsize{5}{6}\selectfont]{bulk}{(c)(phi)(m)(S)(p)(y)}{$i\le N$};
 \end{scope}
-\node[small, anchor=south west, align=left] at (88,74.2)
-  {grey circle: observed;\enspace diamond: computed;\enspace square: fixed or estimated};
+\begin{scope}[font=\fivept]
+  \node[obs, dagkey, minimum size=6pt] at (150,157.6) {};
+  \node[anchor=west, inner sep=0pt] at (151.5,157.6) {observed};
+  \node[det, dagkey, minimum size=7pt] at (164,157.6) {};
+  \node[anchor=west, inner sep=0pt] at (165.5,157.6) {computed};
+  \node[fixedpar, dagkey, minimum size=6pt] at (179,157.6) {};
+  \node[anchor=west, inner sep=0pt] at (180.5,157.6) {estimated};
+\end{scope}
+\node[font=\fivept, anchor=south, align=center, inner sep=0pt] at (171.5,150.8)
+  {\mbox{$\boldsymbol y_{\cdot i}\mid\boldsymbol p\sim\mathcal N_G\{\hat c_i(\boldsymbol p)\,\bmu\boldsymbol p,\
+          \hat\phi_i(\boldsymbol p)\textstyle\sum_jp_j\SigW\}$}};
 
-% ---- D panel: standard against early Wnt at 96 h --------------------------
-\node[paneltitle] at (88,66.5) {96 h gastruloids: compositions estimated by DeCovarT};
-% regular, trunk-like gastruloid above the standard facet
-\begin{scope}[shift={(139,53)}, scale=0.92]
-  \shade[left color=ctPSM!40, right color=ctCaudal!85, draw=ctPSM!70!black, line width=0.4pt]
-    plot[smooth cycle, tension=0.75] coordinates {(-17,-1.5) (-14,3.6) (-6,6) (4,6.2) (12,5) (17.5,1.8) (18,-2.4) (13,-5) (4,-4.8) (-6,-5.6) (-14,-5.2)};
-  \draw[ctGut, line width=1.2pt, line cap=round] plot[smooth, tension=0.7] coordinates {(-12,-0.6) (-4,0.6) (5,0.2) (12,-0.4)};
-  \foreach \x in {-13,-9.6,-6.2} {\draw[ctSomite!80!black, line width=0.4pt, fill=ctSomite!40] (\x,3.0) circle (1.1); \draw[ctSomite!80!black, line width=0.4pt, fill=ctSomite!40] (\x,-3.6) circle (1.1);}
-  \node[font=\scriptsize, text=series, anchor=north] at (0,-6.8) {elongated, trunk-like};
-\end{scope}
-% degenerate gastruloid above the early facet
-\begin{scope}[shift={(179,53)}, scale=0.92]
-  \shade[inner color=ctPSM!30, outer color=ctCaudal!75, draw=ctPSM!70!black, line width=0.4pt]
-    plot[smooth cycle, tension=0.9] coordinates {(-12,0) (-9,5.4) (0,7) (9,5.6) (12.4,0.4) (9,-5.4) (0,-6.6) (-9,-5.2)};
-  \fill[ctEctopic!85, draw=ctEctopic!70!black, line width=0.3pt]
-    plot[smooth cycle, tension=0.9] coordinates {(-7,0.6) (-4.6,4.4) (1.4,4.8) (5.6,2) (5,-2.8) (0.4,-4.4) (-5,-3)};
-  \draw[ctGut, line width=1.0pt, line cap=round] plot[smooth, tension=0.7] coordinates {(6.4,3.4) (8.6,0.4) (7.4,-3)};
-  \node[font=\scriptsize, text=ink, align=center] at (-0.6,0.2) {ectopic\\[-2pt]pluripotency};
-  \node[font=\scriptsize, text=accent, anchor=north] at (0,-6.8) {ovoid, no trunk};
-\end{scope}
-\node[small, anchor=north west, align=left, text width=29mm] at (88,62)
-  {Early Wnt: ectopic pluripotency up, pre-somitic mesoderm down.\\[2pt]
-   Shrinkage, $\hat\lambda$ on the bulk, \nGenesD\ genes.\\[2pt]
-   $\Diamond$\,: single-cell reference, standard protocol.};
-\node[anchor=south west, inner sep=0pt] at (88,9.5) {\includegraphics{panel_d_composition.pdf}};
+% three plots against lambda
+\foreach \x/\ttl/\fml in {
+  38.5/{summed profile log-likelihood}/{$\ell(\lambda)=\sum_i\ell_i\{\hat{\boldsymbol p}_{\cdot i}(\lambda)\}$},
+  93/{RMSE of the composition}/{$\{(NJ)^{-1}\sum_{i,j}(\hat p_{ji}-p_{ji})^2\}^{1/2}$},
+  147.5/{effective rank}/{$J^{-1}\sum_j(\sum_g\nu_{gj})^2/(G\sum_g\nu_{gj}^2)$}} {
+  \node[font=\bfseries\sixpt, anchor=north, inner sep=0pt] at (\x+25,147.3) {\ttl};
+  \node[font=\fivept, anchor=north, inner sep=0pt] at (\x+25,144.5) {\fml};
+  \node[anchor=south west, inner sep=0pt] at (\x,115.5) {\includegraphics{panel_c\ifdim\x pt<50pt 1_loglik\else\ifdim\x pt<100pt 2_rmse\else 3_effrank\fi\fi.pdf}};
+}
+\node[small] at (118,112.8) {regularisation level $\lambda$};
+
+% bottom row: both ends of the path, and the bulk noise model in between
+\node[anchor=south west, inner sep=0pt] (tilezero) at (40,89) {\includegraphics{panel_c4_cov0.pdf}};
+\node[anchor=south west, inner sep=0pt] (tileone) at (178,89) {\includegraphics{panel_c5_cov1.pdf}};
+\draw[lamzero, line width=1pt] (tilezero.south west) rectangle (tilezero.north east);
+\draw[lamone, line width=1pt] (tileone.south west) rectangle (tileone.north east);
+\node[small, anchor=west, align=left, text=lamzero] at (60,98) {\textbf{$\boldsymbol\lambda$\,=\,0}\\ sample\\ correlation};
+\node[small, anchor=east, align=right, text=lamone] at (176,98) {\textbf{$\boldsymbol\lambda$\,=\,1}\\ diagonal};
+\node[rectangle, rounded corners=2pt, draw=scgreen, fill=scgreen!10, line width=1pt, align=center,
+      font=\sixpt, inner sep=1.4mm, text width=70mm] at (118,98.5)
+  {\textbf{Bulk noise model: a fixed-composition sum of single cells}\\[2pt]
+   \mbox{$\boldsymbol y_{\cdot i}=a_i\sum_j\sum_{c=1}^{n_ip_{ji}}\boldsymbol X_{jc}$,\quad
+         $\boldsymbol\Sigma_i=\phi_i\sum_jp_{ji}\boldsymbol\Sigma_{W,j}$}\\[2pt]
+   independent cells: the covariance is linear in $\boldsymbol p$};
+
+\lensring{120.7}{122.67}{2.4}{lamhalf}
+\lensring{44.64}{120.69}{2.4}{lamzero}
+\lensring{195.57}{137.78}{2.4}{lamone}
+
+% ===================== c. downstream tests ================================
+\node[letter] at (36.5,79) {c};
+\node[paneltitle] at (41,79) {Compare compositions between conditions};
+\draw[rope, line width=0.6pt] (36,72) -- (200,67);
+\hangcard{60}{71.27}{cardone}{Contrasts}{panel_e2_contrast.pdf}{22}
+\hangcard{108}{69.80}{cardtwo}{Omnibus test}{panel_e1_composition.pdf}{22}
+\hangcard{166.5}{68.02}{cardthree}{Testing for absent cell types}{panel_e4_simplex.pdf}{32.5}
 
 \end{tikzpicture}
 \end{document}

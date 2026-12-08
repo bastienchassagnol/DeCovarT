@@ -262,6 +262,33 @@ $\mathcal N(\tilde{\boldsymbol\mu}_{\cdot j},\boldsymbol\Sigma_{B,j})$. The
 overlap is a secondary descriptor
 ([4.3](04-3-covariance-structures.html#sec-cs-fcov)).
 
+::: {.content-hidden}
+```{.tikz}
+%%| filename: fig-matched-core-design
+\begin{tikzpicture}
+\node[box, text width=2.7cm] (K) at (0,0) {2 covariance families\\ EEV: orientation\\ VII: volume};
+\node[box, text width=2.7cm] (F) at (3.2,0) {4 target shares\\ $f^\star\in\{0,0.025,$\\ $0.05,0.1\}$};
+\node[box, text width=2.7cm] (P) at (6.4,0) {3 compositions\\ Ba / Mo / Hi};
+\node[box, text width=2.7cm] (R) at (9.6,0) {5 realisations\\ rotation $\mathbf U_r$\\ of the modes};
+\node[dimbox, text width=3.3cm] (X) at (13.2,0) {fixed: $G=20$, $J=3$,\\ cosines 0.8 / 0.1,\\ $\boldsymbol\Sigma_{W,j}$ calibrated\\ at $n_0=1000$, $\boldsymbol p_0$;\\ known scales};
+\node[keybox, text width=7cm] (S) at (6.6,-2.3) {120 covariance--composition cells\\ $2\times4\times3\times5$};
+\node[keybox, text width=5.8cm] (SC) at (3.3,-4.4) {single-cell arm, $n\in\{10^2,10^3,10^4\}$\\ $\boldsymbol y_i\sim\mathcal N_G\bigl(n\tilde{\boldsymbol\mu}\boldsymbol p^\star,\,n\boldsymbol S_W(\boldsymbol p^\star)\bigr)$\\ 360 scenarios};
+\node[keybox, text width=5.8cm] (PO) at (9.9,-4.4) {population arm\\ $\boldsymbol y_i\sim\mathcal N_G\bigl(\tilde{\boldsymbol\mu}\boldsymbol p^\star,\,\boldsymbol S_B(\boldsymbol p^\star)\bigr)$\\ 120 scenarios};
+\node[keybox, text width=12.6cm] (A) at (6.6,-6.6) {$N=1000$ bulks per scenario, the same standard-normal draws in both arms;\\ nested methods: mean only, frozen WLS and GLS, diagonal likelihood, DeCovarT;\\ competitors on realisation 1 and the first 200 bulks};
+\node[box, text width=8cm] (O) at (6.6,-8.5) {read-outs: $f_{\mathrm{cov}}$, RMSE gain over GLS (oracle), coverage};
+\foreach \n in {K,F,P,R} \draw[edge] (\n.south) -- (S.north);
+\draw[dashededge] (X.south) -- (S.north east);
+\draw[edge] (S) -- (SC.north);
+\draw[edge] (S) -- (PO.north);
+\draw[edge] (SC.south) -- (A.north -| SC.south);
+\draw[edge] (PO.south) -- (A.north -| PO.south);
+\draw[edge] (A) -- (O);
+\end{tikzpicture}
+```
+:::
+
+![Matched-core design: two covariance families, four target shares, three compositions and five realisations give 120 covariance–composition cells. The single-cell arm crosses them with three cell counts (360 scenarios), the population arm does not depend on the cell count (120 scenarios). Every method fits the same 1,000 bulks of a scenario.](figures/tikz/fig-matched-core-design.svg){#fig-matched-core-design fig-alt="Four design factors, two covariance families EEV and VII, four target shares, three compositions and five realisations, combine into 120 covariance-composition cells; a dashed arrow brings the fixed settings: 20 genes, 3 cell types, cosines 0.8 and 0.1, covariances calibrated at 1,000 cells and the barycentre. The cells feed a single-cell arm with three cell counts, 360 scenarios, and a population arm, 120 scenarios. Both arms draw 1,000 bulks per scenario, analysed by nested methods from mean-only to DeCovarT, with competitors on realisation 1; read-outs are the covariance share, the RMSE gain over GLS at the true composition, and coverage."}
+
 # Methods {#sec-mc-methods}
 
 Every method of an arm fits the same bulks, with the true means and

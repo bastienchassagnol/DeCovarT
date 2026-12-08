@@ -1,0 +1,47 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='85.04pt' height='18.43pt' viewBox='0 0 85.04 18.43'>
+<g class='svglite'>
+<defs>
+  <style type='text/css'><![CDATA[
+    .svglite line, .svglite polyline, .svglite polygon, .svglite path, .svglite rect, .svglite circle {
+      fill: none;
+      stroke: #000000;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-miterlimit: 10.00;
+    }
+    .svglite text {
+      white-space: pre;
+    }
+    .svglite g.glyphgroup path {
+      fill: inherit;
+      stroke: none;
+    }
+  ]]></style>
+</defs>
+<rect width='100%' height='100%' style='stroke: none; fill: none;'/>
+<defs>
+  <clipPath id='cpMC4wMHw4NS4wNHwwLjAwfDE4LjQz'>
+    <rect x='0.00' y='0.00' width='85.04' height='18.43' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMC4wMHw4NS4wNHwwLjAwfDE4LjQz)'>
+<rect x='0.00' y='0.00' width='85.04' height='18.43' style='stroke-width: 0.68; stroke: none;' />
+</g>
+<defs>
+  <clipPath id='cpNy4wOXw3Ny45NXwxLjQyfDQuOTE='>
+    <rect x='7.09' y='1.42' width='70.87' height='3.50' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpNy4wOXw3Ny45NXwxLjQyfDQuOTE=)'>
+<rect x='7.09' y='1.42' width='70.87' height='3.50' style='stroke-width: 0.68; stroke: none;' />
+<image width='70.87' height='3.50' x='7.09' y='1.42' preserveAspectRatio='none' image-rendering='pixelated' xlink:href='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMgAAAAECAYAAADLcnBRAAAA5UlEQVRIie2TUW7EIAxEn4ekUdUL9Mq984bZD0xCsts9ASMhz9hjQFgEv3/+MXwDm2E1rASLYTGUIR6r9hioNq3Mq0IBxBlFDJwLv/t0q91XROduGlDmovsO7Wstsr+YKKACUUwIpGsMGan5T56ejIeWCTn12R/h11rud83d+0feHrfpSsgw8AiD6vt6r6mmZ+CqcOidiJ7fM78Pem8ePSBy2HlPwocm73p6znPIc/pe6JHaIPBt0I6bHgbsN74zt2FtoC+sBbRileQF5+Cdq3Gl1osWExMT/2J+kImJD5gfZGLiA57bEIEn9W6pEQAAAABJRU5ErkJggg=='/>
+</g>
+<g clip-path='url(#cpMC4wMHw4NS4wNHwwLjAwfDE4LjQz)'>
+<polyline points='28.93,7.18 28.93,4.91 ' style='stroke-width: 0.53; stroke: #1C2B24; stroke-linecap: butt;' />
+<polyline points='60.50,7.18 60.50,4.91 ' style='stroke-width: 0.53; stroke: #1C2B24; stroke-linecap: butt;' />
+<text x='28.93' y='15.32' text-anchor='middle' style='font-size: 7.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='13.88px' lengthAdjust='spacingAndGlyphs'>0.20</text>
+<text x='60.50' y='15.32' text-anchor='middle' style='font-size: 7.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='13.88px' lengthAdjust='spacingAndGlyphs'>0.30</text>
+</g>
+</g>
+</svg>

@@ -1,23 +1,26 @@
 #!/usr/bin/env Rscript
-# Figure 1 of article/main_layout.tex: the DeCovarT pipeline applied to the
-# Suppinger gastruloids. This script draws the ggplot2 panels only; the
-# layout, the schematic shapes and the graphical model are drawn by
-# article/scripts/fig01_pipeline.tex, which includes these panels.
+# Figure 1 of article/main_layout.tex: the DeCovarT pipeline, drawn for any
+# deconvolution study that compares conditions. This script draws the ggplot2
+# glyphs only; the layout, the banners, the gating schematic, the cards and
+# the graphical model are drawn by article/scripts/fig01_pipeline.tex.
 #
-#   a1  presence gate          symbolic (seeded toy counts)
-#   a2  permuted Welch G       symbolic (seeded toy null)
-#   a3  Benjamini-Hochberg     symbolic (seeded toy p-values)
-#   a4  gene funnel            real counts, tier (i) and tier (ii) tables
-#   b1  shrinkage of R_j       symbolic (seeded toy correlation)
-#   b2  bulk log-likelihood    symbolic curve, no values on the y axis
-#   d   96 h compositions      real DeCovarT estimates, standard and early Wnt
+# Every glyph is symbolic: seeded toy data, no axis values, nothing read from
+# a study. Cell types are the illustrative CT1-CT3 (CT4 only where a type is
+# removed or absent).
 #
-# Inputs, read from the reproducibility repository (sibling folder):
-#   output/feature_selection/tier_01/gene_filter_summary.csv
-#   output/feature_selection/tier_02/selected_<time>.csv
-#   output/deconvolution/proportions_long.csv
-#   output/deconvolution/observed_proportions.csv
-#   data/dictionaries/suppinger_celltype_colours.csv
+#   a2  omnibus test per gene  two genes (g3 dropped, g4 kept), with the split
+#                              of the sum of squares (SS_B, SS_W)
+#   c1  bulk log-likelihood    summed profile log-likelihood against lambda
+#   c2  RMSE                   pooled over types, against lambda
+#   c3  effective rank         mean over types, exact for three toy R_j
+#   c4-c6 regularised R        correlation tiles at lambda 0, 1 and 0.5
+#   c7  profile likelihood     pseudo-bulk ellipse before and after the
+#                              closed-form scales c_hat and phi_hat
+#   e1  omnibus test           compositions of control and treatment
+#   e2  contrasts              log-ratio per type with an interval
+#   e4  presence of a type     two strata of the tetrahedron (J = 4) and the
+#                              null mixture of each, after
+#                              scripts/theory_illustrations/fig_01_2_simplex_boundary.R
 #
 # Build, from the DeCovarT repository root:
 #   Rscript --no-save --no-restore article/scripts/fig01_pipeline.R
@@ -26,32 +29,10 @@
 #   cd ../figs && pdftocairo -svg fig01_pipeline.pdf fig01_pipeline.svg
 #
 # Outputs: article/figs/fig01_pipeline/panel_*.{svg,pdf} (svglite, then
-# Inkscape for the PDF that LuaLaTeX includes) and
-# article/figs/fig01_pipeline/values.tex (gene counts and cell-type colours
-# for TikZ).
-# Each panel is written at the size of its slot in the .tex, in mm, so
-# nothing is rescaled and the 7 pt type stays 7 pt on the A4 page.
+# Inkscape for the PDF that LuaLaTeX includes). Each glyph is written at the
+# size of its slot in the .tex, in mm, so the type stays 7 pt on the A4 page.
 
 library(ggplot2)
-
-repro <- Sys.getenv(
-  "DECOVART_REPRO",
-  file.path("..", "DeCovarT_reproducibility")
-)
-if (!dir.exists(repro)) {
-  stop(
-    "Reproducibility repository not found at ", repro,
-    "; set DECOVART_REPRO to its path."
-  )
-}
-read_repro <- function(...) {
-  utils::read.csv(
-    file.path(repro, ...),
-    stringsAsFactors = FALSE,
-    fileEncoding = "UTF-8",
-    check.names = FALSE
-  )
-}
 
 out_dir <- file.path("article", "figs", "fig01_pipeline")
 dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
@@ -62,7 +43,7 @@ colour_series <- "#1d4e89"
 colour_mark <- "#c45c26"
 colour_ink <- "#1c2b24"
 colour_grid <- "#e6e1d8"
-colour_fail <- "#b9b4aa"
+colour_bar <- "#d9d3c7"
 font_family <- "Noto Sans"
 pt <- 7
 
@@ -104,318 +85,405 @@ save_panel <- function(plot, name, width_mm, height_mm) {
   invisible(pdf)
 }
 
-times <- c("48h", "72h", "96h")
-time_colours <- c("48h" = "#9db8d9", "72h" = "#5a86b8", "96h" = colour_series)
+# Illustrative cell types; CT4 appears only where a type is removed or absent.
+ct_colours <- c(CT1 = "#9183E6", CT2 = "#00AD9A", CT3 = "#909800", CT4 = colour_mark)
+# The three regularisation levels highlighted in panel b.
+lambda_colours <- c(`0` = "#0072B2", `0.5` = "#D55E00", `1` = "#CC79A7")
 
-# --- a1: presence gate (symbolic) -----------------------------------------
-# Eight genes in four cell types. Gene 3 is a perfect marker (zero outside
-# one type) and gene 6 is null everywhere: both fail the gate.
+# --- a2: omnibus test per gene (one-way ANOVA drawn), genes g3 and g4 ---------
+# g3: close type means and a wide spread within types (small F, dropped).
+# g4: distant type means and tight types (large F, kept). Thin grey lines
+# are the deviations from the type mean (SS_W); thick orange bars are the type
+# mean minus the overall mean (SS_B, each counted once per cell). The bar on
+# the right splits the total sum of squares into SS_B and SS_W.
 
-a1_data <- withr::with_seed(20261123L, {
-  grid <- expand.grid(type = 1:4, gene = 1:8)
-  grid$value <- stats::rgamma(nrow(grid), shape = 2, rate = 1.2)
-  grid$value[grid$gene == 3 & grid$type != 2] <- 0
-  grid$value[grid$gene == 3 & grid$type == 2] <- 4
-  grid$value[grid$gene == 6] <- 0
-  grid$fails <- grid$gene %in% c(3, 6)
-  grid
-})
-a1_crosses <- data.frame(gene = c(3, 6), label = c("marker", "null"))
-
-panel_a1 <- ggplot(a1_data, aes(gene, type)) +
-  geom_tile(aes(fill = value), colour = "white", linewidth = 0.4) +
-  geom_tile(
-    data = a1_data[a1_data$fails, ], fill = NA,
-    colour = colour_mark, linewidth = 0.25, linetype = "22"
-  ) +
-  annotate(
-    "segment",
-    x = a1_crosses$gene - 0.45, xend = a1_crosses$gene + 0.45,
-    y = 0.5, yend = 4.5, colour = colour_mark, linewidth = 0.5
-  ) +
-  geom_text(
-    data = a1_crosses, aes(x = gene, y = 4.95, label = label),
-    inherit.aes = FALSE, size = mm_text, colour = colour_mark,
-    family = font_family, vjust = 0
-  ) +
-  scale_fill_gradient(low = "#f4f1ea", high = colour_series) +
-  scale_x_continuous(expand = c(0, 0)) +
-  scale_y_continuous(expand = expansion(add = c(0, 0.9))) +
-  labs(x = "genes", y = "cell types") +
-  theme_slide() +
-  theme(axis.text = element_blank(), panel.grid.major = element_blank())
-
-# --- a2: permuted Welch G (symbolic) --------------------------------------
-
-a2_null <- withr::with_seed(20261124L, data.frame(g = stats::rchisq(1999L, df = 4)))
-g_observed <- 13.5
-panel_a2 <- ggplot(a2_null, aes(g)) +
-  geom_histogram(
-    aes(fill = g >= g_observed),
-    binwidth = 0.75, boundary = 0, colour = "white", linewidth = 0.15
-  ) +
-  geom_vline(xintercept = g_observed, colour = colour_mark, linewidth = 0.6) +
-  annotate(
-    "text", x = g_observed + 0.4, y = Inf, vjust = 1.3, hjust = 0,
-    label = "observed", size = mm_text, colour = colour_mark, family = font_family
-  ) +
-  scale_fill_manual(values = c(`FALSE` = "#d9d3c7", `TRUE` = colour_mark)) +
-  scale_x_continuous(expand = expansion(mult = c(0, 0.02))) +
-  scale_y_continuous(expand = expansion(mult = c(0, 0.05))) +
-  labs(x = "Welch G, permuted labels", y = NULL) +
-  theme_slide() +
-  theme(axis.text = element_blank(), panel.grid.major = element_blank())
-
-# --- a3: Benjamini-Hochberg (symbolic) ------------------------------------
-
-a3_data <- withr::with_seed(20261125L, {
-  p <- sort(c(stats::rbeta(12L, 0.25, 30), stats::runif(18L)))
-  m <- length(p)
-  q <- 0.05
-  k <- seq_len(m)
-  passes <- k <= max(c(0L, which(p <= q * k / m)))
-  data.frame(k = k, p = p, passes = passes, m = m, q = q)
-})
-a3_zoom <- a3_data[a3_data$k <= 16L, ]
-panel_a3 <- ggplot(a3_zoom, aes(k, p)) +
-  geom_abline(
-    intercept = 0, slope = a3_data$q[1] / a3_data$m[1],
-    colour = colour_ink, linetype = "dashed", linewidth = 0.4
-  ) +
-  geom_point(aes(colour = passes), size = 1.1) +
-  annotate(
-    "text", x = 16, y = 0.05 * 16 / a3_data$m[1], hjust = 1, vjust = -0.6,
-    label = "0.05 k / m", size = mm_text, colour = colour_ink, family = font_family
-  ) +
-  scale_colour_manual(values = c(`FALSE` = colour_fail, `TRUE` = colour_mark)) +
-  coord_cartesian(ylim = c(0, 0.06)) +
-  labs(x = "rank k of the p-value", y = NULL) +
-  theme_slide() +
-  theme(axis.text = element_blank())
-
-# --- a4: gene funnel (real counts) -----------------------------------------
-
-filters <- read_repro("output", "feature_selection", "tier_01", "gene_filter_summary.csv")
-n_deposited <- unique(filters$genes[filters$rule == "deposited genes"])
-stopifnot(length(n_deposited) == 1L)
-n_presence <- vapply(times, function(tm) {
-  filters$genes[filters$time_point == tm & filters$rule == "enters tier (ii)"]
-}, numeric(1))
-selected <- lapply(times, function(tm) {
-  read_repro("output", "feature_selection", "tier_02", paste0("selected_", tm, ".csv"))$gene
-})
-names(selected) <- times
-n_welch <- vapply(selected, length, integer(1))
-n_union <- length(unique(unlist(selected)))
-
-stage_levels <- c(
-  "deposited symbols",
-  "(1) present in every type\n48 / 72 / 96 h",
-  "(2)+(3) Welch G, BH 0.05\n48 / 72 / 96 h",
-  "panel, union over times"
+a2_n <- 8L
+a2_spec <- list(
+  `1` = list(mean = c(5.0, 5.4, 4.7), sd = 1.0),
+  `2` = list(mean = c(3.0, 6.4, 4.6), sd = 0.35)
 )
-funnel <- rbind(
-  data.frame(stage = stage_levels[1], time = "all", genes = n_deposited, slot = 0),
-  data.frame(stage = stage_levels[2], time = times, genes = n_presence, slot = c(-1, 0, 1)),
-  data.frame(stage = stage_levels[3], time = times, genes = n_welch, slot = c(-1, 0, 1)),
-  data.frame(stage = stage_levels[4], time = "union", genes = n_union, slot = 0)
+a2_cells <- withr::with_seed(20261202L, do.call(rbind, lapply(names(a2_spec), function(g) {
+  data.frame(
+    gene = g,
+    type = rep(1:3, each = a2_n),
+    x = rep(1:3, each = a2_n) + rep(seq(-0.27, 0.27, length.out = a2_n), 3L),
+    value = stats::rnorm(3L * a2_n, rep(a2_spec[[g]]$mean, each = a2_n), a2_spec[[g]]$sd)
+  )
+})))
+a2_cells$type_mean <- stats::ave(a2_cells$value, a2_cells$gene, a2_cells$type)
+a2_cells$grand <- stats::ave(a2_cells$value, a2_cells$gene)
+a2_ss <- data.frame(
+  gene = names(a2_spec),
+  ss_b = as.vector(tapply((a2_cells$type_mean - a2_cells$grand)^2, a2_cells$gene, sum)),
+  ss_w = as.vector(tapply((a2_cells$value - a2_cells$type_mean)^2, a2_cells$gene, sum))
 )
-funnel$row <- match(funnel$stage, rev(stage_levels))
-funnel$y <- funnel$row + 0.27 * -funnel$slot
-funnel$height <- ifelse(funnel$time %in% times, 0.24, 0.55)
-funnel$fill <- ifelse(
-  funnel$time %in% times, time_colours[funnel$time],
-  ifelse(funnel$time == "union", colour_mark, "#8a8f8b")
-)
-# One label per stage; the three dodged bars are 48, 72 and 96 h, top down.
-stage_label <- function(rows) {
-  if (all(rows$time %in% times)) {
-    paste(format(rows$genes, big.mark = ",", trim = TRUE), collapse = " / ")
-  } else {
-    format(rows$genes, big.mark = ",", trim = TRUE)
-  }
+a2_df <- c(3L - 1L, 3L * a2_n - 3L)
+a2_ss$f <- (a2_ss$ss_b / a2_df[1]) / (a2_ss$ss_w / a2_df[2])
+a2_ss$p <- stats::pf(a2_ss$f, a2_df[1], a2_df[2], lower.tail = FALSE)
+# self-check: the hand-made split matches R's one-way ANOVA, and the toy genes
+# fall on the intended sides of the test
+for (g in a2_ss$gene) {
+  one <- a2_cells[a2_cells$gene == g, ]
+  ref <- stats::oneway.test(value ~ factor(type), data = one, var.equal = TRUE)
+  stopifnot(isTRUE(all.equal(unname(ref$statistic), a2_ss$f[a2_ss$gene == g])))
 }
-funnel_labels <- do.call(rbind, lapply(split(funnel, funnel$row), function(rows) {
-  data.frame(row = rows$row[1], x = max(rows$genes) / 2 + 400, label = stage_label(rows))
-}))
-half_width <- n_deposited / 2
+stopifnot(a2_ss$p[1] > 0.1, a2_ss$p[2] < 0.001)
 
-panel_a4 <- ggplot(funnel) +
+a2_ss$label <- sprintf("g%d: %s", as.integer(a2_ss$gene) + 2L, c("dropped", "kept"))
+a2_label <- function(gene) factor(a2_ss$label[match(gene, a2_ss$gene)], levels = a2_ss$label)
+a2_cells$label <- a2_label(a2_cells$gene)
+a2_means <- unique(a2_cells[c("gene", "label", "type", "type_mean", "grand")])
+
+# the decomposition bar spans the shared y range: SS_B at the bottom, SS_W on top
+a2_lo <- min(a2_cells$value)
+a2_hi <- max(a2_cells$value)
+a2_ss$share_b <- a2_ss$ss_b / (a2_ss$ss_b + a2_ss$ss_w)
+a2_ss$split <- a2_lo + a2_ss$share_b * (a2_hi - a2_lo)
+a2_bar <- data.frame(
+  label = a2_label(rep(a2_ss$gene, 2L)),
+  part = rep(c("between", "within"), each = nrow(a2_ss)),
+  ymin = c(rep(a2_lo, nrow(a2_ss)), a2_ss$split),
+  ymax = c(a2_ss$split, rep(a2_hi, nrow(a2_ss)))
+)
+a2_bar_text <- data.frame(
+  label = a2_bar$label,
+  part = a2_bar$part,
+  y = c(pmax((a2_lo + a2_ss$split) / 2, a2_lo + 0.06 * (a2_hi - a2_lo)), (a2_ss$split + a2_hi) / 2),
+  text = sprintf(
+    "SS[%s]*': '*%s*'%%'", rep(c("B", "W"), each = nrow(a2_ss)),
+    round(100 * c(a2_ss$share_b, 1 - a2_ss$share_b))
+  )
+)
+colour_within <- "#a39e93"
+
+panel_a2 <- ggplot() +
+  geom_segment(
+    data = a2_cells, aes(x = x, xend = x, y = value, yend = type_mean),
+    colour = colour_within, linewidth = 0.3
+  ) +
+  geom_segment(
+    data = a2_means, aes(x = 0.6, xend = 3.6, y = grand, yend = grand),
+    colour = colour_ink, linetype = "22", linewidth = 0.35
+  ) +
+  geom_segment(
+    data = a2_means, aes(x = type + 0.4, xend = type + 0.4, y = grand, yend = type_mean),
+    colour = colour_mark, linewidth = 1.1
+  ) +
+  geom_segment(
+    data = a2_means, aes(x = type - 0.32, xend = type + 0.32, y = type_mean, yend = type_mean),
+    colour = colour_ink, linewidth = 0.5
+  ) +
+  geom_point(data = a2_cells, aes(x, value, colour = factor(type)), size = 0.7) +
   geom_rect(
-    aes(
-      xmin = -genes / 2, xmax = genes / 2,
-      ymin = y - height / 2, ymax = y + height / 2, fill = fill
-    ),
-    colour = NA
+    data = a2_bar, aes(xmin = 4.05, xmax = 4.4, ymin = ymin, ymax = ymax, fill = part),
+    colour = "white", linewidth = 0.2
   ) +
   geom_text(
-    data = funnel_labels, aes(x = x, y = row, label = label),
-    hjust = 0, size = mm_text, colour = colour_ink, family = font_family
+    data = a2_bar_text, aes(x = 4.5, y = y, label = text, colour = part),
+    parse = TRUE, hjust = 0, size = mm_text * 6 / 7, family = font_family
   ) +
-  scale_fill_identity() +
-  scale_y_continuous(
-    breaks = seq_along(stage_levels), labels = rev(stage_levels),
-    expand = expansion(add = 0.3)
+  facet_wrap(~label, ncol = 1L) +
+  scale_colour_manual(values = c(
+    stats::setNames(unname(ct_colours[1:3]), 1:3),
+    between = colour_mark, within = "#6f6a61"
+  )) +
+  scale_fill_manual(values = c(between = colour_mark, within = colour_bar)) +
+  scale_x_continuous(
+    limits = c(0.55, 6.1), expand = c(0, 0), breaks = 1:3,
+    labels = sprintf("{%s **CT%d**}", ct_colours[1:3], 1:3)
   ) +
-  scale_x_continuous(limits = c(-half_width, half_width + 8000), expand = c(0, 0)) +
-  labs(x = NULL, y = NULL) +
+  labs(x = NULL, y = "expression") +
+  theme_slide() +
+  theme(
+    axis.text.y = element_blank(), panel.grid.major = element_blank(),
+    axis.text.x = marquee::element_marquee(size = pt, family = font_family, hjust = 0.5),
+    strip.text = element_text(hjust = 0, face = "bold", colour = colour_ink, size = pt),
+    panel.spacing = unit(1.5, "mm")
+  )
+
+# --- c: the regularisation path, three toy cell types -----------------------
+# R_j: correlation of G = 40 genes from k_j latent factors plus noise. The
+# effective rank (sum nu)^2 / (G sum nu^2) of (1 - lambda) R_j + lambda I is
+# exact and averaged over the types; the log-likelihood and the pooled RMSE
+# are symbolic shapes. One black curve per plot; points at lambda 0, 0.5, 1.
+
+c_genes <- 40L
+c_types <- stats::setNames(sprintf("CT%d", 1:3), sprintf("CT%d", 1:3))
+c_r <- withr::with_seed(20261126L, lapply(c(CT1 = 2L, CT2 = 3L, CT3 = 5L), function(k) {
+  loadings <- matrix(stats::rnorm(c_genes * k), c_genes, k)
+  stats::cov2cor(tcrossprod(loadings) + diag(stats::runif(c_genes, 0.05, 0.3)))
+}))
+c_lambda <- seq(0, 1, by = 0.01)
+shrink <- function(r, lam) (1 - lam) * r + lam * diag(nrow(r))
+eff_rank <- function(m) {
+  nu <- eigen(m, symmetric = TRUE, only.values = TRUE)$values
+  sum(nu)^2 / sum(nu^2) / nrow(m)
+}
+
+c_loglik <- data.frame(lambda = c_lambda, ll = -(1.6 * (c_lambda - 0.5)^2 + 2.2 * exp(-18 * c_lambda)))
+lambda_hat <- c_lambda[which.max(c_loglik$ll)]
+c_rmse <- do.call(rbind, Map(function(type, centre, depth) {
+  data.frame(
+    type = type, lambda = c_lambda,
+    rmse = depth + 1.2 * (c_lambda - centre)^2 + 0.6 * exp(-14 * c_lambda)
+  )
+}, c_types, c(0.45, 0.52, 0.62), c(0.05, 0.1, 0.16)))
+c_eff <- do.call(rbind, lapply(c_types, function(type) {
+  data.frame(
+    type = type, lambda = c_lambda,
+    rank = vapply(c_lambda, function(l) eff_rank(shrink(c_r[[type]], l)), numeric(1))
+  )
+}))
+stopifnot(
+  all(c_eff$rank >= 1 / c_genes - 1e-9, c_eff$rank <= 1 + 1e-9),
+  isTRUE(all.equal(c_eff$rank[c_eff$lambda == 1], rep(1, 3L))),
+  lambda_hat == c_loglik$lambda[which.max(c_loglik$ll)]
+)
+message("lambda_hat = ", lambda_hat)
+
+c_rmse <- stats::aggregate(rmse ~ lambda, c_rmse, function(r) sqrt(mean(r^2)))
+c_eff <- stats::aggregate(rank ~ lambda, c_eff, mean)
+c_marks <- function(d, y) {
+  out <- d[d$lambda %in% c(0, 0.5, 1), c("lambda", y)]
+  names(out)[2] <- "y"
+  out$level <- format(out$lambda, drop0trailing = TRUE)
+  out
+}
+c_plot <- function(d, y, ylim = NULL) {
+  ggplot(d, aes(lambda, .data[[y]])) +
+    geom_line(colour = colour_ink, linewidth = 1.1) +
+    geom_point(data = c_marks(d, y), aes(lambda, y, colour = level), size = 2.2) +
+    scale_colour_manual(values = lambda_colours) +
+    scale_x_continuous(breaks = c(0, 0.5, 1), labels = c("0", "0.5", "1"), expand = expansion(add = 0.04)) +
+    scale_y_continuous(limits = ylim, expand = expansion(mult = 0.08)) +
+    theme_slide() +
+    theme(
+      axis.title = element_blank(), panel.grid.major.x = element_blank(),
+      axis.line.y = element_line(colour = colour_ink, linewidth = 0.3),
+      axis.ticks.y = element_line(colour = colour_ink, linewidth = 0.3),
+      axis.ticks.length.y = unit(0.8, "mm")
+    )
+}
+panel_c1 <- c_plot(c_loglik, "ll")
+panel_c2 <- c_plot(c_rmse, "rmse", c(0, NA))
+panel_c3 <- c_plot(c_eff, "rank", c(0, 1))
+stopifnot(lambda_hat == 0.5)
+
+# Correlation tiles of CT1 (first 10 genes) at one regularisation level
+c_tiles <- function(lam, genes = 10L) {
+  r <- shrink(c_r$CT1, lam)[seq_len(genes), seq_len(genes)]
+  d <- expand.grid(row = seq_len(genes), col = seq_len(genes))
+  d$value <- r[cbind(d$row, d$col)]
+  ggplot(d, aes(col, -row, fill = value)) +
+    geom_tile(colour = "white", linewidth = 0.2) +
+    scale_fill_gradient2(low = colour_series, mid = "#f7f5f0", high = colour_mark, midpoint = 0, limits = c(-1, 1)) +
+    coord_equal(expand = FALSE) +
+    theme_void() +
+    theme(legend.position = "none", plot.margin = margin(0, 0, 0, 0))
+}
+
+# --- c7: profile likelihood in two genes -------------------------------------
+# After review-decovart-bastien-elias-marielle-anais/retour_figure_2_and_3.qmd
+# (fig-profil-moments). Before: the pseudo-bulk law N(mu_p, S) at c = phi = 1.
+# After: c_hat moves the centre along the ray t mu_p, phi_hat dilates the
+# ellipse until the bulk y sits on the Mahalanobis contour of radius sqrt(G);
+# the orientation of S is unchanged. The bulk has its own (tilted) contour.
+
+c7_s <- 0.22 * matrix(c(1, 0.45, 0.45, 1), 2)
+c7_omega <- solve(c7_s)
+c7_mu <- c(1.32, 0.47)
+c7_y <- c(3.15, 2.05)
+c7_g <- length(c7_y)
+c_hat <- drop(t(c7_mu) %*% c7_omega %*% c7_y / (t(c7_mu) %*% c7_omega %*% c7_mu))
+c7_e <- c7_y - c_hat * c7_mu
+phi_hat <- drop(t(c7_e) %*% c7_omega %*% c7_e) / c7_g
+stopifnot(abs(drop(t(c7_e) %*% solve(phi_hat * c7_s) %*% c7_e) - c7_g) < 1e-8)
+# Profile identity printed in the card: at (c_hat, phi_hat) the Gaussian
+# log-density is -(G/2) log d2 - (1/2) log|S| + const, d2 the minimised
+# squared Mahalanobis distance; const = (G/2) (log G - 1 - log 2 pi).
+c7_d2 <- c7_g * phi_hat
+c7_ll <- -0.5 * (c7_g * log(2 * pi) + log(det(phi_hat * c7_s)) + drop(t(c7_e) %*% solve(phi_hat * c7_s) %*% c7_e))
+stopifnot(abs(c7_ll - (-c7_g / 2 * log(c7_d2) - 0.5 * log(det(c7_s)) + c7_g / 2 * (log(c7_g) - 1 - log(2 * pi)))) < 1e-10)
+stopifnot(all(vapply(c(0.9, 1.1), function(k) {
+  e <- c7_y - k * c_hat * c7_mu
+  drop(t(e) %*% c7_omega %*% e) > c7_d2
+}, logical(1))))
+
+ellipse_df <- function(centre, sigma, radius, n = 160L) {
+  ev <- eigen(sigma, symmetric = TRUE)
+  ang <- seq(0, 2 * pi, length.out = n)
+  pts <- t(ev$vectors %*% (sqrt(ev$values) * t(radius * cbind(cos(ang), sin(ang)))))
+  data.frame(x = pts[, 1] + centre[1], y = pts[, 2] + centre[2])
+}
+c7_stage <- c("before", "after")
+c7_tag <- function(d, stage, role) {
+  d$stage <- factor(stage, levels = c7_stage)
+  d$role <- role
+  d
+}
+# Before: mean shift by c_hat (two vectors from the origin). After: at
+# c_hat mu_p, the ellipse of S (outline) and of phi_hat S (filled).
+c7_ell <- rbind(
+  c7_tag(ellipse_df(c7_mu, c7_s, sqrt(c7_g)), "before", "model"),
+  c7_tag(ellipse_df(c_hat * c7_mu, phi_hat * c7_s, sqrt(c7_g)), "after", "model"),
+  c7_tag(ellipse_df(c_hat * c7_mu, c7_s, sqrt(c7_g)), "after", "undispersed"),
+  do.call(rbind, lapply(c7_stage, function(st) {
+    c7_tag(ellipse_df(c7_y, 1.6 * matrix(c(0.10, -0.055, -0.055, 0.07), 2), 1), st, "bulk")
+  }))
+)
+c7_vec <- data.frame(
+  stage = factor("before", levels = c7_stage), x = 0, y = 0,
+  xend = c(c7_mu[1], c_hat * c7_mu[1]), yend = c(c7_mu[2], c_hat * c7_mu[2]),
+  shift = c("mu", "c")
+)
+c7_centre <- data.frame(
+  stage = factor(c("before", "before", "after"), levels = c7_stage),
+  x = c(c7_mu[1], c_hat * c7_mu[1], c_hat * c7_mu[1]), y = c(c7_mu[2], c_hat * c7_mu[2], c_hat * c7_mu[2]),
+  label = c("mu[p]", "\"\u0109\"[i]*mu[p]", "")
+)
+c7_ell$cov <- ifelse(c7_ell$stage == "after" & c7_ell$role == "model", "scaled", "unscaled")
+
+panel_c7 <- ggplot() +
+  geom_polygon(data = c7_ell[c7_ell$role == "bulk", ], aes(x, y, group = stage), fill = colour_mark, alpha = 0.2, colour = colour_mark, linewidth = 0.4) +
+  geom_polygon(data = c7_ell[c7_ell$role == "model", ], aes(x, y, group = stage, linetype = cov), key_glyph = "path", fill = colour_series, alpha = 0.2, colour = colour_series, linewidth = 0.5) +
+  geom_polygon(data = c7_ell[c7_ell$role == "undispersed", ], aes(x, y, linetype = cov), key_glyph = "path", fill = NA, colour = colour_series, linewidth = 0.5) +
+  scale_linetype_manual(
+    values = c(unscaled = "22", scaled = "solid"), breaks = c("unscaled", "scaled"), name = NULL,
+    labels = c(unscaled = expression(bold(S)[W](bold(p))), scaled = expression(hat(phi)[i] * bold(S)[W](bold(p))))
+  ) +
+  geom_segment(
+    data = c7_vec, aes(x, y, xend = xend, yend = yend, linewidth = shift), colour = colour_ink,
+    arrow = grid::arrow(length = unit(1.1, "mm"), type = "closed")
+  ) +
+  scale_linewidth_manual(values = c(mu = 0.3, c = 0.55), guide = "none") +
+  geom_point(data = c7_centre, aes(x, y), colour = colour_series, size = 1.2) +
+  geom_text(data = c7_centre, aes(x, y, label = label), parse = TRUE, hjust = 0, vjust = 1.6, nudge_x = 0.12, size = mm_text * 6 / 7, colour = colour_series, family = font_family) +
+  annotate("point", x = c7_y[1], y = c7_y[2], colour = colour_mark, size = 1.3) +
+  annotate("text", x = c7_y[1] + 0.1, y = c7_y[2] + 0.1, label = "bold(y)[i]", parse = TRUE, hjust = 0, vjust = 0, size = mm_text * 6 / 7, colour = colour_mark, family = font_family) +
+  facet_wrap(~stage, nrow = 1L) +
+  coord_fixed(xlim = c(-0.1, 4.4), ylim = c(-0.1, 3.0), expand = FALSE) +
+  labs(x = "gene 1", y = "gene 2") +
+  theme_slide(6) +
+  theme(
+    axis.text = element_blank(), panel.grid.major = element_blank(),
+    axis.line = element_line(colour = colour_ink, linewidth = 0.3),
+    strip.text = element_text(face = "bold", colour = colour_ink, size = 6.5),
+    panel.spacing = unit(2.5, "mm"),
+    legend.position = "bottom", legend.text = element_text(size = 6, colour = colour_series),
+    legend.key.width = unit(5, "mm"), legend.key.height = unit(2.5, "mm"),
+    legend.margin = margin(0, 0, 0, 0), legend.box.spacing = unit(0.5, "mm")
+  ) +
+  guides(linetype = guide_legend(override.aes = list(fill = NA, colour = colour_series, alpha = 1)))
+
+# --- e1: omnibus test, compositions of control and treatment ----------------
+
+e1_types <- names(ct_colours)[1:3]
+e1_data <- data.frame(
+  group = factor(rep(c("control", "treatment"), each = 3L), levels = c("treatment", "control")),
+  type = factor(rep(e1_types, 2L), levels = rev(e1_types)),
+  share = c(0.45, 0.35, 0.20, 0.22, 0.30, 0.48)
+)
+panel_e1 <- ggplot(e1_data, aes(share, group, fill = type)) +
+  geom_col(width = 0.7, colour = "white", linewidth = 0.3) +
+  geom_text(
+    aes(label = type), position = position_stack(vjust = 0.5),
+    size = mm_text * 6 / 7, colour = "white", family = font_family, fontface = "bold"
+  ) +
+  scale_fill_manual(values = ct_colours) +
+  scale_x_continuous(expand = c(0, 0)) +
+  labs(x = "composition", y = NULL) +
   theme_slide() +
   theme(axis.text.x = element_blank(), panel.grid.major = element_blank())
 
-# --- b1: shrinkage of a correlation matrix (symbolic) ----------------------
+# --- e2: contrasts, log-ratio treatment / control per type ------------------
 
-b1_r <- withr::with_seed(20261126L, {
-  g <- 8L
-  loadings <- matrix(stats::rnorm(g * 2L), g, 2L)
-  s <- tcrossprod(loadings) + diag(stats::runif(g, 0.3, 0.8))
-  stats::cov2cor(s)
-})
-lambdas <- c(0, 0.5, 1)
-b1_data <- do.call(rbind, lapply(lambdas, function(lam) {
-  r <- (1 - lam) * b1_r + lam * diag(nrow(b1_r))
-  d <- expand.grid(row = seq_len(nrow(r)), col = seq_len(ncol(r)))
-  d$value <- r[cbind(d$row, d$col)]
-  d$lambda <- lam
+e2_data <- data.frame(
+  type = factor(e1_types, levels = rev(e1_types)),
+  estimate = c(-0.75, -0.15, 0.85),
+  half = c(0.35, 0.35, 0.4)
+)
+panel_e2 <- ggplot(e2_data, aes(estimate, type, colour = type)) +
+  geom_vline(xintercept = 0, linetype = "dashed", colour = colour_ink, linewidth = 0.35) +
+  geom_errorbar(aes(xmin = estimate - half, xmax = estimate + half), width = 0, linewidth = 0.6, orientation = "y") +
+  geom_point(size = 1.6) +
+  scale_colour_manual(values = ct_colours, guide = "none") +
+  scale_y_discrete(labels = function(k) sprintf("{%s **%s**}", ct_colours[k], k)) +
+  labs(x = "log-ratio, treatment / control", y = NULL) +
+  theme_slide() +
+  theme(
+    axis.text.x = element_blank(), panel.grid.major.y = element_blank(),
+    axis.text.y = marquee::element_marquee(size = pt, family = font_family, hjust = 1)
+  )
+
+# --- e4: presence of a type, two strata of the tetrahedron ------------------
+# Face: CT4 absent (q = 1); edge: CT3 and CT4 absent (q = 2). The null law of
+# the likelihood-ratio statistic is the binomial mixture of chi-squares.
+
+tetrahedron <- rbind(
+  CT1 = c(-1.00, -0.58), CT2 = c(1.00, -0.58), CT3 = c(0.10, 0.02), CT4 = c(0.00, 1.12)
+)
+embed <- function(p) {
+  xy <- drop(matrix(p, nrow = 1L) %*% tetrahedron)
+  data.frame(x = xy[[1L]], y = xy[[2L]])
+}
+mixture_label <- function(q) {
+  w <- stats::dbinom(0:q, size = q, prob = 0.5)
+  paste(sprintf("%s*chi[%d]^2", MASS::fractions(w), 0:q), collapse = " + ")
+}
+stopifnot(mixture_label(1L) == "1/2*chi[0]^2 + 1/2*chi[1]^2")
+message("caption, null laws: ", mixture_label(1L), " | ", mixture_label(2L))
+e4_vertices <- data.frame(
+  x = tetrahedron[, 1], y = tetrahedron[, 2], type = rownames(tetrahedron),
+  lx = tetrahedron[, 1] * 1.16 + c(0, 0, 0.3, 0), ly = tetrahedron[, 2] * 1.16 + c(-0.1, -0.1, 0.1, 0.1)
+)
+e4_pairs <- utils::combn(4L, 2L)
+e4_edges <- data.frame(
+  x = tetrahedron[e4_pairs[1, ], 1], y = tetrahedron[e4_pairs[1, ], 2],
+  xend = tetrahedron[e4_pairs[2, ], 1], yend = tetrahedron[e4_pairs[2, ], 2],
+  hidden = apply(e4_pairs, 2, function(k) 3L %in% k)
+)
+e4_strata <- list(
+  list(label = "1 type tested absent\n(CT4)", p = c(0.5, 0.3, 0.2, 0), q = 1L, hl = 1:3),
+  list(label = "2 types tested absent\n(CT3, CT4)", p = c(0.6, 0.4, 0, 0), q = 2L, hl = 1:2)
+)
+e4_levels <- vapply(e4_strata, `[[`, "", "label")
+e4_frame <- function(f) do.call(rbind, lapply(e4_strata, function(s) {
+  d <- f(s)
+  if (is.null(d)) return(NULL)
+  d$panel <- factor(s$label, levels = e4_levels)
   d
 }))
-b1_data$lambda <- factor(
-  b1_data$lambda, levels = lambdas,
-  labels = paste0("lambda == ", lambdas)
-)
-panel_b1 <- ggplot(b1_data, aes(col, -row, fill = value)) +
-  geom_tile(colour = "white", linewidth = 0.2) +
-  facet_wrap(~lambda, nrow = 1L, labeller = label_parsed) +
-  scale_fill_gradient2(
-    low = colour_series, mid = "#f7f5f0", high = colour_mark,
-    midpoint = 0, limits = c(-1, 1)
+e4_hl <- "#B2182B"
+e4_ctx <- "#4D4D4D"
+panel_e4 <- ggplot() +
+  geom_polygon(data = e4_frame(function(s) if (length(s$hl) == 3L) e4_vertices[s$hl, c("x", "y")]), aes(x, y), fill = e4_hl, alpha = 0.16) +
+  geom_segment(data = e4_frame(function(s) e4_edges), aes(x, y, xend = xend, yend = yend, linetype = hidden), colour = e4_ctx, linewidth = 0.3, alpha = 0.7) +
+  scale_linetype_manual(values = c(`FALSE` = "solid", `TRUE` = "22"), guide = "none") +
+  geom_segment(
+    data = e4_frame(function(s) if (length(s$hl) == 2L) data.frame(x = tetrahedron[s$hl[1], 1], y = tetrahedron[s$hl[1], 2], xend = tetrahedron[s$hl[2], 1], yend = tetrahedron[s$hl[2], 2])),
+    aes(x, y, xend = xend, yend = yend), colour = e4_hl, linewidth = 1.1
   ) +
-  coord_equal() +
-  labs(x = NULL, y = NULL) +
-  theme_slide() +
-  theme(axis.text = element_blank(), panel.grid.major = element_blank(), panel.spacing = unit(2, "mm"))
+  geom_point(data = e4_frame(function(s) e4_vertices), aes(x, y, colour = type), size = 1.1) +
+  geom_text(data = e4_frame(function(s) e4_vertices), aes(lx, ly, label = type, colour = type), size = mm_text * 6 / 7, family = font_family, fontface = "bold") +
+  scale_colour_manual(values = ct_colours, guide = "none") +
+  geom_point(data = e4_frame(function(s) embed(s$p)), aes(x, y), colour = e4_hl, size = 1.8) +
+  facet_wrap(~panel, nrow = 1L) +
+  coord_equal(clip = "off") +
+  theme_void(base_size = 6, base_family = font_family) +
+  theme(strip.clip = "off", strip.text = element_text(face = "bold", size = 6.5, lineheight = 0.95, colour = colour_ink, margin = margin(b = 1)), plot.margin = margin(1, 3, 1, 3), panel.spacing = unit(7, "mm"))
 
-# --- b2: profile log-likelihood of the bulk against lambda (symbolic) ------
-# Shape only: a concave curve with its maximum inside (0, 1). The grid of
-# points mimics the swept levels; the y axis carries no values.
+# --- Write the glyphs at their slot sizes (mm) ------------------------------
 
-b2_grid <- c(0, 0.1, 0.25, 0.375, 0.5, 0.625, 0.75, 0.9, 1)
-b2_fun <- function(lam) -(1.6 * (lam - 0.5)^2 + 2.2 * exp(-18 * lam))
-b2_curve <- data.frame(lambda = seq(0, 1, length.out = 201L))
-b2_curve$ll <- b2_fun(b2_curve$lambda)
-b2_points <- data.frame(lambda = b2_grid, ll = b2_fun(b2_grid))
-lambda_hat <- b2_points$lambda[which.max(b2_points$ll)]
+save_panel(panel_a2, "a2_anova", 35, 50)
+save_panel(panel_c1, "c1_loglik", 50, 24)
+save_panel(panel_c2, "c2_rmse", 50, 24)
+save_panel(panel_c3, "c3_effrank", 50, 24)
+save_panel(c_tiles(0), "c4_cov0", 18, 18)
+save_panel(c_tiles(1), "c5_cov1", 18, 18)
+save_panel(c_tiles(0.5), "c6_cov_hat", 25, 25)
+save_panel(panel_c7, "c7_profile", 56, 32)
+save_panel(panel_e1, "e1_composition", 40, 42)
+save_panel(panel_e2, "e2_contrast", 40, 42)
+save_panel(panel_e4, "e4_simplex", 62, 36)
 
-panel_b2 <- ggplot(b2_curve, aes(lambda, ll)) +
-  geom_vline(xintercept = lambda_hat, colour = colour_mark, linetype = "dashed", linewidth = 0.4) +
-  geom_line(colour = colour_series, linewidth = 0.6) +
-  geom_point(data = b2_points, colour = colour_series, size = 1) +
-  geom_point(
-    data = b2_points[b2_points$lambda == lambda_hat, ],
-    colour = colour_mark, size = 1.8
-  ) +
-  annotate(
-    "text", x = lambda_hat + 0.03, y = min(b2_curve$ll), hjust = 0, vjust = 0,
-    label = "hat(lambda)", parse = TRUE, size = mm_text * 1.15,
-    colour = colour_mark, family = font_family
-  ) +
-  scale_x_continuous(breaks = c(0, 0.5, 1), labels = c("0", "0.5", "1"), expand = expansion(add = 0.02)) +
-  labs(
-    x = expression(paste("shrinkage level ", lambda)),
-    y = "profile log-likelihood\nof the bulk replicates"
-  ) +
-  theme_slide() +
-  theme(axis.text.y = element_blank())
-
-# --- d: compositions at 96 h (real estimates) ------------------------------
-
-colours_tab <- read_repro("data", "dictionaries", "suppinger_celltype_colours.csv")
-type_colours <- stats::setNames(colours_tab$colour, colours_tab$celltypeannotation)
-
-method_d <- "DeCovarT shrinkage, bulk likelihood | welch"
-props <- read_repro("output", "deconvolution", "proportions_long.csv")
-props <- props[props$method == method_d & props$time == "96h", ]
-if (nrow(props) == 0L) stop("No 96 h rows for ", method_d)
-observed <- read_repro("output", "deconvolution", "observed_proportions.csv")
-observed <- observed[observed$time == "96h", ]
-
-types_96 <- colours_tab$celltypeannotation[colours_tab$celltypeannotation %in% props$cell_type]
-arm_labels <- c(
-  standard = "standard Wnt (pulse at 48 h)",
-  early = "early Wnt (pulse at 24 h)"
-)
-props$arm <- factor(arm_labels[props$arm], levels = arm_labels)
-props$cell_type <- factor(props$cell_type, levels = rev(types_96))
-means <- stats::aggregate(proportion ~ arm + cell_type, data = props, FUN = mean)
-observed$arm <- factor(arm_labels[["standard"]], levels = arm_labels)
-observed$cell_type <- factor(observed$cell_type, levels = rev(types_96))
-
-panel_d <- ggplot(props, aes(proportion, cell_type, colour = cell_type)) +
-  geom_errorbar(
-    data = means, aes(xmin = proportion, xmax = proportion),
-    width = 0.7, linewidth = 0.9, orientation = "y"
-  ) +
-  geom_point(size = 1.4, alpha = 0.85) +
-  geom_point(
-    data = observed, aes(x = observed), shape = 5, size = 1.8,
-    colour = colour_ink, stroke = 0.4
-  ) +
-  facet_wrap(~arm, nrow = 1L) +
-  scale_colour_manual(values = type_colours) +
-  scale_x_continuous(
-    limits = c(0, 1), breaks = c(0, 0.25, 0.5, 0.75, 1),
-    labels = c("0", "0.25", "0.5", "0.75", "1")
-  ) +
-  labs(x = "estimated proportion (dots: 3 bulk replicates; bar: mean)", y = NULL) +
-  theme_slide() +
-  theme(panel.spacing = unit(5, "mm"))
-
-# --- Values and cell-type colours for TikZ ---------------------------------
-
-tikz_names <- c(
-  "Ectopic pluripotency" = "ctEctopic",
-  "Naïve pluripotency" = "ctNaive",
-  "Epiblast" = "ctEpiblast",
-  "Primitive streak" = "ctStreak",
-  "Caudal mesoderm" = "ctCaudal",
-  "Pre-somitic mesoderm" = "ctPSM",
-  "Somite differentiation front" = "ctSomite",
-  "Gut" = "ctGut"
-)
-stopifnot(all(names(tikz_names) %in% names(type_colours)))
-big <- function(x) format(x, big.mark = ",", trim = TRUE)
-writeLines(
-  c(
-    "% Written by article/scripts/fig01_pipeline.R; do not edit by hand.",
-    "% Colours: data/dictionaries/suppinger_celltype_colours.csv (reproducibility repository).",
-    sprintf(
-      "\\definecolor{%s}{HTML}{%s}",
-      tikz_names, sub("^#", "", type_colours[names(tikz_names)])
-    ),
-    sprintf("\\newcommand{\\nDeposited}{%s}", big(n_deposited)),
-    sprintf("\\newcommand{\\nPresence}{%s}", paste(big(n_presence), collapse = " / ")),
-    sprintf("\\newcommand{\\nWelch}{%s}", paste(big(n_welch), collapse = " / ")),
-    sprintf("\\newcommand{\\nUnion}{%s}", big(n_union)),
-    sprintf("\\newcommand{\\nGenesD}{%s}", big(unique(props$genes)))
-  ),
-  file.path(out_dir, "values.tex"),
-  useBytes = TRUE
-)
-
-# --- Write the panels at their slot sizes (mm) ------------------------------
-
-save_panel(panel_a1, "a1_presence", 34, 23)
-save_panel(panel_a2, "a2_welch", 34, 23)
-save_panel(panel_a3, "a3_bh", 34, 23)
-save_panel(panel_a4, "a4_funnel", 112, 28)
-save_panel(panel_b1, "b1_shrinkage", 60, 24)
-save_panel(panel_b2, "b2_loglik", 50, 34)
-save_panel(panel_d, "d_composition", 112, 30)
-
-cat(
-  "Genes: deposited", n_deposited,
-  "| presence", paste(n_presence, collapse = "/"),
-  "| Welch G + BH", paste(n_welch, collapse = "/"),
-  "| union", n_union, "\n"
-)
-print(means, digits = 2)
 sessioninfo::session_info(pkgs = "attached")

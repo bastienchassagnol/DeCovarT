@@ -131,7 +131,11 @@ compile_block <- function(b) {
       pdf
     )
   )
-  status <- system2("pdftocairo", c("-svg", file.path(dir, "o.pdf"), svg))
+  # system2() does not quote: the repository path may hold spaces and brackets
+  status <- system2(
+    "pdftocairo",
+    c("-svg", file.path(dir, "o.pdf"), shQuote(svg))
+  )
   if (status != 0L) {
     return("FAILED (pdftocairo)")
   }
