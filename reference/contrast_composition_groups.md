@@ -79,12 +79,12 @@ U <- rep(list(diag(0.01, 2)), 6)
 fit <- fit_composition_groups(rho, U, group = rep(0:1, each = 3))
 contrast_composition_groups(fit, "wald")
 #>   cell_type   estimand   estimate      lower       upper      p_value method
-#> 1     type1 proportion  0.2256165  0.1792249  0.27200805 1.544210e-21   wald
-#> 2     type2 proportion -0.1220614 -0.1588749 -0.08524792 8.107452e-11   wald
-#> 3     type3 proportion -0.1035550 -0.1435613 -0.06354878 3.909561e-07   wald
-#> 4     type1  ilr_pivot  0.7562178  0.5961874  0.91624815 2.011308e-20   wald
-#> 5     type2  ilr_pivot -0.4562178 -0.6162482 -0.29618739 2.303567e-08   wald
-#> 6     type3  ilr_pivot -0.3000000 -0.4600304 -0.13996959 2.385637e-04   wald
+#> 1     type1 proportion  0.2256165  0.1792249  0.27200809 1.544179e-21   wald
+#> 2     type2 proportion -0.1220615 -0.1588750 -0.08524794 8.107384e-11   wald
+#> 3     type3 proportion -0.1035551 -0.1435613 -0.06354880 3.909543e-07   wald
+#> 4     type1  ilr_pivot  0.7562179  0.5961875  0.91624830 2.011272e-20   wald
+#> 5     type2  ilr_pivot -0.4562179 -0.6162483 -0.29618748 2.303552e-08   wald
+#> 6     type3  ilr_pivot -0.3000000 -0.4600304 -0.13996965 2.385630e-04   wald
 #>   lower_type upper_type
 #> 1       wald       wald
 #> 2       wald       wald

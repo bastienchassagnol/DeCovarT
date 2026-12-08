@@ -130,5 +130,5 @@ U <- rep(list(diag(0.01, 2)), 6)
 fit <- fit_composition_groups(rho, U, group = rep(0:1, each = 3))
 fit$contrast
 #>      type1      type2      type3 
-#>  0.2256165 -0.1220614 -0.1035550 
+#>  0.2256165 -0.1220615 -0.1035551 
 ```
