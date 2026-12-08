@@ -1,0 +1,220 @@
+% Figure 3 of article/main_layout.tex: the matched core in G = 20 genes under
+% the single-cell law (vignettes/R2-matched-core.qmd), on one portrait A4 page.
+%
+%   a    workflow: cells summed into a bulk, design (with the Gram cosines and
+%        the mean signature), methods, read-outs; next steps R4 (reference
+%        estimation) and S9 (hierarchical bridge); the Fisher information on p
+%        split into a mean card (green) and a covariance card (red), drawn
+%        after the loss-term cards of ENIGMA, Fig. 1b (Wang et al. 2022,
+%        bioRxiv 10.1101/2021.06.30.450493; layout idea only, nothing copied)
+%   b    two axes: cells per bulk n and the covariance family (EEV -> VII);
+%        at each corner the per-cell bulk law in the plane where the EEV
+%        covariances act, with its two eigen-axes and volume, next to the
+%        interval forest and the Monte Carlo law of p_1 hat
+%   c    share of the information from the means and from the covariances
+%   d    gain of the best DeCovarT optimiser over GLS frozen at p*
+%
+% Glyphs: article/scripts/fig03_matched_core.R. Build, from the DeCovarT
+% repository root:
+%   Rscript --no-save --no-restore article/scripts/fig03_matched_core.R
+%   cd article/scripts && latexmk -lualatex -outdir=../figs fig03_matched_core.tex
+%   latexmk -c -outdir=../figs fig03_matched_core.tex
+%   cd ../figs && pdftocairo -svg fig03_matched_core.pdf fig03_matched_core.svg
+\documentclass[border=0pt]{standalone}
+\usepackage{iftex}
+\ifPDFTeX
+  \PackageError{fig03}{Use LuaLaTeX}{}
+\fi
+\usepackage{fontspec}
+\setmainfont{Noto Sans}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\input{../macros.tex}
+\graphicspath{{../figs/fig03_matched_core/}}
+
+\definecolor{ink}{HTML}{1C2B24}
+\definecolor{latfill}{HTML}{DAE9FB}
+\definecolor{latdraw}{HTML}{4477B5}
+\definecolor{obsfill}{HTML}{C9CDD3}
+\definecolor{obsdraw}{HTML}{747B86}
+% information from the means / the covariances; keep in step with the R script
+\definecolor{infomean}{HTML}{5AAE61}
+\definecolor{infocov}{HTML}{B2182B}
+
+\hyphenpenalty=10000
+\newcommand{\sevenpt}{\fontsize{7}{8.4}\selectfont}
+\newcommand{\sixpt}{\fontsize{6}{7.2}\selectfont}
+\newcommand{\bmu}{\tilde{\boldsymbol{\mu}}}
+\newcommand{\SW}[1]{\boldsymbol\Sigma_{W,#1}}
+
+\tikzset{
+  every node/.style={text=ink},
+  box/.style={rectangle, rounded corners=2.5pt, draw=ink, fill=white, line width=0.6pt,
+    align=flush center, inner sep=1.2mm, font=\sevenpt, minimum height=22mm},
+  keybox/.style={box, draw=latdraw, fill=latfill},
+  dimbox/.style={box, draw=obsdraw, fill=obsfill!45, dashed},
+  edge/.style={-{Stealth[length=2mm]}, line width=0.6pt, draw=ink},
+  letter/.style={font=\bfseries\fontsize{8}{9.6}\selectfont, anchor=north west, inner sep=0pt},
+  ptitle/.style={font=\bfseries\sevenpt, anchor=north west, inner sep=0pt},
+  small/.style={font=\sixpt, align=center, inner sep=0.6pt},
+  chip/.style={font=\bfseries\sixpt, anchor=south west, inner sep=0pt},
+  card/.style={rounded corners=3pt, line width=0.6pt},
+}
+
+% Grid pictogram of a #3 x #4 matrix, lower-left corner (#1,#2), cell 1.6 mm,
+% tinted with colour #5; the diagonal is darker when #6 = 1.
+\newcommand{\gridmat}[6]{%
+  \foreach \i in {1,...,#3} {\foreach \j in {1,...,#4} {
+    \pgfmathsetmacro{\shade}{(#6 == 1 && \i == \j) ? 70 : 25}
+    \filldraw[fill=#5!\shade!white, draw=white, line width=0.3pt]
+      (#1+1.6*\j-1.6, #2+1.6*#3-1.6*\i) rectangle ++(1.6,1.6);
+  }}}
+% Zoom link from the circle (#1,#2) radius #3 to the circle (#4,#5) radius #6
+% (outer tangents, light fill), as in Figure 2.
+\newcommand{\zoomlink}[7]{%
+  \pgfmathsetmacro{\zdx}{#4-#1}\pgfmathsetmacro{\zdy}{#5-#2}
+  \pgfmathsetmacro{\zth}{atan2(\zdy,\zdx)}
+  \pgfmathsetmacro{\zbe}{acos((#3-#6)/sqrt(\zdx*\zdx+\zdy*\zdy))}
+  \coordinate (za1) at ($(#1,#2)+(\zth+\zbe:#3)$);
+  \coordinate (za2) at ($(#4,#5)+(\zth+\zbe:#6)$);
+  \coordinate (zb1) at ($(#1,#2)+(\zth-\zbe:#3)$);
+  \coordinate (zb2) at ($(#4,#5)+(\zth-\zbe:#6)$);
+  \fill[#7, opacity=0.10] (za1) -- (za2) -- (zb2) -- (zb1) -- cycle;
+  \draw[#7, line width=0.5pt] (za1) -- (za2) (zb1) -- (zb2);
+  \draw[#7, line width=0.8pt] (#1,#2) circle (#3);}
+\newcommand{\circleinset}[5]{%
+  \begin{scope}
+    \clip (#2,#3) circle (#4);
+    \fill[white] (#2,#3) circle (#4);
+    \node[inner sep=0pt] at (#2,#3) {\includegraphics{#1}};
+  \end{scope}
+  \draw[#5, line width=1pt] (#2,#3) circle (#4);}
+% Density glyph #1 (36 x 36 mm) centred at (#2,#3), framed.
+\newcommand{\density}[3]{%
+  \node[inner sep=0pt] at (#2,#3) {\includegraphics{#1}};
+  \draw[ink!60, line width=0.4pt] (#2-18,#3-18) rectangle (#2+18,#3+18);}
+% Forest + dots glyph #1 (62 x 46 mm) at south-west corner (#2,#3), label #4.
+\newcommand{\cornerpanel}[4]{%
+  \node[anchor=south west, inner sep=0pt] at (#2,#3) {\includegraphics{#1}};
+  \draw[ink, line width=1pt] (#2,#3+46.6) -- ++(62,0);
+  \node[chip] at (#2+0.5,#3+47.4) {#4};}
+
+\begin{document}
+\begin{tikzpicture}[x=1mm, y=1mm]
+\useasboundingbox (0,0) rectangle (210,297);
+
+% ===================== a. workflow and information ==========================
+\node[letter] at (3,295) {a};
+\node[ptitle] at (8,295) {Twenty genes, three cell types: a bulk is the sum of $n$ cells};
+\node[keybox, text width=44mm] (T) at (27,279)
+  {$m_j=np_j$ cells, each $\sim\mathcal N(\bmu_{\cdot j},\SW{j})$, summed into the bulk $\boldsymbol y$\\[2pt]
+   per cell, $\boldsymbol z=\boldsymbol y/n\sim\mathcal N\bigl(\bmu\boldsymbol p,\;\tfrac1n\boldsymbol S(\boldsymbol p)\bigr)$,\\
+   $\boldsymbol S(\boldsymbol p)=\sum_jp_j\SW{j}$};
+\node[box, minimum width=60mm, minimum height=26mm] (D) at (87,279) {};
+\node[anchor=west, text width=34mm, font=\sevenpt, align=left, inner sep=0pt] at (58.5,279)
+  {EEV or VII\\ $\times$ $f^\star\in\{0,0.025,0.05,0.1\}$\\ $\times$ 3 compositions\\
+   $\times$ $n\in\{10^2,10^3,10^4\}$\\ $\times$ 5 realisations\\[1pt]
+   {\sixpt $G=20$, $J=3$, $\kappa=1008$, scales known}};
+\node[inner sep=0pt, anchor=south west] at (93.5,270.5) {\includegraphics{panel_gram.pdf}};
+\node[inner sep=0pt, anchor=south west] at (109,269.5) {\includegraphics{panel_sig.pdf}};
+\node[small, anchor=south] at (101,288.2) {cosines of $\bmu_{\cdot j}$};
+\node[small, anchor=north] at (113,269.3) {$\bmu$};
+\node[box, text width=17mm] (S) at (132,279) {$N=1000$ bulks per scenario};
+\node[box, text width=31mm, font=\sixpt] (M) at (164.5,279)
+  {mean only: \texttt{lsei}, CIBERSORT\\[1pt] GLS frozen at $\boldsymbol p^\star$\\[1pt]
+   DeCovarT: Newton--Raphson (NR), L-BFGS-B, Firth\\[1pt] competitors (200 bulks): MuSiC, RNA-Sieve, \ldots};
+\node[box, text width=10.5mm, font=\sixpt] (R) at (200.5,279) {RMSE,\\ coverage,\\ $f_{\mathrm{cov}}$};
+\draw[edge] (T) -- (D);
+\draw[edge] (D) -- (S);
+\draw[edge] (S) -- (M);
+\draw[edge] (M) -- (R);
+
+% information cards (layout after ENIGMA Fig. 1b)
+\node[font=\sevenpt, anchor=west, text width=21mm, align=left] at (2,253)
+  {Fisher information on $\boldsymbol p$ from one bulk:\\ $I_{kl}(\boldsymbol p)=$};
+\draw[card, draw=infomean, fill=infomean!12] (24,247) rectangle (75,264);
+\node[font=\sevenpt\bfseries, text=infomean!70!black, anchor=north west] at (25,263.5) {means};
+\gridmat{27}{250}{4}{1}{infomean}{0}
+\node[font=\sixpt] at (30.6,256.4) {$^\top$};
+\gridmat{32.5}{250}{4}{4}{infomean}{1}
+\node[font=\sixpt] at (40.6,257.6) {$^{-1}$};
+\gridmat{42.5}{250}{4}{1}{infomean}{0}
+\node[font=\sixpt, anchor=west, text width=29mm, align=left] at (45.3,255.6)
+  {$n\,\boldsymbol d_k^\top\boldsymbol S(\boldsymbol p)^{-1}\boldsymbol d_l$\\[1pt] Mahalanobis, grows as $n$};
+\node[font=\bfseries\fontsize{9}{10}\selectfont] at (77.5,255.5) {$+$};
+\draw[card, draw=infocov, fill=infocov!10] (80,247) rectangle (152,264);
+\node[font=\sevenpt\bfseries, text=infocov!80!black, anchor=north west] at (81,263.5) {covariances};
+\node[font=\sixpt] at (84.5,256) {$\tfrac12\operatorname{tr}\Bigl[$};
+\gridmat{88}{252.8}{3}{3}{infocov}{1}
+\node[font=\sixpt] at (94.5,257) {$^{-1}$};
+\gridmat{96}{252.8}{3}{3}{infocov}{0}
+\gridmat{101.5}{252.8}{3}{3}{infocov}{1}
+\node[font=\sixpt] at (108,257) {$^{-1}$};
+\gridmat{109.5}{252.8}{3}{3}{infocov}{0}
+\node[font=\sixpt] at (116.2,256) {$\Bigr]$};
+\node[font=\sixpt, anchor=west, text width=33mm, align=left] at (118,255.6)
+  {$\boldsymbol S^{-1}\Delta\SW{k}\,\boldsymbol S^{-1}\Delta\SW{l}$\\[1pt] does not grow with $n$};
+\node[small, anchor=north west, text width=150mm, align=left] at (24,246.2)
+  {$\boldsymbol d_k=\bmu_{\cdot k}-\bmu_{\cdot J}$, $\Delta\SW{k}=\SW{k}-\SW{J}$: the covariance share
+   $f_{\mathrm{cov}}$ of the information therefore falls as $n$ grows (panel c).};
+% next steps
+\node[dimbox, text width=49mm, minimum height=7mm, font=\sixpt, align=left] (R4) at (181,259)
+  {next: $\SW{j}$ estimated from $C_j$ reference cells, with shrinkage or EDDA families (R4)};
+\node[dimbox, text width=49mm, minimum height=7mm, font=\sixpt, align=left] (S9) at (181,249)
+  {next: $R\ge2$ biological replicates, between and within layers together (S9)};
+\draw[edge, dashed, draw=obsdraw] (R.south) -- (R.south |- R4.north);
+
+% ===================== b. two-axis schematic ================================
+\node[letter] at (3,238) {b};
+\node[ptitle] at (8,238)
+  {Cells per bulk $n$ against the covariance family, at $\boldsymbol p^\star=(0.84,0.08,0.08)$ and $f^\star=0.1$};
+% axes
+\draw[-{Stealth[length=2.4mm]}, line width=0.8pt, draw=ink] (66,155) -- (145,155);
+\draw[-{Stealth[length=2.4mm]}, line width=0.8pt, draw=ink] (105,77) -- (105,233);
+\foreach \x/\l in {84/10^2, 105/10^3, 126/10^4} {
+  \draw[ink, line width=0.6pt] (\x,154) -- (\x,156);
+}
+\node[small, fill=white, anchor=north] at (84,153.6) {$n=10^2$};
+\node[small, fill=white, anchor=north west] at (106,153.6) {$10^3$};
+\node[small, fill=white, anchor=north] at (126,153.6) {$10^4$};
+\node[small, fill=white, anchor=south] at (138,156.3) {cells per bulk $n$};
+\node[small, rotate=90, fill=white, anchor=south] at (104.2,221)
+  {VII: spheres, volume differs};
+\node[small, rotate=90, fill=white, anchor=south] at (104.2,90)
+  {EEV: one shape, orientation differs};
+% densities, centres (84 | 126, 117 | 197)
+\density{panel_dens_vii_n100.pdf}{84}{197}
+\density{panel_dens_vii_n10000.pdf}{126}{197}
+\density{panel_dens_eev_n100.pdf}{84}{117}
+\density{panel_dens_eev_n10000.pdf}{126}{117}
+% the n = 10^4 law magnified ten times: same shape, since V scales as 1/n
+\zoomlink{126}{197}{1.8}{126}{167}{9}{ink}
+\zoomlink{126}{117}{1.8}{126}{87}{9}{ink}
+\circleinset{panel_mag_vii.pdf}{126}{167}{9}{ink}
+\circleinset{panel_mag_eev.pdf}{126}{87}{9}{ink}
+\node[small, anchor=west] at (135.5,164) {$\times10$};
+\node[small, anchor=west] at (135.5,84) {$\times10$};
+% forest + dots
+\cornerpanel{panel_pan_vii_n100.pdf}{1}{182}{VII, $n=10^2$}
+\cornerpanel{panel_pan_eev_n100.pdf}{1}{100}{EEV, $n=10^2$}
+\cornerpanel{panel_pan_vii_n10000.pdf}{147}{182}{VII, $n=10^4$}
+\cornerpanel{panel_pan_eev_n10000.pdf}{147}{100}{EEV, $n=10^4$}
+\node[small, anchor=north west, text width=62mm, align=left] at (1,180.5)
+  {density: per-cell law $\mathcal N(\bmu\boldsymbol p^\star,\boldsymbol S/n)$ in the plane where the EEV covariances act;
+   solid: 95\,\% ellipse; dashed: $p_j\SW{j}/n$; markers: projected $\bmu_{\cdot j}$ (circle, triangle, square: types 1--3)};
+\node[small, anchor=north west, text width=62mm, align=left] at (147,180.5)
+  {forest: mean bounds of nominal 95\,\% intervals (arrow: bound beyond the window); bias $=$ mean $\hat p_1-p_1^\star$;
+   dots: 50 quantiles of $\hat p_1$ over the bulks; dashed: $p_1^\star$};
+
+% ===================== c, d. information share and gain ======================
+\node[letter] at (3,72) {c};
+\node[ptitle] at (8,72) {The covariance share of the information falls with $n$ ($f^\star=0.1$)};
+\node[anchor=south west, inner sep=0pt] at (2,2) {\includegraphics{panel_c_share.pdf}};
+\node[letter] at (103,72) {d};
+\node[ptitle, text width=100mm, align=left] at (108,72) {DeCovarT gains over GLS frozen at $\boldsymbol p^\star$ where the covariance share is large};
+\node[anchor=south west, inner sep=0pt] at (103,2) {\includegraphics{panel_d_gain.pdf}};
+\end{tikzpicture}
+\end{document}

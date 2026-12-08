@@ -102,6 +102,10 @@ graphify-out/
 
 # Generated manuals and article PDF (CI / local latexmk)
 article/*.pdf
+# Figure design references (e.g. article/figs/*/inspiration)
+**/inspiration/
+# Panels dropped from a figure, kept for reference (one SVG + PDF per plot)
+article/figs/*/archive/
 output/manual/
 
 # scripts/generate_random_markov_network.R: exploratory outputs (gene
@@ -151,6 +155,8 @@ review-decovart-bastien-elias-marielle-anais/**
 !review-decovart-bastien-elias-marielle-anais/
 !review-decovart-bastien-elias-marielle-anais/retour_figure_1_and_4.qmd
 !review-decovart-bastien-elias-marielle-anais/retour_figure_1_and_4.pdf
+!review-decovart-bastien-elias-marielle-anais/retour_figure_2_and_3.qmd
+!review-decovart-bastien-elias-marielle-anais/retour_figure_2_and_3.pdf
 !review-decovart-bastien-elias-marielle-anais/answer_elias*
 luque_villaonga.pdf
 inst/python/__pycache__/

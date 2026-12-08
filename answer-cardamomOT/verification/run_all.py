@@ -141,6 +141,9 @@ GROUPS = {
     "V44": "Library-normalised signatures estimate transcript fractions",
     "V45": "Bulk depth per cell",
     "V51": "Two groups of bulk samples: estimands, MANOVA, Welch and the centred log-ratio",
+    "V57": "Complement to Figs 2 and 3: profiling, Fisher split under ILR and nuisances, bridge numbers",
+    "V58": "Bivariate single-cell toy: closed form of the mean and covariance Fisher information of p_1",
+    "V59": "Fig. 2 bivariate single-cell: bulk law of the cell sum, iso-rho_1 paths, interval ceiling, p_1* = 0.99 exclusion, locality of the covariance information",
 }
 
 

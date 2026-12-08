@@ -1,21 +1,28 @@
 #!/usr/bin/env Rscript
 # Figure 4 of article/main_layout.tex: DeCovarT on the Suppinger gastruloids.
-# This script draws the ggplot2 panels c-j and arranges them with
+# This script draws the ggplot2 panels d-k and m and arranges them with
 # cowplot::plot_grid() into one block; article/scripts/fig04_suppinger.tex
-# draws the schematic panels a (pipeline) and b (design) in TikZ and
-# includes the block below them, on one portrait A4 page.
+# draws the Waddington landscape (a), the gastruloid timelines (b), the
+# design (c) and the lineage-route schematic (l) in TikZ, and includes the
+# block, on one portrait page 210 mm wide (taller than A4).
 #
-#   c  genes removed per tier (i) rule      fs_tier1_gene_filters.rds
-#   d  gate and rank (permuted Welch G)     fs_tier2_gate_rank.rds
-#   e  UpSet of the confirmed genes (A)     fs_deg_superiority_upset.rds
-#   f  curated enrichment themes            fs_enrichment_lollipop.rds
-#   g  pooled UMAP, one facet per time      fs_tier1_umap_pooled.rds
-#   h  Kendall tau of the mean profiles     profile_correlation.csv (Welch)
-#   i  benchmark on the ladder of models    benchmark_metrics.csv (full run)
-#   j  early against standard Wnt (CLR)     proportions_long.csv (final model)
+#   d  ps2024 atlas, every stage (alluvial)       compositions_all_times.csv
+#   e  Suppinger vs atlas windows (alluvial)      atlas_compositions.csv, scored_slots.rds
+#   f  gastruloid-matched vs full atlas (ILR)     pijuan_estimates.csv (ps2024)
+#   g  genes kept per time (dumbbell)             gene_filter_summary.csv, selected_<time>.csv
+#   h  gate and rank (permuted Welch G)           fs_tier2_gate_rank.rds
+#   i  UpSet of the confirmed genes (A)           fs_deg_superiority_upset.rds
+#   j  correlation of NB Pearson residuals        scored_slots.rds, selected_<time>.csv
+#   k  benchmark by error model                   benchmark_metrics.csv (full run)
+#   m  early against standard Wnt, three tests    output/early_wnt_inference/*.csv
+#
+# Dropped from the figure, written to article/figs/fig04_suppinger/archive/
+# (git-ignored): enrichment themes, pooled UMAP, matched-slot mosaic, Kendall
+# tau of the mean profiles and the pre-set CLR contrast.
 #
 # Every panel is drawn from the outputs of the reproducibility repository
-# (sibling folder, or DECOVART_REPRO); nothing is typed by hand.
+# (sibling folder, or DECOVART_REPRO); nothing is typed by hand. The
+# Pijuan-Sala panels reuse its plotting helpers (R/02_07_vis_pijuan_reference.R).
 #
 # Build, from the DeCovarT repository root:
 #   Rscript --no-save --no-restore article/scripts/fig04_suppinger.R
@@ -24,9 +31,12 @@
 #   cd ../figs && pdftocairo -svg fig04_suppinger.pdf fig04_suppinger.svg
 #
 # Outputs: article/figs/fig04_suppinger/panel_block.{svg,pdf} (svglite, then
-# Inkscape for the PDF that LuaLaTeX includes) and da_contrasts.csv (the
-# numbers of panel j). The block is written at the size of its slot in the
-# .tex, in mm, so the 7 pt type stays 7 pt on the page.
+# Inkscape for the PDF that LuaLaTeX includes), values.tex (cell-type and
+# time colours, and the slot of panel l, for TikZ) and
+# residual_correlation_<time>.csv (cache of panel j). The block is written
+# at the size of its slot in the .tex, in mm, so the 7 pt type stays 7 pt on
+# the page. Needs ggalluvial, legendry, ggarrow, marquee, ComplexUpset,
+# ggdist, ggdendro and glmGamPoi.
 
 library(ggplot2)
 
@@ -49,13 +59,25 @@ read_repro <- function(...) {
     file.path(repro, ...),
     stringsAsFactors = FALSE,
     fileEncoding = "UTF-8",
-    check.names = FALSE
+    check.names = FALSE,
+    na.strings = c("", "NA")
   )
 }
 rds_repro <- function(...) readRDS(file.path(repro, ...))
 
 out_dir <- file.path("article", "figs", "fig04_suppinger")
-dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
+archive_dir <- file.path(out_dir, "archive")
+dir.create(archive_dir, recursive = TRUE, showWarnings = FALSE)
+
+# Plotting helpers of the reproducibility repository, kept in their own
+# environment so that their theme_slide() does not replace the one below.
+pj <- new.env()
+for (f in c(
+  "02_00_utils.R", "02_01_vis_quality_control.R",
+  "02_07_stats_pijuan_reference.R", "02_07_vis_pijuan_reference.R"
+)) {
+  sys.source(file.path(repro, "R", f), envir = pj)
+}
 
 # --- House style (as article/scripts/fig01_pipeline.R) ---------------------
 
@@ -89,9 +111,13 @@ theme_slide <- function(base_size = pt) {
     )
 }
 mm_text <- function(size_pt) size_pt / ggplot2::.pt # geom_text size in pt
+# Axis text that reads marquee markup: cell-type names in their colour.
+marquee_text <- function(size = small, ...) {
+  marquee::element_marquee(size = size, colour = colour_ink, family = font_family, ...)
+}
 
-save_panel <- function(plot, name, width_mm, height_mm) {
-  svg <- file.path(out_dir, paste0("panel_", name, ".svg"))
+save_panel <- function(plot, name, width_mm, height_mm, dir = out_dir) {
+  svg <- file.path(dir, paste0("panel_", name, ".svg"))
   pdf <- sub("\\.svg$", ".pdf", svg)
   ggplot2::ggsave(
     svg, plot,
@@ -113,9 +139,10 @@ save_panel <- function(plot, name, width_mm, height_mm) {
 times <- c("48h", "72h", "96h")
 pretty_time <- function(x) sub("h$", " h", x)
 
-# Scored cell types, numbered 1-9 in the dictionary (developmental) order;
-# the numbers are the key shared by panels g and h.
+# Cell types in the dictionary (developmental) order, with their colours
+# (data/dictionaries/suppinger_celltype_colours.csv).
 dict <- read_repro("data", "dictionaries", "suppinger_celltype_colours.csv")
+all_colours <- stats::setNames(dict$colour, dict$celltypeannotation)
 scored <- c(
   "Naïve pluripotency", "Exiting naïve pluripotency", "Ectopic pluripotency",
   "Epiblast", "Primitive streak", "Caudal mesoderm", "Pre-somitic mesoderm",
@@ -123,146 +150,387 @@ scored <- c(
 )
 scored <- dict$celltypeannotation[dict$celltypeannotation %in% scored]
 stopifnot(length(scored) == 9L)
-type_colours <- stats::setNames(dict$colour, dict$celltypeannotation)[scored]
-type_number <- stats::setNames(seq_along(scored), scored)
+type_colours <- all_colours[scored]
+type_number <- stats::setNames(seq_along(scored), scored) # archived UMAP only
+# Marquee span: the name written in its dictionary colour.
+ct_label <- function(x) {
+  x <- as.character(x)
+  stopifnot(all(x %in% names(all_colours)))
+  sprintf("{%s %s}", all_colours[x], x)
+}
 
-# --- c: genes removed per tier (i) rule -------------------------------------
+# --- Time colours, shared by panel b (TikZ design) --------------------------
+# Ordered multi-hue ramp (colorspace "Plasma"); its light yellow end is
+# dropped, it has no contrast on white.
+time_colours <- stats::setNames(colorspace::sequential_hcl(4L, "Plasma")[1:3], times)
 
-filters <- rds_repro(
-  "output", "feature_selection", "tier_01", "figures", "fs_tier1_gene_filters.rds"
-)$gene_summary
-rules <- c(
-  "zero in every cell of the slot" = "Zero in the slot",
-  "not shared one-to-one with the bulk" = "Not one-to-one\nwith the bulk",
-  "fails the presence gate (>= 20 cells, >= 2 in every type, variance > 0)" =
-    "Fails the\npresence gate"
+# --- d-e: Pijuan-Sala atlases against the Suppinger gastruloids -------------
+# Same inputs and helpers as scripts/02_07_vis_composition_all_times.R and
+# scripts/02_07_vis_pijuan_reference.R of the reproducibility repository.
+
+dict_dir <- file.path(repro, "data", "dictionaries")
+pal <- pj$pijuan_colours(dict_dir)
+read_pijuan <- function(file) {
+  read_repro("output", "references", "pijuan_sala", file)
+}
+comp_all <- read_pijuan("compositions_all_times.csv")
+stopifnot(all(comp_all$class %in% names(pal$colours)))
+windows <- pj$pijuan_stage_windows()
+win_lab <- vapply(windows, function(s) paste0(s[1L], "–", sub("^E", "", s[length(s)])), "")
+
+# scripts/02_07_vis_composition_all_times.R, lines 43-64.
+shares <- function(d, panel) {
+  d$facet <- panel
+  d <- stats::aggregate(cells ~ facet + time + time_value + class, data = d, FUN = sum)
+  d$share <- d$cells / stats::ave(d$cells, d$facet, d$time, FUN = sum)
+  d$reference <- d$facet
+  d
+}
+order_time <- function(d) {
+  d$time <- factor(d$time, levels = unique(d$time[order(d$time_value)]))
+  d
+}
+# Restyle a reproducibility plot for the page: house theme, smaller text
+# layers, no title or legend.
+restyle <- function(p, text_pt = 5) {
+  for (k in seq_along(p$layers)) {
+    if (inherits(p$layers[[k]]$geom, "GeomText")) {
+      p$layers[[k]]$aes_params$size <- mm_text(text_pt)
+      p$layers[[k]]$aes_params$family <- font_family
+    }
+  }
+  p + labs(title = NULL, subtitle = NULL, caption = NULL) + theme_slide() +
+    theme(panel.grid.major.x = element_blank(), legend.position = "none")
+}
+
+# Stratum labels are switched off (label_share > 1): at this width they are
+# clipped by the strata; the shared legend names the classes.
+# c: the extended atlas (ps2024) at every stage.
+c_data <- order_time(shares(comp_all[comp_all$dataset == "ps2024", ], "ps2024 embryos, every stage"))
+panel_c <- restyle(pj$plot_composition_alluvial(c_data, pal, min_share = 0, label_share = 2)) +
+  scale_x_discrete(labels = function(x) sub("^E", "", x)) +
+  labs(x = "embryonic day (E)", y = "single-cell annotated composition\n(share of cells per stage)")
+
+# d: Suppinger 48/72/96 h against the matched atlas windows.
+atlas_comp <- read_pijuan("atlas_compositions.csv")
+atlas_comp$class <- ifelse(is.na(atlas_comp$suppinger_type), atlas_comp$spillover_class, atlas_comp$suppinger_type)
+scored_slots <- readRDS(file.path(pj$reference_dirs("suppinger", repro)$tier_01, "scored_slots.rds"))
+sup_cv <- scored_slots$cell_values # scored_slots is kept for panel j
+d_comp <- rbind(
+  data.frame(reference = "Suppinger", time = sup_cv$time_point, class = sup_cv$cell_type, cells = 1L),
+  data.frame(reference = atlas_comp$atlas, time = atlas_comp$time, class = atlas_comp$class, cells = atlas_comp$cells)
 )
-c_data <- filters[filters$rule %in% names(rules), , drop = FALSE]
-stopifnot(nrow(c_data) == 9L)
-c_data$label <- unname(rules[c_data$rule])
-c_data$label <- factor(
-  c_data$label,
-  levels = names(sort(tapply(c_data$genes, c_data$label, sum)))
+d_comp <- stats::aggregate(cells ~ reference + time + class, data = d_comp, FUN = sum)
+d_comp$share <- d_comp$cells / stats::ave(d_comp$cells, d_comp$reference, d_comp$time, FUN = sum)
+stopifnot(all(d_comp$class %in% names(pal$colours)), all(d_comp$time %in% times))
+win_lab2 <- stats::setNames(sub("\u2013", "\u2013\n", win_lab), names(win_lab))
+# Atlas columns are labelled by the stage window they pool, not by the
+# gastruloid time they are matched to.
+d_comp$time <- factor(
+  ifelse(d_comp$reference == "Suppinger", pretty_time(d_comp$time), win_lab2[d_comp$time]),
+  levels = c(pretty_time(times), win_lab2)
 )
-c_data$time <- pretty_time(c_data$time_point)
-c_data$inside <- c_data$genes > 8000
+d_comp$facet <- factor(
+  ifelse(d_comp$reference == "Suppinger", "Suppinger", d_comp$reference),
+  levels = c("Suppinger", "ps2019", "ps2024")
+)
+panel_d <- restyle(pj$plot_composition_alluvial(d_comp, pal, label_share = 2, scales = "free_x")) +
+  labs(x = "gastruloid time | atlas stage window", y = "single-cell annotated composition\n(share of cells per time slot)") +
+  theme(axis.text.x = element_text(size = 5, lineheight = 0.85))
+
+# e: matched slots, column width = cells (scripts/02_07_vis_composition_all_times.R, lines 130-175).
+slot_of <- function(d) {
+  ifelse(
+    d$dataset == "Suppinger",
+    ifelse(d$time %in% c("48 h", "72 h", "96 h"), sub(" h$", "h", d$time), NA),
+    pj$stage_to_time(d$time)
+  )
+}
+comp_all$slot_time <- slot_of(comp_all)
+m <- comp_all[!is.na(comp_all$slot_time), ]
+m$reference <- factor(
+  ifelse(m$dataset == "Suppinger", "Suppinger gastruloids", paste(m$dataset, "embryos")),
+  c("Suppinger gastruloids", "ps2019 embryos", "ps2024 embryos")
+)
+m$slot <- ifelse(m$dataset == "Suppinger", sub("h$", " h", m$slot_time), win_lab[m$slot_time])
+m$slot <- factor(m$slot, unique(c(c("48 h", "72 h", "96 h"), win_lab)))
+archive_mosaic <- restyle(pj$plot_composition_mosaic(m[, c("reference", "slot", "class", "cells")], pal, label_share = 0.3), text_pt = 4.5) +
+  scale_y_continuous(labels = function(x) paste0(round(100 * x), " %"), breaks = seq(0, 1, 0.5),
+                     expand = expansion(mult = c(0, 0.42))) +
+  labs(x = "column width: cells of the slot", y = "share of the cells") +
+  theme(panel.grid = element_blank())
+
+# Tile labels only on columns wider than a sixth of their facet.
+facet_total <- stats::ave(archive_mosaic$data$xmax, archive_mosaic$data$reference, FUN = max)
+archive_mosaic$data$label[(archive_mosaic$data$xmax - archive_mosaic$data$xmin) < facet_total / 6] <- ""
+archive_mosaic$data$label <- sub("\n", " ", archive_mosaic$data$label)
+save_panel(archive_mosaic, "mosaic_matched_slots", 150, 70, dir = archive_dir)
+
+# One class legend for d-f, grouped by lineage (legendry), from the union
+# of the classes they draw. Primordial germ cells (Germline) and Other are
+# drawn (thin strata) but left out of the legend.
+legend_classes <- factor(
+  names(pal$colours)[names(pal$colours) %in% c(c_data$class, d_comp$class, "Other")],
+  levels = names(pal$colours)
+)
+legend_classes <- legend_classes[!legend_classes %in% c("Primordial germ cells", "Other")]
+legend_classes <- levels(forcats::fct_drop(legend_classes))
+legend_plot <- ggplot(data.frame(class = factor(legend_classes, legend_classes)), aes(1, class, fill = class)) +
+  geom_tile() +
+  pj$celltype_scale(pal$colours, pal$lineages, legend_classes, aesthetics = "fill", numbered = FALSE) +
+  pj$class_legend(pal, "fill", ncol = 1L) +
+  labs(fill = NULL) +
+  theme_slide() +
+  theme(
+    legend.position = "right",
+    legend.text = element_text(size = 5),
+    legend.title = element_text(size = 5.5, face = "bold"),
+    legend.key.size = unit(1.9, "mm"),
+    legend.key.spacing.y = unit(0, "mm")
+  )
+panel_legend <- cowplot::get_plot_component(legend_plot, "guide-box-right")
+
+# --- f: gastruloid-matched against full atlas (ps2024), early - standard ----
+# DeCovarT shrinkage deconvolved with the ps2024 atlas as reference, twice:
+# with the atlas classes that have a gastruloid counterpart only
+# ("knowledge" in the book) and with every atlas class ("spillover").
+# Per bulk sample, ILR pivot of each class against the others,
+# sqrt(D / (D - 1)) * CLR, pseudo-count 1e-3 as in the pre-set CLR; the
+# effect is the early mean minus the standard mean (0: no change), with the
+# range of the nine early-standard pairs as a descriptive interval.
+
+atlas_strategies <- c(ps2024_knowledge = "gastruloid-matched atlas", ps2024_spillover = "full atlas")
+strategy_colours <- c("gastruloid-matched atlas" = colour_series, "full atlas" = colour_mark)
+strategy_shapes <- c("gastruloid-matched atlas" = 16, "full atlas" = 17)
+pseudo_count <- 1e-3
+pe <- read_pijuan("pijuan_estimates.csv")
+pe <- pe[pe$method == "DeCovarT shrinkage" & pe$reference %in% names(atlas_strategies) & pe$estimable %in% TRUE, ]
+stopifnot(nrow(pe) > 0L, all(pe$cell_type %in% names(pal$colours)))
+pe_key <- paste(pe$reference, pe$sample_id)
+pe_log <- log(pe$proportion + pseudo_count)
+pe_d <- stats::ave(pe_log, pe_key, FUN = length)
+pe$ilr <- sqrt(pe_d / (pe_d - 1)) * (pe_log - stats::ave(pe_log, pe_key, FUN = mean))
+f_data <- do.call(rbind, lapply(split(pe, list(pe$reference, pe$time, pe$cell_type), drop = TRUE), function(g) {
+  e <- g$ilr[g$arm == "early"]
+  st <- g$ilr[g$arm == "standard"]
+  if (length(e) == 0L || length(st) == 0L) return(NULL)
+  pairs <- outer(e, st, "-")
+  data.frame(
+    reference = g$reference[1L], time = g$time[1L], cell_type = g$cell_type[1L],
+    estimate = mean(e) - mean(st), lower = min(pairs), upper = max(pairs),
+    max_share = max(stats::aggregate(proportion ~ arm, g, mean)$proportion)
+  )
+}))
+# Classes estimated at 1 % or more in some arm, time or strategy (as in the book figure).
+f_keep <- unique(f_data$cell_type[f_data$max_share >= 0.01])
+f_data <- f_data[f_data$cell_type %in% f_keep, ]
+f_classes <- names(pal$colours)[names(pal$colours) %in% f_keep]
+f_data$strategy <- factor(atlas_strategies[f_data$reference], levels = atlas_strategies)
+f_data$lineage <- factor(as.character(pal$lineages[f_data$cell_type]), levels = levels(pal$lineages))
+f_data$lineage <- droplevels(f_data$lineage)
+f_data$time <- pretty_time(f_data$time)
+# Numeric rows (top = first class of the dictionary), dodged by strategy.
+f_row <- stats::setNames(rev(seq_along(f_classes)), f_classes)
+f_data$y <- f_row[f_data$cell_type] + ifelse(f_data$strategy == atlas_strategies[[1L]], 0.17, -0.17)
+pal_label <- function(x) sprintf("{%s %s}", pal$colours[x], x)
+f_lim <- max(abs(c(f_data$lower, f_data$upper))) * 1.05
+lineage_short <- c(
+  "Pluripotency" = "pluri-\npotency", "Epiblast and streak" = "epiblast,\nstreak",
+  "Mesoderm" = "meso-\nderm", "Endoderm" = "endo-\nderm", "Neuromesodermal" = "NMP",
+  "Ectoderm" = "ecto-\nderm", "Extra-embryonic" = "extra-\nembryonic"
+)
+
+panel_f <- ggplot(f_data, aes(x = estimate, xmin = lower, xmax = upper, y = y,
+                              colour = strategy, shape = strategy)) +
+  geom_vline(xintercept = 0, linetype = "dashed", colour = colour_ink, linewidth = 0.3) +
+  ggdist::geom_pointinterval(point_size = 1.1, linewidth = 0.45) +
+  scale_colour_manual(values = strategy_colours, name = NULL) +
+  scale_shape_manual(values = strategy_shapes, name = NULL) +
+  scale_y_continuous(breaks = f_row, labels = pal_label(names(f_row)), expand = expansion(add = 0.45)) +
+  scale_x_continuous(limits = c(-f_lim, f_lim)) +
+  facet_grid(lineage ~ time, scales = "free_y", space = "free_y",
+             labeller = labeller(lineage = function(x) ifelse(x %in% names(lineage_short), lineage_short[x], x))) +
+  labs(x = "ILR pivot, early − standard Wnt (0: no change)", y = NULL) +
+  theme_slide() +
+  theme(
+    axis.text.y = marquee_text(size = 5.5),
+    panel.grid.major.y = element_blank(),
+    panel.spacing.y = unit(0.5, "mm"),
+    strip.text.y = element_text(angle = 0, hjust = 0, size = 5.5),
+    legend.position = "top",
+    legend.margin = margin(0, 0, -3, 0)
+  )
+
+# --- g: genes kept per time (dumbbell) ---------------------------------------
+
+filters <- read_repro("output", "feature_selection", "tier_01", "gene_filter_summary.csv")
 n_deposited <- unique(filters$genes[filters$rule == "deposited genes"])
 stopifnot(length(n_deposited) == 1L)
+n_presence <- vapply(times, function(tm) {
+  filters$genes[filters$time_point == tm & filters$rule == "enters tier (ii)"]
+}, numeric(1))
+n_welch <- vapply(times, function(tm) {
+  nrow(read_repro("output", "feature_selection", "tier_02", paste0("selected_", tm, ".csv")))
+}, numeric(1))
+db_data <- data.frame(
+  time = factor(pretty_time(times), levels = rev(pretty_time(times))),
+  presence = n_presence, welch = n_welch
+)
+stage_colours <- c(presence = colour_context, welch = colour_series)
+db_stage <- data.frame(
+  time = db_data$time[nrow(db_data)], x = c(n_presence[nrow(db_data)], 0),
+  label = c("present in every type", "Welch G, BH 0.05"), colour = stage_colours
+)
 
-panel_c <- ggplot(c_data, aes(genes, label)) +
-  geom_col(fill = colour_series, width = 0.7) +
+panel_g <- ggplot(db_data, aes(y = time)) +
+  geom_segment(aes(x = welch, xend = presence, yend = time), colour = "#d9d3c7", linewidth = 1.4) +
+  geom_point(aes(x = presence), colour = stage_colours[["presence"]], size = 2) +
+  geom_point(aes(x = welch), colour = stage_colours[["welch"]], size = 2) +
+  geom_text(aes(x = presence, label = scales::comma(presence)), nudge_y = 0.3,
+            size = mm_text(small), family = font_family, colour = colour_ink) +
+  geom_text(aes(x = welch, label = scales::comma(welch)), nudge_y = 0.3,
+            size = mm_text(small), family = font_family, colour = colour_ink) +
   geom_text(
-    aes(label = scales::comma(genes), hjust = ifelse(inside, 1.08, -0.12),
-        colour = inside),
-    size = mm_text(small), family = font_family
+    data = db_stage, aes(x = x, y = time, label = label, colour = colour), nudge_y = -0.45,
+    hjust = c(1, 0), size = mm_text(small), family = font_family, fontface = "bold"
   ) +
-  scale_colour_manual(values = c(`TRUE` = "white", `FALSE` = colour_ink)) +
-  scale_x_continuous(
-    breaks = c(0, 10000, 20000),
-    labels = c("0", "10k", "20k"),
-    expand = expansion(mult = c(0, 0.08))
-  ) +
-  facet_wrap(~time, nrow = 1) +
-  labs(x = paste0("Genes removed (of ", scales::comma(n_deposited), ")"), y = NULL) +
+  scale_colour_identity() +
+  scale_x_continuous(limits = c(0, max(n_presence) * 1.12), labels = scales::label_comma(),
+                     expand = expansion(mult = c(0, 0.02))) +
+  scale_y_discrete(expand = expansion(add = c(0.8, 0.7))) +
+  labs(x = "genes", y = NULL) +
   theme_slide() +
   theme(panel.grid.major.y = element_blank())
 
-# --- d: gate and rank ---------------------------------------------------------
+# --- h: gate and rank -----------------------------------------------------------
 
 n_perm <- 2000L # B of the permuted Welch G (docs/02-feature-selection.qmd)
-gate_colours <- c(
-  "Fails BH" = colour_context,
-  "Passes BH 0.05" = colour_mark,
-  "At the floor 1/(B+1)" = colour_series
-)
-ranked <- rds_repro(
-  "output", "feature_selection", "tier_02", "figures", "fs_tier2_gate_rank.rds"
-)
+# Two classes: genes at the floor 1/(B+1) pass BH too. The fail grey is
+# light so that it differs from the green in luminance (deuteranopia).
+gate_colours <- c("Fails BH" = "#cdc8bd", "Passes BH 0.05" = "#2e9e5b")
+ranked <- rds_repro("output", "feature_selection", "tier_02", "figures", "fs_tier2_gate_rank.rds")
 stopifnot(identical(names(ranked), times))
-d_data <- do.call(rbind, lapply(times, function(tm) {
+floor_p <- 1 / (n_perm + 1)
+g_data <- do.call(rbind, lapply(times, function(tm) {
   r <- ranked[[tm]]
   data.frame(
     time = pretty_time(tm),
+    gene = r$gene,
     mlog_p = -log10(r$pval),
+    at_floor = r$pass_fdr %in% TRUE & r$pval <= floor_p + 1e-12,
     # 4 genes have R2_D of -1e-4 to -1e-5 (fit tolerance); drawn at 0, not dropped.
     r2 = pmax(r$deviance_r2, 0),
-    status = factor(as.character(r$gate_class), levels = names(gate_colours))
+    status = factor(ifelse(r$pass_fdr %in% TRUE, "Passes BH 0.05", "Fails BH"), levels = names(gate_colours))
   )
 }))
-stopifnot(!anyNA(d_data$status))
-d_cuts <- data.frame(
+g_cuts <- data.frame(
   time = pretty_time(times),
-  cut = vapply(times, function(tm) {
-    r <- ranked[[tm]]
-    -log10(max(r$pval[r$pass_fdr %in% TRUE]))
-  }, numeric(1))
+  cut = vapply(times, function(tm) -log10(max(ranked[[tm]]$pval[ranked[[tm]]$pass_fdr %in% TRUE])), numeric(1))
 )
-floor_x <- -log10(1 / (n_perm + 1))
-# Larger class drawn first, so the smaller ones stay visible (#55, #61).
-d_data <- d_data[order(-table(d_data$status)[d_data$status]), , drop = FALSE]
-d_data$x <- withr::with_seed(20261123L, jitter(d_data$mlog_p, amount = 0.04))
-d_top <- max(d_data$r2)
-d_counts <- stats::aggregate(r2 ~ time + status, d_data, length)
-d_counts <- d_counts[order(d_counts$time, d_counts$status), ]
-d_counts$y <- d_top * c(1, 0.86, 0.72)[as.integer(d_counts$status)]^2
-short_status <- c("Fails BH" = "Fails", "Passes BH 0.05" = "Passes", "At the floor 1/(B+1)" = "At floor")
-d_counts$label <- paste0(short_status[as.character(d_counts$status)], ": ", scales::comma(d_counts$r2))
-d_lines <- data.frame(
-  time = pretty_time(times[1L]),
-  x = c(d_cuts$cut[1L], floor_x),
-  y = d_top * 0.45^2,
-  label = c("BH", "floor")
+floor_x <- -log10(floor_p)
+g_data <- g_data[order(-table(g_data$status)[g_data$status]), , drop = FALSE]
+g_data$x <- withr::with_seed(20261123L, jitter(g_data$mlog_p, amount = 0.04))
+g_top <- max(g_data$r2)
+g_counts <- stats::aggregate(r2 ~ time + status, g_data, length)
+g_counts$y <- g_top * c(1, 0.86)[as.integer(g_counts$status)]^2
+g_counts$label <- paste0(sub(" 0.05", "", g_counts$status), ": ", scales::comma(g_counts$r2))
+g_lines <- data.frame(
+  time = pretty_time(times[1L]), x = g_cuts$cut[1L], y = g_top * 0.22^2,
+  label = "BH"
 )
+# The three genes at the floor with the largest deviance share, per time;
+# names stacked to the left of the floor stripe, arrows to their points.
+g_top3 <- do.call(rbind, lapply(split(g_data[g_data$at_floor, ], g_data$time[g_data$at_floor]), function(d) {
+  d <- d[order(-d$r2), ][1:3, ]
+  d$y_lab <- (sqrt(g_top) * c(0.66, 0.53, 0.40))^2
+  d
+}))
+g_top3$x_lab <- floor_x - 0.55
 
-panel_d <- ggplot(d_data, aes(x, r2, colour = status)) +
-  geom_point(size = 0.15, alpha = 0.35, stroke = 0) +
-  geom_vline(data = d_cuts, aes(xintercept = cut), linetype = "dashed",
-             colour = colour_mark, linewidth = 0.3) +
-  geom_vline(xintercept = floor_x, linetype = "dotted", colour = colour_series,
-             linewidth = 0.3) +
+panel_h <- ggplot(g_data, aes(x, r2, colour = status)) +
+  geom_point(size = 0.15, alpha = 0.4, stroke = 0) +
+  geom_vline(data = g_cuts, aes(xintercept = cut), linetype = "dashed", colour = colour_ink, linewidth = 0.3) +
   geom_text(
-    data = d_lines, aes(x, y, label = label), inherit.aes = FALSE,
+    data = g_lines, aes(x, y, label = label), inherit.aes = FALSE,
     hjust = 1.1, size = mm_text(small), family = font_family, colour = colour_ink
   ) +
   geom_text(
-    data = d_counts, aes(0, y, label = label), hjust = 0, vjust = 1,
+    data = g_counts, aes(0, y, label = label), inherit.aes = FALSE, hjust = 0, vjust = 1,
+    # darker than the light fail grey of the points, for contrast on white (#20)
+    colour = c("Fails BH" = "#7d776c", "Passes BH 0.05" = gate_colours[["Passes BH 0.05"]])[as.character(g_counts$status)],
     size = mm_text(small), family = font_family
+  ) +
+  ggarrow::geom_arrow_segment(
+    data = g_top3, aes(x = x_lab + 0.03, y = y_lab, xend = x, yend = r2), inherit.aes = FALSE,
+    colour = colour_ink, linewidth = 0.3, arrow_head = ggarrow::arrow_head_wings(), length_head = 1.2
+  ) +
+  geom_text(
+    data = g_top3, aes(x = x_lab, y = y_lab, label = gene), inherit.aes = FALSE,
+    hjust = 1, size = mm_text(small), family = font_family, fontface = "italic", colour = colour_ink
   ) +
   scale_colour_manual(values = gate_colours) +
   scale_y_sqrt(breaks = c(0, 0.05, 0.2, 0.4, 0.6)) +
   facet_wrap(~time, nrow = 1) +
   labs(
-    x = expression("\u2212" * log[10] ~ italic(p) ~ "(permuted Welch" ~ italic(G) * ")"),
-    y = expression("Deviance share" ~ italic(R)[D]^2)
+    x = expression("−" * log[10] ~ italic(p) ~ "(permuted Welch" ~ italic(G) * ")"),
+    y = expression("deviance share" ~ italic(R)[D]^2)
   ) +
   theme_slide()
 
-# --- e: UpSet of the confirmed genes (hypothesis A) -------------------------
+# --- i: UpSet of the confirmed genes (hypothesis A), coloured by time ------
 
-upset <- rds_repro(
-  "output", "feature_selection", "deg", "figures", "fs_deg_superiority_upset.rds"
-)
+upset <- rds_repro("output", "feature_selection", "deg", "figures", "fs_deg_superiority_upset.rds")
 sets <- setdiff(names(upset), "gene")
 stopifnot(length(sets) == 11L, all(vapply(upset[sets], is.logical, TRUE)))
-names(upset)[match(sets, names(upset))] <- sub("^(\\d+)h: ", "\\1 h  ", sets)
-sets <- sub("^(\\d+)h: ", "\\1 h  ", sets)
-# As scripts/02_04_vis_deg.R:86 (min_size 5, 25 largest intersections).
-panel_e <- ComplexUpset::upset(
+set_time <- stats::setNames(sub(":.*$", "", sets), sets)
+set_type <- stats::setNames(sub("^\\d+h: ", "", sets), sets)
+stopifnot(all(set_type %in% scored), all(set_time %in% times))
+set_size <- colSums(upset[sets])
+# Sets: by time, then by decreasing size within a time (ranked, #50).
+sets <- sets[order(match(set_time[sets], times), -set_size[sets])]
+set_marquee <- stats::setNames(
+  sprintf("{%s %s}  {%s %s}", time_colours[set_time[sets]], pretty_time(set_time[sets]),
+          all_colours[set_type[sets]], set_type[sets]),
+  sets
+)
+# ComplexUpset writes "-" as "_" in set names it builds; key the labels both ways.
+set_marquee <- c(set_marquee, stats::setNames(set_marquee, gsub("-", "_", names(set_marquee))))
+# Intersections: the 25 largest with at least 5 genes (as scripts/02_04_vis_deg.R:86),
+# single-set (exclusive) intersections on the left, then by degree; within a
+# degree, by decreasing size.
+pattern <- apply(upset[sets], 1L, function(r) paste(sets[r], collapse = "\r"))
+pattern_size <- sort(table(pattern[pattern != ""]), decreasing = TRUE)
+pattern_size <- utils::head(pattern_size[pattern_size >= 5L], 25L)
+inter <- strsplit(names(pattern_size), "\r", fixed = TRUE)
+inter_degree <- lengths(inter)
+inter <- inter[order(inter_degree, -as.integer(pattern_size))]
+inter_colour <- vapply(inter, function(x) {
+  tm <- unique(set_time[x])
+  if (length(tm) == 1L) time_colours[[tm]] else colour_context # spans several times
+}, "")
+queries <- c(
+  Map(function(x, col) ComplexUpset::upset_query(intersect = x, color = col, fill = col), inter, inter_colour),
+  lapply(sets, function(x) ComplexUpset::upset_query(set = x, fill = time_colours[[set_time[[x]]]]))
+)
+panel_i <- ComplexUpset::upset(
   upset,
-  intersect = sets,
-  min_size = 5,
-  n_intersections = 25,
-  width_ratio = 0.25,
+  intersect = rev(sets),
+  intersections = inter,
+  sort_intersections = FALSE,
+  sort_sets = FALSE,
+  width_ratio = 0.18,
+  height_ratio = 1,
   name = NULL,
+  labeller = function(x) set_marquee[x],
+  queries = queries,
   base_annotations = list(
     "Intersection size" = ComplexUpset::intersection_size(
-      fill = colour_series, text = list(size = 0), text_colors = c(on_background = NA, on_bar = NA)
+      text = list(size = 0), text_colors = c(on_background = NA, on_bar = NA)
     )
   ),
-  set_sizes = ComplexUpset::upset_set_size(
-    geom = geom_bar(fill = colour_context)
-  ) + scale_y_continuous(breaks = c(0, 2000), labels = c("0", "2k")),
-  stripes = "white",
+  set_sizes = ComplexUpset::upset_set_size(geom = geom_bar()) +
+    scale_y_continuous(breaks = c(0, 2000), labels = c("0", "2k")),
+  stripes = ComplexUpset::upset_stripes(colors = NA),
   matrix = ComplexUpset::intersection_matrix(geom = geom_point(size = 1.1)),
   themes = ComplexUpset::upset_modify_themes(list(
     default = theme_slide(),
@@ -272,7 +540,7 @@ panel_e <- ComplexUpset::upset(
     ),
     intersections_matrix = theme_slide() + theme(
       axis.text.x = element_blank(), axis.title = element_blank(),
-      axis.text.y = element_text(size = small), panel.grid = element_blank()
+      axis.text.y = marquee_text(size = 5.5), panel.grid = element_blank()
     ),
     overall_sizes = theme_slide() + theme(
       axis.text.y = element_blank(), axis.title.y = element_blank(),
@@ -280,179 +548,185 @@ panel_e <- ComplexUpset::upset(
     )
   ))
 )
+# ComplexUpset returns a patchwork: its outer layout and spacer carry a white
+# background of their own, removed here so the panel stays transparent.
+transparent <- theme(plot.background = element_rect(fill = NA, colour = NA))
+panel_i <- (panel_i & transparent) + patchwork::plot_annotation(theme = transparent)
 
-# --- f: curated enrichment themes -------------------------------------------
-
-lolli <- rds_repro(
-  "output", "feature_selection", "enrichment", "figures", "fs_enrichment_lollipop.rds"
-)
-keys <- c("time_point", "cell_type", "method", "database", "id")
-f_data <- merge(lolli$themes[, c("theme", keys)], lolli$terms[, c(keys, "description", "padj")], by = keys)
-stopifnot(nrow(f_data) == nrow(lolli$themes), all(f_data$cell_type %in% scored))
-short_terms <- c(
-  "Regulation of Insulin-like Growth Factor (IGF) transport and uptake by Insulin-like Growth Factor Binding Proteins (IGFBPs)" =
-    "IGF transport and uptake by IGFBPs",
-  "cellular response to leukemia inhibitory factor" = "cellular response to LIF"
-)
-f_data$term <- ifelse(
-  f_data$description %in% names(short_terms),
-  short_terms[f_data$description],
-  sub("^HALLMARK_", "", f_data$description)
-)
-f_data$term <- ifelse(grepl("^[A-Z0-9_]+$", f_data$term), gsub("_", " ", f_data$term), f_data$term)
-f_data$mlog <- -log10(f_data$padj)
-f_data$label <- paste0(
-  f_data$term, " (", type_number[f_data$cell_type], ", ", pretty_time(f_data$time_point), ")"
-)
-f_data <- f_data[order(f_data$theme, f_data$mlog), , drop = FALSE]
-f_data$label <- factor(f_data$label, levels = unique(f_data$label))
-f_data$theme <- factor(
-  vapply(f_data$theme, function(s) paste(strwrap(s, 16), collapse = "\n"), ""),
-  levels = vapply(unique(lolli$themes$theme), function(s) paste(strwrap(s, 16), collapse = "\n"), "")
-)
-db_colours <- c("GO BP" = colour_series, "Reactome" = colour_mark, "Hallmark" = "#5b8c5a")
-
-panel_f <- ggplot(f_data, aes(mlog, label, colour = database)) +
-  geom_segment(aes(x = 0, xend = mlog, yend = label), linewidth = 0.4) +
-  geom_point(aes(shape = method), size = 1.3) +
-  geom_vline(xintercept = -log10(0.05), linetype = "dashed", colour = colour_ink, linewidth = 0.3) +
-  scale_colour_manual(values = db_colours, name = NULL) +
-  scale_shape_manual(values = c(ORA = 16, GSEA = 17), name = NULL) +
-  scale_x_continuous(expand = expansion(mult = c(0, 0.05))) +
-  facet_grid(theme ~ ., scales = "free_y", space = "free_y", switch = "y") +
-  labs(x = expression("\u2212" * log[10] ~ "BH-adjusted" ~ italic(p)), y = NULL) +
-  theme_slide() +
-  theme(
-    strip.placement = "outside",
-    strip.text.y.left = element_text(angle = 0, hjust = 1, size = small, face = "bold", colour = "#0e4d3a"),
-    axis.text.y = element_text(size = small - 0.5),
-    panel.grid.major.y = element_blank(),
-    panel.spacing = unit(0.8, "mm"),
-    legend.position = "inside",
-    legend.position.inside = c(1, 0),
-    legend.justification = c(1, 0),
-    legend.box = "vertical",
-    legend.spacing.y = unit(0, "mm")
-  )
-
-# --- g: pooled UMAP, one facet per time -------------------------------------
-
-umap <- rds_repro(
-  "output", "feature_selection", "tier_01", "figures", "fs_tier1_umap_pooled.rds"
-)
-scores <- umap$scores
-stopifnot(all(scores$cell_type %in% scored))
-# Grey context (all times) drawn from a seeded sample of 5,000 cells, the
-# same in every facet; the coloured cells of each time are all drawn. Without
-# the sample the SVG holds 3 x 20,437 grey points and grows past 40 MB.
-bg_cells <- withr::with_seed(20261123L, sample.int(nrow(scores), 5000L))
-g_bg <- do.call(rbind, lapply(times, function(tm) {
-  data.frame(umap1 = scores$umap1[bg_cells], umap2 = scores$umap2[bg_cells], time = pretty_time(tm))
-}))
-g_fg <- data.frame(
-  umap1 = scores$umap1, umap2 = scores$umap2,
-  time = pretty_time(scores$time_point),
-  cell_type = factor(scores$cell_type, levels = scored)
-)
-g_fg <- g_fg[order(-table(g_fg$cell_type)[g_fg$cell_type]), , drop = FALSE]
-g_med <- stats::aggregate(cbind(umap1, umap2) ~ cell_type + time, g_fg, stats::median)
-g_med$number <- type_number[as.character(g_med$cell_type)]
-key_labels <- paste(type_number, scored)
-
-panel_g <- ggplot(g_fg, aes(umap1, umap2)) +
-  geom_point(data = g_bg, colour = "#d9d5cc", size = 0.3, stroke = 0) +
-  geom_point(aes(colour = cell_type), size = 0.18, alpha = 0.6, stroke = 0) +
-  geom_label(
-    data = g_med, aes(label = number), size = mm_text(small), family = font_family,
-    label.padding = unit(0.6, "pt"), linewidth = 0.15, colour = colour_ink,
-    fill = "white", alpha = 0.85
-  ) +
-  scale_colour_manual(values = type_colours, labels = key_labels, drop = FALSE, name = NULL) +
-  facet_wrap(~time, nrow = 1) +
-  coord_equal() +
-  labs(x = "UMAP 1", y = "UMAP 2") +
-  guides(colour = guide_legend(ncol = 3, override.aes = list(size = 1.6, alpha = 1))) +
-  theme_slide() +
-  theme(
-    axis.text = element_blank(),
-    panel.grid.major = element_blank(),
-    panel.border = element_rect(colour = colour_grid, fill = NA, linewidth = 0.3),
-    legend.position = "bottom",
-    legend.key.spacing.y = unit(0, "mm"),
-    legend.box.margin = margin(-3, 0, 0, 0)
-  )
-
-# --- h: Kendall tau between the mean profiles, Welch panel ------------------
+# --- Archive: Kendall tau between the mean profiles, Welch panel ------------
+# tau between the mean raw-count profiles of two types (not Pearson
+# residuals); branches: average linkage on 1 - tau, so they match the tiles.
 
 cors <- read_repro("output", "deconvolution", "profile_correlation.csv")
 cors <- cors[cors$gene_set == "welch", , drop = FALSE]
 stopifnot(all(cors$type_a %in% scored), all(times %in% cors$time))
-# Order of the book (R/04_01_vis_deconvolution.R:176): average linkage on
-# 1 - Pearson, within each time.
-h_order <- lapply(split(cors, cors$time), function(x) {
-  types <- unique(x$type_a)
-  m <- matrix(1, length(types), length(types), dimnames = list(types, types))
-  m[cbind(x$type_a, x$type_b)] <- x$pearson
-  types[stats::hclust(stats::as.dist(1 - m), method = "average")$order]
-})
-h_key <- function(type, time) paste(type, time, sep = "___")
-h_levels <- unlist(lapply(names(h_order), function(tm) h_key(h_order[[tm]], tm)))
-h_data <- data.frame(
-  time = pretty_time(cors$time),
-  a = factor(h_key(cors$type_a, cors$time), levels = h_levels),
-  b = factor(h_key(cors$type_b, cors$time), levels = rev(h_levels)),
-  kendall = cors$kendall
-)
-h_low <- floor(min(h_data$kendall) * 10) / 10
-h_number <- function(x) as.character(type_number[sub("___.*$", "", x)])
+tau_limits <- c(floor(min(cors$kendall) * 10) / 10, 1)
+kendall_one <- function(tm) {
+  x <- cors[cors$time == tm, ]
+  types <- scored[scored %in% x$type_a]
+  tau <- matrix(NA_real_, length(types), length(types), dimnames = list(types, types))
+  tau[cbind(x$type_a, x$type_b)] <- x$kendall
+  stopifnot(!anyNA(tau))
+  hc <- stats::hclust(stats::as.dist(1 - tau), method = "average")
+  d <- data.frame(a = x$type_a, b = x$type_b, tau = x$kendall)
+  ggplot(d, aes(a, b, fill = tau)) +
+    geom_tile(colour = "white", linewidth = 0.4) +
+    geom_text(
+      aes(label = ifelse(tau == 1, "1", sub("^0", "", formatC(tau, format = "f", digits = 2))),
+          colour = tau > mean(tau_limits)),
+      size = mm_text(4.5), family = font_family
+    ) +
+    scale_fill_gradient(low = "#f3f1ec", high = colour_series, limits = tau_limits,
+                        breaks = tau_limits, name = expression("Kendall" ~ tau),
+                        guide = guide_colourbar(display = "rectangles", nbin = 40)) +
+    scale_colour_manual(values = c(`TRUE` = "white", `FALSE` = colour_ink), guide = "none") +
+    legendry::scale_y_dendro(clust = hc, labels = ct_label) +
+    # x in the same order as the branches; the diagonal runs bottom-left to top-right.
+    scale_x_discrete(limits = hc$labels[hc$order], labels = NULL) +
+    coord_fixed() +
+    labs(title = pretty_time(tm), x = NULL, y = NULL) +
+    theme_slide() +
+    theme(
+      panel.grid = element_blank(),
+      axis.text.y = marquee_text(),
+      # legendry draws the branches with the tick element.
+      axis.ticks = element_line(colour = colour_ink, linewidth = 0.25),
+      axis.ticks.length = unit(0.6, "mm"),
+      axis.ticks.x = element_blank(),
+      plot.title = element_text(face = "bold", colour = "#0e4d3a", size = pt, hjust = 0.5),
+      legend.position = "bottom",
+      legend.title = element_text(size = small),
+      legend.title.position = "left",
+      legend.key.width = unit(6, "mm"),
+      legend.key.height = unit(1.6, "mm"),
+      legend.margin = margin(0, 6, 0, 0)
+    )
+}
+archive_kendall <- patchwork::wrap_plots(lapply(times, kendall_one), ncol = 1, heights = c(3, 3, 5), guides = "collect") &
+  theme(legend.position = "bottom")
+save_panel(archive_kendall, "kendall_profiles", 75, 110, dir = archive_dir)
 
-panel_h <- ggplot(h_data, aes(a, b, fill = kendall)) +
-  geom_tile(colour = "white", linewidth = 0.4) +
-  geom_text(
-    aes(label = sub("^0", "", formatC(kendall, format = "f", digits = 2)),
-        colour = kendall > (h_low + 1) / 2),
-    size = mm_text(5), family = font_family
-  ) +
-  scale_fill_gradient(low = "#f3f1ec", high = colour_series, limits = c(h_low, 1),
-                      breaks = c(h_low, 1), name = expression("Kendall" ~ tau),
-                      guide = guide_colourbar(display = "rectangles", nbin = 40)) +
-  scale_colour_manual(values = c(`TRUE` = "white", `FALSE` = colour_ink), guide = "none") +
-  scale_x_discrete(labels = h_number, expand = c(0, 0)) +
-  scale_y_discrete(labels = h_number, expand = c(0, 0)) +
-  facet_wrap(~time, nrow = 1, scales = "free") +
-  labs(x = NULL, y = NULL) +
-  theme_slide() +
-  theme(
-    aspect.ratio = 1,
-    panel.grid = element_blank(),
-    legend.position = "bottom",
-    legend.title = element_text(size = small),
-    legend.title.position = "top",
-    legend.key.width = unit(8, "mm"),
-    legend.key.height = unit(1.6, "mm"),
-    legend.box.margin = margin(-3, 0, 0, 0)
+# --- j: correlation of the NB Pearson residuals between cell types -----------
+# Per time: null NB model M0 (log m_gc = beta_0g + log s_c, no cell type;
+# pearson_residuals_m0() of the reproducibility repository, glmGamPoi) on
+# the Welch-panel genes; per cell type, the mean Pearson residual of each
+# gene; Pearson r between the cell types' mean-residual profiles across
+# genes. With thousands of cells the leverage is ~0, so Pearson and
+# studentised residuals coincide. Branches: average linkage on 1 - r, the
+# merge height printed at each node. Cached in residual_correlation_<time>.csv.
+
+residual_correlation <- function(tm) {
+  cache <- file.path(out_dir, paste0("residual_correlation_", tm, ".csv"))
+  if (file.exists(cache)) {
+    return(as.matrix(utils::read.csv(cache, row.names = 1, check.names = FALSE, fileEncoding = "UTF-8")))
+  }
+  requireNamespace("Matrix", quietly = TRUE) # dgCMatrix dimnames
+  sl <- scored_slots$slots[[tm]]
+  genes <- read_repro("output", "feature_selection", "tier_02", paste0("selected_", tm, ".csv"))$gene
+  genes <- intersect(genes, rownames(sl$counts)) # a few fractional-count genes are not in the slot
+  keep <- sl$cell_type %in% sl$scored_types
+  size_factors <- sl$library_size[keep] / stats::median(sl$library_size[keep])
+  res <- pj$pearson_residuals_m0(sl$counts[genes, keep, drop = FALSE], size_factors)
+  types <- scored[scored %in% sl$scored_types]
+  profile <- vapply(types, function(t) rowMeans(res[, sl$cell_type[keep] == t, drop = FALSE]), numeric(length(genes)))
+  r <- stats::cor(profile)
+  utils::write.csv(r, cache, fileEncoding = "UTF-8")
+  r
+}
+res_cor <- stats::setNames(lapply(times, residual_correlation), times)
+rm(scored_slots)
+stopifnot(all(vapply(res_cor, function(r) all(abs(diag(r) - 1) < 1e-12), TRUE)))
+cor_limits <- c(-1, 1)
+
+residual_pair <- function(tm) {
+  r <- res_cor[[tm]]
+  n <- nrow(r)
+  hc <- stats::hclust(stats::as.dist(1 - r), method = "average")
+  ord <- hc$labels[hc$order]
+  dd <- ggdendro::dendro_data(hc, type = "rectangle")
+  seg <- ggdendro::segment(dd)
+  # One label per merge: the horizontal segment at the merge height.
+  nodes <- unique(seg[seg$y == seg$yend & seg$y > 0, c("x", "xend", "y")])
+  nodes <- stats::aggregate(cbind(x, xend) ~ y, nodes, function(v) c(min(v), max(v)))
+  nodes <- data.frame(y = nodes$y, x = (nodes$x[, 1] + nodes$xend[, 2]) / 2)
+  top <- max(hc$height)
+  dendro <- ggplot(seg) +
+    geom_segment(aes(x = x, y = y, xend = xend, yend = yend), colour = colour_ink, linewidth = 0.3) +
+    geom_point(data = nodes, aes(x = x, y = y), shape = 21, size = 0.9, stroke = 0.25,
+               fill = "white", colour = colour_ink) +
+    geom_text(data = nodes, aes(x = x, y = y, label = sub("^0", "", sprintf("%.2f", y))),
+              hjust = 1.25, vjust = 0.5, size = mm_text(5), family = font_family, colour = colour_ink) +
+    scale_x_continuous(limits = c(0.5, n + 0.5), expand = c(0, 0)) +
+    scale_y_reverse(limits = c(top * 1.35, 0), expand = c(0, 0)) +
+    coord_flip(clip = "off") +
+    labs(x = NULL, y = NULL) +
+    theme_void(base_family = font_family) +
+    theme(plot.margin = margin(4, 0, 1, 2))
+  d <- data.frame(
+    a = factor(rep(rownames(r), n), levels = ord),
+    b = factor(rep(colnames(r), each = n), levels = ord),
+    r = as.vector(r)
   )
+  heat <- ggplot(d, aes(b, a, fill = r)) +
+    geom_tile(colour = "white", linewidth = 0.4) +
+    geom_text(aes(label = ifelse(r == 1, "1", sub("^(-?)0", "\\1", sprintf("%.2f", r))),
+                  colour = abs(r) > 0.6),
+              size = mm_text(4.5), family = font_family) +
+    colorspace::scale_fill_continuous_diverging("Blue-Red 3", mid = 0, limits = cor_limits,
+                                                breaks = c(-1, 0, 1), name = "Pearson r",
+                                                guide = guide_colourbar(display = "rectangles", nbin = 40)) +
+    scale_colour_manual(values = c(`TRUE` = "white", `FALSE` = colour_ink), guide = "none") +
+    scale_y_discrete(labels = ct_label, expand = c(0, 0)) +
+    scale_x_discrete(labels = NULL, expand = c(0, 0)) +
+    labs(title = pretty_time(tm), x = NULL, y = NULL) +
+    theme_slide() +
+    theme(
+      panel.grid = element_blank(),
+      axis.text.y = marquee_text(),
+      plot.title = element_text(face = "bold", colour = time_colours[[tm]], size = pt, hjust = 0.5,
+                                margin = margin(0, 0, 1, 0)),
+      legend.position = "bottom",
+      legend.title = element_text(size = small),
+      legend.title.position = "left",
+      legend.key.width = unit(6, "mm"),
+      legend.key.height = unit(1.6, "mm")
+    )
+  list(dendro, heat)
+}
+panel_j <- patchwork::wrap_plots(
+  unlist(lapply(times, residual_pair), recursive = FALSE),
+  ncol = 2, widths = c(1.2, 2.2), heights = vapply(res_cor, nrow, 1L), guides = "collect"
+) & theme(legend.position = "bottom")
+panel_j <- (panel_j & transparent) + patchwork::plot_annotation(theme = transparent)
 
-# --- i: benchmark on the ladder of noise models -------------------------------
+# --- k: benchmark, by error model ------------------------------------------------
 
 bench <- read_repro("output", "deconvolution", "benchmark_metrics.csv")
 bench <- bench[bench$gene_set == "welch" & bench$family != "DeCovarT sweep", , drop = FALSE]
-# Rungs of the ladder (vignettes/05-1-review-distribution-aware.qmd,
-# fig-ladder; drawn in Figure 1c). MEAD and DECALS: rung 6, as on the ladder,
-# although their point estimates use working weights.
-comparator_rung <- c(
-  NNLS = 1, RLM = 1, DWLS = 2, SCDC = 2, DeMixSC = 2,
-  `RNA-Sieve` = 4, ReDeconv = 4, MEAD = 6, DECALS = 6, BayesPrism = 7
+# Error model of each method's point estimate (vignettes/05-1, fig-ladder),
+# from the least to the most structured; DeCovarT is its own class.
+model_names <- c(
+  ls = "least squares", wls = "weighted least squares", ul = "univariate likelihood",
+  hvr = "heteroscedastic variance regression", gee = "sandwich / GEE", bayes = "Bayesian model"
 )
+model_short <- c(
+  ls = "LS", wls = "WLS", ul = "univariate\nlikelihood", hvr = "heterosc.\nvariance\nregression",
+  gee = "sandwich\n/ GEE", bayes = "Bayesian"
+)
+comparator_model <- c(
+  NNLS = "ls", RLM = "wls", DWLS = "wls", SCDC = "wls", DeMixSC = "wls",
+  `RNA-Sieve` = "ul", ReDeconv = "ul", MEAD = "gee", DECALS = "gee", BayesPrism = "bayes"
+)
+model_colours <- stats::setNames(colorspace::qualitative_hcl(6, "Dark 3"), names(model_names))
+model_shapes <- c(ls = 16, wls = 17, ul = 15, hvr = 18, gee = 3, bayes = 8)
 decovart_rows <- c(
   "DeCovarT shrinkage, bulk likelihood | welch" = "DeCovarT, raw, free scales (final)",
-  "DeCovarT size-normalised shrinkage, free scales, bulk likelihood | welch" =
-    "DeCovarT, size-normalised",
+  # The size-normalised variant is no longer in the full run of 1 Dec 2026.
   "DeCovarT cell CV: factor, per type | welch" = "DeCovarT, factor, held-out cells"
 )
 comp <- bench[bench$family == "comparator", , drop = FALSE]
 comp$base <- sub(" .*$", "", comp$algorithm)
-stopifnot(setequal(unique(comp$base), names(comparator_rung)))
+stopifnot(setequal(unique(comp$base), names(comparator_model)))
 # Several versions of one method (DeMixSC): keep the one with the lowest
 # mean RMSE over the nine standard-Wnt replicates.
 pooled <- tapply(comp$rmse, comp$method, mean)
@@ -462,52 +736,46 @@ best <- vapply(split(comp$method, comp$base), function(m) {
 }, "")
 comp <- comp[comp$method %in% best, , drop = FALSE]
 comp$label <- ifelse(comp$base == "DeMixSC", "DeMixSC (weights)",
-  ifelse(comp$base == "BayesPrism", "BayesPrism (Bayesian)",
-    ifelse(comp$base == "MEAD", "MEAD", comp$algorithm)))
-comp$rung <- comparator_rung[comp$base]
+  ifelse(comp$base == "MEAD", "MEAD", comp$algorithm))
+comp$model <- comparator_model[comp$base]
 deco <- bench[bench$method %in% names(decovart_rows), , drop = FALSE]
 deco$label <- unname(decovart_rows[deco$method])
-deco$rung <- 4
-i_data <- rbind(
-  comp[, c("label", "rung", "time", "replicate", "rmse")],
-  deco[, c("label", "rung", "time", "replicate", "rmse")]
+deco$model <- "hvr"
+j_data <- rbind(
+  comp[, c("label", "model", "time", "replicate", "rmse")],
+  deco[, c("label", "model", "time", "replicate", "rmse")]
 )
-stopifnot(all(table(i_data$label) == 9L), length(unique(i_data$label)) == 13L)
-rung_names <- c(
-  `1` = "1 OLS", `2` = "2 WLS", `4` = "4 QL", `6` = "6 GEE", `7` = "7 GLMM"
-)
-i_data$rung <- factor(rung_names[as.character(i_data$rung)], levels = rev(rung_names))
-i_data$time <- pretty_time(i_data$time)
-i_order <- names(sort(tapply(i_data$rmse, i_data$label, mean), decreasing = TRUE))
-i_data$label <- factor(i_data$label, levels = i_order)
-i_data$bayes <- grepl("Bayesian", i_data$label)
-i_mean <- stats::aggregate(rmse ~ label + rung + time + bayes, i_data, mean)
-i_bands <- data.frame(
-  rung = factor(rung_names, levels = rev(rung_names)),
-  alpha = c(0.05, 0.10, 0.17, 0.24, 0.31)
-)
+stopifnot(all(table(j_data$label) == 9L), length(unique(j_data$label)) == 12L)
+j_data$model <- factor(j_data$model, levels = rev(names(model_names)))
+j_data$time <- pretty_time(j_data$time)
+j_order <- names(sort(tapply(j_data$rmse, j_data$label, mean), decreasing = TRUE))
+j_data$label <- factor(j_data$label, levels = j_order)
+j_mean <- stats::aggregate(rmse ~ label + model + time, j_data, mean)
+j_bands <- data.frame(model = factor(names(model_names), levels = levels(j_data$model)))
 
-panel_i <- ggplot(i_data, aes(rmse, label, colour = bayes)) +
+panel_k <- ggplot(j_data, aes(rmse, label, colour = model, shape = model)) +
   geom_rect(
-    data = i_bands, aes(xmin = -Inf, xmax = Inf, ymin = -Inf, ymax = Inf, alpha = alpha),
-    inherit.aes = FALSE, fill = "#5a86b8"
+    data = j_bands, aes(xmin = -Inf, xmax = Inf, ymin = -Inf, ymax = Inf, fill = model),
+    inherit.aes = FALSE, alpha = 0.15
   ) +
-  geom_point(size = 0.7, alpha = 0.6, stroke = 0) +
-  geom_point(data = i_mean, size = 1.6) +
-  scale_alpha_identity() +
-  scale_colour_manual(values = c(`TRUE` = colour_mark, `FALSE` = colour_ink)) +
-  scale_x_continuous(limits = c(0, NA), breaks = c(0, 0.2, 0.4), labels = c("0", "0.2", "0.4"),
+  geom_point(size = 0.6, alpha = 0.6, stroke = 0.3) +
+  # mean of the three replicates: a small cross, so its position can be read
+  geom_point(data = j_mean, shape = 3, size = 1.4, stroke = 0.6) +
+  scale_colour_manual(values = model_colours, aesthetics = c("colour", "fill")) +
+  scale_shape_manual(values = model_shapes) +
+  scale_x_continuous(limits = c(0, NA), breaks = c(0, 0.2, 0.4), labels = c("0", ".2", ".4"),
                      expand = expansion(mult = c(0.02, 0.06))) +
-  facet_grid(rung ~ time, scales = "free_y", space = "free_y") +
+  facet_grid(model ~ time, scales = "free_y", space = "free_y",
+             labeller = labeller(model = model_short)) +
   labs(x = "RMSE of the proportions, standard-Wnt replicates", y = NULL) +
   theme_slide() +
   theme(
     panel.grid.major.y = element_blank(),
-    strip.text.y = element_text(angle = 0, hjust = 0, size = small),
+    strip.text.y = element_text(angle = 0, hjust = 0, size = 5.5),
     panel.spacing.y = unit(0.6, "mm")
   )
 
-# --- j: early against standard Wnt, DeCovarT final model --------------------
+# --- Archive: early against standard Wnt, pre-set CLR contrast --------------
 
 final_model <- "DeCovarT shrinkage, bulk likelihood | welch"
 props <- read_repro("output", "deconvolution", "proportions_long.csv")
@@ -542,63 +810,262 @@ contrast_one <- function(clr_early, clr_standard) {
 }
 props$cell_type <- factor(props$cell_type, levels = scored)
 withr::local_seed(seed)
-j_data <- do.call(rbind, lapply(split(props, list(props$time, props$cell_type), drop = TRUE), function(g) {
+l_data <- do.call(rbind, lapply(split(props, list(props$time, props$cell_type), drop = TRUE), function(g) {
   data.frame(
     time = g$time[1L], cell_type = g$cell_type[1L],
     t(contrast_one(g$clr[g$arm == "early"], g$clr[g$arm == "standard"]))
   )
 }))
-rownames(j_data) <- NULL
+rownames(l_data) <- NULL
 utils::write.csv(
-  j_data[order(j_data$time, j_data$cell_type), ],
-  file.path(out_dir, "da_contrasts.csv"),
+  l_data[order(l_data$time, l_data$cell_type), ],
+  file.path(archive_dir, "da_contrasts.csv"),
   row.names = FALSE, fileEncoding = "UTF-8"
 )
+unlink(file.path(out_dir, "da_contrasts.csv"))
 log2_cols <- c("estimate", "boot_lower", "boot_upper", "pair_min", "pair_max")
-j_data[log2_cols] <- j_data[log2_cols] / log(2) # natural-log CLR to log2 units
-j_data$time <- pretty_time(j_data$time)
-j_data$cell_type <- factor(j_data$cell_type, levels = rev(scored))
-j_lim <- max(abs(unlist(j_data[log2_cols]))) * 1.05
-j_arrows <- data.frame(
+l_data[log2_cols] <- l_data[log2_cols] / log(2) # natural-log CLR to log2 units
+l_data$time <- pretty_time(l_data$time)
+l_data$cell_type <- factor(l_data$cell_type, levels = rev(scored))
+l_lim <- max(abs(unlist(l_data[log2_cols]))) * 1.05
+l_arrows <- data.frame(
   time = pretty_time(times[1L]),
-  x = c(-0.12, 0.12) * j_lim, xend = c(-0.55, 0.55) * j_lim,
-  label = c("higher in standard", "higher in early"),
+  x = c(-0.12, 0.12) * l_lim, xend = c(-0.55, 0.55) * l_lim,
+  label = c("higher in\nstandard", "higher in\nearly"),
   hjust = c(1, 0)
 )
 
-panel_j <- ggplot(j_data, aes(y = cell_type, colour = cell_type)) +
+l_bands <- data.frame(time = pretty_time(times), fill = unname(time_colours))
+archive_clr <- ggplot(l_data, aes(y = cell_type, colour = cell_type)) +
+  # light band in the time colour (as in panel b) sets the three slots apart
+  geom_rect(data = l_bands, aes(xmin = -Inf, xmax = Inf, ymin = -Inf, ymax = Inf, fill = fill),
+            alpha = 0.15, inherit.aes = FALSE) +
+  scale_fill_identity() +
   geom_vline(xintercept = 0, linetype = "dashed", colour = colour_ink, linewidth = 0.3) +
   geom_linerange(aes(xmin = pair_min, xmax = pair_max), colour = "#d9d3c7", linewidth = 2.2) +
   geom_errorbar(aes(xmin = boot_lower, xmax = boot_upper), width = 0.35,
                 orientation = "y", linewidth = 0.45) +
   geom_point(aes(x = estimate), size = 1.6) +
   geom_segment(
-    data = j_arrows, aes(x = x, xend = xend, y = Inf, yend = Inf), inherit.aes = FALSE,
+    data = l_arrows, aes(x = x, xend = xend, y = Inf, yend = Inf), inherit.aes = FALSE,
     arrow = grid::arrow(length = unit(1.2, "mm"), type = "closed"),
     colour = colour_ink, linewidth = 0.3
   ) +
+  geom_text(
+    data = l_arrows, aes(x = xend, y = Inf, label = label, hjust = hjust),
+    inherit.aes = FALSE, vjust = -0.4, lineheight = 0.9, size = mm_text(small),
+    family = font_family, colour = colour_ink
+  ) +
   scale_colour_manual(values = type_colours) +
-  scale_x_continuous(limits = c(-j_lim, j_lim)) +
-  facet_grid(time ~ ., scales = "free_y", space = "free_y") +
+  scale_y_discrete(labels = ct_label) +
+  scale_x_continuous(limits = c(-l_lim, l_lim)) +
+  facet_grid(time ~ ., scales = "free_y", space = "free_y",
+             labeller = as_labeller(function(x) sprintf("{%s %s}", time_colours[sub(" h$", "h", x)], x))) +
   coord_cartesian(clip = "off") +
-  labs(x = expression(log[2] ~ "CLR ratio, early / standard Wnt"), y = NULL) +
+  labs(x = expression(log[2] ~ "CLR ratio, early / standard"), y = NULL) +
   theme_slide() +
   theme(
+    axis.text.y = marquee_text(),
     panel.grid.major.y = element_blank(),
-    strip.text.y = element_text(angle = 0, hjust = 0),
-    plot.margin = margin(9, 2, 1, 2)
+    strip.text.y = marquee::element_marquee(size = pt, family = font_family, angle = 0, hjust = 0, style = marquee::modify_style(marquee::classic_style(), "body", weight = "bold")),
+    plot.margin = margin(14, 2, 1, 2)
   )
-panel_j <- panel_j +
+
+save_panel(archive_clr, "clr_preset", 70, 60, dir = archive_dir)
+
+# --- m: early against standard Wnt, three inferential tests -------------------
+# After fig_ewnt_contrasts of the reproducibility book
+# (scripts/05_04_vis_early_wnt_inference.R, lines 147-205): early minus
+# standard mean proportion, in percentage points, per cell type and time,
+# with three 95 % intervals: profile of the integrated likelihood
+# (nodes|spherical|ilr), percentile bootstrap of the Gaussian sub-composition
+# model, and Welch t on the Newton proportions. A red cross marks a part at 0
+# or 1 in one arm (boundary null not rejected, or Newton estimate at 0): no
+# interval is drawn there. A time where one arm is a single type (48 h) has
+# no model-based interval.
+
+read_ewnt <- function(file) read_repro("output", "early_wnt_inference", file)
+ew_raw <- read_ewnt("contrasts_light.csv")
+ew_boot <- read_ewnt("contrasts_bootstrap.csv")
+ew_est <- read_ewnt("estimates_newton.csv")
+ew_boundary <- read_ewnt("boundary_lrt.csv")
+crosses <- do.call(rbind, lapply(
+  split(ew_boundary, paste(ew_boundary$time, ew_boundary$arm, ew_boundary$cell_type)),
+  function(g) if (all(g$p_value >= 0.05)) g[1L, c("time", "arm", "cell_type")]
+))
+zero_parts <- unique(ew_est[ew_est$p_newton < 1e-6, c("time", "arm", "cell_type")])
+crosses <- unique(rbind(crosses, zero_parts))
+vertex_times <- unique(ew_est$time[ew_est$p_newton > 1 - 1e-6])
+cols <- c("time", "cell_type", "estimate", "lower", "upper")
+route_levels <- c("profile likelihood", "bootstrap", "Welch t")
+m_ci <- rbind(
+  cbind(ew_raw[ew_raw$model == "nodes|spherical|ilr" & ew_raw$estimand == "proportion" &
+                 ew_raw$method == "profile" & !ew_raw$time %in% vertex_times, cols],
+        route = route_levels[1L]),
+  cbind(ew_boot[ew_boot$method == "bootstrap", cols], route = route_levels[2L]),
+  cbind(ew_raw[ew_raw$model == "baseline_welch" & ew_raw$estimand == "proportion" &
+                 ew_raw$method == "welch", cols], route = route_levels[3L])
+)
+m_ci <- m_ci[is.finite(m_ci$estimate) & is.finite(m_ci$lower) & is.finite(m_ci$upper), ]
+cross_key <- unique(paste(crosses$time, crosses$cell_type))
+m_ci <- m_ci[!paste(m_ci$time, m_ci$cell_type) %in% cross_key, ]
+# Rows: per time, cell types by early-arm mean Newton proportion, largest at the top.
+early_mean <- stats::aggregate(p_newton ~ time + cell_type, ew_est[ew_est$arm == "early", ], mean)
+early_mean <- early_mean[order(match(early_mean$time, rev(times)), early_mean$p_newton), ]
+early_mean$row <- seq_len(nrow(early_mean))
+row_of <- stats::setNames(early_mean$row, paste(early_mean$time, early_mean$cell_type))
+m_ci$route <- factor(m_ci$route, levels = route_levels)
+m_ci$y <- row_of[paste(m_ci$time, m_ci$cell_type)] + c(0.25, 0, -0.25)[as.integer(m_ci$route)]
+newton_diff <- stats::aggregate(p_newton ~ time + cell_type + arm, ew_est, mean)
+newton_diff <- stats::reshape(newton_diff, idvar = c("time", "cell_type"), timevar = "arm", direction = "wide")
+m_cross <- newton_diff[paste(newton_diff$time, newton_diff$cell_type) %in% cross_key, ]
+m_cross$x <- 100 * (m_cross$p_newton.early - m_cross$p_newton.standard)
+m_cross$y <- row_of[paste(m_cross$time, m_cross$cell_type)]
+m_cross$route <- "at 0 or 1 in an arm"
+for (d in c("m_ci", "m_cross")) assign(d, transform(get(d), time = pretty_time(time)))
+route_colours <- c(
+  "profile likelihood" = colour_series, "bootstrap" = "#009E73",
+  "Welch t" = colour_mark, "at 0 or 1 in an arm" = "#b00020"
+)
+route_shapes <- c(
+  "profile likelihood" = 16, "bootstrap" = 15,
+  "Welch t" = 17, "at 0 or 1 in an arm" = 4
+)
+m_lim <- max(abs(c(100 * m_ci$lower, 100 * m_ci$upper, m_cross$x))) * 1.08
+m_bands <- data.frame(time = pretty_time(times), fill = unname(time_colours))
+m_arrows <- data.frame(
+  time = pretty_time(times[1L]),
+  x = c(-0.1, 0.1) * m_lim, xend = c(-0.5, 0.5) * m_lim,
+  label = c("higher in\nstandard", "higher in\nearly"), hjust = c(1, 0)
+)
+
+panel_m <- ggplot(m_ci, aes(y = y)) +
+  geom_rect(data = m_bands, aes(xmin = -Inf, xmax = Inf, ymin = -Inf, ymax = Inf, fill = fill),
+            alpha = 0.15, inherit.aes = FALSE) +
+  scale_fill_identity() +
+  geom_vline(xintercept = 0, linetype = "dashed", colour = colour_ink, linewidth = 0.3) +
+  ggdist::geom_pointinterval(
+    aes(x = 100 * estimate, xmin = 100 * lower, xmax = 100 * upper, colour = route, shape = route),
+    point_size = 0.9, linewidth = 0.5
+  ) +
+  geom_point(data = m_cross, aes(x = x, colour = route, shape = route), size = 1.8, stroke = 0.7) +
+  geom_segment(
+    data = m_arrows, aes(x = x, xend = xend, y = Inf, yend = Inf), inherit.aes = FALSE,
+    arrow = grid::arrow(length = unit(1.2, "mm"), type = "closed"), colour = colour_ink, linewidth = 0.3
+  ) +
   geom_text(
-    data = j_arrows, aes(x = xend, y = Inf, label = label, hjust = hjust),
-    inherit.aes = FALSE, vjust = -1.2, size = mm_text(small), family = font_family,
-    colour = colour_ink
+    data = m_arrows, aes(x = xend, y = Inf, label = label, hjust = hjust), inherit.aes = FALSE,
+    vjust = -0.4, lineheight = 0.9, size = mm_text(small), family = font_family, colour = colour_ink
+  ) +
+  scale_colour_manual(values = route_colours, name = NULL) +
+  scale_shape_manual(values = route_shapes, name = NULL) +
+  scale_y_continuous(breaks = early_mean$row, labels = ct_label(early_mean$cell_type),
+                     expand = expansion(add = 0.5)) +
+  scale_x_continuous(limits = c(-m_lim, m_lim)) +
+  facet_grid(time ~ ., scales = "free_y", space = "free_y",
+             labeller = as_labeller(function(x) sprintf("{%s %s}", time_colours[sub(" h$", "h", x)], x))) +
+  coord_cartesian(clip = "off") +
+  guides(colour = guide_legend(ncol = 2), shape = guide_legend(ncol = 2)) +
+  labs(x = "early − standard (percentage points)", y = NULL) +
+  theme_slide() +
+  theme(
+    axis.text.y = marquee_text(),
+    panel.grid.major.y = element_blank(),
+    strip.text.y = marquee::element_marquee(size = pt, family = font_family, angle = 0, hjust = 0,
+      style = marquee::modify_style(marquee::classic_style(), "body", weight = "bold")),
+    legend.position = "bottom",
+    legend.text = element_text(size = 5.5),
+    legend.margin = margin(-3, 0, 0, 0),
+    plot.margin = margin(14, 2, 1, 2)
   )
+
+# --- Archive: curated enrichment themes and pooled UMAP (not in the figure) ---
+
+lolli <- rds_repro("output", "feature_selection", "enrichment", "figures", "fs_enrichment_lollipop.rds")
+keys <- c("time_point", "cell_type", "method", "database", "id")
+en_data <- merge(lolli$themes[, c("theme", keys)], lolli$terms[, c(keys, "description", "padj")], by = keys)
+stopifnot(nrow(en_data) == nrow(lolli$themes), all(en_data$cell_type %in% scored))
+short_terms <- c(
+  "Regulation of Insulin-like Growth Factor (IGF) transport and uptake by Insulin-like Growth Factor Binding Proteins (IGFBPs)" =
+    "IGF transport and uptake by IGFBPs",
+  "cellular response to leukemia inhibitory factor" = "cellular response to LIF"
+)
+en_data$term <- ifelse(
+  en_data$description %in% names(short_terms),
+  short_terms[en_data$description],
+  sub("^HALLMARK_", "", en_data$description)
+)
+en_data$term <- ifelse(grepl("^[A-Z0-9_]+$", en_data$term), gsub("_", " ", en_data$term), en_data$term)
+en_data$mlog <- -log10(en_data$padj)
+en_data$label <- paste0(en_data$term, " (", en_data$cell_type, ", ", pretty_time(en_data$time_point), ")")
+en_data <- en_data[order(en_data$theme, en_data$mlog), , drop = FALSE]
+en_data$label <- factor(en_data$label, levels = unique(en_data$label))
+wrap16 <- function(s) vapply(s, function(x) paste(strwrap(x, 16), collapse = "\n"), "")
+en_data$theme <- factor(wrap16(en_data$theme), levels = wrap16(unique(lolli$themes$theme)))
+db_colours <- c("GO BP" = colour_series, "Reactome" = colour_mark, "Hallmark" = "#5b8c5a")
+
+archive_enrichment <- ggplot(en_data, aes(mlog, label, colour = database)) +
+  geom_segment(aes(x = 0, xend = mlog, yend = label), linewidth = 0.4) +
+  geom_point(aes(shape = method), size = 1.3) +
+  geom_vline(xintercept = -log10(0.05), linetype = "dashed", colour = colour_ink, linewidth = 0.3) +
+  scale_colour_manual(values = db_colours, name = NULL) +
+  scale_shape_manual(values = c(ORA = 16, GSEA = 17), name = NULL) +
+  scale_x_continuous(expand = expansion(mult = c(0, 0.05))) +
+  facet_grid(theme ~ ., scales = "free_y", space = "free_y", switch = "y") +
+  labs(x = expression("−" * log[10] ~ "BH-adjusted" ~ italic(p)), y = NULL) +
+  theme_slide() +
+  theme(
+    strip.placement = "outside",
+    strip.text.y.left = element_text(angle = 0, hjust = 1, size = small, face = "bold", colour = "#0e4d3a"),
+    panel.grid.major.y = element_blank(),
+    panel.spacing = unit(0.8, "mm"),
+    legend.position = "bottom"
+  )
+save_panel(archive_enrichment, "enrichment_themes", 140, 110, dir = archive_dir)
+
+umap <- rds_repro("output", "feature_selection", "tier_01", "figures", "fs_tier1_umap_pooled.rds")
+scores <- umap$scores
+stopifnot(all(scores$cell_type %in% scored))
+# Grey context (all times) drawn from a seeded sample of 5,000 cells, the
+# same in every facet; the coloured cells of each time are all drawn.
+bg_cells <- withr::with_seed(20261123L, sample.int(nrow(scores), 5000L))
+u_bg <- do.call(rbind, lapply(times, function(tm) {
+  data.frame(umap1 = scores$umap1[bg_cells], umap2 = scores$umap2[bg_cells], time = pretty_time(tm))
+}))
+u_fg <- data.frame(
+  umap1 = scores$umap1, umap2 = scores$umap2,
+  time = pretty_time(scores$time_point),
+  cell_type = factor(scores$cell_type, levels = scored)
+)
+u_fg <- u_fg[order(-table(u_fg$cell_type)[u_fg$cell_type]), , drop = FALSE]
+u_med <- stats::aggregate(cbind(umap1, umap2) ~ cell_type + time, u_fg, stats::median)
+u_med$number <- type_number[as.character(u_med$cell_type)]
+
+archive_umap <- ggplot(u_fg, aes(umap1, umap2)) +
+  geom_point(data = u_bg, colour = "#d9d5cc", size = 0.3, stroke = 0) +
+  geom_point(aes(colour = cell_type), size = 0.18, alpha = 0.6, stroke = 0) +
+  geom_label(
+    data = u_med, aes(label = number), size = mm_text(small), family = font_family,
+    label.padding = unit(0.6, "pt"), linewidth = 0.15, colour = colour_ink,
+    fill = "white", alpha = 0.85
+  ) +
+  scale_colour_manual(values = type_colours, labels = paste(type_number, scored), drop = FALSE, name = NULL) +
+  facet_wrap(~time, nrow = 1) +
+  coord_equal() +
+  labs(x = "UMAP 1", y = "UMAP 2") +
+  guides(colour = guide_legend(ncol = 3, override.aes = list(size = 1.6, alpha = 1))) +
+  theme_slide() +
+  theme(
+    axis.text = element_blank(),
+    panel.grid.major = element_blank(),
+    panel.border = element_rect(colour = colour_grid, fill = NA, linewidth = 0.3),
+    legend.position = "bottom"
+  )
+save_panel(archive_umap, "umap_pooled", 120, 60, dir = archive_dir)
 
 # --- Arrange the block (cowplot) and write it --------------------------------
 
 block_width <- 194
-block_height <- 195
 labelled <- function(..., labels, rel_widths) {
   cowplot::plot_grid(
     ..., nrow = 1, labels = labels, rel_widths = rel_widths,
@@ -606,14 +1073,53 @@ labelled <- function(..., labels, rel_widths) {
     label_x = 0, label_y = 1, hjust = 0, vjust = 1, align = "h", axis = "tb"
   )
 }
-row_1 <- labelled(panel_c, panel_d, labels = c("c", "d"), rel_widths = c(0.40, 0.60))
-row_2 <- labelled(panel_e, panel_f, labels = c("e", "f"), rel_widths = c(0.50, 0.50))
-row_3 <- labelled(panel_g, panel_h, labels = c("g", "h"), rel_widths = c(0.60, 0.40))
-row_4 <- labelled(panel_i, panel_j, labels = c("i", "j"), rel_widths = c(0.55, 0.45))
-block <- cowplot::plot_grid(row_1, row_2, row_3, row_4, ncol = 1,
-                            rel_heights = c(33, 66, 43, 53))
+# Rows: d-f with their shared class legend on the right; then g-h, i-j, and
+# k | (l, the TikZ schematic drawn by the .tex in an empty slot) | m.
+top_left <- cowplot::plot_grid(
+  labelled(panel_c, panel_d, labels = c("d", "e"), rel_widths = c(0.45, 0.55)),
+  labelled(panel_f, labels = "f", rel_widths = 1),
+  ncol = 1, rel_heights = c(52, 60)
+)
+row_top <- cowplot::plot_grid(top_left, panel_legend, nrow = 1, rel_widths = c(0.77, 0.23))
+row_3 <- labelled(panel_g, panel_h, labels = c("g", "h"), rel_widths = c(0.36, 0.64))
+row_4 <- labelled(panel_i, panel_j, labels = c("i", "j"), rel_widths = c(0.62, 0.38))
+row_5_widths <- c(0.36, 0.28, 0.36)
+row_5 <- labelled(panel_k, NULL, panel_m, labels = c("k", "", "m"), rel_widths = row_5_widths)
+block_heights <- c(112, 30, 66, 60)
+block_height <- sum(block_heights)
+block <- cowplot::plot_grid(row_top, row_3, row_4, row_5, ncol = 1, rel_heights = block_heights)
 save_panel(block, "block", block_width, block_height)
+cat("block height (mm):", block_height, "\n")
 
-print(j_data[, c("time", "cell_type", log2_cols)], digits = 2)
-print(tapply(i_data$rmse, i_data$label, mean), digits = 3)
+# --- Values, colours and the slot of panel l for TikZ -------------------------
+# The block sits at (8 mm, 8 mm) on the page; row 5 is its bottom row.
+
+tikz_names <- c(
+  "Ectopic pluripotency" = "ctEctopic",
+  "Caudal mesoderm" = "ctCaudal",
+  "Pre-somitic mesoderm" = "ctPSM",
+  "Somite differentiation front" = "ctSomite",
+  "Gut" = "ctGut"
+)
+stopifnot(all(names(tikz_names) %in% names(all_colours)))
+l_slot <- c(
+  x = 8 + block_width * row_5_widths[1L], y = 8,
+  w = block_width * row_5_widths[2L], h = block_heights[length(block_heights)]
+)
+writeLines(
+  c(
+    "% Written by article/scripts/fig04_suppinger.R; do not edit by hand.",
+    "% Cell types: data/dictionaries/suppinger_celltype_colours.csv (reproducibility repository).",
+    sprintf("\\definecolor{%s}{HTML}{%s}", tikz_names, sub("^#", "", all_colours[names(tikz_names)])),
+    sprintf("\\definecolor{t%s}{HTML}{%s}", sub("h$", "", times), sub("^#", "", time_colours)),
+    sprintf("\\newcommand{\\blockHeight}{%s}", block_height),
+    sprintf("\\newcommand{\\lslot%s}{%s}", c("X", "Y", "W", "H"), signif(l_slot, 6))
+  ),
+  file.path(out_dir, "values.tex"),
+  useBytes = TRUE
+)
+
+print(l_data[, c("time", "cell_type", log2_cols)], digits = 2)
+print(tapply(j_data$rmse, j_data$label, mean), digits = 3)
+print(g_top3[, c("time", "gene", "r2")])
 sessioninfo::session_info(pkgs = "attached")

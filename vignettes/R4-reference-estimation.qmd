@@ -115,6 +115,29 @@ genes), the log-determinant and condition number, the largest principal
 angle of the leading subspace at the oracle rank, and the participation
 and entropic effective ranks.
 
+::: {.content-hidden}
+```{.tikz}
+%%| filename: fig-reference-estimation-design
+\begin{tikzpicture}
+\node[box, text width=3.9cm] (T) at (0,0) {12 covariance truths\\ 7 Celeux--Govaert families,\\ modules, factor models};
+\node[box, text width=3.2cm] (G) at (4.4,0) {4 gene counts\\ $G\in\{20,50,100,200\}$};
+\node[box, text width=3.2cm] (C) at (8.3,0) {4 panel sizes\\ $C_j\in\{10,20,50,200\}$};
+\node[dimbox, text width=3.6cm] (X) at (12.4,0) {fixed: moderately\\ unbalanced $\boldsymbol p^\star$,\\ $n=1000$, true means,\\ $\kappa=1008$};
+\node[keybox, text width=13.4cm] (S) at (6.1,-2.5) {20 reference panels per (truth, $G$, $C_j$), in each arm\\ single cell: $C_j$ cells $\sim\mathcal N(\tilde{\boldsymbol\mu}_{\cdot j},\boldsymbol\Sigma_{W,j})$;\quad population: $C_j$ purified profiles $\sim\mathcal N(\tilde{\boldsymbol\mu}_{\cdot j},\boldsymbol\Sigma_{B,j})$};
+\node[box, text width=13.4cm] (E) at (6.1,-4.4) {estimate $\widehat{\boldsymbol\Sigma}_j$: oracle, isotropic shrinkage, diagonal shrinkage, oracle family, EDDA (BIC)};
+\node[keybox, text width=13.4cm] (P) at (6.1,-6.2) {plug in to DeCovarT under the arm's law and to GLS frozen at the barycentre;\\ NNLS as floor; 100 bulks per (truth, $G$, arm), shared across panels};
+\node[box, text width=13.4cm] (M) at (6.1,-7.9) {relative Frobenius error, RMSE ratio to the true covariance, leading-subspace angle};
+\foreach \n in {T,G,C} \draw[edge] (\n.south) -- (S.north -| \n.south);
+\draw[dashededge] (X.south) -- (S.north -| X.south);
+\draw[edge] (S) -- (E);
+\draw[edge] (E) -- (P);
+\draw[edge] (P) -- (M);
+\end{tikzpicture}
+```
+:::
+
+![Reference-estimation design: 12 covariance truths, four gene counts and four panel sizes; 20 reference panels per setting in each arm. Each covariance estimate is plugged into DeCovarT and frozen GLS, with NNLS as floor, and scored on the covariance itself and on the deconvolution error.](figures/tikz/fig-reference-estimation-design.svg){#fig-reference-estimation-design fig-alt="Three design factors, 12 covariance truths, four gene counts and four reference panel sizes, with fixed settings brought by a dashed arrow, feed 20 reference panels per setting: reference cells in the single-cell arm, purified profiles in the population arm. Five covariance estimators follow, oracle, isotropic and diagonal shrinkage, oracle family and EDDA with BIC; each estimate is plugged into DeCovarT and GLS frozen at the barycentre with NNLS as floor, and scored by relative Frobenius error, RMSE ratio to the true covariance and leading-subspace angle."}
+
 # Results {#sec-re-results}
 
 ## How much covariance information the truths carry {#sec-re-share}
