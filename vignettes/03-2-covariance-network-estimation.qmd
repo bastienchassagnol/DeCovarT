@@ -1269,6 +1269,115 @@ scores every held-out level.
 
 [TODO (reply to Elias, 2026-11-20): the bulk likelihood is in-sample for $\lambda$. Add a leave-one-bulk-out selection, or a Takeuchi correction $\operatorname{tr}(\boldsymbol J^{-1}\boldsymbol K)$, and compare arms (full vs diagonal plug-in) with a Vuong-type paired test over bulk samples; nested covariance layers fitted on the bulk need a boundary likelihood-ratio test.]{.highlight}
 
+### Why $\lambda\mathbf{I}$ restores positive definiteness {#sec-cov-ridge-rank}
+
+**A counting argument.** The $C_j$ centred cells of type $j$ sum to
+zero, so they span at most $C_j-1$ directions of the $G$-dimensional
+gene space: $\operatorname{rank}\boldsymbol{V}_j\le C_j-1$. With
+$G>C_j-1$ genes, at least $G-C_j+1$ directions carry no variance,
+$\boldsymbol{V}_j$ has a zero eigenvalue, and it has no inverse.
+@fig-cov-ridge-rank shows the smallest case: two cells in three genes
+span one line, and
+$C_j\boldsymbol{V}_j=\boldsymbol{X}_c^{\top}\boldsymbol{X}_c$ has
+rank 1. <!-- chk: V60g -->
+
+**The shift.** Adding $\varepsilon\mathbf{I}$ adds $\varepsilon$ to
+every eigenvalue and keeps the eigenvectors, so the smallest
+eigenvalue becomes $\varepsilon>0$ and the condition number
+$(\rho_{\max}+\varepsilon)/\varepsilon$ is finite. Linear shrinkage
+towards the identity is this shift up to a scale:
+$(1-\lambda)\boldsymbol{V}_j+\lambda\mathbf{I}=(1-\lambda)\{\boldsymbol{V}_j+\varepsilon\mathbf{I}\}$
+with $\varepsilon=\lambda/(1-\lambda)$. <!-- chk: V60g, V60h -->
+
+**The same as adding noise.** If every cell receives independent
+noise of covariance $\varepsilon\mathbf{I}$, the expected
+cross-product of a cell $\boldsymbol{x}$ becomes
+$\boldsymbol{x}\boldsymbol{x}^{\top}+\varepsilon\mathbf{I}$. The ridge
+is therefore the covariance of cells measured with extra isotropic
+noise of variance $\varepsilon$ in every gene: it gives the empty
+directions a little variance and no correlation. <!-- chk: V60g -->
+
+::: {.content-hidden}
+```{.tikz}
+%%| filename: fig-cov-ridge-rank
+\begin{tikzpicture}[x={(-0.24cm,-0.20cm)}, y={(0.42cm,0cm)}, z={(0cm,0.34cm)}]
+% gene axes
+\draw[-{Stealth[length=2mm]}, ink!70] (0,0,0) -- (5,0,0) node[anchor=north east, font=\footnotesize] {gene 1};
+\draw[-{Stealth[length=2mm]}, ink!70] (0,0,0) -- (0,7.5,0) node[anchor=west, font=\footnotesize] {gene 2};
+\draw[-{Stealth[length=2mm]}, ink!70] (0,0,0) -- (0,0,10.5) node[anchor=south, font=\footnotesize] {gene 3};
+\coordinate (c1) at (3,1,4);
+\coordinate (c2) at (1,5,8);
+\coordinate (m) at (2,3,6);
+% V + eps I: the line inflated into an ellipsoid (drawn as its outline)
+\begin{scope}[shift={(m)}, x={(1cm,0cm)}, y={(0cm,1cm)}]
+  \draw[latdraw, fill=latfill, fill opacity=0.6, line width=0.6pt, rotate=39.2] (0,0) ellipse (1.65 and 0.32);
+\end{scope}
+% the line spanned by the centred cells
+\draw[dashed, latdraw!80!black, line width=0.8pt] (3.5,0,3) -- (0.5,6,9);
+% drop lines to the floor, then the cells and their mean
+\draw[densely dotted, ink!50] (c1) -- (3,1,0);
+\draw[densely dotted, ink!50] (c2) -- (1,5,0);
+\fill[ink] (c1) circle (1.4pt) node[anchor=east, font=\footnotesize, inner sep=2pt] {cell 1 $(3,1,4)$};
+\fill[ink] (c2) circle (1.4pt) node[anchor=north west, font=\footnotesize, inner sep=2pt] {cell 2 $(1,5,8)$};
+\draw[ink, fill=white] (m) circle (1.4pt) node[anchor=north west, font=\footnotesize, inner sep=2pt] {$\bar{\boldsymbol x}$};
+\node[font=\footnotesize, text=latdraw!80!black, anchor=west, align=left] at (0.5,6.3,9.6) {span of the centred\\cells: rank 1};
+\node[font=\footnotesize, text=latdraw, anchor=east, align=right] at (-0.35cm,2.0cm) {$\boldsymbol V+\varepsilon\mathbf I$: an ellipsoid,\\rank 3, radius $\sqrt\varepsilon$\\across the line};
+% the matrix product written out
+\node[anchor=west] (prod) at (5.9cm,2.6cm) {$
+\underbrace{\begin{pmatrix}1&-1\\-2&2\\-2&2\end{pmatrix}}_{\boldsymbol X_c^{\top}:\ 3\text{ genes}\times2\text{ cells}}
+\underbrace{\begin{pmatrix}1&-2&-2\\-1&2&2\end{pmatrix}}_{\boldsymbol X_c:\ 2\times3}
+=\underbrace{\begin{pmatrix}2&-4&-4\\-4&8&8\\-4&8&8\end{pmatrix}}_{C_j\boldsymbol V_j=\boldsymbol S:\ \text{rank }1}$};
+\node[anchor=north west, font=\footnotesize, align=left] at ($(prod.south west)+(0,-0.05cm)$)
+  {rows of $\boldsymbol X_c^{\top}$ sum to 0: the two centred cells are opposite;\\
+   eigenvalues of $\boldsymbol S$: $18,\,0,\,0$};
+\node[anchor=west] (ridge) at (5.9cm,-0.6cm) {$
+\boldsymbol S+\varepsilon\mathbf I=\begin{pmatrix}2+\varepsilon&-4&-4\\-4&8+\varepsilon&8\\-4&8&8+\varepsilon\end{pmatrix}$};
+\node[anchor=north west, font=\footnotesize, align=left] at ($(ridge.south west)+(0,-0.05cm)$)
+  {eigenvalues $18+\varepsilon,\ \varepsilon,\ \varepsilon$: rank 3 for every $\varepsilon>0$};
+\end{tikzpicture}
+```
+:::
+
+![Two cells in a three-gene space. Left: once centred on their mean $\bar{\boldsymbol x}$, the cells span one line (dashed), so their covariance has rank 1; adding $\varepsilon\mathbf I$ inflates the line into an ellipsoid of radius $\sqrt\varepsilon$ across it, drawn by its outline, which has rank 3. Right: the same matrices written out, the centred cells as the columns of $\boldsymbol X_c^{\top}$ and the scatter matrix $\boldsymbol S=\boldsymbol X_c^{\top}\boldsymbol X_c$ before and after the shift.](figures/tikz/fig-cov-ridge-rank.svg){#fig-cov-ridge-rank fig-alt="Left: three gene axes and two cells, at (3, 1, 4) and (1, 5, 8), with their mean between them. A dashed line through the two cells is labelled span of the centred cells, rank 1; a thin filled ellipse around it is labelled V plus epsilon I, an ellipsoid of rank 3. Right: the 3 by 2 matrix of centred cells, with rows (1, -1), (-2, 2), (-2, 2), times its 2 by 3 transpose gives the rank-1 matrix S with rows (2, -4, -4), (-4, 8, 8), (-4, 8, 8) and eigenvalues 18, 0, 0. Below, S plus epsilon I adds epsilon on the diagonal and has eigenvalues 18 plus epsilon, epsilon and epsilon."}
+
+**Two readings of the regularisation.** In the gastruloid data, the
+correlation between the mean profiles of two types across genes is
+strongly positive on raw counts and strongly negative on negative
+binomial Pearson residuals (Figure 4e of the article and its
+supplementary figure). Two hypotheses could link that observation to
+$\lambda$. The figure shows a *between-type* correlation of mean
+profiles; $\lambda$ acts on the *within-type* gene-by-gene correlation
+$\boldsymbol{R}_j$. The symbolic checks separate the two.
+
+- *Hypothesis 1, size offsets.* A size factor per type does not change
+  the Pearson correlation or Kendall's $\tau$ of mean profiles
+  <!-- chk: V60a -->, so type-level offsets cannot create the positive
+  raw correlation; a gene abundance shared by every type does
+  <!-- chk: V60b -->. The negative residual correlations are partly forced:
+  centring every gene across types gives $-1/(J-1)$ with equal weights
+  <!-- chk: V60c -->. Within a type, the size factor $s_c$ of
+  @sec-cov-unknowns correlates genes that are independent in
+  $\boldsymbol{\lambda}_{\cdot c}$, through the rank-one technical
+  size term of @eq-raw-decomposition <!-- chk: V60e -->. Shrinkage multiplies that
+  size-induced term and the biological correlations by the same
+  $1-\lambda$, so it lowers the size bias in absolute value only, never
+  relative to biology <!-- chk: V60d -->. Size normalisation or a size
+  axis in the factor model removes it; $\lambda$ does not.
+- *Hypothesis 2, conditioning.* For an equicorrelation matrix
+  $(1-c)\mathbf{I}+c\boldsymbol{1}\boldsymbol{1}^{\top}$ the condition
+  number after shrinkage,
+  $\{(1-\lambda)(1+(G-1)c)+\lambda\}/\{(1-\lambda)(1-c)+\lambda\}$,
+  decreases in $\lambda$ <!-- chk: V60f -->, and it is finite for every
+  $\lambda>0$ even when $C_j\le G$ <!-- chk: V60g -->. Intermediate
+  levels improve the conditioning without rotating the eigenvectors
+  <!-- chk: V60h -->, whatever the size term.
+
+Hypothesis 2 is therefore the mechanism of $\lambda$; hypothesis 1
+fails relative to biology for linear shrinkage. The checks are algebraic:
+they do not measure how large either effect is in the data.
+
+[TODO (simulation, not run): reuse the reference-estimation design of the reproducibility book (size axis plus two biological factors). Compare raw shrinkage, size-normalised shrinkage and a factor model with a size axis on (i) the off-diagonal energy attributable to size, before and after $\lambda$; (ii) the condition number and Stein's loss; (iii) the RMSE of the deconvolved proportions. Hypothesis 1 predicts that size normalisation beats raw shrinkage at every $\lambda$; hypothesis 2 predicts that the two agree once the condition number is matched.]{.highlight}
+
 ## Other criteria and diagnostics {#sec-cov-other-criteria}
 
 The cross-validated score selects. The diagnostics below describe a

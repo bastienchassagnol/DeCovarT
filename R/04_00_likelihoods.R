@@ -48,8 +48,10 @@
 #' * `bootstrap`: percentile interval of a parametric bootstrap refitted by
 #'   `ci$optimiser` (single-cell model at known scales: `ci$n_cells_sdlog`
 #'   draws an uncertain cell count, see [bootstrap_single_cell()]);
-#' * `oracle`: `p_hat` plus or minus the Wald half-width evaluated at the
-#'   true composition.
+#' * `oracle`: `p_hat` plus or minus the Wald half-width from the expected
+#'   Fisher information at the true composition (single-cell model:
+#'   [expected_fisher_single_cell()] with \eqn{n=c^2/\phi}, efficient
+#'   information when the scales are estimated).
 #'
 #' For the single-cell model, `_reml` appended to `wald`, `ilr` or
 #' `profile` applies the REML calibration (\eqn{\nu=G-J}), and Wald, ILR
@@ -326,17 +328,27 @@ single_cell_likelihood <- function(mean_scale = NULL, variance_scale = NULL) {
             rbind(pieces$interval, pieces$nuisance$interval)
           },
           oracle = {
-            truth <- vcov_single_cell(
+            # Expected information at the truth; the observed information
+            # there is not positive definite when the score is not zero.
+            scales <- if (known) {
+              list(mean_scale = mean_scale, variance_scale = variance_scale)
+            } else {
+              .single_cell_scales_at_p(y, mu, Sigma, p_true)
+            }
+            info <- expected_fisher_single_cell(
               p_true,
-              y,
               mu,
               Sigma,
-              mean_scale = mean_scale,
-              variance_scale = variance_scale,
-              scales_known = known,
-              warn = FALSE
+              n_cells = scales$mean_scale^2 / scales$variance_scale,
+              nuisance = if (known) "fixed" else "free"
             )
-            .wald_bounds(p_hat, sqrt(pmax(diag(truth$vcov), 0)), ci$level)
+            v <- helmert_basis(length(p_true))
+            vcov <- v %*% solve(crossprod(v, info %*% v), t(v))
+            .wald_bounds(
+              p_hat,
+              stats::setNames(sqrt(pmax(diag(vcov), 0)), names(p_hat)),
+              ci$level
+            )
           },
           profile = confint_profile_single_cell(
             y,

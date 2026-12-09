@@ -63,6 +63,9 @@
   split, and the efficient information when the scales are estimated.
 * `expected_fisher_single_cell()` is the single-cell counterpart of
   `expected_fisher_population()`.
+* `fisher_split(basis = )` projects on a given orthonormal contrast basis,
+  for instance the balances of a sequential binary partition, instead of
+  the Helmert basis.
 
 ## Covariance structures and estimation
 
@@ -75,6 +78,10 @@
   information. `fcov_modes(spectrum = "flat")` draws two anticommuting
   modes with eigenvalues +/- 1/sqrt(G): on an isotropic base the
   perturbed covariances form an EEV family with t_max = sqrt(3G/2).
+* `hierarchical_eev_design()` builds a four-type design in two pairs whose
+  within-pair contrasts carry chosen covariance shares of the single-cell
+  information, through two commuting gene involutions on a heteroscedastic
+  base; `family = "EEE"` gives the matched common-covariance control.
 * `estimate_covariance_family()` fits the covariances under a known
   family (Celeux-Govaert families by the mclust M-step, gene modules,
   factor models at a given rank).
@@ -87,6 +94,12 @@
 
 * `deconvolute_ratios_gls()` and `deconvolute_ratios_wls()`: least squares on
   the simplex with a covariance frozen at a given composition.
+* `deconvolute_ratios_ols()`: unconstrained least squares, negative
+  coefficients set to zero, then divided by their sum.
+* `deconvolute_ratios_cibersort()` standardises the signature (global mean
+  and standard deviation) and the bulk before the nu-SVR, as CIBERSORT
+  does. Before, a baseline shared by every type went to the SVR intercept;
+  estimates of earlier runs differ.
 * Wrappers of published methods, moved from the analysis scripts into the
   package: `deconvolute_decals()`, `deconvolute_dwls()`,
   `deconvolute_demixsc()`, `deconvolute_scdc()`, `deconvolute_music()`,
@@ -198,6 +211,12 @@
   design value, `nuisance_nominal`), and `working_sigma` (the covariances
   that method assumes, for instance their diagonals). The simulator reads
   `n_cells_cv` to draw one log-normal cell count per bulk.
+* The `oracle` interval of the single-cell likelihood (simulation
+  benchmark) now uses the expected Fisher information at the true
+  composition (`expected_fisher_single_cell()`), as the population one
+  does. The observed information at the truth, used before, is not
+  positive definite when the score is not zero there, and the interval was
+  then missing.
 
 ## Simulation study
 
@@ -212,6 +231,10 @@
 * Vignette TikZ diagrams are compiled locally to SVG
   (`scripts/dev/compile_vignette_tikz.R`); the TikZ source stays in the
   vignette, hidden.
+* The three-dimensional `rgl` book (`loglik_rgl.pdf`) is drawn only for the
+  bivariate two-gene scenario (figure 2: two cell types, and never more than
+  three). Figures with more cell types keep the 2-D log-likelihood surfaces.
+  `rgl` and `png` stay in Suggests.
 
 # DeCovarT 2.6.0
 

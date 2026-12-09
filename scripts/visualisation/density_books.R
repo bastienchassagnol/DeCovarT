@@ -706,7 +706,9 @@ plot_loglik_profiles <- function(data, surface) {
 }
 
 # Three-dimensional relative likelihood (rgl) of the observed lattices: one
-# snapshot per panel, a 2 x 2 page and the marker legend.
+# snapshot per panel, a 2 x 2 page and the marker legend. Called only for the
+# bivariate two-gene figure (fig02): J is 2, at most 3, and the lattice is
+# two-dimensional. Larger designs keep the 2-D surface books.
 plot_loglik_rgl <- function(data) {
   legend <- .marker_legend(c("true p*", "maximum on the grid"))
   snapshot <- function(grid, marks, title) {
@@ -822,9 +824,9 @@ plot_loglik_rgl <- function(data) {
   )
   keep <- layout$proportions == "balanced"
   if (identical(figure, "fig07")) {
-    # Per-cell covariances: one single-cell scenario per family and target.
-    sc <- layout$arm == "single_cell"
-    keep <- keep & sc & layout$n_cells == min(layout$n_cells[sc])
+    # One scenario per family and rho12: barycentre C1, n = 1000, G = 80.
+    keep <- layout$composition == "C1" & layout$n_cells == 1000 &
+      layout$n_genes == 80
   }
   if (identical(figure, "fig06")) {
     keep <- keep &

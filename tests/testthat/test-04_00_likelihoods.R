@@ -101,3 +101,26 @@ test_that("the coverage table counts boundary estimates", {
   expect_identical(unique(out$n_boundary), 2L)
   expect_identical(unique(out$n_intervals), 1L)
 })
+
+test_that("the single-cell oracle uses the expected information at the truth", {
+  inputs <- sc_inputs()
+  mu <- inputs$mu
+  Sigma <- inputs$Sigma
+  p_true <- c(ct1 = 0.4, ct2 = 0.3, ct3 = 0.2, ct4 = 0.1)
+  y <- withr::with_seed(2L, {
+    V <- 100 * apply(sweep(Sigma, 3, p_true, "*"), 1:2, sum)
+    drop(100 * mu %*% p_true + crossprod(chol(V), stats::rnorm(nrow(mu))))
+  })
+  lik <- single_cell_likelihood(100, 100)
+  p_hat <- c(ct1 = 0.35, ct2 = 0.32, ct3 = 0.21, ct4 = 0.12)
+  out <- .likelihood_intervals(lik, y, p_hat, p_true, mu, Sigma,
+    list(methods = "oracle"))$oracle
+  info <- expected_fisher_single_cell(p_true, mu, Sigma, n_cells = 100)
+  v <- helmert_basis(4L)
+  se <- sqrt(diag(v %*% solve(crossprod(v, info %*% v), t(v))))
+  expect_equal(unname(out[1:4, 2] - out[1:4, 1]), 2 * stats::qnorm(0.975) * se)
+  # No dependence on the bulk: the oracle is a design quantity.
+  out_2 <- .likelihood_intervals(lik, 2 * y, p_hat, p_true, mu, Sigma,
+    list(methods = "oracle"))$oracle
+  expect_equal(out_2, out)
+})

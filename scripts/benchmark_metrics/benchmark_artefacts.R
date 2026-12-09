@@ -231,6 +231,10 @@ save_benchmark <- function(benchmark, config, meta, file) {
         "intervals",
         "boundary_lrt",
         "paired",
+        "contrast_intervals",
+        "competitor_status",
+        "negatives",
+        "smoke_checks",
         "data"
       ),
       names(benchmark)

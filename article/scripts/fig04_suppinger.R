@@ -1,39 +1,57 @@
 #!/usr/bin/env Rscript
 # Figure 4 of article/main_layout.tex: DeCovarT on the Suppinger gastruloids.
-# This script draws the ggplot2 panels d-k and m and arranges them with
+# This script draws the ggplot2 panels and arranges them with
 # cowplot::plot_grid() into one block; article/scripts/fig04_suppinger.tex
-# draws the Waddington landscape (a), the gastruloid timelines (b), the
-# design (c) and the lineage-route schematic (l) in TikZ, and includes the
-# block, on one portrait page 210 mm wide (taller than A4).
+# draws the gastruloid protocol (a), the design (b), the lineage-route
+# schematic (g) and the Suppinger-to-atlas mapping (i) in TikZ, and includes
+# the block, on one portrait page 210 mm wide (taller than A4).
 #
-#   d  ps2024 atlas, every stage (alluvial)       compositions_all_times.csv
-#   e  Suppinger vs atlas windows (alluvial)      atlas_compositions.csv, scored_slots.rds
-#   f  gastruloid-matched vs full atlas (ILR)     pijuan_estimates.csv (ps2024)
-#   g  genes kept per time (dumbbell)             gene_filter_summary.csv, selected_<time>.csv
-#   h  gate and rank (permuted Welch G)           fs_tier2_gate_rank.rds
-#   i  UpSet of the confirmed genes (A)           fs_deg_superiority_upset.rds
-#   j  correlation of NB Pearson residuals        scored_slots.rds, selected_<time>.csv
-#   k  benchmark by error model                   benchmark_metrics.csv (full run)
-#   m  early against standard Wnt, three tests    output/early_wnt_inference/*.csv
+#   c  Suppinger, every single-cell slot (alluvial) compositions_all_times.csv
+#      outlined: the slots matched by a bulk time
+#   d  genes kept per time (dumbbell)             gene_filter_summary.csv, selected_<time>.csv
+#   e  correlation of NB Pearson residuals        scored_slots.rds, selected_<time>.csv
+#   f  early against standard Wnt, three tests    output/early_wnt_inference/*.csv
+#   h  ps2024 atlas, every stage (alluvial)       compositions_all_times.csv
+#   j  avoidable RMSE, time x reference           (placeholder until the atlas runs)
+#   k  ILR effect, early - standard, 3 references (placeholder until the atlas runs)
+#
+# Supplementary figure (same folder): profile_correlation_three_ways.{svg,pdf},
+# the correlation between cell-type profiles on mean raw counts (Pearson,
+# Kendall tau) and on mean NB Pearson residuals (panel e), per time.
 #
 # Dropped from the figure, written to article/figs/fig04_suppinger/archive/
 # (git-ignored): enrichment themes, pooled UMAP, matched-slot mosaic, Kendall
-# tau of the mean profiles and the pre-set CLR contrast.
+# tau of the mean profiles, the pre-set CLR contrast, Suppinger against the
+# atlas windows (ps2019 and ps2024), the two-strategy ILR effect, the gate and
+# rank plot, the UpSet of the confirmed genes and the RMSE by error model.
+# The TikZ panels dropped from the page (Waddington landscape, design with
+# the cell-line layer) are in article/scripts/archive/.
+#
+# Chart review (roast-my-chart, 2026-12-09), deliberate exceptions:
+#   c, h  stacked alluvials (#57) because the question is the composition and
+#         its flows; about 20 classes (#23) in lineage hue families with a
+#         grouped legend (#41), since thin strata leave no room for direct
+#         labels. The slots of c are evenly spaced although the gaps are not
+#         (#09); the axis title says so.
+#   e     columns in the reverse order of the rows (the 1s on the
+#         anti-diagonal), as in the earlier panel; same in the supplement.
 #
 # Every panel is drawn from the outputs of the reproducibility repository
 # (sibling folder, or DECOVART_REPRO); nothing is typed by hand. The
 # Pijuan-Sala panels reuse its plotting helpers (R/02_07_vis_pijuan_reference.R).
 #
-# Build, from the DeCovarT repository root:
-#   Rscript --no-save --no-restore article/scripts/fig04_suppinger.R
+# Build, from the DeCovarT repository root, with the reproducibility renv
+# library (marquee, legendry, ggalluvial):
+#   R_LIBS=$(cd ../DeCovarT_reproducibility && Rscript -e 'cat(.libPaths()[1])' | tail -n 1) \
+#     Rscript --no-save --no-restore article/scripts/fig04_suppinger.R
 #   cd article/scripts && latexmk -lualatex -outdir=../figs fig04_suppinger.tex
 #   latexmk -c -outdir=../figs fig04_suppinger.tex
 #   cd ../figs && pdftocairo -svg fig04_suppinger.pdf fig04_suppinger.svg
 #
 # Outputs: article/figs/fig04_suppinger/panel_block.{svg,pdf} (svglite, then
 # Inkscape for the PDF that LuaLaTeX includes), values.tex (cell-type and
-# time colours, and the slot of panel l, for TikZ) and
-# residual_correlation_<time>.csv (cache of panel j). The block is written
+# time colours, and the slots of panels g and i, for TikZ) and
+# residual_correlation_<time>.csv (cache of panel e). The block is written
 # at the size of its slot in the .tex, in mm, so the 7 pt type stays 7 pt on
 # the page. Needs ggalluvial, legendry, ggarrow, marquee, ComplexUpset,
 # ggdist, ggdendro and glmGamPoi.
@@ -204,18 +222,46 @@ restyle <- function(p, text_pt = 5) {
 }
 
 # Stratum labels are switched off (label_share > 1): at this width they are
-# clipped by the strata; the shared legend names the classes.
-# c: the extended atlas (ps2024) at every stage.
-c_data <- order_time(shares(comp_all[comp_all$dataset == "ps2024", ], "ps2024 embryos, every stage"))
-panel_c <- restyle(pj$plot_composition_alluvial(c_data, pal, min_share = 0, label_share = 2)) +
-  scale_x_discrete(labels = function(x) sub("^E", "", x)) +
-  labs(x = "embryonic day (E)", y = "single-cell annotated composition\n(share of cells per stage)")
+# clipped by the strata; the legends name the classes.
+# h: the extended atlas (ps2024) at every stage.
+h_data <- order_time(shares(comp_all[comp_all$dataset == "ps2024", ], "ps2024 embryos, every stage"))
+# Every second stage is labelled: 13 labels do not fit the width.
+panel_h <- restyle(pj$plot_composition_alluvial(h_data, pal, min_share = 0, label_share = 2)) +
+  scale_x_discrete(labels = function(x) ifelse(seq_along(x) %% 2L == 1L, sub("^E", "", x), "")) +
+  labs(x = "embryonic day (E)", y = "single-cell annotated composition\n(share of cells per stage)") +
+  theme(strip.text = element_text(margin = margin(t = 1, b = 4)))
 
-# d: Suppinger 48/72/96 h against the matched atlas windows.
+# c: Suppinger, every single-cell slot of GSE229513. The two 48 h slots
+# (one per series) are pooled, as in the deconvolution reference. Outlined:
+# the three slots matched by a bulk time, in the colours of panel b.
+sc_comp <- comp_all[comp_all$dataset == "Suppinger", , drop = FALSE]
+c_data <- order_time(shares(sc_comp, "Suppinger gastruloids, every single-cell slot"))
+stopifnot(!anyDuplicated(c_data[, c("time", "class")]))
+panel_c <- restyle(pj$plot_composition_alluvial(c_data, pal, min_share = 0, label_share = 2)) +
+  scale_x_discrete(labels = function(x) sub(" h$", "", x)) +
+  labs(x = "gastruloid time (h), slots evenly spaced", y = "single-cell annotated composition\n(share of cells per slot)")
+c_slots <- data.frame(time = pretty_time(times), colour = unname(time_colours))
+c_slots$x <- match(c_slots$time, levels(c_data$time))
+stopifnot(!anyNA(c_slots$x))
+# Half the stratum width of plot_composition_alluvial() (0.42) plus a margin.
+panel_c <- panel_c +
+  geom_rect(
+    data = c_slots, aes(xmin = x - 0.27, xmax = x + 0.27, ymin = -0.015, ymax = 1.015, colour = colour),
+    inherit.aes = FALSE, fill = NA, linewidth = 0.8
+  ) +
+  geom_text(
+    data = c_slots, aes(x = x, y = 1.015, label = "bulk", colour = colour), inherit.aes = FALSE,
+    vjust = -0.4, size = mm_text(5), family = font_family, fontface = "bold"
+  ) +
+  scale_colour_identity() +
+  coord_cartesian(clip = "off") +
+  theme(plot.margin = margin(2, 2, 1, 2), strip.text = element_text(margin = margin(t = 1, b = 8)))
+
+# Archive: Suppinger 48/72/96 h against the matched atlas windows (ps2019, ps2024).
 atlas_comp <- read_pijuan("atlas_compositions.csv")
 atlas_comp$class <- ifelse(is.na(atlas_comp$suppinger_type), atlas_comp$spillover_class, atlas_comp$suppinger_type)
 scored_slots <- readRDS(file.path(pj$reference_dirs("suppinger", repro)$tier_01, "scored_slots.rds"))
-sup_cv <- scored_slots$cell_values # scored_slots is kept for panel j
+sup_cv <- scored_slots$cell_values # scored_slots is kept for panel e
 d_comp <- rbind(
   data.frame(reference = "Suppinger", time = sup_cv$time_point, class = sup_cv$cell_type, cells = 1L),
   data.frame(reference = atlas_comp$atlas, time = atlas_comp$time, class = atlas_comp$class, cells = atlas_comp$cells)
@@ -224,8 +270,6 @@ d_comp <- stats::aggregate(cells ~ reference + time + class, data = d_comp, FUN 
 d_comp$share <- d_comp$cells / stats::ave(d_comp$cells, d_comp$reference, d_comp$time, FUN = sum)
 stopifnot(all(d_comp$class %in% names(pal$colours)), all(d_comp$time %in% times))
 win_lab2 <- stats::setNames(sub("\u2013", "\u2013\n", win_lab), names(win_lab))
-# Atlas columns are labelled by the stage window they pool, not by the
-# gastruloid time they are matched to.
 d_comp$time <- factor(
   ifelse(d_comp$reference == "Suppinger", pretty_time(d_comp$time), win_lab2[d_comp$time]),
   levels = c(pretty_time(times), win_lab2)
@@ -234,11 +278,12 @@ d_comp$facet <- factor(
   ifelse(d_comp$reference == "Suppinger", "Suppinger", d_comp$reference),
   levels = c("Suppinger", "ps2019", "ps2024")
 )
-panel_d <- restyle(pj$plot_composition_alluvial(d_comp, pal, label_share = 2, scales = "free_x")) +
+archive_windows <- restyle(pj$plot_composition_alluvial(d_comp, pal, label_share = 2, scales = "free_x")) +
   labs(x = "gastruloid time | atlas stage window", y = "single-cell annotated composition\n(share of cells per time slot)") +
   theme(axis.text.x = element_text(size = 5, lineheight = 0.85))
+save_panel(archive_windows, "suppinger_atlas_windows", 110, 55, dir = archive_dir)
 
-# e: matched slots, column width = cells (scripts/02_07_vis_composition_all_times.R, lines 130-175).
+# Archive: matched slots, column width = cells (scripts/02_07_vis_composition_all_times.R, lines 130-175).
 slot_of <- function(d) {
   ifelse(
     d$dataset == "Suppinger",
@@ -266,31 +311,32 @@ archive_mosaic$data$label[(archive_mosaic$data$xmax - archive_mosaic$data$xmin) 
 archive_mosaic$data$label <- sub("\n", " ", archive_mosaic$data$label)
 save_panel(archive_mosaic, "mosaic_matched_slots", 150, 70, dir = archive_dir)
 
-# One class legend for d-f, grouped by lineage (legendry), from the union
-# of the classes they draw. Primordial germ cells (Germline) and Other are
-# drawn (thin strata) but left out of the legend.
-legend_classes <- factor(
-  names(pal$colours)[names(pal$colours) %in% c(c_data$class, d_comp$class, "Other")],
-  levels = names(pal$colours)
-)
-legend_classes <- legend_classes[!legend_classes %in% c("Primordial germ cells", "Other")]
-legend_classes <- levels(forcats::fct_drop(legend_classes))
-legend_plot <- ggplot(data.frame(class = factor(legend_classes, legend_classes)), aes(1, class, fill = class)) +
-  geom_tile() +
-  pj$celltype_scale(pal$colours, pal$lineages, legend_classes, aesthetics = "fill", numbered = FALSE) +
-  pj$class_legend(pal, "fill", ncol = 1L) +
-  labs(fill = NULL) +
-  theme_slide() +
-  theme(
-    legend.position = "right",
-    legend.text = element_text(size = 5),
-    legend.title = element_text(size = 5.5, face = "bold"),
-    legend.key.size = unit(1.9, "mm"),
-    legend.key.spacing.y = unit(0, "mm")
-  )
-panel_legend <- cowplot::get_plot_component(legend_plot, "guide-box-right")
+# One class legend per alluvial panel (c, h), grouped by lineage (legendry).
+# Primordial germ cells (Germline), artefacts and Other are drawn (thin
+# strata) but left out of the legend.
+class_legend <- function(classes, ncol = 1L) {
+  classes <- names(pal$colours)[names(pal$colours) %in% classes] # every plotted class, artefacts included
+  p <- ggplot(data.frame(class = factor(classes, classes)), aes(1, class, fill = class)) +
+    geom_tile() +
+    pj$celltype_scale(pal$colours, pal$lineages, classes, aesthetics = "fill", numbered = FALSE) +
+    pj$class_legend(pal, "fill", ncol = ncol) +
+    labs(fill = NULL) +
+    theme_slide() +
+    theme(
+      legend.position = "right",
+      legend.text = element_text(size = 5),
+      legend.title = element_text(size = 5.5, face = "bold"),
+      legend.key.size = unit(1.9, "mm"),
+      legend.key.spacing.y = unit(0, "mm")
+    )
+  cowplot::get_plot_component(p, "guide-box-right")
+}
+# Legends sit at the top left of their column.
+top_left <- function(g) cowplot::ggdraw() + cowplot::draw_grob(g, halign = 0, valign = 1)
+legend_c <- top_left(class_legend(c_data$class))
+legend_h <- top_left(class_legend(h_data$class))
 
-# --- f: gastruloid-matched against full atlas (ps2024), early - standard ----
+# --- Archive: gastruloid-matched against full atlas (ps2024), early - standard
 # DeCovarT shrinkage deconvolved with the ps2024 atlas as reference, twice:
 # with the atlas classes that have a gastruloid counterpart only
 # ("knowledge" in the book) and with every atlas class ("spillover").
@@ -340,7 +386,7 @@ lineage_short <- c(
   "Ectoderm" = "ecto-\nderm", "Extra-embryonic" = "extra-\nembryonic"
 )
 
-panel_f <- ggplot(f_data, aes(x = estimate, xmin = lower, xmax = upper, y = y,
+archive_ilr <- ggplot(f_data, aes(x = estimate, xmin = lower, xmax = upper, y = y,
                               colour = strategy, shape = strategy)) +
   geom_vline(xintercept = 0, linetype = "dashed", colour = colour_ink, linewidth = 0.3) +
   ggdist::geom_pointinterval(point_size = 1.1, linewidth = 0.45) +
@@ -360,8 +406,9 @@ panel_f <- ggplot(f_data, aes(x = estimate, xmin = lower, xmax = upper, y = y,
     legend.position = "top",
     legend.margin = margin(0, 0, -3, 0)
   )
+save_panel(archive_ilr, "ilr_two_strategies", 150, 70, dir = archive_dir)
 
-# --- g: genes kept per time (dumbbell) ---------------------------------------
+# --- d: genes kept per time (dumbbell) ---------------------------------------
 
 filters <- read_repro("output", "feature_selection", "tier_01", "gene_filter_summary.csv")
 n_deposited <- unique(filters$genes[filters$rule == "deposited genes"])
@@ -382,27 +429,27 @@ db_stage <- data.frame(
   label = c("present in every type", "Welch G, BH 0.05"), colour = stage_colours
 )
 
-panel_g <- ggplot(db_data, aes(y = time)) +
+panel_d <- ggplot(db_data, aes(y = time)) +
   geom_segment(aes(x = welch, xend = presence, yend = time), colour = "#d9d3c7", linewidth = 1.4) +
   geom_point(aes(x = presence), colour = stage_colours[["presence"]], size = 2) +
   geom_point(aes(x = welch), colour = stage_colours[["welch"]], size = 2) +
-  geom_text(aes(x = presence, label = scales::comma(presence)), nudge_y = 0.3,
+  geom_text(aes(x = presence, label = scales::comma(presence)), nudge_y = 0.42,
             size = mm_text(small), family = font_family, colour = colour_ink) +
-  geom_text(aes(x = welch, label = scales::comma(welch)), nudge_y = 0.3,
+  geom_text(aes(x = welch, label = scales::comma(welch)), nudge_y = 0.42,
             size = mm_text(small), family = font_family, colour = colour_ink) +
   geom_text(
     data = db_stage, aes(x = x, y = time, label = label, colour = colour), nudge_y = -0.45,
     hjust = c(1, 0), size = mm_text(small), family = font_family, fontface = "bold"
   ) +
   scale_colour_identity() +
-  scale_x_continuous(limits = c(0, max(n_presence) * 1.12), labels = scales::label_comma(),
-                     expand = expansion(mult = c(0, 0.02))) +
+  scale_x_continuous(limits = c(0, max(n_presence) * 1.12), breaks = seq(0, 9000, 3000), # no tick at the clipped right edge
+                     labels = scales::label_comma(), expand = expansion(mult = c(0, 0.02))) +
   scale_y_discrete(expand = expansion(add = c(0.8, 0.7))) +
   labs(x = "genes", y = NULL) +
   theme_slide() +
-  theme(panel.grid.major.y = element_blank())
+  theme(panel.grid.major.y = element_blank(), plot.margin = margin(2, 2, 9, 2)) # clear of the arrows above f
 
-# --- h: gate and rank -----------------------------------------------------------
+# --- Archive: gate and rank -----------------------------------------------------------
 
 n_perm <- 2000L # B of the permuted Welch G (docs/02-feature-selection.qmd)
 # Two classes: genes at the floor 1/(B+1) pass BH too. The fail grey is
@@ -447,7 +494,7 @@ g_top3 <- do.call(rbind, lapply(split(g_data[g_data$at_floor, ], g_data$time[g_d
 }))
 g_top3$x_lab <- floor_x - 0.55
 
-panel_h <- ggplot(g_data, aes(x, r2, colour = status)) +
+archive_gate <- ggplot(g_data, aes(x, r2, colour = status)) +
   geom_point(size = 0.15, alpha = 0.4, stroke = 0) +
   geom_vline(data = g_cuts, aes(xintercept = cut), linetype = "dashed", colour = colour_ink, linewidth = 0.3) +
   geom_text(
@@ -476,8 +523,9 @@ panel_h <- ggplot(g_data, aes(x, r2, colour = status)) +
     y = expression("deviance share" ~ italic(R)[D]^2)
   ) +
   theme_slide()
+save_panel(archive_gate, "gate_rank", 125, 32, dir = archive_dir)
 
-# --- i: UpSet of the confirmed genes (hypothesis A), coloured by time ------
+# --- Archive: UpSet of the confirmed genes (hypothesis A), coloured by time ------
 
 upset <- rds_repro("output", "feature_selection", "deg", "figures", "fs_deg_superiority_upset.rds")
 sets <- setdiff(names(upset), "gene")
@@ -512,7 +560,7 @@ queries <- c(
   Map(function(x, col) ComplexUpset::upset_query(intersect = x, color = col, fill = col), inter, inter_colour),
   lapply(sets, function(x) ComplexUpset::upset_query(set = x, fill = time_colours[[set_time[[x]]]]))
 )
-panel_i <- ComplexUpset::upset(
+archive_upset <- ComplexUpset::upset(
   upset,
   intersect = rev(sets),
   intersections = inter,
@@ -551,7 +599,8 @@ panel_i <- ComplexUpset::upset(
 # ComplexUpset returns a patchwork: its outer layout and spacer carry a white
 # background of their own, removed here so the panel stays transparent.
 transparent <- theme(plot.background = element_rect(fill = NA, colour = NA))
-panel_i <- (panel_i & transparent) + patchwork::plot_annotation(theme = transparent)
+archive_upset <- (archive_upset & transparent) + patchwork::plot_annotation(theme = transparent)
+save_panel(archive_upset, "upset_confirmed", 120, 66, dir = archive_dir)
 
 # --- Archive: Kendall tau between the mean profiles, Welch panel ------------
 # tau between the mean raw-count profiles of two types (not Pearson
@@ -606,7 +655,7 @@ archive_kendall <- patchwork::wrap_plots(lapply(times, kendall_one), ncol = 1, h
   theme(legend.position = "bottom")
 save_panel(archive_kendall, "kendall_profiles", 75, 110, dir = archive_dir)
 
-# --- j: correlation of the NB Pearson residuals between cell types -----------
+# --- e: correlation of the NB Pearson residuals between cell types -----------
 # Per time: null NB model M0 (log m_gc = beta_0g + log s_c, no cell type;
 # pearson_residuals_m0() of the reproducibility repository, glmGamPoi) on
 # the Welch-panel genes; per cell type, the mean Pearson residual of each
@@ -638,8 +687,9 @@ rm(scored_slots)
 stopifnot(all(vapply(res_cor, function(r) all(abs(diag(r) - 1) < 1e-12), TRUE)))
 cor_limits <- c(-1, 1)
 
-residual_pair <- function(tm) {
-  r <- res_cor[[tm]]
+# One dendrogram + heatmap pair: average linkage on 1 - r, merge heights
+# printed at the nodes, tiles in the branch order.
+correlation_pair <- function(r, title, title_colour, legend_name = "Pearson r") {
   n <- nrow(r)
   hc <- stats::hclust(stats::as.dist(1 - r), method = "average")
   ord <- hc$labels[hc$order]
@@ -673,17 +723,17 @@ residual_pair <- function(tm) {
                   colour = abs(r) > 0.6),
               size = mm_text(4.5), family = font_family) +
     colorspace::scale_fill_continuous_diverging("Blue-Red 3", mid = 0, limits = cor_limits,
-                                                breaks = c(-1, 0, 1), name = "Pearson r",
+                                                breaks = c(-1, 0, 1), name = legend_name,
                                                 guide = guide_colourbar(display = "rectangles", nbin = 40)) +
     scale_colour_manual(values = c(`TRUE` = "white", `FALSE` = colour_ink), guide = "none") +
     scale_y_discrete(labels = ct_label, expand = c(0, 0)) +
     scale_x_discrete(labels = NULL, expand = c(0, 0)) +
-    labs(title = pretty_time(tm), x = NULL, y = NULL) +
+    labs(title = title, x = NULL, y = NULL) +
     theme_slide() +
     theme(
       panel.grid = element_blank(),
       axis.text.y = marquee_text(),
-      plot.title = element_text(face = "bold", colour = time_colours[[tm]], size = pt, hjust = 0.5,
+      plot.title = element_text(face = "bold", colour = title_colour, size = pt, hjust = 0.5,
                                 margin = margin(0, 0, 1, 0)),
       legend.position = "bottom",
       legend.title = element_text(size = small),
@@ -693,13 +743,65 @@ residual_pair <- function(tm) {
     )
   list(dendro, heat)
 }
-panel_j <- patchwork::wrap_plots(
+residual_pair <- function(tm) correlation_pair(res_cor[[tm]], pretty_time(tm), time_colours[[tm]])
+panel_e <- patchwork::wrap_plots(
   unlist(lapply(times, residual_pair), recursive = FALSE),
   ncol = 2, widths = c(1.2, 2.2), heights = vapply(res_cor, nrow, 1L), guides = "collect"
 ) & theme(legend.position = "bottom")
-panel_j <- (panel_j & transparent) + patchwork::plot_annotation(theme = transparent)
+panel_e <- (panel_e & transparent) + patchwork::plot_annotation(theme = transparent)
 
-# --- k: benchmark, by error model ------------------------------------------------
+# --- Supplementary: three correlations between the cell-type profiles ---------
+# Rows: times. Columns: Pearson r and Kendall tau between the mean raw-count
+# profiles (output/deconvolution/profile_correlation.csv, Welch panel), and
+# Pearson r between the mean NB Pearson-residual profiles (panel e). Each
+# measure is clustered on its own, so the row order can differ by column.
+# Caption note: the residuals come from one intercept per gene fitted on all
+# cells, so for each gene the cell-weighted mean of the type means is close
+# to 0; this centring alone pulls the residual correlations negative
+# (-1/(J - 1) for J equally weighted types), whereas raw-count profiles share
+# the gene abundance and correlate positively. Per-type size factors do not
+# change either Pearson or Kendall (both are scale-invariant).
+raw_matrix <- function(tm, measure) {
+  x <- cors[cors$time == tm, ]
+  types <- scored[scored %in% x$type_a]
+  m <- matrix(NA_real_, length(types), length(types), dimnames = list(types, types))
+  m[cbind(x$type_a, x$type_b)] <- x[[measure]]
+  stopifnot(!anyNA(m), isSymmetric(m))
+  m
+}
+three_measures <- c(
+  pearson = "Pearson r, mean raw counts",
+  kendall = "Kendall \u03c4, mean raw counts",
+  residual = "Pearson r, mean NB residuals"
+)
+supp_cell <- function(tm, measure) {
+  r <- if (measure == "residual") res_cor[[tm]] else raw_matrix(tm, measure)
+  stopifnot(setequal(rownames(r), rownames(res_cor[[tm]])))
+  pair <- correlation_pair(r, pretty_time(tm), time_colours[[tm]], legend_name = "correlation")
+  pair[[2L]] <- pair[[2L]] + theme(legend.position = "none")
+  patchwork::wrap_plots(pair, ncol = 2, widths = c(1.2, 2.2))
+}
+supp_columns <- lapply(names(three_measures), function(ms) {
+  cells <- lapply(times, supp_cell, measure = ms)
+  header <- cowplot::ggdraw() + cowplot::draw_label(three_measures[[ms]], fontfamily = font_family,
+                                                    fontface = "bold", size = pt, colour = colour_ink)
+  cowplot::plot_grid(plotlist = c(list(header), cells), ncol = 1,
+                     rel_heights = c(1.2, vapply(res_cor, nrow, 1L) + 1.2), align = "v", axis = "lr")
+})
+supp_legend <- cowplot::get_plot_component(
+  correlation_pair(res_cor[[1L]], "", colour_ink, legend_name = "correlation")[[2L]], "guide-box-bottom"
+)
+supp_figure <- cowplot::plot_grid(
+  cowplot::plot_grid(plotlist = supp_columns, nrow = 1, labels = c("a", "b", "c"),
+                     label_fontfamily = font_family, label_size = 8, label_fontface = "bold",
+                     label_x = 0, hjust = 0),
+  supp_legend, ncol = 1, rel_heights = c(1, 0.07)
+)
+save_panel(supp_figure, "profile_correlation_three_ways", 194, 120)
+file.rename(file.path(out_dir, paste0("panel_profile_correlation_three_ways.", c("svg", "pdf"))),
+            file.path(out_dir, paste0("profile_correlation_three_ways.", c("svg", "pdf"))))
+
+# --- Archive: benchmark, by error model ------------------------------------------------
 
 bench <- read_repro("output", "deconvolution", "benchmark_metrics.csv")
 bench <- bench[bench$gene_set == "welch" & bench$family != "DeCovarT sweep", , drop = FALSE]
@@ -753,7 +855,7 @@ j_data$label <- factor(j_data$label, levels = j_order)
 j_mean <- stats::aggregate(rmse ~ label + model + time, j_data, mean)
 j_bands <- data.frame(model = factor(names(model_names), levels = levels(j_data$model)))
 
-panel_k <- ggplot(j_data, aes(rmse, label, colour = model, shape = model)) +
+archive_rmse_model <- ggplot(j_data, aes(rmse, label, colour = model, shape = model)) +
   geom_rect(
     data = j_bands, aes(xmin = -Inf, xmax = Inf, ymin = -Inf, ymax = Inf, fill = model),
     inherit.aes = FALSE, alpha = 0.15
@@ -774,6 +876,7 @@ panel_k <- ggplot(j_data, aes(rmse, label, colour = model, shape = model)) +
     strip.text.y = element_text(angle = 0, hjust = 0, size = 5.5),
     panel.spacing.y = unit(0.6, "mm")
   )
+save_panel(archive_rmse_model, "rmse_by_error_model", 70, 60, dir = archive_dir)
 
 # --- Archive: early against standard Wnt, pre-set CLR contrast --------------
 
@@ -873,7 +976,7 @@ archive_clr <- ggplot(l_data, aes(y = cell_type, colour = cell_type)) +
 
 save_panel(archive_clr, "clr_preset", 70, 60, dir = archive_dir)
 
-# --- m: early against standard Wnt, three inferential tests -------------------
+# --- f: early against standard Wnt, three inferential tests -------------------
 # After fig_ewnt_contrasts of the reproducibility book
 # (scripts/05_04_vis_early_wnt_inference.R, lines 147-205): early minus
 # standard mean proportion, in percentage points, per cell type and time,
@@ -939,7 +1042,7 @@ m_arrows <- data.frame(
   label = c("higher in\nstandard", "higher in\nearly"), hjust = c(1, 0)
 )
 
-panel_m <- ggplot(m_ci, aes(y = y)) +
+panel_f <- ggplot(m_ci, aes(y = y)) +
   geom_rect(data = m_bands, aes(xmin = -Inf, xmax = Inf, ymin = -Inf, ymax = Inf, fill = fill),
             alpha = 0.15, inherit.aes = FALSE) +
   scale_fill_identity() +
@@ -1073,53 +1176,94 @@ labelled <- function(..., labels, rel_widths) {
     label_x = 0, label_y = 1, hjust = 0, vjust = 1, align = "h", axis = "tb"
   )
 }
-# Rows: d-f with their shared class legend on the right; then g-h, i-j, and
-# k | (l, the TikZ schematic drawn by the .tex in an empty slot) | m.
-top_left <- cowplot::plot_grid(
-  labelled(panel_c, panel_d, labels = c("d", "e"), rel_widths = c(0.45, 0.55)),
-  labelled(panel_f, labels = "f", rel_widths = 1),
-  ncol = 1, rel_heights = c(52, 60)
+# Placeholders for the panels that need the atlas reruns (avoidable RMSE,
+# ILR effect across the three references).
+pending_panel <- function(what) {
+  ggplot() +
+    annotate("text", x = 0, y = 0, label = what, family = font_family, size = mm_text(small),
+             colour = colour_context, lineheight = 0.9) +
+    theme_void() +
+    theme(panel.border = element_rect(colour = colour_grid, fill = NA, linewidth = 0.4))
+}
+panel_j <- pending_panel("j: avoidable RMSE, 3 times x 3 references\n(pending: atlas reruns)")
+panel_k <- pending_panel("k: ILR effect, early \u2212 standard, 3 references\n(pending: group model per reference)")
+
+# Rows, top to bottom (the .tex draws a and b above the block):
+#   1  c over d, the class legend of c beside both | e
+#   2  f | slot for g (TikZ lineage routes)
+#   3  h, its class legend | slot for i (TikZ mapping)
+#   4  j | k
+row_1_left <- cowplot::plot_grid(
+  cowplot::plot_grid(
+    labelled(panel_c, labels = "c", rel_widths = 1),
+    labelled(panel_d, labels = "d", rel_widths = 1),
+    ncol = 1, rel_heights = c(48, 27)
+  ),
+  legend_c,
+  nrow = 1, rel_widths = c(0.7, 0.3)
 )
-row_top <- cowplot::plot_grid(top_left, panel_legend, nrow = 1, rel_widths = c(0.77, 0.23))
-row_3 <- labelled(panel_g, panel_h, labels = c("g", "h"), rel_widths = c(0.36, 0.64))
-row_4 <- labelled(panel_i, panel_j, labels = c("i", "j"), rel_widths = c(0.62, 0.38))
-row_5_widths <- c(0.36, 0.28, 0.36)
-row_5 <- labelled(panel_k, NULL, panel_m, labels = c("k", "", "m"), rel_widths = row_5_widths)
-block_heights <- c(112, 30, 66, 60)
+row_1 <- cowplot::plot_grid(row_1_left, labelled(panel_e, labels = "e", rel_widths = 1), nrow = 1, rel_widths = c(0.62, 0.38))
+row_2_widths <- c(0.5, 0.5)
+row_2 <- labelled(panel_f, NULL, labels = c("f", ""), rel_widths = row_2_widths)
+row_3_widths <- c(0.30, 0.21, 0.49) # the ps2024 legend is 40 mm wide, 76 mm tall
+row_3 <- cowplot::plot_grid(labelled(panel_h, labels = "h", rel_widths = 1), legend_h, NULL,
+                            nrow = 1, rel_widths = row_3_widths)
+row_4 <- labelled(panel_j, panel_k, labels = c("j", "k"), rel_widths = c(0.5, 0.5))
+block_heights <- c(75, 62, 80, 70)
 block_height <- sum(block_heights)
-block <- cowplot::plot_grid(row_top, row_3, row_4, row_5, ncol = 1, rel_heights = block_heights)
+block <- cowplot::plot_grid(row_1, row_2, row_3, row_4, ncol = 1, rel_heights = block_heights)
 save_panel(block, "block", block_width, block_height)
 cat("block height (mm):", block_height, "\n")
 
-# --- Values, colours and the slot of panel l for TikZ -------------------------
-# The block sits at (8 mm, 8 mm) on the page; row 5 is its bottom row.
+# --- Values, colours and the slots of panels g and i for TikZ -----------------
+# The block sits at (8 mm, 8 mm) on the page; rows are stacked top to bottom.
 
 tikz_names <- c(
+  "Naïve pluripotency" = "ctNaive",
+  "Exiting naïve pluripotency" = "ctExit",
   "Ectopic pluripotency" = "ctEctopic",
+  "Epiblast" = "ctEpi",
+  "Primitive streak" = "ctPS",
   "Caudal mesoderm" = "ctCaudal",
   "Pre-somitic mesoderm" = "ctPSM",
   "Somite differentiation front" = "ctSomite",
   "Gut" = "ctGut"
 )
 stopifnot(all(names(tikz_names) %in% names(all_colours)))
-l_slot <- c(
-  x = 8 + block_width * row_5_widths[1L], y = 8,
-  w = block_width * row_5_widths[2L], h = block_heights[length(block_heights)]
+# atlas classes with no gastruloid counterpart (panel i, box of classes kept out)
+tikz_classes <- c(
+  "Blood and endothelium" = "clBlood",
+  "Lateral, intermediate and cardiac mesoderm" = "clLateral",
+  "Neural ectoderm" = "clNeural",
+  "Surface ectoderm" = "clSurface",
+  "Extra-embryonic ectoderm" = "clExe",
+  "Nascent and mixed mesoderm" = "clNascent",
+  "Axial mesoderm" = "clAxial",
+  "Primordial germ cells" = "clPGC"
 )
+stopifnot(all(names(tikz_classes) %in% names(pal$colours)))
+row_bottom <- 8 + rev(cumsum(rev(block_heights)))[-1L]
+row_bottom <- c(row_bottom, 8) # y of the bottom edge of rows 1-4
+g_slot <- c(x = 8 + block_width * row_2_widths[1L], y = row_bottom[2L],
+            w = block_width * row_2_widths[2L], h = block_heights[2L])
+i_slot <- c(x = 8 + block_width * sum(row_3_widths[1:2]), y = row_bottom[3L],
+            w = block_width * row_3_widths[3L], h = block_heights[3L])
 writeLines(
   c(
     "% Written by article/scripts/fig04_suppinger.R; do not edit by hand.",
     "% Cell types: data/dictionaries/suppinger_celltype_colours.csv (reproducibility repository).",
     sprintf("\\definecolor{%s}{HTML}{%s}", tikz_names, sub("^#", "", all_colours[names(tikz_names)])),
+    "% Atlas classes: data/dictionaries/pijuan_sala_class_colours.csv.",
+    sprintf("\\definecolor{%s}{HTML}{%s}", tikz_classes, sub("^#", "", pal$colours[names(tikz_classes)])),
     sprintf("\\definecolor{t%s}{HTML}{%s}", sub("h$", "", times), sub("^#", "", time_colours)),
     sprintf("\\newcommand{\\blockHeight}{%s}", block_height),
-    sprintf("\\newcommand{\\lslot%s}{%s}", c("X", "Y", "W", "H"), signif(l_slot, 6))
+    sprintf("\\newcommand{\\gslot%s}{%s}", c("X", "Y", "W", "H"), signif(g_slot, 6)),
+    sprintf("\\newcommand{\\islot%s}{%s}", c("X", "Y", "W", "H"), signif(i_slot, 6))
   ),
   file.path(out_dir, "values.tex"),
   useBytes = TRUE
 )
 
 print(l_data[, c("time", "cell_type", log2_cols)], digits = 2)
-print(tapply(j_data$rmse, j_data$label, mean), digits = 3)
 print(g_top3[, c("time", "gene", "r2")])
 sessioninfo::session_info(pkgs = "attached")

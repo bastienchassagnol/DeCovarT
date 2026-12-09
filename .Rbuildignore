@@ -180,6 +180,13 @@
 ^review-decovart-bastien-elias-marielle-anais$
 ^\.codegraph
 ^codegraph\.json$
+# Hidden local indexes. Paths are listed as ./.dvc, so the pattern must
+# allow the ./ prefix or R CMD check still notes them.
+^\./\.dvc(/|$)
+^\.dvc(/|$)
+^\./\.dvcignore$
+^\.dvcignore$
+^\./\.codegraph(/|$)
 ^\.aspell$
 ^inst/python/__pycache__$
 ^inst/python/\.venv$

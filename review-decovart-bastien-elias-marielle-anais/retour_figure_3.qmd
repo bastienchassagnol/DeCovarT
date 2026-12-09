@@ -1,0 +1,442 @@
+---
+title: "`DeCovarT` : nouveau *matched core* de la figure 3"
+subtitle: "Quatre types en deux paires, loi single-cell : plan, désaccords et points de contrôle, pour Elias, Marielle et Anaïs"
+author: "Bastien Chassagnol"
+date: 2026-12-08
+lang: fr
+bibliography: ../inst/REFERENCES.bib
+link-citations: true
+number-sections: true
+crossref:
+  eq-prefix: "équation"
+  sec-prefix: "section"
+  fig-prefix: "figure"
+  fig-title: "Figure"
+  tbl-prefix: "tableau"
+  tbl-title: "Tableau"
+execute:
+  echo: false
+  warning: false
+  message: false
+extensions:
+  highlight-text:
+    styles:
+      cle: {bg-colour: "#fff1a8"}
+      claude: {bg-colour: "#fbe3d4", border-colour: "#c45c26", par: true}
+filters:
+  - highlight-text
+format:
+  html:
+    embed-resources: true
+    self-contained-math: true
+    toc: true
+    toc-depth: 2
+    toc-title: "Sommaire"
+    html-math-method:
+      method: mathjax
+      url: "https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg-full.js"
+    fig-cap-location: bottom
+    include-in-header:
+      text: |
+        <style>
+          .claude { display: block; padding: .6em .9em; margin: .8em 0; }
+        </style>
+  pdf:
+    fig-dpi: 150
+    pdf-engine: lualatex
+    documentclass: article
+    papersize: a4
+    geometry: margin=2.3cm
+    fontsize: 11pt
+    colorlinks: true
+    toc: true
+    toc-depth: 1
+    fig-pos: "tbp"
+    include-in-header:
+      text: |
+        \AtBeginDocument{\renewcommand{\boldsymbol}[1]{\symbfit{#1}}}
+---
+
+```{r}
+#| label: setup
+library(tinytable)
+fr <- function(x, d = 2) formatC(x, format = "f", digits = d, decimal.mark = ",", big.mark = " ")
+vig <- "https://bastienchassagnol.github.io/DeCovarT/articles/"
+design_file <- file.path("..", "output", "fig07", "fig07_design.csv")
+if (!file.exists(design_file)) {
+  design_file <- file.path("..", "output", "fig07_smoke", "fig07_design.csv")
+}
+des <- utils::read.csv(design_file, check.names = FALSE)
+stopifnot(nrow(des) == 144)
+anchor <- des[des$cov_family == "EEV" & des$rho == 0.99 & des$composition == "C1" &
+  des$n_cells == 1000 & des$n_genes == 80, ]
+```
+
+**Pourquoi ce document.** La note `better-expanded-simulation-framework.md`
+propose de remplacer le *matched core* de la figure 3 ($J=3$, $G=20$, lois
+population et single-cell) par un plan à quatre types organisés en deux
+paires. Ce rapport dit ce qui a été repris, ce qui a été modifié et
+pourquoi, puis donne les points de contrôle de la simulation
+(`scripts/fig07_matched_core.R`). Les notations suivent la
+[vignette de notation](`r vig`notation.html). La partie commune à la
+figure 2 (modèle, profilage des échelles, NNLS, information de Fisher sous
+ILR) est dans `retour_figure_2.qmd`.
+
+**Code couleur.**
+
+- [Passage important]{.cle}.
+- Encadré orangé : un **désaccord de Claude Code** avec la note.
+
+Les équations nouvelles ou réarrangées sont recalculées dans le registre
+SymPy du dépôt (`answer-cardamomOT/verification/`, identifiants V55a à
+V55i, tous validés). [Les deux tableaux de largeurs de Cramér–Rao de la
+note sont reproduits à la troisième décimale ; le plan retenu garde sa
+hiérarchie des contrastes mais change la base des covariances, la mesure de
+proximité et la référence des méthodes concurrentes.]{.cle}
+
+# Bilan {#sec-bilan}
+
+| Assertion de la note | Statut | Où |
+|:--------------------------------|:----------|:----------|
+| $J=4$, balances $\boldsymbol b_1,\boldsymbol b_2,\boldsymbol b_3$ orthonormées | Confirmé | V55a |
+| $\mathbf H_1,\mathbf H_2$ involutives, $\operatorname{tr}(\mathbf H_1\mathbf H_2)=0$, spectres EEV égaux | Confirmé | V55b |
+| $\boldsymbol S_W(\boldsymbol p_0)=\kappa\mathbf I$, $I^{\mathrm{cov}}(\boldsymbol b_{1,2})=G\delta^2$, $I^{\mathrm{cov}}(\boldsymbol b_3)=0$ | Confirmé, base modifiée | V55c ; @sec-d1 |
+| Tableaux de largeurs CR (l. 217–234 et 258–267) | Confirmé | V55e ; @sec-cr |
+| Gain SD GLS/complet $=\sqrt{I_T/I^{\mathrm{mean}}}$ | Confirmé au barycentre | V55f |
+| Proximité par cosinus non centré | Désaccord | @sec-d2 |
+| Biais de MuSiC/RNA-Sieve dû à la troncature et l'arrondi | Nuance | @sec-d3 |
+| OLS renormalisé comme échelon OLS | Désaccord | @sec-d4 |
+| EEE : DeCovarT $=$ GLS oracle | Nuance (intérieur seulement) | @sec-d5 |
+| $f_{\mathrm{cov}}$ constant à travers $G$ | Confirmé | @sec-d6 |
+| Borne $I^{\mathrm{cov}}\le4G$ | Non utilisée | @sec-d7 |
+| Le log-déterminant n'est pas une seconde information | Confirmé | @sec-d8 |
+| $\operatorname{cond}\boldsymbol\Sigma_{W,j}<15$, $\operatorname{cond}\boldsymbol S_W<5$ | Nuance (métrique de $\boldsymbol S_0$) | @sec-d1 |
+
+: Les assertions principales de la note et leur statut. *Confirmé* : vrai et vérifié. *Nuance* : vrai sous une condition à préciser. *Désaccord* : à modifier. {#tbl-bilan}
+
+# Modèle génératif retenu {#sec-modele}
+
+Quatre types, $\boldsymbol p_0=\mathbf 1/4$, base de balances
+$\mathbf B=[\boldsymbol b_1,\boldsymbol b_2,\boldsymbol b_3]$ de la
+partition $\{12\,|\,34\}$, $\{1|2\}$, $\{3|4\}$. Deux involutions de gènes
+portent le signal de covariance : $\mathbf H_1$ échange le gène $g$ et le
+gène $g+G/2$, $\mathbf H_2$ échange les gènes $2m-1$ et $2m$ de chaque
+moitié. Une **involution** est une matrice symétrique telle que
+$\mathbf H^2=\mathbf I$ ; ici une permutation qui apparie les gènes sans
+point fixe. Elle sert trois fois : ses valeurs propres sont $\pm1$ avec
+multiplicité $G/2$, donc $\mathbf I\pm\delta\mathbf H$ ont le même spectre
+(famille EEV) ; $\operatorname{tr}\mathbf H=0$ laisse
+$\boldsymbol S_W(\boldsymbol p_0)$ inchangé ; $\operatorname{tr}\mathbf H^2=G$
+donne $I^{\mathrm{cov}}=G\delta^2$. Les ensembles
+$\{2m-1,2m,2m-1+G/2,2m+G/2\}$ sont permutés entre eux par les deux
+involutions (des **orbites**) ; une variance de base $\boldsymbol S_0$
+constante sur chaque orbite commute avec $\mathbf H_1$ et $\mathbf H_2$.
+
+$$
+\boldsymbol\Sigma_{W,1|2}=\kappa\,\boldsymbol S_0^{1/2}(\mathbf I\pm\delta\mathbf H_1)\boldsymbol S_0^{1/2},
+\qquad
+\boldsymbol\Sigma_{W,3|4}=\kappa\,\boldsymbol S_0^{1/2}(\mathbf I\pm\delta\mathbf H_2)\boldsymbol S_0^{1/2},
+$$ {#eq-eev}
+
+avec $\delta=0{,}85$, $\kappa=1$ et les $G/4$ variances d'orbite de
+$\boldsymbol S_0$ réparties en échelle log sur $[1,10]$. Alors
+$\boldsymbol S_W(\boldsymbol p_0)=\kappa\boldsymbol S_0$ et, à toute
+composition, les valeurs propres de $\boldsymbol S_W(\boldsymbol p)$ dans la
+métrique de $\boldsymbol S_0$ sont $\kappa(1+\delta(a\varepsilon_1+b\varepsilon_2))$,
+$a=p_1-p_2$, $b=p_3-p_4$, $\varepsilon_q=\pm1$ (V55e, V55h).
+
+Les moyennes des enfants sont
+$\tilde{\boldsymbol\mu}_{\cdot1|2}=\boldsymbol m_A\pm\boldsymbol d_1/\sqrt2$ et
+$\tilde{\boldsymbol\mu}_{\cdot3|4}=\boldsymbol m_B\pm\boldsymbol d_2/\sqrt2$, avec
+$\boldsymbol d_q=\sqrt{I_q\kappa/n_0}\,\boldsymbol S_0^{1/2}\boldsymbol v_q$ et
+$\boldsymbol v_q$ alterné sur les paires d'une moitié. Le choix
+$I_q=G\delta^2(1-f_q)/f_q$ donne à $n_0=1000$ et $\boldsymbol p_0$ les parts
+$f_{\mathrm{cov}}(\boldsymbol b_1)=0{,}65$ et
+$f_{\mathrm{cov}}(\boldsymbol b_2)=0{,}15$ (V55d). Les parents
+$\boldsymbol m_A$, $\boldsymbol m_B$ sont constants sur une moitié ; leur
+amplitude fixe la corrélation de Pearson $\varrho$ des deux profils d'une
+paire. Une même constante $c$ est ajoutée à toutes les moyennes, assez
+grande pour qu'une cellule soit négative avec une probabilité inférieure à
+$10^{-6}$ sur un panel de 500 cellules par type.
+
+Le bulk est $\boldsymbol y_{\cdot i}\sim\mathcal N_G(n_i\tilde{\boldsymbol\mu}\boldsymbol p,\,n_i\boldsymbol S_W(\boldsymbol p))$ :
+$a_i=1$, donc $c_i=\phi_i=n_i$. DeCovarT est ajusté sur $\boldsymbol y_{\cdot i}$
+à échelles connues ; OLS, `lsei`, WLS et GLS lisent
+$\tilde{\boldsymbol y}_{\cdot i}=\boldsymbol y_{\cdot i}/n_i$. Les deux formes
+donnent le même estimateur et les mêmes intervalles LR : les
+log-vraisemblances diffèrent de $G\log n_i$ (V55i).
+
+# Largeurs de Cramér–Rao {#sec-cr}
+
+```{r}
+#| label: tbl-cr
+#| tbl-cap: "Largeurs CR à 95 % (vraisemblance complète) et gain SD du GLS oracle, EEV, $\\varrho=0{,}99$. Calculées par `fisher_split()` et égales à la forme fermée de V55e à $10^{-12}$ près."
+x <- des[des$cov_family == "EEV" & des$rho == 0.99 & des$n_genes == 80, ]
+tt(data.frame(
+  Composition = x$composition, `$n$` = x$n_cells,
+  `$f_{\\mathrm{cov}}(\\boldsymbol b_1)$` = fr(x$f_cov_b1, 3),
+  `$f_{\\mathrm{cov}}(\\boldsymbol b_2)$` = fr(x$f_cov_b2, 3),
+  `CT1 − CT2` = fr(x$`cr_width_CT1 - CT2`, 3),
+  `CT3 − CT4` = fr(x$`cr_width_CT3 - CT4`, 3),
+  `$p_1$` = fr(x$cr_width_CT1, 3), `$p_3$` = fr(x$cr_width_CT3, 3),
+  `Gain $\\boldsymbol b_1$` = fr(x$gain_b1, 2), `Gain $\\boldsymbol b_2$` = fr(x$gain_b2, 2),
+  check.names = FALSE), width = 1)
+```
+<!-- chk: V55e -->
+
+La note donnait ses tableaux pour un seul plan ($I^{\mathrm{mean}}(\boldsymbol b_1)=30$,
+$I^{\mathrm{mean}}(\boldsymbol b_2)=120$ à $n_0$, $G=80$, base isotrope). Le
+registre les reproduit à la troisième décimale, y compris à
+$\boldsymbol p=(0{,}35;0{,}15;0{,}30;0{,}20)$ (0,656 ; 0,323 ; largeurs 0,279
+et 0,196). Le plan retenu met $f_{\mathrm{cov}}(\boldsymbol b_2)=0{,}15$ au
+lieu de 0,325, ce qui donne à $G=80$ et $n_0$ une largeur de $p_1$ de
+`r fr(anchor$cr_width_CT1, 3)` et un gain de `r fr(anchor$gain_b1, 2)` sur
+CT1 − CT2, contre `r fr(anchor$cr_width_CT3, 3)` et
+`r fr(anchor$gain_b2, 2)` sur CT3 − CT4. [La largeur de CT1 − CT2 dépasse
+`r fr(min(des$"cr_width_CT1 - CT2"), 2)` dans toutes les cellules du plan :
+même à $G=160$, la covariance ne rend pas ce contraste précis, elle le rend
+moins imprécis.]{.cle}
+
+# Désaccords {#sec-desaccords}
+
+## Base isotrope et conditionnement {#sec-d1}
+
+::: {.claude}
+**Désaccord de Claude Code : avec $\boldsymbol S=\kappa\mathbf I$, l'échelle
+OLS–WLS est inobservable.**
+
+Les involutions ont une diagonale nulle, donc avec la base isotrope de la
+note (l. 104–135) tous les $\boldsymbol\Sigma_{W,j}$ ont la diagonale
+$\kappa$. WLS coïncide alors avec OLS partout, et GLS avec WLS au
+barycentre : trois échelons de l'échelle se confondent. Le plan retenu
+remplace $\kappa\mathbf I$ par $\kappa\boldsymbol S_0$, constant sur les
+orbites ; $\boldsymbol S_0$ commute avec les deux involutions, donc les
+spectres EEV restent égaux et $I^{\mathrm{cov}}=G\delta^2$ (V55b, V55c).
+Il reste une propriété du plan, à dire plutôt qu'à cacher :
+$\operatorname{diag}\boldsymbol S_W(\boldsymbol p)=\kappa\boldsymbol S_0$
+pour tout $\boldsymbol p$. La vraisemblance diagonale ne voit donc aucune
+information de composition dans les variances ; elle se ramène à WLS sur
+l'intérieur du simplex.
+
+Conséquence pour les critères : $\operatorname{cond}\boldsymbol\Sigma_{W,j}=12{,}3\times10=123$
+et $\operatorname{cond}\boldsymbol S_W(\boldsymbol p^\star)$ atteint
+`r fr(max(des$cond_sw), 1)`. Les seuils de la note (15 et 5) supposent une
+base isotrope ; ils sont vérifiés dans la métrique de $\boldsymbol S_0$
+(`r fr(max(des$cond_sigma_dmetric), 1)` et
+`r fr(max(des$cond_sw_dmetric), 2)`), le facteur 10 venant de
+l'hétéroscédasticité voulue.
+:::
+
+## Proximité des enfants {#sec-d2}
+
+::: {.claude}
+**Désaccord de Claude Code : le cosinus non centré ne mesure plus rien
+après la translation.**
+
+Le cosinus est invariant par changement d'échelle, pas par translation.
+Avec la constante de positivité, il vaut entre
+`r fr(min(des$cosine_12), 5)` et `r fr(max(des$cosine_12), 5)` pour CT1–CT2
+dans tout le plan, quel que soit l'écart des enfants. Le plan fixe donc la
+corrélation de Pearson $\varrho\in\{0{,}99;\,0{,}90\}$ des deux profils d'une
+paire, invariante par la translation (V55g), par l'amplitude des parents à
+information des enfants fixée. Le cosinus reste rapporté comme descripteur.
+
+Prédiction plus forte que prévu : le contraste parental se découple
+exactement des deux autres, à toute composition (V55e), dans les deux
+parties de l'information. $\varrho$ ne change donc ni les largeurs CR de
+CT1 − CT2 et CT3 − CT4, ni les estimateurs de l'échelle à l'intérieur du
+simplex. Il n'agit que par les faces (contraintes de `lsei`, OLS
+renormalisé) et par les modèles propres des méthodes concurrentes.
+:::
+
+## Biais des méthodes concurrentes {#sec-d3}
+
+::: {.claude}
+**Désaccord de Claude Code (nuance) : la cause principale est la référence
+finie, pas la troncature.**
+
+Au round 3, la référence comptait 200 cellules par type, d'écart-type
+$\sqrt{1008}\approx32$ pour des moyennes voisines de 10 : l'erreur-type des
+moyennes de référence, environ 2,2, ne diminue pas avec $n$. Le plan
+retenu construit une référence dont la moyenne et la covariance empiriques
+égalent exactement la vérité (500 cellules par type, au moins $G+1$,
+réparties en quatre pseudo-individus). Un biais restant vient alors du
+modèle de la méthode. Les étapes 1 (bulk sans bruit) et 5 (troncature et
+arrondi) de la note ne sont pas appliquées ; aucune valeur n'est tronquée
+ni arrondie, et le script compte les valeurs négatives des bulks et des
+panels. La troncature ne reste que là où elle définit l'estimateur : OLS
+renormalisé et les projections internes de CIBERSORT, RLM et ReDeconv.
+Les méthodes « moments » (DECALS, DWLS, DeMixSC, ReDeconv) reçoivent
+$\tilde{\boldsymbol y}_{\cdot i}$ et les vrais moments ; les méthodes
+« comptes » (SCDC, MuSiC, MEAD, RNA-Sieve) reçoivent
+$\boldsymbol y_{\cdot i}$ et le panel. MEAD normalise chaque cellule par son
+total : son estimation est une fraction de transcrits, qui diffère des
+fractions cellulaires dès que les totaux des types diffèrent, ce qui est le
+cas ici.
+:::
+
+## OLS renormalisé {#sec-d4}
+
+::: {.claude}
+**Désaccord de Claude Code : OLS renormalisé n'est pas l'échelon OLS de
+l'échelle.**
+
+OLS renormalisé diffère de WLS par ses poids **et** par sa gestion de la
+contrainte (moindres carrés libres, puis troncature des négatifs et
+division par la somme). L'échelle emboîtée garde donc `lsei` : poids
+identité, contrainte du simplex, comme WLS et GLS. OLS renormalisé est
+ajouté comme référence naïve (`deconvolute_ratios_ols()`, nouvelle fonction
+exportée).
+:::
+
+## Contrôle EEE {#sec-d5}
+
+::: {.claude}
+**Nuance de Claude Code : DeCovarT $=$ GLS oracle seulement à l'intérieur.**
+
+Dans la famille EEE appariée, chaque type a la covariance
+$\boldsymbol S_W^{\mathrm{EEV}}(\boldsymbol p^\star)$ : même loi de bulk à
+la vérité, aucune information de covariance (V55c). Les bulks EEV et EEE
+sont identiques (mêmes nombres aléatoires) ; seul le modèle ajusté change.
+L'égalité DeCovarT $=$ GLS oracle ne vaut que pour une solution intérieure :
+`lsei` atteint les faces, L-BFGS-B sur le simplex aussi, mais pas toujours au
+même point. Le critère d'accord se restreint donc aux bulks où le GLS
+oracle est intérieur (composante minimale $>10^{-3}$).
+:::
+
+## Tableau en $G$ {#sec-d6}
+
+::: {.claude}
+**Accord de Claude Code, avec une conséquence.** Le tableau en $G$
+(l. 258–267) garde $f_{\mathrm{cov}}$ fixe en prenant
+$I^{\mathrm{mean}}\propto G$ ; le plan retenu suit la même règle. [Des
+intervalles étroits avec un gain élevé demandent $G$, pas $n$ :]{.cle} à
+$n=40\,000$, $f_{\mathrm{cov}}(\boldsymbol b_1)$ tomberait à 0,04 et le gain
+disparaîtrait. D'où $n\in\{250;\,1000;\,4000\}$, avec $n_0=1000$ au centre.
+:::
+
+## Borne $4G$ {#sec-d7}
+
+::: {.claude}
+**Remarque de Claude Code.** La borne $I^{\mathrm{cov}}\le4G$ (l. 269–277)
+n'intervient nulle part dans le plan ; elle n'est pas citée et n'entre pas
+au registre.
+:::
+
+## Log-déterminant {#sec-d8}
+
+::: {.claude}
+**Accord de Claude Code.** Il n'y a pas d'« information du
+log-déterminant » séparée (l. 37) : le terme quadratique et
+$\log|\boldsymbol S_W|$ forment ensemble un score centré. La figure des
+profils de vraisemblance montre les deux termes séparément pour indiquer
+lequel varie le long de chaque contraste, pas pour les additionner.
+:::
+
+# Décisions après l'essai {#sec-decisions}
+
+## Tolérance de l'accord DeCovarT–GLS {#sec-dec-tol}
+
+::: {.claude}
+**Décision (Bastien) : tolérance de $10^{-4}$ au lieu de $10^{-6}$.**
+
+À `epsilon` $=10^{-6}$, L-BFGS-B s'arrêtait jusqu'à 0,09 de l'optimum dans
+la famille EEE appariée : `factr` $=\epsilon/\epsilon_{\mathrm{machine}}$
+est un test de décroissance relative de la vraisemblance, lâche quand la
+log-vraisemblance vaut plusieurs milliers. La simulation complète utilise
+`epsilon` $=10^{-14}$ et `itmax` $=1000$. À l'essai, l'écart maximal entre
+DeCovarT et le GLS oracle sur les bulks intérieurs vaut
+$3{,}9\times10^{-6}$ (EEE appariée) et $4{,}7\times10^{-11}$ (sphérique) ;
+l'écart de log-vraisemblance vaut $1{,}8\times10^{-10}$ nat. Le critère
+retenu, $10^{-4}$, est donc satisfait avec deux ordres de grandeur de marge.
+:::
+
+## Standardisation de CIBERSORT {#sec-dec-cibersort}
+
+::: {.claude}
+**Décision (Bastien) : `deconvolute_ratios_cibersort()` standardise
+$\mathbf X$ et $\boldsymbol y$ comme CIBERSORT.**
+
+L'enveloppe du paquet ne standardisait pas : avec le décalage commun $c$,
+le premier type recevait toujours une proportion nulle. La fonction centre
+et réduit maintenant la matrice de signatures (moyenne et écart-type de
+toutes ses entrées) et le bulk, comme @newmanRobustEnumerationCell2015. Un
+test vérifie l'invariance à une ligne de base commune à tous les types.
+
+Comportement restant, propre à la méthode : sur le bulk sans bruit en
+$\boldsymbol p_0$, CIBERSORT rend $(0;0;0{,}5;0{,}5)$. Les deux parents se
+compensent dans le mélange centré, le bulk varie peu d'un gène à l'autre et
+la pénalité de la SVR reporte le poids sur une seule paire. Le but du panneau
+est de comparer DeCovarT à des méthodes aux hypothèses différentes ; ce
+résultat est donc rapporté tel quel.
+:::
+
+## Intervalles oracle {#sec-dec-oracle}
+
+::: {.claude}
+**Décision (Bastien) : l'intervalle oracle utilise l'information de Fisher
+attendue aux vraies proportions.**
+
+L'information observée à la vérité n'était pas définie positive sur la
+plupart des bulks, d'où des intervalles oracle manquants. L'oracle vaut
+maintenant $\hat{\boldsymbol p}\pm z_{0{,}975}\,
+\mathrm{se}$, où la covariance est $\mathbf V(\mathbf V^\top
+\mathcal I(\boldsymbol p^\star)\mathbf V)^{-1}\mathbf V^\top$, avec
+$\mathcal I$ l'information attendue de `expected_fisher_single_cell()`
+($n_{\mathrm{cells}}=c^2/\varphi$) et $\mathbf V$ la base de Helmert. Pour
+les contrastes, la demi-largeur est celle de Cramér–Rao
+(@sec-cr). Le changement est fait dans le paquet
+(`R/04_00_likelihoods.R`) : il touche aussi la figure 2 (fig05) et toute
+autre utilisation de l'oracle single-cell. À l'essai, la couverture oracle
+va de 0,92 à 0,98 (10 bulks par scénario, donc imprécise).
+:::
+
+## Méthodes pondérées par les moyennes {#sec-dec-nnls}
+
+::: {.claude}
+**Constat de Claude Code : DECALS, DWLS et DeMixSC (wNNLS) donnent ici les
+estimations de NNLS.**
+
+Ces méthodes pondèrent les gènes par une fonction des moyennes. Le décalage
+commun $c\approx21$ rend toutes les moyennes proches de 21 : les poids
+deviennent uniformes et la pondération ne change rien. C'est une propriété
+du plan (le décalage garantit la positivité sans changer la covariance),
+pas un défaut des implémentations. Les trois méthodes restent dans le
+panneau, avec cette mention.
+:::
+
+# Méthodes et intervalles {#sec-methodes}
+
+Échelle emboîtée, toutes sur les mêmes 1 000 bulks de chacun des 144
+scénarios : barycentre (contrôle négatif), OLS renormalisé, `lsei`, WLS et
+GLS (covariance gelée en $\boldsymbol p^\star$ ou en l'estimation `lsei`),
+vraisemblance diagonale, DeCovarT (L-BFGS-B, échelles connues).
+Intervalles de DeCovarT : Wald, inversion du rapport de vraisemblance et
+oracle sur tous les bulks ; Wald et oracle des contrastes par la méthode
+delta ; bootstrap paramétrique (L-BFGS-B, $B=999$) des marges et des
+contrastes sur les 200 premiers bulks. L'intervalle ILR et Newton–Raphson
+sont retirés. Méthodes concurrentes : NNLS, RLM, CIBERSORT, DECALS, DWLS,
+DeMixSC (wNNLS), ReDeconv, SCDC, MuSiC, MEAD, RNA-Sieve. Retirées :
+BayesPrism (environ 36 s par bulk, et une erreur faible qui venait d'un a
+priori centré sur la vérité), DeMixSC aligné (il demande des pseudo-bulks
+d'autres conditions), Firth, les diagnostics de démarrage et la loi
+population.
+
+# Points de contrôle {#sec-controle}
+
+- **CP0, plan.** V55 validé ; les 144 scénarios respectent les critères
+  (parts à $n_0$, conditionnements dans la métrique de $\boldsymbol S_0$,
+  positivité, `fisher_split()` égal à la forme fermée, $\varrho$ atteint).
+  Journal : `logs/fig07_design_2026-12-08.log`.
+- **CP1, essai** (10 bulks par scénario) : DeCovarT $=$ GLS oracle à
+  $10^{-4}$ près sur les bulks intérieurs des familles EEE appariée et
+  sphérique (@sec-dec-tol) ; sensibilité à
+  `itmax` et `epsilon` ; méthodes concurrentes sur des valeurs non entières ;
+  valeurs négatives ; projection du temps de calcul.
+- **CP2, simulation complète et rédaction** : figures, carnets, vignettes R2
+  et 04-3, ce rapport.
+
+# Références {.unnumbered}
+
+::: {#refs}
+:::

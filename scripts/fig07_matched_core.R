@@ -1,7 +1,7 @@
 ###############################################################################
 ###                                                                         ###
-###     FIGURE 07 - MATCHED CORE: SINGLE-CELL AND POPULATION LAWS           ###
-###     J = 3 cell types, G = 20 genes, fixed counts, known scales          ###
+###     FIGURE 07 - MATCHED CORE: HIERARCHICAL FOUR-TYPE DESIGN             ###
+###     J = 4 cell types in two pairs, single-cell law, known scales        ###
 ###                                                                         ###
 ###############################################################################
 #
@@ -11,104 +11,95 @@
 #
 #   bash scripts/run_figure_benchmarks.sh fig07
 #
-# A smoke run (8 single-cell and 4 population scenarios, N = 10 bulks,
-# one worker) checks the whole pipeline in a few minutes:
+# Smoke run (every scenario, N = 10 bulks, checkpoint CP1 checks):
 #
-#   FIG07_SMOKE=1 Rscript scripts/fig07_matched_core.R
+#   FIG07_SMOKE=1 FIG07_CORES=8 Rscript scripts/fig07_matched_core.R
 #
-# Question: how much does the covariance add to deconvolution under the
-# single-cell law, as the number of cells n grows, and how does this compare
-# with the population law at the same means and compositions?
+# Question: what does each estimator gain from the covariance, globally and
+# along each contrast, when the covariance carries most of the information
+# of one contrast (CT1-CT2), little of another (CT3-CT4) and none of the
+# parent contrast?
 #
-# Generative model (vignettes/R2-matched-core.qmd), version 2
-#  Means           G = 20, J = 3, Gram cosines 0.8 between types 1 and 2,
-#                  0.1 with type 3 (mean scale 10, seed 20260807)
-#  Compositions    exact barycentre, and Shannon entropies 0.5 and 0.1;
-#                  n is an effective aggregation size of the Gaussian
-#                  aggregate, so no rounding to whole cells
-#  Single cell     y ~ N(n mu p, n S_W(p)), S_W(p) = sum_j p_j Sigma_W,j,
-#                  known scales c = phi = n
-#  Population      y ~ N(mu p, S_B(p)), S_B(p) = sum_j p_j^2 Sigma_B,j,
-#                  Sigma_B,j = Sigma_W,j / (n0 p0_j), n0 = FIG07_N0 = 1000
-#  Covariances     two mechanisms, the same kappa, calibrated once at n0
-#                  and p0 and reused at every n:
-#                  EEV  Sigma_W,j(t) = kappa (I + t sum_q a_jq H_q), two flat,
-#                       anticommuting modes (fcov_modes(spectrum = "flat")),
-#                       one random rotation per realisation: orientation
-#                       only, t_max = sqrt(3 G / 2). kappa is analytic:
-#                       f_max = 0.10 sits at 0.7 t_max at n0 and p0.
-#                  VII  Sigma_W,j(t) = kappa (1 + t a_j) I, a = A w_r with
-#                       w_r = (cos phi_r, sin phi_r), phi_r = 2 pi (r - 1) / 5:
-#                       volume only, rank-one covariance information
-#                       (ledger V54g), t = sqrt(2 f n0 M1 / ((1 - f) kappa G)).
-#  Common random   one standard-normal matrix per (realisation,
-#  numbers         composition), mapped through every law, n and target
+# Generative model (vignettes/R2-matched-core.qmd, 04-3; ledger V55)
+#  Means, covariances  hierarchical_eev_design(): balances b1 = (1,-1,0,0)/
+#                      sqrt 2, b2 = (0,0,1,-1)/sqrt 2, b3 = (1,1,-1,-1)/2;
+#                      Sigma_W,1|2 = kappa D^1/2 (I +/- delta H1) D^1/2,
+#                      Sigma_W,3|4 = kappa D^1/2 (I +/- delta H2) D^1/2,
+#                      delta = 0.85, kappa = 1, D constant on the orbits of
+#                      {H1, H2}, log-spaced on [1, 10]; child contrasts
+#                      calibrated at n0 = 1000 and p0 = 1/4 to the
+#                      covariance shares 0.65 (b1) and 0.15 (b2); parent
+#                      spread set by the Pearson correlation rho of the two
+#                      child profiles of a pair; one common positive shift
+#                      (P(cell < 0) < 1e-6 over a 500-cell panel per type)
+#  Matched EEE         every type has S_W^EEV(p*): the same bulk law at the
+#                      truth, no covariance information
+#  Bulk                y ~ N(n (mu p + c), n S_W(p)), scales c = phi = n
+#                      known; common random numbers: one standard-normal
+#                      matrix per (G, composition), shared by n, rho and
+#                      family (EEV and matched EEE bulks are identical)
 #
-# Factorial design
-#  f*              0, 0.025, 0.05, 0.10 (calibration target at n0)
-#  n               10^2, 10^3, 10^4 (single cell only)
-#  Composition     3 levels;  Realisation  5 rotations of the modes (EEV)
-#                  or volume directions (VII);  Family  EEV, VII
-#  Scenarios       per family: single cell 4 x 3 x 3 x 5 = 180, population
-#                  4 x 3 x 5 = 60; 480 in all
+# Factorial design (144 scenarios, N = 1000 bulks each)
+#  Composition  (.25,.25,.25,.25), (.35,.15,.30,.20), (.45,.10,.35,.10),
+#               (.55,.05,.30,.10)
+#  Family       EEV, matched EEE;  G  40, 80, 160;  n  250, 1000, 4000;
+#  rho          0.99, 0.90
 #
-# Methods (the same bulks for every method of an arm)
-#  lsei, NNLS, RLM,       mean only (lsei reads y / c in the single-cell arm)
-#  CIBERSORT
-#  WLS, GLS               frozen covariance of the arm's law, at the
-#  (barycentre, oracle)   barycentre or at the true p; no dV / dp
-#  Diagonal likelihood    DeCovarT Newton-Raphson on diag(Sigma_j)
-#  Newton-Raphson,        DeCovarT under the arm's law (known scales in the
-#  L-BFGS-B, Firth        single-cell arm), started at the floored lsei
-#                         estimate (the package default in both laws);
-#                         intervals Wald, ILR, profile and oracle
-#                         (Newton-Raphson), Wald and ILR (others)
-#  Start diagnostics      Newton-Raphson from the barycentre, from the
-#                         floored DeMixSC estimate, and from DeMixSC plus 5
-#                         Dirichlet(1) restarts keeping the best likelihood
-#                         (multistart_population(), as DeCovarT_reproducibility)
-#  Competitors            realisation 1, first N_COMPETITOR bulks: DECALS,
-#                         DWLS, DeMixSC, ReDeconv on the bulk per cell and the
-#                         true moments; MEAD, RNA-Sieve, SCDC, MuSiC (BayesPrism
-#                         dropped: too slow, attracted to its prior) on shifted, rounded counts (below) with a
-#                         reference panel of C_REFERENCE cells per type
-#  Count conversion       every gene is shifted by s_g = max_j ceil(4 sd_gj -
-#                         mu_gj), 0 if negative, then rounded: cells x + s,
-#                         bulk y + c s. With sum_j p_j = 1 the shifted means
-#                         mu + s keep y / c = (mu + s) p exact; rounding and
-#                         the residual truncation at 0 change the law.
-#  Bootstrap              Newton-Raphson, B = 999, single-cell arm,
-#                         EEV, realisation 1, f* in {0, 0.10}, every n,
-#                         balanced and highly unbalanced (12 scenarios)
-#  Boundary tests         unit tests only (tests/testthat), no run here
+# Methods (same bulks for every method)
+#  Ladder       Barycentre (negative control), OLS + renormalisation, lsei,
+#               WLS and GLS (covariance frozen at the true p, or at the
+#               lsei estimate), diagonal likelihood, DeCovarT (L-BFGS-B,
+#               known scales); intervals of DeCovarT: Wald, likelihood
+#               ratio (confint_profile_single_cell), all bulks
+#  Contrasts    Wald (delta method) and oracle (estimate +- Cramer-Rao
+#               half-width at the true p) intervals of the marginals,
+#               p1 - p2, p3 - p4 and the parent contrast, all bulks; parametric
+#               bootstrap (L-BFGS-B, B = 999) of marginals and contrasts on
+#               the first N_BOOT_BULKS bulks
+#  Competitors  NNLS, RLM (negative coefficients set to zero, then
+#               rescaled, as in the reproducibility pipeline), CIBERSORT
+#               (standardised nu-SVR) in the benchmark stage; DECALS, DWLS,
+#               DeMixSC (wNNLS), ReDeconv on the bulk per cell y / n and the
+#               true moments; SCDC, MuSiC, MEAD, RNA-Sieve on the raw bulk
+#               and a moment-matched reference panel (sample mean and
+#               covariance equal to the truth, C_REFERENCE cells per type,
+#               4 pseudo-individuals); no rounding, no truncation
 #
 # Outputs (output/fig07/)
-#  fig07_benchmark.rds          both arms, every method, the competitors
-#  fig07*_*.svg                 the figures of R2-matched-core (EEV; VII with
-#                               the suffix _vii)
-#  density_visualisations/,     the fig03-style diagnostic books (PDF)
-#  performance_visualisations/
+#  fig07_benchmark.rds   every method, interval and competitor; the bulks
+#  fig07_design.csv      descriptors of the 144 scenarios (CP0)
 #
 # Sourcing this file from a test or a vignette defines the builders only.
 ###############################################################################
 
-# Calibration and matching anchor: n0 cells at the exact barycentre.
 FIG07_N0 <- 1000L
-FIG07_TARGETS <- c(0, 0.025, 0.05, 0.10)
-FIG07_POSITION <- 0.7
-FIG07_FAMILIES <- c("EEV", "VII")
+FIG07_G <- c(40L, 80L, 160L)
+FIG07_N <- c(250L, 1000L, 4000L)
+FIG07_RHO <- c(0.99, 0.90)
+FIG07_FAMILIES <- c("EEV", "EEE")
+FIG07_DELTA <- 0.85
+FIG07_F_TARGET <- c(0.65, 0.15)
+FIG07_COMPOSITIONS <- list(
+  C1 = c(0.25, 0.25, 0.25, 0.25),
+  C2 = c(0.35, 0.15, 0.30, 0.20),
+  C3 = c(0.45, 0.10, 0.35, 0.10),
+  C4 = c(0.55, 0.05, 0.30, 0.10)
+)
+FIG07_TYPES <- paste0("CT", 1:4)
+# Rows: the linear functionals of p that are scored (marginals, contrasts).
+FIG07_TARGETS <- rbind(
+  diag(4),
+  c(1, -1, 0, 0),
+  c(0, 0, 1, -1),
+  c(1, 1, -1, -1)
+)
+dimnames(FIG07_TARGETS) <- list(
+  c(FIG07_TYPES, "CT1 - CT2", "CT3 - CT4", "parents"),
+  FIG07_TYPES
+)
 
-# Mixture covariance sum_j w_j Sigma_j.
-.mix <- function(Sigma, w) apply(sweep(Sigma, 3L, w, "*"), c(1L, 2L), sum)
-
-# Standard-normal draws shared by every law, n and f* of a (realisation,
-# composition) pair: the first n columns are the same for every n.
-.crn_draws <- function(seed, n_genes, n) {
-  withr::with_seed(seed, matrix(stats::rnorm(n_genes * n), n_genes, n))
-}
-
-#' Single-cell likelihood with fixed cell counts, known scales and common
-#' random numbers: y = n mu p + chol(n S_W(p))' eps.
+#' Single-cell likelihood with known scales and common random numbers:
+#' y = n mu p + chol(n S_W(p))' eps.
 crn_single_cell_likelihood <- function(n_cells) {
   likelihood <- single_cell_likelihood(n_cells, n_cells)
   likelihood$simulate <- function(mean, Sigma, theta, n) {
@@ -134,305 +125,181 @@ crn_single_cell_likelihood <- function(n_cells) {
   likelihood
 }
 
-#' Population likelihood with common random numbers: y = mu p +
-#' chol(S_B(p))' eps.
-crn_population_likelihood <- function() {
-  likelihood <- population_likelihood()
-  likelihood$simulate <- function(mean, Sigma, theta, n) {
-    p <- as.numeric(theta$p)
-    v <- apply(sweep(Sigma, 3L, p^2, "*"), c(1L, 2L), sum)
-    eps <- withr::with_seed(
-      theta$crn_seed,
-      matrix(stats::rnorm(nrow(mean) * n), nrow(mean), n)
-    )
-    Y <- drop(mean %*% p) + t(chol(v)) %*% eps
-    samples <- paste0("sample_", seq_len(n))
-    dimnames(Y) <- list(rownames(mean), samples)
-    list(
-      Y = Y,
-      truth = matrix(p, length(p), n, dimnames = list(colnames(mean), samples)),
-      nuisance = NULL
-    )
-  }
-  likelihood
+# Condition number of a symmetric positive definite matrix.
+.cond <- function(x) {
+  ev <- eigen(x, symmetric = TRUE, only.values = TRUE)$values
+  max(ev) / min(ev)
 }
 
-#' Covariances of the matched core: base, scale and perturbations
-#'
-#' @return A list with `mu`, `p0`, `base` (unit scale), `kappa`, and
-#'   `realisations`, one list per draw of the modes with, for every target,
-#'   the output of perturb_covariances_fcov() at scale kappa.
-build_matched_core_covariances <- function(
-  mu,
-  targets = FIG07_TARGETS,
-  n_realisations = 5L,
-  n0 = FIG07_N0,
-  position = FIG07_POSITION,
-  seed = 20261130L
-) {
-  n_genes <- nrow(mu)
-  n_celltypes <- ncol(mu)
-  stopifnot(n_celltypes == 3L, n_genes %% 2L == 0L)
-  p0 <- rep(1 / n_celltypes, n_celltypes)
-  base <- diag(n_genes)
-  draws <- lapply(seq_len(n_realisations), function(r) {
-    fcov_modes(base, p0, seed = seed + r, spectrum = "flat")
-  })
-  # Analytic calibration (04-3 #sec-cs-eev-flat, ledger V53): with S = I and
-  # flat modes, t_max = sqrt(3 G / 2), K = 1, M1 = ||mu A||_F^2 and
-  # kappa = n0 M1 f_max / ((1 - f_max) K (position t_max)^2).
-  loadings <- draws[[1L]]$loadings
-  m1 <- sum((mu %*% loadings)^2)
-  t_max <- sqrt(3 * n_genes / 2)
-  f_max <- max(targets)
-  kappa <- n0 * m1 * f_max / ((1 - f_max) * (position * t_max)^2)
-  realisations <- lapply(draws, function(d) {
-    lapply(
-      stats::setNames(targets, as.character(targets)),
-      function(f) {
-        out <- perturb_covariances_fcov(
-          kappa * base,
-          mu,
-          p0,
-          modes = lapply(d$modes, `*`, kappa),
-          loadings = d$loadings,
-          target = f,
-          n_cells = n0
-        )
-        if (!isTRUE(out$admissible)) {
-          stop("f* = ", f, " is not admissible at kappa = ", kappa, call. = FALSE)
-        }
-        # Self-checks: analytic t and t_max; target reached at n0; share at
-        # 10 n0 is f / (f + (1 - f) 10); population share 4 f / (1 + 3 f);
-        # the three types share one spectrum (EEV).
-        t_analytic <- sqrt(f * n0 * m1 / ((1 - f) * kappa))
-        at_10 <- fisher_split(p0, mu, out$sigma, "single_cell", 10 * n0)$f_cov
-        sigma_b <- sweep(out$sigma, 3L, n0 * p0, "/")
-        f_pop <- fisher_split(p0, mu, sigma_b, "population")$f_cov
-        spectra <- apply(out$sigma, 3L, function(x) {
-          sort(eigen(x, symmetric = TRUE, only.values = TRUE)$values)
-        })
-        stopifnot(
-          abs(out$t - t_analytic) < 1e-6 * max(1, t_analytic),
-          abs(out$t_max - t_max) < 1e-8,
-          abs(out$f_cov - f) < 1e-8,
-          abs(at_10 - f / (f + (1 - f) * 10)) < 1e-8,
-          abs(f_pop - 4 * f / (1 + 3 * f)) < 1e-8,
-          max(abs(spectra - spectra[, 1L])) < 1e-6 * kappa
-        )
-        out
-      }
-    )
-  })
-  list(
-    family = "EEV",
-    mu = mu,
-    p0 = p0,
-    base = base,
-    kappa = kappa,
-    m1 = m1,
-    t_max = t_max,
-    loadings = loadings,
-    realisations = realisations
-  )
+#' Closed-form tangent information of the design (ledger V55e), to check
+#' fisher_split() at every scenario.
+fig07_closed_form <- function(design, p, n) {
+  d <- design$settings$delta
+  a <- p[[1L]] - p[[2L]]
+  b <- p[[3L]] - p[[4L]]
+  lam <- function(e1, e2) 1 + d * (a * e1 + b * e2)
+  signs <- expand.grid(e1 = c(1, -1), e2 = c(1, -1))
+  l2 <- lam(signs$e1, signs$e2)^2
+  g <- design$settings$n_genes
+  cov11 <- d^2 * g / 4 * sum(1 / l2)
+  cov12 <- d^2 * g / 4 * sum(signs$e1 * signs$e2 / l2)
+  plus <- 1 / lam(1, -1)
+  minus <- 1 / lam(-1, -1)
+  i_m <- design$information_mean
+  n0 <- design$settings$n0
+  m11 <- n * i_m[[1L]] / n0 * (plus + minus) / 2
+  m22 <- n * i_m[[2L]] / n0 * (plus + minus) / 2
+  m12 <- n * sqrt(i_m[[1L]] * i_m[[2L]]) / n0 * (plus - minus) / 2
+  h <- g %/% 2L
+  alpha <- sum(1 / design$base_variance[seq_len(h)])
+  s <- design$parent_spread
+  m33 <- n * alpha / design$settings$kappa / 2 *
+    ((s[[1L]] - s[[2L]])^2 / lam(1, 1) + (s[[1L]] + s[[2L]])^2 / lam(-1, 1))
+  mean <- matrix(c(m11, m12, 0, m12, m22, 0, 0, 0, m33), 3L)
+  cov <- matrix(c(cov11, cov12, 0, cov12, cov11, 0, 0, 0, 0), 3L)
+  if (identical(design$settings$family, "EEE")) cov[] <- 0
+  list(mean = mean, cov = cov)
 }
 
-#' Volume-only (VII) covariances at the kappa of the EEV family
-#'
-#' Sigma_W,j = kappa (1 + t a_j) I with a = A w_r: S_W(p0) = kappa I, and the
-#' covariance information is rank one along w_r (ledger V54g).
-build_volume_covariances <- function(eev, targets = FIG07_TARGETS, n_realisations = 5L,
-                                     n0 = FIG07_N0) {
-  mu <- eev$mu
-  p0 <- eev$p0
-  n_genes <- nrow(mu)
-  kappa <- eev$kappa
-  realisations <- lapply(seq_len(n_realisations), function(r) {
-    phi <- 2 * pi * (r - 1) / n_realisations
-    a <- drop(eev$loadings %*% c(cos(phi), sin(phi)))
-    t_max <- 1 / max(-a)
-    lapply(stats::setNames(targets, as.character(targets)), function(f) {
-      t <- sqrt(2 * f * n0 * eev$m1 / ((1 - f) * kappa * n_genes))
-      if (t >= t_max) {
-        stop("VII: f* = ", f, " needs t = ", signif(t, 4), " >= t_max = ",
-          signif(t_max, 4), " for realisation ", r, call. = FALSE)
-      }
-      volumes <- 1 + t * a
-      sigma <- array(0, c(n_genes, n_genes, 3L),
-        dimnames = list(rownames(mu), rownames(mu), colnames(mu)))
-      for (j in 1:3) sigma[,, j] <- kappa * volumes[[j]] * diag(n_genes)
-      # Self-checks: target at n0, share f / (f + (1 - f) 10) at 10 n0,
-      # population share 4 f / (1 + 3 f), S_W(p0) = kappa I.
-      f_n0 <- fisher_split(p0, mu, sigma, "single_cell", n0)$f_cov
-      at_10 <- fisher_split(p0, mu, sigma, "single_cell", 10 * n0)$f_cov
-      f_pop <- fisher_split(p0, mu, sweep(sigma, 3L, n0 * p0, "/"), "population")$f_cov
-      stopifnot(
-        abs(f_n0 - f) < 1e-8,
-        abs(at_10 - f / (f + (1 - f) * 10)) < 1e-8,
-        abs(f_pop - 4 * f / (1 + 3 * f)) < 1e-8,
-        abs(sum(p0 * volumes) - 1) < 1e-12
-      )
-      list(sigma = sigma, t = t, t_max = t_max, f_cov = f_n0, volumes = volumes,
-        admissible = TRUE)
-    })
-  })
-  # Not modifyList(): it ignores the unnamed realisation list.
-  out <- eev
-  out$family <- "VII"
-  out$realisations <- realisations
-  stopifnot(!is.null(out$realisations[[1L]][[1L]]$volumes))
-  out
-}
-
-# Descriptors of one scenario under its arm's law.
-.matched_descriptors <- function(p, mu, sigma, arm, n_cells) {
-  law <- if (arm == "single_cell") "single_cell" else "population"
+#' Descriptors of one scenario: information split along the balances,
+#' Cramer-Rao widths of the scored targets (full likelihood and oracle
+#' GLS), conditioning, proximity, positivity.
+fig07_descriptors <- function(design, p, n) {
   info <- fisher_split(
-    p,
-    mu,
-    sigma,
-    law = law,
-    n_cells = if (arm == "single_cell") n_cells else 1,
-    direction = c(1, -1, 0)
+    p, design$mu, design$sigma, "single_cell",
+    n_cells = n, basis = design$basis
   )
-  # Overlap of the component laws at the bulk scale: N(mu_j, Sigma_W,j / n)
-  # (single cell), N(mu_j, Sigma_B,j) (population).
-  scaled <- if (arm == "single_cell") sigma / n_cells else sigma
-  overlap <- tryCatch(
-    MixSim::overlap(Pi = p, Mu = t(mu), S = unname(scaled))$BarOmega,
-    error = function(e) NA_real_
-  )
-  # Cramer-Rao RMSE of one bulk over the J proportions: tangent coordinates
-  # are orthonormal, so tr Cov(p) = tr I_T^-1 (mean only: GLS at the true p;
-  # full: DeCovarT).
-  cr <- function(m) {
-    v <- tryCatch(sum(diag(solve(m))), error = function(e) NA_real_)
-    sqrt(v / length(p))
+  closed <- fig07_closed_form(design, p, n)
+  scale <- max(abs(info$tangent$total))
+  closed_error <- max(
+    abs(info$tangent$mean - closed$mean),
+    abs(info$tangent$cov - closed$cov)
+  ) / scale
+  z <- stats::qnorm(0.975)
+  # Variance of a target t'p = (B' t)' V (B' t), V the tangent covariance.
+  width <- function(information) {
+    v <- solve(information)
+    coef <- FIG07_TARGETS %*% design$basis
+    2 * z * sqrt(rowSums((coef %*% v) * coef))
   }
-  tibble::tibble(
+  w_full <- width(info$tangent$total)
+  w_gls <- width(info$tangent$mean)
+  s_w <- apply(sweep(design$sigma, 3L, p, "*"), c(1L, 2L), sum)
+  root <- 1 / sqrt(design$base_variance)
+  whiten <- function(x) root * t(root * x)
+  shares <- diag(info$tangent$cov) / diag(info$tangent$total)
+  cosine <- function(x, y) sum(x * y) / sqrt(sum(x^2) * sum(y^2))
+  sd_cell <- sqrt(apply(design$sigma, 3L, diag))
+  out <- tibble::tibble(
     f_cov = info$f_cov,
-    cr_rmse_mean = cr(info$tangent$mean),
-    cr_rmse_full = cr(info$tangent$total),
-    f_cov_contrast = info$f_cov_direction,
-    information_mean_contrast = info$direction_information[["mean"]],
-    information_cov_contrast = info$direction_information[["cov"]],
-    information_trace = sum(diag(info$tangent$total)),
-    overlap = overlap
+    f_cov_b1 = shares[[1L]],
+    f_cov_b2 = shares[[2L]],
+    f_cov_b3 = shares[[3L]],
+    info_mean_b1 = info$tangent$mean[1L, 1L],
+    info_mean_b2 = info$tangent$mean[2L, 2L],
+    info_mean_b3 = info$tangent$mean[3L, 3L],
+    info_cov_b1 = info$tangent$cov[1L, 1L],
+    info_cov_b2 = info$tangent$cov[2L, 2L],
+    closed_form_error = closed_error,
+    gain_b1 = sqrt(solve(info$tangent$mean)[1L, 1L] / solve(info$tangent$total)[1L, 1L]),
+    gain_b2 = sqrt(solve(info$tangent$mean)[2L, 2L] / solve(info$tangent$total)[2L, 2L]),
+    cond_sw = .cond(s_w),
+    cond_sw_dmetric = .cond(whiten(s_w)),
+    cond_sigma = max(apply(design$sigma, 3L, .cond)),
+    cond_sigma_dmetric = max(apply(design$sigma, 3L, function(x) .cond(whiten(x)))),
+    rho_12 = stats::cor(design$mu[, 1L], design$mu[, 2L]),
+    rho_34 = stats::cor(design$mu[, 3L], design$mu[, 4L]),
+    cosine_12 = cosine(design$mu[, 1L], design$mu[, 2L]),
+    cosine_34 = cosine(design$mu[, 3L], design$mu[, 4L]),
+    shift = design$shift,
+    positivity_margin = min(design$mu - design$settings$positivity_k * sd_cell)
   )
+  cr <- stats::setNames(as.list(c(w_full, w_gls)), c(
+    paste0("cr_width_", rownames(FIG07_TARGETS)),
+    paste0("cr_width_gls_", rownames(FIG07_TARGETS))
+  ))
+  dplyr::bind_cols(out, tibble::as_tibble(cr))
 }
 
-#' Scenario configuration of both arms
-#'
-#' @return A list with `single_cell` and `population` tibbles, one row per
-#'   scenario with its descriptors and the `true_theta` list column read by
-#'   run_simulation_benchmark().
-build_matched_core_config <- function(
-  covariances,
-  n_cells = c(100L, 1000L, 10000L),
-  proportions = NULL,
-  realisations = seq_along(covariances$realisations),
-  targets = NULL,
-  seed = 20261130L
-) {
-  mu <- covariances$mu
-  types <- colnames(mu)
-  proportions_lookup <- proportions
-  if (is.null(proportions_lookup)) {
-    proportions_lookup <- lapply(
-      c("balanced" = 1, "moderately unbalanced" = 0.5, "highly unbalanced" = 0.1),
-      function(h) {
-        p <- composition_from_entropy(h, ncol(mu), nms = types)
-        stats::setNames(as.numeric(p), types)
-      }
-    )
-  }
-  all_targets <- as.numeric(names(covariances$realisations[[1L]]))
-  if (is.null(targets)) {
-    targets <- all_targets
-  }
-  p_code <- c(
-    "balanced" = "Ba",
-    "moderately unbalanced" = "Mo",
-    "highly unbalanced" = "Hi"
-  )
+#' Scenario configuration: one row per (G, rho, family, composition, n)
+fig07_config <- function(seed = 20261208L, compositions = FIG07_COMPOSITIONS) {
   grid <- tidyr::expand_grid(
-    realisation = realisations,
-    f_target = targets,
-    proportions = names(proportions_lookup)
+    n_genes = FIG07_G,
+    rho = FIG07_RHO,
+    cov_family = FIG07_FAMILIES,
+    composition = names(compositions)
   )
-  rows <- purrr::pmap(grid, function(realisation, f_target, proportions) {
-    pert <- covariances$realisations[[realisation]][[as.character(f_target)]]
-    p <- proportions_lookup[[proportions]]
-    k <- match(proportions, names(proportions_lookup))
-    common <- list(
-      cov_family = covariances$family,
-      realisation = realisation,
-      f_target = f_target,
-      t = pert$t,
-      t_max = pert$t_max,
-      f_cov_calibration = pert$f_cov,
-      proportions = proportions,
-      entropy = round(compute_shannon_entropy(p), 3),
-      crn_seed = seed + 1000L * realisation + k,
-      reference_seed = seed + 500000L + 1000L * realisation + k
+  rows <- purrr::pmap(grid, function(n_genes, rho, cov_family, composition) {
+    p <- stats::setNames(compositions[[composition]], FIG07_TYPES)
+    design <- hierarchical_eev_design(
+      n_genes,
+      delta = FIG07_DELTA,
+      n0 = FIG07_N0,
+      f_target = FIG07_F_TARGET,
+      rho_children = rho,
+      family = cov_family,
+      p_true = p
     )
-    sigma_w <- pert$sigma
-    sigma_b <- sweep(sigma_w, 3L, FIG07_N0 * covariances$p0, "/")
-    sc <- purrr::map(n_cells, function(n) {
+    colnames(design$mu) <- FIG07_TYPES
+    dimnames(design$sigma)[[3L]] <- FIG07_TYPES
+    k_g <- match(n_genes, FIG07_G)
+    k_c <- match(composition, names(compositions))
+    crn_seed <- seed + 1000L * k_g + k_c
+    purrr::map(FIG07_N, function(n) {
       tibble::tibble(
-        arm = "single_cell",
+        ID = sprintf(
+          "MC_%s_G%03d_r%02d_%s_n%04d",
+          cov_family, n_genes, round(100 * rho), composition, n
+        ),
+        cov_family = cov_family,
+        n_genes = n_genes,
+        rho = rho,
+        composition = composition,
         n_cells = n,
-        !!!common[setdiff(names(common), c("crn_seed", "reference_seed"))],
-        .matched_descriptors(p, mu, sigma_w, "single_cell", n),
+        entropy = round(compute_shannon_entropy(p) / log(4), 3),
+        fig07_descriptors(design, p, n),
         true_theta = list(list(
           p = p,
-          mu = mu,
-          sigma = sigma_w,
+          mu = design$mu,
+          sigma = design$sigma,
           n_cells = n,
           platform_scale = 1,
-          crn_seed = common$crn_seed,
-          reference_seed = common$reference_seed
+          crn_seed = crn_seed,
+          reference_seed = seed + 500000L + 1000L * k_g,
+          base_variance = design$base_variance,
+          basis = design$basis
         ))
       )
     })
-    pop <- tibble::tibble(
-      arm = "population",
-      n_cells = NA_integer_,
-      !!!common[setdiff(names(common), c("crn_seed", "reference_seed"))],
-      .matched_descriptors(p, mu, sigma_b, "population", NA),
-      true_theta = list(list(
-        p = p,
-        mu = mu,
-        sigma = sigma_b,
-        crn_seed = common$crn_seed,
-        reference_seed = common$reference_seed
-      ))
-    )
-    list(single_cell = dplyr::bind_rows(sc), population = pop)
   })
-  id <- function(tbl) {
-    dplyr::mutate(
-      tbl,
-      ID = sprintf(
-        "MC_%s_%s_r%d_f%03d%s_%s",
-        .data$cov_family,
-        ifelse(.data$arm == "single_cell", "sc", "pop"),
-        .data$realisation,
-        round(100 * .data$f_target),
-        ifelse(is.na(.data$n_cells), "", paste0("_n", .data$n_cells)),
-        p_code[.data$proportions]
-      ),
-      .before = 1L
-    )
-  }
-  list(
-    single_cell = id(dplyr::bind_rows(purrr::map(rows, "single_cell"))),
-    population = id(dplyr::bind_rows(purrr::map(rows, "population")))
-  )
+  dplyr::bind_rows(purrr::flatten(rows))
 }
 
-# lsei, GLS and WLS read the bulk per cell, y / c (c = 1 in the population
-# arm, where no scale is passed).
+#' CP0: pre-registered design criteria, checked before any simulation.
+#' Conditioning is checked in the D-metric (the framework's criteria assume
+#' an isotropic base; the raw values are D-range times larger).
+fig07_check_design <- function(config) {
+  at_anchor <- config$composition == "C1" & config$n_cells == FIG07_N0 &
+    config$cov_family == "EEV"
+  checks <- c(
+    "f_cov(b1) in [0.6, 0.75] at n0, p0" =
+      all(config$f_cov_b1[at_anchor] >= 0.6 & config$f_cov_b1[at_anchor] <= 0.75),
+    "f_cov(b2) in [0.1, 0.2] at n0, p0" =
+      all(config$f_cov_b2[at_anchor] >= 0.1 & config$f_cov_b2[at_anchor] <= 0.2),
+    "f_cov(b3) = 0" = all(abs(config$f_cov_b3) < 1e-10),
+    "cond Sigma_j < 15 (D-metric)" = all(config$cond_sigma_dmetric < 15),
+    "cond S_W(p*) < 5 (D-metric)" = all(config$cond_sw_dmetric < 5),
+    "positivity margin >= 0" = all(config$positivity_margin > -1e-9),
+    "fisher_split = closed form (1e-10)" = all(config$closed_form_error < 1e-10),
+    "rho reached (1e-10)" = all(abs(config$rho_12 - config$rho) < 1e-10 &
+      abs(config$rho_34 - config$rho) < 1e-10)
+  )
+  checks
+}
+
+# Methods ---------------------------------------------------------------------
+
+# lsei, GLS and WLS read the bulk per cell, y / c.
 lsei_plug_in <- function(y, mean_signature_matrix, mean_scale = 1) {
   DeCovarT::deconvolute_ratios_deconrnaseq(y / mean_scale, mean_signature_matrix)
 }
@@ -442,81 +309,25 @@ frozen_plug_in <- function(
   mean_signature_matrix,
   Sigma,
   mean_scale = 1,
-  p_frozen,
-  law,
+  p_frozen = NULL,
   diagonal = FALSE
 ) {
-  fit <- if (diagonal) {
-    DeCovarT::deconvolute_ratios_wls
-  } else {
-    DeCovarT::deconvolute_ratios_gls
+  if (is.null(p_frozen)) {
+    # Feasible version: the covariance is frozen at the lsei estimate.
+    p_frozen <- DeCovarT::deconvolute_ratios_deconrnaseq(
+      y / mean_scale, mean_signature_matrix
+    )
   }
-  fit(y / mean_scale, mean_signature_matrix, Sigma, p_frozen = p_frozen, law = law)
+  fit <- if (diagonal) DeCovarT::deconvolute_ratios_wls else DeCovarT::deconvolute_ratios_gls
+  fit(y / mean_scale, mean_signature_matrix, Sigma, p_frozen = as.numeric(p_frozen),
+    law = "single_cell")
 }
 
-# Negative control: the barycentre, whatever the bulk.
 barycentre_constant <- function(y, mean_signature_matrix) {
   stats::setNames(
     rep(1 / ncol(mean_signature_matrix), ncol(mean_signature_matrix)),
     colnames(mean_signature_matrix)
   )
-}
-
-#' Newton-Raphson of the arm's law from another start: the barycentre, the
-#' floored DeMixSC estimate, or DeMixSC plus `n_starts` Dirichlet(1)
-#' restarts keeping the best log-likelihood (seeded by the bulk itself).
-#' Self-contained: future workers receive this closure without the script's
-#' global environment, so helpers must live inside it.
-newton_from <- function(
-  y,
-  mean_signature_matrix,
-  Sigma,
-  mean_scale = NULL,
-  variance_scale = NULL,
-  start = c("demixsc", "barycentre", "multistart"),
-  n_starts = 5L,
-  epsilon = 1e-6,
-  itmax = 100L
-) {
-  start <- match.arg(start)
-  # Floored DeMixSC estimate on the bulk per cell (lsei if DeMixSC fails).
-  demixsc_start <- function(y, mean_signature_matrix, mean_scale = 1) {
-    bulk <- matrix(y / mean_scale, ncol = 1L,
-      dimnames = list(rownames(mean_signature_matrix), "bulk"))
-    p <- tryCatch(
-      as.numeric(suppressWarnings(DeCovarT::deconvolute_demixsc(bulk, mean_signature_matrix))),
-      error = function(e) NULL
-    )
-    if (is.null(p) || length(p) != ncol(mean_signature_matrix) || any(!is.finite(p))) {
-      p <- as.numeric(DeCovarT::deconvolute_ratios_deconrnaseq(y / mean_scale, mean_signature_matrix))
-    }
-    p <- pmax(p, 1e-3)
-    p / sum(p)
-  }
-  single_cell <- !is.null(mean_scale)
-  solver <- if (single_cell) {
-    DeCovarT::deconvolute_single_cell
-  } else {
-    DeCovarT::deconvolute_ratios_Newton_Raphson
-  }
-  scales <- if (single_cell) list(mean_scale = mean_scale, variance_scale = variance_scale)
-  k <- ncol(mean_signature_matrix)
-  p_start <- if (identical(start, "barycentre")) {
-    rep(1 / k, k)
-  } else {
-    demixsc_start(y, mean_signature_matrix, if (single_cell) mean_scale else 1)
-  }
-  common <- list(y, mean_signature_matrix, Sigma, epsilon = epsilon, itmax = itmax)
-  if (!identical(start, "multistart")) {
-    return(do.call(solver, c(common, list(initial_p = p_start),
-      scales, if (!single_cell) list(return_model = TRUE))))
-  }
-  seed <- as.integer(abs(sum(y * seq_along(y))) %% 2147483647)
-  ms <- withr::with_seed(seed, do.call(
-    DeCovarT::multistart_population,
-    c(common, list(n_starts = n_starts, solver = solver, initial_p = p_start), scales)
-  ))
-  ms$fit
 }
 
 diagonal_sigma <- function(Sigma) {
@@ -526,118 +337,63 @@ diagonal_sigma <- function(Sigma) {
   Sigma
 }
 
-#' Methods of one arm at one true composition (the oracle anchor)
+#' Methods at one true composition (the oracle anchor)
 #'
-#' @param intervals If `FALSE` (smoke tests of the plots), no intervals.
-#' @param bootstrap If `TRUE`, Newton-Raphson with the bootstrap only.
-#' @param only If not `NULL`, the labels of the methods to keep (patch runs,
-#'   scripts/fig07_patch_starts.R).
-matched_core_methods <- function(
-  arm,
+#' @param intervals Interval methods of DeCovarT (L-BFGS-B); `NULL` for none.
+fig07_methods <- function(
   p_true,
   itmax = 100L,
   epsilon = 1e-6,
-  intervals = TRUE,
-  bootstrap = FALSE,
-  n_boot = 999L,
-  only = NULL
+  intervals = c("wald", "profile")
 ) {
-  single_cell <- identical(arm, "single_cell")
-  law <- if (single_cell) "single_cell" else "population"
-  scales <- if (single_cell) "true"
-  barycentre <- rep(1 / length(p_true), length(p_true))
-  menu <- function(methods, optimiser = "newton") {
-    if (isTRUE(intervals)) list(methods = methods, optimiser = optimiser)
-  }
   frozen <- function(p_frozen, diagonal) {
     list(
       FUN = frozen_plug_in,
-      scales = scales,
-      additional_parameters = list(
-        p_frozen = p_frozen,
-        law = law,
-        diagonal = diagonal
-      )
+      scales = "true",
+      additional_parameters = list(p_frozen = p_frozen, diagonal = diagonal)
     )
   }
-  solver <- list(epsilon = epsilon, itmax = itmax)
-  decovart <- function(optimiser, ci_methods, working_sigma = NULL) {
-    if (single_cell) {
-      out <- list(
-        FUN = deconvolute_single_cell,
-        additional_parameters = c(solver, optimiser = optimiser),
-        scales = "true",
-        ci = menu(ci_methods, optimiser)
-      )
-    } else {
-      out <- list(
-        FUN = switch(
-          optimiser,
-          newton = deconvolute_ratios_Newton_Raphson,
-          lbfgsb = deconvolute_ratios_L_BFGS_B
-        ),
-        additional_parameters = solver,
-        ci = menu(ci_methods, optimiser)
-      )
+  decovart <- function(ci_methods, working_sigma = NULL) {
+    out <- list(
+      FUN = deconvolute_single_cell,
+      additional_parameters = list(epsilon = epsilon, itmax = itmax, optimiser = "lbfgsb"),
+      scales = "true",
+      working_sigma = working_sigma
+    )
+    if (length(ci_methods) > 0L) {
+      out$ci <- list(methods = ci_methods, optimiser = "lbfgsb")
     }
-    if (is.null(ci_methods)) {
-      out$ci <- NULL
-    }
-    out$working_sigma <- working_sigma
     out
   }
-  if (isTRUE(bootstrap)) {
-    newton <- decovart("newton", NULL)
-    newton$ci <- list(methods = "bootstrap", optimiser = "newton", n_boot = n_boot)
-    return(list("Newton-Raphson" = newton))
-  }
-  out <- list(
+  list(
     "Barycentre (constant)" = list(FUN = barycentre_constant),
-    "lsei" = list(FUN = lsei_plug_in, scales = scales),
+    "OLS + renormalisation" = list(FUN = deconvolute_ratios_ols),
+    "lsei" = list(FUN = lsei_plug_in, scales = "true"),
+    "WLS (oracle)" = frozen(as.numeric(p_true), TRUE),
+    "WLS (feasible)" = frozen(NULL, TRUE),
+    "GLS (oracle)" = frozen(as.numeric(p_true), FALSE),
+    "GLS (feasible)" = frozen(NULL, FALSE),
+    "Diagonal likelihood" = decovart(NULL, diagonal_sigma),
+    "DeCovarT (L-BFGS-B)" = decovart(intervals),
     "NNLS" = list(FUN = deconvolute_ratios_nnls),
-    "RLM" = list(FUN = deconvolute_ratios_rlm),
-    "CIBERSORT" = list(FUN = deconvolute_ratios_cibersort),
-    "WLS (barycentre)" = frozen(barycentre, TRUE),
-    "GLS (barycentre)" = frozen(barycentre, FALSE),
-    "WLS (oracle)" = frozen(p_true, TRUE),
-    "GLS (oracle)" = frozen(p_true, FALSE),
-    "Diagonal likelihood" = decovart("newton", NULL, diagonal_sigma),
-    "Newton-Raphson" = decovart("newton", c("wald", "ilr", "profile", "oracle")),
-    "L-BFGS-B" = decovart("lbfgsb", c("wald", "ilr")),
-    "Firth" = list(
-      FUN = if (single_cell) fit_firth_single_cell else fit_firth_population,
-      scales = scales,
-      ci = menu(c("wald", "ilr"))
-    )
+    "RLM" = list(FUN = rlm_clipped),
+    "CIBERSORT" = list(FUN = deconvolute_ratios_cibersort)
   )
-  starts <- c(
-    "Newton-Raphson (barycentre start)" = "barycentre",
-    "Newton-Raphson (DeMixSC start)" = "demixsc",
-    "Newton-Raphson (multistart)" = "multistart"
-  )
-  for (label in names(starts)) {
-    out[[label]] <- list(
-      FUN = newton_from,
-      scales = scales,
-      additional_parameters = c(solver, start = starts[[label]])
-    )
-  }
-  if (!is.null(only)) out <- out[only]
-  out
 }
 
-# The likelihood of an arm at a cell count.
-.arm_likelihood <- function(arm, n_cells) {
-  if (identical(arm, "single_cell")) {
-    crn_single_cell_likelihood(n_cells)
-  } else {
-    crn_population_likelihood()
-  }
+#' Huber M-estimation of y ~ mu p, negative coefficients set to zero and the
+#' rest rescaled, as `rlm_deconvolution()` of the reproducibility pipeline
+#' (`deconvolute_ratios_rlm()` stops on a negative coefficient).
+rlm_clipped <- function(y, mean_signature_matrix) {
+  p <- pmax(MASS::rlm(y ~ mean_signature_matrix + 0, method = "M")$coefficients, 0)
+  if (sum(p) <= 0) stop("Robust regression gave no positive coefficient.", call. = FALSE)
+  stats::setNames(p / sum(p), colnames(mean_signature_matrix))
 }
 
-#' Run one arm: one benchmark call per (n, composition), so that the
-#' likelihood carries the right n and the oracle anchor the right p.
-run_matched_core_arm <- function(
+#' Benchmark stage: one run_simulation_benchmark() call per (n,
+#' composition), so that the likelihood carries the right n and the oracle
+#' anchor the right p.
+run_fig07_benchmark <- function(
   config,
   n_replicates,
   cores = 1L,
@@ -645,18 +401,17 @@ run_matched_core_arm <- function(
   scenarios = seq_len(nrow(config)),
   ...
 ) {
-  arm <- config$arm[[1L]]
-  key <- paste(config$n_cells, config$proportions)
+  key <- paste(config$n_cells, config$composition)
   groups <- split(scenarios, key[scenarios])
   outs <- lapply(groups, function(ids) {
     theta <- config$true_theta[[ids[[1L]]]]
     run_simulation_benchmark(
       scenario_config = config,
-      deconvolution_functions = matched_core_methods(arm, theta$p, ...),
+      deconvolution_functions = fig07_methods(theta$p, ...),
       n = n_replicates,
       cores = cores,
       verbose = TRUE,
-      likelihood = .arm_likelihood(arm, theta$n_cells),
+      likelihood = crn_single_cell_likelihood(theta$n_cells),
       return_data = TRUE,
       seed = seed,
       scenarios = ids
@@ -679,6 +434,130 @@ run_matched_core_arm <- function(
     supplementary = bind("supplementary"),
     data = data
   )
+}
+
+# Contrast intervals and bootstrap ----------------------------------------------
+
+#' Wald (observed information at the estimate, delta method) and oracle
+#' intervals of every scored target, for the DeCovarT estimates of one
+#' scenario. No Wald interval on a face. The oracle is the estimate plus or
+#' minus the Cramer-Rao half-width, from the expected information at the
+#' true p (`cr_width`, named by target). The package's `oracle` interval
+#' uses the observed information at the true p, which is not positive
+#' definite on most smoke bulks (the score is not zero there).
+contrast_intervals_one <- function(bulk, p_hat, theta, cr_width, level = 0.95) {
+  z <- stats::qnorm(1 - (1 - level) / 2)
+  n <- theta$n_cells
+  rows <- lapply(seq_len(ncol(bulk)), function(i) {
+    y <- bulk[, i]
+    at <- function(p) {
+      if (any(!is.finite(p)) || min(p) < 1e-8) return(NULL)
+      v <- tryCatch(
+        DeCovarT::vcov_single_cell(p, y, theta$mu, theta$sigma,
+          mean_scale = n, variance_scale = n, scales_known = TRUE, warn = FALSE)$vcov,
+        error = function(e) NULL
+      )
+      if (is.null(v) || anyNA(v)) NULL else v
+    }
+    est <- drop(FIG07_TARGETS %*% p_hat[, i])
+    truth <- drop(FIG07_TARGETS %*% theta$p)
+    one <- function(v, method) {
+      se <- if (is.null(v)) NA_real_ else sqrt(pmax(rowSums((FIG07_TARGETS %*% v) * FIG07_TARGETS), 0))
+      tibble::tibble(
+        sample = i, method = method, target = rownames(FIG07_TARGETS),
+        estimate = est, truth = truth,
+        lower = est - z * se, upper = est + z * se
+      )
+    }
+    oracle <- tibble::tibble(
+      sample = i, method = "oracle", target = rownames(FIG07_TARGETS),
+      estimate = est, truth = truth,
+      lower = est - cr_width[rownames(FIG07_TARGETS)] / 2,
+      upper = est + cr_width[rownames(FIG07_TARGETS)] / 2
+    )
+    dplyr::bind_rows(one(at(p_hat[, i]), "wald"), oracle)
+  })
+  dplyr::bind_rows(rows)
+}
+
+#' Percentile bootstrap (L-BFGS-B) of every scored target for one bulk.
+bootstrap_targets_one <- function(y, theta, n_boot, level = 0.95, itmax = 100L,
+                                  epsilon = 1e-6) {
+  started <- proc.time()[["elapsed"]]
+  boot <- DeCovarT::bootstrap_single_cell(
+    y, theta$mu, theta$sigma,
+    n_boot = n_boot, level = level, optimiser = "lbfgsb",
+    epsilon = epsilon, itmax = itmax,
+    mean_scale = theta$n_cells, variance_scale = theta$n_cells
+  )
+  values <- FIG07_TARGETS %*% boot$estimates
+  alpha <- (1 - level) / 2
+  q <- apply(values, 1L, stats::quantile, probs = c(alpha, 1 - alpha), na.rm = TRUE)
+  tibble::tibble(
+    method = "bootstrap",
+    target = rownames(FIG07_TARGETS),
+    estimate = drop(FIG07_TARGETS %*% boot$fit$composition),
+    truth = drop(FIG07_TARGETS %*% theta$p),
+    lower = q[1L, ],
+    upper = q[2L, ],
+    n_failed = boot$n_failed,
+    elapsed_sec = proc.time()[["elapsed"]] - started
+  )
+}
+
+#' Contrast stage on the stored bulks: Wald and oracle intervals on every
+#' bulk, bootstrap on the first `n_boot_bulks`.
+# Workers of the contrast stage. They sit at top level and take every input
+# as an argument: a closure defined inside run_fig07_contrasts() ships its
+# whole frame (the benchmark, about 7 GB per worker) to each worker.
+.fig07_wald_task <- function(x) {
+  dplyr::mutate(contrast_intervals_one(x$bulk, x$p_hat, x$theta, x$cr),
+    ID = x$ID, .before = 1L)
+}
+
+.fig07_boot_task <- function(x, thetas, n_boot, itmax, epsilon) {
+  theta <- thetas[[x$k]]
+  out <- withr::with_seed(x$seed, tryCatch(
+    bootstrap_targets_one(x$y, theta, n_boot, itmax = itmax, epsilon = epsilon),
+    error = function(e) tibble::tibble(method = "bootstrap", status = conditionMessage(e))
+  ))
+  dplyr::mutate(out, ID = x$ID, sample = x$i, .before = 1L)
+}
+
+run_fig07_contrasts <- function(benchmark, config, n_boot_bulks, n_boot, cores = 1L,
+                                itmax = 100L, epsilon = 1e-6, seed = 1L,
+                                boot_scenarios = seq_len(nrow(config))) {
+  opt <- benchmark$optimisation
+  opt <- opt[opt$algorithm == "DeCovarT (L-BFGS-B)", ]
+  mapper <- function(x, f, ...) {
+    if (cores > 1L) {
+      furrr::future_map(x, f, ..., .options = furrr::furrr_options(seed = TRUE))
+    } else {
+      lapply(x, f, ...)
+    }
+  }
+  wald_inputs <- lapply(seq_len(nrow(config)), function(k) {
+    bulk <- benchmark$data[[k]]$bulk
+    rows <- opt[opt$ID == config$ID[[k]], ]
+    cr <- unlist(config[k, paste0("cr_width_", rownames(FIG07_TARGETS))])
+    names(cr) <- rownames(FIG07_TARGETS)
+    list(
+      ID = config$ID[[k]], bulk = bulk, theta = config$true_theta[[k]], cr = cr,
+      p_hat = t(as.matrix(rows[match(colnames(bulk), rows$sample_id), FIG07_TYPES]))
+    )
+  })
+  wald <- mapper(wald_inputs, .fig07_wald_task)
+  rm(wald_inputs)
+  tasks <- tidyr::expand_grid(k = boot_scenarios, i = seq_len(n_boot_bulks))
+  boot_inputs <- lapply(seq_len(nrow(tasks)), function(r) {
+    k <- tasks$k[[r]]
+    i <- tasks$i[[r]]
+    list(k = k, i = i, ID = config$ID[[k]], seed = seed + 100000L * k + i,
+      y = benchmark$data[[k]]$bulk[, i])
+  })
+  boot <- mapper(boot_inputs, .fig07_boot_task, thetas = config$true_theta,
+    n_boot = n_boot, itmax = itmax, epsilon = epsilon)
+  dplyr::bind_rows(dplyr::bind_rows(wald), dplyr::bind_rows(boot))
 }
 
 # Competitors -----------------------------------------------------------------
@@ -704,26 +583,29 @@ run_matched_core_arm <- function(
   )
 }
 
-#' Inputs of the competitor stage for one scenario
-#'
-#' The bulk per cell y / c and the true moments for the mean-based methods;
-#' shifted, rounded counts and a reference panel of `n_reference` cells (or
-#' purified profiles) per type for the reference-based methods.
-competitor_input <- function(theta, id, bulk, arm, n_reference) {
+#' Reference panel whose sample mean and covariance (divisor C - 1) equal
+#' the truth exactly.
+moment_matched_panel <- function(mu_j, sigma_j, n_cells, seed) {
+  g <- length(mu_j)
+  stopifnot(n_cells > g)
+  z <- withr::with_seed(seed, matrix(stats::rnorm(g * n_cells), g, n_cells))
+  z <- z - rowMeans(z)
+  w <- backsolve(chol(tcrossprod(z) / (n_cells - 1)), z, transpose = TRUE)
+  mu_j + crossprod(chol(sigma_j), w)
+}
+
+#' Inputs of the competitor stage for one scenario: the raw bulk and the
+#' bulk per cell y / n, the true moments, and a moment-matched reference
+#' panel with 4 pseudo-individuals. Nothing is rounded or clipped; the
+#' negative values are counted.
+competitor_input <- function(theta, id, bulk, n_reference) {
   mu <- theta$mu
-  sigma <- theta$sigma
   types <- colnames(mu)
-  scale <- if (identical(arm, "single_cell")) theta$n_cells else 1
-  sd <- sqrt(apply(sigma, 3L, diag))
-  shift <- pmax(0, ceiling(apply(4 * sd - mu, 1L, max)))
-  reference <- withr::with_seed(theta$reference_seed, {
-    lapply(stats::setNames(seq_along(types), types), function(j) {
-      x <- mu[, j] +
-        t(chol(sigma[,, j])) %*%
-          matrix(stats::rnorm(nrow(mu) * n_reference), nrow(mu))
-      dimnames(x) <- list(rownames(mu), paste0(types[[j]], "_", seq_len(n_reference)))
-      round(pmax(x + shift, 0))
-    })
+  reference <- lapply(stats::setNames(seq_along(types), types), function(j) {
+    x <- moment_matched_panel(mu[, j], theta$sigma[,, j], n_reference,
+      theta$reference_seed + j)
+    dimnames(x) <- list(rownames(mu), paste0(types[[j]], "_", seq_len(n_reference)))
+    x
   })
   cell_type <- rep(types, each = n_reference)
   individual <- paste0(
@@ -733,45 +615,33 @@ competitor_input <- function(theta, id, bulk, arm, n_reference) {
   list(
     ID = id,
     mu = mu,
-    sigma = sigma,
-    shift = shift,
-    bulk_per_cell = bulk / scale,
-    bulk_counts = round(pmax(bulk + scale * shift, 0)),
+    sigma = theta$sigma,
+    bulk = bulk,
+    bulk_per_cell = bulk / theta$n_cells,
     reference = reference,
     reference_counts = t(do.call(cbind, reference)),
     cell_type = cell_type,
-    individual = individual
+    individual = individual,
+    n_negative = c(bulk = sum(bulk < 0), reference = sum(vapply(reference, function(r) sum(r < 0), numeric(1))))
   )
 }
 
 # The R-side competitors of one scenario; every failure is kept as a status.
 competitor_one <- function(input) {
   types <- colnames(input$mu)
-  n_bulk <- ncol(input$bulk_per_cell)
+  n_bulk <- ncol(input$bulk)
   calls <- list(
     "DECALS" = function() {
       DeCovarT::deconvolute_decals(input$bulk_per_cell, input$mu, input$sigma)
     },
-    "DWLS" = function() {
-      DeCovarT::deconvolute_dwls(input$bulk_per_cell, input$mu)
-    },
-    "DeMixSC" = function() {
-      DeCovarT::deconvolute_demixsc(input$bulk_per_cell, input$mu)
-    },
+    "DWLS" = function() DeCovarT::deconvolute_dwls(input$bulk_per_cell, input$mu),
+    "DeMixSC (wNNLS)" = function() DeCovarT::deconvolute_demixsc(input$bulk_per_cell, input$mu),
     "SCDC" = function() {
-      DeCovarT::deconvolute_scdc(
-        input$bulk_counts,
-        input$reference_counts,
-        input$cell_type
-      )
+      DeCovarT::deconvolute_scdc(input$bulk, input$reference_counts, input$cell_type)
     },
     "MuSiC" = function() {
-      DeCovarT::deconvolute_music(
-        input$bulk_counts,
-        input$reference_counts,
-        input$cell_type,
-        input$individual
-      )
+      DeCovarT::deconvolute_music(input$bulk, input$reference_counts,
+        input$cell_type, input$individual)
     }
   )
   dplyr::bind_rows(lapply(names(calls), function(algorithm) {
@@ -782,51 +652,36 @@ competitor_one <- function(input) {
     )
     elapsed <- proc.time()[["elapsed"]] - started
     if (inherits(estimate, "error")) {
-      return(.competitor_long(
-        input$ID, algorithm, NULL, types, n_bulk, elapsed,
-        paste("error:", conditionMessage(estimate))
-      ))
+      return(.competitor_long(input$ID, algorithm, NULL, types, n_bulk, elapsed,
+        paste("error:", conditionMessage(estimate))))
     }
     .competitor_long(input$ID, algorithm, estimate, types, n_bulk, elapsed, "ok")
   }))
 }
 
-#' Every competitor on the selected scenarios of one arm
-run_matched_core_competitors <- function(
-  benchmark,
-  config,
-  ids,
-  n_bulks,
-  n_reference,
-  cores = 1L
-) {
-  arm <- config$arm[[1L]]
+#' Every competitor on the selected scenarios
+run_fig07_competitors <- function(benchmark, config, ids, n_reference, cores = 1L) {
   inputs <- lapply(ids, function(i) {
-    competitor_input(
-      config$true_theta[[i]],
-      config$ID[[i]],
-      benchmark$data[[i]]$bulk[, seq_len(n_bulks), drop = FALSE],
-      arm,
-      n_reference
-    )
+    competitor_input(config$true_theta[[i]], config$ID[[i]],
+      benchmark$data[[i]]$bulk, n_reference)
   })
+  negatives <- dplyr::bind_rows(lapply(inputs, function(x) {
+    tibble::tibble(ID = x$ID, bulk = x$n_negative[["bulk"]],
+      reference = x$n_negative[["reference"]])
+  }))
   r_side <- if (cores > 1L) {
-    furrr::future_map(
-      inputs,
-      competitor_one,
-      .options = furrr::furrr_options(seed = TRUE)
-    )
+    furrr::future_map(inputs, competitor_one, .options = furrr::furrr_options(seed = TRUE))
   } else {
     lapply(inputs, competitor_one)
   }
-  batch <- function(methods, counts) {
+  batch <- function(methods, raw) {
     scenarios <- lapply(inputs, function(x) {
       list(
         scenario_id = x$ID,
-        bulk = if (counts) x$bulk_counts else x$bulk_per_cell,
-        reference = if (counts) x$reference else lapply(x$reference, function(r) r - x$shift),
+        bulk = if (raw) x$bulk else x$bulk_per_cell,
+        reference = x$reference,
         individual = split(x$individual, x$cell_type)[colnames(x$mu)],
-        mean_signature_matrix = if (counts) x$mu + x$shift else x$mu,
+        mean_signature_matrix = x$mu,
         Sigma = x$sigma
       )
     })
@@ -838,297 +693,183 @@ run_matched_core_competitors <- function(
       }
     )
   }
-  dplyr::bind_rows(
-    dplyr::bind_rows(r_side),
-    batch("ReDeconv", counts = FALSE),
-    batch(c("MEAD", "RNA-Sieve"), counts = TRUE)
+  list(
+    estimates = dplyr::bind_rows(
+      dplyr::bind_rows(r_side),
+      batch("ReDeconv", raw = FALSE),
+      batch(c("MEAD", "RNA-Sieve"), raw = TRUE)
+    ),
+    negatives = negatives
   )
 }
 
-#' Score the competitors with the likelihood of their arm and n
-score_matched_core_competitors <- function(benchmark, competitors, config, n_bulks) {
+#' Score the competitors with the likelihood of their n
+score_fig07_competitors <- function(benchmark, competitors, config) {
   ids <- which(config$ID %in% competitors$scenario_id)
-  key <- paste(config$n_cells[ids])
-  scored <- lapply(split(ids, key), function(group) {
-    stub <- list(
-      data = lapply(benchmark$data[group], function(d) {
-        keep <- seq_len(n_bulks)
-        list(
-          bulk = d$bulk[, keep, drop = FALSE],
-          truth = d$truth[, keep, drop = FALSE]
-        )
-      })
-    )
-    theta <- config$true_theta[[group[[1L]]]]
-    score_competitors(
-      stub,
-      competitors,
-      config[group, ],
-      likelihood = .arm_likelihood(config$arm[[1L]], theta$n_cells)
-    )
+  scored <- lapply(split(ids, config$n_cells[ids]), function(group) {
+    stub <- list(data = lapply(benchmark$data[group], function(d) d[c("bulk", "truth")]))
+    score_competitors(stub, competitors, config[group, ],
+      likelihood = crn_single_cell_likelihood(config$n_cells[[group[[1L]]]]))
   })
   for (name in c("monte_carlo", "optimisation", "intervals")) {
-    benchmark[[name]] <- dplyr::bind_rows(
-      benchmark[[name]],
-      dplyr::bind_rows(lapply(scored, `[[`, name))
-    )
+    benchmark[[name]] <- dplyr::bind_rows(benchmark[[name]],
+      dplyr::bind_rows(lapply(scored, `[[`, name)))
   }
   for (name in c("global", "cell_type")) {
-    benchmark$regression[[name]] <- dplyr::bind_rows(
-      benchmark$regression[[name]],
-      dplyr::bind_rows(lapply(scored, function(s) s$regression[[name]]))
-    )
+    benchmark$regression[[name]] <- dplyr::bind_rows(benchmark$regression[[name]],
+      dplyr::bind_rows(lapply(scored, function(s) s$regression[[name]])))
   }
   benchmark
 }
 
-# Results and figures --------------------------------------------------------
+# Metrics -----------------------------------------------------------------------
 
-#' One row per (scenario, method): RMSE over the J proportions and bulks,
-#' with its Monte Carlo standard error (delta method), and the paired
-#' difference to `reference` with its standard error.
-matched_core_rmse <- function(benchmark, reference = "GLS (oracle)") {
-  types <- colnames(benchmark$theta_true[[1L]]$mu)
-  truth <- do.call(rbind, lapply(benchmark$theta_true, function(th) th$p[types]))
+#' Per-bulk errors of every scored target (marginals, contrasts), one row
+#' per (ID, algorithm, sample_id, target).
+fig07_errors <- function(benchmark) {
   opt <- benchmark$optimisation
-  err <- as.matrix(opt[types]) - truth[opt$ID, , drop = FALSE]
-  opt$sq <- rowMeans(err^2)
-  per_bulk <- opt[c("ID", "algorithm", "sample_id", "sq")]
-  ref <- dplyr::rename(
-    per_bulk[per_bulk$algorithm == reference, c("ID", "sample_id", "sq")],
-    sq_ref = "sq"
+  truth <- do.call(rbind, lapply(benchmark$theta_true, function(th) th$p[FIG07_TYPES]))
+  err <- (as.matrix(opt[FIG07_TYPES]) - truth[opt$ID, , drop = FALSE]) %*% t(FIG07_TARGETS)
+  tibble::tibble(
+    ID = rep(opt$ID, ncol(err)),
+    algorithm = rep(opt$algorithm, ncol(err)),
+    sample_id = rep(opt$sample_id, ncol(err)),
+    target = rep(colnames(err), each = nrow(err)),
+    error = as.numeric(err)
   )
-  per_bulk <- dplyr::left_join(per_bulk, ref, by = c("ID", "sample_id"))
-  per_bulk |>
+}
+
+#' One row per (scenario, method, target): bias, RMSE and its Monte Carlo
+#' standard error (delta method), and the paired RMSE difference to
+#' `reference` with its standard error. "global" is the RMSE over the four
+#' proportions.
+fig07_rmse <- function(benchmark, reference = "GLS (oracle)") {
+  e <- fig07_errors(benchmark)
+  glob <- e[e$target %in% FIG07_TYPES, ] |>
+    dplyr::summarise(sq = mean(.data$error^2), .by = c("ID", "algorithm", "sample_id")) |>
+    dplyr::mutate(target = "global", .before = "sq")
+  per <- dplyr::bind_rows(
+    dplyr::mutate(e, sq = .data$error^2),
+    glob
+  )
+  ref <- per[per$algorithm == reference, c("ID", "sample_id", "target", "sq")] |>
+    dplyr::rename(sq_ref = "sq")
+  per |>
+    dplyr::left_join(ref, by = c("ID", "sample_id", "target")) |>
     dplyr::summarise(
       n_bulks = sum(is.finite(.data$sq)),
+      bias = mean(.data$error, na.rm = TRUE),
       rmse = sqrt(mean(.data$sq, na.rm = TRUE)),
       rmse_ref = sqrt(mean(.data$sq_ref[is.finite(.data$sq)], na.rm = TRUE)),
-      mcse = stats::sd(.data$sq, na.rm = TRUE) /
-        (2 * .data$rmse * sqrt(.data$n_bulks)),
-      # Paired delta method on RMSE_A - RMSE_B = sqrt(mean a) - sqrt(mean b).
+      mcse = stats::sd(.data$sq, na.rm = TRUE) / (2 * .data$rmse * sqrt(.data$n_bulks)),
       delta = .data$rmse - .data$rmse_ref,
       delta_mcse = stats::sd(
         .data$sq / (2 * .data$rmse) - .data$sq_ref / (2 * .data$rmse_ref),
         na.rm = TRUE
       ) / sqrt(.data$n_bulks),
-      .by = c("ID", "algorithm")
+      .by = c("ID", "algorithm", "target")
     ) |>
     dplyr::left_join(benchmark$config, by = "ID")
 }
 
-.arm_label <- function(arm, n_cells) {
-  ifelse(arm == "population", "population", sprintf("single cell, n = %s", prettyNum(n_cells, big.mark = ",")))
-}
+# CP1 smoke checks ----------------------------------------------------------------
 
-.proportion_levels <- c("balanced", "moderately unbalanced", "highly unbalanced")
-
-#' Figure 7a: share of the Fisher information of the 1-2 contrast carried by
-#' the covariance, by law and n (realisation 1)
-plot_matched_core_information <- function(config, family = "EEV") {
-  d <- config[config$realisation == 1L & config$cov_family == family, ]
-  d$column <- factor(
-    .arm_label(d$arm, d$n_cells),
-    levels = c(sprintf("single cell, n = %s", prettyNum(c(100, 1000, 10000), big.mark = ",")), "population")
-  )
-  d <- tidyr::pivot_longer(
-    d,
-    c("information_mean_contrast", "information_cov_contrast"),
-    names_to = "part",
-    values_to = "information"
-  )
-  d$part <- factor(
-    ifelse(d$part == "information_cov_contrast", "covariance", "mean"),
-    levels = c("covariance", "mean")
-  )
-  d$proportions <- factor(d$proportions, .proportion_levels)
-  ggplot2::ggplot(
-    d,
-    ggplot2::aes(x = factor(.data$f_target), y = .data$information, fill = .data$part)
-  ) +
-    ggplot2::geom_col(position = "fill", width = 0.75) +
-    ggplot2::facet_grid(
-      rows = ggplot2::vars(.data$proportions),
-      cols = ggplot2::vars(.data$column)
-    ) +
-    ggplot2::scale_fill_manual(
-      values = c(mean = "#1D4E89", covariance = "#D55E00"),
-      name = "Information from"
-    ) +
-    ggplot2::scale_y_continuous(
-      labels = scales::label_percent(),
-      breaks = c(0, 0.5, 1),
-      expand = c(0, 0)
-    ) +
-    ggplot2::labs(
-      x = bquote("Calibration target " * f^"*" * " (at n = " * .(FIG07_N0) * " and the barycentre)"),
-      y = "Share of the information of p1 - p2",
-      title = sprintf("%s: the covariance share falls with n under the single-cell law only", family)
-    ) +
-    theme_decovart_facets() +
-    ggplot2::theme(legend.position = "top", panel.spacing.y = grid::unit(1, "lines"))
-}
-
-#' Figure 7b: RMSE of DeCovarT minus RMSE of GLS frozen at the true p,
-#' against the realised covariance share; one line per realisation
-plot_matched_core_delta <- function(rmse, method = "Newton-Raphson", family = "EEV") {
-  d <- rmse[rmse$algorithm == method & rmse$cov_family == family, ]
-  d$column <- factor(
-    .arm_label(d$arm, d$n_cells),
-    levels = c(sprintf("single cell, n = %s", prettyNum(c(100, 1000, 10000), big.mark = ",")), "population")
-  )
-  d$proportions <- factor(d$proportions, .proportion_levels)
-  ggplot2::ggplot(
-    d,
-    ggplot2::aes(x = .data$f_cov, y = .data$delta, group = .data$realisation)
-  ) +
-    ggplot2::geom_hline(yintercept = 0, colour = "grey50", linewidth = 0.3) +
-    ggplot2::geom_line(colour = "grey60", linewidth = 0.4) +
-    ggplot2::geom_pointrange(
-      ggplot2::aes(
-        ymin = .data$delta - 2 * .data$delta_mcse,
-        ymax = .data$delta + 2 * .data$delta_mcse
-      ),
-      colour = "#1D4E89",
-      size = 0.15
-    ) +
-    ggplot2::facet_grid(
-      rows = ggplot2::vars(.data$proportions),
-      cols = ggplot2::vars(.data$column),
-      scales = "free"
-    ) +
-    ggplot2::scale_x_continuous(
-      labels = scales::label_percent(),
-      breaks = scales::breaks_extended(n = 3)
-    ) +
-    ggplot2::labs(
-      x = "Realised covariance share of the Fisher information, f_cov (free scale per column)",
-      y = "RMSE(DeCovarT) - RMSE(GLS at the true p)",
-      title = sprintf("%s: the gain over GLS grows with f_cov under the single-cell law only", family)
-    ) +
-    theme_decovart_facets()
-}
-
-#' Figure 7c: RMSE of DeCovarT against the component overlap, coloured by
-#' the realised covariance share
-plot_matched_core_overlap <- function(rmse, method = "Newton-Raphson", family = "EEV") {
-  d <- rmse[rmse$algorithm == method & rmse$cov_family == family, ]
-  d$law <- ifelse(d$arm == "population", "population", "single cell")
-  d$proportions <- factor(d$proportions, .proportion_levels)
-  ggplot2::ggplot(
-    d,
-    ggplot2::aes(x = .data$overlap, y = .data$rmse, colour = .data$f_cov, shape = .data$law)
-  ) +
-    ggplot2::geom_point(size = 1.8, alpha = 0.85) +
-    ggplot2::facet_wrap(ggplot2::vars(.data$proportions), nrow = 1L) +
-    ggplot2::scale_x_log10() +
-    ggplot2::scale_y_log10() +
-    colorspace::scale_colour_continuous_sequential(
-      palette = "Viridis",
-      rev = FALSE,
-      labels = scales::label_percent(),
-      name = "f_cov"
-    ) +
-    ggplot2::scale_shape_manual(values = c("single cell" = 16, population = 2), name = "Law") +
-    ggplot2::labs(
-      x = "Overlap of the component laws at the bulk scale (MixSim, log scale)",
-      y = "RMSE of DeCovarT (log scale)",
-      title = sprintf("%s: RMSE rises with overlap; a larger f_cov does not lower it", family)
-    ) +
-    theme_decovart_facets()
-}
-
-#' Figure 7e: observed RMSE difference against the Cramer-Rao prediction
-#' sqrt(tr I_full^-1 / J) - sqrt(tr I_mean^-1 / J); dashed: identity
-plot_matched_core_predicted <- function(rmse, method = "Newton-Raphson") {
-  d <- rmse[rmse$algorithm == method, ]
-  d$predicted <- d$cr_rmse_full - d$cr_rmse_mean
-  d$column <- factor(
-    .arm_label(d$arm, d$n_cells),
-    levels = c(sprintf("single cell, n = %s", prettyNum(c(100, 1000, 10000), big.mark = ",")), "population")
-  )
-  d$proportions <- factor(d$proportions, .proportion_levels)
-  ggplot2::ggplot(
-    d,
-    ggplot2::aes(
-      x = .data$predicted,
-      y = .data$delta,
-      colour = .data$cov_family,
-      shape = .data$cov_family
-    )
-  ) +
-    ggplot2::geom_abline(slope = 1, intercept = 0, linetype = 2, colour = "grey50") +
-    ggplot2::geom_hline(yintercept = 0, colour = "grey80", linewidth = 0.3) +
-    ggplot2::geom_point(size = 1.4, alpha = 0.8) +
-    ggplot2::facet_grid(
-      rows = ggplot2::vars(.data$proportions),
-      cols = ggplot2::vars(.data$column),
-      scales = "free"
-    ) +
-    ggplot2::scale_x_continuous(breaks = scales::breaks_extended(n = 3)) +
-    ggplot2::scale_colour_manual(values = c(EEV = "#1D4E89", VII = "#D55E00"), name = "Covariance family") +
-    ggplot2::scale_shape_manual(values = c(EEV = 16, VII = 17), name = "Covariance family") +
-    ggplot2::labs(
-      x = "Cramer-Rao prediction: RMSE(full information) - RMSE(mean information) (free scales)",
-      y = "Observed RMSE(DeCovarT) - RMSE(GLS at the true p)",
-      title = "Single-cell gains follow the predicted ranking at a fraction of its size; population gains do not"
-    ) +
-    theme_decovart_facets() +
-    ggplot2::theme(legend.position = "top", panel.spacing.x = grid::unit(1.2, "lines"))
-}
-
-render_matched_core_figures <- function(benchmark, out_dir) {
-  rmse <- matched_core_rmse(benchmark)
-  saveRDS(rmse, file.path(out_dir, "fig07_rmse.rds"))
-  figures <- list(fig07e_predicted_gain = list(plot_matched_core_predicted(rmse), 11, 7))
-  for (family in intersect(FIG07_FAMILIES, unique(benchmark$config$cov_family))) {
-    suffix <- if (identical(family, "EEV")) "" else paste0("_", tolower(family))
-    figures[[paste0("fig07a_information_share", suffix)]] <-
-      list(plot_matched_core_information(benchmark$config, family), 10, 7)
-    figures[[paste0("fig07b_delta_rmse", suffix)]] <-
-      list(plot_matched_core_delta(rmse, family = family), 10, 7)
-    figures[[paste0("fig07c_rmse_overlap", suffix)]] <-
-      list(plot_matched_core_overlap(rmse, family = family), 10, 4)
+#' Checks of the smoke run: DeCovarT = GLS (oracle) on interior bulks of
+#' the EEE families (matched, and spherical D = I), optimiser tolerance,
+#' runtime per bulk.
+fig07_smoke_checks <- function(benchmark, config, itmax, epsilon) {
+  opt <- benchmark$optimisation
+  wide <- function(alg) {
+    x <- opt[opt$algorithm == alg, c("ID", "sample_id", FIG07_TYPES)]
+    x[order(x$ID, x$sample_id), ]
   }
-  for (name in names(figures)) {
-    ggplot2::ggsave(
-      file.path(out_dir, paste0(name, ".svg")),
-      figures[[name]][[1L]],
-      device = svglite::svglite,
-      width = figures[[name]][[2L]],
-      height = figures[[name]][[3L]]
-    )
-  }
-  invisible(rmse)
+  dec <- wide("DeCovarT (L-BFGS-B)")
+  gls <- wide("GLS (oracle)")
+  stopifnot(identical(dec$ID, gls$ID), identical(dec$sample_id, gls$sample_id))
+  eee <- dec$ID %in% config$ID[config$cov_family == "EEE"]
+  interior <- apply(as.matrix(gls[FIG07_TYPES]), 1L, min) > 1e-3
+  gap <- apply(abs(as.matrix(dec[FIG07_TYPES]) - as.matrix(gls[FIG07_TYPES])), 1L, max)
+  # Log-likelihood of GLS (oracle) minus that of DeCovarT: zero when both
+  # reach the same maximum; the gap in p can stay larger along flat directions.
+  rows <- which(eee & interior)
+  dll <- vapply(rows, function(r) {
+    k <- match(dec$ID[[r]], config$ID)
+    theta <- config$true_theta[[k]]
+    y <- benchmark$data[[k]]$bulk[, dec$sample_id[[r]]]
+    ll <- function(p) loglik_single_cell(p, y, theta$mu, theta$sigma, theta$n_cells, theta$n_cells)
+    ll(as.numeric(gls[r, FIG07_TYPES])) - ll(as.numeric(dec[r, FIG07_TYPES]))
+  }, numeric(1))
+  matched <- tibble::tibble(
+    check = "matched EEE: |DeCovarT - GLS (oracle)| on interior bulks",
+    n = length(rows),
+    max = max(gap[rows]),
+    q95 = stats::quantile(gap[rows], 0.95),
+    max_loglik_gap = max(dll)
+  )
+  # Spherical EEE: D = I, every type kappa I.
+  k <- which(config$cov_family == "EEE" & config$n_genes == min(FIG07_G) &
+    config$n_cells == FIG07_N0 & config$rho == FIG07_RHO[[1L]])[[1L]]
+  theta <- config$true_theta[[k]]
+  sigma_iso <- array(diag(nrow(theta$mu)), dim(theta$sigma))
+  bulk <- benchmark$data[[k]]$bulk
+  n <- theta$n_cells
+  sph <- vapply(seq_len(ncol(bulk)), function(i) {
+    y <- bulk[, i]
+    a <- deconvolute_single_cell(y, theta$mu, sigma_iso, epsilon = epsilon, itmax = itmax,
+      mean_scale = n, variance_scale = n, optimiser = "lbfgsb")$composition
+    b <- deconvolute_ratios_gls(y / n, theta$mu, sigma_iso, p_frozen = theta$p, law = "single_cell")
+    if (min(b) > 1e-3) max(abs(a - b)) else NA_real_
+  }, numeric(1))
+  spherical <- tibble::tibble(
+    check = "spherical EEE (D = I): |DeCovarT - GLS (oracle)| on interior bulks",
+    n = sum(is.finite(sph)), max = max(sph, na.rm = TRUE),
+    q95 = stats::quantile(sph, 0.95, na.rm = TRUE)
+  )
+  # Tolerance: refit with itmax 1000 and epsilon 1e-10 at the largest G.
+  ks <- which(config$n_genes == max(FIG07_G) & config$cov_family == "EEV" & config$rho == FIG07_RHO[[1L]])
+  tol <- unlist(lapply(ks, function(k) {
+    theta <- config$true_theta[[k]]
+    bulk <- benchmark$data[[k]]$bulk
+    n <- theta$n_cells
+    vapply(seq_len(min(5L, ncol(bulk))), function(i) {
+      fit <- function(it, eps) {
+        deconvolute_single_cell(bulk[, i], theta$mu, theta$sigma, epsilon = eps,
+          itmax = it, mean_scale = n, variance_scale = n, optimiser = "lbfgsb")$composition
+      }
+      max(abs(fit(itmax, epsilon) - fit(5000L, 1e-15)))
+    }, numeric(1))
+  }))
+  tolerance <- tibble::tibble(
+    check = sprintf("L-BFGS-B: itmax %d -> 5000, epsilon %g -> 1e-15 (G = %d)",
+      itmax, epsilon, max(FIG07_G)),
+    n = length(tol), max = max(tol), q95 = stats::quantile(tol, 0.95)
+  )
+  dplyr::bind_rows(matched, spherical, tolerance)
 }
 
 if (
   interactive() ||
     any(grepl(
       "fig07_matched_core\\.R$",
-      sub(
-        "^--file=",
-        "",
-        grep("^--file=", commandArgs(trailingOnly = FALSE), value = TRUE)
-      )
+      sub("^--file=", "", grep("^--file=", commandArgs(trailingOnly = FALSE), value = TRUE))
     ))
 ) {
   SMOKE <- identical(Sys.getenv("FIG07_SMOKE"), "1")
   N_REPLICATES <- if (SMOKE) 10L else 1000L
   N_BOOT <- if (SMOKE) 19L else 999L
-  N_COMPETITOR <- if (SMOKE) 10L else 200L
-  C_REFERENCE <- if (SMOKE) 30L else 200L
-  # Half of the machine's cores (44 of 88); one in a smoke run.
-  CORES <- if (SMOKE) 1L else as.integer(Sys.getenv("FIG07_CORES", parallel::detectCores() %/% 2L))
+  N_BOOT_BULKS <- if (SMOKE) 2L else as.integer(Sys.getenv("FIG07_BOOT_BULKS", "200"))
+  C_REFERENCE <- 500L
+  CORES <- as.integer(Sys.getenv("FIG07_CORES", if (SMOKE) "8" else "38"))
   POSTPROCESS_ONLY <- identical(Sys.getenv("FIG07_POSTPROCESS_ONLY"), "1")
   RESUME <- identical(Sys.getenv("FIG07_RESUME"), "1")
   OUT_DIR <- file.path("output", if (SMOKE) "fig07_smoke" else "fig07")
   BENCHMARK_FILE <- file.path(OUT_DIR, "fig07_benchmark.rds")
   CHECKPOINT_FILE <- file.path(OUT_DIR, "fig07_checkpoint_main.rds")
-  SEED <- 20261130L
-  SEED_MEAN <- 20260807L # R2's mean signature
-  ITMAX <- 100L
-  EPSILON <- 1e-6
+  SEED <- 20261208L
+  # CP1: at epsilon 1e-6 (factr 4.5e9) L-BFGS-B stopped up to 0.09 from the
+  # matched-EEE optimum; 1e-14 reaches it to 2e-10 nats at about 0.02 s a fit.
+  ITMAX <- 1000L
+  EPSILON <- 1e-14
 
   library(DeCovarT)
   local({
@@ -1137,186 +878,66 @@ if (
       max(abs(crossprod(chol(a)) - a)) > 1e-10 ||
         max(abs(solve(a) %*% a - diag(64L))) > 1e-8
     ) {
-      stop(
-        "BLAS returns wrong chol()/solve(); set OPENBLAS_CORETYPE=Haswell ",
-        "before starting R.",
-        call. = FALSE
-      )
+      stop("BLAS returns wrong chol()/solve(); set OPENBLAS_CORETYPE=Haswell ",
+        "before starting R.", call. = FALSE)
     }
   })
   source(file.path("scripts", "benchmark_metrics", "benchmark_artefacts.R"))
-  stopifnot(requireNamespace("MixSim", quietly = TRUE))
   dir.create(OUT_DIR, recursive = TRUE, showWarnings = FALSE)
-
-  cli::cli_h1("Figure 07: matched core, single-cell and population laws")
+  cli::cli_h1("Figure 07: hierarchical matched core")
 
   if (!POSTPROCESS_ONLY) {
-    types <- paste0("celltype_", 1:3)
-    mu <- generate_mean_signature_matrix(
-      n_genes = 20L,
-      n_celltypes = 3L,
-      mean_scale = 10,
-      target_gram = matrix(
-        c(1, 0.8, 0.1, 0.8, 1, 0.1, 0.1, 0.1, 1),
-        nrow = 3L,
-        dimnames = list(types, types)
-      ),
-      seed = SEED_MEAN,
-      nonnegative = TRUE,
-      celltype_names = types
-    )
-    covariances <- build_matched_core_covariances(mu, seed = SEED)
-    volume <- build_volume_covariances(covariances)
-    cli::cli_alert_info(
-      "Scale kappa = {.val {signif(covariances$kappa, 4)}}; t_max = {.val {round(covariances$t_max, 3)}}; M1 = {.val {signif(covariances$m1, 4)}}; realised cosines {.val {round((crossprod(mu) / tcrossprod(sqrt(colSums(mu^2))))[upper.tri(diag(3))], 3)}}."
-    )
-    vol_range <- range(unlist(lapply(volume$realisations, function(r) r[[length(r)]]$volumes)))
-    cli::cli_alert_info(
-      "VII volumes at f* = {max(FIG07_TARGETS)}: from {.val {signif(vol_range[1], 3)}} to {.val {signif(vol_range[2], 3)}} (times kappa)."
-    )
-    one_family <- function(cv) {
-      if (SMOKE) {
-        build_matched_core_config(
-          cv,
-          n_cells = c(100L, 10000L),
-          realisations = 1:2,
-          targets = c(0, max(FIG07_TARGETS)),
-          seed = SEED
-        )
-      } else {
-        build_matched_core_config(cv, seed = SEED)
-      }
+    config <- fig07_config(SEED)
+    design <- config[setdiff(names(config), "true_theta")]
+    utils::write.csv(design, file.path(OUT_DIR, "fig07_design.csv"), row.names = FALSE)
+    cp0 <- fig07_check_design(config)
+    for (k in names(cp0)) {
+      if (cp0[[k]]) cli::cli_alert_success("CP0 {k}") else cli::cli_alert_danger("CP0 {k}")
     }
-    by_family <- lapply(list(covariances, volume), one_family)
-    config <- list(
-      single_cell = dplyr::bind_rows(lapply(by_family, `[[`, "single_cell")),
-      population = dplyr::bind_rows(lapply(by_family, `[[`, "population"))
-    )
-    if (SMOKE) {
-      config <- lapply(config, function(x) x[x$proportions %in% c("balanced", "highly unbalanced"), ])
-    }
+    if (!all(cp0)) stop("CP0 failed: ", toString(names(cp0)[!cp0]), call. = FALSE)
     cli::cli_alert_info(
-      "{.val {nrow(config$single_cell)}} single-cell and {.val {nrow(config$population)}} population scenarios, N = {.val {N_REPLICATES}}, {.val {CORES}} workers."
+      "{.val {nrow(config)}} scenarios, N = {.val {N_REPLICATES}}, bootstrap B = {.val {N_BOOT}} on {.val {N_BOOT_BULKS}} bulks, {.val {CORES}} workers."
     )
-    if (CORES > 1L) {
-      future::plan(future::multisession, workers = CORES)
-    }
+    if (CORES > 1L) future::plan(future::multisession, workers = CORES)
     started <- proc.time()[["elapsed"]]
 
     if (RESUME && file.exists(CHECKPOINT_FILE)) {
-      arms <- readRDS(CHECKPOINT_FILE)
+      run <- readRDS(CHECKPOINT_FILE)
     } else {
-      arms <- lapply(config, function(cfg) {
-        cli::cli_h2("Arm: {cfg$arm[[1L]]}")
-        run_matched_core_arm(
-          cfg,
-          n_replicates = N_REPLICATES,
-          cores = CORES,
-          seed = SEED,
-          itmax = ITMAX,
-          epsilon = EPSILON
-        )
-      })
-      sc <- config$single_cell
-      boot_ids <- which(
-        sc$cov_family == "EEV" &
-          sc$realisation == 1L &
-          sc$f_target %in% c(0, max(FIG07_TARGETS)) &
-          sc$proportions %in% c("balanced", "highly unbalanced")
-      )
-      cli::cli_alert_info("Parametric bootstrap on {length(boot_ids)} scenarios.")
-      boot <- run_matched_core_arm(
-        sc,
-        n_replicates = N_REPLICATES,
-        cores = CORES,
-        seed = SEED,
-        scenarios = boot_ids,
-        itmax = ITMAX,
-        epsilon = EPSILON,
-        bootstrap = TRUE,
-        n_boot = N_BOOT
-      )
-      arms$single_cell$intervals <- dplyr::bind_rows(
-        arms$single_cell$intervals,
-        boot$intervals
-      )
-      rm(boot)
-      saveRDS(arms, CHECKPOINT_FILE)
+      cli::cli_h2("Benchmark stage")
+      run <- run_fig07_benchmark(config, n_replicates = N_REPLICATES, cores = CORES,
+        seed = SEED, itmax = ITMAX, epsilon = EPSILON)
+      run$theta_true <- stats::setNames(config$true_theta, config$ID)
+      saveRDS(run, CHECKPOINT_FILE)
     }
+    cli::cli_alert_info("Benchmark stage: {.val {round(proc.time()[['elapsed']] - started)}} s.")
 
-    for (arm in names(arms)) {
-      cfg <- config[[arm]]
-      ids <- which(cfg$realisation == 1L)
-      cli::cli_h2("Competitors, arm {arm}: {length(ids)} scenarios")
-      competitors <- run_matched_core_competitors(
-        arms[[arm]],
-        cfg,
-        ids,
-        n_bulks = min(N_COMPETITOR, N_REPLICATES),
-        n_reference = C_REFERENCE,
-        cores = CORES
-      )
-      arms[[arm]]$competitor_status <- unique(
-        competitors[c("scenario_id", "algorithm", "status")]
-      )
-      arms[[arm]] <- score_matched_core_competitors(
-        arms[[arm]],
-        competitors,
-        cfg,
-        n_bulks = min(N_COMPETITOR, N_REPLICATES)
-      )
-    }
+    cli::cli_h2("Contrast intervals and bootstrap")
+    t1 <- proc.time()[["elapsed"]]
+    run$contrast_intervals <- run_fig07_contrasts(run, config, N_BOOT_BULKS, N_BOOT,
+      cores = CORES, itmax = ITMAX, epsilon = EPSILON, seed = SEED)
+    cli::cli_alert_info("Contrast stage: {.val {round(proc.time()[['elapsed']] - t1)}} s.")
 
-    # One benchmark: the population arm after the single-cell arm.
-    config_all <- dplyr::bind_rows(config$single_cell, config$population)
-    benchmark <- list()
-    for (name in c("monte_carlo", "optimisation", "intervals", "descriptors", "supplementary")) {
-      benchmark[[name]] <- dplyr::bind_rows(lapply(arms, `[[`, name))
+    cli::cli_h2("Competitors")
+    t2 <- proc.time()[["elapsed"]]
+    comp <- run_fig07_competitors(run, config, seq_len(nrow(config)),
+      n_reference = C_REFERENCE, cores = CORES)
+    run$competitor_status <- unique(comp$estimates[c("scenario_id", "algorithm", "status")])
+    run$negatives <- comp$negatives
+    run <- score_fig07_competitors(run, comp$estimates, config)
+    cli::cli_alert_info("Competitor stage: {.val {round(proc.time()[['elapsed']] - t2)}} s; negative values: bulk {.val {sum(comp$negatives$bulk)}}, reference {.val {sum(comp$negatives$reference)}}.")
+
+    if (SMOKE) {
+      run$smoke_checks <- fig07_smoke_checks(run, config, ITMAX, EPSILON)
+      print(run$smoke_checks)
     }
-    benchmark$regression <- list(
-      global = dplyr::bind_rows(lapply(arms, function(a) a$regression$global)),
-      cell_type = dplyr::bind_rows(lapply(arms, function(a) a$regression$cell_type))
-    )
-    benchmark$data <- c(arms$single_cell$data, arms$population$data)
-    benchmark$paired <- dplyr::bind_rows(lapply(arms, `[[`, "competitor_status"))
-    cli::cli_alert_success(
-      "Benchmark finished in {.val {round(proc.time()[['elapsed']] - started)}} s."
-    )
     meta <- benchmark_meta(SEED, N_REPLICATES, C_REFERENCE)
-    meta$kappa <- covariances$kappa
-    meta$vii_volumes <- lapply(volume$realisations, function(r) r[[length(r)]]$volumes)
-    meta$n_competitor <- N_COMPETITOR
-    save_benchmark(benchmark, config_all, meta, BENCHMARK_FILE)
-  }
-
-  benchmark <- readRDS(BENCHMARK_FILE)
-  render_matched_core_figures(benchmark, OUT_DIR)
-  # fig03-style diagnostic books (multi-page PDFs), realisation 1;
-  # FIG07_BOOKS=0 skips them.
-  if (!identical(Sys.getenv("FIG07_BOOKS"), "0")) {
-    source(file.path("scripts", "visualisation", "load_visualisation.R"))
-    plot_data <- figure_plot_data(benchmark, figure = "fig07")
-    saveRDS(plot_data, file.path(OUT_DIR, "fig07_plot_data.rds"))
-    for (folder in c("density_visualisations", "performance_visualisations")) {
-      dir.create(file.path(OUT_DIR, folder), showWarnings = FALSE)
-    }
-    for (stem in names(plot_data)) {
-      tryCatch(
-        render_figure_from_data(stem, plot_data, OUT_DIR),
-        error = function(e) {
-          cli::cli_alert_warning("Book {stem} not drawn: {conditionMessage(e)}")
-        }
-      )
-    }
-  }
-  if (!SMOKE) {
-    target <- file.path("vignettes", "figures", "fig07")
-    dir.create(target, showWarnings = FALSE, recursive = TRUE)
-    file.copy(
-      list.files(OUT_DIR, pattern = "^fig07[a-z]_.*\\.svg$", full.names = TRUE),
-      target,
-      overwrite = TRUE
-    )
+    meta$n_boot <- N_BOOT
+    meta$n_boot_bulks <- N_BOOT_BULKS
+    meta$cp0 <- cp0
+    meta$elapsed_sec <- proc.time()[["elapsed"]] - started
+    save_benchmark(run, config, meta, BENCHMARK_FILE)
+    cli::cli_alert_success("Benchmark finished in {.val {round(meta$elapsed_sec)}} s.")
   }
   cli::cli_alert_success("Figure 07 written to {.file {OUT_DIR}}.")
 }

@@ -722,8 +722,9 @@ network factors are already part of
 
 ### Repeated profiles at a fixed composition {#sec-s5-fixed-profiles}
 
-Every planned experiment below is run on the frame of the matched core
-([§2.4](R2-matched-core.html)): $G=20$ genes, $J=3$ types, the same mean
+Every planned experiment below is run on the frame of the first matched
+core ($G=20$ genes, $J=3$ types; replaced in [§2.4](R2-matched-core.html)
+by a four-type design): the same mean
 profiles and covariances, and $B=500$ to $1000$ independent bulks at
 exactly the same composition $\boldsymbol p$. Repeated bulks at one
 $\boldsymbol p$ estimate the conditional bias, root mean square error and

@@ -8,10 +8,20 @@
 
 #' @describeIn deconvolute_ratios_Marquardt_Levenberg Linear baseline
 #'   \eqn{\hat{\boldsymbol{y}}=\boldsymbol{\mu}\hat{\boldsymbol{p}}} via nu-SVR
-#'   (CIBERSORT-style); no covariance prior is used.
+#'   (CIBERSORT-style); no covariance prior is used. As in CIBERSORT
+#'   \insertCite{newmanRobustEnumerationCell2015}{DeCovarT}, the signature is
+#'   standardised by its global mean and standard deviation and the bulk by
+#'   its own before the fit.
 #' @export
 deconvolute_ratios_cibersort <- function(y, mean_signature_matrix) {
   .check_suggested_package("e1071", "deconvolute_ratios_cibersort")
+  # CIBERSORT's standardisation; without it a baseline shared by every type
+  # goes to the SVR intercept and the regularisation shrinks the weights.
+  mean_signature_matrix <- as.matrix(mean_signature_matrix)
+  mean_signature_matrix <- (mean_signature_matrix - mean(mean_signature_matrix)) /
+    stats::sd(as.vector(mean_signature_matrix))
+  y <- as.numeric(y)
+  y <- (y - mean(y)) / stats::sd(y)
   # nu grid as in CIBERSORT; skip tuning when too few genes for hold-out
   range_nu <- seq(0.2, 0.8, 0.3)
   n_obs <- nrow(mean_signature_matrix)
@@ -72,6 +82,24 @@ deconvolute_ratios_nnls <- function(y, mean_signature_matrix) {
   estimated_p <- nnls::nnls(mean_signature_matrix, as.numeric(y))$x
   names(estimated_p) <- colnames(mean_signature_matrix)
   repair_simplex(estimated_p)
+}
+
+#' @describeIn deconvolute_ratios_Marquardt_Levenberg Ordinary least squares
+#'   for \eqn{\boldsymbol{y}\approx\boldsymbol{\mu}\boldsymbol{p}} without
+#'   any constraint, then renormalisation: negative coefficients are set to
+#'   zero and the rest divided by their sum. All entries are `NA` when no
+#'   coefficient is positive. This is the usual naive practice; unlike
+#'   `deconvolute_ratios_deconrnaseq()`, the simplex is imposed after the fit.
+#' @export
+deconvolute_ratios_ols <- function(y, mean_signature_matrix) {
+  mu <- as.matrix(mean_signature_matrix)
+  estimated_p <- stats::lm.fit(mu, as.numeric(y))$coefficients
+  estimated_p[!is.finite(estimated_p) | estimated_p < 0] <- 0
+  total <- sum(estimated_p)
+  estimated_p <- if (total > 0) estimated_p / total else
+    rep(NA_real_, ncol(mu))
+  names(estimated_p) <- colnames(mean_signature_matrix)
+  estimated_p
 }
 
 #' @describeIn deconvolute_ratios_Marquardt_Levenberg Equality- and

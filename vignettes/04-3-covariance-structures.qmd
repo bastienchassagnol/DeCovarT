@@ -25,6 +25,10 @@ format:
   html:
     embed-resources: true
     toc: true
+glossary:
+  path: glossary.yml
+  popup: click
+  show: true
 ---
 
 ::: callout-note
@@ -220,26 +224,6 @@ a diagonal of uniquenesses (Murphy 2022, sect. 20.2.1–20.2.2; Tipping
 and Bishop 1999).
 [TODO-cite: Murphy 2022, Probabilistic Machine Learning: An Introduction, MIT Press, ISBN 9780262046824; Tipping & Bishop 1999, JRSS-B 61(3):611–622, doi:10.1111/1467-9868.00196. Neither is in inst/REFERENCES.bib.]{.highlight}
 
-## Principal angles between types {#sec-cs-angles}
-
-The orientation of the biological subspace of type $j$ relative to type 1
-is set by its principal angles. With $\mathbf Q$ orthonormal and
-orthogonal to $\mathbf U_1$ (and to the size directions),
-
-$$
-\mathbf U_j=\mathbf U_1\mathbf C+\mathbf Q\mathbf S,
-\qquad
-\mathbf C=\operatorname{diag}(\cos\theta_k),\ \mathbf S=\operatorname{diag}(\sin\theta_k),
-$$ {#eq-cs-rotate}
-
-has orthonormal columns and principal angles exactly $\theta_k$ to
-$\mathbf U_1$ (`rotate_subspace()`, checked by `principal_angles()`).
-Spectrum, trace and determinant of the biological part are unchanged, so
-the angle moves the orientation only, as in the EEV family. The
-simulations use $\theta\in\{30^\circ,60^\circ,90^\circ\}$. An angle of
-$0^\circ$ is excluded: the two subspaces would coincide, and with equal
-spectra the biological parts of the types would be identical.
-
 ## Identifiability of the factors {#sec-cs-identifiability}
 
 The loadings of a factor model are not identified: for any orthogonal
@@ -285,9 +269,8 @@ $$ {#eq-cs-fcov}
 
 with $\mathbf I_T=\mathbf B^{\top}\mathbf I\mathbf B$ for an orthonormal
 basis $\mathbf B$ of the contrasts ($\mathbf B^{\top}\mathbf 1=\boldsymbol 0$).
-The matched core experiment sets $f_{\mathrm{cov}}$ by design and records
-$\bar\varpi$ as a secondary descriptor. `fisher_split()` returns both parts
-under either law.
+The matched core experiment sets $f_{\mathrm{cov}}$ by design along each
+contrast. `fisher_split()` returns both parts under either law.
 
 ## Where the two parts come from {#sec-cs-slepian-bangs}
 
@@ -417,7 +400,9 @@ $n$ is in the thousands.
 
 Random modes concentrate the perturbation on a few eigenvectors, which
 reach the positive-definite boundary early and keep $t_{\max}$ small. The
-matched core ([§2.4](R2-matched-core.html)) uses instead $\boldsymbol S=\mathbf I_G$
+closed forms of the population–single-cell bridge
+([2.3](02-3-population-single-cell-bridge.html#sec-bridge-interactive))
+use instead $\boldsymbol S=\mathbf I_G$
 ($G$ even) and two modes of flat spectrum,
 
 $$
@@ -475,21 +460,151 @@ of a smaller covariance share; the widget of
 [2.3](02-3-population-single-cell-bridge.html#sec-bridge-interactive)
 shows the trade-off.
 
-## Anchored population covariances
+## Two pairs of cell types: a hierarchical EEV design {#sec-cs-hierarchical}
 
-The matched core compares both laws on the same covariances. Setting
-$\boldsymbol\Sigma_{B,j}=\boldsymbol\Sigma_{W,j}/(np_{0j})$ gives
+The matched core ([§2.4](R2-matched-core.html)) asks a narrower question
+than @eq-cs-fcov: along which contrast does the covariance add
+information, and which estimator uses it? It needs one contrast whose
+information comes mostly from the covariance, one where the means
+dominate, and one the covariance does not touch. `hierarchical_eev_design()`
+builds such a design with four types in two pairs. The tangent basis is
+made of the {{< glossary balance display="balances" >}} of the partition
+$\{12\,|\,34\}$, $\{1|2\}$, $\{3|4\}$,
 
 $$
-\boldsymbol V_{\mathrm{pop}}(\boldsymbol p_0)=\sum_jp_{0j}^2\frac{\boldsymbol\Sigma_{W,j}}{np_{0j}}
-=\frac1n\boldsymbol S_W(\boldsymbol p_0)=\boldsymbol V_{\mathrm{sc}}(\boldsymbol p_0),
-$$ {#eq-cs-anchor}
+\boldsymbol b_1=\tfrac1{\sqrt2}(1,-1,0,0)^{\top},\qquad
+\boldsymbol b_2=\tfrac1{\sqrt2}(0,0,1,-1)^{\top},\qquad
+\boldsymbol b_3=\tfrac12(1,1,-1,-1)^{\top},
+$$ {#eq-cs-balances}
 
-so both laws have the same covariance, hence the same mean information,
-at the anchor, for every $t$. Their derivatives differ by a factor two,
-so the population law carries four times the covariance information
-there
-([2.3](02-3-population-single-cell-bridge.html#sec-bridge-laws), <!-- chk: V52a -->ledger V52a).
+an orthonormal basis of the contrasts (<!-- chk: V55a -->ledger V55a);
+`fisher_split(basis = )` projects the information on it.
+
+**Involutions and orbits.** Two permutations of the genes carry the
+covariance signal: $\mathbf H_1$ swaps gene $g$ with gene $g+G/2$, and
+$\mathbf H_2$ swaps genes $2m-1$ and $2m$ within each half ($G$ a multiple
+of four). Both are {{< glossary involution display="involutions" >}}:
+symmetric, $\mathbf H_q^2=\mathbf I$, with eigenvalues $\pm1$ of
+multiplicity $G/2$. They commute, and $\operatorname{tr}(\mathbf H_1\mathbf H_2)=0$.
+The sets $\{2m-1,2m,2m-1+G/2,2m+G/2\}$ are their
+{{< glossary orbit display="orbits" >}}. A diagonal base variance
+$\boldsymbol S_0$ constant on each orbit commutes with both involutions
+(<!-- chk: V55b -->ledger V55b). The covariances are
+
+$$
+\boldsymbol\Sigma_{W,1|2}=\kappa\,\boldsymbol S_0^{1/2}(\mathbf I\pm\delta\mathbf H_1)\boldsymbol S_0^{1/2},
+\qquad
+\boldsymbol\Sigma_{W,3|4}=\kappa\,\boldsymbol S_0^{1/2}(\mathbf I\pm\delta\mathbf H_2)\boldsymbol S_0^{1/2},
+\qquad 0<\delta<1.
+$$ {#eq-cs-hier}
+
+The four matrices share the spectrum $\kappa s_k(1\pm\delta)$ ($s_k$ the
+orbit variances): an EEV family. The involutions have a zero trace, so
+$\boldsymbol S_W(\boldsymbol p_0)=\kappa\boldsymbol S_0$ at
+$\boldsymbol p_0=\mathbf 1/4$ for every $\delta$. Since
+$\partial\boldsymbol S_W/\partial\boldsymbol b_1=\sqrt2\,\kappa\delta\,\boldsymbol S_0^{1/2}\mathbf H_1\boldsymbol S_0^{1/2}$,
+the same for $\boldsymbol b_2$ with $\mathbf H_2$, and
+$\partial\boldsymbol S_W/\partial\boldsymbol b_3=\mathbf 0$, the tangent
+covariance information at $\boldsymbol p_0$ is
+$\operatorname{diag}(G\delta^2,\,G\delta^2,\,0)$
+(<!-- chk: V55c -->ledger V55c). The diagonal of every
+$\boldsymbol\Sigma_{W,j}$ is $\kappa\boldsymbol S_0$: the variances of
+single genes do not depend on the composition, so a likelihood that keeps
+only the diagonal reduces to a weighted least-squares fit. The base
+$\boldsymbol S_0$ is not isotropic on purpose. With $\boldsymbol S_0=\mathbf I$,
+ordinary and weighted least squares coincide everywhere, and generalised
+least squares coincides with both at the barycentre.
+
+**Means.** The child means are
+$\tilde{\boldsymbol\mu}_{\cdot1|2}=\boldsymbol m_A\pm\boldsymbol d_1/\sqrt2$ and
+$\tilde{\boldsymbol\mu}_{\cdot3|4}=\boldsymbol m_B\pm\boldsymbol d_2/\sqrt2$, with
+
+$$
+\boldsymbol d_q=\sqrt{I_q\kappa/n_0}\;\boldsymbol S_0^{1/2}\boldsymbol v_q,
+\qquad
+I_q=G\delta^2\,\frac{1-f_q}{f_q},
+$$ {#eq-cs-hier-means}
+
+where $\boldsymbol v_q$ alternates in sign over the pairs of one half of
+the genes. At $n_0$ cells and $\boldsymbol p_0$ the mean information along
+$\boldsymbol b_q$ is $I_q$, the cross terms vanish, and the
+{{< glossary "directional quotient" >}}
+$f_{\mathrm{cov}}(\boldsymbol b_q)$ equals the target $f_q$
+(<!-- chk: V55d -->ledger V55d). The parents $\boldsymbol m_A$ and
+$\boldsymbol m_B$ are constant on one half of the genes. Their amplitude
+sets the Pearson correlation $\varrho$ of the two child profiles of a
+pair, $\varrho=(s^2/4-v_d/2)/(s^2/4+v_d/2)$ with $s$ the parent amplitude
+and $v_d$ the variance of $\boldsymbol d_q$ over genes
+(<!-- chk: V55g -->ledger V55g). One constant is finally added to every
+mean, large enough that a Gaussian cell is negative with probability
+below $10^{-6}$ over a 500-cell panel per type. The constant changes
+neither the covariances, nor the information (the proportions sum to
+one), nor $\varrho$. The uncentred cosine of two child profiles, by
+contrast, is close to one after the shift whatever their difference.
+
+**Information at any composition.** $\boldsymbol S_W(\boldsymbol p)$ is a
+polynomial in the two commuting involutions. In their joint eigenbasis,
+its eigenvalues in the metric of $\boldsymbol S_0$ are
+$\kappa\lambda_{\varepsilon}$, $\lambda_{\varepsilon}=1+\delta(a\varepsilon_1+b\varepsilon_2)$,
+with $a=p_1-p_2$, $b=p_3-p_4$ and $\varepsilon_q=\pm1$. The tangent
+information then has a closed form at every composition (<!-- chk: V55e -->ledger V55e):
+
+$$
+I^{\mathrm{cov}}_{qr}=\frac{G\delta^2}{4}\sum_{\varepsilon}\frac{\varepsilon_q\varepsilon_r}{\lambda_\varepsilon^2},
+\qquad
+I^{\mathrm{mean}}_{qr}=\frac{n\sqrt{I_qI_r}}{2n_0}\Bigl(\frac1{\lambda_{+-}}\pm\frac1{\lambda_{--}}\Bigr),
+\qquad q,r\in\{1,2\},
+$$ {#eq-cs-hier-info}
+
+with the sign $+$ on the diagonal and $-$ off it. The parent balance
+$\boldsymbol b_3$ decouples from the two others at every composition: its
+mean direction lies in the $+1$ eigenspace of $\mathbf H_2$, the child
+contrasts in the $-1$ eigenspace. The parent amplitude, hence $\varrho$,
+therefore leaves the Cramér–Rao bounds of $p_1-p_2$ and $p_3-p_4$
+unchanged. The condition number of $\boldsymbol S_W(\boldsymbol p)$ is
+$(s_{\max}/s_{\min})\,(1+\delta(|a|+|b|))/(1-\delta(|a|+|b|))$
+(<!-- chk: V55h -->ledger V55h).
+
+| Composition | $n$ | $f_{\mathrm{cov}}(\boldsymbol b_1)$ | $f_{\mathrm{cov}}(\boldsymbol b_2)$ | width $p_1-p_2$ | width $p_3-p_4$ | width $p_1$ | width $p_3$ | gain $\boldsymbol b_1$ | gain $\boldsymbol b_2$ |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| $(.25,.25,.25,.25)$ | 250 | 0.881 | 0.414 | 0.685 | 0.469 | 0.342 | 0.235 | 2.90 | 1.31 |
+| | 1000 | 0.650 | 0.150 | 0.588 | 0.282 | 0.294 | 0.141 | 1.69 | 1.08 |
+| | 4000 | 0.317 | 0.042 | 0.411 | 0.150 | 0.205 | 0.075 | 1.21 | 1.02 |
+| $(.55,.05,.30,.10)$ | 250 | 0.910 | 0.491 | 0.475 | 0.349 | 0.238 | 0.175 | 3.81 | 1.60 |
+| | 1000 | 0.717 | 0.194 | 0.415 | 0.216 | 0.207 | 0.108 | 2.18 | 1.29 |
+| | 4000 | 0.388 | 0.057 | 0.321 | 0.123 | 0.161 | 0.062 | 1.41 | 1.14 |
+
+: Covariance shares and 95% Cramér–Rao widths of one bulk, $G=80$, $\delta=0.85$, $f_1=0.65$, $f_2=0.15$ at $n_0=1000$, EEV, $\varrho=0.99$; the gain is the ratio of the standard deviations of oracle GLS and of the full likelihood along the balance. Values from `fisher_split()`, equal to @eq-cs-hier-info to $10^{-12}$ (`logs/fig07_design_2026-12-08.log`). {#tbl-cs-hier}
+
+Two consequences shape the experiment (@tbl-cs-hier). The share falls with
+$n$, as in @eq-cs-fmax: at $n=40\,000$, $f_{\mathrm{cov}}(\boldsymbol b_1)$
+would be 0.04. And at a fixed share the widths shrink as $1/\sqrt G$, since
+$I^{\mathrm{cov}}=G\delta^2$ and $I_q\propto G$: narrow intervals with a
+large gain need more genes, not more cells. Even at $G=160$ the 95% width
+of $p_1-p_2$ stays above 0.22. The covariance makes this contrast less
+imprecise; it does not make it precise.
+
+**Matched control.** `family = "EEE"` gives every type the covariance
+$\boldsymbol S_W^{\mathrm{EEV}}(\boldsymbol p^\star)$ at the true composition.
+The bulk law at the truth is the same as under EEV, the covariance
+information is zero, and the full likelihood reduces to GLS at
+$\boldsymbol p^\star$ wherever the solution is interior.
+
+```{r}
+#| label: ex-hierarchical
+d <- hierarchical_eev_design(80, delta = 0.85, f_target = c(0.65, 0.15),
+  rho_children = 0.99)
+p0 <- rep(0.25, 4)
+info <- fisher_split(p0, d$mu, d$sigma, law = "single_cell", n_cells = 1000,
+  basis = d$basis)
+diag(info$tangent$cov) / diag(info$tangent$total) # 0.65, 0.15, 0
+```
+
+All expected informations above are the
+{{< glossary "statistical congruence" display="congruence" >}} of the
+information in $\boldsymbol p$ by the basis, $\mathbf B^{\top}\mathbf I\mathbf B$;
+the mean and covariance parts are carried over separately.
+
 
 # Which family for which question
 
@@ -497,6 +612,7 @@ there
 |---|---|
 | Is the gain of a covariance-aware fit driven by the covariance share of the information? | @sec-cs-fcov on a factor base |
 | Does a rotation of gene programmes, at equal spectrum, carry information? | EEV, or @sec-cs-factor with $\theta$ |
+| Along which contrast does the covariance add information, and which estimator uses it? | @sec-cs-hierarchical |
 | What does a covariance estimator lose on a given structure? | the eight families of the reference-estimation experiment: VII, VVI, EEE, EEV, VVE, modules, low-rank plus isotropic, low-rank plus size direction |
 | How do sparse gene networks behave? | [4.4](04-4-network-overlap.html) |
 

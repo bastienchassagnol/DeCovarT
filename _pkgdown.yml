@@ -389,6 +389,7 @@ reference:
       - principal_angles
       - perturb_covariances_fcov
       - fcov_modes
+      - hierarchical_eev_design
   - subtitle: Covariance estimation
     desc: |
       Shrinkage with a penalty chosen by held-out log-score, Gaussian

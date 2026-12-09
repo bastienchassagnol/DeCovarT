@@ -366,9 +366,9 @@ $$ {#eq-bridge-hier}
 at every composition, not only at an anchor
 (<!-- chk: V52b -->ledger V52b). The population model is the large-$n$ limit
 of the hierarchical one, and the single-cell model is its
-$\boldsymbol\Sigma_{B,j}=\boldsymbol 0$ case. The matched core experiment uses the
-anchor ([§2.4](R2-matched-core.html)); the hierarchical bridge is a
-perspective ([S9](S9-hierarchical-bridge-scenario.html)).
+$\boldsymbol\Sigma_{B,j}=\boldsymbol 0$ case. The matched core experiment
+([§2.4](R2-matched-core.html)) fits the single-cell law only; the
+hierarchical bridge is a perspective ([S9](S9-hierarchical-bridge-scenario.html)).
 
 ::: {.content-hidden}
 ```{.tikz}
@@ -488,11 +488,11 @@ $\sigma^2$ (<!-- chk: V53f -->ledger V53f).
   and vanishes at the barycentre.
 - A large covariance share $f_{\mathrm{cov}}$ under the population law
   can therefore come from that single direction. The matched core reports
-  the eigenvalues of $\mathbf I_T$ next to its trace: a large share does
-  not mean that every contrast is identified.
+  the share along each contrast, not the trace: a large share does not
+  mean that every contrast is identified.
 :::
 
-At the anchor of [§2.4](R2-matched-core.html), $\boldsymbol p_0=\mathbf 1/J$
+At an anchor $\boldsymbol p_0=\mathbf 1/J$
 and $\boldsymbol\Sigma_{B,j}=\boldsymbol\Sigma_{W,j}/(n_0p_{0j})$, both laws
 give the same bulk distribution at $n=n_0$, the same mean information,
 and the population law four times the covariance information. A
@@ -502,7 +502,7 @@ $4f/(1+3f)$, and a single-cell share $f/\{f+(1-f)n/n_0\}$ at $n$ cells
 
 ## Absolute and relative information, interactively {#sec-bridge-interactive}
 
-The two widgets below use the closed forms of the matched core
+The two widgets below use the closed forms of the flat-mode EEV family
 ([4.3](04-3-covariance-structures.html#sec-cs-eev-flat)): isotropic base,
 two flat modes, $G=20$, three types, mean Gram with cosines $c_{12}$ and
 0.1. The first gives the calibration and the Cramér–Rao standard deviation

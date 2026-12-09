@@ -33,7 +33,13 @@
   "DECALS" = "#66A61E",
   "DeMixSC" = "#A6761D",
   "SCDC" = "#E7298A",
-  "MuSiC" = "#7570B3"
+  "MuSiC" = "#7570B3",
+  # Round-4 fig07 ladder.
+  "OLS + renormalisation" = "#8DD3C7",
+  "WLS (feasible)" = "#BCBDDC",
+  "GLS (feasible)" = "#6A51A3",
+  "DeCovarT (L-BFGS-B)" = "#1D4E89",
+  "DeMixSC (wNNLS)" = "#A6761D"
 )
 
 # Benchmarks that run a scale-dependent method twice, with the true cell
@@ -136,12 +142,17 @@
   "Firth",
   "Newton-Raphson (barycentre start)",
   "Newton-Raphson (DeMixSC start)",
-  "Newton-Raphson (multistart)"
+  "Newton-Raphson (multistart)",
+  "DeCovarT (L-BFGS-B)"
 )
 
 # The Newton-Raphson fit that marks the likelihood pictures.
 .newton_label <- function(benchmark) {
   algorithms <- unique(benchmark$optimisation$algorithm)
+  # Round-4 fig07 fits DeCovarT with L-BFGS-B only.
+  if ("DeCovarT (L-BFGS-B)" %in% algorithms) {
+    return("DeCovarT (L-BFGS-B)")
+  }
   if ("Newton-Raphson" %in% algorithms) {
     "Newton-Raphson"
   } else {
@@ -239,32 +250,33 @@
     ) %in%
       .corner_rho
   } else if (identical(figure, "fig07")) {
-    # Realisation 1 only (one panel per scenario of a page); pages: family,
-    # composition; panels: law and n (rows) by target f* (columns).
-    config <- config[config$realisation == 1L, ]
-    config$proportions <- factor(
-      config$proportions,
-      c("balanced", "moderately unbalanced", "highly unbalanced")
+    # Round 4 (J = 4 hierarchical core). Pages: family, child correlation
+    # rho_12, composition; panels: cells per bulk n (rows) by genes G
+    # (columns).
+    config$cov_family <- factor(config$cov_family, c("EEV", "EEE"))
+    config <- dplyr::arrange(
+      config, .data$cov_family, dplyr::desc(.data$rho), .data$composition
     )
-    config <- dplyr::arrange(config, .data$cov_family, .data$proportions)
-    law <- ifelse(
-      config$arm == "population",
-      "population",
-      sprintf("single cell, n = %s", prettyNum(config$n_cells, big.mark = ","))
+    config$proportions <- config$composition
+    config$page <- sprintf(
+      "%s / rho12 = %.2f / %s", config$cov_family, config$rho, config$composition
     )
-    config$page <- paste(config$cov_family, config$proportions, sep = " / ")
-    config$panel_x <- factor(paste("f* =", config$f_target),
-      paste("f* =", sort(unique(config$f_target))))
-    config$panel_y <- factor(law, c(
-      sprintf("single cell, n = %s", prettyNum(c(100, 1000, 10000), big.mark = ",")),
-      "population"
-    ))
-    config$panel_x_title <- "Calibration target"
-    config$panel_y_title <- "Law and cells per bulk"
+    n_levels <- sort(unique(config$n_cells))
+    config$panel_y <- factor(
+      paste("n =", prettyNum(config$n_cells, big.mark = ",")),
+      paste("n =", prettyNum(n_levels, big.mark = ","))
+    )
+    config$panel_x <- factor(
+      paste("G =", config$n_genes),
+      paste("G =", sort(unique(config$n_genes)))
+    )
+    config$panel_x_title <- "Genes"
+    config$panel_y_title <- "Cells per bulk"
     config$panel <- paste(config$panel_y, config$panel_x, sep = " / ")
-    config$corner <- config$f_target %in% range(config$f_target)
-    # Keys read by the reference-scenario helpers.
-    config$overlap_label <- paste("f* =", config$f_target)
+    config$corner <- config$n_cells %in% range(n_levels) &
+      config$n_genes %in% range(config$n_genes)
+    # Key read by the reference-scenario helpers.
+    config$overlap_label <- sprintf("rho12 = %.2f", config$rho)
   } else if (identical(figure, "fig03")) {
     graph <- c(scale_free = "Scale-free", stochastic_block_model = "SBM")
     config$proportions <- factor(
@@ -483,15 +495,15 @@
       basis = .balance_basis(2L, list(list(plus = 1L, minus = 2L))),
       labels = "z = balance(CT1 | CT2)"
     ),
-    fig03 = ,
-    fig07 = list(
+    fig03 = list(
       basis = .balance_basis(
         3L,
         list(list(plus = 1L, minus = 2L), list(plus = 1:2, minus = 3L))
       ),
       labels = c("z1 = balance(CT1 | CT2)", "z2 = balance(CT1, CT2 | CT3)")
     ),
-    fig06 = list(
+    fig06 = ,
+    fig07 = list(
       basis = .balance_basis(
         4L,
         list(
