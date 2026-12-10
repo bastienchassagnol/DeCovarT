@@ -136,6 +136,16 @@ test_that("the bootstrap works with one ILR coordinate", {
   expect_false(anyNA(cb$lower))
 })
 
+test_that("above six ILR coordinates the default nodes are QMC, not a tensor grid", {
+  set.seed(3L)
+  rho <- matrix(stats::rnorm(6 * 13, sd = 0.3), 6, 13) + rep(0:1, each = 3) * 0.5
+  fit <- fit_composition_groups(rho, rep(list(diag(0.01, 13)), 6), rep(0:1, each = 3))
+  expect_identical(fit$setup$nodes$method, "qmc")
+  expect_equal(sum(fit$mean_composition["reference", ]), 1)
+  expect_identical(fit_composition_groups(group_toy()$rho, group_toy()$U,
+    group_toy()$group)$setup$nodes$method, "gauss_hermite")
+})
+
 test_that("the ILR-pivot profile interval agrees with Wald on tight data", {
   toy <- group_toy()
   fit <- fit_composition_groups(toy$rho, toy$U, toy$group)

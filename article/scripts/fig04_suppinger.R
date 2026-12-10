@@ -35,6 +35,15 @@
 #         (#09); the axis title says so.
 #   e     columns in the reverse order of the rows (the 1s on the
 #         anti-diagonal), as in the earlier panel; same in the supplement.
+# Chart review of j and k (2026-12-10): j shows the replicate range behind
+# each mean (#10) instead of a connector between references; k separates
+# the type rows with white rules, labels the red crosses directly (#41),
+# uses round breaks (#43), and shares one reference key with j (#46).
+# Deliberate exceptions:
+#   k     one 95 % profile interval, not nested 50/90/95 %: the profile is
+#         computed at 95 % only (scripts/04_07_stats_reference_ilr.R), as in f.
+#   e,f,k cell-type labels keep the colours of c, so the light ones (primitive
+#         streak, gut) have low contrast on white (#20) for consistency (#46).
 #
 # Every panel is drawn from the outputs of the reproducibility repository
 # (sibling folder, or DECOVART_REPRO); nothing is typed by hand. The
@@ -1235,22 +1244,29 @@ if (j_ready) {
   j_order <- names(sort(tapply(mis$avoidable, mis$label, mean), decreasing = TRUE))
   mis$label <- factor(mis$label, levels = j_order)
   mis$ref <- factor(ref_labels[mis$reference], levels = ref_labels)
+  # Range of the three replicates behind each mean (it reaches 0.44).
+  reps <- read_pijuan("misspecification_metrics.csv")
+  rng <- stats::aggregate(avoidable ~ method + reference + time, reps, range)
+  rng <- data.frame(rng[1:3], rep_min = rng$avoidable[, 1], rep_max = rng$avoidable[, 2])
+  mis <- merge(mis, rng, by = c("method", "reference", "time"), all.x = TRUE)
+  stopifnot(!anyNA(mis$rep_min))
   # The bound of the atlas references (the merged pluripotency share) in the strip.
   lb <- tapply(mis$lower_bound[mis$reference != "suppinger" & mis$method != "DICEPro (K + 1)"],
                mis$time[mis$reference != "suppinger" & mis$method != "DICEPro (K + 1)"], max)
   j_time_label <- stats::setNames(sprintf("%s (atlas LB %.2f)", pretty_time(names(lb)), lb), names(lb))
+  # Dodged vertically so that equal values of two references stay visible.
+  j_dodge <- position_dodge(width = 0.55, orientation = "y", reverse = TRUE)
   panel_j <- ggplot(mis, aes(avoidable, label, colour = ref, shape = ref)) +
-    geom_line(aes(group = label), colour = colour_grid, linewidth = 0.4) +
-    # Dodged vertically so that equal values of two references stay visible.
-    geom_point(size = 1.1, alpha = 0.9, stroke = 0.3,
-               position = position_dodge(width = 0.55, orientation = "y", reverse = TRUE)) +
+    geom_linerange(aes(xmin = rep_min, xmax = rep_max), orientation = "y", linewidth = 0.35,
+                   alpha = 0.7, position = j_dodge, show.legend = FALSE) +
+    geom_point(size = 1.1, alpha = 0.9, stroke = 0.3, position = j_dodge) +
     scale_colour_manual(values = ref_colours, name = NULL) +
     scale_shape_manual(values = ref_shapes, name = NULL) +
     scale_x_continuous(limits = c(0, NA), breaks = seq(0, 1, 0.2), labels = c("0", ".2", ".4", ".6", ".8", "1"),
                        expand = expansion(mult = c(0.02, 0.06))) +
     facet_grid(model ~ time, scales = "free_y", space = "free_y",
                labeller = labeller(model = j_model_short, time = j_time_label)) +
-    labs(x = "avoidable RMSE, √(RMSE² − LB²), mean of 3 standard-Wnt replicates", y = NULL) +
+    labs(x = "avoidable RMSE √(RMSE² − LB²); mean and range of 3 standard-Wnt replicates", y = NULL) +
     theme_slide() +
     theme(
       panel.grid.major.y = element_blank(),
@@ -1299,13 +1315,29 @@ if (k_ready) {
   k_row_of <- stats::setNames(k_rows$row, paste(k_rows$time, k_rows$cell_type))
   kc$ref <- factor(ref_labels[kc$reference], levels = ref_labels)
   kc$y <- k_row_of[paste(kc$time, kc$cell_type)] + c(0.25, 0, -0.25)[as.integer(kc$ref)]
-  k_lim <- max(abs(c(kc$lower, kc$upper)), na.rm = TRUE) * 1.08
+  # The range follows the profile ends; an end where the profile stays under
+  # the cut-off (type "boundary") is open and drawn as an arrow at the edge.
+  k_lim <- max(abs(c(kc$estimate, kc$lower[kc$lower_type == "profile"],
+                     kc$upper[kc$upper_type == "profile"])), na.rm = TRUE) * 1.08
+  lo_open <- !(kc$lower_type %in% "profile") | kc$lower < -k_lim
+  hi_open <- !(kc$upper_type %in% "profile") | kc$upper > k_lim
+  k_open <- rbind(cbind(kc[lo_open, ], end = rep(-k_lim, sum(lo_open))),
+                  cbind(kc[hi_open, ], end = rep(k_lim, sum(hi_open))))
+  kc$lower <- pmax(kc$lower, -k_lim)
+  kc$upper <- pmin(kc$upper, k_lim)
   if (!is.null(k_cross)) {
     k_cross$x <- k_cross$side * k_lim
     k_cross$y <- k_row_of[paste(k_cross$time, k_cross$cell_type)]
+    k_cross$label <- ifelse(k_cross$side > 0, "early only", "standard only")
     k_cross$time <- pretty_time(k_cross$time)
   }
+  # Thin rules between the types of one time, so that each dodged point reads
+  # against its own label.
+  k_sep <- k_rows[c(k_rows$time[-1L] == k_rows$time[-nrow(k_rows)], FALSE), ]
+  k_sep$y <- k_sep$row + 0.5
+  k_sep$time <- pretty_time(k_sep$time)
   kc$time <- pretty_time(kc$time)
+  if (nrow(k_open)) k_open$time <- pretty_time(k_open$time)
   k_rows$time <- pretty_time(k_rows$time)
   k_bands <- data.frame(time = pretty_time(times), fill = unname(time_colours))
   k_bands <- k_bands[k_bands$time %in% k_rows$time, ]
@@ -1313,18 +1345,29 @@ if (k_ready) {
     geom_rect(data = k_bands, aes(xmin = -Inf, xmax = Inf, ymin = -Inf, ymax = Inf, fill = fill),
               alpha = 0.15, inherit.aes = FALSE) +
     scale_fill_identity() +
+    geom_hline(data = k_sep, aes(yintercept = y), colour = "white", linewidth = 0.4) +
     geom_vline(xintercept = 0, linetype = "dashed", colour = colour_ink, linewidth = 0.3) +
     ggdist::geom_pointinterval(
       aes(x = estimate, xmin = lower, xmax = upper, colour = ref, shape = ref),
       point_size = 0.9, linewidth = 0.5
     ) +
+    {if (nrow(k_open)) geom_segment(data = k_open, aes(x = end - sign(end) * 1e-3 * k_lim, xend = end,
+                                                       yend = y, colour = ref),
+                                    arrow = grid::arrow(length = unit(1.1, "mm"), type = "closed"),
+                                    linewidth = 0.5)} +
     {if (!is.null(k_cross)) geom_point(data = k_cross, aes(x = x, y = y), inherit.aes = FALSE,
                                        shape = 4, size = 1.8, stroke = 0.7, colour = "#b00020")} +
+    {if (!is.null(k_cross)) geom_text(data = k_cross,
+                                      aes(x = x - side * 0.06 * k_lim, y = y, label = label,
+                                          hjust = ifelse(side > 0, 1, 0)),
+                                      inherit.aes = FALSE, family = font_family,
+                                      size = mm_text(5.5), colour = "#b00020")} +
     scale_colour_manual(values = ref_colours, name = NULL, drop = FALSE) +
     scale_shape_manual(values = ref_shapes, name = NULL, drop = FALSE) +
     scale_y_continuous(breaks = k_rows$row, labels = ct_label(k_rows$cell_type),
                        expand = expansion(add = 0.5)) +
-    scale_x_continuous(limits = c(-k_lim, k_lim)) +
+    scale_x_continuous(limits = c(-k_lim, k_lim), breaks = seq(-20, 20, 2),
+                       labels = scales::label_number(style_negative = "minus")) +
     facet_grid(time ~ ., scales = "free_y", space = "free_y",
                labeller = as_labeller(function(x) sprintf("{%s %s}", time_colours[sub(" h$", "h", x)], x))) +
     coord_cartesian(clip = "off") +
@@ -1361,7 +1404,13 @@ row_2 <- labelled(panel_f, NULL, labels = c("f", ""), rel_widths = row_2_widths)
 row_3_widths <- c(0.30, 0.21, 0.49) # the ps2024 legend is 40 mm wide, 76 mm tall
 row_3 <- cowplot::plot_grid(labelled(panel_h, labels = "h", rel_widths = 1), legend_h, NULL,
                             nrow = 1, rel_widths = row_3_widths)
-row_4 <- labelled(panel_j, panel_k, labels = c("j", "k"), rel_widths = c(0.5, 0.5))
+# One key of the three references under j and k (same colours and shapes).
+legend_jk <- if (j_ready) cowplot::get_plot_component(panel_j, "guide-box-bottom")
+row_4 <- cowplot::plot_grid(
+  labelled(panel_j + theme(legend.position = "none"), panel_k, labels = c("j", "k"),
+           rel_widths = c(0.5, 0.5)),
+  legend_jk, ncol = 1, rel_heights = c(66, 4)
+)
 block_heights <- c(75, 62, 80, 70)
 block_height <- sum(block_heights)
 block <- cowplot::plot_grid(row_1, row_2, row_3, row_4, ncol = 1, rel_heights = block_heights)

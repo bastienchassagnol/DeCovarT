@@ -93,6 +93,7 @@ fit$contrast
 Other decovart_group_inference:
 \code{\link[=contrast_composition_groups]{contrast_composition_groups()}},
 \code{\link[=integration_nodes_single_cell]{integration_nodes_single_cell()}},
+\code{\link[=log_marginal_single_cell]{log_marginal_single_cell()}},
 \code{\link[=mean_composition_logistic_normal]{mean_composition_logistic_normal()}},
 \code{\link[=standard_normal_nodes]{standard_normal_nodes()}},
 \code{\link[=test_composition_groups]{test_composition_groups()}}

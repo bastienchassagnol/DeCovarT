@@ -487,7 +487,9 @@ mean_composition_logistic_normal <- function(
 #' @param integration_nodes List of [integration_nodes_single_cell()]
 #'   results, one per bulk, for `marginal = "nodes"`.
 #' @param nodes Standard normal nodes for the mean composition
-#'   ([standard_normal_nodes()]); Gauss-Hermite of order 7 by default.
+#'   ([standard_normal_nodes()]). By default, Gauss-Hermite of order 7
+#'   up to six ILR coordinates, and \eqn{2^{14}} randomised Halton draws
+#'   (shifted with `seed`) above six.
 #' @param cell_types Optional names of the \eqn{J} types.
 #' @param V ILR basis; [helmert_basis()] by default.
 #' @param n_starts Number of starts of the optimiser.
@@ -527,7 +529,12 @@ fit_composition_groups <- function(
   marginal <- match.arg(marginal)
   d <- ncol(as.matrix(rho))
   if (is.null(nodes)) {
-    nodes <- standard_normal_nodes(d, "gauss_hermite", order = 7L)
+    # The order-7 tensor grid has 7^d nodes (7^13 needs 361 GiB of indices).
+    nodes <- if (d <= 6L) {
+      standard_normal_nodes(d, "gauss_hermite", order = 7L)
+    } else {
+      standard_normal_nodes(d, "qmc", n_draws = 2^14, seed = seed)
+    }
   }
   setup <- .groups_setup(
     rho, vcov_rho, group, covariance, null, marginal,
