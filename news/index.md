@@ -90,6 +90,9 @@
 - [`expected_fisher_single_cell()`](https://bastienchassagnol.github.io/DeCovarT/reference/expected_fisher_single_cell.md)
   is the single-cell counterpart of
   [`expected_fisher_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/expected_fisher_population.md).
+- `fisher_split(basis = )` projects on a given orthonormal contrast
+  basis, for instance the balances of a sequential binary partition,
+  instead of the Helmert basis.
 
 ### Covariance structures and estimation
 
@@ -111,6 +114,11 @@
   draws two anticommuting modes with eigenvalues +/- 1/sqrt(G): on an
   isotropic base the perturbed covariances form an EEV family with t_max
   = sqrt(3G/2).
+- [`hierarchical_eev_design()`](https://bastienchassagnol.github.io/DeCovarT/reference/hierarchical_eev_design.md)
+  builds a four-type design in two pairs whose within-pair contrasts
+  carry chosen covariance shares of the single-cell information, through
+  two commuting gene involutions on a heteroscedastic base;
+  `family = "EEE"` gives the matched common-covariance control.
 - [`estimate_covariance_family()`](https://bastienchassagnol.github.io/DeCovarT/reference/estimate_covariance_family.md)
   fits the covariances under a known family (Celeux-Govaert families by
   the mclust M-step, gene modules, factor models at a given rank).
@@ -131,6 +139,14 @@
   [`deconvolute_ratios_wls()`](https://bastienchassagnol.github.io/DeCovarT/reference/deconvolute_ratios_gls.md):
   least squares on the simplex with a covariance frozen at a given
   composition.
+- [`deconvolute_ratios_ols()`](https://bastienchassagnol.github.io/DeCovarT/reference/deconvolute_ratios_Marquardt_Levenberg.md):
+  unconstrained least squares, negative coefficients set to zero, then
+  divided by their sum.
+- [`deconvolute_ratios_cibersort()`](https://bastienchassagnol.github.io/DeCovarT/reference/deconvolute_ratios_Marquardt_Levenberg.md)
+  standardises the signature (global mean and standard deviation) and
+  the bulk before the nu-SVR, as CIBERSORT does. Before, a baseline
+  shared by every type went to the SVR intercept; estimates of earlier
+  runs differ.
 - Wrappers of published methods, moved from the analysis scripts into
   the package:
   [`deconvolute_decals()`](https://bastienchassagnol.github.io/DeCovarT/reference/deconvolute_decals.md),
@@ -270,6 +286,13 @@
   `working_sigma` (the covariances that method assumes, for instance
   their diagonals). The simulator reads `n_cells_cv` to draw one
   log-normal cell count per bulk.
+- The `oracle` interval of the single-cell likelihood (simulation
+  benchmark) now uses the expected Fisher information at the true
+  composition
+  ([`expected_fisher_single_cell()`](https://bastienchassagnol.github.io/DeCovarT/reference/expected_fisher_single_cell.md)),
+  as the population one does. The observed information at the truth,
+  used before, is not positive definite when the score is not zero
+  there, and the interval was then missing.
 
 ### Simulation study
 
@@ -285,6 +308,10 @@
 - Vignette TikZ diagrams are compiled locally to SVG
   (`scripts/dev/compile_vignette_tikz.R`); the TikZ source stays in the
   vignette, hidden.
+- The three-dimensional `rgl` book (`loglik_rgl.pdf`) is drawn only for
+  the bivariate two-gene scenario (figure 2: two cell types, and never
+  more than three). Figures with more cell types keep the 2-D
+  log-likelihood surfaces. `rgl` and `png` stay in Suggests.
 
 ## DeCovarT 2.6.0
 

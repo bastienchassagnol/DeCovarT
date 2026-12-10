@@ -117,6 +117,7 @@ when singular), `convergence` and the inputs.
 Other decovart_group_inference:
 [`contrast_composition_groups()`](https://bastienchassagnol.github.io/DeCovarT/reference/contrast_composition_groups.md),
 [`integration_nodes_single_cell()`](https://bastienchassagnol.github.io/DeCovarT/reference/integration_nodes_single_cell.md),
+[`log_marginal_single_cell()`](https://bastienchassagnol.github.io/DeCovarT/reference/log_marginal_single_cell.md),
 [`mean_composition_logistic_normal()`](https://bastienchassagnol.github.io/DeCovarT/reference/mean_composition_logistic_normal.md),
 [`standard_normal_nodes()`](https://bastienchassagnol.github.io/DeCovarT/reference/standard_normal_nodes.md),
 [`test_composition_groups()`](https://bastienchassagnol.github.io/DeCovarT/reference/test_composition_groups.md)
@@ -130,5 +131,5 @@ U <- rep(list(diag(0.01, 2)), 6)
 fit <- fit_composition_groups(rho, U, group = rep(0:1, each = 3))
 fit$contrast
 #>      type1      type2      type3 
-#>  0.2256165 -0.1220615 -0.1035551 
+#>  0.2256165 -0.1220614 -0.1035550 
 ```

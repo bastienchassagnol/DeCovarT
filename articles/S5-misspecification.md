@@ -687,12 +687,13 @@ scenarios](https://bastienchassagnol.github.io/DeCovarT/articles/04-1-synthetic-
 
 ### Repeated profiles at a fixed composition
 
-Every planned experiment below is run on the frame of the matched core
-([§2.4](https://bastienchassagnol.github.io/DeCovarT/articles/R2-matched-core.md)):
-G=20 genes, J=3 types, the same mean profiles and covariances, and B=500
-to 1000 independent bulks at exactly the same composition \boldsymbol p.
-Repeated bulks at one \boldsymbol p estimate the conditional bias, root
-mean square error and interval coverage,
+Every planned experiment below is run on the frame of the first matched
+core (G=20 genes, J=3 types; replaced in
+[§2.4](https://bastienchassagnol.github.io/DeCovarT/articles/R2-matched-core.md)
+by a four-type design): the same mean profiles and covariances, and
+B=500 to 1000 independent bulks at exactly the same composition
+\boldsymbol p. Repeated bulks at one \boldsymbol p estimate the
+conditional bias, root mean square error and interval coverage,
 
 \mathbb E(\hat{\boldsymbol p}-\boldsymbol p\mid\boldsymbol
 p,\boldsymbol\theta), \qquad \mathbb E\\(\hat{\boldsymbol p}-\boldsymbol

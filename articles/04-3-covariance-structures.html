@@ -19,6 +19,7 @@
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><script src="04-3-covariance-structures_files/libs/quarto-html/popper.min.js"></script><script src="04-3-covariance-structures_files/libs/quarto-html/tippy.umd.min.js"></script><link href="04-3-covariance-structures_files/libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="04-3-covariance-structures_files/libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="04-3-covariance-structures_files/libs/quarto-contrib/glossary/glossary.css" rel="stylesheet">
 <link rel="stylesheet" href="decovart-html.css">
 <!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="4.3 Covariance structures and the covariance share of the Fisher information">
 <meta property="og:image" content="https://bastienchassagnol.github.io/DeCovarT/logo.svg">
@@ -115,7 +116,7 @@
       <img src="../logo.svg" class="logo" alt=""><h1>4.3 Covariance structures and the covariance share of the Fisher information</h1>
 
       <p class="author">Bastien Chassagnol</p>
-      <p class="date">8 Dec 2026</p>
+      <p class="date">10 Dec 2026</p>
 
       <small class="dont-index">Source: <a href="https://github.com/bastienchassagnol/DeCovarT/blob/main/vignettes/04-3-covariance-structures.qmd" class="external-link"><code>vignettes/04-3-covariance-structures.qmd</code></a></small>
       <div class="d-none name"><code></code></div>
@@ -152,8 +153,8 @@
 <blockquote>
 <p><strong>Notation used in this vignette</strong></p>
 <p>A symbol absent from these groups is defined in this vignette, with one meaning. The full table is the <a href="notation.html">notation article</a>.</p>
-<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="c946ecb2-8275-4c6a-9268-5044eb500c0c">
-<div id="c946ecb2-8275-4c6a-9268-5044eb500c0c" class="cell" data-tags="[&quot;notation-indices&quot;,&quot;embed&quot;]">
+<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="215c5ab0-270f-44ee-b8f2-38986686bdbd">
+<div id="215c5ab0-270f-44ee-b8f2-38986686bdbd" class="cell" data-tags="[&quot;notation-indices&quot;,&quot;embed&quot;]">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="table caption-top">
 <caption>Indices. The scalar <span class="math inline">R</span> is the number of reference donors.</caption>
@@ -198,8 +199,8 @@
 </div>
 </div>
 </div>
-<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="954b3e0f-d4ee-4dbe-ad15-9182cabdb7ee">
-<div id="954b3e0f-d4ee-4dbe-ad15-9182cabdb7ee" class="cell" data-tags="[&quot;notation-ratios&quot;,&quot;embed&quot;]">
+<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="34af4e0b-9d76-4ee9-8fc6-3c4f10a633f9">
+<div id="34af4e0b-9d76-4ee9-8fc6-3c4f10a633f9" class="cell" data-tags="[&quot;notation-ratios&quot;,&quot;embed&quot;]">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="table caption-top">
 <caption>Cell fractions and transcript fractions.</caption>
@@ -253,8 +254,8 @@
 </div>
 </div>
 </div>
-<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="6bf386ac-bedf-4fa8-a05c-cfa5ad05cb84">
-<div id="6bf386ac-bedf-4fa8-a05c-cfa5ad05cb84" class="cell" data-tags="[&quot;notation-biological&quot;,&quot;embed&quot;]">
+<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="e32748e0-f265-4de7-bf55-75d981afd9b7">
+<div id="e32748e0-f265-4de7-bf55-75d981afd9b7" class="cell" data-tags="[&quot;notation-biological&quot;,&quot;embed&quot;]">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="table caption-top">
 <caption>Gene–gene covariance within a type, and variation across donors or types.</caption>
@@ -341,8 +342,8 @@
 </div>
 </div>
 </div>
-<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="d2afa593-16e6-49cb-841b-17380f68ffae">
-<div id="d2afa593-16e6-49cb-841b-17380f68ffae" class="cell" data-tags="[&quot;notation-technical&quot;,&quot;embed&quot;]">
+<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="56436648-791e-43f2-ae69-d816d1d21f93">
+<div id="56436648-791e-43f2-ae69-d816d1d21f93" class="cell" data-tags="[&quot;notation-technical&quot;,&quot;embed&quot;]">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="table caption-top">
 <caption>Size factors, capture efficiencies, and measurement noise.</caption>
@@ -558,15 +559,6 @@ t_c\sim\mathcal N(0,1),\ \boldsymbol z_c\sim\mathcal N_d(\boldsymbol 0,\mathbf I
 <code><a href="../reference/generate_factor_covariances.html">generate_factor_covariances()</a></code> returns the three parts separately, so their contribution to the Fisher information and to the estimation error can be read one by one.</li>
 </ul>
 <p>Probabilistic principal component analysis is the special case <span class="math inline">\tau=0</span>, <span class="math inline">\mathbf U_j\boldsymbol\Lambda\mathbf U_j^{\top}=\mathbf W\mathbf W^{\top}</span> with a spherical residual; factor analysis replaces <span class="math inline">\sigma^2\mathbf I</span> by a diagonal of uniquenesses (Murphy 2022, sect. 20.2.1–20.2.2; Tipping and Bishop 1999). <span class="light-content" style="color: #7a1f1f;border-radius: 0.2rem; padding: 0 0.2rem 0 0.2rem;background-color: #f4c7c3;">TODO-cite: Murphy 2022, Probabilistic Machine Learning: An Introduction, MIT Press, ISBN 9780262046824; Tipping &amp; Bishop 1999, JRSS-B 61(3):611–622, doi:10.1111/1467-9868.00196. Neither is in inst/REFERENCES.bib.</span></p>
-</section><section class="level2"><h3 id="sec-cs-angles">Principal angles between types<a class="anchor" aria-label="anchor" href="#sec-cs-angles"></a>
-</h3>
-<p>The orientation of the biological subspace of type <span class="math inline">j</span> relative to type 1 is set by its principal angles. With <span class="math inline">\mathbf Q</span> orthonormal and orthogonal to <span class="math inline">\mathbf U_1</span> (and to the size directions),</p>
-<p><span id="eq-cs-rotate"><span class="math display">
-\mathbf U_j=\mathbf U_1\mathbf C+\mathbf Q\mathbf S,
-\qquad
-\mathbf C=\operatorname{diag}(\cos\theta_k),\ \mathbf S=\operatorname{diag}(\sin\theta_k),
-\tag{4}</span></span></p>
-<p>has orthonormal columns and principal angles exactly <span class="math inline">\theta_k</span> to <span class="math inline">\mathbf U_1</span> (<code><a href="../reference/rotate_subspace.html">rotate_subspace()</a></code>, checked by <code><a href="../reference/principal_angles.html">principal_angles()</a></code>). Spectrum, trace and determinant of the biological part are unchanged, so the angle moves the orientation only, as in the EEV family. The simulations use <span class="math inline">\theta\in\{30^\circ,60^\circ,90^\circ\}</span>. An angle of <span class="math inline">0^\circ</span> is excluded: the two subspaces would coincide, and with equal spectra the biological parts of the types would be identical.</p>
 </section><section class="level2"><h3 id="sec-cs-identifiability">Identifiability of the factors<a class="anchor" aria-label="anchor" href="#sec-cs-identifiability"></a>
 </h3>
 <p>The loadings of a factor model are not identified: for any orthogonal <span class="math inline">\mathbf R</span>, <span class="math inline">\mathbf W\mathbf R</span> gives the same covariance <span class="math inline">\mathbf W\mathbf W^{\top}+\boldsymbol\Psi</span>. A <span class="math inline">G\times d</span> factor model therefore has <span class="math inline">G+Gd-d(d-1)/2</span> identifiable parameters, not <span class="math inline">G+Gd</span>; the usual remedies are orthonormal loadings ordered by eigenvalue, a lower triangular loading matrix with a positive diagonal, sparsity priors, rotation criteria such as varimax, or non-Gaussian latent factors (Murphy 2022, sect. 20.2.4 and its footnote 3).</p>
@@ -583,16 +575,16 @@ t_c\sim\mathcal N(0,1),\ \boldsymbol z_c\sim\mathcal N_d(\boldsymbol 0,\mathbf I
 \mathbf I_T=\mathbf I_T^{\mathrm{mean}}+\mathbf I_T^{\mathrm{cov}},
 \qquad
 f_{\mathrm{cov}}=\frac{\operatorname{tr}\mathbf I_T^{\mathrm{cov}}}{\operatorname{tr}\mathbf I_T},
-\tag{5}</span></span></p>
-<p>with <span class="math inline">\mathbf I_T=\mathbf B^{\top}\mathbf I\mathbf B</span> for an orthonormal basis <span class="math inline">\mathbf B</span> of the contrasts (<span class="math inline">\mathbf B^{\top}\mathbf 1=\boldsymbol 0</span>). The matched core experiment sets <span class="math inline">f_{\mathrm{cov}}</span> by design and records <span class="math inline">\bar\varpi</span> as a secondary descriptor. <code><a href="../reference/fisher_split.html">fisher_split()</a></code> returns both parts under either law.</p>
+\tag{4}</span></span></p>
+<p>with <span class="math inline">\mathbf I_T=\mathbf B^{\top}\mathbf I\mathbf B</span> for an orthonormal basis <span class="math inline">\mathbf B</span> of the contrasts (<span class="math inline">\mathbf B^{\top}\mathbf 1=\boldsymbol 0</span>). The matched core experiment sets <span class="math inline">f_{\mathrm{cov}}</span> by design along each contrast. <code><a href="../reference/fisher_split.html">fisher_split()</a></code> returns both parts under either law.</p>
 </section><section class="level2"><h3 id="sec-cs-slepian-bangs">Where the two parts come from<a class="anchor" aria-label="anchor" href="#sec-cs-slepian-bangs"></a>
 </h3>
-<p>For a Gaussian whose mean <span class="math inline">\boldsymbol m(\boldsymbol\vartheta)</span> and covariance <span class="math inline">\boldsymbol V(\boldsymbol\vartheta)</span> both depend on the parameter, the expected information is <span class="math inline">\boldsymbol m_a^{\top}\boldsymbol V^{-1}\boldsymbol m_b+\tfrac12\operatorname{tr}(\boldsymbol V^{-1}\boldsymbol V_a\boldsymbol V^{-1}\boldsymbol V_b)</span>, with <span class="math inline">\boldsymbol m_a=\partial\boldsymbol m/\partial\vartheta_a</span> and <span class="math inline">\boldsymbol V_a=\partial\boldsymbol V/\partial\vartheta_a</span>. Signal processing calls it the Slepian–Bangs formula, after Slepian (1954) and Bangs (1971); <span class="citation" data-cites="elbouchFullSlepianBangsFormula2024">El Bouch et al. (<a href="#ref-elbouchFullSlepianBangsFormula2024" role="doc-biblioref">2024, 1306</a>)</span> recall that attribution before extending the formula to parameters on Lie groups. Its derivation from the score and the Hessian is <a href="02-1-single-cell-generative-optimisation.html#thm-score-general"><code>thm-score-general</code></a> of 2.1, and the symmetric-matrix argument behind the factor <span class="math inline">\tfrac12</span> is in <a href="04-1-synthetic-scenarios.html#nte-desc-fisher">4.1</a>. The two summands of <a href="#eq-cs-fcov" class="quarto-xref">Eq. 5</a> are its two terms.</p>
+<p>For a Gaussian whose mean <span class="math inline">\boldsymbol m(\boldsymbol\vartheta)</span> and covariance <span class="math inline">\boldsymbol V(\boldsymbol\vartheta)</span> both depend on the parameter, the expected information is <span class="math inline">\boldsymbol m_a^{\top}\boldsymbol V^{-1}\boldsymbol m_b+\tfrac12\operatorname{tr}(\boldsymbol V^{-1}\boldsymbol V_a\boldsymbol V^{-1}\boldsymbol V_b)</span>, with <span class="math inline">\boldsymbol m_a=\partial\boldsymbol m/\partial\vartheta_a</span> and <span class="math inline">\boldsymbol V_a=\partial\boldsymbol V/\partial\vartheta_a</span>. Signal processing calls it the Slepian–Bangs formula, after Slepian (1954) and Bangs (1971); <span class="citation" data-cites="elbouchFullSlepianBangsFormula2024">El Bouch et al. (<a href="#ref-elbouchFullSlepianBangsFormula2024" role="doc-biblioref">2024, 1306</a>)</span> recall that attribution before extending the formula to parameters on Lie groups. Its derivation from the score and the Hessian is <a href="02-1-single-cell-generative-optimisation.html#thm-score-general"><code>thm-score-general</code></a> of 2.1, and the symmetric-matrix argument behind the factor <span class="math inline">\tfrac12</span> is in <a href="04-1-synthetic-scenarios.html#nte-desc-fisher">4.1</a>. The two summands of <a href="#eq-cs-fcov" class="quarto-xref">Eq. 4</a> are its two terms.</p>
 <p>The split starts in the score. With <span class="math inline">\boldsymbol r=\boldsymbol y-\boldsymbol m</span> and <span class="math inline">\boldsymbol K=\boldsymbol V^{-1}</span>,</p>
 <p><span id="eq-cs-score-split"><span class="math display">
 s_a=\underbrace{\boldsymbol m_a^{\top}\boldsymbol K\boldsymbol r}_{\text{mean}}
 +\underbrace{\tfrac12\bigl\{\boldsymbol r^{\top}\boldsymbol K\boldsymbol V_a\boldsymbol K\boldsymbol r-\operatorname{tr}(\boldsymbol K\boldsymbol V_a)\bigr\}}_{\text{covariance}} .
-\tag{6}</span></span></p>
+\tag{5}</span></span></p>
 <p>A weighted or generalised least-squares fit with a frozen working covariance solves the quasi-score <span class="math inline">\boldsymbol m_a^{\top}\boldsymbol K\boldsymbol r=0</span> and drops the second bracket, which has mean zero. It keeps <span class="math inline">\mathbf I_T^{\mathrm{mean}}</span> and loses <span class="math inline">\mathbf I_T^{\mathrm{cov}}</span>. The second derivative of the log-likelihood holds terms linear in <span class="math inline">\boldsymbol r</span> and a <span class="math inline">\boldsymbol V_{ab}</span> term; the expectation removes both, which is why the expected information has only the two terms above while the observed information used by the fit has more. The nested estimators of <a href="02-3-population-single-cell-bridge.html#sec-bridge-baselines">2.3</a> separate the two parts on one bulk: GLS at a frozen covariance against the full likelihood.</p>
 </section><section class="level2"><h3 id="construction-at-fixed-mean-information">Construction at fixed mean information<a class="anchor" aria-label="anchor" href="#construction-at-fixed-mean-information"></a>
 </h3>
@@ -600,17 +592,17 @@ s_a=\underbrace{\boldsymbol m_a^{\top}\boldsymbol K\boldsymbol r}_{\text{mean}}
 a_q=0</span>, <span class="math inline">q=1,\ldots,Q</span>:</p>
 <p><span id="eq-cs-perturb"><span class="math display">
 \boldsymbol\Sigma_{W,j}(t)=\boldsymbol S+t\sum_{q=1}^Qa_{jq}\mathbf E_q .
-\tag{7}</span></span></p>
+\tag{6}</span></span></p>
 <p>Then <span class="math inline">\boldsymbol S_W(\boldsymbol p_0)=\boldsymbol S+t\sum_q(\boldsymbol p_0^{\top}\boldsymbol
 a_q)\mathbf E_q=\boldsymbol S</span> for every <span class="math inline">t</span> (<!-- chk: V48h -->ledger V48h), so the whole tangent mean information <span class="math inline">\mathbf I_T^{\mathrm{mean}}=n\mathbf B^{\top}\tilde{\boldsymbol\mu}^{\top}\boldsymbol
 S^{-1}\tilde{\boldsymbol\mu}\mathbf B</span> is fixed at <span class="math inline">\boldsymbol p_0</span>, while, with whitened modes <span class="math inline">\mathbf H_q=\boldsymbol S^{-1/2}\mathbf E_q\boldsymbol S^{-1/2}</span>, <span class="math inline">\mathbf A=[\boldsymbol a_1,\ldots,\boldsymbol a_Q]</span> and the Gram <span class="math inline">\mathbf G_E(q,r)=\operatorname{tr}(\mathbf H_q\mathbf H_r)</span>,</p>
 <p><span id="eq-cs-multimode"><span class="math display">
 \mathbf I_T^{\mathrm{cov}}(t)=\frac{t^2}2\,(\mathbf B^{\top}\mathbf A)\,\mathbf G_E\,(\mathbf B^{\top}\mathbf A)^{\top}
-\tag{8}</span></span></p>
+\tag{7}</span></span></p>
 <p>grows as <span class="math inline">t^2</span> (<!-- chk: V48j -->ledger V48j). With <span class="math inline">Q\ge J-1</span>, <span class="math inline">\mathbf B^{\top}\mathbf A</span> of full rank and linearly independent <span class="math inline">\mathbf H_q</span>, every contrast receives covariance information. Writing <span class="math inline">M=\operatorname{tr}\mathbf I_T^{\mathrm{mean}}</span> and <span class="math inline">K=\operatorname{tr}\mathbf I_T^{\mathrm{cov}}(1)</span>, <span class="math inline">f_{\mathrm{cov}}(t)=t^2K/(M+t^2K)</span> and a target <span class="math inline">f^\star\in[0,1)</span> is reached at</p>
 <p><span id="eq-cs-tstar"><span class="math display">
 t^\star=\sqrt{\frac{f^\star M}{(1-f^\star)K}}
-\tag{9}</span></span></p>
+\tag{8}</span></span></p>
 <p>(<!-- chk: V48i -->ledger V48i). Every <span class="math inline">\boldsymbol\Sigma_{W,j}(t)</span> is positive definite if and only if <span class="math inline">1+t\lambda_k(\mathbf B_j)&gt;0</span> for all <span class="math inline">k</span>, with <span class="math inline">\mathbf B_j=\sum_qa_{jq}\mathbf H_q</span>; for <span class="math inline">t\ge0</span> the admissible range is <span class="math inline">t&lt;t_{\max}=\min_j\{-1/\lambda_{\min}(\mathbf B_j)\}</span> over the types with a negative eigenvalue. A target is used only when <span class="math inline">t^\star\le0.85\,t_{\max}</span>, because the conditioning of the covariances degrades near the boundary.</p>
 <p><code><a href="../reference/fcov_modes.html">fcov_modes()</a></code> draws modes with <span class="math inline">\operatorname{tr}\mathbf H_q=0</span> and <span class="math inline">\lVert\mathbf H_q\rVert_F=1</span>, and loadings in the orthogonal complement of <span class="math inline">\boldsymbol p_0</span>. The zero trace has a second use: when the scales <span class="math inline">c</span> and <span class="math inline">\phi</span> are estimated rather than known, the cross information <span class="math inline">I_{p_j\phi}=\operatorname{tr}(\boldsymbol S^{-1}\boldsymbol\Sigma_{W,j})/(2\phi)</span> does not depend on <span class="math inline">t</span>, so the covariance information is not lost to the Schur complement of the scales. <code><a href="../reference/perturb_covariances_fcov.html">perturb_covariances_fcov()</a></code> returns the covariances at <span class="math inline">t^\star</span>, <span class="math inline">t_{\max}</span>, the achieved share, <span class="math inline">M</span> and <span class="math inline">K</span>.</p>
 <div class="cell">
@@ -632,18 +624,18 @@ t^\star=\sqrt{\frac{f^\star M}{(1-f^\star)K}}
 <p><span id="eq-cs-fmax"><span class="math display">
 f_{\max}(n)=\frac{K\,(0.85\,t_{\max})^2}{n\,M_1+K\,(0.85\,t_{\max})^2},
 \qquad M=nM_1,
-\tag{10}</span></span></p>
+\tag{9}</span></span></p>
 <p>which falls as <span class="math inline">n</span> grows. Inflating <span class="math inline">\boldsymbol S</span> by a factor <span class="math inline">s</span> divides <span class="math inline">M_1</span> by <span class="math inline">s</span> and leaves <span class="math inline">K</span> and <span class="math inline">t_{\max}</span> unchanged: the per-cell noise level is the knob that makes a share reachable. With fixed per-cell covariances, increasing <span class="math inline">n</span> makes the means more precise and lowers the share the covariance can carry; that is the regime of real bulks, where <span class="math inline">n</span> is in the thousands.</p>
 </section><section class="level2"><h3 id="sec-cs-eev-flat">Flat modes on an isotropic base: an EEV family<a class="anchor" aria-label="anchor" href="#sec-cs-eev-flat"></a>
 </h3>
-<p>Random modes concentrate the perturbation on a few eigenvectors, which reach the positive-definite boundary early and keep <span class="math inline">t_{\max}</span> small. The matched core (<a href="R2-matched-core.html">§2.4</a>) uses instead <span class="math inline">\boldsymbol S=\mathbf I_G</span> (<span class="math inline">G</span> even) and two modes of flat spectrum,</p>
+<p>Random modes concentrate the perturbation on a few eigenvectors, which reach the positive-definite boundary early and keep <span class="math inline">t_{\max}</span> small. The closed forms of the population–single-cell bridge (<a href="02-3-population-single-cell-bridge.html#sec-bridge-interactive">2.3</a>) use instead <span class="math inline">\boldsymbol S=\mathbf I_G</span> (<span class="math inline">G</span> even) and two modes of flat spectrum,</p>
 <p><span id="eq-cs-eev-flat"><span class="math display">
 \mathbf H_1=\frac{1}{\sqrt G}\begin{pmatrix}\mathbf I&amp;\mathbf 0\\\mathbf 0&amp;-\mathbf I\end{pmatrix},
 \qquad
 \mathbf H_2=\frac{1}{\sqrt G}\begin{pmatrix}\mathbf 0&amp;\mathbf I\\\mathbf I&amp;\mathbf 0\end{pmatrix},
 \qquad
 \boldsymbol\Sigma_{W,j}(t)=\kappa\,\mathbf U\Bigl(\mathbf I+t\sum_{q=1}^2a_{jq}\mathbf H_q\Bigr)\mathbf U^{\top},
-\tag{11}</span></span></p>
+\tag{10}</span></span></p>
 <p>with one random rotation <span class="math inline">\mathbf U</span> per covariance realisation and the loadings <span class="math inline">\mathbf A</span> an orthonormal basis of the contrasts (<code>fcov_modes(spectrum = "flat")</code>). Both modes are traceless, of unit Frobenius norm, with every eigenvalue <span class="math inline">\pm1/\sqrt G</span>, and they anticommute: <span class="math inline">\mathbf H_1\mathbf H_2+\mathbf H_2\mathbf H_1=\mathbf 0</span> and <span class="math inline">\mathbf H_q^2=\mathbf I/G</span> (<!-- chk: V53a -->ledger V53a). Each row of <span class="math inline">\mathbf A</span> has squared norm <span class="math inline">2/3</span> for three types, so <span class="math inline">\mathbf B_j=\sum_qa_{jq}\mathbf H_q</span> satisfies <span class="math inline">\mathbf B_j^2=\tfrac{2}{3G}\mathbf I</span>, and</p>
 <p><span id="eq-cs-eev-spectrum"><span class="math display">
 \lambda\bigl(\boldsymbol\Sigma_{W,j}\bigr)=\kappa\Bigl(1\pm t\sqrt{\tfrac{2}{3G}}\Bigr),
@@ -651,7 +643,7 @@ f_{\max}(n)=\frac{K\,(0.85\,t_{\max})^2}{n\,M_1+K\,(0.85\,t_{\max})^2},
 t_{\max}=\sqrt{3G/2},
 \qquad
 \operatorname{cond}\boldsymbol\Sigma_{W,j}=\frac{1+x}{1-x}\ \text{at}\ t=xt_{\max}
-\tag{12}</span></span></p>
+\tag{11}</span></span></p>
 <p>(<!-- chk: V53b -->ledger V53b). The three types share their volume, shape and spectrum and differ in orientation only: an EEV family in the notation of <a href="#sec-cs-gpcm" class="quarto-xref">Sec. 2</a>. At <span class="math inline">t=0.7\,t_{\max}</span> the condition number is 5.67.</p>
 <p>At the barycentre, <span class="math inline">\boldsymbol S_W(\boldsymbol p_0)=\kappa\mathbf I</span>, the tangent mean information is <span class="math inline">(n/\kappa)\mathbf A^{\top}\tilde{\boldsymbol\mu}^{\top}\tilde{\boldsymbol\mu}\mathbf A</span> of trace <span class="math inline">nM_1/\kappa</span>, <span class="math inline">M_1=\lVert\tilde{\boldsymbol\mu}\mathbf A\rVert_F^2</span>, and the tangent covariance information is <span class="math inline">\tfrac{t^2}{2}\mathbf I_2</span>, equal in every direction and free of <span class="math inline">\kappa</span> and <span class="math inline">n</span> (<!-- chk: V53c -->ledger V53c). The calibration is then analytic. With the largest target <span class="math inline">f_{\max}</span> placed at <span class="math inline">t_l=x\,t_{\max}</span> and <span class="math inline">n_0</span> cells,</p>
 <p><span id="eq-cs-eev-kappa"><span class="math display">
@@ -660,21 +652,171 @@ t_{\max}=\sqrt{3G/2},
 t(f)=\sqrt{\frac{f\,n_0M_1}{(1-f)\,\kappa}},
 \qquad
 \operatorname{tr}\mathbf I_T(n_0)=\frac{t_l^2}{f_{\max}}
-\tag{13}</span></span></p>
+\tag{12}</span></span></p>
 <p>(<!-- chk: V53d -->ledger V53d). The last identity matters for the design: at the calibration point, the total information is set by <span class="math inline">f_{\max}</span> and <span class="math inline">t_l</span> alone, whatever the scale of the means. The mean Gram only decides how that information is shared between contrasts. A smaller <span class="math inline">f_{\max}</span> therefore buys more absolute information, at the price of a smaller covariance share; the widget of <a href="02-3-population-single-cell-bridge.html#sec-bridge-interactive">2.3</a> shows the trade-off.</p>
-</section><section class="level2"><h3 id="anchored-population-covariances">Anchored population covariances<a class="anchor" aria-label="anchor" href="#anchored-population-covariances"></a>
+</section><section class="level2"><h3 id="sec-cs-hierarchical">Two pairs of cell types: a hierarchical EEV design<a class="anchor" aria-label="anchor" href="#sec-cs-hierarchical"></a>
 </h3>
-<p>The matched core compares both laws on the same covariances. Setting <span class="math inline">\boldsymbol\Sigma_{B,j}=\boldsymbol\Sigma_{W,j}/(np_{0j})</span> gives</p>
-<p><span id="eq-cs-anchor"><span class="math display">
-\boldsymbol V_{\mathrm{pop}}(\boldsymbol p_0)=\sum_jp_{0j}^2\frac{\boldsymbol\Sigma_{W,j}}{np_{0j}}
-=\frac1n\boldsymbol S_W(\boldsymbol p_0)=\boldsymbol V_{\mathrm{sc}}(\boldsymbol p_0),
+<p>The matched core (<a href="R2-matched-core.html">§2.4</a>) asks a narrower question than <a href="#eq-cs-fcov" class="quarto-xref">Eq. 4</a>: along which contrast does the covariance add information, and which estimator uses it? It needs one contrast whose information comes mostly from the covariance, one where the means dominate, and one the covariance does not touch. <code><a href="../reference/hierarchical_eev_design.html">hierarchical_eev_design()</a></code> builds such a design with four types in two pairs. The tangent basis is made of the <button class="glossary"><span class="def">A contrast of the isometric log-ratio geometry built from a sequential binary partition of the cell types: the balance of {1, 2 | 3, 4} is (1, 1, -1, -1)/2. A full set of balances is an orthonormal basis of the contrasts (columns sum to zero).</span>balances</button> of the partition <span class="math inline">\{12\,|\,34\}</span>, <span class="math inline">\{1|2\}</span>, <span class="math inline">\{3|4\}</span>,</p>
+<p><span id="eq-cs-balances"><span class="math display">
+\boldsymbol b_1=\tfrac1{\sqrt2}(1,-1,0,0)^{\top},\qquad
+\boldsymbol b_2=\tfrac1{\sqrt2}(0,0,1,-1)^{\top},\qquad
+\boldsymbol b_3=\tfrac12(1,1,-1,-1)^{\top},
+\tag{13}</span></span></p>
+<p>an orthonormal basis of the contrasts (<!-- chk: V55a -->ledger V55a); <code>fisher_split(basis = )</code> projects the information on it.</p>
+<p><strong>Involutions and orbits.</strong> Two permutations of the genes carry the covariance signal: <span class="math inline">\mathbf H_1</span> swaps gene <span class="math inline">g</span> with gene <span class="math inline">g+G/2</span>, and <span class="math inline">\mathbf H_2</span> swaps genes <span class="math inline">2m-1</span> and <span class="math inline">2m</span> within each half (<span class="math inline">G</span> a multiple of four). Both are <button class="glossary"><span class="def">A symmetric matrix H with H H = I. Here it is a permutation that pairs the genes without fixed point. Its eigenvalues are +1 and -1, each G/2 times, so the covariances I + delta H and I - delta H share one spectrum; its zero trace leaves the bulk covariance at the barycentre unchanged; and tr(H H) = G sets the covariance information to G delta^2.</span>involutions</button>: symmetric, <span class="math inline">\mathbf H_q^2=\mathbf I</span>, with eigenvalues <span class="math inline">\pm1</span> of multiplicity <span class="math inline">G/2</span>. They commute, and <span class="math inline">\operatorname{tr}(\mathbf H_1\mathbf H_2)=0</span>. The sets <span class="math inline">\{2m-1,2m,2m-1+G/2,2m+G/2\}</span> are their <button class="glossary"><span class="def">A set of genes that two commuting involutions permute among themselves, here {2m - 1, 2m, 2m - 1 + G/2, 2m + G/2}. A diagonal variance that is constant on every orbit commutes with both involutions, so it can make the genes heteroscedastic without changing the spectra of the covariance family.</span>orbits</button>. A diagonal base variance <span class="math inline">\boldsymbol S_0</span> constant on each orbit commutes with both involutions (<!-- chk: V55b -->ledger V55b). The covariances are</p>
+<p><span id="eq-cs-hier"><span class="math display">
+\boldsymbol\Sigma_{W,1|2}=\kappa\,\boldsymbol S_0^{1/2}(\mathbf I\pm\delta\mathbf H_1)\boldsymbol S_0^{1/2},
+\qquad
+\boldsymbol\Sigma_{W,3|4}=\kappa\,\boldsymbol S_0^{1/2}(\mathbf I\pm\delta\mathbf H_2)\boldsymbol S_0^{1/2},
+\qquad 0&lt;\delta&lt;1.
 \tag{14}</span></span></p>
-<p>so both laws have the same covariance, hence the same mean information, at the anchor, for every <span class="math inline">t</span>. Their derivatives differ by a factor two, so the population law carries four times the covariance information there (<a href="02-3-population-single-cell-bridge.html#sec-bridge-laws">2.3</a>, <!-- chk: V52a -->ledger V52a).</p>
+<p>The four matrices share the spectrum <span class="math inline">\kappa s_k(1\pm\delta)</span> (<span class="math inline">s_k</span> the orbit variances): an EEV family. The involutions have a zero trace, so <span class="math inline">\boldsymbol S_W(\boldsymbol p_0)=\kappa\boldsymbol S_0</span> at <span class="math inline">\boldsymbol p_0=\mathbf 1/4</span> for every <span class="math inline">\delta</span>. Since <span class="math inline">\partial\boldsymbol S_W/\partial\boldsymbol b_1=\sqrt2\,\kappa\delta\,\boldsymbol S_0^{1/2}\mathbf H_1\boldsymbol S_0^{1/2}</span>, the same for <span class="math inline">\boldsymbol b_2</span> with <span class="math inline">\mathbf H_2</span>, and <span class="math inline">\partial\boldsymbol S_W/\partial\boldsymbol b_3=\mathbf 0</span>, the tangent covariance information at <span class="math inline">\boldsymbol p_0</span> is <span class="math inline">\operatorname{diag}(G\delta^2,\,G\delta^2,\,0)</span> (<!-- chk: V55c -->ledger V55c). The diagonal of every <span class="math inline">\boldsymbol\Sigma_{W,j}</span> is <span class="math inline">\kappa\boldsymbol S_0</span>: the variances of single genes do not depend on the composition, so a likelihood that keeps only the diagonal reduces to a weighted least-squares fit. The base <span class="math inline">\boldsymbol S_0</span> is not isotropic on purpose. With <span class="math inline">\boldsymbol S_0=\mathbf I</span>, ordinary and weighted least squares coincide everywhere, and generalised least squares coincides with both at the barycentre.</p>
+<p><strong>Means.</strong> The child means are <span class="math inline">\tilde{\boldsymbol\mu}_{\cdot1|2}=\boldsymbol m_A\pm\boldsymbol d_1/\sqrt2</span> and <span class="math inline">\tilde{\boldsymbol\mu}_{\cdot3|4}=\boldsymbol m_B\pm\boldsymbol d_2/\sqrt2</span>, with</p>
+<p><span id="eq-cs-hier-means"><span class="math display">
+\boldsymbol d_q=\sqrt{I_q\kappa/n_0}\;\boldsymbol S_0^{1/2}\boldsymbol v_q,
+\qquad
+I_q=G\delta^2\,\frac{1-f_q}{f_q},
+\tag{15}</span></span></p>
+<p>where <span class="math inline">\boldsymbol v_q</span> alternates in sign over the pairs of one half of the genes. At <span class="math inline">n_0</span> cells and <span class="math inline">\boldsymbol p_0</span> the mean information along <span class="math inline">\boldsymbol b_q</span> is <span class="math inline">I_q</span>, the cross terms vanish, and the <button class="glossary"><span class="def">The covariance share of the information along one contrast d: f_cov(d) = d’ I_cov d / d’ I d, a Rayleigh quotient of the tangent information. It answers how much of what is known about this contrast comes from the covariance. Unlike the ratio of traces, it does not depend on the choice of basis away from the barycentre.</span>directional quotient</button> <span class="math inline">f_{\mathrm{cov}}(\boldsymbol b_q)</span> equals the target <span class="math inline">f_q</span> (<!-- chk: V55d -->ledger V55d). The parents <span class="math inline">\boldsymbol m_A</span> and <span class="math inline">\boldsymbol m_B</span> are constant on one half of the genes. Their amplitude sets the Pearson correlation <span class="math inline">\varrho</span> of the two child profiles of a pair, <span class="math inline">\varrho=(s^2/4-v_d/2)/(s^2/4+v_d/2)</span> with <span class="math inline">s</span> the parent amplitude and <span class="math inline">v_d</span> the variance of <span class="math inline">\boldsymbol d_q</span> over genes (<!-- chk: V55g -->ledger V55g). One constant is finally added to every mean, large enough that a Gaussian cell is negative with probability below <span class="math inline">10^{-6}</span> over a 500-cell panel per type. The constant changes neither the covariances, nor the information (the proportions sum to one), nor <span class="math inline">\varrho</span>. The uncentred cosine of two child profiles, by contrast, is close to one after the shift whatever their difference.</p>
+<p><strong>Information at any composition.</strong> <span class="math inline">\boldsymbol S_W(\boldsymbol p)</span> is a polynomial in the two commuting involutions. In their joint eigenbasis, its eigenvalues in the metric of <span class="math inline">\boldsymbol S_0</span> are <span class="math inline">\kappa\lambda_{\varepsilon}</span>, <span class="math inline">\lambda_{\varepsilon}=1+\delta(a\varepsilon_1+b\varepsilon_2)</span>, with <span class="math inline">a=p_1-p_2</span>, <span class="math inline">b=p_3-p_4</span> and <span class="math inline">\varepsilon_q=\pm1</span>. The tangent information then has a closed form at every composition (<!-- chk: V55e -->ledger V55e):</p>
+<p><span id="eq-cs-hier-info"><span class="math display">
+I^{\mathrm{cov}}_{qr}=\frac{G\delta^2}{4}\sum_{\varepsilon}\frac{\varepsilon_q\varepsilon_r}{\lambda_\varepsilon^2},
+\qquad
+I^{\mathrm{mean}}_{qr}=\frac{n\sqrt{I_qI_r}}{2n_0}\Bigl(\frac1{\lambda_{+-}}\pm\frac1{\lambda_{--}}\Bigr),
+\qquad q,r\in\{1,2\},
+\tag{16}</span></span></p>
+<p>with the sign <span class="math inline">+</span> on the diagonal and <span class="math inline">-</span> off it. The parent balance <span class="math inline">\boldsymbol b_3</span> decouples from the two others at every composition: its mean direction lies in the <span class="math inline">+1</span> eigenspace of <span class="math inline">\mathbf H_2</span>, the child contrasts in the <span class="math inline">-1</span> eigenspace. The parent amplitude, hence <span class="math inline">\varrho</span>, therefore leaves the Cramér–Rao bounds of <span class="math inline">p_1-p_2</span> and <span class="math inline">p_3-p_4</span> unchanged. The condition number of <span class="math inline">\boldsymbol S_W(\boldsymbol p)</span> is <span class="math inline">(s_{\max}/s_{\min})\,(1+\delta(|a|+|b|))/(1-\delta(|a|+|b|))</span> (<!-- chk: V55h -->ledger V55h).</p>
+<div id="tbl-cs-hier" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-cs-hier-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table 3: Covariance shares and 95% Cramér–Rao widths of one bulk, <span class="math inline">G=80</span>, <span class="math inline">\delta=0.85</span>, <span class="math inline">f_1=0.65</span>, <span class="math inline">f_2=0.15</span> at <span class="math inline">n_0=1000</span>, EEV, <span class="math inline">\varrho=0.99</span>; the gain is the ratio of the standard deviations of oracle GLS and of the full likelihood along the balance. Values from <code><a href="../reference/fisher_split.html">fisher_split()</a></code>, equal to <a href="#eq-cs-hier-info" class="quarto-xref">Eq. 16</a> to <span class="math inline">10^{-12}</span> (<code>logs/fig07_design_2026-12-08.log</code>).
+</figcaption><div aria-describedby="tbl-cs-hier-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="table caption-top" style="width:100%;">
+<colgroup>
+<col style="width: 7%">
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 10%">
+</colgroup>
+<thead><tr class="header">
+<th>Composition</th>
+<th style="text-align: right;"><span class="math inline">n</span></th>
+<th style="text-align: right;"><span class="math inline">f_{\mathrm{cov}}(\boldsymbol b_1)</span></th>
+<th style="text-align: right;"><span class="math inline">f_{\mathrm{cov}}(\boldsymbol b_2)</span></th>
+<th style="text-align: right;">width <span class="math inline">p_1-p_2</span>
+</th>
+<th style="text-align: right;">width <span class="math inline">p_3-p_4</span>
+</th>
+<th style="text-align: right;">width <span class="math inline">p_1</span>
+</th>
+<th style="text-align: right;">width <span class="math inline">p_3</span>
+</th>
+<th style="text-align: right;">gain <span class="math inline">\boldsymbol b_1</span>
+</th>
+<th style="text-align: right;">gain <span class="math inline">\boldsymbol b_2</span>
+</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">(.25,.25,.25,.25)</span></td>
+<td style="text-align: right;">250</td>
+<td style="text-align: right;">0.881</td>
+<td style="text-align: right;">0.414</td>
+<td style="text-align: right;">0.685</td>
+<td style="text-align: right;">0.469</td>
+<td style="text-align: right;">0.342</td>
+<td style="text-align: right;">0.235</td>
+<td style="text-align: right;">2.90</td>
+<td style="text-align: right;">1.31</td>
+</tr>
+<tr class="even">
+<td></td>
+<td style="text-align: right;">1000</td>
+<td style="text-align: right;">0.650</td>
+<td style="text-align: right;">0.150</td>
+<td style="text-align: right;">0.588</td>
+<td style="text-align: right;">0.282</td>
+<td style="text-align: right;">0.294</td>
+<td style="text-align: right;">0.141</td>
+<td style="text-align: right;">1.69</td>
+<td style="text-align: right;">1.08</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td style="text-align: right;">4000</td>
+<td style="text-align: right;">0.317</td>
+<td style="text-align: right;">0.042</td>
+<td style="text-align: right;">0.411</td>
+<td style="text-align: right;">0.150</td>
+<td style="text-align: right;">0.205</td>
+<td style="text-align: right;">0.075</td>
+<td style="text-align: right;">1.21</td>
+<td style="text-align: right;">1.02</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">(.55,.05,.30,.10)</span></td>
+<td style="text-align: right;">250</td>
+<td style="text-align: right;">0.910</td>
+<td style="text-align: right;">0.491</td>
+<td style="text-align: right;">0.475</td>
+<td style="text-align: right;">0.349</td>
+<td style="text-align: right;">0.238</td>
+<td style="text-align: right;">0.175</td>
+<td style="text-align: right;">3.81</td>
+<td style="text-align: right;">1.60</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td style="text-align: right;">1000</td>
+<td style="text-align: right;">0.717</td>
+<td style="text-align: right;">0.194</td>
+<td style="text-align: right;">0.415</td>
+<td style="text-align: right;">0.216</td>
+<td style="text-align: right;">0.207</td>
+<td style="text-align: right;">0.108</td>
+<td style="text-align: right;">2.18</td>
+<td style="text-align: right;">1.29</td>
+</tr>
+<tr class="even">
+<td></td>
+<td style="text-align: right;">4000</td>
+<td style="text-align: right;">0.388</td>
+<td style="text-align: right;">0.057</td>
+<td style="text-align: right;">0.321</td>
+<td style="text-align: right;">0.123</td>
+<td style="text-align: right;">0.161</td>
+<td style="text-align: right;">0.062</td>
+<td style="text-align: right;">1.41</td>
+<td style="text-align: right;">1.14</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Two consequences shape the experiment (<a href="#tbl-cs-hier" class="quarto-xref">Table 3</a>). The share falls with <span class="math inline">n</span>, as in <a href="#eq-cs-fmax" class="quarto-xref">Eq. 9</a>: at <span class="math inline">n=40\,000</span>, <span class="math inline">f_{\mathrm{cov}}(\boldsymbol b_1)</span> would be 0.04. And at a fixed share the widths shrink as <span class="math inline">1/\sqrt G</span>, since <span class="math inline">I^{\mathrm{cov}}=G\delta^2</span> and <span class="math inline">I_q\propto G</span>: narrow intervals with a large gain need more genes, not more cells. Even at <span class="math inline">G=160</span> the 95% width of <span class="math inline">p_1-p_2</span> stays above 0.22. The covariance makes this contrast less imprecise; it does not make it precise.</p>
+<p><strong>Matched control.</strong> <code>family = "EEE"</code> gives every type the covariance <span class="math inline">\boldsymbol S_W^{\mathrm{EEV}}(\boldsymbol p^\star)</span> at the true composition. The bulk law at the truth is the same as under EEV, the covariance information is zero, and the full likelihood reduces to GLS at <span class="math inline">\boldsymbol p^\star</span> wherever the solution is interior.</p>
+<div class="cell">
+<details class="code-fold"><summary>Show the code</summary><div class="sourceCode cell-code" id="cb3"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">d</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/hierarchical_eev_design.html">hierarchical_eev_design</a></span><span class="op">(</span><span class="fl">80</span>, delta <span class="op">=</span> <span class="fl">0.85</span>, f_target <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.65</span>, <span class="fl">0.15</span><span class="op">)</span>,</span>
+<span>  rho_children <span class="op">=</span> <span class="fl">0.99</span><span class="op">)</span></span>
+<span><span class="va">p0</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fl">0.25</span>, <span class="fl">4</span><span class="op">)</span></span>
+<span><span class="va">info</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/fisher_split.html">fisher_split</a></span><span class="op">(</span><span class="va">p0</span>, <span class="va">d</span><span class="op">$</span><span class="va">mu</span>, <span class="va">d</span><span class="op">$</span><span class="va">sigma</span>, law <span class="op">=</span> <span class="st">"single_cell"</span>, n_cells <span class="op">=</span> <span class="fl">1000</span>,</span>
+<span>  basis <span class="op">=</span> <span class="va">d</span><span class="op">$</span><span class="va">basis</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/diag.html" class="external-link">diag</a></span><span class="op">(</span><span class="va">info</span><span class="op">$</span><span class="va">tangent</span><span class="op">$</span><span class="va">cov</span><span class="op">)</span> <span class="op">/</span> <span class="fu"><a href="https://rdrr.io/r/base/diag.html" class="external-link">diag</a></span><span class="op">(</span><span class="va">info</span><span class="op">$</span><span class="va">tangent</span><span class="op">$</span><span class="va">total</span><span class="op">)</span> <span class="co"># 0.65, 0.15, 0</span></span></code></pre></div>
+</details>
+</div>
+<p>All expected informations above are the <button class="glossary"><span class="def">How the expected Fisher information changes under a smooth reparametrisation p = h(rho), such as the isometric log-ratio map: the information in rho is J’ I J, with J the Jacobian of h. The mean part and the covariance part are carried over separately, so their split survives the change of coordinates. The maximum-likelihood estimate is invariant (the estimate of h(rho) is h of the estimate of rho), and so are likelihood-ratio intervals; Wald intervals are not.</span>congruence</button> of the information in <span class="math inline">\boldsymbol p</span> by the basis, <span class="math inline">\mathbf B^{\top}\mathbf I\mathbf B</span>; the mean and covariance parts are carried over separately.</p>
 </section></section><section class="section level2"><h2 id="which-family-for-which-question">Which family for which question<a class="anchor" aria-label="anchor" href="#which-family-for-which-question"></a>
 </h2>
 <div id="tbl-cs-questions" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-cs-questions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table 3: Generators by question.
+Table 4: Generators by question.
 </figcaption><div aria-describedby="tbl-cs-questions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="table caption-top">
 <thead><tr class="header">
@@ -693,10 +835,14 @@ Table 3: Generators by question.
 </td>
 </tr>
 <tr class="odd">
+<td>Along which contrast does the covariance add information, and which estimator uses it?</td>
+<td><a href="#sec-cs-hierarchical" class="quarto-xref">Sec. 5.6</a></td>
+</tr>
+<tr class="even">
 <td>What does a covariance estimator lose on a given structure?</td>
 <td>the eight families of the reference-estimation experiment: VII, VVI, EEE, EEV, VVE, modules, low-rank plus isotropic, low-rank plus size direction</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>How do sparse gene networks behave?</td>
 <td><a href="04-4-network-overlap.html">4.4</a></td>
 </tr>

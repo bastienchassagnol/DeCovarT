@@ -25,7 +25,8 @@ fisher_split(
   Sigma,
   law = c("population", "single_cell"),
   n_cells = 1,
-  direction = NULL
+  direction = NULL,
+  basis = NULL
 )
 ```
 
@@ -56,6 +57,15 @@ fisher_split(
 - direction:
 
   Optional contrast \\\boldsymbol d\\ (length \\J\\, summing to zero).
+
+- basis:
+
+  Optional orthonormal contrast basis (\\J\times(J-1)\\, columns summing
+  to zero), for instance the balances of a sequential binary partition.
+  `NULL` uses
+  [`helmert_basis()`](https://bastienchassagnol.github.io/DeCovarT/reference/helmert_basis.md).
+  Traces, hence `f_cov`, do not depend on this choice; the entries of
+  `tangent` do.
 
 ## Value
 

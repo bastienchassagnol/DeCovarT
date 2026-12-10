@@ -79,8 +79,11 @@ The interval methods are
   draws an uncertain cell count, see
   [`bootstrap_single_cell()`](https://bastienchassagnol.github.io/DeCovarT/reference/bootstrap_single_cell.md));
 
-- `oracle`: `p_hat` plus or minus the Wald half-width evaluated at the
-  true composition.
+- `oracle`: `p_hat` plus or minus the Wald half-width from the expected
+  Fisher information at the true composition (single-cell model:
+  [`expected_fisher_single_cell()`](https://bastienchassagnol.github.io/DeCovarT/reference/expected_fisher_single_cell.md)
+  with \\n=c^2/\phi\\, efficient information when the scales are
+  estimated).
 
 For the single-cell model, `_reml` appended to `wald`, `ilr` or
 `profile` applies the REML calibration (\\\nu=G-J\\), and Wald, ILR and

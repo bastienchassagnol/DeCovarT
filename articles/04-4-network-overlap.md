@@ -16,9 +16,8 @@
 > instead
 > ([4.3](https://bastienchassagnol.github.io/DeCovarT/articles/04-3-covariance-structures.html#sec-cs-fcov)):
 > the overlap mixes the information of the means and of the covariances,
-> so the core records it as a secondary descriptor. No sparse-precision
-> estimator (graphical lasso or other) is used, as truth or as
-> estimator.
+> so the core does not use it. No sparse-precision estimator (graphical
+> lasso or other) is used, as truth or as estimator.
 
 > **Notation used in this vignette**
 >

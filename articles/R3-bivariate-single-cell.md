@@ -732,7 +732,7 @@ scalar MLE.
   optimisation](https://bastienchassagnol.github.io/DeCovarT/articles/02-1-single-cell-generative-optimisation.md)
 - Single-cell intervals and tests:
   [inference](https://bastienchassagnol.github.io/DeCovarT/articles/02-2-single-cell-inference.md)
-- Twenty genes, three types, both laws: [matched
+- Four types in two pairs, 40 to 160 genes: [matched
   core](https://bastienchassagnol.github.io/DeCovarT/articles/R2-matched-core.md)
 
 ### References

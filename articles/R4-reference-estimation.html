@@ -115,7 +115,7 @@
       <img src="../logo.svg" class="logo" alt=""><h1>§2.4 (continued) Reference estimation: how much covariance survives regularisation</h1>
       <p class="subtitle">Full script: <code>scripts/fig08_reference_estimation.R</code></p>
       <p class="author">Bastien Chassagnol</p>
-      <p class="date">8 Dec 2026</p>
+      <p class="date">10 Dec 2026</p>
 
       <small class="dont-index">Source: <a href="https://github.com/bastienchassagnol/DeCovarT/blob/main/vignettes/R4-reference-estimation.qmd" class="external-link"><code>vignettes/R4-reference-estimation.qmd</code></a></small>
       <div class="d-none name"><code></code></div>
@@ -142,10 +142,6 @@
 Table 1: Design of the reference-estimation experiment.
 </figcaption><div aria-describedby="tbl-re-design-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="table caption-top">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
 <thead><tr class="header">
 <th>Element</th>
 <th>Setting</th>
@@ -166,8 +162,7 @@ Table 1: Design of the reference-estimation experiment.
 </tr>
 <tr class="even">
 <td>Scale</td>
-<td>one scalar per truth: mean per-gene variance equal to the matched core’s <span class="math inline">\kappa=1008</span>
-</td>
+<td>one scalar per truth: mean per-gene variance equal to the <span class="math inline">\kappa=1008</span> of the first matched core (version 3 of <a href="R2-matched-core.html">§2.4</a>)</td>
 </tr>
 <tr class="odd">
 <td>Arms</td>
@@ -258,7 +253,7 @@ Figure 1: Reference-estimation design: 12 covariance truths, four gene counts a
 <p>Under the single-cell law the true covariances carry little of the information: the share <span class="math inline">f_{\mathrm{cov}}</span> is zero for EEE (one shared covariance), between 0.013 and 0.048 for the other Celeux–Govaert families, and at most 0.106 (three modules, <span class="math inline">G=50</span>). For the factor truths it falls as <span class="math inline">G</span> grows, from 0.073 to 0.011 for two factors at 90° and from 0.077 to 0.012 for the size factor, because the factors keep rank two or three while the mean information grows with <span class="math inline">G</span>. Under the population law the share is between 0.14 and 0.37 at every <span class="math inline">G</span>, including EEE (0.22 to 0.29), where it comes only from the concentration signal (<a href="02-3-population-single-cell-bridge.html#nte-bridge-concentration">2.3</a>).</p>
 </section><section class="level2"><h3 id="sec-re-families">Which Celeux–Govaert families<a class="anchor" aria-label="anchor" href="#sec-re-families"></a>
 </h3>
-<p>The conclusion of Celeux and Govaert <span class="citation" data-cites="celeuxGaussianParsimoniousClustering1995">(<a href="#ref-celeuxGaussianParsimoniousClustering1995" role="doc-biblioref">1995, 792</a>)</span> recommends the families with varying volumes and a common shape and orientation, VII, VEI and VEE, for parsimony and stable estimation. They are truths here, next to EEV (orientation only) and VVE (shape), which serve as contrasts. In VII, VEI and VEE the bulk covariance depends on <span class="math inline">\boldsymbol p</span> only through <span class="math inline">\sum_jp_j\lambda_j</span>, so their covariance information is of rank one, as for the VII arm of the <a href="R2-matched-core.html#sec-mc-volume">matched core</a> (ledger V54g covers VII; VEI and VEE follow by the same argument, not checked separately). Their single-cell shares are 0.022 (VII), 0.015 to 0.016 (VEI) and 0.013 to 0.018 (VEE), against 0.024 to 0.048 for EEV.</p>
+<p>The conclusion of Celeux and Govaert <span class="citation" data-cites="celeuxGaussianParsimoniousClustering1995">(<a href="#ref-celeuxGaussianParsimoniousClustering1995" role="doc-biblioref">1995, 792</a>)</span> recommends the families with varying volumes and a common shape and orientation, VII, VEI and VEE, for parsimony and stable estimation. They are truths here, next to EEV (orientation only) and VVE (shape), which serve as contrasts. In VII, VEI and VEE the bulk covariance depends on <span class="math inline">\boldsymbol p</span> only through <span class="math inline">\sum_jp_j\lambda_j</span>, so their covariance information is of rank one, as for the VII arm of the first matched core (version 3 of <a href="R2-matched-core.html">§2.4</a>; ledger V54g covers VII; VEI and VEE follow by the same argument, not checked separately). Their single-cell shares are 0.022 (VII), 0.015 to 0.016 (VEI) and 0.013 to 0.018 (VEE), against 0.024 to 0.048 for EEV.</p>
 </section><section class="level2"><h3 id="sec-re-failures">When the oracle family exists<a class="anchor" aria-label="anchor" href="#sec-re-failures"></a>
 </h3>
 <p>With known labels, the maximum-likelihood estimate of a family exists when the scatter matrices it inverts have full rank: <span class="math inline">\sum_j(C_j-1)\ge G</span> for EEE, <span class="math inline">C_j\ge G+1</span> for each type for VEE, EEV and VVE as <code>mclust</code> fits them, and <span class="math inline">C_j\ge2</span> for the spherical and diagonal families (<!-- chk: V54c -->ledger V54c; <code><a href="../reference/family_minimum_cells.html">family_minimum_cells()</a></code>).</p>

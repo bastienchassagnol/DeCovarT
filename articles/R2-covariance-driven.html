@@ -116,7 +116,7 @@
       <img src="../logo.svg" class="logo" alt=""><h1>§2.3 Covariance-driven scenario (G = 20, J = 3)</h1>
       <p class="subtitle">Full script: <code>scripts/fig03_variance_covariance_driven.R</code></p>
       <p class="author">Bastien Chassagnol</p>
-      <p class="date">8 Dec 2026</p>
+      <p class="date">10 Dec 2026</p>
 
       <small class="dont-index">Source: <a href="https://github.com/bastienchassagnol/DeCovarT/blob/main/vignettes/R2-covariance-driven.qmd" class="external-link"><code>vignettes/R2-covariance-driven.qmd</code></a></small>
       <div class="d-none name"><code></code></div>
@@ -614,55 +614,51 @@ Table 7: Plot books of the covariance-driven scenario.
 </td>
 </tr>
 <tr class="odd">
-<td><code>density_visualisations/loglik_rgl.pdf</code></td>
-<td>3D relative likelihood (<code>rgl</code>)</td>
-</tr>
-<tr class="even">
 <td>
 <code>performance_visualisations/heatmap_rmse.pdf</code>, <code>heatmap_aitchison.pdf</code>
 </td>
 <td>RMSE and Aitchison tiles; grey = no finite estimate (solver failure)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>performance_visualisations/ci_width_forest.pdf</code></td>
 <td>Mean interval, coverage [Wilson interval] and width, one page per scenario and cell type; RNA-Sieve released, Fisher and Godambe rows</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>performance_visualisations/p_hat_monte_carlo_raincloud.pdf</code></td>
 <td>Monte Carlo law of <span class="math inline">\hat{\boldsymbol{p}}</span>
 </td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>performance_visualisations/p_hat_monte_carlo_quantile_dots.pdf</code></td>
 <td>The same law as quantile dots</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>performance_visualisations/kkt_residual_raincloud.pdf</code></td>
 <td>Projected-score KKT residual</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>performance_visualisations/convergence_theoretical_vs_numerical_failures.pdf</code></td>
 <td>Theoretical success, numerical failure, theoretical failure</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>performance_visualisations/wald_normality_qq.pdf</code></td>
 <td>Whitened ILR estimate against <span class="math inline">N(0,1)</span>
 </td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>performance_visualisations/wald_mahalanobis_chi2_qq.pdf</code></td>
 <td>
 <span class="math inline">D^{2}</span> against <span class="math inline">\chi^{2}_{J-1}</span>, <span class="math inline">\log_{10}</span> axes, coloured by convergence</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>performance_visualisations/estimate_agreement_hellinger_ward.pdf</code></td>
 <td>Mean Hellinger distance between paired estimates, Ward clustering; dashed line at the mean over method pairs</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>performance_visualisations/rmse_colour_aitchison_size_dots.pdf</code></td>
 <td>Colour = RMSE, size = Aitchison distance</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>
 <code>performance_visualisations/runtime.pdf</code>, <code>memory.pdf</code>
 </td>
@@ -729,7 +725,7 @@ Table 7: Plot books of the covariance-driven scenario.
 </li>
 <li>Bivariate toy on the single-cell model: <a href="R3-bivariate-single-cell.html">§2.2, single-cell law</a>
 </li>
-<li>The same means and compositions under both laws: <a href="R2-matched-core.html">matched core</a>
+<li>Where the covariance adds information, contrast by contrast: <a href="R2-matched-core.html">matched core</a>
 </li>
 <li>Moment generator: <a href="04-1-synthetic-scenarios.html">How to build synthetic scenarios</a>
 </li>

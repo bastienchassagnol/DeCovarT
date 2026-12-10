@@ -170,13 +170,14 @@ The numbers are those of the article’s Results subsections.
   same means, compositions and correlations, fixed cell counts, known
   technical scales.
 
-- [§2.4 Matched core: single-cell and population laws (G = 20, J =
-  3)](https://bastienchassagnol.github.io/DeCovarT/articles/R2-matched-core.md):
+- [§2.4 Matched core: where the covariance adds information (G = 40 to
+  160, J =
+  4)](https://bastienchassagnol.github.io/DeCovarT/articles/R2-matched-core.md):
 
-  Twenty genes, three types: the same means and compositions under the
-  single-cell and the population covariance laws, with the covariance
-  share of the Fisher information set by design and the number of cells
-  varied.
+  Four cell types in two pairs, one contrast informed mostly by the
+  covariance, one mostly by the means, one by the means alone: a ladder
+  of estimators from least squares to the full single-cell likelihood,
+  fitted on the same bulks.
 
 - [§2.4 (continued) Reference estimation: how much covariance survives
   regularisation](https://bastienchassagnol.github.io/DeCovarT/articles/R4-reference-estimation.md):

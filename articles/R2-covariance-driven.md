@@ -363,7 +363,6 @@ render_figure_from_data("ci_width_forest", plot_data, "output/fig03")
 | `density_visualisations/pairwise_network_aware_distances.pdf` | Pairwise discrepancy of the purified laws |
 | `density_visualisations/loglik_surface_p.pdf` | Log-likelihood of one bulk on the balance plane 1\mid2, \\1,2\\\mid3 |
 | `density_visualisations/loglik_expected_surface_p.pdf` | Expected log-likelihood; red point = Monte Carlo mean of \hat{\boldsymbol p} |
-| `density_visualisations/loglik_rgl.pdf` | 3D relative likelihood (`rgl`) |
 | `performance_visualisations/heatmap_rmse.pdf`, `heatmap_aitchison.pdf` | RMSE and Aitchison tiles; grey = no finite estimate (solver failure) |
 | `performance_visualisations/ci_width_forest.pdf` | Mean interval, coverage \[Wilson interval\] and width, one page per scenario and cell type; RNA-Sieve released, Fisher and Godambe rows |
 | `performance_visualisations/p_hat_monte_carlo_raincloud.pdf` | Monte Carlo law of \hat{\boldsymbol{p}} |
@@ -587,7 +586,7 @@ ellipse from
   [§2.2](https://bastienchassagnol.github.io/DeCovarT/articles/R1-bivariate-toy.md)
 - Bivariate toy on the single-cell model: [§2.2, single-cell
   law](https://bastienchassagnol.github.io/DeCovarT/articles/R3-bivariate-single-cell.md)
-- The same means and compositions under both laws: [matched
+- Where the covariance adds information, contrast by contrast: [matched
   core](https://bastienchassagnol.github.io/DeCovarT/articles/R2-matched-core.md)
 - Moment generator: [How to build synthetic
   scenarios](https://bastienchassagnol.github.io/DeCovarT/articles/04-1-synthetic-scenarios.md)

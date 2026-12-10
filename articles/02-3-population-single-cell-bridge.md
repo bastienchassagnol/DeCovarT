@@ -401,9 +401,9 @@ p)\qquad(n\to\infty) \tag{4}
 at every composition, not only at an anchor (ledger V52b). The
 population model is the large-n limit of the hierarchical one, and the
 single-cell model is its \boldsymbol\Sigma\_{B,j}=\boldsymbol 0 case.
-The matched core experiment uses the anchor
-([§2.4](https://bastienchassagnol.github.io/DeCovarT/articles/R2-matched-core.md));
-the hierarchical bridge is a perspective
+The matched core experiment
+([§2.4](https://bastienchassagnol.github.io/DeCovarT/articles/R2-matched-core.md))
+fits the single-cell law only; the hierarchical bridge is a perspective
 ([S9](https://bastienchassagnol.github.io/DeCovarT/articles/S9-hierarchical-bridge-scenario.md)).
 
 ![Diagram. A top box, the hierarchical law with covariance S_B of p plus
@@ -533,12 +533,10 @@ a matrix of rank one, zero at the barycentre, and independent of
 >   vanishes at the barycentre.
 > - A large covariance share f\_{\mathrm{cov}} under the population law
 >   can therefore come from that single direction. The matched core
->   reports the eigenvalues of \mathbf I_T next to its trace: a large
->   share does not mean that every contrast is identified.
+>   reports the share along each contrast, not the trace: a large share
+>   does not mean that every contrast is identified.
 
-At the anchor of
-[§2.4](https://bastienchassagnol.github.io/DeCovarT/articles/R2-matched-core.md),
-\boldsymbol p_0=\mathbf 1/J and
+At an anchor \boldsymbol p_0=\mathbf 1/J and
 \boldsymbol\Sigma\_{B,j}=\boldsymbol\Sigma\_{W,j}/(n_0p\_{0j}), both
 laws give the same bulk distribution at n=n_0, the same mean
 information, and the population law four times the covariance
@@ -548,7 +546,7 @@ V53e, V52f).
 
 ### Absolute and relative information, interactively
 
-The two widgets below use the closed forms of the matched core
+The two widgets below use the closed forms of the flat-mode EEV family
 ([4.3](https://bastienchassagnol.github.io/DeCovarT/articles/04-3-covariance-structures.html#sec-cs-eev-flat)):
 isotropic base, two flat modes, G=20, three types, mean Gram with
 cosines c\_{12} and 0.1. The first gives the calibration and the

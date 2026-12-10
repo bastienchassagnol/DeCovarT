@@ -487,8 +487,8 @@ returns those objects as `theta_true`, `descriptors`, `supplementary`,
 and `call` ([`match.call()`](https://rdrr.io/r/base/match.call.html)).
 Kept measures stay in six families ([Note 4](#nte-desc-composition),
 [Note 5](#nte-desc-mean), [Note 7](#nte-desc-spd),
-[Note 8](#nte-desc-fisher), [Note 9](#nte-desc-network),
-[Note 10](#nte-desc-overlap)). MixSim `BarOmega` and averaged pairwise
+[Note 8](#nte-desc-fisher), **?@nte-desc-network**,
+[Note 9](#nte-desc-overlap)). MixSim `BarOmega` and averaged pairwise
 Hellinger of the purified Gaussians summarise the same convolution
 components as the bulk law, so they sit in `descriptors`. Jeffreys /
 symmetrised KL is stored in `supplementary`. There is no composite
@@ -710,34 +710,7 @@ design factor at fixed `BarOmega` (vary n_i and the scale of
 single-cell law, and compare four nested estimators: mean only, diagonal
 GLS, dense GLS quasi-score, DeCovarT.
 
-> **Note 9: Network sparsity**
->
-> When an adjacency array is supplied, density uses that support;
-> otherwise the off-diagonal pattern of each \boldsymbol{\Omega}\_j is
-> used. Magnitude sparsity is summarised on the bulk correlation matrix
-> \boldsymbol{R}\_{\mathrm{bulk}}=\mathrm{corr}\\\boldsymbol{\Sigma}(\boldsymbol{p})\\,
-> not on the binary graph.
->
-> - Edge density 2\lvert E\rvert/(G(G-1)) (undirected, no loops) and
->   mean degree 2\lvert E\rvert/G. For fixed G these are equivalent up
->   to the factor G-1.
-> - Hoyer sparsity of the M=G(G-1)/2 off-diagonal absolute correlations
->   w_e=\lvert r\_{gh}\rvert: S\_{\mathrm{Hoyer}}=(\sqrt{M}-\lVert
->   w\rVert_1/\lVert w\rVert_2)/(\sqrt{M}-1)\in\[0,1\]. Zero is a flat
->   spectrum of magnitudes; one is a single dominant edge. The index is
->   scale-free and does not assume a topology. For G=2, M=1 and the
->   index is undefined (`NA`): there is only one off-diagonal. Hoyer
->   ([2004](#ref-hoyerNonnegativeMatrixFactorization2004)) introduced
->   this normalisation of the \ell_1/\ell_2 ratio as a sparseness
->   constraint for non-negative matrix factorisation.
-
-![](figures/fig_hoyer_sparsity.png)
-
-Figure 5: Hoyer sparsity of a nonnegative edge-weight vector: a flat
-spectrum scores 0; a single dominant edge scores 1 ([Hoyer
-2004](#ref-hoyerNonnegativeMatrixFactorization2004)).
-
-> **Note 10: Component overlap (purified Gaussians)**
+> **Note 9: Component overlap (purified Gaussians)**
 >
 > These scores describe the J reference Gaussians
 > \mathcal{N}(\boldsymbol{\mu}\_{\cdot j},\boldsymbol{\Sigma}\_j) that
@@ -789,14 +762,14 @@ et al. 2019](#ref-sturmComprehensiveEvaluationTranscriptomebased2019);
 \boldsymbol{p}^{\star} is unknown, the global block switches to
 reconstitution of
 \hat{\boldsymbol{y}}=\boldsymbol{\mu}\hat{\boldsymbol{p}} against
-\boldsymbol{y}. [Sec. 9](#sec-ademp) maps the same columns onto the
-ADEMP checklist.
+\boldsymbol{y}. **?@sec-ademp** maps the same columns onto the ADEMP
+checklist.
 
 Every distance below is an **error** unless noted (F1, Pearson,
 coverage): 0 is ideal whenever a canonical bound exists.
-[Figure 6](#fig-metrics-families) shows how L_1, L_2, L\_{\infty},
+[Figure 5](#fig-metrics-families) shows how L_1, L_2, L\_{\infty},
 Aitchison, and angular balls sit on the simplex;
-[Note 11](#nte-comp-geometry) reads that geometry.
+[Note 10](#nte-comp-geometry) reads that geometry.
 
 ![](figures/fig_compositional_metrics.svg)
 
@@ -808,17 +781,17 @@ discrepancies between \boldsymbol{p}^{\star} and \hat{\boldsymbol{p}}.
 \(b\) How those distances behave near the barycentre versus near a
 vertex of the simplex.
 
-Figure 6: Compositional error metrics for \boldsymbol{p} on
+Figure 5: Compositional error metrics for \boldsymbol{p} on
 \Delta^{J-1}.
 
-> **Note 11: Euclidean versus log-ratio geometry on the simplex**
+> **Note 10: Euclidean versus log-ratio geometry on the simplex**
 >
 > Compositions live on \Delta^{J-1}, not in \mathbb{R}^{J} ([Aitchison
 > 1982](#ref-aitchisonStatisticalAnalysisCompositional1982)). The same
 > Euclidean vector
 > \boldsymbol{e}=\hat{\boldsymbol{p}}-\boldsymbol{p}^{\star} therefore
 > has a different meaning at the barycentre than near a vertex
-> ([Figure 6 (b)](#fig-comp-interp)).
+> ([Figure 5 (b)](#fig-comp-interp)).
 >
 > - **RMSE / MAE / MaxAE** treat a 0.05 miss on a type with p_j=0.50
 >   like a 0.05 miss on a type with p_j=0.01. Abundant types dominate.
@@ -899,12 +872,12 @@ columns.
 
 ![](figures/fig_hierarchical_rmse_metrics.png)
 
-Figure 7: Hierarchical relative RMSE (hrRMSE) used when some reference
+Figure 6: Hierarchical relative RMSE (hrRMSE) used when some reference
 types are missing: residual error is scaled by the biological variance
 of \boldsymbol{p}^{\star} rather than by raw proportion units ([Ba et
 al. 2026](#ref-baWhenLessNot2026)).
 
-> **Note 12: Angular distance versus SDID**
+> **Note 11: Angular distance versus SDID**
 >
 > Both scores are strictly increasing functions of the same angle
 > \theta=\arccos(p^{\mathsf{T}}\hat p/(\\p\\\_2\\\hat p\\\_2)). The
@@ -916,7 +889,7 @@ al. 2026](#ref-baWhenLessNot2026)).
 > keep the other for continuity with HADACA3 ([Barbot and Richard
 > 2026](#ref-barbotPromisesLimitsMultimodal2026)).
 
-> **Note 13: Simplex bounds for L_p errors**
+> **Note 12: Simplex bounds for L_p errors**
 >
 > Because \boldsymbol{p} and \hat{\boldsymbol{p}} both sum to one and
 > are non-negative, \boldsymbol{e} is orthogonal to \mathbf{1} and
@@ -936,7 +909,7 @@ These describe the **estimator as a repeated-sampling procedure**, not
 the distance between one \hat{\boldsymbol{p}} and one
 \boldsymbol{p}^{\star}. Each row of `monte_carlo` is one cell type.
 Coverage intervals around the *rate* \hat\pi are derived in
-[Note 17](#nte-binomial-coverage-ci).
+[Note 16](#nte-binomial-coverage-ci).
 
 | Metric | Formula | Bounds | Captures | Pros_cons |
 |----|----|----|----|----|
@@ -975,7 +948,7 @@ Table 5: Kept Monte Carlo / ADEMP summaries (`monte_carlo` block and
 
 Table 6: ADEMP-adjacent diagnostics that are not default columns.
 
-> **Note 14: Monte Carlo standard error of coverage**
+> **Note 13: Monte Carlo standard error of coverage**
 >
 > Coverage is a mean of i.i.d. Bernoulli indicators
 > I_b=\mathbf{1}\\p_j\in\mathrm{CI}\_{jb}\\. With B independent
@@ -999,7 +972,7 @@ a proxy for the expected global maximum in a well-specified Monte
 Carlo). The default stationarity diagnostic stored on
 `optimisation$kkt_residual` is the **simplex projected-score residual**
 [`kkt_residual()`](https://bastienchassagnol.github.io/DeCovarT/reference/kkt_residual.md)
-([Note 15](#nte-kkt-ilr-hessian)), not the raw ambient gradient and not
+([Note 14](#nte-kkt-ilr-hessian)), not the raw ambient gradient and not
 the ILR score from
 [`boundary_diagnostics()`](https://bastienchassagnol.github.io/DeCovarT/reference/boundary_diagnostics.md).
 
@@ -1037,7 +1010,7 @@ Table 7: Kept optimisation and runtime scores (`optimisation` block).
 Table 8: ILR score and Hessian extrema are now stored on `optimisation`;
 wall time of the whole job is not.
 
-> **Note 15: Interior ILR stationarity, projected KKT residual, and
+> **Note 14: Interior ILR stationarity, projected KKT residual, and
 > Hessian curvature**
 >
 > Three numbers are easy to confuse. They answer different questions,
@@ -1098,7 +1071,7 @@ wall time of the whole job is not.
 > one bulk sample is not concave in general ([MLE
 > properties](https://bastienchassagnol.github.io/DeCovarT/articles/01-2-population-inference.md)).
 
-> **Note 16: Which metric to report**
+> **Note 15: Which metric to report**
 >
 > Use TV, RMSE, MaxAE, and (optionally) angular distance / SDID as the
 > global panel. Add cell-type Pearson and presence F1 / false-positive
@@ -1111,7 +1084,7 @@ wall time of the whole job is not.
 > median and IQR of elapsed time and PSS from the `optimisation` table
 > rather than a single end-to-end clock. Pair `kkt_residual` with
 > `numerical_converged` and `theoretical_converged`; the three
-> stacked-bar outcomes in [Figure 8](#fig-simulation-outcomes-venn)
+> stacked-bar outcomes in [Figure 7](#fig-simulation-outcomes-venn)
 > partition every replicate. Quote `score_norm` / `local_maximum` only
 > for interior ILR fits, and report both \lambda\_{\min}(H_z) and
 > \lambda\_{\max}(H_z) so a saddle (\lambda\_{\min}\<0\<\lambda\_{\max})
@@ -1122,7 +1095,7 @@ wall time of the whole job is not.
 Monte Carlo solver outcomes as an Euler diagram: numerical failure is
 nested in theoretical failure; theoretical success is disjoint.
 
-Figure 8: Euler diagram of the three ADEMP solver outcomes. Numerical
+Figure 7: Euler diagram of the three ADEMP solver outcomes. Numerical
 failure (solver crash or a non-finite simplex) implies theoretical
 failure, so the red disc sits inside the amber set. Theoretical success
 is the disjoint green disc. Stacked bars in
@@ -1146,10 +1119,10 @@ Coull 1998](#ref-agrestiApproximateBetterExact1998)) are available
 through `coverage_interval` for the binomial *rate*. Bias-eliminated
 coverage (covering \bar{\hat\theta} rather than \theta) is not
 implemented; report ordinary coverage and bias side by side instead.
-[Note 17](#nte-binomial-coverage-ci) summarises exact, asymptotic, and
+[Note 16](#nte-binomial-coverage-ci) summarises exact, asymptotic, and
 optimisation-based constructions for that binomial rate.
 
-> **Note 17: Intervals for a binomial coverage rate**
+> **Note 16: Intervals for a binomial coverage rate**
 >
 > The Monte Carlo coverage rate \hat\pi=X/N is a binomial proportion on
 > the unit interval. Interval construction for that rate is not a
@@ -1224,7 +1197,7 @@ books are `output/fig02/performance_visualisations/qq_normal.pdf`,
 
 [![](figures/fig-qqplot-explainer.png)](https://datainterview.com)
 
-Figure 9: Q-Q plots: points hug the diagonal when the normal assumption
+Figure 8: Q-Q plots: points hug the diagonal when the normal assumption
 holds, and curve away when it does not. Normal: points on the line.
 Heavy tails: S-curve, ends flare. Right-skewed: concave-up bend. Light
 tails: flatter S-shape.
@@ -1234,27 +1207,7 @@ Aldor-Noiman et al. and the DataInterview explainer. Curvature direction
 diagnoses tail weight and skew; a 95% band helps separate signal from
 Monte Carlo wiggle.
 
-> **Warning 18: Do not promote a Kolmogorov–Smirnov p-value to a
-> verdict**
->
-> The KS lollipops are a companion to the Q-Q books, not a substitute.
->
-> - **The p-value fallacy.** A small p does not measure the *size* of
->   the departure from normality, and a large p does not prove the
->   normal approximation ([Goodman
->   1999](#ref-goodmanTowardEvidenceBased1999)). Increasing the Monte
->   Carlo size N will reject any fixed alternative, however tiny.
-> - **Compare magnitudes, not stars.** Olszewski’s argument against
->   two-sample t-tests of arithmetic means applies equally here: [plot
->   the
->   distributions](https://www.linkedin.com/posts/adrianolszewski_lets-imagine-you-want-to-compare-two-arithmetic-activity-7431004197229056000-i0Rx/),
->   and [prefer estimation over ritualised
->   p-values](https://www.linkedin.com/posts/adrianolszewski_important-post-in-my-work-i-rarely-use-activity-7506412403962744833-Y4LB/).
->   Rainclouds already show bias, variance, skew and boundary pile-up;
->   the Q-Q plot shows tail behaviour. The KS p adds a single scalar
->   that conflates those features.
-
-> **Note 19: No p-value for the coverage rate**
+> **Note 17: No p-value for the coverage rate**
 >
 > Coverage of a Wald interval is the Monte Carlo mean of the indicator
 > I\\\theta_0\in\mathrm{CI}\_m\\, not a test of
@@ -1287,9 +1240,9 @@ then score both the reference geometry and the mixture composition:
     matching the `SimBu` fraction vocabulary when comparing to
     pseudo-bulk tools ([Figure 4](#fig-simbu-entropy)).
 
-See [Note 20](#nte-benchmark-spec) for a compact factorial checklist.
+See [Note 18](#nte-benchmark-spec) for a compact factorial checklist.
 
-> **Important 20: Recommended benchmark specification**
+> **Important 18: Recommended benchmark specification**
 >
 > Use one pipeline for a given topology of a given cell type’s
 > covariance structure ([Eq. 7](#eq-benchmark-pipe),
@@ -1310,7 +1263,7 @@ See [Note 20](#nte-benchmark-spec) for a compact factorial checklist.
 > ([Figure 4](#fig-simbu-entropy)). - add the mean layer
 > **independently** of graph generation.
 
-> **Note 21: Execution: no nested parallelism, `furrr`, L’Ecuyer
+> **Note 19: Execution: no nested parallelism, `furrr`, L’Ecuyer
 > streams**
 >
 > Sample-level workers live only in
@@ -1360,117 +1313,6 @@ Beyond the families in
     (\mu_k,\Omega_k) and expression-dependent dropout ([Wu and Luo
     2022](#ref-wuEstimatingHeterogeneousGene2022)).
 
-## Simulation reporting: ADEMP and Nature Methods
-
-This section is a reporting checklist for DeCovarT simulation studies,
-not a new experiment. It maps package outputs onto the ADEMP structure
-of Morris, White and Crowther ([Morris et al.
-2019](#ref-morrisUsingSimulationStudies2019)) and onto the Nature
-Methods requirements for data, code and statistical reporting
-([reporting
-standards](https://www.nature.com/nmeth/editorial-policies/reporting-standards)).
-
-There is **no composite global score**. Global composition distances,
-cell-type Pearson / F1, and Monte Carlo operating characteristics answer
-different questions and must stay in separate tables.
-
-The estimand is the composition \boldsymbol{p} on the simplex. The
-data-generating mechanism is the Gaussian convolution
-\boldsymbol{y}\mid(\boldsymbol{\zeta},\boldsymbol{p})\sim
-\mathcal{N}\_{G}(\boldsymbol{\mu}\boldsymbol{p},\sum_j
-p_j^2\boldsymbol{\Sigma}\_j). Methods are the solvers passed to
-[`deconvolute_ratios()`](https://bastienchassagnol.github.io/DeCovarT/reference/deconvolute_ratios.md).
-
-| ADEMP | Package |
-|----|----|
-| Aims | Compare solvers on a known convolution |
-| Data-generating mechanism | simulate_bulk_mixture() + describe_simulation_scenario() |
-| Estimand | p (simplex); cell-type and global scores kept separate |
-| Methods | deconvolute_ratios() / fit_population() |
-| Bias | bias |
-| Empirical SE | empirical_sd |
-| Model SE | mean_model_se (and mean_model_sd) |
-| Relative error in SE | se_sd_ratio |
-| RMSE | rmse (cell type) and regression\$global\$rmse |
-| Coverage | coverage with Wilson interval by default |
-| Mean interval width | mean_interval_width |
-| Monte Carlo SE of coverage | mcse_coverage |
-| Convergence | numerical_converged, theoretical_converged, kkt_residual |
-| Type I / power | Not a primary target (composition estimation, not a null test) |
-
-Table 9: ADEMP performance measures implemented in
-[`compute_benchmark_metrics()`](https://bastienchassagnol.github.io/DeCovarT/reference/compute_benchmark_metrics.md)
-and
-[`coverage_mc_interval()`](https://bastienchassagnol.github.io/DeCovarT/reference/coverage_mc_interval.md).
-
-> Visualisation plots:
-
-- [`plot_mc_raincloud()`](https://bastienchassagnol.github.io/DeCovarT/reference/plot_mc_raincloud.md)
-  shows the sampling distribution of \hat p_j-p_j^{\star}; inner / outer
-  bars are empirical Monte Carlo quantiles, not a CI for p ([Allen et
-  al. 2019](#ref-allenRaincloudPlotsMultiplatform2019)).
-- [`plot_mc_forest()`](https://bastienchassagnol.github.io/DeCovarT/reference/plot_mc_forest.md)
-  is the ADEMP ranking companion (Wilson whiskers on the coverage
-  *rate*).
-- [`plot_algorithm_similarity()`](https://bastienchassagnol.github.io/DeCovarT/reference/plot_algorithm_similarity.md)
-  is behavioural correlation of \hat{\boldsymbol{p}}, not numerical
-  agreement.
-- [`plot_mc_metric_dots()`](https://bastienchassagnol.github.io/DeCovarT/reference/plot_mc_metric_dots.md)
-  facets by metric with a single min–max colour scale.
-
-### Nature Methods reporting
-
-Nature Methods requires a reporting summary, a data-availability
-statement, and promptly available code and protocols. The mapping below
-is the package counterpart of that editorial checklist.
-
-| Requirement | Where it lives in DeCovarT |
-|:---|:---|
-| Data-generating mechanism fully specified | `theta_true` (`p`, `mu`, `sigma`) plus `descriptors` and `call` |
-| Estimand and metrics pre-declared | This table; [`compute_benchmark_metrics()`](https://bastienchassagnol.github.io/DeCovarT/reference/compute_benchmark_metrics.md) blocks |
-| Software versions | [`sessioninfo::session_info()`](https://sessioninfo.r-lib.org/reference/session_info.html) in analysis scripts |
-| Random-number streams | `furrr_options(seed = TRUE)`: L’Ecuyer-CMRG per worker ([Note 21](#nte-parallel-rng)) |
-| Code availability | GitHub repository; package functions, not one-off scripts |
-| No undisclosed composite score | Global and cell-type tables remain separate |
-| Sample size / Monte Carlo error | `n` and `mcse_coverage` (and Wilson bounds) |
-
-Table 10: Nature Methods reporting items covered by the simulation API.
-
-### rOpenSci statistical standards
-
-rOpenSci [statistical software
-standards](https://stats-devguide.ropensci.org/standards.html) are
-tagged in `R/srr-stats-standards.R` (`@srrstats` or `@srrstatsNA`) and
-on the exported helpers. The load-bearing blocks are:
-
-- **General / testing (G\*):** input checks and missing-data policy on
-  [`deconvolute_ratios()`](https://bastienchassagnol.github.io/DeCovarT/reference/deconvolute_ratios.md);
-  Monte Carlo tests with
-  [`simulate_bulk_mixture()`](https://bastienchassagnol.github.io/DeCovarT/reference/simulate_bulk_mixture.md)
-  (G5.0, G5.5, G5.6).
-- **Regression (RE\*):**
-  [`fit_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/fit_population.md)
-  return value, `coef` / `vcov` / `confint`, convergence, plots (RE4,
-  RE6, RE7).
-- **Probability distributions (PD\*):** Gaussian convolution
-  log-likelihood, score, and Hessian.
-
-Do not add a second copy of those tags in vignettes. Runtime scaling of
-solvers versus (G) and (J) is documented as not applicable (G5.7, RE5.0;
-companion repository). ADEMP columns themselves are this section.
-
-### What is deliberately absent
-
-- Cholesky fill-in or sparse-solver speed diagnostics (the user must
-  declare the covariance structure; otherwise the dense Cholesky factor
-  of \Sigma(p) is used). See [Appendix
-  S2](https://bastienchassagnol.github.io/DeCovarT/articles/S2-covariance-inversion.md).
-- Type I error and power as default columns (the target is an estimand,
-  not a null hypothesis). Boundary tests live in [Appendix
-  S1](https://bastienchassagnol.github.io/DeCovarT/articles/S1-identifiability.md)
-  and [MLE
-  properties](https://bastienchassagnol.github.io/DeCovarT/articles/01-2-population-inference.html#sec-boundary).
-
 ## References
 
 Agresti, Alan, and Brent A. Coull. 1998. ‘Approximate Is Better Than
@@ -1489,11 +1331,6 @@ American Statistician* 67 (4): 249–67.
 Aliee, Hananeh, and Fabian J. Theis. 2021. ‘AutoGeneS: Automatic Gene
 Selection Using Multi-Objective Optimization for RNA-seq Deconvolution’.
 *Cell Systems* 12. <https://doi.org/10.1016/j.cels.2021.05.006>.
-
-Allen, Micah, Davide Poggiali, Kirstie Whitaker, Tom Rhys Marshall,
-Jordy van Langen, and Rogier A. Kievit. 2019. ‘Raincloud Plots: A
-Multi-Platform Tool for Robust Data Visualization’. *Wellcome Open
-Research* 4: 63. <https://doi.org/10.12688/wellcomeopenres.15191.2>.
 
 Avila Cobos, Francisco, José Alquicira-Hernandez, Joseph Powell, Pieter
 Mestdagh, and Katleen De Preter. 2020. ‘Comprehensive Benchmarking of
@@ -1535,14 +1372,6 @@ Federico, Anthony, Joseph Kern, Xaralabos Varelas, and Stefano Monti.
 2023. ‘Structure Learning for Gene Regulatory Networks’. *PLOS
 Computational Biology* 19.
 <https://doi.org/10.1371/journal.pcbi.1011118>.
-
-Goodman, Steven N. 1999. ‘Toward Evidence-Based Medical Statistics. 1:
-The P Value Fallacy’. *Annals of Internal Medicine* 130 (12): 995–1004.
-<https://doi.org/10.7326/0003-4819-130-12-199906150-00008>.
-
-Hoyer, Patrik O. 2004. ‘Non-Negative Matrix Factorization with
-Sparseness Constraints’. *The Journal of Machine Learning Research* 5:
-1457–69. <https://www.jmlr.org/papers/v5/hoyer04a.html>.
 
 Konietschke, Frank, and Edgar Brunner. 2026. ‘Beyond Exact and
 Asymptotic: Optimization-Based Tuning of Confidence Intervals for

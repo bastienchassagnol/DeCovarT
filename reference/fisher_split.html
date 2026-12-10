@@ -135,7 +135,8 @@ I^{\mathrm{cov}}\boldsymbol d/\boldsymbol d^{\top}\mathbf I\boldsymbol d\).</p>
 <span>  <span class="va">Sigma</span>,</span>
 <span>  law <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"population"</span>, <span class="st">"single_cell"</span><span class="op">)</span>,</span>
 <span>  n_cells <span class="op">=</span> <span class="fl">1</span>,</span>
-<span>  direction <span class="op">=</span> <span class="cn">NULL</span></span>
+<span>  direction <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  basis <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -169,6 +170,13 @@ I^{\mathrm{cov}}\boldsymbol d/\boldsymbol d^{\top}\mathbf I\boldsymbol d\).</p>
 <dt id="arg-direction">direction<a class="anchor" aria-label="anchor" href="#arg-direction"></a></dt>
 <dd><p>Optional contrast \(\boldsymbol d\) (length
 \(J\), summing to zero).</p></dd>
+
+
+<dt id="arg-basis">basis<a class="anchor" aria-label="anchor" href="#arg-basis"></a></dt>
+<dd><p>Optional orthonormal contrast basis (\(J\times(J-1)\),
+columns summing to zero), for instance the balances of a sequential
+binary partition. <code>NULL</code> uses <code><a href="helmert_basis.html">helmert_basis()</a></code>. Traces, hence
+<code>f_cov</code>, do not depend on this choice; the entries of <code>tangent</code> do.</p></dd>
 
 </dl></div>
     <div class="section level2">

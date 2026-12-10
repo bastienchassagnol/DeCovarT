@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>§2.4 Matched core: single-cell and population laws (G = 20, J = 3) • DeCovarT</title>
+<title>§2.4 Matched core: where the covariance adds information (G = 40 to 160, J = 4) • DeCovarT</title>
 <!-- favicons --><link rel="icon" type="image/png" sizes="96x96" href="../favicon-96x96.png">
 <link rel="icon" type="”image/svg+xml”" href="../favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
@@ -19,8 +19,9 @@
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><script src="R2-matched-core_files/libs/quarto-html/popper.min.js"></script><script src="R2-matched-core_files/libs/quarto-html/tippy.umd.min.js"></script><link href="R2-matched-core_files/libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="R2-matched-core_files/libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="R2-matched-core_files/libs/quarto-contrib/glossary/glossary.css" rel="stylesheet">
 <link rel="stylesheet" href="decovart-html.css">
-<!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="§2.4 Matched core: single-cell and population laws (G = 20, J = 3)">
+<!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="§2.4 Matched core: where the covariance adds information (G = 40 to 160, J = 4)">
 <meta property="og:image" content="https://bastienchassagnol.github.io/DeCovarT/logo.svg">
 </head>
 <body>
@@ -112,10 +113,10 @@
 </nav><div class="container template-quarto">
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
-      <img src="../logo.svg" class="logo" alt=""><h1>§2.4 Matched core: single-cell and population laws (G = 20, J = 3)</h1>
+      <img src="../logo.svg" class="logo" alt=""><h1>§2.4 Matched core: where the covariance adds information (G = 40 to 160, J = 4)</h1>
       <p class="subtitle">Full script: <code>scripts/fig07_matched_core.R</code></p>
       <p class="author">Bastien Chassagnol</p>
-      <p class="date">8 Dec 2026</p>
+      <p class="date">10 Dec 2026</p>
 
       <small class="dont-index">Source: <a href="https://github.com/bastienchassagnol/DeCovarT/blob/main/vignettes/R2-matched-core.qmd" class="external-link"><code>vignettes/R2-matched-core.qmd</code></a></small>
       <div class="d-none name"><code></code></div>
@@ -131,90 +132,95 @@
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/bastienchassagnol/DeCovarT" class="external-link">DeCovarT</a></span><span class="op">)</span></span></code></pre></div>
 </details>
 </div>
-<p>The <a href="R3-bivariate-single-cell.html">bivariate single-cell toy</a> showed, with two genes, that the single-cell covariance law carries less information about the composition than the population law. This experiment asks the same question at the size of <a href="R2-covariance-driven.html">§2.3</a>, twenty genes and three types, and adds the factor that separates the two laws on real bulks: the number of cells <span class="math inline">n</span>. Under the single-cell law the information in the means grows with <span class="math inline">n</span> and the information in the covariances does not (<a href="02-3-population-single-cell-bridge.html#sec-bridge-fisher">2.3</a>). The covariance share of the information, and with it any advantage of a covariance-aware fit, should therefore fall as <span class="math inline">n</span> grows. The population law has no <span class="math inline">n</span>, and its share stays where the design puts it.</p>
-<p>The design holds everything else fixed. The covariances are built to answer one mechanistic question, without biological structure: an isotropic base and two flat-spectrum modes give three types with the same spectrum and different orientations (<a href="04-3-covariance-structures.html#sec-cs-eev-flat">4.3</a>). Their scale is calibrated analytically so that the covariance share <span class="math inline">f_{\mathrm{cov}}</span> of the Fisher information hits a target at <span class="math inline">n_0=1000</span> cells and the barycentre. The same covariances are then reused at <span class="math inline">n=10^2</span> and <span class="math inline">10^4</span>. A second covariance family, VII, keeps the same calibration and lets only the volumes differ between types (<a href="#sec-mc-volume" class="quarto-xref">Sec. 1.5</a>). Covariances with latent factors, and their estimation from reference cells, are the subject of the <a href="R4-reference-estimation.html">reference-estimation experiment</a>. Both laws are fitted on bulks built from the same standard-normal draws. Construction, benchmark and figures live in one script, <code>scripts/fig07_matched_core.R</code> (seed <code>20261130</code>).</p>
+<p>Under the single-cell law the information in the means grows with the number of cells <span class="math inline">n</span> and the information in the covariances does not (<a href="02-3-population-single-cell-bridge.html#sec-bridge-fisher">2.3</a>). A covariance-aware fit can therefore gain over least squares only along the contrasts where the covariance still carries a large share of the information at the <span class="math inline">n</span> of the bulk. This experiment builds such a contrast on purpose, next to one where the means dominate and one the covariance does not touch, and fits the same bulks with a ladder of estimators that use more and more of the covariance:</p>
+<table class="table caption-top">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead><tr class="header">
+<th>Estimator</th>
+<th>Covariance used</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>
+<code>lsei</code> (least squares on the simplex)</td>
+<td>none</td>
+</tr>
+<tr class="even">
+<td>WLS</td>
+<td>the variances of single genes, frozen</td>
+</tr>
+<tr class="odd">
+<td>GLS</td>
+<td>the full bulk covariance, frozen</td>
+</tr>
+<tr class="even">
+<td>DeCovarT</td>
+<td>the full covariance and its derivative in <span class="math inline">\boldsymbol p</span>, through the likelihood</td>
+</tr>
+</tbody>
+</table>
+<p>The question is the size of each step of the ladder, globally and per contrast, against the Cramér–Rao prediction. The competitors are a side panel. Construction, benchmark and intervals live in <code>scripts/fig07_matched_core.R</code> (seed <code>20261208</code>); the design figures in <code>scripts/fig07_information_mosaic.R</code>; the numbers quoted below in <code>scripts/fig07_summary_numbers.R</code>.</p>
 <div>
 <div class="decovart-callout callout-note">
 <blockquote>
 <p><strong>Status</strong></p>
-<p>Version 3 of the design: version 2 (anchor <span class="math inline">n_0=1000</span>, flat modes, largest target 0.10) plus the VII volume arm, the floored <code>lsei</code> default start and three start diagnostics. A first version calibrated <span class="math inline">f^\star=0.5</span> at <span class="math inline">n_0=100</span>; it needed a per-cell variance about 4,200 times the mean signal and left the composition almost unidentified at <span class="math inline">n_0</span>, so it was replaced before any full run. Version 3 was run in full on 1 December 2026 (480 scenarios, 7 h 27 min on 38 workers). In that run the DeMixSC-start and multistart diagnostics returned no estimate: their helper was not exported to the parallel workers. Both were rerun alone on the same bulks (<code>scripts/fig07_patch_starts.R</code>, which checks that the bulks are identical) and merged into <code>output/fig07/fig07_benchmark.rds</code>. Numbers below come from <code>scripts/fig07_summary_numbers.R</code> (<code>logs/fig07_summary_numbers_patched_2026-12-01.log</code>).</p>
+<p>Version 4 of the design, which replaces the <span class="math inline">G=20</span>, <span class="math inline">J=3</span> core with two laws, flat modes and random orientations (version 3, run on 1 December 2026; its benchmark is kept as <code>output/old_fig07_benchmark.rds</code>, tracked with DVC). The population law is no longer fitted here; it stays in the bivariate figures. Full run: 8 to 10 December 2026, commit <code>f500920</code>, 38 workers; 10.4 h for the 144 × 1000 fits, 20.1 h for the contrast intervals and the bootstrap, 1.7 h for the competitors. Every number below comes from <code>logs/fig07_summary_numbers_2026-12-08.log</code>.</p>
 </blockquote>
 </div>
 </div>
 <section class="section level2"><h2 id="sec-mc-generative">Generative model<a class="anchor" aria-label="anchor" href="#sec-mc-generative"></a>
 </h2>
-<section class="level2"><h3 id="single-cell-arm">Single-cell arm<a class="anchor" aria-label="anchor" href="#single-cell-arm"></a>
-</h3>
-<p>Bulk <span class="math inline">i</span> aggregates <span class="math inline">n</span> cells, a share <span class="math inline">p_j^\star</span> of type <span class="math inline">j</span>, each drawn from <span class="math inline">\mathcal N_G(\tilde{\boldsymbol\mu}_{\cdot j},\boldsymbol\Sigma_{W,j})</span>, so</p>
-<p><span id="eq-mc-single-cell"><span class="math display">
-\boldsymbol y_i\sim\mathcal N_G\bigl(n\tilde{\boldsymbol\mu}\boldsymbol p^\star,\;
+<p>Bulk <span class="math inline">i</span> sums <span class="math inline">n_i=n</span> cells, a share <span class="math inline">p^\star_j</span> of type <span class="math inline">j</span>, each drawn from <span class="math inline">\mathcal N_G(\tilde{\boldsymbol\mu}_{\cdot j}+c\mathbf 1,\boldsymbol\Sigma_{W,j})</span>. With <span class="math inline">m_j=np^\star_j</span> cells of each type,</p>
+<p><span id="eq-mc-bulk"><span class="math display">
+\boldsymbol y_{\cdot i}\sim\mathcal N_G\bigl(n(\tilde{\boldsymbol\mu}\boldsymbol p^\star+c\mathbf 1),\;
 n\,\boldsymbol S_W(\boldsymbol p^\star)\bigr),
 \qquad
-\boldsymbol S_W(\boldsymbol p)=\sum_jp_j\boldsymbol\Sigma_{W,j},
+\boldsymbol S_W(\boldsymbol p)=\sum_j p_j\boldsymbol\Sigma_{W,j}.
 \tag{1}</span></span></p>
-<p>with known scales <span class="math inline">c=\phi=n</span> (no platform scale, <span class="math inline">a=1</span>). The bulk per cell <span class="math inline">\boldsymbol z_i=\boldsymbol y_i/n</span> has covariance <span class="math inline">\boldsymbol S_W(\boldsymbol p^\star)/n</span>. The bulk is drawn from this Gaussian law directly, so <span class="math inline">n</span> is an effective aggregation size: <span class="math inline">np_j^\star</span> need not be a whole number, which keeps the balanced composition at the exact barycentre. No multinomial draw is made, and the target of every bulk is the design composition.</p>
-</section><section class="level2"><h3 id="population-arm">Population arm<a class="anchor" aria-label="anchor" href="#population-arm"></a>
-</h3>
-<p>The purified-profile covariances are anchored to the per-cell ones at <span class="math inline">n_0</span> and the barycentre <span class="math inline">\boldsymbol p_0=\mathbf 1/J</span>:</p>
-<p><span id="eq-mc-population"><span class="math display">
-\boldsymbol\Sigma_{B,j}=\frac{\boldsymbol\Sigma_{W,j}}{n_0\,p_{0j}},
-\qquad
-\boldsymbol y_i\sim\mathcal N_G\bigl(\tilde{\boldsymbol\mu}\boldsymbol p^\star,\;
-\boldsymbol S_B(\boldsymbol p^\star)\bigr),
-\qquad
-\boldsymbol S_B(\boldsymbol p)=\sum_jp_j^2\boldsymbol\Sigma_{B,j}.
-\tag{2}</span></span></p>
-<p>At <span class="math inline">\boldsymbol p_0</span> the two laws give the same bulk covariance, <span class="math inline">\boldsymbol S_B(\boldsymbol p_0)=\boldsymbol S_W(\boldsymbol p_0)/n_0</span>, and their derivatives in <span class="math inline">\boldsymbol p</span> differ by a factor 2 (<!-- chk: V52a -->ledger V52a). The population arm does not depend on <span class="math inline">n</span>: it is one experiment per covariance and composition, drawn on the same standard-normal matrices as the single-cell arm at every <span class="math inline">n</span>.</p>
-</section><section class="level2"><h3 id="means-and-compositions">Means and compositions<a class="anchor" aria-label="anchor" href="#means-and-compositions"></a>
-</h3>
+<p>The technical factors of <a href="notation.html">notation</a> are all one, so the mean scale and the variance scale are <span class="math inline">c_i=\phi_i=n</span>. The four types form two pairs, <span class="math inline">\{1,2\}</span> and <span class="math inline">\{3,4\}</span>, and the tangent basis is made of the three <button class="glossary"><span class="def">A contrast of the isometric log-ratio geometry built from a sequential binary partition of the cell types: the balance of {1, 2 | 3, 4} is (1, 1, -1, -1)/2. A full set of balances is an orthonormal basis of the contrasts (columns sum to zero).</span>balances</button> <span class="math inline">\boldsymbol b_1=(1,-1,0,0)/\sqrt2</span>, <span class="math inline">\boldsymbol b_2=(0,0,1,-1)/\sqrt2</span> and <span class="math inline">\boldsymbol b_3=(1,1,-1,-1)/2</span>: the contrast within the first pair, within the second pair, and between the parents. The construction is in <a href="04-3-covariance-structures.html#sec-cs-hierarchical">4.3</a> (<code><a href="../reference/hierarchical_eev_design.html">hierarchical_eev_design()</a></code>); in short:</p>
 <ul>
-<li>Means: the mean signature of <a href="R2-covariance-driven.html">§2.3</a> generator (<span class="math inline">G=20</span>, <span class="math inline">J=3</span>, mean scale 10, non-negative, seed <code>20260807</code>), with the cosine between types 1 and 2 lowered from 0.9 to 0.8 (0.1 with type 3). At 0.9 the contrast <span class="math inline">p_1-p_2</span> held 7.9% of the mean information and its Cramér–Rao standard deviation was 0.31 at <span class="math inline">n_0</span>; at 0.8 it holds 15% and the standard deviation is 0.22, while the covariance still carries 27% of its information at the largest target (<!-- chk: V53g -->ledger V53g).</li>
-<li>Compositions: the three Shannon entropies of §2.3, exactly: the barycentre <span class="math inline">(1/3,1/3,1/3)</span>, moderately unbalanced <span class="math inline">(0.841,0.080,0.080)</span> and highly unbalanced <span class="math inline">(0.980,0.010,0.010)</span>.</li>
-</ul></section><section class="level2"><h3 id="sec-mc-covariances">Covariances with a target information share<a class="anchor" aria-label="anchor" href="#sec-mc-covariances"></a>
-</h3>
-<p>The per-cell covariances are the flat-mode EEV family of <a href="04-3-covariance-structures.html#eq-cs-eev-flat">4.3</a>:</p>
-<p><span id="eq-mc-perturb"><span class="math display">
-\boldsymbol\Sigma_{W,j}(t)=\kappa\,\mathbf U_r\Bigl(\mathbf I_{20}+t\sum_{q=1}^{2}a_{jq}\mathbf H_q\Bigr)\mathbf U_r^{\top},
-\qquad \boldsymbol p_0^{\top}\boldsymbol a_q=0 ,
-\tag{3}</span></span></p>
-<p>with one random rotation <span class="math inline">\mathbf U_r</span> per covariance realisation (<span class="math inline">r=1,\ldots,5</span>, <code>fcov_modes(spectrum = "flat")</code>).</p>
-<ul>
-<li>The three types share the spectrum <span class="math inline">\kappa(1\pm t\sqrt{2/(3G)})</span> and differ in orientation; <span class="math inline">t_{\max}=\sqrt{3G/2}=5.48</span> (<!-- chk: V53b -->ledger V53b).</li>
-<li>At the barycentre, <span class="math inline">\boldsymbol S_W(\boldsymbol p_0)=\kappa\mathbf I</span> for every <span class="math inline">t</span>: the mean information does not depend on the target, and the covariance information is <span class="math inline">\tfrac{t^2}{2}\mathbf I_2</span>, the same in every direction (<!-- chk: V53c -->ledger V53c).</li>
 <li>
-<span class="math inline">\kappa</span> places the largest target <span class="math inline">f_{\max}=0.10</span> at <span class="math inline">t=0.7\,t_{\max}</span>, where every covariance has condition number 5.67 (<a href="04-3-covariance-structures.html#eq-cs-eev-kappa">4.3, Eq. kappa</a>): <span class="math inline">M_1=\lVert\tilde{\boldsymbol\mu}\mathbf A\rVert_F^2=133.3</span> and <span class="math inline">\kappa=1008</span>. Each target <span class="math inline">f\in\{0,0.025,0.05,0.10\}</span> then has its own <span class="math inline">t(f)</span>, with the same <span class="math inline">\kappa</span> for every target and realisation. The script checks every closed form against <code><a href="../reference/perturb_covariances_fcov.html">perturb_covariances_fcov()</a></code> and <code><a href="../reference/fisher_split.html">fisher_split()</a></code> before it simulates.</li>
-<li>At the calibration point the total information is <span class="math inline">t_l^2/f_{\max}=147</span>, whatever the means (<!-- chk: V53d -->ledger V53d). Targets of 0.25 or 0.5 would divide it by 2.5 or 5; they are not used.</li>
+<strong>Covariances.</strong> Two <button class="glossary"><span class="def">A symmetric matrix H with H H = I. Here it is a permutation that pairs the genes without fixed point. Its eigenvalues are +1 and -1, each G/2 times, so the covariances I + delta H and I - delta H share one spectrum; its zero trace leaves the bulk covariance at the barycentre unchanged; and tr(H H) = G sets the covariance information to G delta^2.</span>involutions</button> of the genes, <span class="math inline">\mathbf H_1</span> and <span class="math inline">\mathbf H_2</span>, give <span class="math inline">\boldsymbol\Sigma_{W,1|2}=\kappa\boldsymbol S_0^{1/2}(\mathbf I\pm\delta\mathbf H_1)\boldsymbol S_0^{1/2}</span> and <span class="math inline">\boldsymbol\Sigma_{W,3|4}=\kappa\boldsymbol S_0^{1/2}(\mathbf I\pm\delta\mathbf H_2)\boldsymbol S_0^{1/2}</span>, with <span class="math inline">\delta=0.85</span> and <span class="math inline">\kappa=1</span>. The four matrices share one spectrum (EEV). The base variance <span class="math inline">\boldsymbol S_0</span> is diagonal, constant on the <button class="glossary"><span class="def">A set of genes that two commuting involutions permute among themselves, here {2m - 1, 2m, 2m - 1 + G/2, 2m + G/2}. A diagonal variance that is constant on every orbit commutes with both involutions, so it can make the genes heteroscedastic without changing the spectra of the covariance family.</span>orbits</button> of the two involutions and log-spaced on <span class="math inline">[1,10]</span>, so the genes are heteroscedastic. The covariance information is <span class="math inline">G\delta^2</span> along <span class="math inline">\boldsymbol b_1</span> and <span class="math inline">\boldsymbol b_2</span> and zero along <span class="math inline">\boldsymbol b_3</span>.</li>
+<li>
+<strong>Means.</strong> The two child profiles of a pair differ by <span class="math inline">\boldsymbol d_q</span>, scaled so that at <span class="math inline">n_0=1000</span> cells and <span class="math inline">\boldsymbol p_0=\mathbf 1/4</span> the <button class="glossary"><span class="def">The covariance share of the information along one contrast d: f_cov(d) = d’ I_cov d / d’ I d, a Rayleigh quotient of the tangent information. It answers how much of what is known about this contrast comes from the covariance. Unlike the ratio of traces, it does not depend on the choice of basis away from the barycentre.</span>covariance share</button> is <span class="math inline">f_{\mathrm{cov}}(\boldsymbol b_1)=0.65</span> and <span class="math inline">f_{\mathrm{cov}}(\boldsymbol b_2)=0.15</span>. The parent profiles set the Pearson correlation <span class="math inline">\varrho</span> of the two children of a pair.</li>
+<li>
+<strong>Positivity.</strong> One constant <span class="math inline">c</span> (21.1 to 21.7 over the scenarios) is added to every mean, so that a cell is negative with probability below <span class="math inline">10^{-6}</span> over a 500-cell reference panel. It changes neither the covariances, nor the information, nor <span class="math inline">\varrho</span>; no value is rounded, truncated or clipped.</li>
+<li>
+<strong>Matched EEE.</strong> Every type gets the covariance <span class="math inline">\boldsymbol S_W^{\mathrm{EEV}}(\boldsymbol p^\star)</span>. The bulks are identical to those of EEV (same draws, same law at the truth), the covariance information is zero, and the full likelihood equals GLS at <span class="math inline">\boldsymbol p^\star</span> wherever the solution is interior.</li>
 </ul>
-<p>The calibration is done once, at <span class="math inline">n_0</span>. At <span class="math inline">n</span> cells the same covariances give, at <span class="math inline">\boldsymbol p_0</span>,</p>
-<p><span id="eq-mc-share-n"><span class="math display">
-f_{\mathrm{cov}}^{\mathrm{sc}}(n)=\frac{f^\star}{f^\star+(1-f^\star)\,n/n_0},
-\qquad
-f_{\mathrm{cov}}^{\mathrm{pop}}=\frac{4f^\star}{1+3f^\star}
-\tag{4}</span></span></p>
-<p>(<!-- chk: V52f -->ledger V52f, <!-- chk: V53e -->V53e). A target of 0.10 gives 52.6% at <span class="math inline">n=100</span>, 10% at <span class="math inline">10^3</span> and 1.1% at <span class="math inline">10^4</span> under the single-cell law, and 30.8% at every <span class="math inline">n</span> under the population law. The experiment measures this fall with <span class="math inline">n</span>. Away from <span class="math inline">\boldsymbol p_0</span> the population law also carries a concentration signal that exists even with equal covariances (<a href="02-3-population-single-cell-bridge.html#nte-bridge-concentration">2.3</a>); the realised shares and the eigenvalues of the information are reported per scenario.</p>
-</section><section class="level2"><h3 id="sec-mc-volume">A second mechanism: volumes only<a class="anchor" aria-label="anchor" href="#sec-mc-volume"></a>
-</h3>
-<p>The EEV family isolates orientation: equal volumes and shapes, so the covariance information comes only from the rotation of each type’s ellipsoid. Celeux and Govaert <span class="citation" data-cites="celeuxGaussianParsimoniousClustering1995">(<a href="#ref-celeuxGaussianParsimoniousClustering1995" role="doc-biblioref">1995, 792</a>)</span> recommend the opposite simplification for parsimonious models: let the volumes <span class="math inline">\lambda_j=\lvert\boldsymbol\Sigma_j\rvert^{1/G}</span> vary. The second arm is the simplest such family, VII:</p>
-<p><span id="eq-mc-volume"><span class="math display">
-\boldsymbol\Sigma_{W,j}(t)=\kappa\,(1+t\,a_j)\,\mathbf I_{20},
-\qquad \boldsymbol a=\mathbf A\boldsymbol w_r,\quad
-\boldsymbol w_r=(\cos\phi_r,\sin\phi_r),\quad \phi_r=2\pi(r-1)/5 ,
-\tag{5}</span></span></p>
-<p>with <span class="math inline">\mathbf A</span> the orthonormal tangent basis, so that <span class="math inline">\sum_ja_j=0</span> and <span class="math inline">\boldsymbol S_W(\boldsymbol p_0)=\kappa\mathbf I</span>, as in the EEV arm, with the same <span class="math inline">\kappa</span>.</p>
-<ul>
-<li>The bulk variance depends on <span class="math inline">\boldsymbol p</span> only through the scalar <span class="math inline">\sum_jp_j\lambda_j</span>, so the covariance information is of rank one, <span class="math inline">\tfrac G2t^2\boldsymbol w_r\boldsymbol w_r^{\top}</span>, along the direction in which the volumes change (<!-- chk: V54g -->ledger V54g). The EEV information, <span class="math inline">\tfrac{t^2}{2}\mathbf I_2</span>, is spread over both directions.</li>
-<li>
-<span class="math inline">t(f)=\sqrt{2fn_0M_1/((1-f)\kappa G)}</span> gives the same targets at <span class="math inline">n_0</span>; <a href="#eq-mc-share-n" class="quarto-xref">Eq. 4</a> holds unchanged (V54g). At <span class="math inline">f^\star=0.10</span>, <span class="math inline">t=1.21</span>, and the volumes range from <span class="math inline">0.03\kappa</span> to <span class="math inline">1.99\kappa</span> across the five directions: a rank-one signal needs larger covariance differences than the EEV arm for the same share.</li>
-<li>The five realisations turn the volume direction around the tangent plane, so that one of them aligns it with the hard contrast <span class="math inline">p_1-p_2</span>.</li>
-</ul></section><section class="level2"><h3 id="common-random-numbers">Common random numbers<a class="anchor" aria-label="anchor" href="#common-random-numbers"></a>
-</h3>
-<p>One <span class="math inline">G\times N</span> standard-normal matrix <span class="math inline">\boldsymbol\varepsilon</span> is drawn per (realisation, composition) and mapped through the Cholesky factor of every law, <span class="math inline">n</span> and <span class="math inline">f^\star</span>: <span class="math inline">\boldsymbol z=\tilde{\boldsymbol\mu}\boldsymbol p^\star+
-\boldsymbol L\boldsymbol\varepsilon</span>. Differences between arms, cell counts and targets are then paired, and their Monte Carlo error is small. At <span class="math inline">n=n_0</span> and <span class="math inline">\boldsymbol p^\star=\boldsymbol p_0</span> the two arms see the same bulks. The reference panels of the competitors have their own seeds.</p>
-</section></section><section class="section level2"><h2 id="sec-mc-design">Factorial design<a class="anchor" aria-label="anchor" href="#sec-mc-design"></a>
+<p>The parent balance decouples from the two child balances at every composition, so <span class="math inline">\varrho</span> does not move the Cramér–Rao bounds of <span class="math inline">p_1-p_2</span> and <span class="math inline">p_3-p_4</span>, nor the estimators that solve a linear or likelihood equation in the interior (<!-- chk: V55e -->ledger V55e). It moves the parent contrast and the methods that clip or regularise.</p>
+<div id="fig-mc-hierarchy" class="quarto-float quarto-figure quarto-figure-center" alt="Two rows, one per child correlation. Each row has a dendrogram joining CT1 with CT2 and CT3 with CT4 near zero height and the two pairs at height about two, and a four-by-four heatmap whose lower triangle shows Pearson correlations of 0.99 or 0.90 within pairs and about minus 0.95 to minus 0.99 between pairs, and whose upper triangle shows uncentred cosines all between 0.997 and 1.">
+<figure class="quarto-float quarto-float-fig"><div aria-describedby="fig-mc-hierarchy-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/fig07/fig07a_mean_hierarchy.svg" alt="Two rows, one per child correlation. Each row has a dendrogram joining CT1 with CT2 and CT3 with CT4 near zero height and the two pairs at height about two, and a four-by-four heatmap whose lower triangle shows Pearson correlations of 0.99 or 0.90 within pairs and about minus 0.95 to minus 0.99 between pairs, and whose upper triangle shows uncentred cosines all between 0.997 and 1.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mc-hierarchy-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure 1: Mean hierarchy, <span class="math inline">G=80</span>, EEV. Left: average-linkage dendrogram of the four mean profiles on <span class="math inline">1-</span>Pearson correlation; right: Pearson correlation (lower triangle) and uncentred cosine (upper triangle). Top: <span class="math inline">\varrho=0.99</span>; bottom: <span class="math inline">\varrho=0.90</span>.
+</figcaption></figure>
+</div>
+<div id="fig-mc-blocks" class="quarto-float quarto-figure quarto-figure-center" alt="Six three-by-three heatmaps. At the barycentre the matrices are diagonal: mean part 31.1, 328 and 113,783, covariance part 57.8, 57.8 and 0. At the unbalanced composition the first two balances are coupled and the third stays separate.">
+<figure class="quarto-float quarto-float-fig"><div aria-describedby="fig-mc-blocks-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/fig07/fig07b_information_blocks.svg" alt="Six three-by-three heatmaps. At the barycentre the matrices are diagonal: mean part 31.1, 328 and 113,783, covariance part 57.8, 57.8 and 0. At the unbalanced composition the first two balances are coupled and the third stays separate.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mc-blocks-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure 2: Tangent information on the balances at <span class="math inline">n=1000</span>, <span class="math inline">G=80</span>, EEV, <span class="math inline">\varrho=0.99</span>: mean part, covariance part and total. Top: <span class="math inline">\boldsymbol p^\star=\mathbf 1/4</span>; bottom: <span class="math inline">\boldsymbol p^\star=(0.55,0.05,0.30,0.10)</span>. Colour: sign times <span class="math inline">\log_{10}(1+|I|)</span>; entries below <span class="math inline">10^{-6}</span> are printed as 0.
+</figcaption></figure>
+</div>
+<div id="fig-mc-share" class="quarto-float quarto-figure quarto-figure-center" alt="Top: two falling sigmoid curves of the covariance share against n on a log scale, the CT1 minus CT2 curve above the CT3 minus CT4 curve. Bottom: widths falling with n on log-log axes, lower for larger G.">
+<figure class="quarto-float quarto-float-fig"><div aria-describedby="fig-mc-share-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/fig07/fig07c_share_and_width.svg" alt="Top: two falling sigmoid curves of the covariance share against n on a log scale, the CT1 minus CT2 curve above the CT3 minus CT4 curve. Bottom: widths falling with n on log-log axes, lower for larger G.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mc-share-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure 3: Covariance share of the information along <span class="math inline">\boldsymbol b_1</span> and <span class="math inline">\boldsymbol b_2</span> (top, <span class="math inline">G=80</span>) and 95% Cramér–Rao width of <span class="math inline">p_1-p_2</span> and <span class="math inline">p_3-p_4</span> (bottom, line type: <span class="math inline">G</span>), as functions of <span class="math inline">n</span>, at the barycentre and at the most unbalanced composition; EEV, <span class="math inline">\varrho=0.99</span>. Dashed verticals: the simulated <span class="math inline">n</span>.
+</figcaption></figure>
+</div>
+</section><section class="section level2"><h2 id="sec-mc-design">Factorial design<a class="anchor" aria-label="anchor" href="#sec-mc-design"></a>
 </h2>
 <div id="tbl-mc-design" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-mc-design-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table 1: Factorial design of the matched core.
+Table 1: Factors of the matched core: 144 scenarios of <span class="math inline">N=1000</span> bulks.
 </figcaption><div aria-describedby="tbl-mc-design-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="table caption-top">
 <colgroup>
@@ -227,625 +233,326 @@ Table 1: Factorial design of the matched core.
 </tr></thead>
 <tbody>
 <tr class="odd">
-<td>Target share <span class="math inline">f^\star</span> (at <span class="math inline">n_0=1000</span>, <span class="math inline">\boldsymbol p_0</span>)</td>
-<td>0, 0.025, 0.05, 0.10</td>
-</tr>
-<tr class="even">
-<td>Cells per bulk <span class="math inline">n</span> (single cell)</td>
-<td>
-<span class="math inline">10^2</span>, <span class="math inline">10^3</span>, <span class="math inline">10^4</span>
+<td>Composition <span class="math inline">\boldsymbol p^\star</span>
 </td>
-</tr>
-<tr class="odd">
-<td>Composition</td>
-<td>balanced, moderately, highly unbalanced</td>
+<td>C1 <span class="math inline">(.25,.25,.25,.25)</span>, C2 <span class="math inline">(.35,.15,.30,.20)</span>, C3 <span class="math inline">(.45,.10,.35,.10)</span>, C4 <span class="math inline">(.55,.05,.30,.10)</span>
+</td>
 </tr>
 <tr class="even">
 <td>Covariance family</td>
-<td>EEV (orientation only), VII (volume only)</td>
+<td>EEV, matched EEE</td>
 </tr>
 <tr class="odd">
-<td>Covariance realisation</td>
-<td>5 rotations of the modes (EEV) or volume directions (VII)</td>
+<td>Genes <span class="math inline">G</span>
+</td>
+<td>40, 80, 160</td>
 </tr>
 <tr class="even">
-<td>Scenarios</td>
-<td>per family: single cell <span class="math inline">4\times3\times3\times5=180</span>, population <span class="math inline">4\times3\times5=60</span>; 480 in all</td>
+<td>Cells per bulk <span class="math inline">n</span>
+</td>
+<td>250, 1000, 4000</td>
 </tr>
 <tr class="odd">
-<td>Bulks per scenario</td>
-<td><span class="math inline">N=1000</span></td>
+<td>Child correlation <span class="math inline">\varrho</span>
+</td>
+<td>0.99, 0.90</td>
 </tr>
 </tbody>
 </table>
 </div>
 </figure>
 </div>
-<p>Recorded per scenario: the realised share <span class="math inline">f_{\mathrm{cov}}</span> (tangent trace at <span class="math inline">\boldsymbol p^\star</span>, under the arm’s law and <span class="math inline">n</span>), the share along the hard contrast <span class="math inline">p_1-p_2</span>, the trace and the eigenvalues of the tangent information, and the <code>MixSim</code> average overlap of the component laws at the bulk scale, <span class="math inline">\mathcal N(\tilde{\boldsymbol\mu}_{\cdot j},\boldsymbol\Sigma_{W,j}/n)</span> or <span class="math inline">\mathcal N(\tilde{\boldsymbol\mu}_{\cdot j},\boldsymbol\Sigma_{B,j})</span>. The overlap is a secondary descriptor (<a href="04-3-covariance-structures.html#sec-cs-fcov">4.3</a>).</p>
-<div id="fig-matched-core-design" class="quarto-float quarto-figure quarto-figure-center" alt="Four design factors, two covariance families EEV and VII, four target shares, three compositions and five realisations, combine into 120 covariance-composition cells; a dashed arrow brings the fixed settings: 20 genes, 3 cell types, cosines 0.8 and 0.1, covariances calibrated at 1,000 cells and the barycentre. The cells feed a single-cell arm with three cell counts, 360 scenarios, and a population arm, 120 scenarios. Both arms draw 1,000 bulks per scenario, analysed by nested methods from mean-only to DeCovarT, with competitors on realisation 1; read-outs are the covariance share, the RMSE gain over GLS at the true composition, and coverage.">
-<figure class="quarto-float quarto-float-fig"><div aria-describedby="fig-matched-core-design-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="figures/tikz/fig-matched-core-design.svg" alt="Four design factors, two covariance families EEV and VII, four target shares, three compositions and five realisations, combine into 120 covariance-composition cells; a dashed arrow brings the fixed settings: 20 genes, 3 cell types, cosines 0.8 and 0.1, covariances calibrated at 1,000 cells and the barycentre. The cells feed a single-cell arm with three cell counts, 360 scenarios, and a population arm, 120 scenarios. Both arms draw 1,000 bulks per scenario, analysed by nested methods from mean-only to DeCovarT, with competitors on realisation 1; read-outs are the covariance share, the RMSE gain over GLS at the true composition, and coverage.">
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-matched-core-design-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure 1: Matched-core design: two covariance families, four target shares, three compositions and five realisations give 120 covariance–composition cells. The single-cell arm crosses them with three cell counts (360 scenarios), the population arm does not depend on the cell count (120 scenarios). Every method fits the same 1,000 bulks of a scenario.
-</figcaption></figure>
-</div>
+<p>The normalised entropies of C1 to C4 are 1, 0.96, 0.86 and 0.77; the condition numbers of <span class="math inline">\boldsymbol S_W(\boldsymbol p^\star)</span> in the metric of <span class="math inline">\boldsymbol S_0</span> are 1, 1.68, 3.08 and 3.94 (10 to 39.4 in raw units, the base variance spanning a factor ten). The covariance share and the Cramér–Rao widths depend on <span class="math inline">G</span> only through the widths, which shrink as <span class="math inline">1/\sqrt G</span> at a fixed share (<a href="04-3-covariance-structures.html#tbl-cs-hier">4.3</a>). The bulks use common random numbers: one set of standard-normal draws per <span class="math inline">(G,\boldsymbol p^\star)</span>, reused across <span class="math inline">n</span>, family and <span class="math inline">\varrho</span>. Paired differences between methods, families or values of <span class="math inline">\varrho</span> are therefore free of the between-bulk noise.</p>
+<p><strong>Pre-specified criteria (CP0), checked on the 144 scenarios before any fit.</strong> <span class="math inline">f_{\mathrm{cov}}(\boldsymbol b_1)\in[0.6,0.75]</span> and <span class="math inline">f_{\mathrm{cov}}(\boldsymbol b_2)\in[0.1,0.2]</span> at <span class="math inline">n_0</span> and <span class="math inline">\boldsymbol p_0</span>; <span class="math inline">f_{\mathrm{cov}}(\boldsymbol b_3)=0</span>; condition number of each <span class="math inline">\boldsymbol\Sigma_{W,j}</span> below 15 and of <span class="math inline">\boldsymbol S_W(\boldsymbol p^\star)</span> below 5, both in the metric of <span class="math inline">\boldsymbol S_0</span> (raw values 123 and 39.4: the heteroscedastic base alone contributes a factor ten); positivity margin at least zero; <code><a href="../reference/fisher_split.html">fisher_split()</a></code> equal to the closed form of <a href="04-3-covariance-structures.html#eq-cs-hier-info">4.3</a> to <span class="math inline">10^{-10}</span>; the target <span class="math inline">\varrho</span> reached to <span class="math inline">10^{-10}</span>. All passed (<code>logs/fig07_design_2026-12-08.log</code>).</p>
 </section><section class="section level2"><h2 id="sec-mc-methods">Methods<a class="anchor" aria-label="anchor" href="#sec-mc-methods"></a>
 </h2>
-<p>Every method of an arm fits the same bulks, with the true means and covariances. The estimators are nested (<a href="02-3-population-single-cell-bridge.html#sec-bridge-baselines">2.3</a>): a gap between two adjacent rows of <a href="#tbl-mc-methods" class="quarto-xref">Table 2</a> measures one piece of information.</p>
-<div id="tbl-mc-methods" class="quarto-float quarto-figure quarto-figure-center">
-<figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-mc-methods-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table 2: Methods of the matched core. <span class="math inline">\boldsymbol V</span> is the arm’s law, frozen at <span class="math inline">\boldsymbol p_f</span>, the barycentre or the true composition (oracle).
-</figcaption><div aria-describedby="tbl-mc-methods-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<table class="table caption-top">
-<colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
-</colgroup>
-<thead><tr class="header">
-<th>Method</th>
-<th>Covariance used</th>
-<th>What it adds</th>
-</tr></thead>
-<tbody>
-<tr class="odd">
-<td>Barycentre (constant)</td>
-<td>none</td>
-<td>negative control: returns <span class="math inline">\boldsymbol p_0</span>
-</td>
-</tr>
-<tr class="even">
-<td>
-<code>lsei</code>, NNLS, RLM, CIBERSORT</td>
-<td>none</td>
-<td>mean only</td>
-</tr>
-<tr class="odd">
-<td>WLS (barycentre, oracle)</td>
-<td>
-<span class="math inline">\operatorname{diag}\boldsymbol V(\boldsymbol p_f)</span>, frozen</td>
-<td>gene weights</td>
-</tr>
-<tr class="even">
-<td>GLS (barycentre, oracle)</td>
-<td>
-<span class="math inline">\boldsymbol V(\boldsymbol p_f)</span>, frozen</td>
-<td>gene correlations</td>
-</tr>
-<tr class="odd">
-<td>Diagonal likelihood</td>
-<td>
-<span class="math inline">\operatorname{diag}\boldsymbol\Sigma_j</span>, varying with <span class="math inline">\boldsymbol p</span>
-</td>
-<td>variance derivative</td>
-</tr>
-<tr class="even">
-<td>DeCovarT (Newton–Raphson, L-BFGS-B, Firth)</td>
-<td><span class="math inline">\boldsymbol V(\boldsymbol p)</span></td>
-<td>full covariance derivative</td>
-</tr>
-<tr class="odd">
-<td>Newton–Raphson from the barycentre, from DeMixSC, and multistart</td>
-<td><span class="math inline">\boldsymbol V(\boldsymbol p)</span></td>
-<td>start-point diagnostics</td>
-</tr>
-<tr class="even">
-<td>DECALS, DWLS, DeMixSC, ReDeconv</td>
-<td>true moments, own weighting</td>
-<td>competitors, bulk per cell</td>
-</tr>
-<tr class="odd">
-<td>MEAD, RNA-Sieve, SCDC, MuSiC</td>
-<td>reference panel of 200 cells per type</td>
-<td>competitors, counts</td>
-</tr>
-</tbody>
-</table>
-</div>
-</figure>
-</div>
+<p>Every method is fitted on the same <span class="math inline">N=1000</span> bulks of every scenario.</p>
+<p><strong>Ladder</strong>, on the bulk per cell <span class="math inline">\tilde{\boldsymbol y}_{\cdot i}=\boldsymbol y_{\cdot i}/n</span> with the true moments:</p>
 <ul>
+<li>Barycentre: the constant <span class="math inline">\mathbf 1/4</span>, a negative control.</li>
+<li>OLS + renormalisation: unconstrained least squares, negative coefficients set to zero, then divided by their sum (<code><a href="../reference/deconvolute_ratios_Marquardt_Levenberg.html">deconvolute_ratios_ols()</a></code>); the usual naive practice.</li>
 <li>
-<code>lsei</code>, WLS and GLS read the bulk per cell <span class="math inline">\boldsymbol y/c</span>; NNLS, RLM and CIBERSORT renormalise and need no scale.</li>
-<li>DeCovarT starts, under both laws, at the <code>lsei</code> estimate floored at <span class="math inline">10^{-3}</span> and renormalised, the package default. The earlier defaults were the barycentre (population) and the free-scale NNLS estimate (single cell); NNLS puts exact zeros in the start, an infinite ILR coordinate, where Newton–Raphson stalls on a flat face. Three diagnostics refit Newton–Raphson from the barycentre, from the DeMixSC estimate (floored the same way), and from DeMixSC plus five Dirichlet(1) starts keeping the highest likelihood (<code><a href="../reference/multistart_population.html">multistart_population()</a></code>).</li>
-<li>The difference DeCovarT minus GLS (oracle) isolates the information in <span class="math inline">\partial\boldsymbol V/\partial p_j</span>: both use the same covariance at the true composition, and only DeCovarT lets it vary.</li>
-<li>Competitors run on realisation 1 and the first 200 bulks of each scenario. The reference-based methods need non-negative counts: every gene is shifted by <span class="math inline">s_g=\max_j\lceil4\sigma_{gj}-\mu_{gj}\rceil</span> (zero if negative) and rounded, cells <span class="math inline">\boldsymbol x+\boldsymbol s</span> and bulks <span class="math inline">\boldsymbol y+c\,\boldsymbol s</span>. With <span class="math inline">\sum_jp_j=1</span> the shifted means <span class="math inline">\tilde{\boldsymbol\mu}+\boldsymbol s\mathbf 1^{\top}</span> keep the bulk model exact; the rounding and the residual truncation at zero change the law, and the shift dilutes the relative differences that count models use. MuSiC and MEAD receive four pseudo-individuals per type (<code><a href="../reference/deconvolute_mead.html">pseudo_individuals()</a></code>). BayesPrism is not run: in the first smoke run it took about 6 minutes per scenario for 10 bulks, and its low error came from a balanced truth close to the centre of its prior.</li>
+<code>lsei</code>: least squares on the simplex (<code><a href="../reference/deconvolute_ratios_Marquardt_Levenberg.html">deconvolute_ratios_deconrnaseq()</a></code>).</li>
+<li>WLS and GLS (<code><a href="../reference/deconvolute_ratios_gls.html">deconvolute_ratios_wls()</a></code>, <code><a href="../reference/deconvolute_ratios_gls.html">deconvolute_ratios_gls()</a></code>): least squares on the simplex weighted by the diagonal, or by the whole, of <span class="math inline">\boldsymbol S_W</span> frozen at the true composition (oracle) or at the <code>lsei</code> estimate (feasible).</li>
+<li>Diagonal likelihood: the single-cell likelihood with every <span class="math inline">\boldsymbol\Sigma_{W,j}</span> replaced by its diagonal. Here the diagonal of <span class="math inline">\boldsymbol S_W(\boldsymbol p)</span> is <span class="math inline">\kappa\boldsymbol S_0</span> at every <span class="math inline">\boldsymbol p</span>, so this fit carries no covariance information and coincides with WLS in the interior.</li>
+<li>DeCovarT: the single-cell likelihood on the raw bulk with known scales <span class="math inline">c=\phi=n</span> (<code>deconvolute_single_cell(mean_scale = n, variance_scale = n, optimiser = "lbfgsb")</code>), L-BFGS-B, <code>itmax = 1000</code>, <code>epsilon = 1e-14</code>. Fitting <span class="math inline">\boldsymbol y</span> at <span class="math inline">(c,\phi)=(n,n)</span> or <span class="math inline">\tilde{\boldsymbol y}</span> at <span class="math inline">(1,1/n)</span> gives log-likelihoods that differ by the constant <span class="math inline">G\log n</span>, hence the same estimate and the same likelihood-ratio intervals (<!-- chk: V55i -->ledger V55i).</li>
 </ul>
-<section class="level2"><h3 id="sec-mc-inference">Inference<a class="anchor" aria-label="anchor" href="#sec-mc-inference"></a>
+<p><strong>Competitors</strong>, aligned with the reproducibility pipeline: NNLS, RLM (Huber M-estimation, negative coefficients set to zero and the rest rescaled), CIBERSORT (standardised ν-SVR), DECALS, DWLS and DeMixSC (wNNLS) and ReDeconv on <span class="math inline">\tilde{\boldsymbol y}</span> and the true moments; SCDC, MuSiC, MEAD and RNA-Sieve on the raw bulk and a reference panel of 500 cells per type whose sample mean and covariance equal the truth exactly, split into four pseudo-individuals. Remaining error is then the method’s own, not that of a finite reference. Not run: BayesPrism (about 36 s per bulk, and its low error in round 3 came from a prior centred on the truth), DeMixSC in its aligned mode (it needs pseudo-bulks from other conditions), and the population-law solvers.</p>
+<p><strong>Intervals of DeCovarT.</strong> Wald (observed information at the estimate, delta method), likelihood-ratio inversion (<code><a href="../reference/confint_profile_single_cell.html">confint_profile_single_cell()</a></code>), oracle (the estimate plus or minus the Cramér–Rao half-width, from the expected information at the true composition) on every bulk, and a percentile parametric bootstrap (<code>bootstrap_single_cell(optimiser = "lbfgsb")</code>, <span class="math inline">B=999</span>) on the first 200 bulks of every scenario, so that the coverage of the bootstrap has a Monte Carlo standard error of about 1.5 points. Wald intervals exist only away from the faces of the simplex. The intervals cover the four proportions and the three contrasts <span class="math inline">p_1-p_2</span>, <span class="math inline">p_3-p_4</span> and <span class="math inline">(p_1+p_2-p_3-p_4)/2</span>.</p>
+<p><strong>Metrics.</strong> Root mean squared error over the bulks of a scenario, per contrast and over the four proportions; Monte Carlo standard errors by the delta method; paired differences to oracle GLS, with the standard error of the paired difference.</p>
+<section class="level2"><h3 id="sec-mc-smoke">Smoke run (CP1)<a class="anchor" aria-label="anchor" href="#sec-mc-smoke"></a>
 </h3>
+<p>Ten bulks per scenario, bootstrap <span class="math inline">B=19</span> on two bulks:</p>
 <ul>
-<li>Wald, ILR, likelihood-ratio (profile) and oracle intervals for Newton–Raphson; Wald and ILR for L-BFGS-B and Firth (<a href="02-2-single-cell-inference.html">2.2</a>).</li>
-<li>Parametric bootstrap at fixed parameters, <span class="math inline">B=999</span>, Newton–Raphson, single-cell arm, realisation 1, <span class="math inline">f^\star\in\{0,0.10\}</span>, every <span class="math inline">n</span>, the balanced and highly unbalanced compositions (12 scenarios) (<a href="02-2-single-cell-inference.html#sec-sc-fixed-parameter-bootstrap">2.2</a>).</li>
-<li>Boundary tests of absent types (<span class="math inline">p_3=0</span>; <span class="math inline">p_2=p_3=0</span>) are checked by the unit tests of the package, not simulated here.</li>
-</ul></section><section class="level2"><h3 id="sec-mc-expectations">Pre-specified expectations<a class="anchor" aria-label="anchor" href="#sec-mc-expectations"></a>
-</h3>
-<p>Written before the full run:</p>
-<ol type="1">
-<li>Under the single-cell law, the realised share at <span class="math inline">\boldsymbol p_0</span> follows <a href="#eq-mc-share-n" class="quarto-xref">Eq. 4</a>; at the other compositions it also falls with <span class="math inline">n</span>. Under the population law it does not depend on <span class="math inline">n</span>; at <span class="math inline">f^\star=0</span> it is zero at the barycentre and positive at the unbalanced compositions (concentration signal, rank one).</li>
-<li>At <span class="math inline">f^\star=0</span> the single-cell covariances are equal: DeCovarT and GLS (oracle) have the same expected information, and their RMSE difference is zero up to Monte Carlo error.</li>
-<li>The RMSE difference DeCovarT minus GLS (oracle) becomes negative as the realised share grows, and shrinks towards zero with <span class="math inline">n</span> at a fixed target.</li>
-<li>At equal overlap, the RMSE of DeCovarT decreases with the realised share.</li>
-<li>The constant barycentre has zero error at the balanced composition and the largest error elsewhere; a method that beats it only at the balanced composition is shrinking to the centre. Newton–Raphson from the <code>lsei</code> estimate and from the barycentre agree where the likelihood is informative.</li>
-</ol>
-<p>Added in round 3, before the VII results:</p>
-<ol start="6" type="1">
-<li>VII follows <a href="#eq-mc-share-n" class="quarto-xref">Eq. 4</a> at the barycentre, like EEV. Its gain concentrates on the contrast along <span class="math inline">\boldsymbol w_r</span>; on the hard contrast <span class="math inline">p_1-p_2</span> it is largest for the realisation whose direction is aligned with it.</li>
-<li>With the default <code>lsei</code> start, Newton–Raphson and GLS (oracle) agree at <span class="math inline">f^\star=0</span> at every <span class="math inline">n</span>; the multistart changes the estimate only where the likelihood has several local maxima, expected near a face.</li>
-</ol>
-<p>Pre-specified rule, read on realisation 1 of the full run: if GLS at the true composition puts more than 25% of its estimates on a face of the simplex at <span class="math inline">n=n_0</span>, the run is repeated with the largest target lowered to 0.05. No setting is tuned on the RMSE of any method.</p>
-</section><section class="level2"><h3 id="run-size">Run size<a class="anchor" aria-label="anchor" href="#run-size"></a>
-</h3>
+<li>At <code>epsilon = 1e-6</code> (the relative-reduction test of L-BFGS-B at <span class="math inline">4.5\times10^{9}</span> machine epsilons), DeCovarT stopped up to 0.09 from the GLS solution on interior matched-EEE bulks. At <code>1e-14</code> the largest gap is <span class="math inline">3.9\times10^{-6}</span> and the log-likelihoods differ by at most <span class="math inline">1.8\times10^{-10}</span> nats (558 bulks); the gap left lies along flat directions. The agreement criterion was relaxed from <span class="math inline">10^{-6}</span> to <span class="math inline">10^{-4}</span> for this reason.</li>
+<li>With the spherical base (<span class="math inline">\boldsymbol S_0=\mathbf I</span>, every type <span class="math inline">\kappa\mathbf I</span>) DeCovarT and GLS agree to <span class="math inline">4.7\times10^{-11}</span>.</li>
+<li>Raising <code>itmax</code> to 5000 and lowering <code>epsilon</code> to <span class="math inline">10^{-15}</span> moves the estimates by at most <span class="math inline">3\times10^{-8}</span> at <span class="math inline">G=160</span>.</li>
+<li>No negative value in any bulk or reference panel; every competitor accepts non-integer input.</li>
+<li>Between <span class="math inline">\varrho=0.99</span> and <span class="math inline">0.90</span>, the interior estimates of <span class="math inline">p_1-p_2</span> and <span class="math inline">p_3-p_4</span> change by at most <span class="math inline">2\times10^{-13}</span> for <code>lsei</code>, WLS and GLS and <span class="math inline">7\times10^{-6}</span> for DeCovarT, as predicted.</li>
+<li>RLM, as packaged, stops on a negative coefficient (362 of 1440 bulks); the clipped version above has no failure. CIBERSORT without its standardisation set CT1 to 0 on every bulk; the package now standardises. With the standardisation, the released CIBERSORT core still returns <span class="math inline">(0,0,0.5,0.5)</span> on the noise-free bulk at <span class="math inline">\boldsymbol p_0</span>: the parents cancel in the centred mixture, the bulk barely varies across genes, and the penalty of the SVR moves the weight to one pair. This is the method’s behaviour on this design.</li>
+</ul>
 <div class="cell">
 <details class="code-fold"><summary>Show the code</summary><div class="sourceCode cell-code" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># Smoke run (12 scenarios, 10 bulks, one worker, output/fig07_smoke/):</span></span>
-<span><span class="co">#   FIG07_SMOKE=1 Rscript scripts/fig07_matched_core.R</span></span>
-<span><span class="co"># Full run (44 workers; install the package first):</span></span>
+<code class="sourceCode R"><span><span class="co"># Smoke run (144 scenarios, 10 bulks, output/fig07_smoke/):</span></span>
+<span><span class="co">#   FIG07_SMOKE=1 FIG07_CORES=32 Rscript scripts/fig07_matched_core.R</span></span>
+<span><span class="co"># Full run (38 workers; install the package first):</span></span>
 <span><span class="co">#   bash scripts/run_figure_benchmarks.sh fig07</span></span>
-<span><span class="co"># Figures only, from output/fig07/fig07_benchmark.rds:</span></span>
-<span><span class="co">#   FIG07_POSTPROCESS_ONLY=1 Rscript scripts/fig07_matched_core.R</span></span>
-<span><span class="co"># Rerun of the DeMixSC-start and multistart diagnostics only, merged into</span></span>
-<span><span class="co"># the benchmark file (used once, after the 1 December 2026 run):</span></span>
-<span><span class="co">#   Rscript scripts/fig07_patch_starts.R</span></span>
-<span><span class="co"># Population law away from the barycentre, equal covariances:</span></span>
-<span><span class="co">#   Rscript scripts/fig07_barycentre_check.R</span></span>
-<span><span class="co"># Numbers quoted in the Results:</span></span>
+<span><span class="co"># Design figures (a to d):</span></span>
+<span><span class="co">#   Rscript scripts/fig07_information_mosaic.R output/fig07</span></span>
+<span><span class="co"># Numbers quoted in the Results, figures e and f:</span></span>
 <span><span class="co">#   Rscript scripts/fig07_summary_numbers.R</span></span></code></pre></div>
 </details>
 </div>
 </section></section><section class="section level2"><h2 id="sec-mc-results">Results<a class="anchor" aria-label="anchor" href="#sec-mc-results"></a>
 </h2>
-<p>Figures are drawn by <code>render_matched_core_figures()</code> and <code>scripts/fig07_information_mosaic.R</code> from <code>output/fig07/fig07_benchmark.rds</code>. RMSE values are medians over the five covariance realisations; brackets give the median Monte Carlo standard error. Each family has its own figures: EEV in <a href="#fig-mc-information" class="quarto-xref">Fig. 2</a> to <a href="#fig-mc-mosaic" class="quarto-xref">Fig. 5</a>, VII in <a href="#fig-mc-information-vii" class="quarto-xref">Fig. 6</a> to <a href="#fig-mc-mosaic-vii" class="quarto-xref">Fig. 9</a>.</p>
-<section class="level2"><h3 id="sec-mc-face-rule">The pre-specified face rule<a class="anchor" aria-label="anchor" href="#sec-mc-face-rule"></a>
+<p>Every method returned an estimate on all 1000 bulks of all 144 scenarios. No bulk and no reference panel held a negative value. Medians below are taken over the scenarios of a family and an <span class="math inline">n</span> (24 scenarios each).</p>
+<section class="level2"><h3 id="sec-mc-ladder">The ladder, per contrast<a class="anchor" aria-label="anchor" href="#sec-mc-ladder"></a>
 </h3>
-<p>On realisation 1 at <span class="math inline">n=n_0</span>, GLS at the true composition put an entry below <span class="math inline">10^{-6}</span> in 4.3% of its estimates for the balanced composition, in 35% to 50% for the moderately unbalanced one and in 69% to 75% for the highly unbalanced one (both families); under the population law, in 42% to 60% and 71% to 77%. The rule is therefore triggered by the two unbalanced compositions. The face frequency comes from the composition, not from the covariance: at <span class="math inline">f^\star=0</span>, where the covariances are equal, it is already 74% (highly unbalanced) and 42% (moderately unbalanced) at <span class="math inline">n_0</span>, and it moves by about 10 points at most as <span class="math inline">f^\star</span> grows. In the highly unbalanced composition <span class="math inline">p_2^\star=p_3^\star=0.0098</span>, within one standard deviation (about 0.1 at <span class="math inline">n_0</span>) of the face. Lowering <span class="math inline">f_{\max}</span> to 0.05 cannot reduce these frequencies, so the run was kept at <span class="math inline">f_{\max}=0.10</span>. This departs from the rule as written; the unbalanced results below are estimates near a face. Newton–Raphson works in ILR coordinates and stops before an entry reaches <span class="math inline">10^{-6}</span>, so its frequency at that threshold (0% to 11% at <span class="math inline">n_0</span>) cannot be compared with that of GLS.</p>
-</section><section class="level2"><h3 id="sec-mc-share-results">Covariance share<a class="anchor" aria-label="anchor" href="#sec-mc-share-results"></a>
-</h3>
-<p>Under the single-cell law the realised share at the barycentre follows <a href="#eq-mc-share-n" class="quarto-xref">Eq. 4</a> in both families: at <span class="math inline">f^\star=0.10</span> it is 0.526, 0.100 and 0.011 at <span class="math inline">n=10^2,10^3,10^4</span>, the predicted values. At the unbalanced compositions it falls with <span class="math inline">n</span> at the same rate, from a higher level for EEV (0.651, 0.157, 0.018, highly unbalanced) and a lower one for VII (0.461, 0.079, 0.008). Under the population law the share at the barycentre is 0.093, 0.174 and 0.308 at <span class="math inline">f^\star=0.025,0.05,0.10</span> in both families, equal to <span class="math inline">4f^\star/(1+3f^\star)</span>. At <span class="math inline">f^\star=0</span> it is zero at the barycentre and 0.33 and 0.37 at the two unbalanced compositions: the concentration signal (expectations 1 and 6, <a href="#fig-mc-information" class="quarto-xref">Fig. 2</a>). Away from the barycentre the population share is not monotone in <span class="math inline">f^\star</span> for EEV (0.33 at <span class="math inline">f^\star=0</span>, 0.16 at 0.10, moderately unbalanced), and it grows for VII (0.33 to 0.41). Over the same targets the trace of the tangent information grows from 91 to 150 for EEV and falls from 91 to 80 for VII (medians over realisations, <a href="#fig-mc-mosaic" class="quarto-xref">Fig. 5</a>, <a href="#fig-mc-mosaic-vii" class="quarto-xref">Fig. 9</a>).</p>
-</section><section class="level2"><h3 id="sec-mc-gain">What the covariance derivative adds under the single-cell law<a class="anchor" aria-label="anchor" href="#sec-mc-gain"></a>
-</h3>
-<div id="tbl-mc-gain" class="quarto-float quarto-figure quarto-figure-center">
-<figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-mc-gain-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table 3: RMSE of DeCovarT (Newton–Raphson from the default start) minus RMSE of GLS at the true composition, single-cell law, <span class="math inline">f^\star=0.10</span>, median over five realisations. At <span class="math inline">f^\star=0</span> every entry is below <span class="math inline">10^{-4}</span> in absolute value.
-</figcaption><div aria-describedby="tbl-mc-gain-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div id="tbl-mc-ladder" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-mc-ladder-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table 2: Median RMSE over the 24 scenarios of each <span class="math inline">n</span>. The ladder methods give the same values under EEV and matched EEE to the third decimal; DeCovarT under EEE equals GLS (oracle).
+</figcaption><div aria-describedby="tbl-mc-ladder-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="table caption-top">
 <thead><tr class="header">
-<th>Family</th>
-<th>Composition</th>
-<th><span class="math inline">n=10^2</span></th>
-<th><span class="math inline">10^3</span></th>
-<th><span class="math inline">10^4</span></th>
+<th><span class="math inline">n</span></th>
+<th>Method</th>
+<th><span class="math inline">p_1-p_2</span></th>
+<th><span class="math inline">p_3-p_4</span></th>
+<th>parents</th>
+<th>global</th>
 </tr></thead>
 <tbody>
 <tr class="odd">
-<td>EEV</td>
-<td>balanced</td>
-<td><span class="math inline">-0.045</span></td>
-<td><span class="math inline">-0.0040</span></td>
-<td><span class="math inline">-0.0000</span></td>
+<td>250</td>
+<td>Barycentre</td>
+<td>0.275</td>
+<td>0.150</td>
+<td>0.050</td>
+<td>0.117</td>
 </tr>
 <tr class="even">
-<td>EEV</td>
-<td>moderately unbalanced</td>
-<td><span class="math inline">-0.107</span></td>
-<td><span class="math inline">-0.014</span></td>
-<td><span class="math inline">-0.0005</span></td>
+<td></td>
+<td>OLS + renormalisation</td>
+<td>0.410</td>
+<td>0.165</td>
+<td>0.102</td>
+<td>0.158</td>
 </tr>
 <tr class="odd">
-<td>EEV</td>
-<td>highly unbalanced</td>
-<td><span class="math inline">-0.134</span></td>
-<td><span class="math inline">-0.023</span></td>
-<td><span class="math inline">-0.0022</span></td>
+<td></td>
+<td><code>lsei</code></td>
+<td>0.386</td>
+<td>0.174</td>
+<td>0.027</td>
+<td>0.149</td>
 </tr>
 <tr class="even">
-<td>VII</td>
-<td>balanced</td>
-<td><span class="math inline">-0.060</span></td>
-<td><span class="math inline">-0.014</span></td>
-<td><span class="math inline">-0.0003</span></td>
+<td></td>
+<td>WLS (oracle)</td>
+<td>0.344</td>
+<td>0.146</td>
+<td>0.021</td>
+<td>0.132</td>
 </tr>
 <tr class="odd">
-<td>VII</td>
-<td>moderately unbalanced</td>
-<td><span class="math inline">-0.087</span></td>
-<td><span class="math inline">-0.0054</span></td>
-<td><span class="math inline">-0.0002</span></td>
+<td></td>
+<td>GLS (oracle)</td>
+<td>0.344</td>
+<td>0.143</td>
+<td>0.020</td>
+<td>0.132</td>
 </tr>
 <tr class="even">
-<td>VII</td>
-<td>highly unbalanced</td>
-<td><span class="math inline">-0.099</span></td>
-<td><span class="math inline">-0.011</span></td>
-<td><span class="math inline">-0.0002</span></td>
+<td></td>
+<td>DeCovarT, EEV</td>
+<td>0.148</td>
+<td>0.110</td>
+<td>0.021</td>
+<td>0.067</td>
 </tr>
-</tbody>
-</table>
-</div>
-</figure>
-</div>
-<ul>
-<li>With equal covariances (<span class="math inline">f^\star=0</span>) the two estimators coincide at every <span class="math inline">n</span>, in both families (expectations 2 and 7). In version 2 of the design, Newton–Raphson was worse than GLS at <span class="math inline">n=10^2</span> even at <span class="math inline">f^\star=0</span> (<span class="math inline">+0.015</span> [0.002], balanced). That fit started at the free-scale NNLS estimate, whose exact zeros left Newton–Raphson on a face where the ILR chart is flat; the floored <code>lsei</code> start removes the gap.</li>
-<li>The gain grows with <span class="math inline">f^\star</span> and shrinks by a factor of 4 or more per decade of <span class="math inline">n</span> (expectation 3, <a href="#tbl-mc-gain" class="quarto-xref">Table 3</a>, <a href="#fig-mc-delta" class="quarto-xref">Fig. 3</a>, <a href="#fig-mc-delta-vii" class="quarto-xref">Fig. 7</a>). Its Spearman correlation with <span class="math inline">f_{\mathrm{cov}}</span> is <span class="math inline">-0.89</span>, <span class="math inline">-0.82</span>, <span class="math inline">-0.67</span> for EEV and <span class="math inline">-0.78</span>, <span class="math inline">-0.79</span>, <span class="math inline">-0.58</span> for VII at <span class="math inline">n=10^2,10^3,10^4</span>.</li>
-<li>Expectation 4 is not supported. The RMSE rises with the overlap of the component laws in every panel of <a href="#fig-mc-overlap" class="quarto-xref">Fig. 4</a>, but at a given overlap the scenarios with the largest shares (single-cell law, <span class="math inline">n=10^2</span>) do not lie below the others.</li>
-<li>VII concentrates the gain on its volume direction <span class="math inline">\boldsymbol w_r</span> (expectation 6). At the balanced composition and <span class="math inline">n=10^2</span> the RMSE along <span class="math inline">\boldsymbol w_r</span> falls by 0.086 to 0.167, and the RMSE along the orthogonal tangent direction by 0.0006 to 0.018. On the hard contrast <span class="math inline">p_1-p_2</span> the gain is largest for realisation 4, whose direction lies within 6° of the contrast (<span class="math inline">\lvert\cos\rvert=0.995</span>; <span class="math inline">-0.166</span> at <span class="math inline">n=10^2</span>, <span class="math inline">-0.046</span> at <span class="math inline">10^3</span>), and smallest for realisation 5 (<span class="math inline">\lvert\cos\rvert=0.21</span>; <span class="math inline">-0.025</span> and <span class="math inline">-0.004</span>).</li>
-</ul></section><section class="level2"><h3 id="sec-mc-starts">Start points<a class="anchor" aria-label="anchor" href="#sec-mc-starts"></a>
-</h3>
-<div id="tbl-mc-starts" class="quarto-float quarto-figure quarto-figure-center">
-<figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-mc-starts-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table 4: RMSE of Newton–Raphson from four starts minus RMSE of GLS at the true composition, EEV, <span class="math inline">f^\star=0.10</span>, median over five realisations. Median Monte Carlo standard errors: 0.004 to 0.009 (single cell, <span class="math inline">n=10^2</span>), 0.002 to 0.007 (population).
-</figcaption><div aria-describedby="tbl-mc-starts-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<table class="table caption-top" style="width:100%;">
-<colgroup>
-<col style="width: 16%">
-<col style="width: 16%">
-<col style="width: 16%">
-<col style="width: 16%">
-<col style="width: 16%">
-<col style="width: 16%">
-</colgroup>
-<thead><tr class="header">
-<th>Law, <span class="math inline">n</span>
-</th>
-<th>Composition</th>
-<th>default (<code>lsei</code>)</th>
-<th>barycentre</th>
-<th>DeMixSC</th>
-<th>multistart</th>
-</tr></thead>
-<tbody>
 <tr class="odd">
-<td>single cell, <span class="math inline">10^2</span>
-</td>
-<td>balanced</td>
-<td><span class="math inline">-0.045</span></td>
-<td><span class="math inline">-0.045</span></td>
-<td><span class="math inline">-0.044</span></td>
-<td><span class="math inline">-0.045</span></td>
+<td>1000</td>
+<td>WLS (oracle)</td>
+<td>0.209</td>
+<td>0.075</td>
+<td>0.011</td>
+<td>0.078</td>
 </tr>
 <tr class="even">
-<td>single cell, <span class="math inline">10^2</span>
-</td>
-<td>highly unbalanced</td>
-<td><span class="math inline">-0.134</span></td>
-<td><span class="math inline">-0.131</span></td>
-<td><span class="math inline">-0.134</span></td>
-<td><span class="math inline">-0.134</span></td>
+<td></td>
+<td>GLS (oracle)</td>
+<td>0.209</td>
+<td>0.073</td>
+<td>0.010</td>
+<td>0.078</td>
 </tr>
 <tr class="odd">
-<td>population</td>
-<td>balanced</td>
-<td><span class="math inline">-0.033</span></td>
-<td><span class="math inline">-0.036</span></td>
-<td><span class="math inline">-0.033</span></td>
-<td><span class="math inline">-0.034</span></td>
+<td></td>
+<td>DeCovarT, EEV</td>
+<td>0.126</td>
+<td>0.066</td>
+<td>0.010</td>
+<td>0.051</td>
 </tr>
 <tr class="even">
-<td>population</td>
-<td>moderately unbalanced</td>
-<td><span class="math inline">-0.014</span></td>
-<td><span class="math inline">-0.019</span></td>
-<td><span class="math inline">-0.012</span></td>
-<td><span class="math inline">-0.021</span></td>
-</tr>
-<tr class="odd">
-<td>population</td>
-<td>highly unbalanced</td>
-<td><span class="math inline">-0.018</span></td>
-<td><span class="math inline">-0.024</span></td>
-<td><span class="math inline">-0.013</span></td>
-<td><span class="math inline">-0.022</span></td>
-</tr>
-</tbody>
-</table>
-</div>
-</figure>
-</div>
-<ul>
-<li>With equal covariances (<span class="math inline">f^\star=0</span>) every start agrees with GLS within 0.0006 under the single-cell law, at every <span class="math inline">n</span> and in both families. Under the population law the multistart equals the default start, and the DeMixSC start differs by up to 0.008 (highly unbalanced, Monte Carlo standard error 0.006).</li>
-<li>At <span class="math inline">f^\star=0.10</span> the four starts agree within 0.003 under the single-cell law (<a href="#tbl-mc-starts" class="quarto-xref">Table 4</a>; VII gives the same picture). Under the population law they differ by up to 0.009 at the unbalanced compositions, one to two standard errors, with no start best everywhere.</li>
-<li>The multistart finds a higher log-likelihood than the default start (by more than <span class="math inline">10^{-4}</span>) in at most 0.7% of the bulks under the population law and at <span class="math inline">n=10^2</span>. It does so in 2.4% of the bulks at <span class="math inline">n=10^3</span> and in 7.2% (EEV) and 7.5% (VII) at <span class="math inline">n=10^4</span>, at the highly unbalanced composition. The barycentre start beats the default in at most 0.6% of the bulks; the default beats the multistart in at most 0.015%.</li>
-<li>Expectation 7 holds. With the default start Newton–Raphson equals GLS at <span class="math inline">f^\star=0</span>, and the likelihood has several local maxima only near a face, where the narrow peaks of large <span class="math inline">n</span> leave room for them. The higher maxima do not change the RMSE at the precision reported: at <span class="math inline">n=10^4</span>, highly unbalanced, every start gives <span class="math inline">-0.0022</span> (EEV).</li>
-<li>Under the population law, at the unbalanced compositions, the multistart raises the log-likelihood by more than <span class="math inline">10^{-4}</span> in fewer than 0.8% of the bulks, yet the RMSE differs by up to 0.009 between starts. A likelihood that is flat near its maximum would let the start decide where the fit stops (interpretation, not tested).</li>
-</ul></section><section class="level2"><h3 id="sec-mc-population">What the covariance derivative adds under the population law<a class="anchor" aria-label="anchor" href="#sec-mc-population"></a>
-</h3>
-<div id="tbl-mc-population" class="quarto-float quarto-figure quarto-figure-center">
-<figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-mc-population-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table 5: RMSE of DeCovarT minus RMSE of GLS at the true composition, population law, median over five realisations. Median Monte Carlo standard errors: 0.002 (balanced), 0.004 (moderately unbalanced), 0.005 to 0.007 (highly unbalanced).
-</figcaption><div aria-describedby="tbl-mc-population-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<table class="table caption-top" style="width:100%;">
-<colgroup>
-<col style="width: 16%">
-<col style="width: 16%">
-<col style="width: 16%">
-<col style="width: 16%">
-<col style="width: 16%">
-<col style="width: 16%">
-</colgroup>
-<thead><tr class="header">
-<th>Family</th>
-<th>Composition</th>
-<th><span class="math inline">f^\star=0</span></th>
-<th>0.025</th>
-<th>0.05</th>
-<th>0.10</th>
-</tr></thead>
-<tbody>
-<tr class="odd">
-<td>EEV</td>
-<td>balanced</td>
-<td><span class="math inline">-0.028</span></td>
-<td><span class="math inline">-0.029</span></td>
-<td><span class="math inline">-0.030</span></td>
-<td><span class="math inline">-0.033</span></td>
-</tr>
-<tr class="even">
-<td>EEV</td>
-<td>moderately unbalanced</td>
-<td><span class="math inline">+0.0001</span></td>
-<td><span class="math inline">-0.008</span></td>
-<td><span class="math inline">-0.012</span></td>
-<td><span class="math inline">-0.014</span></td>
-</tr>
-<tr class="odd">
-<td>EEV</td>
-<td>highly unbalanced</td>
-<td><span class="math inline">-0.007</span></td>
-<td><span class="math inline">-0.011</span></td>
-<td><span class="math inline">-0.019</span></td>
-<td><span class="math inline">-0.018</span></td>
-</tr>
-<tr class="even">
-<td>VII</td>
-<td>balanced</td>
-<td><span class="math inline">-0.028</span></td>
-<td><span class="math inline">-0.023</span></td>
-<td><span class="math inline">-0.023</span></td>
-<td><span class="math inline">-0.030</span></td>
-</tr>
-<tr class="odd">
-<td>VII</td>
-<td>moderately unbalanced</td>
-<td><span class="math inline">+0.0001</span></td>
-<td><span class="math inline">+0.0010</span></td>
-<td><span class="math inline">-0.006</span></td>
-<td><span class="math inline">-0.013</span></td>
-</tr>
-<tr class="even">
-<td>VII</td>
-<td>highly unbalanced</td>
-<td><span class="math inline">-0.007</span></td>
-<td><span class="math inline">-0.0003</span></td>
-<td><span class="math inline">+0.003</span></td>
-<td><span class="math inline">+0.0008</span></td>
-</tr>
-</tbody>
-</table>
-</div>
-</figure>
-</div>
-<ul>
-<li>At the balanced composition DeCovarT beats GLS by 0.023 to 0.033 at every target, including <span class="math inline">f^\star=0</span>, where the covariance carries no information at the truth (<a href="#sec-mc-barycentre" class="quarto-xref">Sec. 4.5.1</a>).</li>
-<li>At the unbalanced compositions the gain at <span class="math inline">f^\star=0.10</span> is 0.013 to 0.018, except for VII at the highly unbalanced composition, where it is zero (<span class="math inline">+0.0008</span> [0.005]) although the covariance share there is 0.44, the largest population share of the design (<a href="#sec-mc-share-gain" class="quarto-xref">Sec. 4.5.2</a>).</li>
-<li>The Spearman correlation of the gain with <span class="math inline">f_{\mathrm{cov}}</span> is <span class="math inline">+0.57</span> (EEV) and <span class="math inline">-0.07</span> (VII): expectation 3 does not hold under the population law.</li>
-</ul>
-<section class="level3"><h4 id="sec-mc-barycentre">The gain at the barycentre is a pull towards it<a class="anchor" aria-label="anchor" href="#sec-mc-barycentre"></a>
-</h4>
-<p>With equal covariances <span class="math inline">\boldsymbol\Sigma_{B,j}=\boldsymbol\Sigma_B</span> (<span class="math inline">f^\star=0</span>), the population variance is <span class="math inline">\lVert\boldsymbol p\rVert^2\boldsymbol\Sigma_B</span>, and <span class="math inline">\lVert\boldsymbol p\rVert^2=1/J+\lVert\boldsymbol p-\boldsymbol p_0\rVert^2</span> is smallest at the barycentre. The Fisher information is a second-order, local quantity: at <span class="math inline">\boldsymbol p_0</span> the variance has a minimum, its first derivative is zero, and so is the covariance information. The likelihood is not flat there. Along <span class="math inline">\boldsymbol p_0+\epsilon\boldsymbol d</span> the variance term of the expected log-likelihood has no <span class="math inline">\epsilon^2</span> term and a negative <span class="math inline">\epsilon^4</span> term, <span class="math inline">-G\epsilon^4\lVert\boldsymbol d\rVert^4/(4s_0^2)</span>; away from <span class="math inline">\boldsymbol p_0</span> it has an <span class="math inline">\epsilon^2</span> term, which is the concentration information (<!-- chk: V54d -->ledger V54d). Under the single-cell law the variance <span class="math inline">\sum_jp_j\kappa\mathbf I=\kappa\mathbf I</span> does not depend on <span class="math inline">\boldsymbol p</span>, so none of this exists.</p>
-<p><code>scripts/fig07_barycentre_check.R</code> tests this reading. The covariances are equal and isotropic, and the truth moves from <span class="math inline">\boldsymbol p_0</span> along the tangent direction <span class="math inline">(2,-1,-1)/\sqrt6</span> by a distance <span class="math inline">\delta</span>; 0.621 and 0.792 are the moderately and highly unbalanced compositions. Each point has <span class="math inline">N=1000</span> bulks.</p>
-<div id="tbl-mc-barycentre" class="quarto-float quarto-figure quarto-figure-center">
-<figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-mc-barycentre-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table 6: Population law, equal covariances: RMSE of DeCovarT minus RMSE of GLS at the true composition, share of bulks where DeCovarT lies closer to the barycentre than GLS, and the covariance share at the truth. Under the single-cell law the gain is below <span class="math inline">2\times10^{-5}</span> at every <span class="math inline">\delta</span>.
-</figcaption><div aria-describedby="tbl-mc-barycentre-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<table class="table caption-top" style="width:100%;">
-<colgroup>
-<col style="width: 10%">
-<col style="width: 10%">
-<col style="width: 10%">
-<col style="width: 10%">
-<col style="width: 10%">
-<col style="width: 10%">
-<col style="width: 10%">
-<col style="width: 10%">
-<col style="width: 10%">
-<col style="width: 10%">
-</colgroup>
-<thead><tr class="header">
-<th><span class="math inline">\delta</span></th>
-<th>0</th>
-<th>0.1</th>
-<th>0.2</th>
-<th>0.3</th>
-<th>0.4</th>
-<th>0.5</th>
-<th>0.621</th>
-<th>0.7</th>
-<th>0.792</th>
-</tr></thead>
-<tbody>
-<tr class="odd">
-<td>gain, population</td>
-<td><span class="math inline">-0.030</span></td>
-<td><span class="math inline">-0.028</span></td>
-<td><span class="math inline">-0.023</span></td>
-<td><span class="math inline">-0.014</span></td>
-<td><span class="math inline">-0.007</span></td>
-<td><span class="math inline">+0.002</span></td>
-<td><span class="math inline">+0.007</span></td>
-<td><span class="math inline">+0.006</span></td>
-<td><span class="math inline">-0.002</span></td>
-</tr>
-<tr class="even">
-<td>Monte Carlo SE</td>
-<td>0.002</td>
-<td>0.002</td>
-<td>0.002</td>
-<td>0.002</td>
-<td>0.002</td>
-<td>0.003</td>
-<td>0.004</td>
-<td>0.004</td>
+<td>4000</td>
+<td>GLS (oracle)</td>
+<td>0.116</td>
+<td>0.037</td>
 <td>0.005</td>
+<td>0.043</td>
 </tr>
 <tr class="odd">
-<td>DeCovarT closer to <span class="math inline">\boldsymbol p_0</span> than GLS</td>
-<td>0.80</td>
-<td>0.79</td>
-<td>0.78</td>
-<td>0.74</td>
-<td>0.69</td>
-<td>0.65</td>
-<td>0.56</td>
-<td>0.51</td>
-<td>0.48</td>
-</tr>
-<tr class="even">
-<td>
-<span class="math inline">f_{\mathrm{cov}}</span> at the truth</td>
-<td>0</td>
-<td>0.026</td>
-<td>0.089</td>
-<td>0.16</td>
-<td>0.23</td>
-<td>0.28</td>
-<td>0.33</td>
-<td>0.35</td>
-<td>0.37</td>
+<td></td>
+<td>DeCovarT, EEV</td>
+<td>0.095</td>
+<td>0.035</td>
+<td>0.005</td>
+<td>0.036</td>
 </tr>
 </tbody>
 </table>
 </div>
 </figure>
 </div>
-<p>What this means:</p>
+<p>Three findings stand out (<a href="#fig-mc-ladder" class="quarto-xref">Fig. 4</a>, <a href="#tbl-mc-ladder" class="quarto-xref">Table 2</a>):</p>
 <ul>
-<li>The 0.03 gain at the barycentre is not covariance information. The likelihood prefers compositions near <span class="math inline">\boldsymbol p_0</span>, because every other composition predicts a larger bulk variance; DeCovarT is pulled towards <span class="math inline">\boldsymbol p_0</span> in 80% of the bulks. When the truth is <span class="math inline">\boldsymbol p_0</span>, this pull works like shrinkage towards the truth.</li>
-<li>As the truth moves away, the pull aims at the wrong point. The gain falls to zero near <span class="math inline">\delta=0.5</span> and turns into a loss of about 0.007 (two standard errors) at the moderately unbalanced composition.</li>
-<li>Over the same path <span class="math inline">f_{\mathrm{cov}}</span> rises from 0 to 0.37: the concentration signal becomes Fisher information as the truth leaves <span class="math inline">\boldsymbol p_0</span>, while the shrinkage benefit disappears. Across scenarios, a larger share therefore goes with a smaller gain, which is the positive correlation of the main run.</li>
-</ul></section><section class="level3"><h4 id="sec-mc-share-gain">Why the gain does not follow the covariance share<a class="anchor" aria-label="anchor" href="#sec-mc-share-gain"></a>
-</h4>
-<p><span class="math inline">f_{\mathrm{cov}}</span> is a share of the trace of the information. The RMSE depends on the trace of its inverse, and a term added to the information lowers that trace according to its direction. For a rank-one term <span class="math inline">c\boldsymbol v\boldsymbol v^\top</span>, <span class="math inline">\operatorname{tr}\mathbf I^{-1}-\operatorname{tr}(\mathbf I+c\boldsymbol v\boldsymbol v^\top)^{-1}=c\,\boldsymbol v^\top\mathbf I^{-2}\boldsymbol v/(1+c\,\boldsymbol v^\top\mathbf I^{-1}\boldsymbol v)</span>. With a one-third share of the trace, the Cramér–Rao trace falls by 0.3% when <span class="math inline">\boldsymbol v</span> points along a direction the means already identify, and by 97% when it points along a poorly identified one (<!-- chk: V54e -->ledger V54e). The concentration signal and the VII volumes are rank-one terms of this kind.</p>
-<p><a href="#fig-mc-predicted" class="quarto-xref">Fig. 10</a> compares the observed gain with the Cramér–Rao prediction <span class="math inline">\sqrt{\operatorname{tr}\mathbf I_{\mathrm{full}}^{-1}/J}-\sqrt{\operatorname{tr}\mathbf I_{\mathrm{mean}}^{-1}/J}</span>.</p>
-<ul>
-<li>Under the single-cell law the two are ranked alike (Spearman 0.88 to 0.98 at <span class="math inline">n=10^2</span>), and the observed gain is 13% to 69% of the prediction at <span class="math inline">n=10^2</span> and 18% to 75% at <span class="math inline">n=10^3</span> (median ratios per family and composition).</li>
-<li>Under the population law the ranking breaks down at the unbalanced compositions (Spearman <span class="math inline">-0.36</span> to <span class="math inline">0.63</span>), and the gain is about 20% of the prediction for EEV and <span class="math inline">-5\%</span> for VII at the highly unbalanced composition. There 71% to 77% of the GLS estimates lie on a face, where the Cramér–Rao bound for an interior point does not apply.</li>
-</ul></section></section><section class="level2"><h3 id="sec-mc-controls">Controls and competitors<a class="anchor" aria-label="anchor" href="#sec-mc-controls"></a>
-</h3>
-<ul>
-<li>The constant barycentre has an RMSE of 0, 0.359 and 0.458 at the three compositions. Firth has the lowest RMSE at the balanced composition (0.098 at <span class="math inline">n=10^3</span>, EEV, against 0.137 for <code>lsei</code>) and a higher one at the highly unbalanced composition (0.152 against 0.107), the signature of shrinkage to the centre (expectation 5).</li>
-<li>With <span class="math inline">\boldsymbol S=\mathbf I</span>, <span class="math inline">\boldsymbol S_W(\boldsymbol p_0)=\kappa\mathbf I</span>: WLS and GLS at the barycentre reduce to <code>lsei</code> and give the same estimates.</li>
-<li>Coverage of the 95% intervals of Newton–Raphson (median over the scenarios of both families): Wald 0.68, 0.83, 0.93 at <span class="math inline">n=10^2,10^3,10^4</span> and 0.95 under the population law; profile likelihood 0.98, 0.96, 0.96 and 0.96; ILR 1.00, 0.97, 0.96 and 0.96; parametric bootstrap (EEV, 12 scenarios) 0.98, 0.95, 0.95.</li>
-<li>Competitors (realisation 1, 200 bulks, EEV): DECALS, DWLS, DeMixSC and ReDeconv, which read the true moments, are within 0.03 of <code>lsei</code> (0.11 to 0.13 at <span class="math inline">n=10^3</span>, single cell). SCDC, MuSiC and RNA-Sieve, which read shifted and rounded counts, reach 0.27 to 0.71 at the unbalanced compositions at <span class="math inline">n=10^3</span>, and MEAD 0.12 to 0.48. DWLS failed on 3 VII scenarios at <span class="math inline">n=10^2</span> (“Argument NA / NaN”); RLM returned no estimate for up to 80% of the bulks of a scenario, CIBERSORT for up to 11%.</li>
-</ul></section><section class="level2"><h3 id="sec-mc-books">Diagnostic books<a class="anchor" aria-label="anchor" href="#sec-mc-books"></a>
-</h3>
-<p>The fig03 books are drawn for realisation 1, one page per family and composition, with <span class="math inline">f^\star</span> in columns and the law and <span class="math inline">n</span> in rows (<code>figure_plot_data(benchmark, figure = "fig07")</code>). They are multi-page PDFs, not embedded here:</p>
-<ul>
-<li>
-<code>output/fig07/density_visualisations/</code>: <code>mean_signature.pdf</code>, <code>latent_projections.pdf</code>, <code>pairwise_network_aware_distances.pdf</code> (here pairwise distances between the component laws), <code>scenario_metrics.pdf</code> and <code>scenario_metrics_table.{pdf,html}</code>, <code>loglik_surface_p.pdf</code>, <code>loglik_expected_surface_p.pdf</code> and <code>loglik_rgl.pdf</code>.</li>
-<li>
-<code>output/fig07/performance_visualisations/</code>: <code>heatmap_rmse.pdf</code>, <code>heatmap_aitchison.pdf</code>, <code>rmse_colour_aitchison_size_dots.pdf</code>, <code>p_hat_monte_carlo_raincloud.pdf</code>, <code>p_hat_monte_carlo_quantile_dots.pdf</code>, <code>ci_width_forest.pdf</code>, <code>wald_normality_qq.pdf</code>, <code>wald_mahalanobis_chi2_qq.pdf</code>, <code>estimate_agreement_hellinger_ward.pdf</code>, <code>kkt_residual_raincloud.pdf</code>, <code>convergence_theoretical_vs_numerical_failures.pdf</code>, <code>runtime.pdf</code> and <code>memory.pdf</code>.</li>
-<li>
-<code>network_topologies.pdf</code> is not drawn: the matched core has no gene network.</li>
+<li>Clipping costs most on the parent contrast. OLS + renormalisation has five times the parent RMSE of WLS at <span class="math inline">n=250</span> (0.102 against 0.021) and still 2.5 times at <span class="math inline">n=4000</span> (0.0133 against 0.0053). <code>lsei</code>, which fits on the simplex, loses less: 0.027 at <span class="math inline">n=250</span>.</li>
+<li>Weights add little beyond the variances. WLS, the diagonal likelihood and GLS agree to three decimals along <span class="math inline">p_1-p_2</span>; GLS gains 2% over WLS along <span class="math inline">p_3-p_4</span> and 4% along the parents. Feasible and oracle weights give nearly the same medians. As designed, the diagonal of <span class="math inline">\boldsymbol S_W(\boldsymbol p)</span> carries no composition information, so the diagonal likelihood equals WLS.</li>
+<li>The covariance derivative carries <span class="math inline">p_1-p_2</span>. Under EEV, DeCovarT divides the RMSE of <span class="math inline">p_1-p_2</span> by 2.3 at <span class="math inline">n=250</span>, 1.7 at <span class="math inline">n=1000</span> and 1.2 at <span class="math inline">n=4000</span>. Under matched EEE it returns the oracle GLS estimate (<a href="#sec-mc-gain" class="quarto-xref">Sec. 4.2</a>).</li>
 </ul>
-<div id="fig-mc-information" class="quarto-float quarto-figure quarto-figure-center" alt="Grid of 100 percent stacked bars. For the single-cell law the orange covariance share shrinks from the n = 100 column to the n = 10,000 column at every target; the population column keeps a covariance share, positive even at target zero.">
-<figure class="quarto-float quarto-float-fig"><div aria-describedby="fig-mc-information-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="figures/fig07/fig07a_information_share.svg" alt="Grid of 100 percent stacked bars. For the single-cell law the orange covariance share shrinks from the n = 100 column to the n = 10,000 column at every target; the population column keeps a covariance share, positive even at target zero.">
+<p>At <span class="math inline">n=250</span>, the constant <span class="math inline">\mathbf 1/4</span> has a smaller RMSE on <span class="math inline">p_1-p_2</span> (0.275) than every estimator that reads only the means (0.344 and above): the mean information along <span class="math inline">\boldsymbol b_1</span> is too small for any of them to beat the centre of the simplex. Only DeCovarT under EEV (0.148) does.</p>
+<div id="fig-mc-ladder" class="quarto-float quarto-figure quarto-figure-center" alt="Dot plot with eight rows of panels and four columns. In every panel WLS, GLS and the diagonal likelihood sit on the line at one. OLS with renormalisation and lsei sit slightly to the right, and far to the right in the parents column. DeCovarT sits on the line under EEE and to the left, down to about 0.3, on CT1 minus CT2 under EEV, closer to one as n grows.">
+<figure class="quarto-float quarto-float-fig"><div aria-describedby="fig-mc-ladder-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/fig07/fig07f_ladder.svg" alt="Dot plot with eight rows of panels and four columns. In every panel WLS, GLS and the diagonal likelihood sit on the line at one. OLS with renormalisation and lsei sit slightly to the right, and far to the right in the parents column. DeCovarT sits on the line under EEE and to the left, down to about 0.3, on CT1 minus CT2 under EEV, closer to one as n grows.">
 </div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mc-information-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure 2: Share of the Fisher information of the contrast <span class="math inline">p_1-p_2</span> carried by the covariance (orange) and by the means (blue), realisation 1, at the true composition. Columns: single-cell law at <span class="math inline">n=10^2,10^3,10^4</span>, and the population law; rows: composition; x axis: calibration target <span class="math inline">f^\star</span> at <span class="math inline">n_0=1000</span> and the barycentre.
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mc-ladder-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure 4: RMSE of each ladder method relative to oracle GLS, per contrast (columns) and per family and composition (rows), <span class="math inline">G=80</span>, <span class="math inline">\varrho=0.99</span>; colour: <span class="math inline">n</span>. Log scale; 1000 bulks per point.
 </figcaption></figure>
 </div>
-<div id="fig-mc-delta" class="quarto-float quarto-figure quarto-figure-center" alt="Points with error bars of the RMSE difference against the covariance share, one grey line per covariance realisation, in a grid of law and cell count by composition, with a horizontal reference line at zero.">
-<figure class="quarto-float quarto-float-fig"><div aria-describedby="fig-mc-delta-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="figures/fig07/fig07b_delta_rmse.svg" alt="Points with error bars of the RMSE difference against the covariance share, one grey line per covariance realisation, in a grid of law and cell count by composition, with a horizontal reference line at zero.">
+</section><section class="level2"><h3 id="sec-mc-gain">What the covariance derivative adds<a class="anchor" aria-label="anchor" href="#sec-mc-gain"></a>
+</h3>
+<p>The paired difference RMSE(DeCovarT) − RMSE(GLS, oracle) over the same 1000 bulks is negative in all 36 EEV cells at <span class="math inline">\varrho=0.99</span> along <span class="math inline">p_1-p_2</span>, from −0.011 to −0.271 (Monte Carlo standard error at most 0.013). It is largest at <span class="math inline">n=250</span> and at the most unbalanced composition, and it shrinks with <span class="math inline">n</span> as the covariance share falls (<a href="#fig-mc-share" class="quarto-xref">Fig. 3</a>). Along <span class="math inline">p_3-p_4</span> the difference runs from −0.040 to +0.0001; along the parents it stays between 0 and +0.0002 (<a href="#fig-mc-paired" class="quarto-xref">Fig. 5</a>). Under matched EEE the largest absolute difference over all scenarios is <span class="math inline">3.5\times10^{-8}</span> on <span class="math inline">p_1-p_2</span>, of the order of its Monte Carlo standard error (<span class="math inline">2.7\times10^{-8}</span>), well inside the tolerance of <span class="math inline">10^{-4}</span>.</p>
+<p>The ratio of the GLS RMSE to the DeCovarT RMSE follows the Cramér–Rao gain in rank (Spearman correlation 0.979 over the two child contrasts of the 72 EEV scenarios) but stays below it at small <span class="math inline">n</span>: at <span class="math inline">G=40</span>, <span class="math inline">\boldsymbol p_0</span> and <span class="math inline">n=250</span> the observed ratio on <span class="math inline">p_1-p_2</span> is 1.44 against a predicted 2.90. The gap closes with <span class="math inline">n</span> (1.12 against 1.21 at <span class="math inline">n=4000</span>) and with <span class="math inline">G</span> at fixed <span class="math inline">n</span> (1.86 at <span class="math inline">G=80</span>, 2.40 at <span class="math inline">G=160</span>). The prediction is asymptotic. At <span class="math inline">n=250</span> the Cramér–Rao width of <span class="math inline">p_1</span> under GLS is 0.97, wider than the simplex, so the GLS error is bounded by the faces and the ratio is compressed.</p>
+<div id="fig-mc-paired" class="quarto-float quarto-figure quarto-figure-center" alt="Grid of six rows and four columns. The three EEE rows scatter around zero on scales of 1e-8 to 1e-10. Under EEV, the CT1 minus CT2 row is negative everywhere, from about minus 0.27 at n equal 250 to about minus 0.02 at n equal 4000; the CT3 minus CT4 row is negative and smaller, down to minus 0.04; the parents row is slightly positive, at most 2e-4.">
+<figure class="quarto-float quarto-float-fig"><div aria-describedby="fig-mc-paired-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/fig07/fig07e_paired_rmse.svg" alt="Grid of six rows and four columns. The three EEE rows scatter around zero on scales of 1e-8 to 1e-10. Under EEV, the CT1 minus CT2 row is negative everywhere, from about minus 0.27 at n equal 250 to about minus 0.02 at n equal 4000; the CT3 minus CT4 row is negative and smaller, down to minus 0.04; the parents row is slightly positive, at most 2e-4.">
 </div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mc-delta-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure 3: RMSE of DeCovarT (Newton–Raphson) minus RMSE of GLS frozen at the true composition, against the realised covariance share, with <span class="math inline">\pm2</span> Monte Carlo standard errors (paired delta method). Grey lines join the four targets of one covariance realisation. Columns: law and <span class="math inline">n</span>; rows: composition; both axes are free per panel.
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mc-paired-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure 5: Paired RMSE difference, DeCovarT minus oracle GLS, per contrast (rows within each family) and composition (columns), against <span class="math inline">n</span>; colour: <span class="math inline">G</span>. Point: difference over the same 1000 bulks; thick and thin bars: 50% and 95% Monte Carlo intervals (delta method). <span class="math inline">\varrho=0.99</span>; free vertical scales.
 </figcaption></figure>
 </div>
-<div id="fig-mc-overlap" class="quarto-float quarto-figure quarto-figure-center" alt="Scatter of RMSE against overlap on log scales in three panels by composition, points coloured by covariance share on a viridis scale, circles for the single-cell law and triangles for the population law.">
-<figure class="quarto-float quarto-float-fig"><div aria-describedby="fig-mc-overlap-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="figures/fig07/fig07c_rmse_overlap.svg" alt="Scatter of RMSE against overlap on log scales in three panels by composition, points coloured by covariance share on a viridis scale, circles for the single-cell law and triangles for the population law.">
+</section><section class="level2"><h3 id="sec-mc-rho">Child correlation<a class="anchor" aria-label="anchor" href="#sec-mc-rho"></a>
+</h3>
+<p>Between <span class="math inline">\varrho=0.99</span> and <span class="math inline">0.90</span>, on bulks where both fits are interior, the estimates of <span class="math inline">p_1-p_2</span> and <span class="math inline">p_3-p_4</span> change by at most <span class="math inline">2.5\times10^{-12}</span> for <code>lsei</code>, WLS and GLS and by at most <span class="math inline">2.5\times10^{-5}</span> for DeCovarT and the diagonal likelihood, the optimiser tolerance. The largest change of the parent contrast is 0.068 to 0.094, depending on the method: the parent spread is the factor. On all bulks, faces included, the child contrasts move by up to 0.05 to 0.11: a fit on a face couples the contrasts. The child correlation therefore changes the estimators only through the constraint, as predicted (<!-- chk: V55e -->ledger V55e).</p>
+</section><section class="level2"><h3 id="sec-mc-intervals">Intervals<a class="anchor" aria-label="anchor" href="#sec-mc-intervals"></a>
+</h3>
+<p>Marginal intervals of the four proportions from the DeCovarT fit:</p>
+<div id="tbl-mc-intervals" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-mc-intervals-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table 3: Coverage and mean width of the nominal 95% intervals of the proportions, averaged over the 24 scenarios of each row; Wald intervals exist only on bulks whose estimate is off the faces (count per 1000).
+</figcaption><div aria-describedby="tbl-mc-intervals-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="table caption-top">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead><tr class="header">
+<th>Family</th>
+<th><span class="math inline">n</span></th>
+<th>Likelihood ratio: coverage, width</th>
+<th>Wald: coverage, width</th>
+<th>Bulks with a Wald interval</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>EEE</td>
+<td>250</td>
+<td>0.964, 0.368</td>
+<td>0.975, 0.636</td>
+<td>619</td>
+</tr>
+<tr class="even">
+<td>EEE</td>
+<td>1000</td>
+<td>0.956, 0.244</td>
+<td>0.962, 0.318</td>
+<td>823</td>
+</tr>
+<tr class="odd">
+<td>EEE</td>
+<td>4000</td>
+<td>0.952, 0.143</td>
+<td>0.956, 0.159</td>
+<td>938</td>
+</tr>
+<tr class="even">
+<td>EEV</td>
+<td>250</td>
+<td>0.944, 0.237</td>
+<td>0.951, 0.272</td>
+<td>867</td>
+</tr>
+<tr class="odd">
+<td>EEV</td>
+<td>1000</td>
+<td>0.947, 0.182</td>
+<td>0.952, 0.204</td>
+<td>906</td>
+</tr>
+<tr class="even">
+<td>EEV</td>
+<td>4000</td>
+<td>0.947, 0.124</td>
+<td>0.951, 0.133</td>
+<td>952</td>
+</tr>
+</tbody>
+</table>
 </div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mc-overlap-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure 4: RMSE of DeCovarT (Newton–Raphson) against the <code>MixSim</code> overlap of the component laws at the bulk scale, both on log scales, coloured by the realised covariance share; filled circles: single-cell law, open triangles: population law. One panel per composition.
-</figcaption></figure>
+</figure>
 </div>
-<div id="fig-mc-mosaic" class="quarto-float quarto-figure quarto-figure-center" alt="Mosaic plots: in each panel three bars of varying widths, one per cell type, each split into a blue mean part and an orange covariance part; the orange parts shrink from n = 100 to n = 10,000 under the single-cell law.">
-<figure class="quarto-float quarto-float-fig"><div aria-describedby="fig-mc-mosaic-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="figures/fig07/fig07d_information_mosaic.svg" alt="Mosaic plots: in each panel three bars of varying widths, one per cell type, each split into a blue mean part and an orange covariance part; the orange parts shrink from n = 100 to n = 10,000 under the single-cell law.">
+<p>The likelihood-ratio interval exists on every bulk, covers at 0.944 to 0.964 and is the narrower of the two. The Wald interval is missing on up to 381 bulks in 1000 (EEE, <span class="math inline">n=250</span>), where the estimate sits on a face.</p>
+<p>For the contrasts, the oracle interval has the Cramér–Rao width by construction. Under EEV it covers at 0.936 to 0.951; the Wald interval is up to 5% wider and covers at 0.942 to 0.958; the percentile bootstrap (<span class="math inline">B=999</span>, 200 bulks per scenario) is up to 12% narrower and covers at 0.935 to 0.948. Under EEE at <span class="math inline">n=250</span> and 1000 the Cramér–Rao width of <span class="math inline">p_1</span> (0.97 and 0.49) approaches the width of the simplex. The oracle and Wald intervals of <span class="math inline">p_1</span> and <span class="math inline">p_1-p_2</span> then over-cover (0.97 to 0.99). The bootstrap interval, which cannot leave the simplex, is about half as wide at <span class="math inline">n=250</span> (0.50 against 0.97 for <span class="math inline">p_1</span>) at a coverage of 0.985. Along the parents every method covers at 0.935 to 0.950 with the Cramér–Rao width.</p>
+</section><section class="level2"><h3 id="sec-mc-competitors">Competitors<a class="anchor" aria-label="anchor" href="#sec-mc-competitors"></a>
+</h3>
+<p>RMSE relative to oracle GLS, median over scenarios, all proportions together: ReDeconv 1.02 to 1.04, RNA-Sieve 1.06 to 1.10, MuSiC 1.11 to 1.15, NNLS, DECALS, DWLS and DeMixSC (wNNLS) 1.12 to 1.19, RLM 1.17 to 1.18, MEAD 1.21 to 3.09, SCDC 1.81 to 3.33 and CIBERSORT 2.14 to 5.74. The ratios of MEAD, SCDC and CIBERSORT grow with <span class="math inline">n</span>: their error does not shrink as fast as the GLS error. The ratios are nearly the same under EEV and matched EEE, because no competitor uses the covariance as a function of the composition. Under EEV, DeCovarT reaches 0.50, 0.65 and 0.84 times the global GLS RMSE at the three values of <span class="math inline">n</span> (<a href="#tbl-mc-ladder" class="quarto-xref">Table 2</a>), so every competitor trails it. NNLS, DECALS, DWLS and DeMixSC (wNNLS) have the same ratios in every row: the common shift makes the mean-based gene weights uniform (<a href="#sec-mc-caveats" class="quarto-xref">Sec. 5</a>). CIBERSORT is worst on the parent contrast (42 to 189 times the GLS RMSE), consistent with its answer <span class="math inline">(0,0,0.5,0.5)</span> on the noise-free bulk of the smoke run. MEAD returned estimates on every bulk with the note <code>get_R01(alpha = 0.1)</code> on every scenario.</p>
+<p>Per bulk, DeCovarT takes 0.009, 0.028 and 0.090 s at <span class="math inline">G=40</span>, 80 and 160, the diagonal likelihood slightly less, RNA-Sieve 0.38 to 0.52 s, DWLS 0.05 s and MEAD 0.02 s; the other methods take under 0.01 s. The bootstrap costs 12.7, 29.3 and 88.2 s per bulk for <span class="math inline">B=999</span>.</p>
+<div id="fig-mc-profiles" class="quarto-float quarto-figure quarto-figure-center" alt="Grid of five rows by three columns of profile curves. Along CT1 minus CT2 the full likelihood drops about seven nats over the range, the log-determinant term is U-shaped with its minimum at the truth, and the GLS and diagonal curves drop about two nats. Along the parent balance all rows except the log-determinant one are the same narrow parabola.">
+<figure class="quarto-float quarto-float-fig"><div aria-describedby="fig-mc-profiles-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/fig07/fig07d_contrast_profiles.svg" alt="Grid of five rows by three columns of profile curves. Along CT1 minus CT2 the full likelihood drops about seven nats over the range, the log-determinant term is U-shaped with its minimum at the truth, and the GLS and diagonal curves drop about two nats. Along the parent balance all rows except the log-determinant one are the same narrow parabola.">
 </div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mc-mosaic-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure 5: Absolute and relative information per cell type, at the true composition. In each panel, one bar per cell type <span class="math inline">j</span>: its width is the information along <span class="math inline">\boldsymbol e_j-\mathbf 1/J</span> (type <span class="math inline">j</span> against the others), its height splits that information into the mean part (blue) and the covariance part (orange). Columns: law and <span class="math inline">n</span>; rows: composition; one page per target, here <span class="math inline">f^\star=0.10</span>, realisation 1.
-</figcaption></figure>
-</div>
-<div id="fig-mc-information-vii" class="quarto-float quarto-figure quarto-figure-center" alt="Grid of 100 percent stacked bars for the VII arm, by law and cell count in columns and composition in rows; the orange covariance share shrinks with n under the single-cell law.">
-<figure class="quarto-float quarto-float-fig"><div aria-describedby="fig-mc-information-vii-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="figures/fig07/fig07a_information_share_vii.svg" alt="Grid of 100 percent stacked bars for the VII arm, by law and cell count in columns and composition in rows; the orange covariance share shrinks with n under the single-cell law.">
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mc-information-vii-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure 6: VII arm: share of the Fisher information of the contrast <span class="math inline">p_1-p_2</span> carried by the covariance (orange) and by the means (blue), realisation 1, at the true composition; layout as <a href="#fig-mc-information" class="quarto-xref">Fig. 2</a>.
-</figcaption></figure>
-</div>
-<div id="fig-mc-delta-vii" class="quarto-float quarto-figure quarto-figure-center" alt="Points with error bars of the RMSE difference against the covariance share for the VII arm, one grey line per realisation, by law and cell count and by composition.">
-<figure class="quarto-float quarto-float-fig"><div aria-describedby="fig-mc-delta-vii-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="figures/fig07/fig07b_delta_rmse_vii.svg" alt="Points with error bars of the RMSE difference against the covariance share for the VII arm, one grey line per realisation, by law and cell count and by composition.">
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mc-delta-vii-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure 7: VII arm: RMSE of DeCovarT minus RMSE of GLS at the true composition against the realised covariance share, with <span class="math inline">\pm2</span> Monte Carlo standard errors; layout as <a href="#fig-mc-delta" class="quarto-xref">Fig. 3</a>.
-</figcaption></figure>
-</div>
-<div id="fig-mc-overlap-vii" class="quarto-float quarto-figure quarto-figure-center" alt="Scatter of RMSE against overlap on log scales for the VII arm, three panels by composition, coloured by covariance share.">
-<figure class="quarto-float quarto-float-fig"><div aria-describedby="fig-mc-overlap-vii-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="figures/fig07/fig07c_rmse_overlap_vii.svg" alt="Scatter of RMSE against overlap on log scales for the VII arm, three panels by composition, coloured by covariance share.">
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mc-overlap-vii-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure 8: VII arm: RMSE of DeCovarT against the <code>MixSim</code> overlap, coloured by the realised covariance share; layout as <a href="#fig-mc-overlap" class="quarto-xref">Fig. 4</a>.
-</figcaption></figure>
-</div>
-<div id="fig-mc-mosaic-vii" class="quarto-float quarto-figure quarto-figure-center" alt="Mosaic plots for the VII arm: three bars per panel, one per cell type, split into mean and covariance parts.">
-<figure class="quarto-float quarto-float-fig"><div aria-describedby="fig-mc-mosaic-vii-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="figures/fig07/fig07d_information_mosaic_vii.svg" alt="Mosaic plots for the VII arm: three bars per panel, one per cell type, split into mean and covariance parts.">
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mc-mosaic-vii-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure 9: VII arm: information per cell type at the true composition, <span class="math inline">f^\star=0.10</span>, realisation 1; layout as <a href="#fig-mc-mosaic" class="quarto-xref">Fig. 5</a>.
-</figcaption></figure>
-</div>
-<div id="fig-mc-predicted" class="quarto-float quarto-figure quarto-figure-center" alt="Grid of scatter plots of observed against predicted RMSE difference with a dashed identity line, EEV in blue and VII in orange, by law and cell count and by composition.">
-<figure class="quarto-float quarto-float-fig"><div aria-describedby="fig-mc-predicted-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="figures/fig07/fig07e_predicted_gain.svg" alt="Grid of scatter plots of observed against predicted RMSE difference with a dashed identity line, EEV in blue and VII in orange, by law and cell count and by composition.">
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mc-predicted-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure 10: Observed RMSE difference (DeCovarT minus GLS at the true composition) against the Cramér–Rao prediction <span class="math inline">\sqrt{\operatorname{tr}\mathbf I_{\mathrm{full}}^{-1}/J}-\sqrt{\operatorname{tr}\mathbf I_{\mathrm{mean}}^{-1}/J}</span>, one point per scenario; blue: EEV, orange: VII; dashed line: identity. Columns: law and <span class="math inline">n</span>; rows: composition; free scales.
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mc-profiles-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure 6: Profile log-likelihood along each balance (columns), the two other balances profiled out, <span class="math inline">G=80</span>, <span class="math inline">n=1000</span>, EEV, <span class="math inline">\varrho=0.99</span>, <span class="math inline">\boldsymbol p^\star=\mathbf 1/4</span>. Rows: full single-cell likelihood, its log-determinant term and its quadratic term along the full profile path, GLS with the covariance frozen at <span class="math inline">\boldsymbol p^\star</span>, and the diagonal likelihood. Solid: first bulk; dashed: expected log-likelihood under <span class="math inline">\boldsymbol p^\star</span>. Red: true value. Each curve is shifted to a maximum of zero.
 </figcaption></figure>
 </div>
 </section></section><section class="section level2"><h2 id="sec-mc-caveats">Caveats<a class="anchor" aria-label="anchor" href="#sec-mc-caveats"></a>
 </h2>
 <ul>
-<li>A sum of Gaussian cells is Gaussian at any <span class="math inline">n</span>; the count conversion used for the reference-based competitors is the only departure from that law.</li>
-<li>The per-cell variance is <span class="math inline">\kappa=1008</span> for means of norm 10: one cell says little, and the information comes from aggregation. At <span class="math inline">n=10^2</span> the hard contrast has a Cramér–Rao standard deviation of 0.33 with the covariance and 0.71 without it (<!-- chk: V53g -->ledger V53g); these scenarios are a stress regime and are not used alone to claim a gain.</li>
-<li>The isotropic base and flat modes are a mechanistic device. Covariances with a few strong directions, as in real cells, are studied in the <a href="R4-reference-estimation.html">reference-estimation experiment</a>.</li>
-<li>Every fit reads the true moments and the true scales. Estimated references are the subject of the <a href="R4-reference-estimation.html">reference-estimation experiment</a>; unknown scales and technical factors are a perspective of <a href="S7-single-cell-network-driven.html#sec-s7-stress">Appendix S7</a>.</li>
+<li>Every ladder method and DeCovarT read the true moments and the true scales. Estimated references are the subject of the <a href="R4-reference-estimation.html">reference-estimation experiment</a>.</li>
+<li>The involution covariances are a device: they put the covariance information on chosen contrasts and nowhere else. Covariances with a few strong directions, as in real cells, are studied in the reference-estimation experiment.</li>
+<li>The diagonal of <span class="math inline">\boldsymbol S_W(\boldsymbol p)</span> does not depend on <span class="math inline">\boldsymbol p</span> in this design, so the step from WLS to a diagonal likelihood is empty here; it is not empty in general.</li>
+<li>The common shift makes every mean about 21 and nearly constant across genes. Methods that weight genes by their mean (DWLS, DeMixSC) or standardise the bulk across genes (CIBERSORT) are affected by this choice, not by the covariance.</li>
+<li>A sum of Gaussian cells is Gaussian at any <span class="math inline">n</span>; the experiment does not test the law itself.</li>
 </ul>
 <section class="level2"><h3 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a>
 </h3>
 <ul>
-<li>Population scenario with gene networks: <a href="R2-covariance-driven.html">§2.3</a>
-</li>
-<li>Two genes, two types, single-cell law: <a href="R3-bivariate-single-cell.html">§2.2, single-cell law</a>
+<li>Construction of the covariances and the information: <a href="04-3-covariance-structures.html#sec-cs-hierarchical">4.3</a>
 </li>
 <li>The two laws and their information: <a href="02-3-population-single-cell-bridge.html#sec-fisher-bridge">2.3</a>
 </li>
-<li>Covariance structures and the target-share construction: <a href="04-3-covariance-structures.html">4.3</a>
+<li>Two genes, two types, single-cell law: <a href="R3-bivariate-single-cell.html">§2.2, single-cell law</a>
 </li>
-<li>Hierarchical bridge between the laws (perspective): <a href="S9-hierarchical-bridge-scenario.html">Appendix S9</a>
+<li>Estimated covariances: <a href="R4-reference-estimation.html">§2.4, reference estimation</a>
 </li>
 </ul></section><section class="level2"><h3 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>
 </h3>
-<div id="refs" class="references csl-bib-body hanging-indent" role="list">
-<div id="ref-celeuxGaussianParsimoniousClustering1995" class="csl-entry" role="listitem">
-Celeux, Gilles, and Gérard Govaert. 1995. <span>‘<span>Gaussian</span> Parsimonious Clustering Models’</span>. <em>Pattern Recognition</em> 28 (5): 781–93. <a href="https://doi.org/10.1016/0031-3203(94)00125-6" class="external-link">https://doi.org/10.1016/0031-3203(94)00125-6</a>.
-</div>
+<div id="refs" role="list">
+
 </div>
 </section></section><script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {

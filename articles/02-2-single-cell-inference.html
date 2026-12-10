@@ -115,7 +115,7 @@
       <img src="../logo.svg" class="logo" alt=""><h1>2.2 Single-cell DeCovarT inference: profile information, intervals and the REML calibration</h1>
 
       <p class="author">Bastien Chassagnol</p>
-      <p class="date">8 Dec 2026</p>
+      <p class="date">10 Dec 2026</p>
 
       <small class="dont-index">Source: <a href="https://github.com/bastienchassagnol/DeCovarT/blob/main/vignettes/02-2-single-cell-inference.qmd" class="external-link"><code>vignettes/02-2-single-cell-inference.qmd</code></a></small>
       <div class="d-none name"><code></code></div>
@@ -153,8 +153,8 @@
 <blockquote>
 <p><strong>Notation used in this vignette</strong></p>
 <p>A symbol absent from these groups is defined in this vignette, with one meaning. The full table is the <a href="notation.html">notation article</a>.</p>
-<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="c946ecb2-8275-4c6a-9268-5044eb500c0c">
-<div id="c946ecb2-8275-4c6a-9268-5044eb500c0c" class="cell" data-tags="[&quot;notation-indices&quot;,&quot;embed&quot;]">
+<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="215c5ab0-270f-44ee-b8f2-38986686bdbd">
+<div id="215c5ab0-270f-44ee-b8f2-38986686bdbd" class="cell" data-tags="[&quot;notation-indices&quot;,&quot;embed&quot;]">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="table caption-top">
 <caption>Indices. The scalar <span class="math inline">R</span> is the number of reference donors.</caption>
@@ -199,8 +199,8 @@
 </div>
 </div>
 </div>
-<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="954b3e0f-d4ee-4dbe-ad15-9182cabdb7ee">
-<div id="954b3e0f-d4ee-4dbe-ad15-9182cabdb7ee" class="cell" data-tags="[&quot;notation-ratios&quot;,&quot;embed&quot;]">
+<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="34af4e0b-9d76-4ee9-8fc6-3c4f10a633f9">
+<div id="34af4e0b-9d76-4ee9-8fc6-3c4f10a633f9" class="cell" data-tags="[&quot;notation-ratios&quot;,&quot;embed&quot;]">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="table caption-top">
 <caption>Cell fractions and transcript fractions.</caption>
@@ -254,8 +254,8 @@
 </div>
 </div>
 </div>
-<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="05a4c641-e139-4496-a894-4d3c9c18db54">
-<div id="05a4c641-e139-4496-a894-4d3c9c18db54" class="cell" data-tags="[&quot;notation-means&quot;,&quot;embed&quot;]">
+<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="15413996-adb4-42b7-9923-2230667a08b1">
+<div id="15413996-adb4-42b7-9923-2230667a08b1" class="cell" data-tags="[&quot;notation-means&quot;,&quot;embed&quot;]">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="table caption-top">
 <caption>Purified profiles and per-cell means of raw counts.</caption>
@@ -306,8 +306,8 @@
 </div>
 </div>
 </div>
-<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="6bf386ac-bedf-4fa8-a05c-cfa5ad05cb84">
-<div id="6bf386ac-bedf-4fa8-a05c-cfa5ad05cb84" class="cell" data-tags="[&quot;notation-biological&quot;,&quot;embed&quot;]">
+<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="e32748e0-f265-4de7-bf55-75d981afd9b7">
+<div id="e32748e0-f265-4de7-bf55-75d981afd9b7" class="cell" data-tags="[&quot;notation-biological&quot;,&quot;embed&quot;]">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="table caption-top">
 <caption>Gene–gene covariance within a type, and variation across donors or types.</caption>
@@ -394,8 +394,8 @@
 </div>
 </div>
 </div>
-<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="d2afa593-16e6-49cb-841b-17380f68ffae">
-<div id="d2afa593-16e6-49cb-841b-17380f68ffae" class="cell" data-tags="[&quot;notation-technical&quot;,&quot;embed&quot;]">
+<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="56436648-791e-43f2-ae69-d816d1d21f93">
+<div id="56436648-791e-43f2-ae69-d816d1d21f93" class="cell" data-tags="[&quot;notation-technical&quot;,&quot;embed&quot;]">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="table caption-top">
 <caption>Size factors, capture efficiencies, and measurement noise.</caption>
@@ -462,8 +462,8 @@
 </div>
 </div>
 </div>
-<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="dbf91e4b-2628-4e6e-afac-b21e8b370a28">
-<div id="dbf91e4b-2628-4e6e-afac-b21e8b370a28" class="cell" data-tags="[&quot;notation-bulk&quot;,&quot;embed&quot;]">
+<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="09c004f2-66c1-44c1-beb4-8ae0baa9e4f4">
+<div id="09c004f2-66c1-44c1-beb4-8ae0baa9e4f4" class="cell" data-tags="[&quot;notation-bulk&quot;,&quot;embed&quot;]">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="table caption-top">
 <caption>The bulk profile and the two reference paradigms. Neither is a gold-standard reference.</caption>

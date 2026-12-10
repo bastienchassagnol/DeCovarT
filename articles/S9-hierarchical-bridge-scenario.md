@@ -2,14 +2,15 @@
 
 > **Scope**
 >
-> A design, not a run: no result is reported. The matched core
-> ([§2.4](https://bastienchassagnol.github.io/DeCovarT/articles/R2-matched-core.md))
-> compares the population and single-cell laws by making their
-> covariances equal at one anchor composition. This appendix plans the
-> second comparison: a reference with R\ge2 biological replicates, in
-> which both layers of variation are present at every composition, and
-> the population law is the limit of many cells per bulk. The theory is
-> in [2.1, four
+> A design, not a run: no result is reported. The first matched core
+> (version 3 of
+> [§2.4](https://bastienchassagnol.github.io/DeCovarT/articles/R2-matched-core.md))
+> compared the population and single-cell laws by making their
+> covariances equal at one anchor composition; the current one fits the
+> single-cell law alone. This appendix plans the second comparison: a
+> reference with R\ge2 biological replicates, in which both layers of
+> variation are present at every composition, and the population law is
+> the limit of many cells per bulk. The theory is in [2.1, four
 > layers](https://bastienchassagnol.github.io/DeCovarT/articles/02-1-single-cell-generative-optimisation.html#sec-av-replicates)
 > and [2.3, the
 > bridge](https://bastienchassagnol.github.io/DeCovarT/articles/02-3-population-single-cell-bridge.html#sec-fisher-bridge).
@@ -107,7 +108,7 @@ layers with independent normal vectors; both give the same law.
 
 | Factor | Levels |
 |----|----|
-| Genes, types, means, compositions | as in the matched core: G=20, J=3, the Gram with cosines 0.9 and 0.1, three compositions |
+| Genes, types, means, compositions | as in the first matched core: G=20, J=3, the Gram with cosines 0.9 and 0.1, three compositions |
 | Between-replicate covariances \boldsymbol\Sigma\_{B,j} | the core covariances (factor base perturbed to a target covariance share) |
 | Within-replicate covariances \boldsymbol\Sigma\_{W,j} | a controlled multiple of \boldsymbol\Sigma\_{B,j}, or an independent factor family ([4.3](https://bastienchassagnol.github.io/DeCovarT/articles/04-3-covariance-structures.md)) |
 | Cells per bulk n | 10, 10^2, 10^3, 10^4, \infty (population law) |

@@ -106,12 +106,16 @@
 <code><a href="../reference/fisher_split.html">fisher_split()</a></code> returns the mean and covariance parts of the expected information under the population or the single-cell law, their projection on the simplex, the covariance share <code>f_cov</code>, a directional split, and the efficient information when the scales are estimated.</li>
 <li>
 <code><a href="../reference/expected_fisher_single_cell.html">expected_fisher_single_cell()</a></code> is the single-cell counterpart of <code><a href="../reference/expected_fisher_population.html">expected_fisher_population()</a></code>.</li>
+<li>
+<code>fisher_split(basis = )</code> projects on a given orthonormal contrast basis, for instance the balances of a sequential binary partition, instead of the Helmert basis.</li>
 </ul></div>
 <div class="section level3">
 <h3 id="covariance-structures-and-estimation-3-0-0">Covariance structures and estimation<a class="anchor" aria-label="anchor" href="#covariance-structures-and-estimation-3-0-0"></a></h3>
 <ul><li>New generators: <code><a href="../reference/generate_gpcm_covariances.html">generate_gpcm_covariances()</a></code> (volume, shape and orientation families), <code><a href="../reference/generate_block_covariance.html">generate_block_covariance()</a></code> (gene modules), <code><a href="../reference/generate_factor_covariances.html">generate_factor_covariances()</a></code> (size direction, low-rank subspace and isotropic residual), <code><a href="../reference/rotate_subspace.html">rotate_subspace()</a></code> and <code><a href="../reference/principal_angles.html">principal_angles()</a></code>.</li>
 <li>
 <code><a href="../reference/perturb_covariances_fcov.html">perturb_covariances_fcov()</a></code> and <code><a href="../reference/fcov_modes.html">fcov_modes()</a></code> build covariances that reach a target covariance share of the information at fixed mean information. <code>fcov_modes(spectrum = "flat")</code> draws two anticommuting modes with eigenvalues +/- 1/sqrt(G): on an isotropic base the perturbed covariances form an EEV family with t_max = sqrt(3G/2).</li>
+<li>
+<code><a href="../reference/hierarchical_eev_design.html">hierarchical_eev_design()</a></code> builds a four-type design in two pairs whose within-pair contrasts carry chosen covariance shares of the single-cell information, through two commuting gene involutions on a heteroscedastic base; <code>family = "EEE"</code> gives the matched common-covariance control.</li>
 <li>
 <code><a href="../reference/estimate_covariance_family.html">estimate_covariance_family()</a></code> fits the covariances under a known family (Celeux-Govaert families by the mclust M-step, gene modules, factor models at a given rank).</li>
 <li>New estimators: <code><a href="../reference/estimate_covariance_shrinkage.html">estimate_covariance_shrinkage()</a></code> (diagonal or isotropic target, penalty chosen by held-out Gaussian log-score on a grid) and <code><a href="../reference/estimate_covariance_factor.html">estimate_covariance_factor()</a></code> (Gaussian factor analysis by EM), with <code><a href="../reference/heldout_gaussian_logscore.html">heldout_gaussian_logscore()</a></code> and <code><a href="../reference/covariance_error.html">covariance_error()</a></code>.</li>
@@ -120,6 +124,10 @@
 <h3 id="baselines-and-competitors-3-0-0">Baselines and competitors<a class="anchor" aria-label="anchor" href="#baselines-and-competitors-3-0-0"></a></h3>
 <ul><li>
 <code><a href="../reference/deconvolute_ratios_gls.html">deconvolute_ratios_gls()</a></code> and <code><a href="../reference/deconvolute_ratios_gls.html">deconvolute_ratios_wls()</a></code>: least squares on the simplex with a covariance frozen at a given composition.</li>
+<li>
+<code><a href="../reference/deconvolute_ratios_Marquardt_Levenberg.html">deconvolute_ratios_ols()</a></code>: unconstrained least squares, negative coefficients set to zero, then divided by their sum.</li>
+<li>
+<code><a href="../reference/deconvolute_ratios_Marquardt_Levenberg.html">deconvolute_ratios_cibersort()</a></code> standardises the signature (global mean and standard deviation) and the bulk before the nu-SVR, as CIBERSORT does. Before, a baseline shared by every type went to the SVR intercept; estimates of earlier runs differ.</li>
 <li>Wrappers of published methods, moved from the analysis scripts into the package: <code><a href="../reference/deconvolute_decals.html">deconvolute_decals()</a></code>, <code><a href="../reference/deconvolute_dwls.html">deconvolute_dwls()</a></code>, <code><a href="../reference/deconvolute_demixsc.html">deconvolute_demixsc()</a></code>, <code><a href="../reference/deconvolute_scdc.html">deconvolute_scdc()</a></code>, <code><a href="../reference/deconvolute_music.html">deconvolute_music()</a></code>, <code><a href="../reference/deconvolute_bayesprism.html">deconvolute_bayesprism()</a></code>, <code><a href="../reference/deconvolute_mead.html">deconvolute_mead()</a></code>, <code><a href="../reference/deconvolute_rnasieve.html">deconvolute_rnasieve()</a></code>, <code><a href="../reference/deconvolute_redeconv.html">deconvolute_redeconv()</a></code> and <code><a href="../reference/run_competitor_batch.html">run_competitor_batch()</a></code>. Third-party packages are in Suggests; the Python runners are in <code>inst/python</code>.</li>
 </ul></div>
 <div class="section level3">
@@ -162,12 +170,14 @@
 <code>bootstrap_single_cell(n_cells_sdlog =)</code> redraws the cell count of each replicate from a log-normal law, so the interval carries an uncertain cell count.</li>
 <li>
 <code>single_cell_likelihood(mean_scale, variance_scale)</code> evaluates the model at known scales. In <code><a href="../reference/deconvolute_ratios.html">deconvolute_ratios()</a></code>, a method entry may carry <code>scales = "true"</code> (the true scales of each bulk) or <code>"nominal"</code> (the design value, <code>nuisance_nominal</code>), and <code>working_sigma</code> (the covariances that method assumes, for instance their diagonals). The simulator reads <code>n_cells_cv</code> to draw one log-normal cell count per bulk.</li>
+<li>The <code>oracle</code> interval of the single-cell likelihood (simulation benchmark) now uses the expected Fisher information at the true composition (<code><a href="../reference/expected_fisher_single_cell.html">expected_fisher_single_cell()</a></code>), as the population one does. The observed information at the truth, used before, is not positive definite when the score is not zero there, and the interval was then missing.</li>
 </ul></div>
 <div class="section level3">
 <h3 id="simulation-study-2-7-0">Simulation study<a class="anchor" aria-label="anchor" href="#simulation-study-2-7-0"></a></h3>
 <ul><li>New scenario <code>scripts/fig05_bivariate_single_cell.R</code> and vignette <code>R3-bivariate-single-cell</code> (§2.4): the bivariate toy on the single-cell model. The two-lineage scenario becomes <code>scripts/fig06_single_cell_hierarchical.R</code> and vignette <code>R4-single-cell-hierarchical</code> (§2.5).</li>
 <li>The RNA-Sieve runner installs a corrected <code>_minimize_alpha</code>: under cvxpy 1.6 the released update never moved the proportions from their start. Competitor results of figures 3 and 6 computed before this fix score RNA-Sieve’s start.</li>
 <li>Vignette TikZ diagrams are compiled locally to SVG (<code>scripts/dev/compile_vignette_tikz.R</code>); the TikZ source stays in the vignette, hidden.</li>
+<li>The three-dimensional <code>rgl</code> book (<code>loglik_rgl.pdf</code>) is drawn only for the bivariate two-gene scenario (figure 2: two cell types, and never more than three). Figures with more cell types keep the 2-D log-likelihood surfaces. <code>rgl</code> and <code>png</code> stay in Suggests.</li>
 </ul></div>
 </div>
     <div class="section level2">

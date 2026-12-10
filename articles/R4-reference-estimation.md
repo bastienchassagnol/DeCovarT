@@ -35,7 +35,7 @@ Construction and benchmark live in
 | Means | Gram cosines 0.8 (types 1 and 2) and 0.1, mean scale 10\sqrt{G/20}, so that mean and covariance information both grow with G |
 | Composition | moderately unbalanced (Shannon entropy 0.5), n=1000 cells, known scales |
 | Truths | VII, VEI, VVI, EEE, VEE, EEV, VVE; three gene modules; size direction plus two factors at 60°; two factors plus isotropic residual at 30°, 60°, 90° |
-| Scale | one scalar per truth: mean per-gene variance equal to the matched core’s \kappa=1008 |
+| Scale | one scalar per truth: mean per-gene variance equal to the \kappa=1008 of the first matched core (version 3 of [§2.4](https://bastienchassagnol.github.io/DeCovarT/articles/R2-matched-core.md)) |
 | Arms | single cell, reference cells \sim\mathcal N(\tilde{\boldsymbol\mu}\_{\cdot j},\boldsymbol\Sigma\_{W,j}); population, purified profiles \sim\mathcal N(\tilde{\boldsymbol\mu}\_{\cdot j},\boldsymbol\Sigma\_{B,j}), \boldsymbol\Sigma\_{B,j}=\boldsymbol\Sigma\_{W,j}/(n_0p\_{0j}) |
 | Axes | G\in\\20,50,100,200\\ \times C_j\in\\10,20,50,200\\ |
 | Replicates | 20 reference panels per cell; 100 bulks per (truth, G, arm), shared across C_j and panels |
@@ -126,9 +126,10 @@ VEI and VEE, for parsimony and stable estimation. They are truths here,
 next to EEV (orientation only) and VVE (shape), which serve as
 contrasts. In VII, VEI and VEE the bulk covariance depends on
 \boldsymbol p only through \sum_jp_j\lambda_j, so their covariance
-information is of rank one, as for the VII arm of the [matched
-core](https://bastienchassagnol.github.io/DeCovarT/articles/R2-matched-core.html#sec-mc-volume)
-(ledger V54g covers VII; VEI and VEE follow by the same argument, not
+information is of rank one, as for the VII arm of the first matched core
+(version 3 of
+[§2.4](https://bastienchassagnol.github.io/DeCovarT/articles/R2-matched-core.md);
+ledger V54g covers VII; VEI and VEE follow by the same argument, not
 checked separately). Their single-cell shares are 0.022 (VII), 0.015 to
 0.016 (VEI) and 0.013 to 0.018 (VEE), against 0.024 to 0.048 for EEV.
 

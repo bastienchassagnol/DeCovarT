@@ -115,7 +115,7 @@
       <img src="../logo.svg" class="logo" alt=""><h1>Appendix S7: single-cell scenario with gene networks and technical factors (perspective)</h1>
 
       <p class="author">Bastien Chassagnol</p>
-      <p class="date">8 Dec 2026</p>
+      <p class="date">10 Dec 2026</p>
 
       <small class="dont-index">Source: <a href="https://github.com/bastienchassagnol/DeCovarT/blob/main/vignettes/S7-single-cell-network-driven.qmd" class="external-link"><code>vignettes/S7-single-cell-network-driven.qmd</code></a></small>
       <div class="d-none name"><code></code></div>
@@ -141,7 +141,7 @@
 <li>its bulks were mean-information dominated: with <span class="math inline">10^3</span> to <span class="math inline">10^5</span> cells the mean part of the information grows with <span class="math inline">n_i</span> and the covariance part does not (<a href="02-3-population-single-cell-bridge.html#sec-bridge-fisher">2.3</a>);</li>
 <li>the package no longer draws cell counts: <code><a href="../reference/simulate_bulk_from_cells.html">simulate_bulk_from_cells()</a></code> now sets <span class="math inline">m_{ji}=n_ip_{ji}</span> by the largest-remainder rule (<code><a href="../reference/fixed_cell_counts.html">fixed_cell_counts()</a></code>).</li>
 </ul>
-<p>The questions it asked are now split. The matched core (<a href="R2-matched-core.html">§2.4</a>) compares the two laws at fixed composition, known scales and a designed covariance share of the information; the reference-estimation experiment (<a href="R4-reference-estimation.html">§2.4, reference estimation</a>) estimates the covariances; the technical factors become the stress test planned in <a href="#sec-s7-stress" class="quarto-xref">Sec. 5</a>, on top of the core.</p>
+<p>The questions it asked are now split. The matched core (<a href="R2-matched-core.html">§2.4</a>) measures, at fixed composition, known scales and a designed covariance share of the information, what each estimator gains from the covariance; the reference-estimation experiment (<a href="R4-reference-estimation.html">§2.4, reference estimation</a>) estimates the covariances; the technical factors become the stress test planned in <a href="#sec-s7-stress" class="quarto-xref">Sec. 5</a>, on top of the core.</p>
 </blockquote>
 </div>
 </div>
@@ -680,7 +680,7 @@ Table 6: Median per-bulk RMSE of the composition.
 <strong>Per-cell overlap and bulk precision.</strong> The sibling overlap describes the reference; the precision of a bulk also grows with <span class="math inline">n_i</span>, which the expected Wald standard error reported with each scenario captures.</li>
 </ul></section><section class="section level2"><h2 id="sec-s7-stress">Technical stress test on top of the matched core (perspective)<a class="anchor" aria-label="anchor" href="#sec-s7-stress"></a>
 </h2>
-<p>Not run. The stress test reuses the matched core (<a href="R2-matched-core.html">§2.4</a>): <span class="math inline">G=20</span> genes, <span class="math inline">J=3</span> types, the same mean profiles, compositions and covariances, bulks at fixed composition, and common random numbers between arms. It switches the technical factors back on one at a time, so that each loss can be read against the core.</p>
+<p>Not run. The stress test reuses the design of the matched core (<a href="R2-matched-core.html">§2.4</a>): its genes, types, mean profiles, compositions and covariances, bulks at fixed composition, and common random numbers between arms. It switches the technical factors back on one at a time, so that each loss can be read against the core.</p>
 <div id="tbl-s7-stress" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-s7-stress-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table 7: Technical factors of the stress test, varied one at a time.

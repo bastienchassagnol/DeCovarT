@@ -1270,6 +1270,95 @@ TODO (reply to Elias, 2026-11-20): the bulk likelihood is in-sample for
 samples; nested covariance layers fitted on the bulk need a boundary
 likelihood-ratio test.
 
+#### Why \lambda\mathbf{I} restores positive definiteness
+
+**A counting argument.** The C_j centred cells of type j sum to zero, so
+they span at most C_j-1 directions of the G-dimensional gene space:
+\operatorname{rank}\boldsymbol{V}\_j\le C_j-1. With G\>C_j-1 genes, at
+least G-C_j+1 directions carry no variance, \boldsymbol{V}\_j has a zero
+eigenvalue, and it has no inverse. [Figure 2](#fig-cov-ridge-rank) shows
+the smallest case: two cells in three genes span one line, and
+C_j\boldsymbol{V}\_j=\boldsymbol{X}\_c^{\top}\boldsymbol{X}\_c has rank
+1.
+
+**The shift.** Adding \varepsilon\mathbf{I} adds \varepsilon to every
+eigenvalue and keeps the eigenvectors, so the smallest eigenvalue
+becomes \varepsilon\>0 and the condition number
+(\rho\_{\max}+\varepsilon)/\varepsilon is finite. Linear shrinkage
+towards the identity is this shift up to a scale:
+(1-\lambda)\boldsymbol{V}\_j+\lambda\mathbf{I}=(1-\lambda)\\\boldsymbol{V}\_j+\varepsilon\mathbf{I}\\
+with \varepsilon=\lambda/(1-\lambda).
+
+**The same as adding noise.** If every cell receives independent noise
+of covariance \varepsilon\mathbf{I}, the expected cross-product of a
+cell \boldsymbol{x} becomes
+\boldsymbol{x}\boldsymbol{x}^{\top}+\varepsilon\mathbf{I}. The ridge is
+therefore the covariance of cells measured with extra isotropic noise of
+variance \varepsilon in every gene: it gives the empty directions a
+little variance and no correlation.
+
+![Left: three gene axes and two cells, at (3, 1, 4) and (1, 5, 8), with
+their mean between them. A dashed line through the two cells is labelled
+span of the centred cells, rank 1; a thin filled ellipse around it is
+labelled V plus epsilon I, an ellipsoid of rank 3. Right: the 3 by 2
+matrix of centred cells, with rows (1, -1), (-2, 2), (-2, 2), times its
+2 by 3 transpose gives the rank-1 matrix S with rows (2, -4, -4), (-4,
+8, 8), (-4, 8, 8) and eigenvalues 18, 0, 0. Below, S plus epsilon I adds
+epsilon on the diagonal and has eigenvalues 18 plus epsilon, epsilon and
+epsilon.](figures/tikz/fig-cov-ridge-rank.svg)
+
+Figure 2: Two cells in a three-gene space. Left: once centred on their
+mean \bar{\boldsymbol x}, the cells span one line (dashed), so their
+covariance has rank 1; adding \varepsilon\mathbf I inflates the line
+into an ellipsoid of radius \sqrt\varepsilon across it, drawn by its
+outline, which has rank 3. Right: the same matrices written out, the
+centred cells as the columns of \boldsymbol X_c^{\top} and the scatter
+matrix \boldsymbol S=\boldsymbol X_c^{\top}\boldsymbol X_c before and
+after the shift.
+
+**Two readings of the regularisation.** In the gastruloid data, the
+correlation between the mean profiles of two types across genes is
+strongly positive on raw counts and strongly negative on negative
+binomial Pearson residuals (Figure 4e of the article and its
+supplementary figure). Two hypotheses could link that observation to
+\lambda. The figure shows a *between-type* correlation of mean profiles;
+\lambda acts on the *within-type* gene-by-gene correlation
+\boldsymbol{R}\_j. The symbolic checks separate the two.
+
+- *Hypothesis 1, size offsets.* A size factor per type does not change
+  the Pearson correlation or Kendall’s \tau of mean profiles , so
+  type-level offsets cannot create the positive raw correlation; a gene
+  abundance shared by every type does . The negative residual
+  correlations are partly forced: centring every gene across types gives
+  -1/(J-1) with equal weights . Within a type, the size factor s_c of
+  [Sec. 1.1.1](#sec-cov-unknowns) correlates genes that are independent
+  in \boldsymbol{\lambda}\_{\cdot c}, through the rank-one technical
+  size term of [Eq. 6](#eq-raw-decomposition) . Shrinkage multiplies
+  that size-induced term and the biological correlations by the same
+  1-\lambda, so it lowers the size bias in absolute value only, never
+  relative to biology . Size normalisation or a size axis in the factor
+  model removes it; \lambda does not.
+- *Hypothesis 2, conditioning.* For an equicorrelation matrix
+  (1-c)\mathbf{I}+c\boldsymbol{1}\boldsymbol{1}^{\top} the condition
+  number after shrinkage,
+  \\(1-\lambda)(1+(G-1)c)+\lambda\\/\\(1-\lambda)(1-c)+\lambda\\,
+  decreases in \lambda , and it is finite for every \lambda\>0 even when
+  C_j\le G . Intermediate levels improve the conditioning without
+  rotating the eigenvectors , whatever the size term.
+
+Hypothesis 2 is therefore the mechanism of \lambda; hypothesis 1 fails
+relative to biology for linear shrinkage. The checks are algebraic: they
+do not measure how large either effect is in the data.
+
+TODO (simulation, not run): reuse the reference-estimation design of the
+reproducibility book (size axis plus two biological factors). Compare
+raw shrinkage, size-normalised shrinkage and a factor model with a size
+axis on (i) the off-diagonal energy attributable to size, before and
+after \lambda; (ii) the condition number and Stein’s loss; (iii) the
+RMSE of the deconvolved proportions. Hypothesis 1 predicts that size
+normalisation beats raw shrinkage at every \lambda; hypothesis 2
+predicts that the two agree once the condition number is matched.
+
 ### Other criteria and diagnostics
 
 The cross-validated score selects. The diagnostics below describe a

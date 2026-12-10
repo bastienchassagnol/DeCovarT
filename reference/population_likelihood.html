@@ -166,8 +166,10 @@ not depend on the solver that produced <code>p_hat</code>;</p></li>
 <li><p><code>bootstrap</code>: percentile interval of a parametric bootstrap refitted by
 <code>ci$optimiser</code> (single-cell model at known scales: <code>ci$n_cells_sdlog</code>
 draws an uncertain cell count, see <code><a href="bootstrap_single_cell.html">bootstrap_single_cell()</a></code>);</p></li>
-<li><p><code>oracle</code>: <code>p_hat</code> plus or minus the Wald half-width evaluated at the
-true composition.</p></li>
+<li><p><code>oracle</code>: <code>p_hat</code> plus or minus the Wald half-width from the expected
+Fisher information at the true composition (single-cell model:
+<code><a href="expected_fisher_single_cell.html">expected_fisher_single_cell()</a></code> with \(n=c^2/\phi\), efficient
+information when the scales are estimated).</p></li>
 </ul><p>For the single-cell model, <code>_reml</code> appended to <code>wald</code>, <code>ilr</code> or
 <code>profile</code> applies the REML calibration (\(\nu=G-J\)), and Wald, ILR
 and bootstrap intervals also cover the scales and the derived

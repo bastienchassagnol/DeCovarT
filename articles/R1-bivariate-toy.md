@@ -340,7 +340,7 @@ information inequality).
 | `density_visualisations/bulk_density.pdf` | The convolution that DeCovarT fits |
 | `density_visualisations/loglik_surface_p.pdf`, `loglik_ilr_profile.pdf` | Log-likelihood of one bulk on p_1 and on the ILR coordinate |
 | `density_visualisations/loglik_expected_surface_p.pdf`, `loglik_expected_ilr_profile.pdf` | Expected log-likelihood and Monte Carlo mean of \hat{\boldsymbol p} |
-| `density_visualisations/loglik_rgl.pdf` | 3D relative likelihood (`rgl`) |
+| `density_visualisations/loglik_rgl.pdf` | 3D relative likelihood (`rgl`); this bivariate two-gene figure only (J = 2, never J \> 3) |
 | `performance_visualisations/heatmap_rmse.pdf`, `heatmap_aitchison.pdf` | Tiles on (\varrho_1,\varrho_2), one page per meta-scenario; grey = no finite estimate |
 | `performance_visualisations/ci_width_forest.pdf` | Mean interval, coverage \[Wilson interval\] and width per method and construction |
 | `performance_visualisations/p_hat_monte_carlo_raincloud.pdf` | Monte Carlo law of \hat p, including pile-up at 0 and 1 |

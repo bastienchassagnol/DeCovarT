@@ -259,27 +259,6 @@ Probabilistic Machine Learning: An Introduction, MIT Press, ISBN
 9780262046824; Tipping & Bishop 1999, JRSS-B 61(3):611–622,
 doi:10.1111/1467-9868.00196. Neither is in inst/REFERENCES.bib.
 
-### Principal angles between types
-
-The orientation of the biological subspace of type j relative to type 1
-is set by its principal angles. With \mathbf Q orthonormal and
-orthogonal to \mathbf U_1 (and to the size directions),
-
-\mathbf U_j=\mathbf U_1\mathbf C+\mathbf Q\mathbf S, \qquad \mathbf
-C=\operatorname{diag}(\cos\theta_k),\\ \mathbf
-S=\operatorname{diag}(\sin\theta_k), \tag{4}
-
-has orthonormal columns and principal angles exactly \theta_k to \mathbf
-U_1
-([`rotate_subspace()`](https://bastienchassagnol.github.io/DeCovarT/reference/rotate_subspace.md),
-checked by
-[`principal_angles()`](https://bastienchassagnol.github.io/DeCovarT/reference/principal_angles.md)).
-Spectrum, trace and determinant of the biological part are unchanged, so
-the angle moves the orientation only, as in the EEV family. The
-simulations use \theta\in\\30^\circ,60^\circ,90^\circ\\. An angle of
-0^\circ is excluded: the two subspaces would coincide, and with equal
-spectra the biological parts of the types would be identical.
-
 ### Identifiability of the factors
 
 The loadings of a factor model are not identified: for any orthogonal
@@ -320,12 +299,12 @@ tangent Fisher information separates them
 
 \mathbf I_T=\mathbf I_T^{\mathrm{mean}}+\mathbf I_T^{\mathrm{cov}},
 \qquad f\_{\mathrm{cov}}=\frac{\operatorname{tr}\mathbf
-I_T^{\mathrm{cov}}}{\operatorname{tr}\mathbf I_T}, \tag{5}
+I_T^{\mathrm{cov}}}{\operatorname{tr}\mathbf I_T}, \tag{4}
 
 with \mathbf I_T=\mathbf B^{\top}\mathbf I\mathbf B for an orthonormal
 basis \mathbf B of the contrasts (\mathbf B^{\top}\mathbf 1=\boldsymbol
-0). The matched core experiment sets f\_{\mathrm{cov}} by design and
-records \bar\varpi as a secondary descriptor.
+0). The matched core experiment sets f\_{\mathrm{cov}} by design along
+each contrast.
 [`fisher_split()`](https://bastienchassagnol.github.io/DeCovarT/reference/fisher_split.md)
 returns both parts under either law.
 
@@ -347,7 +326,7 @@ from the score and the Hessian is
 of 2.1, and the symmetric-matrix argument behind the factor \tfrac12 is
 in
 [4.1](https://bastienchassagnol.github.io/DeCovarT/articles/04-1-synthetic-scenarios.html#nte-desc-fisher).
-The two summands of [Eq. 5](#eq-cs-fcov) are its two terms.
+The two summands of [Eq. 4](#eq-cs-fcov) are its two terms.
 
 The split starts in the score. With \boldsymbol r=\boldsymbol
 y-\boldsymbol m and \boldsymbol K=\boldsymbol V^{-1},
@@ -356,7 +335,7 @@ s_a=\underbrace{\boldsymbol m_a^{\top}\boldsymbol K\boldsymbol
 r}\_{\text{mean}} +\underbrace{\tfrac12\bigl\\\boldsymbol
 r^{\top}\boldsymbol K\boldsymbol V_a\boldsymbol K\boldsymbol
 r-\operatorname{tr}(\boldsymbol K\boldsymbol
-V_a)\bigr\\}\_{\text{covariance}} . \tag{6}
+V_a)\bigr\\}\_{\text{covariance}} . \tag{5}
 
 A weighted or generalised least-squares fit with a frozen working
 covariance solves the quasi-score \boldsymbol m_a^{\top}\boldsymbol
@@ -379,7 +358,7 @@ and loadings \boldsymbol a_q\in\mathbb R^J with \boldsymbol
 p_0^{\top}\boldsymbol a_q=0, q=1,\ldots,Q:
 
 \boldsymbol\Sigma\_{W,j}(t)=\boldsymbol S+t\sum\_{q=1}^Qa\_{jq}\mathbf
-E_q . \tag{7}
+E_q . \tag{6}
 
 Then \boldsymbol S_W(\boldsymbol p_0)=\boldsymbol S+t\sum_q(\boldsymbol
 p_0^{\top}\boldsymbol a_q)\mathbf E_q=\boldsymbol S for every t (ledger
@@ -393,7 +372,7 @@ a_Q\] and the Gram \mathbf G_E(q,r)=\operatorname{tr}(\mathbf H_q\mathbf
 H_r),
 
 \mathbf I_T^{\mathrm{cov}}(t)=\frac{t^2}2\\(\mathbf B^{\top}\mathbf
-A)\\\mathbf G_E\\(\mathbf B^{\top}\mathbf A)^{\top} \tag{8}
+A)\\\mathbf G_E\\(\mathbf B^{\top}\mathbf A)^{\top} \tag{7}
 
 grows as t^2 (ledger V48j). With Q\ge J-1, \mathbf B^{\top}\mathbf A of
 full rank and linearly independent \mathbf H_q, every contrast receives
@@ -402,7 +381,7 @@ I_T^{\mathrm{mean}} and K=\operatorname{tr}\mathbf
 I_T^{\mathrm{cov}}(1), f\_{\mathrm{cov}}(t)=t^2K/(M+t^2K) and a target
 f^\star\in\[0,1) is reached at
 
-t^\star=\sqrt{\frac{f^\star M}{(1-f^\star)K}} \tag{9}
+t^\star=\sqrt{\frac{f^\star M}{(1-f^\star)K}} \tag{8}
 
 (ledger V48i). Every \boldsymbol\Sigma\_{W,j}(t) is positive definite if
 and only if 1+t\lambda_k(\mathbf B_j)\>0 for all k, with \mathbf
@@ -450,7 +429,7 @@ S either (the modes are whitened by \boldsymbol S). The largest
 reachable share is therefore
 
 f\_{\max}(n)=\frac{K\\(0.85\\t\_{\max})^2}{n\\M_1+K\\(0.85\\t\_{\max})^2},
-\qquad M=nM_1, \tag{10}
+\qquad M=nM_1, \tag{9}
 
 which falls as n grows. Inflating \boldsymbol S by a factor s divides
 M_1 by s and leaves K and t\_{\max} unchanged: the per-cell noise level
@@ -463,16 +442,16 @@ n is in the thousands.
 
 Random modes concentrate the perturbation on a few eigenvectors, which
 reach the positive-definite boundary early and keep t\_{\max} small. The
-matched core
-([§2.4](https://bastienchassagnol.github.io/DeCovarT/articles/R2-matched-core.md))
-uses instead \boldsymbol S=\mathbf I_G (G even) and two modes of flat
+closed forms of the population–single-cell bridge
+([2.3](https://bastienchassagnol.github.io/DeCovarT/articles/02-3-population-single-cell-bridge.html#sec-bridge-interactive))
+use instead \boldsymbol S=\mathbf I_G (G even) and two modes of flat
 spectrum,
 
 \mathbf H_1=\frac{1}{\sqrt G}\begin{pmatrix}\mathbf I&\mathbf 0\\\mathbf
 0&-\mathbf I\end{pmatrix}, \qquad \mathbf H_2=\frac{1}{\sqrt
 G}\begin{pmatrix}\mathbf 0&\mathbf I\\\mathbf I&\mathbf 0\end{pmatrix},
 \qquad \boldsymbol\Sigma\_{W,j}(t)=\kappa\\\mathbf U\Bigl(\mathbf
-I+t\sum\_{q=1}^2a\_{jq}\mathbf H_q\Bigr)\mathbf U^{\top}, \tag{11}
+I+t\sum\_{q=1}^2a\_{jq}\mathbf H_q\Bigr)\mathbf U^{\top}, \tag{10}
 
 with one random rotation \mathbf U per covariance realisation and the
 loadings \mathbf A an orthonormal basis of the contrasts
@@ -486,7 +465,7 @@ H_q satisfies \mathbf B_j^2=\tfrac{2}{3G}\mathbf I, and
 \lambda\bigl(\boldsymbol\Sigma\_{W,j}\bigr)=\kappa\Bigl(1\pm
 t\sqrt{\tfrac{2}{3G}}\Bigr), \qquad t\_{\max}=\sqrt{3G/2}, \qquad
 \operatorname{cond}\boldsymbol\Sigma\_{W,j}=\frac{1+x}{1-x}\\
-\text{at}\\ t=xt\_{\max} \tag{12}
+\text{at}\\ t=xt\_{\max} \tag{11}
 
 (ledger V53b). The three types share their volume, shape and spectrum
 and differ in orientation only: an EEV family in the notation of
@@ -504,7 +483,7 @@ at t_l=x\\t\_{\max} and n_0 cells,
 
 \kappa=\frac{n_0M_1f\_{\max}}{(1-f\_{\max})\\t_l^2}, \qquad
 t(f)=\sqrt{\frac{f\\n_0M_1}{(1-f)\\\kappa}}, \qquad
-\operatorname{tr}\mathbf I_T(n_0)=\frac{t_l^2}{f\_{\max}} \tag{13}
+\operatorname{tr}\mathbf I_T(n_0)=\frac{t_l^2}{f\_{\max}} \tag{12}
 
 (ledger V53d). The last identity matters for the design: at the
 calibration point, the total information is set by f\_{\max} and t_l
@@ -515,21 +494,175 @@ covariance share; the widget of
 [2.3](https://bastienchassagnol.github.io/DeCovarT/articles/02-3-population-single-cell-bridge.html#sec-bridge-interactive)
 shows the trade-off.
 
-### Anchored population covariances
+### Two pairs of cell types: a hierarchical EEV design
 
-The matched core compares both laws on the same covariances. Setting
-\boldsymbol\Sigma\_{B,j}=\boldsymbol\Sigma\_{W,j}/(np\_{0j}) gives
+The matched core
+([§2.4](https://bastienchassagnol.github.io/DeCovarT/articles/R2-matched-core.md))
+asks a narrower question than [Eq. 4](#eq-cs-fcov): along which contrast
+does the covariance add information, and which estimator uses it? It
+needs one contrast whose information comes mostly from the covariance,
+one where the means dominate, and one the covariance does not touch.
+[`hierarchical_eev_design()`](https://bastienchassagnol.github.io/DeCovarT/reference/hierarchical_eev_design.md)
+builds such a design with four types in two pairs. The tangent basis is
+made of the A contrast of the isometric log-ratio geometry built from a
+sequential binary partition of the cell types: the balance of {1, 2 \|
+3, 4} is (1, 1, -1, -1)/2. A full set of balances is an orthonormal
+basis of the contrasts (columns sum to zero).balances of the partition
+\\12\\\|\\34\\, \\1\|2\\, \\3\|4\\,
 
-\boldsymbol V\_{\mathrm{pop}}(\boldsymbol
-p_0)=\sum_jp\_{0j}^2\frac{\boldsymbol\Sigma\_{W,j}}{np\_{0j}}
-=\frac1n\boldsymbol S_W(\boldsymbol p_0)=\boldsymbol
-V\_{\mathrm{sc}}(\boldsymbol p_0), \tag{14}
+\boldsymbol b_1=\tfrac1{\sqrt2}(1,-1,0,0)^{\top},\qquad \boldsymbol
+b_2=\tfrac1{\sqrt2}(0,0,1,-1)^{\top},\qquad \boldsymbol
+b_3=\tfrac12(1,1,-1,-1)^{\top}, \tag{13}
 
-so both laws have the same covariance, hence the same mean information,
-at the anchor, for every t. Their derivatives differ by a factor two, so
-the population law carries four times the covariance information there
-([2.3](https://bastienchassagnol.github.io/DeCovarT/articles/02-3-population-single-cell-bridge.html#sec-bridge-laws),
-ledger V52a).
+an orthonormal basis of the contrasts (ledger V55a);
+`fisher_split(basis = )` projects the information on it.
+
+**Involutions and orbits.** Two permutations of the genes carry the
+covariance signal: \mathbf H_1 swaps gene g with gene g+G/2, and \mathbf
+H_2 swaps genes 2m-1 and 2m within each half (G a multiple of four).
+Both are A symmetric matrix H with H H = I. Here it is a permutation
+that pairs the genes without fixed point. Its eigenvalues are +1 and -1,
+each G/2 times, so the covariances I + delta H and I - delta H share one
+spectrum; its zero trace leaves the bulk covariance at the barycentre
+unchanged; and tr(H H) = G sets the covariance information to G
+delta^2.involutions: symmetric, \mathbf H_q^2=\mathbf I, with
+eigenvalues \pm1 of multiplicity G/2. They commute, and
+\operatorname{tr}(\mathbf H_1\mathbf H_2)=0. The sets
+\\2m-1,2m,2m-1+G/2,2m+G/2\\ are their A set of genes that two commuting
+involutions permute among themselves, here {2m - 1, 2m, 2m - 1 + G/2,
+2m + G/2}. A diagonal variance that is constant on every orbit commutes
+with both involutions, so it can make the genes heteroscedastic without
+changing the spectra of the covariance family.orbits. A diagonal base
+variance \boldsymbol S_0 constant on each orbit commutes with both
+involutions (ledger V55b). The covariances are
+
+\boldsymbol\Sigma\_{W,1\|2}=\kappa\\\boldsymbol S_0^{1/2}(\mathbf
+I\pm\delta\mathbf H_1)\boldsymbol S_0^{1/2}, \qquad
+\boldsymbol\Sigma\_{W,3\|4}=\kappa\\\boldsymbol S_0^{1/2}(\mathbf
+I\pm\delta\mathbf H_2)\boldsymbol S_0^{1/2}, \qquad 0\<\delta\<1.
+\tag{14}
+
+The four matrices share the spectrum \kappa s_k(1\pm\delta) (s_k the
+orbit variances): an EEV family. The involutions have a zero trace, so
+\boldsymbol S_W(\boldsymbol p_0)=\kappa\boldsymbol S_0 at \boldsymbol
+p_0=\mathbf 1/4 for every \delta. Since \partial\boldsymbol
+S_W/\partial\boldsymbol b_1=\sqrt2\\\kappa\delta\\\boldsymbol
+S_0^{1/2}\mathbf H_1\boldsymbol S_0^{1/2}, the same for \boldsymbol b_2
+with \mathbf H_2, and \partial\boldsymbol S_W/\partial\boldsymbol
+b_3=\mathbf 0, the tangent covariance information at \boldsymbol p_0 is
+\operatorname{diag}(G\delta^2,\\G\delta^2,\\0) (ledger V55c). The
+diagonal of every \boldsymbol\Sigma\_{W,j} is \kappa\boldsymbol S_0: the
+variances of single genes do not depend on the composition, so a
+likelihood that keeps only the diagonal reduces to a weighted
+least-squares fit. The base \boldsymbol S_0 is not isotropic on purpose.
+With \boldsymbol S_0=\mathbf I, ordinary and weighted least squares
+coincide everywhere, and generalised least squares coincides with both
+at the barycentre.
+
+**Means.** The child means are
+\tilde{\boldsymbol\mu}\_{\cdot1\|2}=\boldsymbol m_A\pm\boldsymbol
+d_1/\sqrt2 and \tilde{\boldsymbol\mu}\_{\cdot3\|4}=\boldsymbol
+m_B\pm\boldsymbol d_2/\sqrt2, with
+
+\boldsymbol d_q=\sqrt{I_q\kappa/n_0}\\\boldsymbol S_0^{1/2}\boldsymbol
+v_q, \qquad I_q=G\delta^2\\\frac{1-f_q}{f_q}, \tag{15}
+
+where \boldsymbol v_q alternates in sign over the pairs of one half of
+the genes. At n_0 cells and \boldsymbol p_0 the mean information along
+\boldsymbol b_q is I_q, the cross terms vanish, and the The covariance
+share of the information along one contrast d: f_cov(d) = d’ I_cov d /
+d’ I d, a Rayleigh quotient of the tangent information. It answers how
+much of what is known about this contrast comes from the covariance.
+Unlike the ratio of traces, it does not depend on the choice of basis
+away from the barycentre.directional quotient
+f\_{\mathrm{cov}}(\boldsymbol b_q) equals the target f_q (ledger V55d).
+The parents \boldsymbol m_A and \boldsymbol m_B are constant on one half
+of the genes. Their amplitude sets the Pearson correlation \varrho of
+the two child profiles of a pair, \varrho=(s^2/4-v_d/2)/(s^2/4+v_d/2)
+with s the parent amplitude and v_d the variance of \boldsymbol d_q over
+genes (ledger V55g). One constant is finally added to every mean, large
+enough that a Gaussian cell is negative with probability below 10^{-6}
+over a 500-cell panel per type. The constant changes neither the
+covariances, nor the information (the proportions sum to one), nor
+\varrho. The uncentred cosine of two child profiles, by contrast, is
+close to one after the shift whatever their difference.
+
+**Information at any composition.** \boldsymbol S_W(\boldsymbol p) is a
+polynomial in the two commuting involutions. In their joint eigenbasis,
+its eigenvalues in the metric of \boldsymbol S_0 are
+\kappa\lambda\_{\varepsilon},
+\lambda\_{\varepsilon}=1+\delta(a\varepsilon_1+b\varepsilon_2), with
+a=p_1-p_2, b=p_3-p_4 and \varepsilon_q=\pm1. The tangent information
+then has a closed form at every composition (ledger V55e):
+
+I^{\mathrm{cov}}\_{qr}=\frac{G\delta^2}{4}\sum\_{\varepsilon}\frac{\varepsilon_q\varepsilon_r}{\lambda\_\varepsilon^2},
+\qquad
+I^{\mathrm{mean}}\_{qr}=\frac{n\sqrt{I_qI_r}}{2n_0}\Bigl(\frac1{\lambda\_{+-}}\pm\frac1{\lambda\_{--}}\Bigr),
+\qquad q,r\in\\1,2\\, \tag{16}
+
+with the sign + on the diagonal and - off it. The parent balance
+\boldsymbol b_3 decouples from the two others at every composition: its
+mean direction lies in the +1 eigenspace of \mathbf H_2, the child
+contrasts in the -1 eigenspace. The parent amplitude, hence \varrho,
+therefore leaves the Cramér–Rao bounds of p_1-p_2 and p_3-p_4 unchanged.
+The condition number of \boldsymbol S_W(\boldsymbol p) is
+(s\_{\max}/s\_{\min})\\(1+\delta(\|a\|+\|b\|))/(1-\delta(\|a\|+\|b\|))
+(ledger V55h).
+
+| Composition | n | f\_{\mathrm{cov}}(\boldsymbol b_1) | f\_{\mathrm{cov}}(\boldsymbol b_2) | width p_1-p_2 | width p_3-p_4 | width p_1 | width p_3 | gain \boldsymbol b_1 | gain \boldsymbol b_2 |
+|----|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| (.25,.25,.25,.25) | 250 | 0.881 | 0.414 | 0.685 | 0.469 | 0.342 | 0.235 | 2.90 | 1.31 |
+|  | 1000 | 0.650 | 0.150 | 0.588 | 0.282 | 0.294 | 0.141 | 1.69 | 1.08 |
+|  | 4000 | 0.317 | 0.042 | 0.411 | 0.150 | 0.205 | 0.075 | 1.21 | 1.02 |
+| (.55,.05,.30,.10) | 250 | 0.910 | 0.491 | 0.475 | 0.349 | 0.238 | 0.175 | 3.81 | 1.60 |
+|  | 1000 | 0.717 | 0.194 | 0.415 | 0.216 | 0.207 | 0.108 | 2.18 | 1.29 |
+|  | 4000 | 0.388 | 0.057 | 0.321 | 0.123 | 0.161 | 0.062 | 1.41 | 1.14 |
+
+Table 3: Covariance shares and 95% Cramér–Rao widths of one bulk, G=80,
+\delta=0.85, f_1=0.65, f_2=0.15 at n_0=1000, EEV, \varrho=0.99; the gain
+is the ratio of the standard deviations of oracle GLS and of the full
+likelihood along the balance. Values from
+[`fisher_split()`](https://bastienchassagnol.github.io/DeCovarT/reference/fisher_split.md),
+equal to [Eq. 16](#eq-cs-hier-info) to 10^{-12}
+(`logs/fig07_design_2026-12-08.log`).
+
+Two consequences shape the experiment ([Table 3](#tbl-cs-hier)). The
+share falls with n, as in [Eq. 9](#eq-cs-fmax): at n=40\\000,
+f\_{\mathrm{cov}}(\boldsymbol b_1) would be 0.04. And at a fixed share
+the widths shrink as 1/\sqrt G, since I^{\mathrm{cov}}=G\delta^2 and
+I_q\propto G: narrow intervals with a large gain need more genes, not
+more cells. Even at G=160 the 95% width of p_1-p_2 stays above 0.22. The
+covariance makes this contrast less imprecise; it does not make it
+precise.
+
+**Matched control.** `family = "EEE"` gives every type the covariance
+\boldsymbol S_W^{\mathrm{EEV}}(\boldsymbol p^\star) at the true
+composition. The bulk law at the truth is the same as under EEV, the
+covariance information is zero, and the full likelihood reduces to GLS
+at \boldsymbol p^\star wherever the solution is interior.
+
+Show the code
+
+``` r
+
+d <- hierarchical_eev_design(80, delta = 0.85, f_target = c(0.65, 0.15),
+  rho_children = 0.99)
+p0 <- rep(0.25, 4)
+info <- fisher_split(p0, d$mu, d$sigma, law = "single_cell", n_cells = 1000,
+  basis = d$basis)
+diag(info$tangent$cov) / diag(info$tangent$total) # 0.65, 0.15, 0
+```
+
+All expected informations above are the How the expected Fisher
+information changes under a smooth reparametrisation p = h(rho), such as
+the isometric log-ratio map: the information in rho is J’ I J, with J
+the Jacobian of h. The mean part and the covariance part are carried
+over separately, so their split survives the change of coordinates. The
+maximum-likelihood estimate is invariant (the estimate of h(rho) is h of
+the estimate of rho), and so are likelihood-ratio intervals; Wald
+intervals are not.congruence of the information in \boldsymbol p by the
+basis, \mathbf B^{\top}\mathbf I\mathbf B; the mean and covariance parts
+are carried over separately.
 
 ## Which family for which question
 
@@ -537,10 +670,11 @@ ledger V52a).
 |----|----|
 | Is the gain of a covariance-aware fit driven by the covariance share of the information? | [Sec. 5](#sec-cs-fcov) on a factor base |
 | Does a rotation of gene programmes, at equal spectrum, carry information? | EEV, or [Sec. 4](#sec-cs-factor) with \theta |
+| Along which contrast does the covariance add information, and which estimator uses it? | [Sec. 5.6](#sec-cs-hierarchical) |
 | What does a covariance estimator lose on a given structure? | the eight families of the reference-estimation experiment: VII, VVI, EEE, EEV, VVE, modules, low-rank plus isotropic, low-rank plus size direction |
 | How do sparse gene networks behave? | [4.4](https://bastienchassagnol.github.io/DeCovarT/articles/04-4-network-overlap.md) |
 
-Table 3: Generators by question.
+Table 4: Generators by question.
 
 ## References
 

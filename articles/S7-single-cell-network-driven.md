@@ -31,9 +31,9 @@ library(DeCovarT)
 >
 > The questions it asked are now split. The matched core
 > ([§2.4](https://bastienchassagnol.github.io/DeCovarT/articles/R2-matched-core.md))
-> compares the two laws at fixed composition, known scales and a
-> designed covariance share of the information; the reference-estimation
-> experiment ([§2.4, reference
+> measures, at fixed composition, known scales and a designed covariance
+> share of the information, what each estimator gains from the
+> covariance; the reference-estimation experiment ([§2.4, reference
 > estimation](https://bastienchassagnol.github.io/DeCovarT/articles/R4-reference-estimation.md))
 > estimates the covariances; the technical factors become the stress
 > test planned in [Sec. 5](#sec-s7-stress), on top of the core.
@@ -442,12 +442,12 @@ Table 6: Median per-bulk RMSE of the composition.
 
 ## Technical stress test on top of the matched core (perspective)
 
-Not run. The stress test reuses the matched core
+Not run. The stress test reuses the design of the matched core
 ([§2.4](https://bastienchassagnol.github.io/DeCovarT/articles/R2-matched-core.md)):
-G=20 genes, J=3 types, the same mean profiles, compositions and
-covariances, bulks at fixed composition, and common random numbers
-between arms. It switches the technical factors back on one at a time,
-so that each loss can be read against the core.
+its genes, types, mean profiles, compositions and covariances, bulks at
+fixed composition, and common random numbers between arms. It switches
+the technical factors back on one at a time, so that each loss can be
+read against the core.
 
 | Factor | Core | Stress levels |
 |----|----|----|

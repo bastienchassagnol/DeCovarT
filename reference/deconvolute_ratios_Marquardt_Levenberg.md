@@ -25,6 +25,8 @@ deconvolute_ratios_rlm(y, mean_signature_matrix)
 
 deconvolute_ratios_nnls(y, mean_signature_matrix)
 
+deconvolute_ratios_ols(y, mean_signature_matrix)
+
 deconvolute_ratios_deconrnaseq(y, mean_signature_matrix)
 
 deconvolute_ratios_Marquardt_Levenberg(
@@ -148,7 +150,9 @@ recovering sample-specific latents is a Bayesian / MAP problem
 
 - `deconvolute_ratios_cibersort()`: Linear baseline
   \\\hat{\boldsymbol{y}}=\boldsymbol{\mu}\hat{\boldsymbol{p}}\\ via
-  nu-SVR (CIBERSORT-style); no covariance prior is used.
+  nu-SVR (CIBERSORT-style); no covariance prior is used. As in CIBERSORT
+  (Newman et al. 2015) , the signature is standardised by its global
+  mean and standard deviation and the bulk by its own before the fit.
 
 - `deconvolute_ratios_rlm()`: Robust linear model
   \\\boldsymbol{y}\approx\boldsymbol{\mu}\boldsymbol{p}\\
@@ -159,6 +163,14 @@ recovering sample-specific latents is a Bayesian / MAP problem
   \\\boldsymbol{y}\approx\boldsymbol{\mu}\boldsymbol{p}\\
   ([`nnls::nnls()`](https://rdrr.io/pkg/nnls/man/nnls.html)), then
   simplex projection.
+
+- `deconvolute_ratios_ols()`: Ordinary least squares for
+  \\\boldsymbol{y}\approx\boldsymbol{\mu}\boldsymbol{p}\\ without any
+  constraint, then renormalisation: negative coefficients are set to
+  zero and the rest divided by their sum. All entries are `NA` when no
+  coefficient is positive. This is the usual naive practice; unlike
+  `deconvolute_ratios_deconrnaseq()`, the simplex is imposed after the
+  fit.
 
 - `deconvolute_ratios_deconrnaseq()`: Equality- and
   inequality-constrained least squares on the simplex
@@ -201,7 +213,12 @@ Ceccarelli M, Poidinger M, Zippelius A, Pedro de Magalhães J, Larbi A
 (2019). “RNA-Seq Signatures Normalized by mRNA Abundance Allow Absolute
 Deconvolution of Human Immune Cell Types.” *Cell Reports*, **26**.
 [doi:10.1016/j.celrep.2019.01.041](https://doi.org/10.1016/j.celrep.2019.01.041)
-.
+.  
+  
+Newman A, Liu C, Green M, Gentles A, Feng W, Xu Y, Hoang C, Diehn M,
+Alizadeh A (2015). “Robust Enumeration of Cell Subsets from Tissue
+Expression Profiles.” *Nature methods*, **12**.
+[doi:10.1038/nmeth.3337](https://doi.org/10.1038/nmeth.3337) .
 
 ## See also
 

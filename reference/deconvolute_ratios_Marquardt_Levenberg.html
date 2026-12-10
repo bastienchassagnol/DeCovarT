@@ -150,6 +150,8 @@ the
 <span></span>
 <span><span class="fu">deconvolute_ratios_nnls</span><span class="op">(</span><span class="va">y</span>, <span class="va">mean_signature_matrix</span><span class="op">)</span></span>
 <span></span>
+<span><span class="fu">deconvolute_ratios_ols</span><span class="op">(</span><span class="va">y</span>, <span class="va">mean_signature_matrix</span><span class="op">)</span></span>
+<span></span>
 <span><span class="fu">deconvolute_ratios_deconrnaseq</span><span class="op">(</span><span class="va">y</span>, <span class="va">mean_signature_matrix</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu">deconvolute_ratios_Marquardt_Levenberg</span><span class="op">(</span></span>
@@ -275,7 +277,11 @@ recovering sample-specific latents is a Bayesian / MAP problem
 
 <ul><li><p><code>deconvolute_ratios_cibersort()</code>: Linear baseline
 \(\hat{\boldsymbol{y}}=\boldsymbol{\mu}\hat{\boldsymbol{p}}\) via nu-SVR
-(CIBERSORT-style); no covariance prior is used.</p></li>
+(CIBERSORT-style); no covariance prior is used. As in CIBERSORT
+(Newman et al. 2015)
+, the signature is
+standardised by its global mean and standard deviation and the bulk by
+its own before the fit.</p></li>
 <li><p><code>deconvolute_ratios_rlm()</code>: Robust linear model
 \(\boldsymbol{y}\approx\boldsymbol{\mu}\boldsymbol{p}\)
 (<code><a href="https://rdrr.io/pkg/MASS/man/rlm.html" class="external-link">MASS::rlm()</a></code>), as in
@@ -284,6 +290,12 @@ Monaco et al. (2019)
 <li><p><code>deconvolute_ratios_nnls()</code>: Non-negative least squares
 for \(\boldsymbol{y}\approx\boldsymbol{\mu}\boldsymbol{p}\)
 (<code><a href="https://rdrr.io/pkg/nnls/man/nnls.html" class="external-link">nnls::nnls()</a></code>), then simplex projection.</p></li>
+<li><p><code>deconvolute_ratios_ols()</code>: Ordinary least squares
+for \(\boldsymbol{y}\approx\boldsymbol{\mu}\boldsymbol{p}\) without
+any constraint, then renormalisation: negative coefficients are set to
+zero and the rest divided by their sum. All entries are <code>NA</code> when no
+coefficient is positive. This is the usual naive practice; unlike
+<code>deconvolute_ratios_deconrnaseq()</code>, the simplex is imposed after the fit.</p></li>
 <li><p><code>deconvolute_ratios_deconrnaseq()</code>: Equality- and
 inequality-constrained least squares on the simplex
 (<code><a href="https://rdrr.io/pkg/limSolve/man/lsei.html" class="external-link">limSolve::lsei()</a></code>), in the spirit of <code>deconRNASeq</code>.</p></li>
@@ -313,6 +325,10 @@ on ILR coordinates \(\boldsymbol{z}\) (<code><a href="https://rdrr.io/r/stats/op
 “RNA-Seq Signatures Normalized by mRNA Abundance Allow Absolute Deconvolution of Human Immune Cell Types.”
 <em>Cell Reports</em>, <b>26</b>.
 <a href="https://doi.org/10.1016/j.celrep.2019.01.041" class="external-link">doi:10.1016/j.celrep.2019.01.041</a>
+.<br><br> Newman A, Liu C, Green M, Gentles A, Feng W, Xu Y, Hoang C, Diehn M, Alizadeh A (2015).
+“Robust Enumeration of Cell Subsets from Tissue Expression Profiles.”
+<em>Nature methods</em>, <b>12</b>.
+<a href="https://doi.org/10.1038/nmeth.3337" class="external-link">doi:10.1038/nmeth.3337</a>
 .</p>
     </div>
     <div class="section level2">

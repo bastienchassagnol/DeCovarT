@@ -71,7 +71,11 @@ from the bundle rules.
   [`ggdist::geom_pointinterval()`](https://mjskay.github.io/ggdist/reference/geom_pointinterval.html)
   on precomputed bounds (`x`, `xmin`, `xmax`, `.width`); when two levels
   exist, show the 50% and 95% intervals nested (the 50% bar thicker),
-  not `geom_errorbar()`.
+  not `geom_errorbar()`. The three-dimensional `rgl` log-likelihood book
+  (`loglik_rgl.pdf`) is reported only for the bivariate two-gene
+  scenario (figure 2: J = 2 cell types, and never for more than J = 3).
+  Scenarios with more cell types keep the two-dimensional log-likelihood
+  surfaces and do not draw `rgl`.
 - **Two citation streams, never mixed.** Literature: Zotero export into
   `inst/REFERENCES.bib` and `article/decovart_library.bib`, checked with
   `scripts/curate_bibliography/check_bibliography.py --clean`. Software:
