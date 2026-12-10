@@ -434,7 +434,119 @@ population.
   `itmax` et `epsilon` ; méthodes concurrentes sur des valeurs non entières ;
   valeurs négatives ; projection du temps de calcul.
 - **CP2, simulation complète et rédaction** : figures, carnets, vignettes R2
-  et 04-3, ce rapport.
+  et 04-3, ce rapport (@sec-resultats).
+
+# Résultats de la simulation complète {#sec-resultats}
+
+Simulation du 8 au 10 décembre 2026 (commit `f500920`, 38 cœurs) :
+10,4 h pour les 144 × 1 000 ajustements, 20,1 h pour les intervalles des
+contrastes et le bootstrap, 1,7 h pour les méthodes concurrentes. Chaque
+méthode a une estimation sur les 1 000 bulks de chaque scénario ; aucune
+valeur négative. Les chiffres viennent de
+`logs/fig07_summary_numbers_2026-12-08.log` et sont détaillés dans la
+vignette R2 (Results). Registre : 267 vérifications, aucun échec.
+
+- **Échelle.** Médiane des RMSE sur les 24 scénarios de chaque $n$ :
+  WLS, vraisemblance diagonale et GLS coïncident à trois décimales sur
+  $p_1-p_2$ (0,344 à $n=250$, 0,209 à 1 000, 0,116 à 4 000). Le GLS gagne
+  2 % sur $p_3-p_4$ et 4 % sur les parents. L'OLS renormalisé a cinq fois
+  l'erreur du WLS sur les parents à $n=250$. Sous EEV, DeCovarT divise
+  l'erreur sur $p_1-p_2$ par 2,3, 1,7 et 1,2 aux trois valeurs de $n$.
+- **EEE appariée.** Écart maximal DeCovarT − GLS oracle sur toutes les
+  RMSE : $3{,}5\times10^{-8}$, de l'ordre de son erreur Monte-Carlo ; le
+  critère de $10^{-4}$ (@sec-dec-tol) est tenu avec quatre ordres de
+  grandeur de marge.
+- **Différences appariées sous EEV** ($\varrho=0{,}99$) : négatives dans
+  les 36 cellules sur $p_1-p_2$, de −0,011 à −0,271 (erreur Monte-Carlo au
+  plus 0,013) ; de −0,040 à +0,0001 sur $p_3-p_4$ ; de 0 à +0,0002 sur les
+  parents.
+- **$\varrho$.** Sur les bulks intérieurs, les estimations de $p_1-p_2$ et
+  $p_3-p_4$ bougent d'au plus $2{,}5\times10^{-12}$ (`lsei`, WLS, GLS) et
+  $2{,}5\times10^{-5}$ (DeCovarT, tolérance de l'optimiseur). Prédiction
+  de @sec-d2 confirmée.
+- **Méthodes concurrentes** (RMSE globale / GLS oracle) : ReDeconv 1,02 à
+  1,04, RNA-Sieve 1,06 à 1,10, MuSiC 1,11 à 1,15, NNLS, DECALS, DWLS et
+  DeMixSC (wNNLS) 1,12 à 1,19, rapports identiques, RLM 1,17 à 1,18, MEAD 1,21 à 3,09, SCDC
+  1,81 à 3,33, CIBERSORT 2,14 à 5,74 (42 à 189 sur les parents).
+
+## Le barycentre bat les méthodes des moyennes à $n=250$ {#sec-res-bary}
+
+::: {.claude}
+**Constat de Claude Code.** À $n=250$, la constante $\mathbf 1/4$ a une
+RMSE de 0,275 sur $p_1-p_2$, contre 0,344 et plus pour toutes les méthodes
+qui ne lisent que les moyennes (OLS, `lsei`, WLS, GLS, diagonale, DeCovarT
+sous EEE). L'information des moyennes le long de $\boldsymbol b_1$ est trop
+faible à cette taille pour battre le centre du simplexe ; seul DeCovarT
+sous EEV (0,148) y parvient. Ce n'est pas un défaut : c'est la situation
+où la covariance est la seule source d'information, celle que le plan
+devait créer. À signaler dans la légende de la figure de l'article, pour
+qu'un lecteur ne prenne pas le barycentre pour une méthode compétitive.
+:::
+
+## Gain observé et gain de Cramér–Rao {#sec-res-gain}
+
+::: {.claude}
+**Constat de Claude Code.** Le rapport RMSE(GLS)/RMSE(DeCovarT) suit le
+gain prédit dans l'ordre (corrélation de Spearman 0,979) mais reste en
+dessous à petit $n$ : 1,44 contre 2,90 à $G=40$, $\boldsymbol p_0$,
+$n=250$. L'écart se ferme avec $n$ (1,12 contre 1,21 à $n=4\,000$) et avec
+$G$ à $n$ fixé (1,86 à $G=80$, 2,40 à $G=160$). La borne est asymptotique :
+à $n=250$ la largeur CR de $p_1$ sous GLS vaut 0,97, plus que le simplexe,
+donc l'erreur du GLS est bornée par les faces et le rapport est comprimé.
+L'article doit présenter le gain CR comme une limite atteinte pour $n$ et
+$G$ grands, pas comme une prédiction à chaque taille.
+:::
+
+## Couverture des intervalles {#sec-res-ic}
+
+::: {.claude}
+**Constat de Claude Code.**
+
+- Marges : l'inversion du rapport de vraisemblance existe sur tous les
+  bulks, couvre de 0,944 à 0,964 et donne l'intervalle le plus étroit.
+  L'intervalle de Wald manque sur 381 bulks sur 1 000 au pire (EEE,
+  $n=250$), quand l'estimation est sur une face.
+- Contrastes sous EEV : oracle 0,936 à 0,951, Wald 0,942 à 0,958 (jusqu'à
+  5 % plus large que CR), bootstrap percentile 0,935 à 0,948 (jusqu'à 12 %
+  plus étroit). Le bootstrap sous-couvre donc légèrement, à toutes les
+  valeurs de $n$. L'erreur Monte-Carlo d'une couverture vaut environ
+  1,5 point par scénario (200 bulks) et environ 0,5 point une fois les 24
+  scénarios d'une ligne réunis (les paires de $\varrho$ partagent leurs
+  tirages) : un déficit de 1,5 point dépasse donc l'erreur Monte-Carlo.
+- Sous EEE à $n=250$ et 1 000, la largeur CR de $p_1$ (0,97 et 0,49)
+  approche celle du simplexe : oracle et Wald sur-couvrent (0,97 à 0,99)
+  et le bootstrap, qui reste dans le simplexe, est deux fois plus étroit
+  à $n=250$ pour une couverture de 0,985.
+:::
+
+## Méthodes concurrentes dont l'erreur relative croît avec $n$ {#sec-res-comp}
+
+::: {.claude}
+**Constat de Claude Code.** Les rapports de MEAD (1,21 → 3,09), SCDC
+(1,81 → 3,33) et CIBERSORT (2,14 → 5,74) croissent de $n=250$ à 4 000 :
+leur erreur décroît moins vite que celle du GLS, signe d'un biais propre à
+leur modèle, puisque la référence est exacte (@sec-d3). MEAD rend une
+estimation sur tous les bulks avec la note `get_R01(alpha = 0.1)` sur
+chaque scénario. Les rapports sont presque les mêmes sous EEV et EEE :
+aucune méthode concurrente n'exploite la covariance comme fonction de la
+composition.
+:::
+
+## Incident de mémoire pendant la simulation {#sec-res-memoire}
+
+::: {.claude}
+**Constat de Claude Code.** La première version de l'étape des contrastes
+envoyait le benchmark entier (environ 7 Go) à chacun des 38 processus ;
+la mémoire a atteint 186 Go sur 250. La simulation a été suspendue,
+`run_fig07_contrasts()` corrigé (les processus ne reçoivent que leur bulk
+et les paramètres vrais), la correction vérifiée sur l'essai (intervalles
+identiques au bit près, mêmes graines), puis la simulation relancée depuis
+le point de sauvegarde. Aucun résultat perdu. Le bootstrap a ensuite pris
+20 h au lieu de 7 : `furrr` découpe les tâches en 38 blocs contigus, et
+les 13 blocs à $G=160$ (88 s par bulk) ont tourné seuls. Pour une
+prochaine simulation : `furrr_options(scheduling = Inf)` ou des tâches
+entrelacées par $G$.
+:::
 
 # Références {.unnumbered}
 

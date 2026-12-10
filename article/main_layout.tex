@@ -625,10 +625,11 @@ estimate some of these terms from the bulk cohort, DeCovarT plugs in
         and \(\boldsymbol{p}=(0.84,0.08,0.08)\), where \(\hat c\) varies by \(0.13\); the true scale of a population bulk is
         one, so \texttt{lsei} uses information that the free-scale fit discards and stays close to NNLS on this
         population model, whereas the scale of a single-cell bulk
-        is \(c=a\,n_{i}\) and the fixed scale of \texttt{lsei} is then misspecified
-        (Section~\ref{sec:sc-hierarchical}): no composition on the simplex can match a bulk of \(10^{3}\) or
-        \(10^{5}\) cells, so \texttt{lsei} is driven to a poor vertex and its RMSE sets the colour scale of
-        the single-cell heatmaps, while NNLS absorbs that scale before renormalisation;
+        is \(c=a\,n_{i}\), so the fixed scale of \texttt{lsei} is misspecified on the raw bulk: no composition on
+        the simplex can match a bulk of \(10^{3}\) or \(10^{5}\) cells, whereas NNLS absorbs that scale before
+        renormalisation; the matched core (Section~\ref{sec:sc-hierarchical}) therefore fits \texttt{lsei} to the
+        bulk divided by \(n_{i}\), where its scale is one and its RMSE is 1.1 to 1.2 times that of weighted least
+        squares;
         \texttt{repair\_simplex()} only closes an already non-negative vector and is not the source of the gap;
         a robust
         linear model is not run on two genes
@@ -785,21 +786,37 @@ $\boldsymbol{\Sigma}_{j}$ carries the remaining discriminative signal.
   \label{fig:hd}
 \end{figure}
 
-\subsection{Matched single-cell and population experiment}
+\subsection{Matched core: what the covariance adds, contrast by contrast}
 \label{sec:sc-hierarchical}
 
 \begin{itemize}
-  \item role: compare the population law \(\sum_jp_j^{2}\boldsymbol{\Sigma}_{B,j}\) with the single-cell law
-        \(\sum_jp_j\boldsymbol{\Sigma}_{W,j}/n\) on the same means, compositions and covariances, and measure what the
-        covariance adds to a mean-only fit; design in Section~\ref{sec:sc-hierarchical-design}
-  \item design: \(G=20\) genes and \(J=3\) types with the mean signature of Section~\ref{sec:hd}; anchor
-        \(\boldsymbol{\Sigma}_{W,j}=np_{0j}\boldsymbol{\Sigma}_{B,j}\) at the barycentre \(\boldsymbol{p}_{0}\), so that both laws
-        have the same covariance, hence the same mean information, at \(\boldsymbol{p}_{0}\); covariance share of the
-        Fisher information \(f_{\mathrm{cov}}\in\{0,0.05,0.10,0.25,0.50\}\) set by perturbing a factor covariance at fixed
-        mean information; fixed cell counts \(m_{j}=np_{j}\), known scales, paired bulks on common random numbers
-  \item methods: nested estimators (constrained least squares, weighted and generalised least squares with a frozen
-        covariance at the barycentre or at the truth, diagonal and dense likelihoods), and the competitors of
-        Section~\ref{sec:hd}
+  \item role: measure, globally and per contrast, how much each estimator gains from the covariance, along a nested
+        ladder (least squares on the simplex, weighted least squares with the marginal variances, generalised least
+        squares with the full covariance frozen at the truth, and the single-cell likelihood, which also uses the
+        derivative of \(\boldsymbol{S}_{W}(\boldsymbol{p})\) in \(\boldsymbol{p}\)); design in
+        Section~\ref{sec:sc-hierarchical-design}
+  \item design: \(J=4\) types in two pairs, tangent basis of three balances (within the first pair, within the second
+        pair, between the parents); the covariance carries 65\% of the information on the first within-pair contrast,
+        15\% on the second and none on the parent contrast, at \(n=1000\) cells and the barycentre; a matched control
+        (EEE) gives every type the covariance of the bulk at the truth, so the covariance information is zero and the
+        likelihood reduces to generalised least squares; 144 scenarios of 1000 bulks
+  \item results (vignette R2-matched-core):
+  \begin{itemize}
+    \item the frozen full covariance improves on the marginal variances by at most 4\% of the RMSE (median over
+          scenarios); clipping an unconstrained fit multiplies the error on the parent contrast by 2.5 to 5, against
+          weighted least squares
+    \item under EEV, the likelihood divides the RMSE of \(p_{1}-p_{2}\) by 2.3, 1.7 and 1.2 at \(n=250\), 1000 and
+          4000; the paired difference to generalised least squares is negative in all 36 cells of the child
+          correlation 0.99 (Monte Carlo standard error at most 0.013); under the matched control the two estimators
+          agree to \(3.5\times10^{-8}\)
+    \item the observed gain follows the Cram\'er--Rao gain in rank (Spearman correlation 0.979) and approaches it
+          as \(n\) and \(G\) grow; at \(n=250\) the simplex bounds the error of generalised least squares and the
+          observed gain is smaller (1.44 against 2.90 at \(G=40\))
+    \item likelihood-ratio intervals of the proportions exist on every bulk and cover at 0.944 to 0.964; Wald
+          intervals are missing on up to 38\% of the bulks, where the estimate lies on a face
+    \item every competitor of Section~\ref{sec:hd} has 1.02 to 5.74 times the RMSE of generalised least squares,
+          under both families
+  \end{itemize}
   \item code and outputs: \repo{blob/main/scripts/fig07_matched_core.R}{script},
         \vignette{R2-matched-core.html}{vignette}, \repo{tree/main/output/fig07}{plot books}
   \item continuation: how much of the covariance information survives a regularised estimate of
@@ -811,10 +828,10 @@ $\boldsymbol{\Sigma}_{j}$ carries the remaining discriminative signal.
 \begin{figure}[ht]
   \centering
   \fbox{\parbox{0.9\textwidth}{\centering Figure~5 to be assembled from \texttt{output/fig07/}.}}
-  \caption{Matched single-cell and population experiment.
-    \todo[inline]{Assemble from \texttt{output/fig07} once the run is done: mean and covariance parts of the
-    information, paired gain of the dense likelihood over the frozen GLS against \(f_{\mathrm{cov}}\), error against
-    overlap coloured by \(f_{\mathrm{cov}}\).}}
+  \caption{Matched core.
+    \todo[inline]{Assemble from \texttt{output/fig07}: covariance share and Cram\'er--Rao width against \(n\)
+    (\texttt{fig07c}), the ladder relative to generalised least squares (\texttt{fig07f}) and the paired RMSE
+    difference of the likelihood and generalised least squares (\texttt{fig07e}).}}
   \label{fig:sc-hierarchical}
 \end{figure}
 
@@ -1513,20 +1530,30 @@ with log-likelihood, for one sample and \(\boldsymbol{\Sigma}(\boldsymbol{p})=\s
 \label{sec:sc-hierarchical-design}
 
 \begin{itemize}
-  \item fixed: \(G=20\), \(J=3\), the mean signature and the three compositions of Section~\ref{sec:hd}; the cell counts
-        are \(m_{j}=np_{j}\) by the largest-remainder rule, with no draw of the composition; the scales \(c\) and
-        \(\phi\) are known plug-ins
-  \item anchor: \(\boldsymbol{\Sigma}_{W,j}=np_{0j}\boldsymbol{\Sigma}_{B,j}\) at the barycentre; the two covariances are
-        equal at \(\boldsymbol{p}_{0}\), and their derivatives are in the ratio \(1:2\), so the population law carries four
-        times the covariance information at the anchor
-  \item covariances: a low-rank plus isotropic factor base \(\boldsymbol{S}\) perturbed as
-        \(\boldsymbol{\Sigma}_{W,j}(t)=\boldsymbol{S}+t\sum_{q}a_{jq}\mathbf{E}_{q}\) with
-        \(\boldsymbol{p}_{0}^{\top}\boldsymbol{a}_{q}=0\), which keeps \(\boldsymbol{S}_{W}(\boldsymbol{p}_{0})=\boldsymbol{S}\) and the
-        tangent mean information fixed while the covariance information grows as \(t^{2}\); \(t\) is set to reach
-        a target share \(f_{\mathrm{cov}}\), within the range where every covariance stays positive definite
-  \item the overlap of the cell-type laws is recorded as a secondary descriptor
-  \item \todo[inline]{Fill in the levels of \(n\), the number of covariance realisations, the Monte Carlo sizes and the
-        results once the stage-2 run is done (vignette R2-matched-core).}
+  \item model: bulk \(i\) sums \(n\) cells, \(np^{\star}_{j}\) of type \(j\), each Gaussian with mean
+        \(\tilde{\boldsymbol{\mu}}_{\cdot j}+c\mathbf{1}\) and covariance \(\boldsymbol{\Sigma}_{W,j}\); the technical factors are
+        one, so \(c_{i}=\phi_{i}=n\); a common shift \(c\) (21.1 to 21.7) keeps every cell positive with probability above
+        \(1-10^{-6}\) over a 500-cell panel and changes neither the covariances nor the information
+  \item covariances: two fixed-point-free involutions \(\mathbf{H}_{1},\mathbf{H}_{2}\) of the genes give
+        \(\boldsymbol{\Sigma}_{W,1|2}=\kappa\boldsymbol{S}_{0}^{1/2}(\mathbf{I}\pm\delta\mathbf{H}_{1})\boldsymbol{S}_{0}^{1/2}\) and
+        \(\boldsymbol{\Sigma}_{W,3|4}=\kappa\boldsymbol{S}_{0}^{1/2}(\mathbf{I}\pm\delta\mathbf{H}_{2})\boldsymbol{S}_{0}^{1/2}\),
+        \(\delta=0.85\), \(\kappa=1\), with \(\boldsymbol{S}_{0}\) diagonal, log-spaced on \([1,10]\) and constant on the orbits of
+        the two involutions; the four matrices share one spectrum and the covariance information is \(G\delta^{2}\) on the
+        two within-pair balances and zero on the parent balance (\texttt{hierarchical\_eev\_design()})
+  \item means: calibrated at \(n_{0}=1000\) and \(\boldsymbol{p}_{0}=\mathbf{1}/4\) to covariance shares 0.65 and 0.15 on the
+        within-pair balances; the parent profiles set the Pearson correlation \(\varrho\) of the two children of a pair
+  \item factors: compositions \((0.25,0.25,0.25,0.25)\), \((0.35,0.15,0.30,0.20)\), \((0.45,0.10,0.35,0.10)\),
+        \((0.55,0.05,0.30,0.10)\); EEV or matched EEE; \(G\in\{40,80,160\}\); \(n\in\{250,1000,4000\}\);
+        \(\varrho\in\{0.99,0.90\}\); 1000 bulks per scenario on common random numbers, seed \texttt{20261208}
+  \item estimators on the bulk per cell with the true moments: barycentre, unconstrained least squares with
+        renormalisation, \texttt{lsei}, weighted and generalised least squares (frozen at the truth or at the
+        \texttt{lsei} estimate), the diagonal likelihood and DeCovarT (L-BFGS-B, known scales); competitors on the same
+        bulks, with a reference panel whose sample mean and covariance equal the truth
+  \item intervals of DeCovarT: Wald, likelihood-ratio inversion and oracle (Cram\'er--Rao half-width from the expected
+        information at the truth) on every bulk; percentile parametric bootstrap (\(B=999\)) on the first 200 bulks of
+        each scenario
+  \item pre-specified criteria (shares, condition numbers, positivity, closed forms of the information) passed on the
+        144 scenarios before any fit; closed forms checked in the verification ledger (V55)
 \end{itemize}
 
 \subsection{Gastruloid reference and feature selection}
@@ -2131,9 +2158,9 @@ that generate every figure.
         OpenBLAS for which both the Cholesky factor and the symmetric eigendecomposition were correct.
         That setting is permanent in the user environment. The test suite
         (\texttt{test-linear-algebra.R}) and each figure script stop when \texttt{chol()} or
-        \texttt{solve()} is wrong. Why \texttt{lsei} stays close to NNLS on the population model and is
-        far worse on the single-cell model is in Sections~\ref{sec:bivariate} and
-        \ref{sec:sc-hierarchical}
+        \texttt{solve()} is wrong. Why \texttt{lsei} stays close to NNLS on the population model, and why
+        it must be fitted to the bulk divided by the number of cells under the single-cell model, is in
+        Section~\ref{sec:bivariate}
 \end{itemize}
 
 \section{Author contributions}

@@ -341,6 +341,7 @@ reference:
       - standard_normal_nodes
       - mean_composition_logistic_normal
       - integration_nodes_single_cell
+      - log_marginal_single_cell
       - fit_composition_groups
       - test_composition_groups
       - contrast_composition_groups

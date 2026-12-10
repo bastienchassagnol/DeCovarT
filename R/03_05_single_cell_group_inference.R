@@ -664,6 +664,173 @@ integration_nodes_single_cell <- function(
   )
 }
 
+#' Integrated profile likelihood of one bulk by adaptive Gauss-Hermite
+#'
+#' @description
+#' The log marginal of one bulk in the group model of
+#' [fit_composition_groups()],
+#' \deqn{
+#'   \log\int e^{\ell^{\ast}(\boldsymbol{\rho})-\ell^{\ast}(\hat{\boldsymbol{\rho}})}
+#'   \varphi_d(\boldsymbol{\rho};\boldsymbol{m},\boldsymbol{\Xi})\,d\boldsymbol{\rho},
+#' }
+#' at one group mean \eqn{\boldsymbol{m}} and covariance
+#' \eqn{\boldsymbol{\Xi}}:
+#' - `"gaussian"`: closed form of the quadratic profile
+#'   \eqn{\ell^{\ast}(\boldsymbol{\rho})-\ell^{\ast}(\hat{\boldsymbol{\rho}})\approx
+#'   -\tfrac12(\boldsymbol{\rho}-\hat{\boldsymbol{\rho}})^{\top}\boldsymbol{U}^{-1}
+#'   (\boldsymbol{\rho}-\hat{\boldsymbol{\rho}})}, the marginal of
+#'   `marginal = "gaussian"` up to the constant
+#'   \eqn{\tfrac12\log\lvert2\pi\boldsymbol{U}\rvert}; exact only when the
+#'   integrand's mass sits where the quadratic holds, near
+#'   \eqn{\hat{\boldsymbol{\rho}}};
+#' - `"laplace"`: Laplace approximation at the mode
+#'   \eqn{\boldsymbol{\rho}^{\ast}} of the integrand, found by Newton steps
+#'   on the analytic score and Hessian of the profile;
+#' - `"adaptive"`: adaptive Gauss-Hermite rule of `order` points per
+#'   dimension, centred at \eqn{\boldsymbol{\rho}^{\ast}} and scaled by
+#'   \eqn{\mathbf{L}\mathbf{L}^{\top}=\boldsymbol{A}^{-1}},
+#'   \eqn{\boldsymbol{A}=-\nabla^2\ell^{\ast}(\boldsymbol{\rho}^{\ast})+\boldsymbol{\Xi}^{-1}}
+#'   (Liu and Pierce, 1994). Order 1 is the Laplace approximation.
+#'
+#' The fixed nodes of [integration_nodes_single_cell()] sit on
+#' \eqn{\mathcal{N}(\hat{\boldsymbol{\rho}},\boldsymbol{U})}; when
+#' \eqn{\boldsymbol{m}} is far from \eqn{\hat{\boldsymbol{\rho}}} in units of
+#' \eqn{\boldsymbol{U}} the integrand's mass leaves that cloud. The adaptive
+#' rule follows the mass.
+#'
+#' @inheritParams integration_nodes_single_cell
+#' @param location Group mean \eqn{\boldsymbol{m}} (ILR coordinates).
+#' @param covariance Group covariance \eqn{\boldsymbol{\Xi}}
+#'   (\eqn{(J-1)\times(J-1)}).
+#' @param method `"gaussian"`, `"laplace"` or `"adaptive"`.
+#' @param order Points per dimension of the adaptive rule.
+#' @param V ILR basis (default [helmert_basis()]).
+#' @param max_iter Newton steps for the mode.
+#'
+#' @return A list with `value` (the log marginal), `mode`
+#'   (\eqn{\boldsymbol{\rho}^{\ast}}, `NULL` for `"gaussian"`), `precision`
+#'   (\eqn{\boldsymbol{A}}), `loglik_hat`
+#'   (\eqn{\ell^{\ast}(\hat{\boldsymbol{\rho}})}), `n_eval` (profile
+#'   evaluations of the rule) and `converged`.
+#'
+#' @family decovart_group_inference
+#' @export
+#' @examples
+#' mu <- matrix(c(20, 40, 15, 2, 40, 20, 25, 5, 10, 30, 5, 30), nrow = 4)
+#' sigma <- array(rep(diag(0.5, 4), 3), c(4, 4, 3))
+#' y <- 10 * drop(mu %*% c(0.5, 0.3, 0.2)) + c(0.6, -0.4, 0.2, -0.3)
+#' fit <- deconvolute_single_cell(y, mu, sigma, optimiser = "newton")
+#' m <- fit$rho + 0.1
+#' log_marginal_single_cell(y, mu, sigma, fit$rho, fit$vcov_rho, m,
+#'   diag(0.04, 2), "adaptive", order = 3L)$value
+log_marginal_single_cell <- function(
+  y,
+  mean_signature_matrix,
+  Sigma,
+  rho,
+  vcov_rho = NULL,
+  location,
+  covariance,
+  method = c("adaptive", "laplace", "gaussian"),
+  order = 3L,
+  V = NULL,
+  max_iter = 50L
+) {
+  method <- match.arg(method)
+  rho <- as.numeric(rho)
+  location <- as.numeric(location)
+  d <- length(rho)
+  covariance <- as.matrix(covariance)
+  if (length(location) != d || any(dim(covariance) != d)) {
+    stop("`location` and `covariance` must match the dimension of `rho`.", call. = FALSE)
+  }
+  if (is.null(V)) {
+    V <- helmert_basis(d + 1L)
+  }
+  xi_inv <- solve(covariance)
+  if (!is.null(vcov_rho)) {
+    vcov_rho <- as.matrix(vcov_rho)
+  }
+  if (method == "gaussian") {
+    if (is.null(vcov_rho)) {
+      stop("`method = \"gaussian\"` needs `vcov_rho`.", call. = FALSE)
+    }
+    S <- covariance + vcov_rho
+    value <- 0.5 * determinant(vcov_rho)$modulus[[1L]] -
+      0.5 * determinant(S)$modulus[[1L]] -
+      0.5 * drop(crossprod(rho - location, solve(S, rho - location)))
+    return(list(value = value, mode = NULL, precision = NULL, loglik_hat = NA_real_,
+      n_eval = 0L, converged = TRUE))
+  }
+  prof <- function(r) profile_loglik_single_cell_ilr(r, y, mean_signature_matrix, Sigma, V)
+  ell_hat <- prof(rho)
+  log_target <- function(r) prof(r) + .ldmvnorm(r, location, covariance)
+  # Start from the mode of the Gaussian route when U is known.
+  r <- if (is.null(vcov_rho)) {
+    rho
+  } else {
+    rho + drop(vcov_rho %*% solve(vcov_rho + covariance, location - rho))
+  }
+  f_r <- log_target(r)
+  if (!is.finite(f_r)) {
+    r <- rho
+    f_r <- log_target(r)
+  }
+  converged <- FALSE
+  for (iter in seq_len(max_iter)) {
+    g <- gradient_profile_loglik_single_cell_ilr(r, y, mean_signature_matrix, Sigma, V) -
+      drop(xi_inv %*% (r - location))
+    A <- -hessian_profile_loglik_single_cell_ilr(r, y, mean_signature_matrix, Sigma, V) + xi_inv
+    ev <- eigen(.symmetrise(A), symmetric = TRUE)
+    # Far from rho_hat the profile need not be concave: floor the curvature.
+    lam <- pmax(ev$values, 1e-8 * max(abs(ev$values), 1))
+    step <- drop(ev$vectors %*% (crossprod(ev$vectors, g) / lam))
+    t <- 1
+    repeat {
+      r_new <- r + t * step
+      f_new <- log_target(r_new)
+      if (is.finite(f_new) && f_new >= f_r - 1e-10) break
+      t <- t / 2
+      if (t < 1e-8) break
+    }
+    if (t < 1e-8) break
+    done <- max(abs(t * step)) < 1e-8 || abs(f_new - f_r) < 1e-10
+    r <- r_new
+    f_r <- f_new
+    if (done) {
+      converged <- TRUE
+      break
+    }
+  }
+  A <- .symmetrise(-hessian_profile_loglik_single_cell_ilr(r, y, mean_signature_matrix, Sigma, V) + xi_inv)
+  ch <- tryCatch(base::chol(A), error = function(e) NULL)
+  if (is.null(ch)) {
+    return(list(value = NA_real_, mode = r, precision = A, loglik_hat = ell_hat,
+      n_eval = 0L, converged = FALSE))
+  }
+  log_det_l <- -sum(log(diag(ch)))
+  if (method == "laplace" || order == 1L) {
+    value <- f_r - ell_hat + 0.5 * d * log(2 * pi) + log_det_l
+    return(list(value = value, mode = r, precision = A, loglik_hat = ell_hat,
+      n_eval = 1L, converged = converged))
+  }
+  std <- standard_normal_nodes(d, "gauss_hermite", order = as.integer(order))
+  lower <- t(base::chol(chol2inv(ch)))
+  pts <- tcrossprod(std$nodes, lower) + rep(r, each = nrow(std$nodes))
+  f_k <- apply(pts, 1L, log_target)
+  log_phi <- -0.5 * d * log(2 * pi) - 0.5 * rowSums(std$nodes^2)
+  a <- log(std$weights) + f_k - ell_hat - log_phi
+  mx <- max(a)
+  list(
+    value = mx + log(sum(exp(a - mx))) + log_det_l,
+    mode = r,
+    precision = A,
+    loglik_hat = ell_hat,
+    n_eval = nrow(pts),
+    converged = converged
+  )
+}
+
 # Omnibus test -------------------------------------------------------------
 
 #' @noRd
@@ -827,11 +994,12 @@ test_composition_groups <- function(
 }
 
 #' @noRd
-.profile_contrast <- function(fit, j, value, start = NULL) {
+.profile_contrast <- function(fit, j, value, start = NULL, estimand = "proportion") {
   # Constrained fit with pi_{1j} - pi_{0j} = value. The group-1 location
   # b1 = Q a + t u, with u the pivot direction of type j (p_j strictly
   # increasing in t) and Q an orthonormal basis of its complement; t is
-  # solved by uniroot for each value of the free parameters.
+  # solved by uniroot for each value of the free parameters. For the ILR
+  # pivot u' beta1 = value the constraint is linear: beta1 = Q a + value u.
   s <- fit$setup
   d <- s$d
   u <- .pivot_direction(j, s$V)
@@ -855,6 +1023,9 @@ test_composition_groups <- function(
     beta0 <- eta[seq_len(d)]
     sd <- .cov_sd(eta[d + seq_len(ncov)], s$covariance, d)
     a <- eta[d + ncov + seq_len(d - 1L)]
+    if (estimand == "ilr_pivot") {
+      return(list(beta0 = beta0, beta1 = drop(Q %*% a) + value * u, sd0 = sd[[1L]], sd1 = sd[[2L]]))
+    }
     pi0 <- .mean_comp_diag(beta0, sd[[1L]], s$nodes, s$V)
     t <- solve_t(a, sd[[2L]], pi0[[j]] + value)
     if (is.null(t)) {
@@ -874,7 +1045,8 @@ test_composition_groups <- function(
   if (is.null(start)) {
     full <- .unpack_groups(fit$par, s)
     cov_par <- fit$par[2L * d + seq_len(ncov)]
-    start <- c(full$beta0, cov_par, drop(crossprod(Q, full$beta0 + full$beta1)))
+    shift <- if (estimand == "ilr_pivot") 0 else full$beta0
+    start <- c(full$beta0, cov_par, drop(crossprod(Q, shift + full$beta1)))
   }
   n_beta <- d
   lower <- c(rep(-Inf, n_beta), rep(-12, ncov), rep(-Inf, d - 1L))
@@ -903,7 +1075,10 @@ test_composition_groups <- function(
 #'   \mathbf{1}/J)}), which equals a scaled centred log-ratio contrast.
 #' - `"profile"`: constrained refits along \eqn{\vartheta_j}, inverted at the
 #'   \eqn{\chi^2_1} quantile; the p-value is the \eqn{\chi^2_1} tail of the
-#'   profile statistic at zero.
+#'   profile statistic at zero. With `estimand = "ilr_pivot"` the profiled
+#'   quantity is the ILR pivot \eqn{\boldsymbol{u}_j^{\top}\boldsymbol{\beta}_1},
+#'   a linear constraint \eqn{\boldsymbol{\beta}_1=\mathbf{Q}\boldsymbol{a}+
+#'   v\boldsymbol{u}_j} with no feasible limit.
 #' - `"bootstrap"`: parametric bootstrap from the full fit (summary level,
 #'   Gaussian marginal), percentile interval, and the p-value obtained by
 #'   inverting that interval, \eqn{\min\{1,2\min(\#\{\vartheta^\ast_b\le0\}+1,
@@ -913,6 +1088,9 @@ test_composition_groups <- function(
 #' @param method `"wald"`, `"profile"` or `"bootstrap"`.
 #' @param level Confidence level.
 #' @param n_boot,cores,seed Bootstrap settings.
+#' @param estimand Profiled quantity of `method = "profile"`: the
+#'   difference of mean proportions (`"proportion"`) or the ILR pivot
+#'   (`"ilr_pivot"`). Ignored by the other methods.
 #'
 #' @return A data frame with `cell_type`, `estimand`, `estimate`, `lower`,
 #'   `upper`, `p_value`, `method`, and `lower_type`, `upper_type`. For the
@@ -935,9 +1113,11 @@ contrast_composition_groups <- function(
   level = 0.95,
   n_boot = 1000L,
   cores = 1L,
-  seed = 1L
+  seed = 1L,
+  estimand = c("proportion", "ilr_pivot")
 ) {
   method <- match.arg(method)
+  estimand <- match.arg(estimand)
   if (!inherits(fit, "decovart_groups") || fit$null != "none") {
     stop("`fit` must be a full `fit_composition_groups()` model.", call. = FALSE)
   }
@@ -1005,20 +1185,25 @@ contrast_composition_groups <- function(
   }
   cut <- stats::qchisq(level, 1)
   # Delta-method standard errors set the first step of each search.
-  se_delta <- if (!is.null(fit$vcov)) {
+  if (estimand == "ilr_pivot") {
+    wald <- contrast_composition_groups(fit, "wald", level = level)
+    wald <- wald[wald$estimand == "ilr_pivot", ]
+    est <- stats::setNames(wald$estimate, types)
+    se_delta <- (wald$upper - wald$lower) / (2 * z)
+  } else if (!is.null(fit$vcov)) {
     g <- .num_jacobian(function(th) .contrast_of_theta(th, s), fit$par)
-    sqrt(pmax(diag(g %*% fit$vcov %*% t(g)), 0))
+    se_delta <- sqrt(pmax(diag(g %*% fit$vcov %*% t(g)), 0))
   } else {
-    rep(NA_real_, length(est))
+    se_delta <- rep(NA_real_, length(est))
   }
   pi0 <- fit$mean_composition["reference", ]
   rows <- lapply(seq_along(types), function(j) {
     s0 <- if (is.finite(se_delta[[j]]) && se_delta[[j]] > 0) se_delta[[j]] else abs(est[[j]]) / 4
     s0 <- max(s0, 1e-6)
     dev <- function(v, start = NULL) {
-      pr <- .profile_contrast(fit, j, v, start)
+      pr <- .profile_contrast(fit, j, v, start, estimand)
       if (!is.finite(pr$loglik) && !is.null(start)) {
-        pr <- .profile_contrast(fit, j, v, NULL)
+        pr <- .profile_contrast(fit, j, v, NULL, estimand)
       }
       list(dev = 2 * (fit$loglik - pr$loglik), par = pr$par)
     }
@@ -1027,7 +1212,8 @@ contrast_composition_groups <- function(
     # without crossing the cut-off is a boundary end: the profile is flat
     # towards a face of the simplex.
     find_end <- function(direction) {
-      limit <- if (direction < 0) -pi0[[j]] else 1 - pi0[[j]]
+      # The ILR pivot is unbounded.
+      limit <- if (estimand == "ilr_pivot") direction * Inf else if (direction < 0) -pi0[[j]] else 1 - pi0[[j]]
       v_in <- est[[j]]
       step <- s0
       start <- NULL
@@ -1068,7 +1254,7 @@ contrast_composition_groups <- function(
     lo <- find_end(-1)
     hi <- find_end(1)
     data.frame(
-      cell_type = types[[j]], estimand = "proportion", estimate = unname(est[[j]]),
+      cell_type = types[[j]], estimand = estimand, estimate = unname(est[[j]]),
       lower = lo$value, upper = hi$value,
       p_value = if (is.finite(at0$dev)) stats::pchisq(max(at0$dev, 0), 1, lower.tail = FALSE) else NA_real_,
       method = "profile", lower_type = lo$type, upper_type = hi$type,

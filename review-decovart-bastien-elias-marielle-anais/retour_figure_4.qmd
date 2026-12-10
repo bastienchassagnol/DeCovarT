@@ -270,7 +270,8 @@ html`<div style="display:flex;flex-wrap:wrap;gap:1em;align-items:flex-start">${P
 #| fig-height: 3.2
 R0 <- matrix(c(1, .8, .6, .1, 0, .8, 1, .7, .2, .1, .6, .7, 1, .1, 0, .1, .2, .1, 1, -.5, 0, .1, 0, -.5, 1), 5)
 heat <- do.call(rbind, lapply(c(0, 0.25, 0.75), function(l) {
-  R <- (1 - l) * R0; diag(R) <- 1
+  R <- (1 - l) * R0
+  diag(R) <- 1
   data.frame(a = rep(paste0("g", 1:5), 5), b = rep(paste0("g", 1:5), each = 5), v = as.vector(R), lambda = paste("λ =", fr(l)))
 }))
 ggplot(heat, aes(b, a, fill = v)) +
@@ -278,7 +279,8 @@ ggplot(heat, aes(b, a, fill = v)) +
   geom_text(aes(label = fr(v)), size = 2.6, family = family, colour = ifelse(abs(heat$v) > 0.6, "white", "black")) +
   facet_wrap(~lambda) +
   scale_fill_distiller(palette = "RdBu", limits = c(-1, 1), direction = 1, name = "corrélation") +
-  coord_equal() + labs(x = NULL, y = NULL) +
+  coord_equal() +
+  labs(x = NULL, y = NULL) +
   theme_slide(10)
 ```
 :::

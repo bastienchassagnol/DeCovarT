@@ -172,5 +172,7 @@ clustering, missing data, influence, multiplicity, calibration, uncertainty,
 sensitivity, leakage from tuning/selection.
 
 No normality test as automatic gatekeeper. Prefer estimates and intervals over
-significance-only reporting. Predefine simulation DGP, metrics, RNG, and
-replications before interpreting benchmarks.
+significance-only reporting. Draw those intervals with
+`ggdist::geom_pointinterval()` at 50%, 90% and 95% (`data-visualisation`).
+Predefine simulation DGP, metrics, RNG, and replications before interpreting
+benchmarks.

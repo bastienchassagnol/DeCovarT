@@ -62,9 +62,14 @@ it; `targets` for heavy pipelines when justified.
 
 ## Parallelism and Shiny
 
-`furrr` for reproducible map-style parallel work (independent RNG streams);
-`mirai` for low-latency async when appropriate; no nested parallelism; configurable
-workers.
+`furrr` for reproducible map-style parallel work (independent RNG streams).
+Pass `furrr_options(scheduling = Inf)` on `future_map()` and the other
+`future_*()` mappers so chunking is dynamic: a worker that finishes early
+takes the next remaining task. The default (`scheduling = 1`) splits the
+plan into one fixed block per worker; when cost varies by task (for example
+gene count), the last blocks run alone while the other workers sit idle.
+`mirai` for low-latency async when appropriate; no nested parallelism;
+configurable workers.
 
 Shiny: modules; no globals; testable domain logic.
 

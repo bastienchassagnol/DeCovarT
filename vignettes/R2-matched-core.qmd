@@ -74,8 +74,10 @@ Version 4 of the design, which replaces the $G=20$, $J=3$ core with two
 laws, flat modes and random orientations (version 3, run on 1 December
 2026; its benchmark is kept as `output/old_fig07_benchmark.rds`, tracked
 with DVC). The population law is no longer fitted here; it stays in the
-bivariate figures. [TODO: run date, duration and workers of the full run;
-summary log name.]{.highlight}
+bivariate figures. Full run: 8 to 10 December 2026, commit `f500920`,
+38 workers; 10.4 h for the 144 × 1000 fits, 20.1 h for the contrast
+intervals and the bootstrap, 1.7 h for the competitors. Every number below
+comes from `logs/fig07_summary_numbers_2026-12-08.log`.
 :::
 
 # Generative model {#sec-mc-generative}
@@ -279,27 +281,141 @@ Ten bulks per scenario, bootstrap $B=19$ on two bulks:
 
 # Results {#sec-mc-results}
 
-[TODO: fill from `logs/fig07_summary_numbers_<date>.log` after the full run.]{.highlight}
+Every method returned an estimate on all 1000 bulks of all 144 scenarios.
+No bulk and no reference panel held a negative value. Medians below are
+taken over the scenarios of a family and an $n$ (24 scenarios each).
 
 ## The ladder, per contrast {#sec-mc-ladder}
 
-[TODO]{.highlight}
+| $n$ | Method | $p_1-p_2$ | $p_3-p_4$ | parents | global |
+|---|---|---|---|---|---|
+| 250 | Barycentre | 0.275 | 0.150 | 0.050 | 0.117 |
+| | OLS + renormalisation | 0.410 | 0.165 | 0.102 | 0.158 |
+| | `lsei` | 0.386 | 0.174 | 0.027 | 0.149 |
+| | WLS (oracle) | 0.344 | 0.146 | 0.021 | 0.132 |
+| | GLS (oracle) | 0.344 | 0.143 | 0.020 | 0.132 |
+| | DeCovarT, EEV | 0.148 | 0.110 | 0.021 | 0.067 |
+| 1000 | WLS (oracle) | 0.209 | 0.075 | 0.011 | 0.078 |
+| | GLS (oracle) | 0.209 | 0.073 | 0.010 | 0.078 |
+| | DeCovarT, EEV | 0.126 | 0.066 | 0.010 | 0.051 |
+| 4000 | GLS (oracle) | 0.116 | 0.037 | 0.005 | 0.043 |
+| | DeCovarT, EEV | 0.095 | 0.035 | 0.005 | 0.036 |
+
+: Median RMSE over the 24 scenarios of each $n$. The ladder methods give the same values under EEV and matched EEE to the third decimal; DeCovarT under EEE equals GLS (oracle). {#tbl-mc-ladder}
+
+Three findings stand out (@fig-mc-ladder, @tbl-mc-ladder):
+
+- Clipping costs most on the parent contrast. OLS + renormalisation
+  has five times the parent RMSE of WLS at $n=250$ (0.102 against 0.021)
+  and still 2.5 times at $n=4000$ (0.0133 against 0.0053). `lsei`, which
+  fits on the simplex, loses less: 0.027 at $n=250$.
+- Weights add little beyond the variances. WLS, the diagonal
+  likelihood and GLS agree to three decimals along $p_1-p_2$; GLS gains 2%
+  over WLS along $p_3-p_4$ and 4% along the parents. Feasible and oracle
+  weights give nearly the same medians. As designed, the diagonal of
+  $\boldsymbol S_W(\boldsymbol p)$ carries no composition information, so
+  the diagonal likelihood equals WLS.
+- The covariance derivative carries $p_1-p_2$. Under EEV, DeCovarT
+  divides the RMSE of $p_1-p_2$ by 2.3 at $n=250$, 1.7 at $n=1000$ and
+  1.2 at $n=4000$. Under matched EEE it returns the oracle GLS estimate
+  (@sec-mc-gain).
+
+At $n=250$, the constant $\mathbf 1/4$ has a smaller RMSE on $p_1-p_2$
+(0.275) than every estimator that reads only the means (0.344 and above):
+the mean information along $\boldsymbol b_1$ is too small for any of them
+to beat the centre of the simplex. Only DeCovarT under EEV (0.148) does.
+
+![RMSE of each ladder method relative to oracle GLS, per contrast (columns) and per family and composition (rows), $G=80$, $\varrho=0.99$; colour: $n$. Log scale; 1000 bulks per point.](figures/fig07/fig07f_ladder.svg){#fig-mc-ladder fig-alt="Dot plot with eight rows of panels and four columns. In every panel WLS, GLS and the diagonal likelihood sit on the line at one. OLS with renormalisation and lsei sit slightly to the right, and far to the right in the parents column. DeCovarT sits on the line under EEE and to the left, down to about 0.3, on CT1 minus CT2 under EEV, closer to one as n grows."}
 
 ## What the covariance derivative adds {#sec-mc-gain}
 
-[TODO: paired RMSE of DeCovarT minus oracle GLS; observed against predicted gain; matched EEE.]{.highlight}
+The paired difference RMSE(DeCovarT) − RMSE(GLS, oracle) over the same 1000
+bulks is negative in all 36 EEV cells at $\varrho=0.99$ along $p_1-p_2$,
+from −0.011 to −0.271 (Monte Carlo standard error at most 0.013). It is
+largest at $n=250$ and at the most unbalanced composition, and it shrinks
+with $n$ as the covariance share falls (@fig-mc-share). Along $p_3-p_4$
+the difference runs from −0.040 to +0.0001; along the parents it stays
+between 0 and +0.0002 (@fig-mc-paired). Under matched EEE the largest
+absolute difference over all scenarios is $3.5\times10^{-8}$ on
+$p_1-p_2$, of the order of its Monte Carlo standard error
+($2.7\times10^{-8}$), well inside the tolerance of $10^{-4}$.
+
+The ratio of the GLS RMSE to the DeCovarT RMSE follows the Cramér–Rao gain
+in rank (Spearman correlation 0.979 over the two child contrasts of the 72 EEV
+scenarios) but stays below it at small $n$: at $G=40$, $\boldsymbol p_0$ and
+$n=250$ the observed ratio on $p_1-p_2$ is 1.44 against a predicted 2.90.
+The gap closes with $n$ (1.12 against 1.21 at $n=4000$) and with $G$ at
+fixed $n$ (1.86 at $G=80$, 2.40 at $G=160$). The prediction is asymptotic.
+At $n=250$ the Cramér–Rao width of $p_1$ under GLS is 0.97, wider than the
+simplex, so the GLS error is bounded by the faces and the ratio is
+compressed.
+
+![Paired RMSE difference, DeCovarT minus oracle GLS, per contrast (rows within each family) and composition (columns), against $n$; colour: $G$. Point: difference over the same 1000 bulks; thick and thin bars: 50% and 95% Monte Carlo intervals (delta method). $\varrho=0.99$; free vertical scales.](figures/fig07/fig07e_paired_rmse.svg){#fig-mc-paired fig-alt="Grid of six rows and four columns. The three EEE rows scatter around zero on scales of 1e-8 to 1e-10. Under EEV, the CT1 minus CT2 row is negative everywhere, from about minus 0.27 at n equal 250 to about minus 0.02 at n equal 4000; the CT3 minus CT4 row is negative and smaller, down to minus 0.04; the parents row is slightly positive, at most 2e-4."}
 
 ## Child correlation {#sec-mc-rho}
 
-[TODO]{.highlight}
+Between $\varrho=0.99$ and $0.90$, on bulks where both fits are interior,
+the estimates of $p_1-p_2$ and $p_3-p_4$ change by at most
+$2.5\times10^{-12}$ for `lsei`, WLS and GLS and by at most
+$2.5\times10^{-5}$ for DeCovarT and the diagonal likelihood, the optimiser
+tolerance. The largest change of the parent contrast is 0.068 to 0.094,
+depending on the method: the parent spread is the factor. On all bulks, faces included, the child
+contrasts move by up to 0.05 to 0.11: a fit on a face couples the
+contrasts. The child correlation therefore changes the estimators only
+through the constraint, as predicted (<!-- chk: V55e -->ledger V55e).
 
 ## Intervals {#sec-mc-intervals}
 
-[TODO]{.highlight}
+Marginal intervals of the four proportions from the DeCovarT fit:
+
+| Family | $n$ | Likelihood ratio: coverage, width | Wald: coverage, width | Bulks with a Wald interval |
+|---|---|---|---|---|
+| EEE | 250 | 0.964, 0.368 | 0.975, 0.636 | 619 |
+| EEE | 1000 | 0.956, 0.244 | 0.962, 0.318 | 823 |
+| EEE | 4000 | 0.952, 0.143 | 0.956, 0.159 | 938 |
+| EEV | 250 | 0.944, 0.237 | 0.951, 0.272 | 867 |
+| EEV | 1000 | 0.947, 0.182 | 0.952, 0.204 | 906 |
+| EEV | 4000 | 0.947, 0.124 | 0.951, 0.133 | 952 |
+
+: Coverage and mean width of the nominal 95% intervals of the proportions, averaged over the 24 scenarios of each row; Wald intervals exist only on bulks whose estimate is off the faces (count per 1000). {#tbl-mc-intervals}
+
+The likelihood-ratio interval exists on every bulk, covers at 0.944 to
+0.964 and is the narrower of the two. The Wald interval is missing on up
+to 381 bulks in 1000 (EEE, $n=250$), where the estimate sits on a face.
+
+For the contrasts, the oracle interval has the Cramér–Rao width by
+construction. Under EEV it covers at 0.936 to 0.951; the Wald interval is
+up to 5% wider and covers at 0.942 to 0.958; the percentile bootstrap
+($B=999$, 200 bulks per scenario) is up to 12% narrower and covers at 0.935
+to 0.948. Under EEE at $n=250$ and 1000 the Cramér–Rao width of $p_1$
+(0.97 and 0.49) approaches the width of the simplex. The oracle and Wald
+intervals of $p_1$ and $p_1-p_2$ then over-cover (0.97 to 0.99). The bootstrap
+interval, which cannot leave the simplex, is about half as wide at
+$n=250$ (0.50 against 0.97 for $p_1$) at a coverage of 0.985. Along the
+parents every method covers at 0.935 to 0.950 with the Cramér–Rao width.
 
 ## Competitors {#sec-mc-competitors}
 
-[TODO]{.highlight}
+RMSE relative to oracle GLS, median over scenarios, all proportions
+together: ReDeconv 1.02 to 1.04, RNA-Sieve 1.06 to 1.10, MuSiC 1.11 to
+1.15, NNLS, DECALS, DWLS and DeMixSC (wNNLS) 1.12 to 1.19, RLM 1.17 to
+1.18, MEAD 1.21 to 3.09, SCDC 1.81 to 3.33 and CIBERSORT 2.14 to 5.74.
+The ratios of MEAD, SCDC and CIBERSORT grow with $n$: their error does not
+shrink as fast as the GLS error. The ratios are nearly the same under EEV
+and matched EEE, because no competitor uses the covariance as a function of
+the composition. Under EEV, DeCovarT reaches 0.50, 0.65 and 0.84 times the
+global GLS RMSE at the three values of $n$ (@tbl-mc-ladder), so every
+competitor trails it. NNLS, DECALS, DWLS and DeMixSC (wNNLS) have the same
+ratios in every row: the common shift makes the mean-based gene weights
+uniform (@sec-mc-caveats). CIBERSORT is worst on the parent contrast (42 to
+189 times the GLS RMSE), consistent with its answer $(0,0,0.5,0.5)$ on the
+noise-free bulk of the smoke run. MEAD returned estimates on every bulk with the note
+`get_R01(alpha = 0.1)` on every scenario.
+
+Per bulk, DeCovarT takes 0.009, 0.028 and 0.090 s at $G=40$, 80 and 160,
+the diagonal likelihood slightly less, RNA-Sieve 0.38 to 0.52 s, DWLS
+0.05 s and MEAD 0.02 s; the other methods take under 0.01 s. The bootstrap costs 12.7,
+29.3 and 88.2 s per bulk for $B=999$.
 
 ![Profile log-likelihood along each balance (columns), the two other balances profiled out, $G=80$, $n=1000$, EEV, $\varrho=0.99$, $\boldsymbol p^\star=\mathbf 1/4$. Rows: full single-cell likelihood, its log-determinant term and its quadratic term along the full profile path, GLS with the covariance frozen at $\boldsymbol p^\star$, and the diagonal likelihood. Solid: first bulk; dashed: expected log-likelihood under $\boldsymbol p^\star$. Red: true value. Each curve is shifted to a maximum of zero.](figures/fig07/fig07d_contrast_profiles.svg){#fig-mc-profiles fig-alt="Grid of five rows by three columns of profile curves. Along CT1 minus CT2 the full likelihood drops about seven nats over the range, the log-determinant term is U-shaped with its minimum at the truth, and the GLS and diagonal curves drop about two nats. Along the parent balance all rows except the log-determinant one are the same narrow parabola."}
 

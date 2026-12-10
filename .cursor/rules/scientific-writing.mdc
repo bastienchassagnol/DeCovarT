@@ -8,22 +8,47 @@ Write as a careful methods reviewer would expect.
 
 ## Structure (adapt to venue)
 
-- Abstract: problem → approach → principal result → interpretation.
-- Introduction: context → aim → gap → contribution.
-- Related work: cite → connect → compare → gap → motivate.
-- Methods: population/data → design → procedure → tools → estimand/evaluation.
-- Results: findings with uncertainty and display items.
-- Discussion: interpret → prior work → limitations → implications.
-- Conclusion: restate contribution; no new results.
+- Abstract: problem → approach → principal result → interpretation; one
+  paragraph unless the venue sets headings.
+- Introduction: context → gap → aim → approach. Related work lives here: cite
+  and connect studies, compare their limits, end on the gap. No separate
+  related-work section unless the venue has one.
+- Methods: population/data → design → procedure → tools → estimand/evaluation;
+  detailed enough to repeat.
+- Results: findings with uncertainty and display items; each analysis points
+  to its Methods subsection.
+- Discussion: interpret → prior work → limitations → implications and next
+  tests.
+- Conclusion: only where the venue has one; restate contribution; no new
+  results.
 
-Check **current** author instructions for limits; do not copy limits from another
-project.
+| Venue | Abstract | Section order |
+| --- | --- | --- |
+| Nature Methods (Article, Brief Communication) | One paragraph, no references | Unheaded introduction, Results (subheadings), Discussion, Methods last; Data and Code availability; Reporting Summary; no Conclusion |
+| Bioinformatics (Original Paper, Application Note) | Headed: Motivation, Results, Availability and implementation, Contact, Supplementary information | 1 Introduction, 2 Methods (or System and methods), 3 Results, 4 Discussion, optional Conclusion; Data availability; Application Notes state software availability |
+
+Check **current** author instructions for word, display-item and reference
+limits; do not copy limits from another project. Bioinformatics
+([author guidelines](https://academic.oup.com/bioinformatics/pages/author-guidelines),
+checked 2026-12): Original Paper up to 7 pages (about 5,000 words), Application
+Note up to 4 pages (about 2,600 words); disclose AI use in Methods or
+Acknowledgements. The Nature Methods row is unchecked (guidelines need a
+sign-in); verify it at submission. Further reading: Whitesides,
+[Writing a Paper](https://gmwgroup.harvard.edu/files/gmwgroup/files/895.pdf),
+*Adv. Mater.* 2004. Map: `Config/.cursor/article-structure.svg`.
 
 ## Voice
 
-Concrete nouns and verbs; numbers over vague quantifiers; one idea per sentence;
-active voice where clear; name objects instead of bare *this/it*; one term per
-concept; minimise acronyms.
+- Concrete nouns and verbs; numbers, not *some, few, many, often, a lot*.
+- One idea per sentence; most sentences under 30 words, length varied below.
+- Active voice where clear.
+- *this/these* takes a noun; no bare *it, this, they, their* pointing to an
+  earlier sentence.
+- One term per concept, identical in main text and supplement; agree spelling
+  variants with co-authors (*dataset*/*data set*, hyphenated modifiers) and
+  keep them.
+- Cut adjectives that carry no measurable property; minimise acronyms.
+- One English variant: the venue's, else British; never mixed.
 
 Avoid AI filler: `delve`, `leverage`, `robust framework`, `comprehensive suite`,
 `seamless`, `cutting-edge`, empty `novel`. No stacked hedges. Define notation once.

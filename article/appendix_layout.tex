@@ -1633,8 +1633,9 @@ Derivations in the \vignette{02-1-single-cell-generative-optimisation.html}{sing
         \texttt{confint\_single\_cell()} returns the Schur-complement Wald, ILR, profile and REML intervals, with intervals
         for the two scales; their coverage is checked on the calibration design of Section~\ref{sec:sc-synthetic} and
         benchmarked in Section~\ref{sec:sc-hierarchical}
-  \item[] \todo[inline]{Report the production run of the single-cell benchmark (Section~\ref{sec:sc-hierarchical})
-        before any claim rests on it \cite{morrisUsingSimulationStudies2019}.}
+  \item coverage on the matched core (Section~\ref{sec:sc-hierarchical}): likelihood-ratio intervals 0.944 to 0.964,
+        Wald intervals 0.951 to 0.975 where they exist, parametric bootstrap of the contrasts 0.935 to 0.948 under EEV
+        \cite{morrisUsingSimulationStudies2019}
 \end{itemize}
 
 \subsection{Derivation of the constrained likelihood on log-ratio charts}
@@ -2713,11 +2714,11 @@ recomputed Fisher and Godambe intervals.
 \subsection{Matched core plot books}
 \label{app:fig07}
 
-Plot books of the matched core experiment (Section~\ref{sec:sc-hierarchical-design}) will be in the
-\repo{tree/main/output/fig07}{fig07 output directory}.
-\todo[inline]{Describe the books once the stage-2 run is done: the mean and covariance parts of the information
-(stacked bars), the paired gain of the dense likelihood over the frozen GLS against \(f_{\mathrm{cov}}\), and the
-error against the overlap coloured by \(f_{\mathrm{cov}}\).}
+Plot books of the matched core experiment (Section~\ref{sec:sc-hierarchical-design}) are in the
+\repo{tree/main/output/fig07}{fig07 output directory}: one page per covariance family, child correlation and
+composition, with panels for the number of cells and of genes. The density books hold the mean signatures, the
+latent projections, the two-dimensional log-likelihood surfaces and the scenario descriptors; the performance books
+hold the RMSE heatmaps, the interval forests, the Wald calibration plots and the run times.
 The former single-cell scenario with two lineages, its design and the numbers of its last run are archived in
 appendix S7 of the package site (\vignette{S7-single-cell-network-driven.html}{S7}).
 

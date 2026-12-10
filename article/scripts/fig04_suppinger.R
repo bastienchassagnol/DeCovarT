@@ -12,8 +12,8 @@
 #   e  correlation of NB Pearson residuals        scored_slots.rds, selected_<time>.csv
 #   f  early against standard Wnt, three tests    output/early_wnt_inference/*.csv
 #   h  ps2024 atlas, every stage (alluvial)       compositions_all_times.csv
-#   j  avoidable RMSE, time x reference           (placeholder until the atlas runs)
-#   k  ILR effect, early - standard, 3 references (placeholder until the atlas runs)
+#   j  avoidable RMSE, time x reference           output/references/pijuan_sala/misspecification_summary.csv
+#   k  ILR effect, early - standard, 3 references output/early_wnt_inference/references/<ref>/contrasts_ilr.csv
 #
 # Supplementary figure (same folder): profile_correlation_three_ways.{svg,pdf},
 # the correlation between cell-type profiles on mean raw counts (Pearson,
@@ -145,11 +145,15 @@ save_panel <- function(plot, name, width_mm, height_mm, dir = out_dir) {
   )
   inkscape <- Sys.which("inkscape")
   if (!nzchar(inkscape)) stop("Inkscape is needed to turn ", svg, " into PDF.")
-  status <- system2(
-    inkscape,
-    c(shQuote(svg), "--export-type=pdf", paste0("--export-filename=", shQuote(pdf))),
-    stdout = FALSE, stderr = FALSE
-  )
+  # One retry: a detached Inkscape occasionally exits early on a busy host.
+  for (attempt in 1:2) {
+    status <- system2(
+      inkscape,
+      c(shQuote(svg), "--export-type=pdf", paste0("--export-filename=", shQuote(pdf))),
+      stdout = FALSE, stderr = FALSE
+    )
+    if (status == 0L && file.exists(pdf)) break
+  }
   if (status != 0L || !file.exists(pdf)) stop("Inkscape failed on ", svg)
   invisible(pdf)
 }
@@ -828,7 +832,10 @@ decovart_rows <- c(
 )
 comp <- bench[bench$family == "comparator", , drop = FALSE]
 comp$base <- sub(" .*$", "", comp$algorithm)
-stopifnot(setequal(unique(comp$base), names(comparator_model)))
+# The archive panel keeps the ten comparators of 1 Dec 2026; CIBERSORT and
+# DICEPro (added 9 Dec 2026) are drawn in panel j only.
+stopifnot(all(names(comparator_model) %in% comp$base))
+comp <- comp[comp$base %in% names(comparator_model), , drop = FALSE]
 # Several versions of one method (DeMixSC): keep the one with the lowest
 # mean RMSE over the nine standard-Wnt replicates.
 pooled <- tapply(comp$rmse, comp$method, mean)
@@ -1185,8 +1192,154 @@ pending_panel <- function(what) {
     theme_void() +
     theme(panel.border = element_rect(colour = colour_grid, fill = NA, linewidth = 0.4))
 }
-panel_j <- pending_panel("j: avoidable RMSE, 3 times x 3 references\n(pending: atlas reruns)")
-panel_k <- pending_panel("k: ILR effect, early \u2212 standard, 3 references\n(pending: group model per reference)")
+
+# --- j, k: the three references ------------------------------------------------
+# Suppinger reference (matched), and the ps2024 atlas drawn to the Suppinger
+# cell numbers, with the Suppinger gene gate re-run on it (wg): knowledge
+# classes only, and every atlas class (spill-over).
+ref_labels <- c(
+  suppinger = "Suppinger (matched)",
+  ps2024_knowledge_wg = "ps2024, knowledge classes",
+  ps2024_spillover_wg = "ps2024, all classes"
+)
+ref_colours <- stats::setNames(c(colour_series, "#E69F00", "#CC79A7"), ref_labels)
+ref_shapes <- stats::setNames(c(16, 17, 15), ref_labels)
+
+# j: avoidable RMSE sqrt(RMSE^2 - LB^2) of the standard-Wnt replicates
+# (scripts/04_07_stats_reference_misspecification.R). Classes: scored
+# Suppinger types, the pluripotency states merged (no atlas class carries
+# them), and every other class at truth 0.
+mis_file <- file.path(repro, "output", "references", "pijuan_sala", "misspecification_summary.csv")
+mis <- if (file.exists(mis_file)) read_pijuan("misspecification_summary.csv")
+j_ready <- !is.null(mis) && all(names(ref_labels) %in% mis$reference)
+if (j_ready) {
+  mis <- mis[mis$reference %in% names(ref_labels), , drop = FALSE]
+  # Only methods run on all three references (no DeCovarT factor sweep on the atlas draws).
+  n_ref <- tapply(mis$reference, mis$method, function(r) length(unique(r)))
+  mis <- mis[mis$method %in% names(n_ref)[n_ref == length(ref_labels)], , drop = FALSE]
+  method_model <- c(
+    NNLS = "ls", CIBERSORT = "svr", RLM = "wls", DWLS = "wls", SCDC = "wls",
+    `DeMixSC wNNLS` = "wls", `RNA-Sieve` = "ul", ReDeconv = "ul",
+    `MEAD (pseudo-individuals)` = "gee", DECALS = "gee", BayesPrism = "bayes",
+    `DICEPro (K + 1)` = "kp1", `DeCovarT shrinkage` = "hvr", `DeCovarT factor (rank 12)` = "hvr"
+  )
+  stopifnot(all(mis$method %in% names(method_model)))
+  method_short <- c(`DeMixSC wNNLS` = "DeMixSC", `MEAD (pseudo-individuals)` = "MEAD",
+                    `DICEPro (K + 1)` = "DICEPro", `DeCovarT factor (rank 12)` = "DeCovarT factor")
+  j_model_short <- c(
+    ls = "LS", svr = "SVR", wls = "WLS", ul = "univariate\nlikelihood", gee = "sandwich\n/ GEE",
+    bayes = "Bayesian", kp1 = "K + 1", hvr = "DeCovarT"
+  )
+  mis$model <- factor(method_model[mis$method], levels = names(j_model_short))
+  mis$label <- ifelse(mis$method %in% names(method_short), method_short[mis$method], mis$method)
+  j_order <- names(sort(tapply(mis$avoidable, mis$label, mean), decreasing = TRUE))
+  mis$label <- factor(mis$label, levels = j_order)
+  mis$ref <- factor(ref_labels[mis$reference], levels = ref_labels)
+  # The bound of the atlas references (the merged pluripotency share) in the strip.
+  lb <- tapply(mis$lower_bound[mis$reference != "suppinger" & mis$method != "DICEPro (K + 1)"],
+               mis$time[mis$reference != "suppinger" & mis$method != "DICEPro (K + 1)"], max)
+  j_time_label <- stats::setNames(sprintf("%s (atlas LB %.2f)", pretty_time(names(lb)), lb), names(lb))
+  panel_j <- ggplot(mis, aes(avoidable, label, colour = ref, shape = ref)) +
+    geom_line(aes(group = label), colour = colour_grid, linewidth = 0.4) +
+    # Dodged vertically so that equal values of two references stay visible.
+    geom_point(size = 1.1, alpha = 0.9, stroke = 0.3,
+               position = position_dodge(width = 0.55, orientation = "y", reverse = TRUE)) +
+    scale_colour_manual(values = ref_colours, name = NULL) +
+    scale_shape_manual(values = ref_shapes, name = NULL) +
+    scale_x_continuous(limits = c(0, NA), breaks = seq(0, 1, 0.2), labels = c("0", ".2", ".4", ".6", ".8", "1"),
+                       expand = expansion(mult = c(0.02, 0.06))) +
+    facet_grid(model ~ time, scales = "free_y", space = "free_y",
+               labeller = labeller(model = j_model_short, time = j_time_label)) +
+    labs(x = "avoidable RMSE, √(RMSE² − LB²), mean of 3 standard-Wnt replicates", y = NULL) +
+    theme_slide() +
+    theme(
+      panel.grid.major.y = element_blank(),
+      strip.text.y = element_text(angle = 0, hjust = 0, size = 5.5, face = "plain", colour = colour_ink),
+      strip.text.x = element_text(size = 6),
+      panel.spacing.y = unit(0.6, "mm"),
+      panel.spacing.x = unit(3, "mm"),
+      legend.position = "bottom",
+      legend.text = element_text(size = 5.5),
+      legend.margin = margin(-3, 0, 0, 0)
+    )
+} else {
+  panel_j <- pending_panel("j: avoidable RMSE, 3 times x 3 references\n(pending: atlas reruns)")
+}
+
+# k: early - standard Wnt, per Suppinger type, from the spherical group model
+# of each reference (scripts/04_07_stats_reference_ilr.R): hybrid route,
+# profile 95 % interval of the ILR pivot, rescaled to the change of
+# log(p_j / geometric mean of the reference's parts). A type that every
+# reference holding it estimates in one arm only is a red cross at the edge
+# of that arm; parts outside the Suppinger types count in the geometric mean
+# but are not drawn.
+k_dir <- file.path(repro, "output", "early_wnt_inference", "references")
+k_files <- file.path(k_dir, names(ref_labels), "contrasts_ilr.csv")
+k_ready <- all(file.exists(k_files, file.path(k_dir, names(ref_labels), "parts.csv")))
+if (k_ready) {
+  kc <- do.call(rbind, lapply(names(ref_labels), function(r) {
+    read_repro("output", "early_wnt_inference", "references", r, "contrasts_ilr.csv")
+  }))
+  kp <- do.call(rbind, lapply(names(ref_labels), function(r) {
+    read_repro("output", "early_wnt_inference", "references", r, "parts.csv")
+  }))
+  kc <- kc[kc$route == "hybrid" & kc$method == "profile" & kc$cell_type %in% scored, , drop = FALSE]
+  n_parts <- lengths(strsplit(kc$parts, "; ", fixed = TRUE))
+  clr_scale <- sqrt(n_parts / (n_parts - 1))
+  kc[c("estimate", "lower", "upper")] <- kc[c("estimate", "lower", "upper")] / clr_scale
+  kp <- kp[kp$cell_type %in% scored, , drop = FALSE]
+  k_cross <- do.call(rbind, lapply(split(kp, paste(kp$time, kp$cell_type)), function(g) {
+    oa <- !g$kept & xor(g$standard >= 1e-6, g$early >= 1e-6)
+    if (all(oa)) data.frame(time = g$time[1L], cell_type = g$cell_type[1L],
+                            side = if (all(g$early >= 1e-6)) 1 else -1)
+  }))
+  k_rows <- unique(rbind(kc[, c("time", "cell_type")], k_cross[, c("time", "cell_type")]))
+  k_rows <- k_rows[order(match(k_rows$time, rev(times)), -match(k_rows$cell_type, scored)), ]
+  k_rows$row <- seq_len(nrow(k_rows))
+  k_row_of <- stats::setNames(k_rows$row, paste(k_rows$time, k_rows$cell_type))
+  kc$ref <- factor(ref_labels[kc$reference], levels = ref_labels)
+  kc$y <- k_row_of[paste(kc$time, kc$cell_type)] + c(0.25, 0, -0.25)[as.integer(kc$ref)]
+  k_lim <- max(abs(c(kc$lower, kc$upper)), na.rm = TRUE) * 1.08
+  if (!is.null(k_cross)) {
+    k_cross$x <- k_cross$side * k_lim
+    k_cross$y <- k_row_of[paste(k_cross$time, k_cross$cell_type)]
+    k_cross$time <- pretty_time(k_cross$time)
+  }
+  kc$time <- pretty_time(kc$time)
+  k_rows$time <- pretty_time(k_rows$time)
+  k_bands <- data.frame(time = pretty_time(times), fill = unname(time_colours))
+  k_bands <- k_bands[k_bands$time %in% k_rows$time, ]
+  panel_k <- ggplot(kc, aes(y = y)) +
+    geom_rect(data = k_bands, aes(xmin = -Inf, xmax = Inf, ymin = -Inf, ymax = Inf, fill = fill),
+              alpha = 0.15, inherit.aes = FALSE) +
+    scale_fill_identity() +
+    geom_vline(xintercept = 0, linetype = "dashed", colour = colour_ink, linewidth = 0.3) +
+    ggdist::geom_pointinterval(
+      aes(x = estimate, xmin = lower, xmax = upper, colour = ref, shape = ref),
+      point_size = 0.9, linewidth = 0.5
+    ) +
+    {if (!is.null(k_cross)) geom_point(data = k_cross, aes(x = x, y = y), inherit.aes = FALSE,
+                                       shape = 4, size = 1.8, stroke = 0.7, colour = "#b00020")} +
+    scale_colour_manual(values = ref_colours, name = NULL, drop = FALSE) +
+    scale_shape_manual(values = ref_shapes, name = NULL, drop = FALSE) +
+    scale_y_continuous(breaks = k_rows$row, labels = ct_label(k_rows$cell_type),
+                       expand = expansion(add = 0.5)) +
+    scale_x_continuous(limits = c(-k_lim, k_lim)) +
+    facet_grid(time ~ ., scales = "free_y", space = "free_y",
+               labeller = as_labeller(function(x) sprintf("{%s %s}", time_colours[sub(" h$", "h", x)], x))) +
+    coord_cartesian(clip = "off") +
+    labs(x = "early − standard, log(p / geometric mean of the parts)", y = NULL) +
+    theme_slide() +
+    theme(
+      axis.text.y = marquee_text(),
+      panel.grid.major.y = element_blank(),
+      strip.text.y = marquee::element_marquee(size = pt, family = font_family, angle = 0, hjust = 0,
+        style = marquee::modify_style(marquee::classic_style(), "body", weight = "bold")),
+      legend.position = "none"
+    )
+} else {
+  panel_k <- pending_panel("k: ILR effect, early \u2212 standard, 3 references\n(pending: group model per reference)")
+}
 
 # Rows, top to bottom (the .tex draws a and b above the block):
 #   1  c over d, the class legend of c beside both | e

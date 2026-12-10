@@ -15,8 +15,8 @@ Engine, fonts and figures follow `latex-scientific`; figure choices follow
 
 ## Class and engine
 
-`tikzposter` under LuaLaTeX, with the `latex-scientific` font block
-(`\setsansfont{Noto Sans}`, STIX Two Math). Check the installation with
+`tikzposter` under LuaLaTeX, with the `latex-scientific` journal pairing
+(`\setsansfont{TeX Gyre Heros}`, STIX Two Math). Check the installation with
 `kpsewhich tikzposter.cls`; install with `tlmgr install tikzposter qrcode`.
 
 ```latex
@@ -26,7 +26,7 @@ Engine, fonts and figures follow `latex-scientific`; figure choices follow
 \usepackage{fontspec}
 \usepackage{unicode-math}
 \setmathfont{STIX Two Math}
-\setsansfont{Noto Sans}
+\setsansfont{TeX Gyre Heros}
 \renewcommand{\familydefault}{\sfdefault}
 ```
 
