@@ -170,7 +170,9 @@ results, one per bulk, for <code>marginal = "nodes"</code>.</p></dd>
 
 <dt id="arg-nodes">nodes<a class="anchor" aria-label="anchor" href="#arg-nodes"></a></dt>
 <dd><p>Standard normal nodes for the mean composition
-(<code><a href="standard_normal_nodes.html">standard_normal_nodes()</a></code>); Gauss-Hermite of order 7 by default.</p></dd>
+(<code><a href="standard_normal_nodes.html">standard_normal_nodes()</a></code>). By default, Gauss-Hermite of order 7
+up to six ILR coordinates, and \(2^{14}\) randomised Halton draws
+(shifted with <code>seed</code>) above six.</p></dd>
 
 
 <dt id="arg-calibration">calibration<a class="anchor" aria-label="anchor" href="#arg-calibration"></a></dt>

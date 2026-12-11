@@ -19,7 +19,8 @@ confint_profile_single_cell(
   epsilon = 1e-08,
   itmax = 100L,
   mean_scale = NULL,
-  variance_scale = NULL
+  variance_scale = NULL,
+  contrast = NULL
 )
 ```
 
@@ -68,9 +69,20 @@ confint_profile_single_cell(
   the interval then inverts the likelihood ratio at those scales with
   the \\\chi^2_1\\ cut-off.
 
+- contrast:
+
+  Optional linear contrasts \\\boldsymbol{u}^\top \boldsymbol{p}\\ to
+  profile instead of the coordinates: a numeric vector of length \\J\\
+  or a matrix with one row per contrast and one column per cell type.
+  Each row must vary across cell types. The restricted fit holds
+  \\\boldsymbol{u}^\top\boldsymbol{p}\\ fixed on the simplex, and the
+  profile search runs over \\\[\min_j u_j, \max_j u_j\]\\. `celltypes`
+  is then ignored.
+
 ## Value
 
-A matrix with columns `estimate`, `lower` and `upper`.
+A matrix with columns `estimate`, `lower` and `upper`, one row per cell
+type, or per row of `contrast` when given.
 
 ## See also
 

@@ -109,7 +109,8 @@ use <code><a href="lrt_single_cell.html">lrt_single_cell()</a></code> for a boun
 <span>  epsilon <span class="op">=</span> <span class="fl">1e-08</span>,</span>
 <span>  itmax <span class="op">=</span> <span class="fl">100L</span>,</span>
 <span>  mean_scale <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  variance_scale <span class="op">=</span> <span class="cn">NULL</span></span>
+<span>  variance_scale <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  contrast <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -159,10 +160,21 @@ when the scales are known.</p></dd>
 <code><a href="restricted_mle_single_cell.html">restricted_mle_single_cell()</a></code>; the interval then inverts the
 likelihood ratio at those scales with the \(\chi^2_1\) cut-off.</p></dd>
 
+
+<dt id="arg-contrast">contrast<a class="anchor" aria-label="anchor" href="#arg-contrast"></a></dt>
+<dd><p>Optional linear contrasts \(\boldsymbol{u}^\top
+\boldsymbol{p}\) to profile instead of the coordinates: a numeric
+vector of length \(J\) or a matrix with one row per contrast and
+one column per cell type. Each row must vary across cell types. The
+restricted fit holds \(\boldsymbol{u}^\top\boldsymbol{p}\) fixed on
+the simplex, and the profile search runs over
+\([\min_j u_j, \max_j u_j]\). <code>celltypes</code> is then ignored.</p></dd>
+
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>A matrix with columns <code>estimate</code>, <code>lower</code> and <code>upper</code>.</p>
+    <p>A matrix with columns <code>estimate</code>, <code>lower</code> and <code>upper</code>, one row
+per cell type, or per row of <code>contrast</code> when given.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>

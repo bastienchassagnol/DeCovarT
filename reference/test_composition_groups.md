@@ -69,8 +69,9 @@ test_composition_groups(
 - nodes:
 
   Standard normal nodes for the mean composition
-  ([`standard_normal_nodes()`](https://bastienchassagnol.github.io/DeCovarT/reference/standard_normal_nodes.md));
-  Gauss-Hermite of order 7 by default.
+  ([`standard_normal_nodes()`](https://bastienchassagnol.github.io/DeCovarT/reference/standard_normal_nodes.md)).
+  By default, Gauss-Hermite of order 7 up to six ILR coordinates, and
+  \\2^{14}\\ randomised Halton draws (shifted with `seed`) above six.
 
 - calibration:
 
