@@ -777,8 +777,9 @@ $\boldsymbol{\Sigma}_{j}$ carries the remaining discriminative signal.
         derivative of \(\boldsymbol{S}_{W}(\boldsymbol{p})\) in \(\boldsymbol{p}\)); design in
         Section~\ref{sec:sc-hierarchical-design}
   \item design: \(J=4\) types in two pairs, tangent basis of three balances (within the first pair, within the second
-        pair, between the parents); the covariance carries 65\% of the information on the first within-pair contrast,
-        15\% on the second and none on the parent contrast, at \(n=1000\) cells and the barycentre; the mean profiles
+        pair, between the parents); at the anchor scenario (\(G=80\), \(n=250\) cells, composition C3) the covariance
+        carries 89\% of the information on the first within-pair contrast, 44\% on the second and none on the parent
+        contrast; the mean profiles
         of the two types of a lineage have a centred Pearson correlation of 0.90; 36 scenarios of 1000 bulks (the full
         factorial, with a second correlation and a matched control, is in Appendix~\ref{app:fig07-separability})
   \item results (vignette R2-matched-core):
@@ -810,51 +811,70 @@ $\boldsymbol{\Sigma}_{j}$ carries the remaining discriminative signal.
 
 The benefit of covariance-aware deconvolution depends on the information available along each cellular
 contrast (Figure~\ref{fig:sc-hierarchical}). Mean-based estimators recover the contrast between the two parental
-lineages: at the anchor scenario, least squares, weighted least squares and generalised least squares reach an RMSE
-of 0.019 to 0.026 on \((p_{1}+p_{2})-(p_{3}+p_{4})\), and DeCovarT 0.020. The contrast between two closely related
-types gains from modelling the composition-dependent covariance: on \(p_{1}-p_{2}\), DeCovarT reaches an RMSE of
-0.122 against 0.197 for generalised least squares. The observed improvement over generalised least squares follows
-the gain predicted by the Fisher information decomposition (Spearman correlation 0.980 over the 72 EEV points at
-\(\varrho_{12}=0.90\)) and approaches this prediction as \(n\) and \(G\) grow. The full likelihood also gives
-narrower intervals: on \(p_{1}-p_{2}\) at the anchor, the mean width of the Wald interval is 0.481, against 0.882
-for the exact generalised least squares interval, and the Wald coverage stays between 0.920 and 0.992 over the
-108 scenario and contrast pairs, on the bulks where the interval exists. Under the matched control, where the
-covariance does not depend on the composition, DeCovarT and generalised least squares agree to
-\(3.5\times10^{-8}\), so the gain comes from the dependence of the covariance on the composition.
+lineages: at the anchor scenario, generalised least squares and DeCovarT both reach an RMSE of 0.039 on
+\((p_{1}+p_{2})-(p_{3}+p_{4})\), against 0.040 for weighted and 0.050 for plain least squares. The contrast between
+two closely related types gains from modelling the composition-dependent covariance: on \(p_{1}-p_{2}\), DeCovarT
+reaches an RMSE of 0.141 against 0.341 for generalised least squares, and 0.099 against 0.128 on \(p_{3}-p_{4}\).
+The observed improvement over generalised least squares follows the gain predicted by the Fisher information
+decomposition (Spearman correlation 0.980 over the 72 scenario and within-lineage contrast pairs) and approaches
+this prediction as \(n\) and \(G\) grow. Inverting the likelihood ratio gives an interval for each contrast on
+every bulk: on \(p_{1}-p_{2}\) at the anchor, its mean width is 0.494 with coverage 0.953, against 0.485 and 0.975
+for the parametric bootstrap and 0.566 and 0.973 for the Wald interval, which exists on 895 of the 1000 bulks. Over
+the 108 scenario and contrast pairs, the coverage of the likelihood-ratio interval lies between 0.912 and 0.977.
 
 \begin{figure}[tbp]
   \centering
   \includegraphics[width=\textwidth]{figs/fig03_matched_core.pdf}
-  \caption{Matched core: along which cellular contrast does modelling the composition-dependent covariance pay?
-    \textbf{a}, Design. Four cell types in two lineages define three balances: \(\boldsymbol{b}_{1}\) (CT1 against
-    CT2), \(\boldsymbol{b}_{2}\) (CT3 against CT4) and \(\boldsymbol{b}_{3}\) (lineage A against lineage B). Tiles: centred
-    Pearson correlation of the four mean profiles at \(G=80\), for \(\varrho_{12}=0.90\) and 0.99. Arrows mean data
-    flow. DWLS stands for the weighted least-squares family: NNLS gives the same RMSE to \(10^{-10}\) and DeMixSC
-    to 0.03\%.
-    \textbf{b}, Anchor scenario (EEV, \(\varrho_{12}=0.90\), \(G=80\), \(n=1000\), composition C3 \(=(0.45, 0.10,
-    0.35, 0.10)\)). Bars: share of the Fisher information on \(\boldsymbol{b}_{k}\) carried by the means (grey) and by
-    the covariance (colour), \(f_{\mathrm{cov}}\). Curves: expected profile log-likelihood along \(\boldsymbol{b}_{k}\),
-    relative to its maximum, for the full model (blue) and for generalised least squares with the covariance frozen
-    at the truth \(\boldsymbol{p}^{\star}\) (dashed).
-    \textbf{c}, Anchor scenario, from the contrast the means resolve (\(\boldsymbol{b}_{3}\)) to the one the
-    covariance carries (\(\boldsymbol{b}_{1}\)). Gauges: \(f_{\mathrm{cov}}\), green below 0.1, yellow from 0.1 to
-    0.5, red above 0.5. Zooms: 400 purified profiles per type projected on the first two MclustDR directions, the
-    compared pair in colour (lineages for \(\boldsymbol{b}_{3}\)), ellipses holding 95\% of each type; the overlap is
-    that of the projection, since every pair is separable in \(G\) dimensions
-    (Appendix~\ref{app:fig07-separability}). Upper rows:
-    density of the 1000 Monte Carlo estimates of the contrast, median with 50\% and 95\% quantile intervals, RMSE at
-    right; dashed line, truth. Lower rows: mean bounds of the 95\% intervals of the contrast and their coverage, for
-    DeCovarT (Wald, on the bulks where the estimate is interior, and parametric bootstrap) and for generalised least
-    squares (estimate \(\pm 1.96\) times the exact standard deviation at \(\boldsymbol{p}^{\star}\)); the competitors
-    report no interval for a contrast.
-    \textbf{d}, The 36 EEV scenarios at \(\varrho_{12}=0.90\). (i) RMSE of each method divided by that of DeCovarT,
-    log scale, for compositions C1 \(=(0.25, 0.25, 0.25, 0.25)\), C3 and C4 \(=(0.55, 0.05, 0.30, 0.10)\); lines
-    join \(G=80\). On C1 the barycentre is the truth, so methods that shrink towards it (MEAD) fall below 1.
-    (ii) Observed gain (RMSE of generalised least squares over RMSE of DeCovarT) against the Cram\'er--Rao gain;
-    grey arrows join the same contrast, composition and \(n\) from \(G=40\) to 160. (iii) Coverage of the DeCovarT 95\% intervals
-    (Wald and parametric bootstrap) against their mean width divided by the Cram\'er--Rao width at
-    \(\boldsymbol{p}^{\star}\); dashed lines cross at nominal coverage and the bound; filled symbols mark a coverage
-    whose Wilson 95\% interval contains 0.95.}
+  \caption{\textbf{Matched core: modelling the composition-dependent covariance pays on the contrast between
+    closely related cell types.}
+    \textbf{a},~Four cell types in two lineages are simulated over 36 scenarios and fitted by seven methods.
+    \textbf{b},~At one scenario, the covariance carries 89\% of the Fisher information on CT1 \(-\) CT2, 44\% on
+    CT3 \(-\) CT4 and none on the parent contrast.
+    \textbf{c},~DeCovarT gains over generalised least squares (GLS) where the covariance carries the information,
+    and its three intervals cover close to 95\%.
+    \textbf{d},~At compositions C1, C3 and C4, every other method has a higher RMSE than DeCovarT on the
+    within-lineage contrasts, except MEAD at the balanced composition.
+    \textbf{e},~The RMSE of DeCovarT follows the Cram\'er--Rao bound of the full model.
+    \textbf{f},~The Wald interval over-covers as the composition moves away from the barycentre; the
+    likelihood-ratio and bootstrap intervals stay closer to 95\%.
+    (a)~Arrows mean data flow. Tree: centred Pearson correlation \(r\) of the mean profiles at \(G=80\), within a
+    lineage (balances \(\boldsymbol{b}_{1}\), \(\boldsymbol{b}_{2}\)) and between the lineages
+    (\(\boldsymbol{b}_{3}\)); the two types of a lineage differ in their covariance \(\boldsymbol{\Sigma}_{W,j}\)
+    (EEV). Compositions: C1 \(=(0.25, 0.25, 0.25, 0.25)\), C2 \(=(0.35, 0.15, 0.30, 0.20)\),
+    C3 \(=(0.45, 0.10, 0.35, 0.10)\), C4 \(=(0.55, 0.05, 0.30, 0.10)\). GLS uses the covariance at the true
+    composition \(\boldsymbol{p}^{\star}\). DWLS stands for the weighted least-squares family: NNLS gives the same
+    RMSE to \(10^{-10}\), DeMixSC to 0.03\% and DECALS to \(10^{-6}\) (Appendix~\ref{app:fig07-separability}).
+    (b)~Anchor scenario: EEV, \(G=80\), \(n=250\), composition C3. Bars: share of the Fisher information on
+    \(\boldsymbol{b}_{k}\) carried by the means (grey) and by the covariance (colour), \(f_{\mathrm{cov}}\).
+    Formula: the two terms of the information, with
+    \(\boldsymbol{S}_{W}(\boldsymbol{b})=\sum_{j}b_{j}\boldsymbol{\Sigma}_{W,j}\); the covariance term vanishes on
+    \(\boldsymbol{b}_{3}\), where \(\boldsymbol{S}_{W}(\boldsymbol{b}_{3})=\boldsymbol{0}\), and is the same on
+    \(\boldsymbol{b}_{1}\) and \(\boldsymbol{b}_{2}\) by design. Curves: expected profile log-likelihood along
+    \(\boldsymbol{b}_{k}\), relative to its maximum, for the full model (blue) and for GLS (dashed).
+    (c)~Anchor scenario, from the contrast the means resolve (\(\boldsymbol{b}_{3}\)) to the one the covariance
+    carries (\(\boldsymbol{b}_{1}\)). Gauges: \(f_{\mathrm{cov}}\). Circles: 400 purified profiles per type
+    projected on the first two MclustDR directions (the first holds 97\% of the discriminant information), with
+    ellipses holding 95\% of each type (of each lineage for \(\boldsymbol{b}_{3}\)); the overlap is that of the
+    projection, since every pair is separable in \(G\) dimensions (Appendix~\ref{app:fig07-separability}).
+    Left: 50 quantile dots of the 1000 Monte Carlo estimates of the contrast per method, RMSE at right. On
+    \(\boldsymbol{b}_{3}\) the means carry all the information and every mean-based method is close to GLS (RMSE
+    0.039 for both GLS and DeCovarT); on \(\boldsymbol{b}_{2}\) DeCovarT reaches 0.099 against 0.128; on
+    \(\boldsymbol{b}_{1}\) 0.141 against 0.341, for a Cram\'er--Rao gain of 3.26. Right: mean bounds of the
+    DeCovarT 95\% intervals of the contrast, coverage at right: likelihood-ratio (LR) inversion on the 1000 bulks,
+    parametric bootstrap on 200 bulks, and Wald on the 895 bulks where the estimate is interior; arrows, interval
+    cut at the panel edge. The competitors report no interval for a contrast.
+    (d)~RMSE of each method divided by that of DeCovarT, log scale, for compositions C1, C3 and C4; lines join
+    \(G=80\). On C1 the barycentre is the truth, so MEAD, which shrinks towards it, falls below 1 on
+    \(p_{1}-p_{2}\) (down to 0.31).
+    (e)~RMSE of the two within-lineage contrasts against their Cram\'er--Rao standard deviation, for DeCovarT
+    against the bound of the full model (ratio 0.87 to 1.14) and for GLS against the bound of the means
+    (0.56 to 1.05; estimates kept in the simplex can fall below it); dashed, identity.
+    (f)~Coverage of the DeCovarT 95\% intervals of the two within-lineage contrasts against their mean width
+    divided by the Cram\'er--Rao width at \(\boldsymbol{p}^{\star}\), one point per scenario; colour, entropy of
+    the composition; dashed lines cross at nominal coverage and the bound; filled symbols mark a coverage whose
+    Wilson 95\% interval contains 0.95 (LR inversion 54 of 72, bootstrap 59, Wald 39). From C1 to C4, the mean
+    Wald coverage rises from 0.939 to 0.967, on 981 to 786 bulks with an interior estimate, and the mean width
+    ratio of the bootstrap falls from 0.99 to 0.90.}
   \label{fig:sc-hierarchical}
 \end{figure}
 

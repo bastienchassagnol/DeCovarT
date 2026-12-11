@@ -1,0 +1,57 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='141.73pt' height='62.36pt' viewBox='0 0 141.73 62.36'>
+<g class='svglite'>
+<defs>
+  <style type='text/css'><![CDATA[
+    .svglite line, .svglite polyline, .svglite polygon, .svglite path, .svglite rect, .svglite circle {
+      fill: none;
+      stroke: #000000;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-miterlimit: 10.00;
+    }
+    .svglite text {
+      white-space: pre;
+    }
+    .svglite g.glyphgroup path {
+      fill: inherit;
+      stroke: none;
+    }
+  ]]></style>
+</defs>
+<rect width='100%' height='100%' style='stroke: none; fill: none;'/>
+<defs>
+  <clipPath id='cpMC4wMHwxNDEuNzN8MC4wMHw2Mi4zNg=='>
+    <rect x='0.00' y='0.00' width='141.73' height='62.36' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMC4wMHwxNDEuNzN8MC4wMHw2Mi4zNg==)'>
+<rect x='-0.000000000000016' y='0.00' width='141.73' height='62.36' style='stroke-width: 0.53; stroke: none;' />
+<rect x='37.07' y='6.96' width='90.49' height='39.38' style='stroke-width: 0.53; stroke: none;' />
+<line x1='88.09' y1='46.34' x2='88.09' y2='6.96' style='stroke-width: 0.75; stroke: #1C2B24; stroke-dasharray: 2.00,2.00; stroke-linecap: butt;' />
+<line x1='70.91' y1='39.77' x2='104.87' y2='39.77' style='stroke-width: 1.18; stroke: #BE1D00; stroke-linecap: butt;' />
+<line x1='69.45' y1='13.52' x2='101.96' y2='13.52' style='stroke-width: 1.18; stroke: #F7C252; stroke-linecap: butt;' />
+<line x1='70.84' y1='26.65' x2='102.35' y2='26.65' style='stroke-width: 1.18; stroke: #EB5500; stroke-linecap: butt;' />
+<circle cx='87.89' cy='39.77' r='1.85' style='stroke-width: 0.71; stroke: #1C2B24; fill: #FFFFFF;' />
+<circle cx='88.05' cy='13.52' r='1.85' style='stroke-width: 0.71; stroke: #1C2B24; fill: #FFFFFF;' />
+<circle cx='87.96' cy='26.65' r='1.85' style='stroke-width: 0.71; stroke: #1C2B24; fill: #FFFFFF;' />
+<text x='34.60' y='41.74' text-anchor='end' style='font-size: 5.50px; font-weight: bold;fill: #891100; font-family: "Noto Sans";' textLength='13.67px' lengthAdjust='spacingAndGlyphs'>Wald</text>
+<text x='34.60' y='28.61' text-anchor='end' style='font-size: 5.50px; font-weight: bold;fill: #A23B0E; font-family: "Noto Sans";' textLength='27.00px' lengthAdjust='spacingAndGlyphs'>bootstrap</text>
+<text x='34.60' y='15.49' text-anchor='end' style='font-size: 5.50px; font-weight: bold;fill: #AC8209; font-family: "Noto Sans";' textLength='33.75px' lengthAdjust='spacingAndGlyphs'>LR inversion</text>
+<text x='130.02' y='41.74' style='font-size: 5.50px;fill: #1C2B24; font-family: "Noto Sans";' textLength='10.86px' lengthAdjust='spacingAndGlyphs'>97%</text>
+<text x='130.02' y='28.61' style='font-size: 5.50px;fill: #1C2B24; font-family: "Noto Sans";' textLength='10.86px' lengthAdjust='spacingAndGlyphs'>96%</text>
+<text x='130.02' y='15.49' style='font-size: 5.50px;fill: #1C2B24; font-family: "Noto Sans";' textLength='10.86px' lengthAdjust='spacingAndGlyphs'>94%</text>
+<polyline points='37.07,46.34 127.56,46.34 ' style='stroke-width: 0.53; stroke: #1C2B24; stroke-linecap: butt;' />
+<polyline points='44.54,48.04 44.54,46.34 ' style='stroke-width: 0.53; stroke: #1C2B24; stroke-linecap: butt;' />
+<polyline points='66.31,48.04 66.31,46.34 ' style='stroke-width: 0.53; stroke: #1C2B24; stroke-linecap: butt;' />
+<polyline points='88.09,48.04 88.09,46.34 ' style='stroke-width: 0.53; stroke: #1C2B24; stroke-linecap: butt;' />
+<polyline points='109.86,48.04 109.86,46.34 ' style='stroke-width: 0.53; stroke: #1C2B24; stroke-linecap: butt;' />
+<text x='44.54' y='54.43' text-anchor='middle' style='font-size: 5.50px;fill: #1C2B24; font-family: "Noto Sans";' textLength='12.66px' lengthAdjust='spacingAndGlyphs'>-0.25</text>
+<text x='66.31' y='54.43' text-anchor='middle' style='font-size: 5.50px;fill: #1C2B24; font-family: "Noto Sans";' textLength='10.89px' lengthAdjust='spacingAndGlyphs'>0.00</text>
+<text x='88.09' y='54.43' text-anchor='middle' style='font-size: 5.50px;fill: #1C2B24; font-family: "Noto Sans";' textLength='10.89px' lengthAdjust='spacingAndGlyphs'>0.25</text>
+<text x='109.86' y='54.43' text-anchor='middle' style='font-size: 5.50px;fill: #1C2B24; font-family: "Noto Sans";' textLength='10.89px' lengthAdjust='spacingAndGlyphs'>0.50</text>
+<text x='82.31' y='60.19' text-anchor='middle' style='font-size: 5.50px;fill: #1C2B24; font-family: "Noto Sans";' textLength='76.66px' lengthAdjust='spacingAndGlyphs'>DeCovarT interval of CT3−CT4</text>
+<text x='140.88' y='4.78' text-anchor='end' style='font-size: 5.50px; font-weight: bold; font-family: "Noto Sans";' textLength='24.92px' lengthAdjust='spacingAndGlyphs'>coverage</text>
+</g>
+</g>
+</svg>

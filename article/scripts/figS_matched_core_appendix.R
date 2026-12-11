@@ -186,11 +186,12 @@ panel_b <- ggplot(eev_gain, aes(predicted, observed)) +
   scale_y_log10(limits = lim_g, breaks = c(1, 1.5, 2, 3)) +
   coord_equal() +
   labs(x = "Cramér–Rao gain (predicted)", y = "RMSE of GLS / RMSE of DeCovarT",
-    caption = sprintf("Spearman %.3f; grey crosses: matched EEE control; arrows: G = 40 to 160", spearman)) +
+    caption = sprintf("Spearman correlation %.3f", spearman)) + # other keys in the LaTeX caption
   theme_slide() +
   theme(legend.position = "right", legend.key.size = unit(3, "mm"),
     plot.caption = element_text(size = 6, colour = colour_ink)) +
-  guides(fill = guide_legend(override.aes = list(shape = 21, size = 2)))
+  guides(fill = guide_legend(override.aes = list(shape = 21, size = 2)),
+    shape = guide_legend(override.aes = list(fill = "grey40", size = 2)))
 save_panel(panel_b, "b_gain", 110, 60)
 
 # DECALS against DWLS (DECALS is left out of Figure 3)

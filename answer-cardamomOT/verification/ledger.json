@@ -373,8 +373,8 @@
       "claim": "With the mean estimated, $\\operatorname{rank}\\bm V=\\operatorname{rank}\\bm X_c\\le\\min(C-1,G)$, with equality for data in general position; $\\bm V\\succ0$ needs $C\\ge G+1$",
       "kind": "exact",
       "status": "pass",
-      "detail": "$G=3$, symbolic data: $\\det\\bm V\\equiv0$ at $C=3$; at $C=4$, $\\det\\bm V$ is a non-zero polynomial (value $\\frac{98465929}{331776}$ at a rational point); exact ranks at rational points for $C=2,\\dots,6$: 1, 2, 3, 3, 3",
-      "detail_full": "det V (G=3, C=3, symbolic) == 0: True; det V (G=3, C=4) at a rational point = 98465929/331776; rank(I - 11'/5) = 4: True; ranks of V (= ranks of X_c) for C=2..6: {2: 1, 3: 2, 4: 3, 5: 3, 6: 3}",
+      "detail": "$G=3$, symbolic data: $\\det\\bm V\\equiv0$ at $C=3$; at $C=4$, $\\det\\bm V$ is a non-zero polynomial (value $\\frac{11689561}{36864}$ at a rational point); exact ranks at rational points for $C=2,\\dots,6$: 1, 2, 3, 3, 3",
+      "detail_full": "det V (G=3, C=3, symbolic) == 0: True; det V (G=3, C=4) at a rational point = 11689561/36864; rank(I - 11'/5) = 4: True; ranks of V (= ranks of X_c) for C=2..6: {2: 1, 3: 2, 4: 3, 5: 3, 6: 3}",
       "tex_line": "298, 319, 642",
       "script": "verification/sympy/check_V10_empirical_covariance_rank.py",
       "qmd_lines": [
@@ -3554,6 +3554,16 @@
       "qmd_lines": [
         "R2-matched:381"
       ]
+    },
+    {
+      "id": "V62f",
+      "claim": "Fisher information along $\\boldsymbol b$, $\\boldsymbol y\\sim\\mathcal N(n\\tilde{\\boldsymbol\\mu}\\boldsymbol p,\\,n\\boldsymbol S_W(\\boldsymbol p))$, known scales: $I(\\boldsymbol b)=n(\\tilde{\\boldsymbol\\mu}\\boldsymbol b)^\\top\\boldsymbol S_W(\\boldsymbol p)^{-1}\\tilde{\\boldsymbol\\mu}\\boldsymbol b+\\tfrac12\\operatorname{tr}[\\{\\boldsymbol S_W(\\boldsymbol p)^{-1}\\boldsymbol S_W(\\boldsymbol b)\\}^2]$; on the design $\\boldsymbol S_W(\\boldsymbol b_3)=\\mathbf 0$, so the trace term vanishes on the parent contrast",
+      "kind": "exact",
+      "status": "pass",
+      "detail": "E[-d2 log f/dt2] = claim (G = J = 2, generic moments): True; S_W(b3) = 0 (G = 4, symbolic D, H1, H2): True",
+      "tex_line": "not cited",
+      "detail_full": "E[-d2 log f/dt2] = claim (G = J = 2, generic moments): True; S_W(b3) = 0 (G = 4, symbolic D, H1, H2): True",
+      "script": "verification/sympy/check_V62_wls_gls_matched_core.py"
     },
     {
       "id": "V63a",

@@ -225,7 +225,7 @@ for (k in names(contrasts)) {
     labs(x = sprintf("balance %s, distance to the truth", k), y = "log-lik. (nats)") +
     theme_slide(5.5) +
     theme(axis.title = element_text(size = 5.5), panel.grid.major.x = element_blank())
-  save_panel(panel, paste0("b_prof_", k), 36, 22)
+  save_panel(panel, paste0("b_prof_", k), 36, 18)
 }
 
 # --- c: projections, estimates, intervals ------------------------------------------
@@ -261,8 +261,9 @@ for (k in names(contrasts)) {
   rk <- anchor_rmse[anchor_rmse$target == tgt, c("algorithm", "rmse")]
   rk <- dplyr::inner_join(rk, shown, by = "algorithm")
   ek$short <- factor(ek$short, rev(shown$short))
-  # window: central 98% of the pooled estimates, widened to hold the truth
-  lim <- range(c(stats::quantile(ek$estimate, c(0.01, 0.99), na.rm = TRUE), tr))
+  # window: outermost of the 50 quantile dots of every method (levels 0.01 to
+  # 0.99), widened to hold the truth, so no dot is drawn over the labels
+  lim <- range(c(unlist(tapply(ek$estimate, ek$short, stats::quantile, probs = c(0.01, 0.99), na.rm = TRUE)), tr))
   lim <- lim + c(-1, 1) * 0.06 * diff(lim)
   true_line <- geom_vline(xintercept = tr, linetype = "22", linewidth = 0.35, colour = colour_ink)
   x_axis <- theme(
@@ -424,48 +425,50 @@ cat(sprintf("f: %d points; nominal within Wilson: %s\n", nrow(cal),
   paste(sprintf("%s %d/%d", levels(cal$ci), tapply(cal$nominal, cal$ci, sum), tapply(cal$nominal, cal$ci, length)), collapse = ", ")))
 cat("f: coverage range by interval:\n")
 print(as.data.frame(dplyr::summarise(cal, lo = min(coverage), hi = max(coverage), ratio_lo = min(ratio), ratio_hi = max(ratio), .by = "ci")), digits = 3)
-# Reading arrows (ggarrow), first facet only, in data coordinates: from the
-# bullseye (width = Cramer-Rao width, coverage 0.95) outwards.
-x_rng <- range(cal$ratio)
-y_rng <- range(cal$coverage)
-first <- factor(ci_rows$ci[[1L]], levels(cal$ci))
-y_low <- y_rng[[1L]] - 0.012
-x_side <- x_rng[[2L]] * 1.03
-arrows <- tibble::tibble(ci = first,
-  x = c(1, 1, x_side, x_side), xend = c(x_rng[[1L]], x_rng[[2L]], x_side, x_side),
-  y = c(y_low, y_low, 0.952, 0.948), yend = c(y_low, y_low, y_rng[[2L]], y_rng[[1L]]))
-arrow_labels <- tibble::tibble(ci = first,
-  x = c(x_rng[[1L]], x_rng[[2L]], x_side, x_side), y = c(y_low - 0.007, y_low - 0.007, y_rng[[2L]], y_rng[[1L]]),
+# Reading key (ggarrow), in the empty lower left of the Wald facet (Wald
+# widths are all at or above the bound): arrows from a centre point, one per
+# direction, each labelled at its tip.
+key_facet <- factor("Wald", levels(cal$ci))
+key_x <- 0.85
+key_y <- 0.885
+arrows <- tibble::tibble(ci = key_facet,
+  x = key_x, y = key_y,
+  xend = c(key_x * 0.89, key_x / 0.89, key_x, key_x),
+  yend = c(key_y, key_y, key_y + 0.02, key_y - 0.02))
+arrow_labels <- tibble::tibble(ci = key_facet,
+  x = c(key_x * 0.89, key_x / 0.89, key_x, key_x), y = c(key_y + 0.003, key_y - 0.003, key_y + 0.022, key_y - 0.022),
   label = c("narrower", "wider", "over-covers", "under-covers"),
-  hjust = c(0, 1, 0.5, 0.5), vjust = c(0.5, 0.5, -0.4, 1.4))
+  hjust = 0.5, vjust = c(0, 1, 0, 1)) # horizontal labels on two rows: the facet is too narrow for one
+cal$nominal_glyph <- ifelse(cal$contrast == "CT1−CT2", 1, 2)
 cal <- cal[order(cal$entropy, decreasing = TRUE), ]
 panel <- ggplot(cal, aes(ratio, coverage)) +
   geom_hline(yintercept = 0.95, colour = colour_ink, linewidth = 0.3, linetype = "22") +
   geom_vline(xintercept = 1, colour = colour_ink, linewidth = 0.3, linetype = "22") +
   ggarrow::geom_arrow_segment(data = arrows, aes(x = x, y = y, xend = xend, yend = yend), inherit.aes = FALSE,
-    linewidth = 0.4, colour = "grey45", arrow_head = ggarrow::arrow_head_wings(), length_head = 1.6) +
+    linewidth = 0.45, colour = "grey35", arrow_head = ggarrow::arrow_head_wings(), length_head = 1.4) +
   geom_text(data = arrow_labels, aes(x = x, y = y, label = label, hjust = hjust, vjust = vjust), inherit.aes = FALSE,
-    size = 5 / .pt, family = font_family, colour = "grey30") +
-  geom_point(aes(colour = entropy, shape = glyph), size = 1.2, stroke = 0.5) +
-  colorspace::scale_colour_continuous_sequential("composition entropy", palette = "Viridis", rev = FALSE,
-    breaks = sort(unique(cfg$entropy)), labels = sprintf("C%d %.2f", 4:1, sort(unique(cfg$entropy)))) +
-  scale_shape_manual(NULL, values = c(16, 1, 17, 2), drop = FALSE,
-    labels = c("CT1−CT2", "CT1−CT2, 0.95 outside", "CT3−CT4", "CT3−CT4, 0.95 outside")) +
-  scale_x_log10() +
+    size = 4.8 / .pt, family = font_family, colour = "grey25") +
+  # open symbols for every point, filled on top where 0.95 lies in the Wilson interval
+  geom_point(aes(colour = entropy, shape = I(nominal_glyph)), size = 1.2, stroke = 0.5) +
+  geom_point(data = cal[cal$nominal, ], aes(colour = entropy, shape = contrast), size = 1.2, stroke = 0.5) +
+  colorspace::scale_colour_continuous_sequential(name = "composition entropy", palette = "Viridis", rev = FALSE,
+    breaks = c(0.557, 0.618, 0.721), labels = c("C4 0.56", "C3 0.62", "C1 0.72")) +
+  scale_shape_manual(NULL, values = c(`CT1−CT2` = 16, `CT3−CT4` = 17)) +
+  scale_x_log10(breaks = c(0.8, 1), labels = c("0.8", "1")) +
   coord_cartesian(clip = "off") +
   facet_wrap(~ci, nrow = 1) +
   labs(x = "mean width / Cramér–Rao width", y = "coverage of the 95% interval",
-    caption = "open: 0.95 outside the Wilson 95% interval of the coverage") +
+    caption = "open: 0.95 outside the Wilson 95% interval") +
   theme_slide(6) +
   theme(legend.position = "bottom", legend.box = "vertical", legend.key.size = unit(2.6, "mm"),
     legend.margin = margin(0, 0, 0, 0), legend.spacing.y = unit(0, "mm"),
     legend.text = element_text(size = 5.5), legend.title = element_text(size = 5.5),
-    strip.text = element_text(size = 5.5), panel.spacing = unit(3, "mm"),
+    strip.text = element_text(size = 5.5), panel.spacing = unit(2, "mm"),
     plot.caption = element_text(size = 5.5, colour = colour_ink, hjust = 0.5),
-    plot.margin = margin(1, 4, 1, 1, "mm"),
+    plot.margin = margin(1, 1, 1, 1, "mm"),
     panel.border = element_rect(fill = NA, colour = colour_grid, linewidth = 0.3)) +
-  guides(colour = guide_colourbar(barwidth = unit(28, "mm"), barheight = unit(1.6, "mm"), title.vjust = 0.9),
-    shape = guide_legend(nrow = 2, override.aes = list(size = 1.3)))
+  guides(colour = guide_colourbar(barwidth = unit(30, "mm"), barheight = unit(1.6, "mm"), title.vjust = 0.9),
+    shape = guide_legend(nrow = 1, override.aes = list(size = 1.3)))
 save_panel(panel, "f", 64, 68)
 
 # --- values.tex -------------------------------------------------------------------
@@ -484,7 +487,7 @@ values <- c(
   sprintf("\\newcommand{\\infomeanbthree}{%s}", formatC(anc$info_mean_b3, format = "f", digits = 0, big.mark = "{,}")),
   sprintf("\\newcommand{\\gainbtwo}{%s}", fmt(anc$gain_b2)),
   sprintf("\\newcommand{\\corrwithin}{%s}", fmt(mean(c(d$corr["CT1", "CT2"], d$corr["CT3", "CT4"])))),
-  sprintf("\\newcommand{\\corrbetween}{%s}", sub("^-", "\\\\textminus", fmt(mean(d$corr[1:2, 3:4])))),
+  sprintf("\\newcommand{\\corrbetween}{%s}", fmt(mean(d$corr[1:2, 3:4]))), # used in maths mode
   sprintf("\\newcommand{\\rmseDCbone}{%s}", fmt(rm_anchor("DeCovarT (L-BFGS-B)", "CT1 - CT2"), 3)),
   sprintf("\\newcommand{\\rmseGLSbone}{%s}", fmt(rm_anchor("GLS (oracle)", "CT1 - CT2"), 3)),
   sprintf("\\newcommand{\\rmseDCbtwo}{%s}", fmt(rm_anchor("DeCovarT (L-BFGS-B)", "CT3 - CT4"), 3)),
