@@ -311,7 +311,8 @@ jobs:
     name: Update R package version
     needs: pkgdown
     if: github.event_name != 'pull_request'
-    runs-on: ubuntu-latest
+    # ubuntu-latest is 26.04, where setup-r cannot apt-install gdebi-core.
+    runs-on: ubuntu-24.04
     concurrency:
       group: version-${{ github.ref }}
       cancel-in-progress: true
