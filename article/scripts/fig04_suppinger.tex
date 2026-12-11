@@ -3,23 +3,28 @@
 %   a  protocol              Wnt timing and the two 96 h outcomes: standard Wnt
 %                            (normal development) left, early Wnt (abnormal)
 %                            right
-%   b  design of the series  DeCovarT_reproducibility/docs/01-data-suppinger.qmd
-%                            (fig-suppinger-design), one single-cell timeline;
-%                            matched slots coloured by time (values.tex)
+%   b  design of the series  milestone timeline (layout after inspiration/
+%                            wave_milestone.svg): the 12 single-cell slots of
+%                            GSE229513 evenly spaced above the time axis, the 3
+%                            bulk times of GSE229386 below it; pins in the time
+%                            colours (values.tex). Each single-cell pin holds an
+%                            organoid whose cells follow the single-cell shares
+%                            of its slot (organoids.tex, written by the R
+%                            script; outline and positions schematic). The two
+%                            icons are drawn here, after inspiration/ (not
+%                            embedded, not traced).
 %   c-f, h, j, k             ggplot2 block from article/scripts/fig04_suppinger.R
 %   g  lineage routes        after DeCovarT_reproducibility/docs/images/src/
 %                            early_wnt/early_wnt.tex (panel a), in the empty
-%                            slot of row 2 (values.tex: \gslot*)
-%   i  atlas mapping         after DeCovarT_reproducibility/docs/images/src/
-%                            pijuan_mapping/pijuan_mapping.tex, restricted to
-%                            the types scored at 48, 72 or 96 h, ps2024 labels
-%                            from data/dictionaries/pijuan_sala_celltype_map.csv
-%                            (values.tex: \islot*)
+%                            slot of row 2 (values.tex: \gslot*); labels in the
+%                            type colours, markers as in panel f
 % The Waddington landscape and the design with its first layer are in
-% article/scripts/archive/2026-12-09-fig04_suppinger_waddington_cell_lines.tex.
-% The page is 210 mm wide and \blockHeight + 86 mm tall (364 mm, taller than
+% article/scripts/archive/2026-12-09-fig04_suppinger_waddington_cell_lines.tex;
+% the atlas mapping (former panel i) in
+% article/scripts/archive/2026-12-11-fig04_suppinger_atlas_mapping.tex.
+% The page is 210 mm wide and \blockHeight + 96 mm tall (373 mm, taller than
 % A4); at print it is scaled to the page height, so the 7 pt type prints at
-% about 5.7 pt. Panels a and b are placed from the top of the block.
+% about 5.6 pt. Panels a and b are placed from the top of the block.
 %
 % Build, from the DeCovarT repository root:
 %   R_LIBS=$(cd ../DeCovarT_reproducibility && Rscript -e 'cat(.libPaths()[1])' | tail -n 1) \
@@ -53,14 +58,22 @@
 \definecolor{gastrolight}{HTML}{C9D5E0}
 \definecolor{gastrodark}{HTML}{5F7F99}
 \definecolor{grey}{HTML}{9A9A9A}
+\definecolor{marker}{HTML}{B00020}
 \input{../figs/fig04_suppinger/values.tex}
+\input{../figs/fig04_suppinger/organoids.tex}
+% Markers of panel f (monochrome glyphs; Noto Sans has neither the skull nor the half disc).
+\newfontfamily\glyphfont{DejaVu Sans}
+\newcommand{\mabsent}{{\glyphfont\textcolor{ink}{\scalebox{1.3}{☠}}}}
+% one arm only: filled half on the side of that arm (left standard, right early)
+\newcommand{\mstandard}{{\glyphfont\textcolor{marker}{◐}}}
+\newcommand{\mearly}{{\glyphfont\textcolor{marker}{◑}}}
 
 \hyphenpenalty=10000
 \exhyphenpenalty=10000
 
 \newcommand{\sevenpt}{\fontsize{7}{8.4}\selectfont}
 \newcommand{\sixpt}{\fontsize{6}{7.2}\selectfont}
-\newcommand{\fivept}{\fontsize{5}{6}\selectfont}
+\newcommand{\fivept}{\fontsize{5.5}{6.5}\selectfont}
 
 % Styles of the book (docs/_quarto.yml), at 7 pt for the page.
 \tikzset{
@@ -106,6 +119,43 @@
     plot[smooth cycle, tension=0.9] coordinates {(-7,0.6) (-4.6,4.4) (1.4,4.8) (5.6,2) (5,-2.8) (0.4,-4.4) (-5,-3)};
   \draw[ctGut, line width=0.7pt, line cap=round] plot[smooth, tension=0.7] coordinates {(6.4,3.4) (8.6,0.4) (7.4,-3)};}
 
+% Map pin of panel b (after inspiration/map-pointer-pin-icon): a teardrop of
+% radius 4.4 mm, tip at (#1,#2), circle above the tip (#3 = 1) or below it
+% (#3 = -1), gradient in colour #4, ring and white disc holding #5 (drawn in
+% a frame where the disc has radius 1).
+\newcommand{\pin}[5]{%
+  \pgfmathsetmacro{\pinCy}{#2 + #3*1.45*4.4}%
+  \pgfmathsetmacro{\pinS}{-90*#3 + 46.4}%
+  \pgfmathsetmacro{\pinE}{-90*#3 + 313.6}%
+  \shade[left color=#4!40, right color=#4!90!black, draw=#4!80!black, line width=0.3pt]
+    (#1,#2) -- ($(#1,\pinCy)+(\pinS:4.4)$) arc[start angle=\pinS, end angle=\pinE, radius=4.4] -- cycle;
+  \fill[#4!70!black] (#1,\pinCy) circle (3.7);
+  \fill[white] (#1,\pinCy) circle (3.25);
+  \begin{scope}[shift={(#1,\pinCy)}, scale=3.17]#5\end{scope}}
+% Single-cell icon (droplet microfluidics, after inspiration/scrna-diagram.jpg):
+% cells in a channel, beads from a side channel, cells with a bead in oil droplets.
+\newcommand{\scicon}{%
+  \fill[latfill] (0,-1.5) rectangle (17.4,1.5);
+  \fill[latfill] (7.5,-1.5) rectangle (10.5,-5.5);
+  \fill[latfill] (21,0) circle (4.6);
+  \draw[latdraw, line width=0.5pt] (0,1.5) -- (16.6,1.5) (0,-1.5) -- (7.5,-1.5) -- (7.5,-5.5) (10.5,-5.5) -- (10.5,-1.5) -- (16.6,-1.5);
+  \draw[latdraw, line width=0.5pt] (21,0) circle (4.6);
+  \foreach \cx/\cc in {1.5/ctNaive, 3.6/ctEpi, 5.7/ctPS, 12.4/ctCaudal, 14.6/ctPSM} {\fill[\cc] (\cx,0) circle (0.8);}
+  \foreach \cy in {-4.2,-2.6} {\draw[latdraw, fill=white, line width=0.3pt] (9,\cy) circle (0.4);}
+  \foreach \dx/\dy/\cc in {-1.8/1.7/ctGut, 1.7/1.3/ctEctopic, 0/-2/ctSomite} {
+    \draw[latdraw!70, fill=white, line width=0.3pt] (21+\dx,\dy) circle (1.45);
+    \fill[\cc] (21+\dx,\dy) circle (0.75);
+    \draw[latdraw, fill=white, line width=0.25pt] (21+\dx+0.8,\dy-0.8) circle (0.32);}}
+% Bulk icon (a tube with RNA strands of several types, after the bulk tube of
+% inspiration/bulk-vs-single-cell-sequencing.webp), centred, about 13 mm tall.
+\newcommand{\tubeicon}{%
+  \fill[latfill] (-2.78,-0.6) -- (2.78,-0.6) -- (2.7,-2.5) -- (0.55,-6.6) arc[start angle=0, end angle=-180, radius=0.55] -- (-2.7,-2.5) -- cycle;
+  \foreach \wy/\cc in {-1.3/ctPS, -2.3/ctCaudal, -3.3/ctGut, -4.3/ctEctopic} {
+    \draw[\cc, line width=0.6pt] plot[domain=-1.9:1.9, samples=25, smooth] ({\x*(1-0.12*(-\wy-1))}, {\wy+0.25*sin(300*\x)});}
+  \draw[ink!70, line width=0.5pt, line join=round] (-3,4.4) -- (-2.7,-2.5) -- (-0.55,-6.6) arc[start angle=180, end angle=360, radius=0.55] -- (2.7,-2.5) -- (3,4.4);
+  \draw[ink!70, line width=0.5pt, fill=white, rounded corners=0.4pt] (-3.5,4.4) rectangle (3.5,5.6);
+  \draw[ink!70, line width=0.5pt, fill=white, rounded corners=0.6pt] (3.5,5.2) -- (5.2,6.4) -- (5.6,5.8) -- (3.5,4.6);}
+
 % Lineage-route schematic (panel g), after early_wnt.tex of the reproducibility
 % book: columns are the bulk times, rows the scored reference states; no
 % quantity is drawn. #1 node prefix, #2 colour, #3 title, #4 0 standard, 1 early.
@@ -131,16 +181,17 @@
   \node[state] (#1cm)    at (5.0,-2.2) {};
   \node[state] (#1psm)   at (5.0,-3.2) {};
   \node[state] (#1sdf)   at (5.0,-4.2) {};
-  \node[slabel, anchor=east, align=right, left=0.3mm of #1np]  {naïve\\pluripotency};
-  \node[slabel, anchor=east, align=right, left=0.3mm of #1exn] {exiting naïve\\pluripotency};
-  \node[slabel, anchor=east, align=right, left=0.3mm of #1epi] {epiblast};
-  \node[slabel, anchor=south, align=center, above=0.2mm of #1ect72] {ectopic\\pluripotency};
-  \node[slabel, below=0.4mm of #1ps] {primitive streak};
-  \node[slabel, right=0.3mm of #1ect96] {ectopic pluripotency};
-  \node[slabel, right=0.3mm of #1gut] {gut};
-  \node[slabel, right=0.3mm of #1cm]  {caudal mesoderm};
-  \node[slabel, right=0.3mm of #1psm] {pre-somitic mesoderm};
-  \node[slabel, right=0.3mm of #1sdf] {somite diff. front};
+  % labels in the type colours (c, h, k); markers of panel f at the same time
+  \node[slabel, anchor=east, align=right, left=0.3mm of #1np, text=ctNaive]  {\mabsent\,naïve\\pluripotency};
+  \node[slabel, anchor=east, align=right, left=0.3mm of #1exn, text=ctExit] {\mearly\,exiting naïve\\pluripotency};
+  \node[slabel, anchor=east, align=right, left=0.3mm of #1epi, text=ctEpi] {\mstandard\,epiblast};
+  \node[slabel, anchor=south, align=center, above=0.2mm of #1ect72, text=ctEctopic] {ectopic\\pluripotency};
+  \node[slabel, below=0.4mm of #1ps, text=ctPS] {primitive streak};
+  \node[slabel, right=0.3mm of #1ect96, text=ctEctopic] {ectopic pluripotency};
+  \node[slabel, right=0.3mm of #1gut, text=ctGut] {gut};
+  \node[slabel, right=0.3mm of #1cm, text=ctCaudal]  {caudal mesoderm};
+  \node[slabel, right=0.3mm of #1psm, text=ctPSM] {pre-somitic mesoderm};
+  \node[slabel, right=0.3mm of #1sdf, text=ctSomite] {somite diff. front\,\mabsent};
   \draw[route, draw=#2] (#1np) -- (#1exn);
   \ifnum#4=0
     \draw[route, draw=#2] (#1exn) -- (#1epi);
@@ -161,37 +212,21 @@
   \fi
 }
 
-% Mapping (panel i): a gastruloid type (left) and the ps2024 labels
-% aggregated into it (right). #1 y (mm, downwards from the slot top), #2 colour,
-% #3 type, #4 atlas labels.
-\tikzset{
-  mtype/.style={draw=#1, line width=0.7pt, fill=#1!18, rounded corners=1.5pt,
-    text width=25mm, minimum height=3.6mm, inner sep=0.8pt, align=center, font=\fivept},
-  monly/.style={mtype=#1, fill=white},
-  mlab/.style={draw=#1, line width=0.7pt, fill=#1!18, rounded corners=1.5pt,
-    text width=49mm, minimum height=3.6mm, inner xsep=1.5pt, inner ysep=0.8pt, align=left, font=\fivept, anchor=west},
-  mhead/.style={font=\sixpt\bfseries, anchor=south},
-}
-\newcommand{\maprow}[4]{%
-  \node[mtype=#2] (m#2) at (18,-#1) {#3};
-  \node[mlab=#2] (l#2) at (40,-#1) {#4};
-  \draw[line width=0.9pt, draw=#2, {Stealth[length=1.6mm]}-] (m#2.east) -- (l#2.west);}
-
 \begin{document}
 \begin{tikzpicture}[x=1mm, y=1mm]
-\useasboundingbox (0,0) rectangle (210,\blockHeight + 86);
+\useasboundingbox (0,0) rectangle (210,\blockHeight + 93);
 % ---------------------------------------------------------------------------
 % a. Protocol: standard Wnt (normal development) left, early Wnt (abnormal
 %    development) right, on the same time axis.
-\node[letter] at (8,\blockHeight + 84) {a};
-\begin{scope}[shift={(13,\blockHeight + 51)}]
+\node[letter] at (8,\blockHeight + 91) {a};
+\begin{scope}[shift={(13,\blockHeight + 58)}]
   \protocolarm{series}{Standard Wnt, pulse at 48\,h: normal development}
   \wntpulse{29}{17.2}{series}
   \node[font=\sixpt, text=series, anchor=west] at (30.4,22.6) {Wnt};
   \begin{scope}[shift={(58,14)}, scale=0.37]\trunklike\end{scope}
   \node[font=\sixpt, text=series, anchor=west, align=left] at (66,14) {elongated,\\ trunk-like};
 \end{scope}
-\begin{scope}[shift={(110,\blockHeight + 51)}]
+\begin{scope}[shift={(110,\blockHeight + 58)}]
   \protocolarm{accent}{Early Wnt, pulse at 24\,h: abnormal development}
   \wntpulse{17}{16.4}{accent}
   \node[font=\sixpt, text=accent, anchor=west] at (18.4,21.8) {Wnt};
@@ -200,45 +235,42 @@
 \end{scope}
 
 % ---------------------------------------------------------------------------
-% b. Design of the two GEO series (book coordinates, rescaled to the width):
-%    every single-cell slot of GSE229513 on one timeline, the bulk tree of
-%    GSE229386; matched pairs outlined in the colour of their time.
-\node[letter] at (8,\blockHeight + 47) {b};
-\begin{scope}[shift={(27,\blockHeight + 20)}, x=8.7mm, y=6.5mm,
-  slot/.style={circle, minimum size=6.2mm, inner sep=0pt, font=\sixpt, line width=0.6pt,
-    draw=latdraw, fill=latfill},
-  bulk/.style={rectangle, rounded corners=2pt, draw=ink, fill=white, minimum size=6.4mm,
-    inner sep=0.3pt, font=\fontsize{5.5}{6}\selectfont, align=center, line width=0.6pt},
-  link/.style={draw=ink, line width=0.6pt}]
-% single-cell tree
-\node[box] (sc) at (5.5,1.65) {scRNA-seq GSE229513};
-\foreach \t [count=\k from 0] in {0,24,36,48,52,56,60,72,84,96,108,120} {
-  \node[slot] (sc\t) at (\k,0) {\t};
-  \draw[link] (sc.south) -- ++(0,-0.45) -| (sc\t.north);
-}
-\foreach \n/\c in {sc48/t48,sc72/t72,sc96/t96} {\draw[line width=1.4pt, draw=\c] (\n) circle (3.1mm);}
-\node[note, anchor=east] at (-0.6,0) {time (h)};
-\node[note, align=center] at (3,-1.15) {two samples, pooled};
-% bulk tree
-\node[box] (bk) at (15.8,3.4) {Bulk RNA-seq\\ GSE229386};
-\node[box] (std) at (14,1.65) {Standard Wnt\\ (pulse at 48\,h)};
-\node[box] (early) at (17.6,1.65) {Early Wnt\\ (pulse at 24\,h)};
-\foreach \t [count=\k from 0] in {48,72,96} {
-  \node[bulk] (std\t) at (13+\k,0) {\t\\[-1pt]×3};
-  \draw[link] (std.south) -- ++(0,-0.45) -| (std\t.north);
-  \node[bulk] (early\t) at (16.6+\k,0) {\t\\[-1pt]×3};
-  \draw[link] (early.south) -- ++(0,-0.45) -| (early\t.north);
-}
-\draw[link] (bk.south) -- ++(0,-0.3) -| (std.north);
-\draw[link] (bk.south) -- ++(0,-0.3) -| (early.north);
-\node[note, align=center] at (17.6,-1.15) {no single-cell match};
-\foreach \n/\c in {std48/t48,std72/t72,std96/t96} {\draw[line width=1.4pt, draw=\c, rounded corners=2.4pt] ($(\n.south west)+(-0.4mm,-0.4mm)$) rectangle ($(\n.north east)+(0.4mm,0.4mm)$);}
-\node[note, anchor=east] at (15.55,-1.15) {outline colour: the matched single-cell slot};
-% legend, top left (free space above the single-cell tree)
-\node[slot, minimum size=3mm] at (-1,3.55) {};
-\node[note, anchor=west] at (-0.75,3.55) {single-cell slot};
-\node[bulk, minimum size=3mm] at (-1,2.85) {};
-\node[note, anchor=west] at (-0.75,2.85) {bulk time point, 3 biological replicates};
+% b. Design of the two GEO series as a milestone timeline: the 12 single-cell
+%    slots of GSE229513 above the time axis, evenly spaced; the 3 bulk times
+%    of GSE229386 below, under their matched slot, in the same colour.
+\node[letter] at (8,\blockHeight + 59) {b};
+\begin{scope}[shift={(0,\blockHeight + 8)}]
+  % wave: crest at the even slots, trough at the odd ones
+  \def\slotX#1{50+13.4*#1}
+  \draw[ink, line width=1.5pt, line cap=round, -{Stealth[length=2.6mm, width=2.6mm]}]
+    plot[domain=42:203, samples=120, smooth] (\x, {24 + 1.4*cos(13.43284*(\x-50))}); % 180/13.4 deg per mm (180*(x-50) overflows pgf)
+  \node[note, anchor=north east] at (203,20.6) {time (h), slots evenly spaced};
+  \foreach \t [count=\k from 0] in {0,24,36,48,52,56,60,72,84,96,108,120} {
+    \pgfmathsetmacro{\px}{\slotX{\k}}
+    \pgfmathsetmacro{\py}{24 + 1.4*cos(180*\k)}
+    % matched slots in their time colour, the others in the neutral pin colour
+    \def\pc{gastrodark}\def\lc{ink}%
+    \ifnum\t=48 \def\pc{t48}\def\lc{t48}\fi
+    \ifnum\t=72 \def\pc{t72}\def\lc{t72}\fi
+    \ifnum\t=96 \def\pc{t96}\def\lc{t96}\fi
+    \draw[ink!55, line width=0.5pt] (\px,\py) -- (\px,28.6);
+    \pin{\px}{28.6}{1}{\pc}{\csname fourorg\t\endcsname}
+    \draw[fill=white, draw=ink, line width=0.6pt] (\px,\py) circle (0.75);
+    \node[font=\sixpt\bfseries, text=\lc, anchor=south] at (\px,40.2) {\t\,h};
+  }
+  % bulk pins under the matched slots
+  \foreach \t/\k in {48/3,72/7,96/9} {
+    \pgfmathsetmacro{\px}{\slotX{\k}}
+    \draw[ink!55, line width=0.5pt] (\px,22.6) -- (\px,19.4);
+    \pin{\px}{19.4}{-1}{t\t}{\begin{scope}[scale=0.13]\tubeicon\end{scope}}
+    \node[font=\sixpt\bfseries, text=t\t, anchor=north] at (\px,7.6) {\t\,h};
+    \node[font=\fivept, anchor=north] at (\px,4.9) {standard ×3, early ×3};
+  }
+  % icons
+  \begin{scope}[shift={(11,37)}]\scicon\end{scope}
+  \node[font=\sixpt, anchor=north west, align=left] at (10,31.4) {\textbf{scRNA-seq} GSE229513\\ 12 slots, 0–120\,h};
+  \begin{scope}[shift={(17,12.5)}, scale=0.9]\tubeicon\end{scope}
+  \node[font=\sixpt, anchor=west, align=left] at (22,12) {\textbf{bulk RNA-seq}\\ GSE229386\\ 3 times, 2 arms};
 \end{scope}
 
 % ---------------------------------------------------------------------------
@@ -254,43 +286,13 @@
     \armschematic{e}{accent}{early Wnt (pulse at 24\,h)}{1}
   \end{scope}
 \end{scope}
-\begin{scope}[shift={(\gslotX + 20, \gslotY + 3)}]
+\begin{scope}[shift={(\gslotX + 20, \gslotY + 5.5)}]
   \draw[route, draw=ink] (0,0) -- (5,0);
   \node[slabel] at (5.5,0) {route};
   \draw[reduced, draw=ink] (14,0) -- (19,0);
   \node[slabel] at (19.5,0) {reduced route};
-  \node[slabel, text=ink!70] at (36,0) {no quantity};
+  \node[slabel] at (0,-3) {\mabsent\ below 1\,\% (ad hoc) in both arms\quad \mstandard\mearly\ one arm only; filled half: standard | early};
 \end{scope}
 
-% ---------------------------------------------------------------------------
-% i. Expert mapping from the ps2024 atlas labels to the gastruloid types
-%    scored at 48, 72 or 96 h, in the empty slot of row 3.
-\node[letter] at (\islotX, \islotY + \islotH) {i};
-\begin{scope}[shift={(\islotX, \islotY + \islotH)}]
-  \node[mhead] at (18,-6.2) {Suppinger type, 48–96\,h};
-  \node[mhead] at (65,-6.2) {ps2024 labels merged into it (E6.5–E9.5)};
-  \maprow{9}{ctEpi}{Epiblast}{Epiblast}
-  \maprow{13.6}{ctPS}{Primitive streak}{Primitive Streak}
-  \maprow{18.6}{ctGut}{Gut}{Gut tube, Foregut, Midgut, Hindgut, Pharyngeal endoderm, Thyroid primordium}
-  \maprow{23.6}{ctCaudal}{Caudal mesoderm}{Caudal mesoderm}
-  \maprow{28.2}{ctPSM}{Pre-somitic mesoderm}{Presomitic mesoderm, Somitic mesoderm}
-  \maprow{32.8}{ctSomite}{Somite differentiation front}{Posterior somitic tissues}
-  % gastruloid-only states (no atlas counterpart)
-  \node[monly=ctNaive] at (18,-38.6) {Naïve pluripotency};
-  \node[monly=ctExit] at (18,-42.8) {Exiting naïve pluripotency};
-  \node[monly=ctEctopic] at (18,-47) {Ectopic pluripotency};
-  \node[font=\fivept\itshape, text=ink!70, align=center, text width=27mm] at (18,-51.6)
-    {no embryo counterpart:\\ missing from an atlas reference};
-  % atlas classes with no gastruloid type
-  \node[draw=grey, dashed, rounded corners=2pt, inner sep=1.2mm, text width=48mm,
-    align=left, font=\fivept, anchor=north west] at (40,-36.6) {%
-    \textbf{ps2024 classes with no gastruloid type}\\
-    dropped from the matched-atlas reference, kept in the full-atlas reference\\[1pt]
-    \textcolor{clBlood}{\rule{4pt}{4pt}} blood and endothelium\\
-    \textcolor{clLateral}{\rule{4pt}{4pt}} lateral, intermediate and cardiac mesoderm\\
-    \textcolor{clNeural}{\rule{4pt}{4pt}}\,\textcolor{clSurface}{\rule{4pt}{4pt}} neural and surface ectoderm\\
-    \textcolor{clExe}{\rule{4pt}{4pt}} extra-embryonic ectoderm, endoderm, mesoderm\\
-    \textcolor{clNascent}{\rule{4pt}{4pt}}\,\textcolor{clAxial}{\rule{4pt}{4pt}}\,\textcolor{clPGC}{\rule{4pt}{4pt}} nascent, axial mesoderm; germ cells};
-\end{scope}
 \end{tikzpicture}
 \end{document}

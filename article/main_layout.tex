@@ -526,16 +526,21 @@ estimate some of these terms from the bulk cohort, DeCovarT plugs in
 \begin{figure}[ht]
   \centering
   \includegraphics[width=\textwidth]{figs/fig01_pipeline.pdf}
-  \caption{The DeCovarT pipeline, from a single-cell reference to the comparison of compositions
-    between conditions. Cell types CT1--CT4, genes g1--g4 and all values are illustrative.
+  \caption{\textbf{The DeCovarT pipeline, from a single-cell reference to compositions compared between
+    conditions.}
+    \textbf{a},~Two gates and an omnibus test select the cell types and genes of the reference.
+    \textbf{b},~Each bulk sample is fitted by maximising its profile likelihood, at the covariance regularisation
+    level that the bulk samples support best.
+    \textbf{c},~The estimated compositions are compared between conditions.
+    Cell types CT1--CT4, genes g1--g4 and all values are illustrative.
     Arrows show the flow of data from one step to the next.
-    \textbf{a}, Preprocessing and feature selection.
+    (a)~Preprocessing and feature selection.
     Gate~1 removes cell types with fewer than 20 cells in the reference (CT4, 8 cells).
     Gate~2 removes null genes (no expression in any type) and perfect markers (expression in one type only).
     The remaining genes then go through an omnibus test of the cell-type effect, which splits the
     total sum of squares into between-type (\(\mathrm{SS}_B\)) and within-type (\(\mathrm{SS}_W\)) parts;
     g3 is dropped and g4 is kept.
-    \textbf{b}, Deconvolution. Steps 1--3 are repeated for each regularisation level \(\lambda\),
+    (b)~Deconvolution. Steps 1--3 are repeated for each regularisation level \(\lambda\),
     and the \(\lambda\) with the highest summed profile log-likelihood of the bulk samples is kept.
     (1)~Each sample correlation matrix \(\boldsymbol{R}_j\) is shrunk towards the identity.
     (2)~Profile likelihood, in two genes. With
@@ -559,26 +564,12 @@ estimate some of these terms from the bulk cohort, DeCovarT plugs in
     composition and is shown for illustration only.
     Bottom row: the bulk noise model, a fixed-composition sum of independent single cells,
     whose covariance \(\boldsymbol{\Sigma}_i\) is linear in \(\boldsymbol{p}\).
-    \textbf{c}, Downstream analysis: contrasts (log-ratio of treatment to control per type, with an interval),
+    (c)~Downstream analysis: contrasts (log-ratio of treatment to control per type, with an interval),
     an omnibus test of the composition between conditions, and tests for absent cell types.
     Under the null hypothesis, the likelihood-ratio statistic follows
     \(\tfrac12\chi^2_0+\tfrac12\chi^2_1\) when one type is tested absent (a face of the simplex), and
     \(\tfrac14\chi^2_0+\tfrac12\chi^2_1+\tfrac14\chi^2_2\) when two types are tested absent (an edge).}
   \label{fig:overview}
-\end{figure}
-
-\begin{figure}[ht]
-  \centering
-  \includegraphics[width=\textwidth]{"figs/Figure 2_ the synthetic simulation framework.jpg"}
-  \caption{Synthetic simulation framework.
-    Panel~A, left to right and top to bottom:
-    Gram--Schmidt / spectral construction of the mean profiles;
-    stochastic block model and Barab\'asi--Albert precision graphs;
-    Shannon entropy of \(\boldsymbol{p}\) across six types;
-    overlap of two purified Gaussians (linear and quadratic decision boundaries).
-    Panel~B: root-mean-square error, Aitchison distance on the simplex,
-    and the split between theoretical failure of the likelihood and numerical failure of the solver.}
-  \label{fig:scenarios}
 \end{figure}
 
 \subsection{Bivariate toy: two genes, two cell types}
@@ -669,14 +660,19 @@ estimate some of these terms from the bulk cohort, DeCovarT plugs in
 \begin{figure}[ht]
   \centering
   \includegraphics[width=\textwidth]{figs/fig02_bivariate_single_cell.pdf}
-  \caption{Two genes, two cell types: what sets the error of the estimated fraction \(\hat p_{1}\).
-    \textbf{a},~Simulation design. A bulk sums \(n=1000\) cells, \(m_{j}=np_{j}\) of type \(j\), each drawn
+  \caption{\textbf{Two genes, two cell types: what sets the error of the estimated fraction \(\hat p_{1}\).}
+    \textbf{a},~Bulks are sums of simulated cells, fitted by one least-squares and two likelihood solvers.
+    \textbf{b},~At the balanced composition the error is lowest when the genes correlate positively in both types.
+    \textbf{c},~At the unbalanced composition the correlation \(\rho_{1}\) of the dominant type sets the error.
+    \textbf{d},~The overlap of the two types, \(\rho_{1}\) and the Fisher information predict the error and the
+    interval width.
+    (a)~Simulation design. A bulk sums \(n=1000\) cells, \(m_{j}=np_{j}\) of type \(j\), each drawn
     from \(\mathcal N(\boldsymbol\mu_{j},n\boldsymbol R_{j})\); 2 centroid separations \(\times\) 3 compositions
     \(\times\) \(9\times9\) correlation pairs \((\rho_{1},\rho_{2})\), \(N=2000\) bulks per scenario.
     Every fit uses the raw bulk \(\boldsymbol y\); dividing by \(n\) would not change the Fisher information.
-    \textbf{b},~Small centroid separation, balanced composition \(\boldsymbol p^{\star}=(0.5,0.5)\).
+    (b)~Small centroid separation, balanced composition \(\boldsymbol p^{\star}=(0.5,0.5)\).
     Centre: RMSE of \(\hat p_{1}\) (L-BFGS-B) on the \((\rho_{1},\rho_{2})\) grid; one colour scale for
-    \textbf{b} and \textbf{c} (0.13 to 0.36).
+    (b) and (c) (0.13 to 0.36).
     Insets: per-cell density at four tiles, with the \(95\%\) ellipses of the two types; the ring colour links
     the tile, the inset and the side panel.
     Side panels: 50 quantile dots of the Monte Carlo distribution of \(\hat p_{1}\) for \texttt{lsei},
@@ -686,8 +682,8 @@ estimate some of these terms from the bulk cohort, DeCovarT plugs in
     arrows, interval cut at the panel edge.
     LR inversion and the bootstrap reuse the NR fit: in each bulk, both solvers return the same maximiser
     (median difference below \(10^{-5}\)).
-    \textbf{c},~As \textbf{b} at \(\boldsymbol p^{\star}=(0.85,0.15)\).
-    \textbf{d},~Small centroid separation, L-BFGS-B, one point per \((\rho_{1},\rho_{2})\) pair (81 per
+    (c)~As (b) at \(\boldsymbol p^{\star}=(0.85,0.15)\).
+    (d)~Small centroid separation, L-BFGS-B, one point per \((\rho_{1},\rho_{2})\) pair (81 per
     composition); point colour, \(\rho_{2}\); shape and line colour, composition; lines, least-squares fits
     of \(\log\) RMSE per composition, with their \(R^{2}\).
     The highly unbalanced composition \(p_{1}^{\star}=0.99\) is left out: it lies 0.01 from the bound, so the
@@ -705,8 +701,8 @@ estimate some of these terms from the bulk cohort, DeCovarT plugs in
   \label{fig:bivariate}
 \end{figure}
 
-From this simplest synthetic setting, we observe that the overlap was a good proxy of the quality
-    of the estimation: the less the overlap between the two cell distributions, the
+From this simplest synthetic setting (Figure~\ref{fig:bivariate}), we observe that the overlap was a good proxy
+    of the quality of the estimation: the less the overlap between the two cell distributions, the
     better the quality of the estimation.
 
 \subsection{Covariance-driven scenario: twenty genes, three cell types}
@@ -771,21 +767,6 @@ $\boldsymbol{\Sigma}_{j}$ carries the remaining discriminative signal.
         \vignette{R2-covariance-driven.html}{vignette}, \repo{tree/main/output/fig03}{plot books}
 \end{itemize}
 
-\begin{figure}[ht]
-  \centering
-  \includegraphics[width=\textwidth]{figs/Fig4_HD_framework.png}
-  \caption{Covariance-driven scenario.
-    Top left: unscaled mean signature \(\boldsymbol{\mu}\);
-    types 1 and 2 share the high-cosine block, type 3 carries the contrasting block.
-    Networks: scale-free and stochastic-block skeletons.
-    Two descriptor strips, both at high overlap:
-    balanced composition, then highly unbalanced composition
-    (Shannon entropy, overlap, conditioning, divergences; SF/SF and SBM/SBM rows).
-    Forests: mean confidence interval of each method and interval construction, with its coverage and width,
-    for those two regimes.}
-  \label{fig:hd}
-\end{figure}
-
 \subsection{Matched core: what the covariance adds, contrast by contrast}
 \label{sec:sc-hierarchical}
 
@@ -797,25 +778,27 @@ $\boldsymbol{\Sigma}_{j}$ carries the remaining discriminative signal.
         Section~\ref{sec:sc-hierarchical-design}
   \item design: \(J=4\) types in two pairs, tangent basis of three balances (within the first pair, within the second
         pair, between the parents); the covariance carries 65\% of the information on the first within-pair contrast,
-        15\% on the second and none on the parent contrast, at \(n=1000\) cells and the barycentre; a matched control
-        (EEE) gives every type the covariance of the bulk at the truth, so the covariance information is zero and the
-        likelihood reduces to generalised least squares; 144 scenarios of 1000 bulks
+        15\% on the second and none on the parent contrast, at \(n=1000\) cells and the barycentre; the mean profiles
+        of the two types of a lineage have a centred Pearson correlation of 0.90; 36 scenarios of 1000 bulks (the full
+        factorial, with a second correlation and a matched control, is in Appendix~\ref{app:fig07-separability})
   \item results (vignette R2-matched-core):
   \begin{itemize}
     \item the frozen full covariance improves on the marginal variances by at most 4\% of the RMSE (median over
           scenarios); clipping an unconstrained fit multiplies the error on the parent contrast by 2.5 to 5, against
           weighted least squares
-    \item under EEV, the likelihood divides the RMSE of \(p_{1}-p_{2}\) by 2.3, 1.7 and 1.2 at \(n=250\), 1000 and
-          4000; the paired difference to generalised least squares is negative in all 36 cells of the child
-          correlation 0.99 (Monte Carlo standard error at most 0.013); under the matched control the two estimators
-          agree to \(3.5\times10^{-8}\)
-    \item the observed gain follows the Cram\'er--Rao gain in rank (Spearman correlation 0.979) and approaches it
+    \item the likelihood divides the RMSE of \(p_{1}-p_{2}\) by 2.3, 1.6 and 1.2 at \(n=250\), 1000 and 4000 (median
+          over \(G\) and composition); the paired difference to generalised least squares is negative in all 36
+          scenarios (Monte Carlo standard error at most 0.013)
+    \item the observed gain follows the Cram\'er--Rao gain in rank (Spearman correlation 0.980) and approaches it
           as \(n\) and \(G\) grow; at \(n=250\) the simplex bounds the error of generalised least squares and the
-          observed gain is smaller (1.44 against 2.90 at \(G=40\))
-    \item likelihood-ratio intervals of the proportions exist on every bulk and cover at 0.944 to 0.964; Wald
-          intervals are missing on up to 38\% of the bulks, where the estimate lies on a face
-    \item every competitor of Section~\ref{sec:hd} has 1.02 to 5.74 times the RMSE of generalised least squares,
-          under both families
+          observed gain is smaller (1.44 against 2.90 at \(G=40\), composition C1)
+    \item likelihood-ratio intervals of the proportions exist on every bulk and cover at 0.916 to 0.979; Wald
+          intervals are missing on up to 43\% of the bulks, where the estimate lies on a face
+    \item competitors of Section~\ref{sec:hd}, against generalised least squares over the three contrasts: the
+          weighted least-squares family (\emph{DWLS}, NNLS, \emph{DeMixSC}) has 1.02 to 1.47 times its RMSE,
+          \emph{RNA-Sieve} and \emph{ReDeconv} 0.94 to 3.2 times, \emph{MEAD} 0.27 to 11.7 times (below 1 only on \(p_{1}-p_{2}\)
+          at C1 and C2, the compositions closest to the barycentre) and \emph{CIBERSORT} 14 to 140 times on the parent
+          contrast
   \end{itemize}
   \item code and outputs: \repo{blob/main/scripts/fig07_matched_core.R}{script},
         \vignette{R2-matched-core.html}{vignette}, \repo{tree/main/output/fig07}{plot books}
@@ -825,13 +808,53 @@ $\boldsymbol{\Sigma}_{j}$ carries the remaining discriminative signal.
         \repo{blob/main/scripts/fig08_reference_estimation.R}{script}
 \end{itemize}
 
-\begin{figure}[ht]
+The benefit of covariance-aware deconvolution depends on the information available along each cellular
+contrast (Figure~\ref{fig:sc-hierarchical}). Mean-based estimators recover the contrast between the two parental
+lineages: at the anchor scenario, least squares, weighted least squares and generalised least squares reach an RMSE
+of 0.019 to 0.026 on \((p_{1}+p_{2})-(p_{3}+p_{4})\), and DeCovarT 0.020. The contrast between two closely related
+types gains from modelling the composition-dependent covariance: on \(p_{1}-p_{2}\), DeCovarT reaches an RMSE of
+0.122 against 0.197 for generalised least squares. The observed improvement over generalised least squares follows
+the gain predicted by the Fisher information decomposition (Spearman correlation 0.980 over the 72 EEV points at
+\(\varrho_{12}=0.90\)) and approaches this prediction as \(n\) and \(G\) grow. The full likelihood also gives
+narrower intervals: on \(p_{1}-p_{2}\) at the anchor, the mean width of the Wald interval is 0.481, against 0.882
+for the exact generalised least squares interval, and the Wald coverage stays between 0.920 and 0.992 over the
+108 scenario and contrast pairs, on the bulks where the interval exists. Under the matched control, where the
+covariance does not depend on the composition, DeCovarT and generalised least squares agree to
+\(3.5\times10^{-8}\), so the gain comes from the dependence of the covariance on the composition.
+
+\begin{figure}[tbp]
   \centering
-  \fbox{\parbox{0.9\textwidth}{\centering Figure~5 to be assembled from \texttt{output/fig07/}.}}
-  \caption{Matched core.
-    \todo[inline]{Assemble from \texttt{output/fig07}: covariance share and Cram\'er--Rao width against \(n\)
-    (\texttt{fig07c}), the ladder relative to generalised least squares (\texttt{fig07f}) and the paired RMSE
-    difference of the likelihood and generalised least squares (\texttt{fig07e}).}}
+  \includegraphics[width=\textwidth]{figs/fig03_matched_core.pdf}
+  \caption{Matched core: along which cellular contrast does modelling the composition-dependent covariance pay?
+    \textbf{a}, Design. Four cell types in two lineages define three balances: \(\boldsymbol{b}_{1}\) (CT1 against
+    CT2), \(\boldsymbol{b}_{2}\) (CT3 against CT4) and \(\boldsymbol{b}_{3}\) (lineage A against lineage B). Tiles: centred
+    Pearson correlation of the four mean profiles at \(G=80\), for \(\varrho_{12}=0.90\) and 0.99. Arrows mean data
+    flow. DWLS stands for the weighted least-squares family: NNLS gives the same RMSE to \(10^{-10}\) and DeMixSC
+    to 0.03\%.
+    \textbf{b}, Anchor scenario (EEV, \(\varrho_{12}=0.90\), \(G=80\), \(n=1000\), composition C3 \(=(0.45, 0.10,
+    0.35, 0.10)\)). Bars: share of the Fisher information on \(\boldsymbol{b}_{k}\) carried by the means (grey) and by
+    the covariance (colour), \(f_{\mathrm{cov}}\). Curves: expected profile log-likelihood along \(\boldsymbol{b}_{k}\),
+    relative to its maximum, for the full model (blue) and for generalised least squares with the covariance frozen
+    at the truth \(\boldsymbol{p}^{\star}\) (dashed).
+    \textbf{c}, Anchor scenario, from the contrast the means resolve (\(\boldsymbol{b}_{3}\)) to the one the
+    covariance carries (\(\boldsymbol{b}_{1}\)). Gauges: \(f_{\mathrm{cov}}\), green below 0.1, yellow from 0.1 to
+    0.5, red above 0.5. Zooms: 400 purified profiles per type projected on the first two MclustDR directions, the
+    compared pair in colour (lineages for \(\boldsymbol{b}_{3}\)), ellipses holding 95\% of each type; the overlap is
+    that of the projection, since every pair is separable in \(G\) dimensions
+    (Appendix~\ref{app:fig07-separability}). Upper rows:
+    density of the 1000 Monte Carlo estimates of the contrast, median with 50\% and 95\% quantile intervals, RMSE at
+    right; dashed line, truth. Lower rows: mean bounds of the 95\% intervals of the contrast and their coverage, for
+    DeCovarT (Wald, on the bulks where the estimate is interior, and parametric bootstrap) and for generalised least
+    squares (estimate \(\pm 1.96\) times the exact standard deviation at \(\boldsymbol{p}^{\star}\)); the competitors
+    report no interval for a contrast.
+    \textbf{d}, The 36 EEV scenarios at \(\varrho_{12}=0.90\). (i) RMSE of each method divided by that of DeCovarT,
+    log scale, for compositions C1 \(=(0.25, 0.25, 0.25, 0.25)\), C3 and C4 \(=(0.55, 0.05, 0.30, 0.10)\); lines
+    join \(G=80\). On C1 the barycentre is the truth, so methods that shrink towards it (MEAD) fall below 1.
+    (ii) Observed gain (RMSE of generalised least squares over RMSE of DeCovarT) against the Cram\'er--Rao gain;
+    grey arrows join the same contrast, composition and \(n\) from \(G=40\) to 160. (iii) Coverage of the DeCovarT 95\% intervals
+    (Wald and parametric bootstrap) against their mean width divided by the Cram\'er--Rao width at
+    \(\boldsymbol{p}^{\star}\); dashed lines cross at nominal coverage and the bound; filled symbols mark a coverage
+    whose Wilson 95\% interval contains 0.95.}
   \label{fig:sc-hierarchical}
 \end{figure}
 
@@ -851,6 +874,7 @@ $\boldsymbol{\Sigma}_{j}$ carries the remaining discriminative signal.
   \end{itemize}
   \item comparison set: DeCovarT against the mean-only and distribution-aware engines of
         Section~\ref{sec:gap}, on the same genes and the same reference
+  \item first result, early against standard Wnt pulse, with three references: Figure~\ref{fig:gastruloid}
   \item ablation design, run as a factorial on pseudo-bulks of known composition built from
         held-out cells
   \begin{enumerate}
@@ -881,6 +905,40 @@ $\boldsymbol{\Sigma}_{j}$ carries the remaining discriminative signal.
   \item[] \todo[inline]{Potency score: define it from the estimated proportions and validate it
         against the morphotype annotations.}
 \end{itemize}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[height=0.72\textheight]{figs/fig04_suppinger.pdf}
+  \caption{\textbf{Murine gastruloids: how an early Wnt pulse changes the composition.}
+    \textbf{a},~A Wnt pulse at 48~h gives elongated gastruloids at 96~h; a pulse at 24~h gives ovoid gastruloids
+    with an ectopic pluripotent core.
+    \textbf{b},~The series pairs 12 single-cell slots with bulk samples at 48, 72 and 96~h in both arms.
+    \textbf{c},~Composition of the single-cell reference at every slot.
+    \textbf{d},~Genes kept for deconvolution at each bulk time.
+    \textbf{e},~Correlation between the cell-type profiles at each bulk time.
+    \textbf{f},~Change of each cell type between the arms with the Suppinger reference, under three intervals.
+    \textbf{g},~Lineage routes under the two protocols.
+    \textbf{h},~Composition of the ps2024 embryo atlas, every stage.
+    \textbf{j},~Error of the estimated proportions for each method with three references.
+    \textbf{k},~Change of each cell type between the arms with the three references.
+    (b)~Single-cell RNA-seq: GSE229513, 12 slots from 0 to 120~h; bulk RNA-seq: GSE229386, three replicates per arm
+    and time \cite{suppingerMultimodalCharacterizationMurine2023}; organoids in the pins follow the single-cell shares
+    of their slot, outlines and positions schematic.
+    (c,~h)~Stacked alluvials of the annotated single-cell composition; in (c) the slots matched by a bulk time are
+    outlined, and the slots are evenly spaced although the gaps between them are not.
+    (d)~Number of genes kept per time by the permuted Welch \(G\) test (Benjamini--Hochberg, 0.05), against the genes
+    present in every type.
+    (e)~Pearson correlation of the mean negative-binomial Pearson residuals of the cell types, with their clustering.
+    (f)~Log fold change of each type, early against standard, on the scale of \(\log(p_{j}/\text{geometric mean of
+    the parts})\), with 95\% Wald, profile-likelihood and Welch \(t\) intervals (three bulks per arm); glyphs mark
+    the types without an interval: below 1\% in both arms (skull), or present in one arm only (half disc, the filled
+    half giving that arm).
+    (j)~RMSE of the proportions of the standard-Wnt replicates, one dumbbell per method across the three references
+    (Suppinger matched, ps2024 knowledge classes, ps2024 all classes), methods grouped by error model; dashed grey,
+    the lower bound of the atlas (LB).
+    (k)~As (f) with the three references; underlined, a type present in all three references at that time.}
+  \label{fig:gastruloid}
+\end{figure}
 
 \section{Methods}
 \label{sec:methods}
@@ -1552,6 +1610,14 @@ with log-likelihood, for one sample and \(\boldsymbol{\Sigma}(\boldsymbol{p})=\s
   \item intervals of DeCovarT: Wald, likelihood-ratio inversion and oracle (Cram\'er--Rao half-width from the expected
         information at the truth) on every bulk; percentile parametric bootstrap (\(B=999\)) on the first 200 bulks of
         each scenario
+  \item likelihood-ratio intervals of a contrast \(\boldsymbol{u}^{\top}\boldsymbol{p}\) (\(p_{1}-p_{2}\), \(p_{3}-p_{4}\) and the
+        parent contrast), on the stored bulks of the 36 EEV scenarios with \(\varrho=0.90\), known scales: the restricted
+        maximum at \(\boldsymbol{u}^{\top}\boldsymbol{p}=c\) is taken over the slice
+        \(\{\boldsymbol{p}\ge0,\ \mathbf{1}^{\top}\boldsymbol{p}=1,\ \boldsymbol{u}^{\top}\boldsymbol{p}=c\}\), parametrised by a basis of
+        the complement of \(\operatorname{span}\{\mathbf{1},\boldsymbol{u}\}\) from a strictly positive point, and the
+        search for the endpoints runs over \([\min_{j}u_{j},\max_{j}u_{j}]\) (ledger V63;
+        \texttt{confint\_profile\_single\_cell(contrast = )}); with \(\boldsymbol{u}=\boldsymbol{e}_{j}\) the intervals
+        reproduce those of the proportions to \(4\times10^{-7}\) on 20 bulks
   \item pre-specified criteria (shares, condition numbers, positivity, closed forms of the information) passed on the
         144 scenarios before any fit; closed forms checked in the verification ledger (V55)
 \end{itemize}
@@ -1568,6 +1634,19 @@ with log-likelihood, for one sample and \(\boldsymbol{\Sigma}(\boldsymbol{p})=\s
   \item one technical scRNA-seq experiment: cells are draws from one specimen, not biological
         replicates \cite{zimmermanPracticalSolutionPseudoreplication2021,squairConfrontingFalseDiscoveries2021}
   \item models are fitted separately at each time point; types with fewer than 20 cells are left out
+  \item atlas references (Figure~4j,k): at each time, both ps2024 references draw as many atlas cells as
+        Suppinger has scored cells. The knowledge-classes draw samples only atlas labels with a Suppinger
+        counterpart; the all-classes draw samples every label, so extra-embryonic, blood, lateral and neural
+        classes take most of the same total. At 96\,h caudal mesoderm has 96 cells in the knowledge-classes draw
+        and fewer than 20 in the all-classes draw, which therefore leaves it out
+  \item only cell types present in every bulk sample enter the model. At 96\,h, pre-somitic mesoderm in the
+        knowledge-classes reference is estimated at 0 in some early-Wnt samples (mean 0.6\,\%) and is dropped
+        with somite and paraxial mesoderm. At 48\,h that reference holds two classes, epiblast and primitive
+        streak; the standard arm deconvolves to 100\,\% epiblast, as with the Suppinger reference, so fewer than
+        two parts remain, no model is fitted and no interval exists. The all-classes reference holds five classes
+        at 48\,h, keeps both parts non-zero and yields intervals
+  \item Figure~4j: each point is the mean RMSE over the three standard-Wnt replicates; the version with replicate
+        ranges is kept for the supplement
   \item[] \todo[inline]{Extract batches, viability and matched bulk profiles, if any, and state which
         analyses use them.}
 \end{itemize}
@@ -1662,6 +1741,44 @@ with log-likelihood, for one sample and \(\boldsymbol{\Sigma}(\boldsymbol{p})=\s
 \end{itemize}
 
 
+
+\subsection{When modelling the covariance pays}
+\label{sec:when-covariance-pays}
+
+\begin{itemize}
+  \item scope of the matched-core result (Section~\ref{sec:sc-hierarchical}, Figure~\ref{fig:sc-hierarchical})
+  \begin{itemize}
+    \item DeCovarT does not lead on every contrast: it gains most along the covariance-dominated contrast
+          \(p_{1}-p_{2}\), less along \(p_{3}-p_{4}\), and matches generalised least squares along the parent
+          contrast
+    \item not every competitor resolves the parent contrast: \emph{CIBERSORT} has 14 to 140 times the RMSE of
+          generalised least squares in this design, where the common positive shift and its own standardisation
+          interact; the defensible claim concerns mean-based estimators fitted on the simplex, not every method
+    \item Cram\'er--Rao predictions are local and asymptotic, not finite-sample guarantees: at small \(n\) the
+          simplex bounds the error of the mean-only estimators, so the observed gain stays below the predicted
+          one (1.44 against 2.90 at \(G=40\), \(n=250\))
+    \item the matched EEE control of the appendix locates the gain in the composition dependence of the covariance,
+          not in the optimiser (Appendix~\ref{app:fig07-separability})
+    \item oracle weighted and generalised least squares return the same estimate of both within-lineage
+          contrasts on every bulk with an interior solution, because the whitened design columns of the children
+          span a subspace invariant under the composition-dependent part of the covariance (ledger V62a--V62d);
+          the two estimators differ only along the parent contrast off the barycentre, by up to 5\% of the
+          standard deviation
+  \end{itemize}
+  \item two regimes, cells against genes
+  \begin{itemize}
+    \item along a decoupled contrast the information is \(I_{T}(n)=nM_{T}+C_{T}\): the mean part grows with the
+          number of cells and the covariance part does not, so the covariance share falls as \(n\) grows; from 65\%
+          at \(n=1000\) it reaches 31.7\% at \(n=4000\), a predicted gain of 1.21 in standard deviation (ledger V62e)
+    \item in this design both parts grow in proportion to the number of genes, so \(G\) narrows the intervals at
+          a fixed share, and the observed gain approaches the predicted one (1.86 at \(G=80\) and 2.40 at
+          \(G=160\), against 2.90, at \(n=250\))
+    \item the favourable regime for DeCovarT is therefore many genes and a moderate number of cells per bulk
+    \item caution: adding genes adds correlated features, not independent observations, so the asymptotic
+          normality of the estimator in \(G\) holds for this covariance construction and has to be argued model by
+          model
+  \end{itemize}
+\end{itemize}
 
 \subsection{Improve DeCovarT}
 \label{sec:improve}

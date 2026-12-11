@@ -497,6 +497,36 @@ L'article doit présenter le gain CR comme une limite atteinte pour $n$ et
 $G$ grands, pas comme une prédiction à chaque taille.
 :::
 
+## Pourquoi WLS et GLS donnent les mêmes estimations {#sec-res-wls-gls}
+
+::: {.claude}
+**Constat de Claude Code** (registre <!-- chk: V62a V62b V62c V62d -->V62a
+à V62d). Hypothèse avancée : même biais, et des intervalles GLS plus
+conservateurs parce que GLS tient compte de la dépendance entre gènes. La
+première moitié tient, la seconde est inversée.
+
+- La diagonale de $\boldsymbol S_W(\boldsymbol p)$ vaut $\kappa\mathbf D$
+  pour tout $\boldsymbol p$, donc le poids du WLS oracle est
+  $\boldsymbol S_W(\boldsymbol p_0)^{-1}$ partout ; en
+  $\boldsymbol p_0$, WLS et GLS sont le même estimateur.
+- Hors de $\boldsymbol p_0$, après blanchiment par $\mathbf D^{-1/2}$, la
+  covariance d'erreur vaut $\kappa(\mathbf I+\delta(a\mathbf H_1+b\mathbf H_2))$.
+  Elle envoie l'espace des deux colonnes enfants du plan dans lui-même
+  (condition de Zyskind–Kruskal) : WLS et GLS rendent la même estimation
+  de $p_1-p_2$ et de $p_3-p_4$ sur tout bulk à solution intérieure. Dans le
+  benchmark, l'écart par bulk est de $10^{-13}$ sur ces bulks.
+- La colonne parents sort de cet espace : GLS y est moins variable, rapport
+  d'écarts-types prédit 1,009, 1,022 et 1,051 en C2, C3 et C4, observé
+  1,010, 1,03 et 1,07 sur les bulks intérieurs. Les 2 % de gain du GLS sur
+  $p_3-p_4$ dans le tableau des médianes viennent des bulks sur une face,
+  où les deux ajustements contraints diffèrent.
+- Les deux estimateurs sont sans biais. Ce qui change, c'est la variance
+  annoncée : un WLS qui suppose des gènes indépendants annonce un
+  écart-type 4,5 % à 13 % plus grand que sa dispersion réelle sur les
+  contrastes enfants. C'est donc l'intervalle WLS naïf qui est
+  conservateur ; l'intervalle GLS a la bonne largeur.
+:::
+
 ## Couverture des intervalles {#sec-res-ic}
 
 ::: {.claude}

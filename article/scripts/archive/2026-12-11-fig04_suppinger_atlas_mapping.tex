@@ -1,0 +1,71 @@
+% Archived 2026-12-11 from fig04_suppinger.tex (panel i), kept for the
+% supplement: expert mapping from the ps2024 atlas labels to the gastruloid
+% types scored at 48, 72 or 96 h, after DeCovarT_reproducibility/docs/images/
+% src/pijuan_mapping/pijuan_mapping.tex; ps2024 labels from
+% data/dictionaries/pijuan_sala_celltype_map.csv. Colours: values.tex.
+%
+% Build, from article/scripts/archive (after article/scripts/fig04_suppinger.R):
+%   latexmk -lualatex -outdir=../../figs/fig04_suppinger/archive 2026-12-11-fig04_suppinger_atlas_mapping.tex
+\documentclass[border=1mm]{standalone}
+\usepackage{iftex}
+\ifPDFTeX
+  \PackageError{fig04i}{Use LuaLaTeX}{}
+\fi
+\usepackage{fontspec}
+\setmainfont{Noto Sans}[Ligatures=CommonOff]
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{HTML}{1C2B24}
+\definecolor{grey}{HTML}{9A9A9A}
+\input{../../figs/fig04_suppinger/values.tex}
+
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\newcommand{\sixpt}{\fontsize{6}{7.2}\selectfont}
+\newcommand{\fivept}{\fontsize{5}{6}\selectfont}
+
+% A gastruloid type (left) and the ps2024 labels aggregated into it (right).
+% #1 y (mm, downwards from the top), #2 colour, #3 type, #4 atlas labels.
+\tikzset{
+  every node/.style={text=ink},
+  mtype/.style={draw=#1, line width=0.7pt, fill=#1!18, rounded corners=1.5pt,
+    text width=25mm, minimum height=3.6mm, inner sep=0.8pt, align=center, font=\fivept},
+  monly/.style={mtype=#1, fill=white},
+  mlab/.style={draw=#1, line width=0.7pt, fill=#1!18, rounded corners=1.5pt,
+    text width=49mm, minimum height=3.6mm, inner xsep=1.5pt, inner ysep=0.8pt, align=left, font=\fivept, anchor=west},
+  mhead/.style={font=\sixpt\bfseries, anchor=south},
+}
+\newcommand{\maprow}[4]{%
+  \node[mtype=#2] (m#2) at (18,-#1) {#3};
+  \node[mlab=#2] (l#2) at (40,-#1) {#4};
+  \draw[line width=0.9pt, draw=#2, {Stealth[length=1.6mm]}-] (m#2.east) -- (l#2.west);}
+
+\begin{document}
+\begin{tikzpicture}[x=1mm, y=1mm]
+  \node[mhead] at (18,-6.2) {Suppinger type, 48–96\,h};
+  \node[mhead] at (65,-6.2) {ps2024 labels merged into it (E6.5–E9.5)};
+  \maprow{9}{ctEpi}{Epiblast}{Epiblast}
+  \maprow{13.6}{ctPS}{Primitive streak}{Primitive Streak}
+  \maprow{18.6}{ctGut}{Gut}{Gut tube, Foregut, Midgut, Hindgut, Pharyngeal endoderm, Thyroid primordium}
+  \maprow{23.6}{ctCaudal}{Caudal mesoderm}{Caudal mesoderm}
+  \maprow{28.2}{ctPSM}{Pre-somitic mesoderm}{Presomitic mesoderm, Somitic mesoderm}
+  \maprow{32.8}{ctSomite}{Somite differentiation front}{Posterior somitic tissues}
+  % gastruloid-only states (no atlas counterpart)
+  \node[monly=ctNaive] at (18,-38.6) {Naïve pluripotency};
+  \node[monly=ctExit] at (18,-42.8) {Exiting naïve pluripotency};
+  \node[monly=ctEctopic] at (18,-47) {Ectopic pluripotency};
+  \node[font=\fivept\itshape, text=ink!70, align=center, text width=27mm] at (18,-51.6)
+    {no embryo counterpart:\\ missing from an atlas reference};
+  % atlas classes with no gastruloid type
+  \node[draw=grey, dashed, rounded corners=2pt, inner sep=1.2mm, text width=48mm,
+    align=left, font=\fivept, anchor=north west] at (40,-36.6) {%
+    \textbf{ps2024 classes with no gastruloid type}\\
+    dropped from the matched-atlas reference, kept in the full-atlas reference\\[1pt]
+    \textcolor{clBlood}{\rule{4pt}{4pt}} blood and endothelium\\
+    \textcolor{clLateral}{\rule{4pt}{4pt}} lateral, intermediate and cardiac mesoderm\\
+    \textcolor{clNeural}{\rule{4pt}{4pt}}\,\textcolor{clSurface}{\rule{4pt}{4pt}} neural and surface ectoderm\\
+    \textcolor{clExe}{\rule{4pt}{4pt}} extra-embryonic ectoderm, endoderm, mesoderm\\
+    \textcolor{clNascent}{\rule{4pt}{4pt}}\,\textcolor{clAxial}{\rule{4pt}{4pt}}\,\textcolor{clPGC}{\rule{4pt}{4pt}} nascent, axial mesoderm; germ cells};
+\end{tikzpicture}
+\end{document}

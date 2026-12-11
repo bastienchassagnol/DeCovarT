@@ -1,21 +1,25 @@
-% Figure 3 of article/main_layout.tex: the matched core in G = 20 genes under
-% the single-cell law (vignettes/R2-matched-core.qmd), on one portrait A4 page.
+% Figure 3 of article/main_layout.tex: the hierarchical matched core, four
+% cell types in two lineages, single-cell law (vignettes/R2-matched-core.qmd),
+% on one portrait A4 page. Arrows in panel a mean data flow.
 %
-%   a    workflow: cells summed into a bulk, design (with the Gram cosines and
-%        the mean signature), methods, read-outs; next steps R4 (reference
-%        estimation) and S9 (hierarchical bridge); the Fisher information on p
-%        split into a mean card (green) and a covariance card (red), drawn
-%        after the loss-term cards of ENIGMA, Fig. 1b (Wang et al. 2022,
-%        bioRxiv 10.1101/2021.06.30.450493; layout idea only, nothing copied)
-%   b    two axes: cells per bulk n and the covariance family (EEV -> VII);
-%        at each corner the per-cell bulk law in the plane where the EEV
-%        covariances act, with its two eigen-axes and volume, next to the
-%        interval forest and the Monte Carlo law of p_1 hat
-%   c    share of the information from the means and from the covariances
-%   d    gain of the best DeCovarT optimiser over GLS frozen at p*
+%   a    simulation framework: generative model with the lineage tree (centred
+%        Pearson correlation of the mean profiles on the branches), scenarios,
+%        bulks, methods, then performance and inference
+%   b    anchor scenario: share of the Fisher information carried by the
+%        means and by the covariance along each contrast, the two terms of
+%        that information, and the expected profile log-likelihood (full
+%        model against GLS frozen at p*)
+%   c    a road from the contrast the means resolve (parents) to the one the
+%        covariance carries (CT1 - CT2): at each stop a gauge of the
+%        covariance share, the purified profiles (MclustDR plane), the Monte
+%        Carlo estimates of seven methods and the mean 95% intervals of
+%        DeCovarT (LR inversion, bootstrap, Wald)
+%   d    RMSE relative to DeCovarT over the 36 EEV scenarios
+%   e    RMSE of the child contrasts against their Cramer-Rao SD
+%   f    calibration of the DeCovarT intervals on the child contrasts
 %
-% Glyphs: article/scripts/fig03_matched_core.R. Build, from the DeCovarT
-% repository root:
+% Glyphs and values.tex: article/scripts/fig03_matched_core.R. Build, from the
+% DeCovarT repository root:
 %   Rscript --no-save --no-restore article/scripts/fig03_matched_core.R
 %   cd article/scripts && latexmk -lualatex -outdir=../figs fig03_matched_core.tex
 %   latexmk -c -outdir=../figs fig03_matched_core.tex
@@ -27,6 +31,7 @@
 \fi
 \usepackage{fontspec}
 \setmainfont{Noto Sans}
+\newfontfamily\emojifont{Noto Color Emoji}[Renderer=HarfBuzz]
 \usepackage{amsmath,amssymb,bm}
 \usepackage{graphicx}
 \usepackage{xcolor}
@@ -34,187 +39,227 @@
 \usetikzlibrary{arrows.meta,positioning,calc}
 \input{../macros.tex}
 \graphicspath{{../figs/fig03_matched_core/}}
+\input{../figs/fig03_matched_core/values.tex}
 
 \definecolor{ink}{HTML}{1C2B24}
 \definecolor{latfill}{HTML}{DAE9FB}
 \definecolor{latdraw}{HTML}{4477B5}
-\definecolor{obsfill}{HTML}{C9CDD3}
-\definecolor{obsdraw}{HTML}{747B86}
-% information from the means / the covariances; keep in step with the R script
-\definecolor{infomean}{HTML}{5AAE61}
-\definecolor{infocov}{HTML}{B2182B}
+% lineages and cell types (keep in step with type_colours in the R script)
+\definecolor{linA}{HTML}{D55E00}
+\definecolor{linB}{HTML}{497DAD}
+\definecolor{ctone}{HTML}{D55E00}
+\definecolor{cttwo}{HTML}{F2A65A}
+\definecolor{ctthree}{HTML}{2B5C8A}
+\definecolor{ctfour}{HTML}{8DB7DE}
+\definecolor{other}{HTML}{C9C9C9}
+\definecolor{root}{HTML}{258579}
+% gauge zones = contrast colours
+\definecolor{zgreen}{HTML}{3E8E41}
+\definecolor{zyellow}{HTML}{E3A008}
+\definecolor{zred}{HTML}{C62828}
+\definecolor{road}{HTML}{3A4750}
+\definecolor{meanbar}{HTML}{9AA5B1}
+\definecolor{meantext}{HTML}{5B6670}
+\definecolor{boxd}{HTML}{56B4E9}
+\definecolor{boxe}{HTML}{7B61B5}
+\definecolor{boxf}{HTML}{E69F00}
+% method label colours: \definecolor{m...} in values.tex
 
 \hyphenpenalty=10000
 \newcommand{\sevenpt}{\fontsize{7}{8.4}\selectfont}
 \newcommand{\sixpt}{\fontsize{6}{7.2}\selectfont}
+\newcommand{\fivept}{\fontsize{5.5}{6.6}\selectfont}
 \newcommand{\bmu}{\tilde{\boldsymbol{\mu}}}
-\newcommand{\SW}[1]{\boldsymbol\Sigma_{W,#1}}
+\newcommand{\SW}{\boldsymbol S_W}
+\newcommand{\emo}[1]{{\emojifont #1}}
 
 \tikzset{
   every node/.style={text=ink},
   box/.style={rectangle, rounded corners=2.5pt, draw=ink, fill=white, line width=0.6pt,
-    align=flush center, inner sep=1.2mm, font=\sevenpt, minimum height=22mm},
+    align=flush center, inner sep=1.2mm, font=\sixpt, minimum height=22mm},
   keybox/.style={box, draw=latdraw, fill=latfill},
-  dimbox/.style={box, draw=obsdraw, fill=obsfill!45, dashed},
   edge/.style={-{Stealth[length=2mm]}, line width=0.6pt, draw=ink},
   letter/.style={font=\bfseries\fontsize{8}{9.6}\selectfont, anchor=north west, inner sep=0pt},
-  ptitle/.style={font=\bfseries\sevenpt, anchor=north west, inner sep=0pt},
+  title/.style={font=\bfseries\sevenpt, anchor=north west, inner sep=0pt},
   small/.style={font=\sixpt, align=center, inner sep=0.6pt},
-  chip/.style={font=\bfseries\sixpt, anchor=south west, inner sep=0pt},
-  card/.style={rounded corners=3pt, line width=0.6pt},
+  tiny/.style={font=\fivept, align=center, inner sep=0.4pt},
+  note/.style={font=\fivept, align=left, inner sep=0pt, anchor=north west},
 }
 
-% Grid pictogram of a #3 x #4 matrix, lower-left corner (#1,#2), cell 1.6 mm,
-% tinted with colour #5; the diagonal is darker when #6 = 1.
-\newcommand{\gridmat}[6]{%
-  \foreach \i in {1,...,#3} {\foreach \j in {1,...,#4} {
-    \pgfmathsetmacro{\shade}{(#6 == 1 && \i == \j) ? 70 : 25}
-    \filldraw[fill=#5!\shade!white, draw=white, line width=0.3pt]
-      (#1+1.6*\j-1.6, #2+1.6*#3-1.6*\i) rectangle ++(1.6,1.6);
-  }}}
-% Zoom link from the circle (#1,#2) radius #3 to the circle (#4,#5) radius #6
-% (outer tangents, light fill), as in Figure 2.
-\newcommand{\zoomlink}[7]{%
-  \pgfmathsetmacro{\zdx}{#4-#1}\pgfmathsetmacro{\zdy}{#5-#2}
-  \pgfmathsetmacro{\zth}{atan2(\zdy,\zdx)}
-  \pgfmathsetmacro{\zbe}{acos((#3-#6)/sqrt(\zdx*\zdx+\zdy*\zdy))}
-  \coordinate (za1) at ($(#1,#2)+(\zth+\zbe:#3)$);
-  \coordinate (za2) at ($(#4,#5)+(\zth+\zbe:#6)$);
-  \coordinate (zb1) at ($(#1,#2)+(\zth-\zbe:#3)$);
-  \coordinate (zb2) at ($(#4,#5)+(\zth-\zbe:#6)$);
-  \fill[#7, opacity=0.10] (za1) -- (za2) -- (zb2) -- (zb1) -- cycle;
-  \draw[#7, line width=0.5pt] (za1) -- (za2) (zb1) -- (zb2);
-  \draw[#7, line width=0.8pt] (#1,#2) circle (#3);}
+% Circular inset of glyph #1 centred at (#2,#3), radius #4, ring colour #5.
 \newcommand{\circleinset}[5]{%
+  \fill[white] (#2,#3) circle (#4);
   \begin{scope}
     \clip (#2,#3) circle (#4);
-    \fill[white] (#2,#3) circle (#4);
     \node[inner sep=0pt] at (#2,#3) {\includegraphics{#1}};
   \end{scope}
-  \draw[#5, line width=1pt] (#2,#3) circle (#4);}
-% Density glyph #1 (36 x 36 mm) centred at (#2,#3), framed.
-\newcommand{\density}[3]{%
-  \node[inner sep=0pt] at (#2,#3) {\includegraphics{#1}};
-  \draw[ink!60, line width=0.4pt] (#2-18,#3-18) rectangle (#2+18,#3+18);}
-% Forest + dots glyph #1 (62 x 46 mm) at south-west corner (#2,#3), label #4.
-\newcommand{\cornerpanel}[4]{%
-  \node[anchor=south west, inner sep=0pt] at (#2,#3) {\includegraphics{#1}};
-  \draw[ink, line width=1pt] (#2,#3+46.6) -- ++(62,0);
-  \node[chip] at (#2+0.5,#3+47.4) {#4};}
+  \draw[#5, line width=1.2pt] (#2,#3) circle (#4);}
+% Legend key: dot of colour #1 then label #2, from the current point.
+\newcommand{\key}[2]{\tikz[baseline=-0.6ex]\fill[#1] (0,0) circle (0.75mm);\,#2}
+% Map pin (fig04): tip at (#1,#2), circle above (#3 = 1) or below (#3 = -1),
+% colour #4, content #5 in a frame where the white disc has radius 1.
+\newcommand{\pin}[5]{%
+  \pgfmathsetmacro{\pinCy}{#2 + #3*1.45*4.4}%
+  \pgfmathsetmacro{\pinS}{-90*#3 + 46.4}%
+  \pgfmathsetmacro{\pinE}{-90*#3 + 313.6}%
+  \shade[left color=#4!40, right color=#4!90!black, draw=#4!80!black, line width=0.3pt]
+    (#1,#2) -- ($(#1,\pinCy)+(\pinS:4.4)$) arc[start angle=\pinS, end angle=\pinE, radius=4.4] -- cycle;
+  \fill[#4!70!black] (#1,\pinCy) circle (3.7);
+  \fill[white] (#1,\pinCy) circle (3.25);
+  \begin{scope}[shift={(#1,\pinCy)}, scale=3.17]#5\end{scope}}
+% Gauge of the covariance share f in [0, 1], centre (#1,#2), radius #3, value #4
+% (printed as #5): green f < 0.1, yellow 0.1-0.5, red > 0.5; needle at 180(1 - f).
+\newcommand{\gaugezone}[5]{%
+  \fill[\gzc] ($(#1,#2)+(#4:#3)$) arc[start angle=#4, end angle=#5, radius=#3]
+    -- ($(#1,#2)+(#5:#3*0.62)$) arc[start angle=#5, end angle=#4, radius=#3*0.62] -- cycle;}
+\newcommand{\gauge}[5]{%
+  \fill[black!8] ($(#1,#2)+(180:#3*1.08)$) arc[start angle=180, end angle=0, radius=#3*1.08] -- cycle;
+  \def\gzc{zgreen}\gaugezone{#1}{#2}{#3}{180}{162}
+  \def\gzc{zyellow}\gaugezone{#1}{#2}{#3}{162}{90}
+  \def\gzc{zred}\gaugezone{#1}{#2}{#3}{90}{0}
+  \foreach \t in {0,0.1,0.5,1} {
+    \draw[white, line width=0.5pt] ($(#1,#2)+({180-180*\t}:#3*0.62)$) -- ($(#1,#2)+({180-180*\t}:#3)$);}
+  \node[tiny, anchor=north] at ($(#1,#2)+(-#3*0.81,0)$) {0};
+  \node[tiny, anchor=north] at ($(#1,#2)+(#3*0.81,0)$) {1};
+  \node[tiny, anchor=south] at ($(#1,#2)+(0,#3*1.08)$) {0.5};
+  \pgfmathsetmacro{\gang}{180-180*#4}
+  \draw[ink, line width=1pt, line cap=round] (#1,#2) -- ++(\gang:#3*0.78);
+  \fill[ink] (#1,#2) circle (1.1);
+  \fill[white] (#1,#2) circle (0.45);
+  \node[font=\bfseries\sixpt, anchor=north, inner sep=0.5pt] at (#1,#2-1.4) {$f_{\mathrm{cov}}=#5$};}
+% Panel b card: frame x0..x1, y0..y1 in colour #5, header #6, covariance share
+% #7 (number), glyph #8, Fisher information #9 (right column).
+\newcommand{\infocard}[9]{%
+  \fill[#5!7, draw=#5!80!black, line width=0.5pt, rounded corners=3pt] (#1,#3) rectangle (#2,#4);
+  \node[font=\bfseries\sixpt, anchor=north west, inner sep=0pt] at (#1+2,#4-1.6) {#6};
+  \pgfmathsetmacro{\barw}{#2-#1-4}
+  \fill[meanbar] (#1+2,#4-10.6) rectangle ++({\barw*(1-#7)},3.2);
+  \fill[#5] ({#1+2+\barw*(1-#7)},#4-10.6) rectangle (#2-2,#4-7.4);
+  \node[tiny, anchor=north west, text=meantext] at (#1+2,#4-10.9) {means};
+  \node[tiny, anchor=north east, text=#5!70!black] at (#2-2,#4-10.9) {covariance};
+  \node[anchor=south west, inner sep=0pt] at (#1+1,#3+1) {\includegraphics{#8}};
+  \node[note, text width=27mm] at (#2-28.5,#4-15.5) {#9};}
+% Summary box of panels d-f: x0..x1, y0..y1, colour, letter, header.
+\newcommand{\sumbox}[7]{%
+  \fill[#5!7, rounded corners=4pt] (#1,#3) rectangle (#2,#4);
+  \draw[#5!60, line width=0.6pt, rounded corners=4pt] (#1,#3) rectangle (#2,#4);
+  \node[letter] at (#1+1.5,#4-1.3) {#6};
+  \node[font=\bfseries\sevenpt, anchor=north west, inner sep=0pt, align=left] at (#1+6,#4-1.6) {#7};}
+
+% --- road geometry (mm) ------------------------------------------------------
+\def\laneA{206}\def\laneB{163}\def\laneC{120}
+\def\roadL{24}\def\roadR{186}\def\roadw{5}
 
 \begin{document}
 \begin{tikzpicture}[x=1mm, y=1mm]
 \useasboundingbox (0,0) rectangle (210,297);
 
-% ===================== a. workflow and information ==========================
-\node[letter] at (3,295) {a};
-\node[ptitle] at (8,295) {Twenty genes, three cell types: a bulk is the sum of $n$ cells};
-\node[keybox, text width=44mm] (T) at (27,279)
-  {$m_j=np_j$ cells, each $\sim\mathcal N(\bmu_{\cdot j},\SW{j})$, summed into the bulk $\boldsymbol y$\\[2pt]
-   per cell, $\boldsymbol z=\boldsymbol y/n\sim\mathcal N\bigl(\bmu\boldsymbol p,\;\tfrac1n\boldsymbol S(\boldsymbol p)\bigr)$,\\
-   $\boldsymbol S(\boldsymbol p)=\sum_jp_j\SW{j}$};
-\node[box, minimum width=60mm, minimum height=26mm] (D) at (87,279) {};
-\node[anchor=west, text width=34mm, font=\sevenpt, align=left, inner sep=0pt] at (58.5,279)
-  {EEV or VII\\ $\times$ $f^\star\in\{0,0.025,0.05,0.1\}$\\ $\times$ 3 compositions\\
-   $\times$ $n\in\{10^2,10^3,10^4\}$\\ $\times$ 5 realisations\\[1pt]
-   {\sixpt $G=20$, $J=3$, $\kappa=1008$, scales known}};
-\node[inner sep=0pt, anchor=south west] at (93.5,270.5) {\includegraphics{panel_gram.pdf}};
-\node[inner sep=0pt, anchor=south west] at (109,269.5) {\includegraphics{panel_sig.pdf}};
-\node[small, anchor=south] at (101,288.2) {cosines of $\bmu_{\cdot j}$};
-\node[small, anchor=north] at (113,269.3) {$\bmu$};
-\node[box, text width=17mm] (S) at (132,279) {$N=1000$ bulks per scenario};
-\node[box, text width=31mm, font=\sixpt] (M) at (164.5,279)
-  {mean only: \texttt{lsei}, CIBERSORT\\[1pt] GLS frozen at $\boldsymbol p^\star$\\[1pt]
-   DeCovarT: Newton--Raphson (NR), L-BFGS-B, Firth\\[1pt] competitors (200 bulks): MuSiC, RNA-Sieve, \ldots};
-\node[box, text width=10.5mm, font=\sixpt] (R) at (200.5,279) {RMSE,\\ coverage,\\ $f_{\mathrm{cov}}$};
-\draw[edge] (T) -- (D);
+% ===================== a. simulation framework ===================================
+\node[letter] at (3,296) {a};
+\node[title] at (8,296) {Simulation framework: two lineages of two closely related cell types};
+% generative model: lineage tree (left) and law (right)
+\node[keybox, minimum width=85mm, minimum height=28mm] (G) at (45.5,276.5) {};
+\begin{scope}[shift={(0,0)}]
+  \node[box, draw=root, fill=root!8, font=\bfseries\fivept, inner sep=0.7mm, minimum height=0pt] (R) at (25,287.2) {bulk $\boldsymbol p$};
+  \node[box, draw=linA, fill=linA!8, font=\fivept, inner sep=0.6mm, minimum height=0pt] (PA) at (13.5,278.5) {lineage A};
+  \node[box, draw=linB, fill=linB!8, font=\fivept, inner sep=0.6mm, minimum height=0pt] (PB) at (36.5,278.5) {lineage B};
+  \draw[root, line width=0.9pt] (R.south) -- (25,283) -| (PA.north);
+  \draw[root, line width=0.9pt] (25,283) -| (PB.north);
+  \node[tiny, text=root!70!black, fill=latfill, inner sep=0.3pt] at (25,283) {$\boldsymbol b_3$, $r=\corrbetween$};
+  \foreach \x/\c/\l in {7.5/ctone/CT1, 19.5/cttwo/CT2, 30.5/ctthree/CT3, 42.5/ctfour/CT4} {
+    \fill[\c!25, draw=\c, line width=0.7pt] (\x,269.6) circle (2.4);
+    \fill[\c] (\x-0.5,270.1) circle (0.85);
+    \node[tiny, font=\bfseries\fivept] at (\x,265.6) {\l};
+  }
+  \draw[linA, line width=0.9pt] (PA.south) -- (13.5,274.6) -| (7.5,272);
+  \draw[linA, line width=0.9pt] (13.5,274.6) -| (19.5,272);
+  \draw[linB, line width=0.9pt] (PB.south) -- (36.5,274.6) -| (30.5,272);
+  \draw[linB, line width=0.9pt] (36.5,274.6) -| (42.5,272);
+  \node[tiny, text=linA!80!black, fill=latfill, inner sep=0.3pt] at (13.5,274.6) {$\boldsymbol b_1$, $r=\corrwithin$};
+  \node[tiny, text=linB!80!black, fill=latfill, inner sep=0.3pt] at (36.5,274.6) {$\boldsymbol b_2$, $r=\corrwithin$};
+\end{scope}
+\node[note, text width=38mm, font=\sixpt] at (49.5,288.5)
+  {$n$ cells, $m_j=np_j$ of type $j$, each $\sim\mathcal N(\bmu_{\cdot j},\,\boldsymbol\Sigma_{W,j})$, summed into the bulk\\[2pt]
+   $\boldsymbol y\sim\mathcal N\bigl(n\bmu\boldsymbol p,\;n\SW(\boldsymbol p)\bigr)$,\\[1pt]
+   $\SW(\boldsymbol p)=\sum_j p_j\boldsymbol\Sigma_{W,j}$;\\[2pt]
+   the two types of a lineage differ in $\boldsymbol\Sigma_{W,j}$ (EEV)};
+\node[box, text width=30mm] (D) at (107,276.5)
+  {4 compositions C1--C4\\ $\times$ $G\in\{40,80,160\}$ genes\\ $\times$ $n\in\{250,1000,4000\}$ cells\\ $=36$ scenarios};
+\node[box, text width=15mm] (S) at (137,276.5) {$N=1000$ bulks\\ per scenario};
+\node[box, text width=21mm, font=\bfseries\sixpt] (M) at (162,276.5)
+  {\textcolor{mlsei}{lsei}, \textcolor{mdwls}{DWLS},\\ \textcolor{msieve}{RNA-Sieve},\\ \textcolor{mredeconv}{ReDeconv},\\ \textcolor{mmead}{MEAD}, \textcolor{mgls}{GLS},\\ \textcolor{mdecovart}{DeCovarT}};
+\node[box, text width=19mm, minimum height=11mm] (P) at (196.5,284.5) {\textbf{performance}\\ RMSE, bias};
+\node[box, text width=19mm, minimum height=11mm] (I) at (196.5,268.5) {\textbf{inference}\\ coverage, width};
+\draw[edge] (G) -- (D);
 \draw[edge] (D) -- (S);
 \draw[edge] (S) -- (M);
-\draw[edge] (M) -- (R);
+\draw[edge] (M.east) -- (P.west);
+\draw[edge] (M.east) -- (I.west);
 
-% information cards (layout after ENIGMA Fig. 1b)
-\node[font=\sevenpt, anchor=west, text width=21mm, align=left] at (2,253)
-  {Fisher information on $\boldsymbol p$ from one bulk:\\ $I_{kl}(\boldsymbol p)=$};
-\draw[card, draw=infomean, fill=infomean!12] (24,247) rectangle (75,264);
-\node[font=\sevenpt\bfseries, text=infomean!70!black, anchor=north west] at (25,263.5) {means};
-\gridmat{27}{250}{4}{1}{infomean}{0}
-\node[font=\sixpt] at (30.6,256.4) {$^\top$};
-\gridmat{32.5}{250}{4}{4}{infomean}{1}
-\node[font=\sixpt] at (40.6,257.6) {$^{-1}$};
-\gridmat{42.5}{250}{4}{1}{infomean}{0}
-\node[font=\sixpt, anchor=west, text width=29mm, align=left] at (45.3,255.6)
-  {$n\,\boldsymbol d_k^\top\boldsymbol S(\boldsymbol p)^{-1}\boldsymbol d_l$\\[1pt] Mahalanobis, grows as $n$};
-\node[font=\bfseries\fontsize{9}{10}\selectfont] at (77.5,255.5) {$+$};
-\draw[card, draw=infocov, fill=infocov!10] (80,247) rectangle (152,264);
-\node[font=\sevenpt\bfseries, text=infocov!80!black, anchor=north west] at (81,263.5) {covariances};
-\node[font=\sixpt] at (84.5,256) {$\tfrac12\operatorname{tr}\Bigl[$};
-\gridmat{88}{252.8}{3}{3}{infocov}{1}
-\node[font=\sixpt] at (94.5,257) {$^{-1}$};
-\gridmat{96}{252.8}{3}{3}{infocov}{0}
-\gridmat{101.5}{252.8}{3}{3}{infocov}{1}
-\node[font=\sixpt] at (108,257) {$^{-1}$};
-\gridmat{109.5}{252.8}{3}{3}{infocov}{0}
-\node[font=\sixpt] at (116.2,256) {$\Bigr]$};
-\node[font=\sixpt, anchor=west, text width=33mm, align=left] at (118,255.6)
-  {$\boldsymbol S^{-1}\Delta\SW{k}\,\boldsymbol S^{-1}\Delta\SW{l}$\\[1pt] does not grow with $n$};
-\node[small, anchor=north west, text width=150mm, align=left] at (24,246.2)
-  {$\boldsymbol d_k=\bmu_{\cdot k}-\bmu_{\cdot J}$, $\Delta\SW{k}=\SW{k}-\SW{J}$: the covariance share
-   $f_{\mathrm{cov}}$ of the information therefore falls as $n$ grows (panel c).};
-% next steps
-\node[dimbox, text width=49mm, minimum height=7mm, font=\sixpt, align=left] (R4) at (181,259)
-  {next: $\SW{j}$ estimated from $C_j$ reference cells, with shrinkage or EDDA families (R4)};
-\node[dimbox, text width=49mm, minimum height=7mm, font=\sixpt, align=left] (S9) at (181,249)
-  {next: $R\ge2$ biological replicates, between and within layers together (S9)};
-\draw[edge, dashed, draw=obsdraw] (R.south) -- (R.south |- R4.north);
+% ===================== b. information per contrast ==============================
+\node[letter] at (3,259.5) {b};
+\node[title] at (8,259.5) {Fisher information along each contrast at one scenario (EEV, $G=80$, $n=250$, C3)};
+\infocard{3}{69}{222}{255}{zgreen}{$\boldsymbol b_3$, parents (lineage A $-$ lineage B)}{\fcovbthree}{panel_b_prof_b3.pdf}
+  {$I(\boldsymbol b_3)=$\\[1pt]
+   \textcolor{meantext}{$n(\bmu\boldsymbol b_3)^{\!\top}\SW^{-1}\bmu\boldsymbol b_3$}\\[1pt]
+   $=\textcolor{meantext}{\infomeanbthree}$\\[3pt]
+   $\SW(\boldsymbol b_3)=\mathbf 0$: no covariance term}
+\infocard{72}{138}{222}{255}{zyellow}{$\boldsymbol b_2$, CT3 $-$ CT4}{\fcovbtwo}{panel_b_prof_b2.pdf}
+  {$I(\boldsymbol b_2)=$\\[1pt]
+   \textcolor{meantext}{$n(\bmu\boldsymbol b_2)^{\!\top}\SW^{-1}\bmu\boldsymbol b_2$}\\[1pt]
+   $+\,$\textcolor{zyellow!75!black}{$\tfrac12\operatorname{tr}[\{\SW^{-1}\SW(\boldsymbol b_2)\}^2]$}\\[1pt]
+   $=\textcolor{meantext}{\infomeanbtwo}+\textcolor{zyellow!75!black}{\infocovbtwo}$}
+\infocard{141}{207}{222}{255}{zred}{$\boldsymbol b_1$, CT1 $-$ CT2}{\fcovbone}{panel_b_prof_b1.pdf}
+  {$I(\boldsymbol b_1)=$\\[1pt]
+   \textcolor{meantext}{$n(\bmu\boldsymbol b_1)^{\!\top}\SW^{-1}\bmu\boldsymbol b_1$}\\[1pt]
+   $+\,$\textcolor{zred!80!black}{$\tfrac12\operatorname{tr}[\{\SW^{-1}\SW(\boldsymbol b_1)\}^2]$}\\[1pt]
+   $=\textcolor{meantext}{\infomeanbone}+\textcolor{zred!80!black}{\infocovbone}$}
 
-% ===================== b. two-axis schematic ================================
-\node[letter] at (3,238) {b};
-\node[ptitle] at (8,238)
-  {Cells per bulk $n$ against the covariance family, at $\boldsymbol p^\star=(0.84,0.08,0.08)$ and $f^\star=0.1$};
-% axes
-\draw[-{Stealth[length=2.4mm]}, line width=0.8pt, draw=ink] (66,155) -- (145,155);
-\draw[-{Stealth[length=2.4mm]}, line width=0.8pt, draw=ink] (105,77) -- (105,233);
-\foreach \x/\l in {84/10^2, 105/10^3, 126/10^4} {
-  \draw[ink, line width=0.6pt] (\x,154) -- (\x,156);
-}
-\node[small, fill=white, anchor=north] at (84,153.6) {$n=10^2$};
-\node[small, fill=white, anchor=north west] at (106,153.6) {$10^3$};
-\node[small, fill=white, anchor=north] at (126,153.6) {$10^4$};
-\node[small, fill=white, anchor=south] at (138,156.3) {cells per bulk $n$};
-\node[small, rotate=90, fill=white, anchor=south] at (104.2,221)
-  {VII: spheres, volume differs};
-\node[small, rotate=90, fill=white, anchor=south] at (104.2,90)
-  {EEV: one shape, orientation differs};
-% densities, centres (84 | 126, 117 | 197)
-\density{panel_dens_vii_n100.pdf}{84}{197}
-\density{panel_dens_vii_n10000.pdf}{126}{197}
-\density{panel_dens_eev_n100.pdf}{84}{117}
-\density{panel_dens_eev_n10000.pdf}{126}{117}
-% the n = 10^4 law magnified ten times: same shape, since V scales as 1/n
-\zoomlink{126}{197}{1.8}{126}{167}{9}{ink}
-\zoomlink{126}{117}{1.8}{126}{87}{9}{ink}
-\circleinset{panel_mag_vii.pdf}{126}{167}{9}{ink}
-\circleinset{panel_mag_eev.pdf}{126}{87}{9}{ink}
-\node[small, anchor=west] at (135.5,164) {$\times10$};
-\node[small, anchor=west] at (135.5,84) {$\times10$};
-% forest + dots
-\cornerpanel{panel_pan_vii_n100.pdf}{1}{182}{VII, $n=10^2$}
-\cornerpanel{panel_pan_eev_n100.pdf}{1}{100}{EEV, $n=10^2$}
-\cornerpanel{panel_pan_vii_n10000.pdf}{147}{182}{VII, $n=10^4$}
-\cornerpanel{panel_pan_eev_n10000.pdf}{147}{100}{EEV, $n=10^4$}
-\node[small, anchor=north west, text width=62mm, align=left] at (1,180.5)
-  {density: per-cell law $\mathcal N(\bmu\boldsymbol p^\star,\boldsymbol S/n)$ in the plane where the EEV covariances act;
-   solid: 95\,\% ellipse; dashed: $p_j\SW{j}/n$; markers: projected $\bmu_{\cdot j}$ (circle, triangle, square: types 1--3)};
-\node[small, anchor=north west, text width=62mm, align=left] at (147,180.5)
-  {forest: mean bounds of nominal 95\,\% intervals (arrow: bound beyond the window); bias $=$ mean $\hat p_1-p_1^\star$;
-   dots: 50 quantiles of $\hat p_1$ over the bulks; dashed: $p_1^\star$};
+% ===================== c. the road =============================================
+\node[letter] at (3,219.5) {c};
+\node[title] at (8,219.5) {Estimates and 95\% intervals of the three contrasts at the same scenario};
+\begin{scope}[line cap=butt]
+  \draw[road, line width=\roadw mm] (8,\laneA) -- (\roadR,\laneA)
+    arc[start angle=90, end angle=-90, radius={(\laneA-\laneB)/2}] -- (\roadL,\laneB)
+    arc[start angle=90, end angle=270, radius={(\laneB-\laneC)/2}] -- (201,\laneC);
+  \draw[white, line width=0.45pt, dash pattern=on 2.2mm off 1.6mm] (8,\laneA) -- (\roadR,\laneA)
+    arc[start angle=90, end angle=-90, radius={(\laneA-\laneB)/2}] -- (\roadL,\laneB)
+    arc[start angle=90, end angle=270, radius={(\laneB-\laneC)/2}] -- (201,\laneC);
+  \fill[road] (201,\laneC+4.6) -- (208,\laneC) -- (201,\laneC-4.6) -- cycle;
+  \fill[road] (8,\laneA) circle (3.6);
+  \fill[white] (8,\laneA) circle (1.5);
+\end{scope}
 
-% ===================== c, d. information share and gain ======================
-\node[letter] at (3,72) {c};
-\node[ptitle] at (8,72) {The covariance share of the information falls with $n$ ($f^\star=0.1$)};
-\node[anchor=south west, inner sep=0pt] at (2,2) {\includegraphics{panel_c_share.pdf}};
-\node[letter] at (103,72) {d};
-\node[ptitle, text width=100mm, align=left] at (108,72) {DeCovarT gains over GLS frozen at $\boldsymbol p^\star$ where the covariance share is large};
-\node[anchor=south west, inner sep=0pt] at (103,2) {\includegraphics{panel_d_gain.pdf}};
+% --- stop 1: parents (band below lane 1) ---
+\pin{20}{203.5}{-1}{zgreen}{\node[font=\bfseries\sixpt] at (0,0) {$\boldsymbol b_3$};}
+\gauge{20}{174}{9}{0}{\fcovbthree}
+\circleinset{panel_c_proj_b3.pdf}{47}{186}{14}{zgreen}
+\node[tiny, anchor=north] at (47,171.4) {\key{linA}{lineage A}\enspace\key{linB}{lineage B}};
+\node[anchor=south west, inner sep=0pt] at (65,166) {\includegraphics{panel_c_dots_b3.pdf}};
+\node[anchor=south west, inner sep=0pt] at (130,166) {\includegraphics{panel_c_ci_b3.pdf}};
+
+% --- stop 2: CT3 - CT4 (band below lane 2) ---
+\pin{190}{160.5}{-1}{zyellow}{\node[font=\bfseries\sixpt] at (0,0) {$\boldsymbol b_2$};}
+\gauge{190}{131}{9}{\fcovbtwo}{\fcovbtwo}
+\circleinset{panel_c_proj_b2.pdf}{163}{143}{14}{zyellow}
+\node[tiny, anchor=north] at (163,128.4) {\key{ctthree}{CT3}\enspace\key{ctfour}{CT4}\enspace\key{other}{other types}};
+\node[anchor=south west, inner sep=0pt] at (29,123) {\includegraphics{panel_c_dots_b2.pdf}};
+\node[anchor=south west, inner sep=0pt] at (94,123) {\includegraphics{panel_c_ci_b2.pdf}};
+
+% --- stop 3: CT1 - CT2 (band below lane 3) ---
+\pin{20}{117.5}{-1}{zred}{\node[font=\bfseries\sixpt] at (0,0) {$\boldsymbol b_1$};}
+\gauge{20}{88}{9}{\fcovbone}{\fcovbone}
+\circleinset{panel_c_proj_b1.pdf}{47}{100}{14}{zred}
+\node[tiny, anchor=north] at (47,85.4) {\key{ctone}{CT1}\enspace\key{cttwo}{CT2}\enspace\key{other}{other types}};
+\node[anchor=south west, inner sep=0pt] at (65,81.5) {\includegraphics{panel_c_dots_b1.pdf}};
+\node[anchor=south west, inner sep=0pt] at (130,81.5) {\includegraphics{panel_c_ci_b1.pdf}};
+
+% ===================== d-f. summary over the 36 scenarios =======================
+\sumbox{3}{83}{1}{79}{boxd}{d}{\emo{📊}\ Empirical performance}
+\node[anchor=south west, inner sep=0pt] at (4,2) {\includegraphics{panel_d.pdf}};
+\sumbox{86}{140}{1}{79}{boxe}{e}{\emo{📚}\ Error against the\\ contrast-specific Cram\'er--Rao bound}
+\node[anchor=south west, inner sep=0pt] at (87,2) {\includegraphics{panel_e.pdf}};
+\sumbox{143}{209}{1}{79}{boxf}{f}{\emo{🎯}\ Calibration of the DeCovarT intervals}
+\node[anchor=south west, inner sep=0pt] at (144,2) {\includegraphics{panel_f.pdf}};
 \end{tikzpicture}
 \end{document}

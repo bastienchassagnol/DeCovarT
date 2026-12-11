@@ -129,7 +129,7 @@ position fixe.
   visibles pour qu'on en discute.
 
 Les équations nouvelles sont recalculées dans le registre SymPy du dépôt
-(`answer-cardamomOT/verification/`, identifiants V49a à V49l et V50a à V50d, tous validés ;
+(`answer-cardamomOT/verification/`, identifiants V49a à V49l, V50a à V50d et V61a à V61e, tous validés ;
 V49b confirme l'erreur du brouillon sur le modèle Gamma–Poisson).
 
 # Philosophie générale du pipeline {#sec-intro}
@@ -826,6 +826,237 @@ tt(width = 1, data.frame(
 La proposition est notée comme TODO dans le chapitre 3 du livre de
 reproductibilité ([analyse factorielle](`r book`03-covariance-estimation.html#sec-cov-factor)) ;
 rien n'est implémenté.
+
+# Intégration numérique dans le modèle à deux groupes {#sec-integration}
+
+Le panneau k de la figure 4 compare les effets ILR du Wnt précoce et du
+Wnt standard. Il repose sur un modèle à deux groupes
+(`fit_composition_groups()`) : la composition ILR vraie
+$\boldsymbol{\rho}_i\in\mathbb{R}^d$ de chaque bulk ($d$ = nombre de types
+gardés moins un) suit une loi normale de groupe
+$\mathcal{N}(\boldsymbol{m}_i,\boldsymbol{\Xi}_i)$, dont les paramètres
+$\boldsymbol{\theta}$ dépendent du protocole. Chaque bulk contribue à la
+vraisemblance par l'intégrale de sa vraisemblance profilée
+$\ell_i(\boldsymbol{\rho})$ (échelles $c_i$ et $\phi_i$ profilées) :
+
+$$
+L_i(\boldsymbol{\theta})=\int_{\mathbb{R}^d}
+e^{\ell_i(\boldsymbol{\rho})-\hat\ell_i}\,
+\phi\bigl(\boldsymbol{\rho};\boldsymbol{m}_i,\boldsymbol{\Xi}_i\bigr)\,
+d\boldsymbol{\rho},
+\qquad \hat\ell_i=\ell_i(\hat{\boldsymbol{\rho}}_i).
+$$ {#eq-marginale}
+
+L'optimiseur évalue cette intégrale pour tous les bulks à chaque essai de
+$\boldsymbol{\theta}$, soit des milliers de fois. Or une seule évaluation
+de $\ell_i$ coûte une factorisation $G\times G$, avec $G$ de l'ordre de
+plusieurs milliers de gènes. La règle d'intégration fixe donc à la fois l'exactitude et la
+faisabilité du modèle.
+
+## Cinq façons de calculer l'intégrale {#sec-integration-methodes}
+
+**Route gaussienne.** On remplace $\ell_i$ par son développement
+quadratique en $\hat{\boldsymbol{\rho}}_i$, de covariance
+$\boldsymbol{U}_i$ (inverse de l'information observée). L'intégrale
+devient une convolution de deux gaussiennes :
+
+$$
+\log L_i\approx\tfrac12\log\lvert\boldsymbol{U}_i\rvert
+-\tfrac12\log\lvert\boldsymbol{U}_i+\boldsymbol{\Xi}_i\rvert
+-\tfrac12(\hat{\boldsymbol{\rho}}_i-\boldsymbol{m}_i)^{\top}
+(\boldsymbol{U}_i+\boldsymbol{\Xi}_i)^{-1}
+(\hat{\boldsymbol{\rho}}_i-\boldsymbol{m}_i).
+$$ {#eq-route-gaussienne}
+<!-- chk: V61a -->
+<!-- chk: V61b -->
+
+Le calcul est immédiat et dérivable en $\boldsymbol{\theta}$. Il est exact
+si $\ell_i$ est quadratique, et il se dégrade quand la masse de
+l'intégrande s'éloigne de $\hat{\boldsymbol{\rho}}_i$. On mesure cet écart
+par le déplacement $\delta_i$ du mode de l'intégrande, en erreurs-types de
+$\hat{\boldsymbol{\rho}}_i$.
+
+**Laplace** [@tierneyAccurateApproximationsPosterior1986]. On cherche le
+mode $\boldsymbol{\rho}_i^{*}$ de
+$f_i=\ell_i+\log\phi(\cdot;\boldsymbol{m}_i,\boldsymbol{\Xi}_i)$ par
+Newton, puis on intègre la gaussienne de même courbure
+$\boldsymbol{A}_i=-\nabla^2 f_i(\boldsymbol{\rho}_i^{*})$ :
+$\log L_i\approx f_i(\boldsymbol{\rho}_i^{*})-\hat\ell_i
++\tfrac d2\log 2\pi-\tfrac12\log\lvert\boldsymbol{A}_i\rvert$. Sur un
+profil quadratique, Laplace redonne exactement @eq-route-gaussienne
+(V61c) ; sinon, il suit le mode là où la route gaussienne reste en
+$\hat{\boldsymbol{\rho}}_i$.
+<!-- chk: V61c -->
+
+**Gauss–Hermite adaptatif (AGHQ)**
+[TODO-cite: Liu et Pierce 1994, « A note on Gauss–Hermite quadrature », Biometrika 81(3):624-629, doi:10.2307/2337136]{.highlight}.
+On place une grille de Gauss–Hermite de $k$ nœuds par dimension au mode
+$\boldsymbol{\rho}_i^{*}$, mise à l'échelle par
+$\boldsymbol{A}_i^{-1/2}$. La règle est exacte pour une gaussienne
+multipliée par un polynôme de degré au plus $2k-1$ (V61d), et $k=1$ <!-- chk: V61d -->
+redonne Laplace. Elle coûte $k^d$ évaluations de $\ell_i$.
+@pinheiroApproximationsLogLikelihoodFunction1995 l'ont comparée, dans les
+modèles non linéaires à effets mixtes, à Laplace, à la quadrature non
+adaptative et à l'échantillonnage préférentiel.
+[TODO-cite: Jin et Andersson 2020, « A note on the accuracy of adaptive Gauss–Hermite quadrature », Biometrika 107(3):737-744, doi:10.1093/biomet/asz080]{.highlight}
+corrigent le taux d'erreur donné par Liu et Pierce : l'AGHQ est moins
+précise qu'annoncé, et ils relient son erreur à celle de Laplace.
+La référence la plus récente et la plus complète est
+[TODO-cite: Bilodeau, Stringer et Tang 2024, « Stochastic convergence rates and applications of adaptive quadrature in Bayesian inference », JASA 119(545):690-700, doi:10.1080/01621459.2022.2141635]{.highlight}.
+Ils donnent les premiers taux de convergence stochastiques d'une famille
+de règles adaptatives, AGHQ comprise, pour normaliser une loi a
+posteriori. Leur cas $k=1$ retrouve le taux de Laplace. L'implémentation
+de référence est le paquet R `aghq`.
+[TODO-cite: Stringer 2021, « Implementing approximate Bayesian inference using adaptive quadrature: the aghq package », arXiv:2101.04468]{.highlight}
+
+**Grilles non adaptatives.** Gauss–Hermite ou quasi-Monte-Carlo (QMC),
+centrés en $\hat{\boldsymbol{\rho}}_i$ et mis à l'échelle par
+$\boldsymbol{U}_i$, sans recherche de mode. Leurs nœuds ne suivent pas la
+masse de l'intégrande quand la loi de groupe tire le mode loin de
+$\hat{\boldsymbol{\rho}}_i$.
+
+**Route hybride** (`fit_groups_hybrid()` du livre). L'optimiseur garde la
+forme fermée @eq-route-gaussienne, mais, pour chaque bulk dont
+$\delta_i>\delta_{\text{close}}$, on remplace
+$(\hat{\boldsymbol{\rho}}_i,\boldsymbol{U}_i)$ par la pseudo-observation
+gaussienne qui reproduit le développement de Laplace en
+$\boldsymbol{\rho}_i^{*}$. On réajuste ensuite $\boldsymbol{\theta}$, au
+plus six fois. Elle vise la précision de Laplace sans quitter la forme
+fermée.
+
+## Avantages et limites {#sec-integration-bilan}
+
+```{r}
+#| label: tbl-integration
+#| tbl-cap: "Règles d'intégration de @eq-marginale. Coût en évaluations de la vraisemblance profilée par bulk, $d$ = dimension ILR, $k$ = nœuds par dimension."
+tt(width = 1, data.frame(
+  Règle = c("Route gaussienne", "Laplace", "AGHQ d'ordre k", "Grilles non adaptatives (GH, QMC)", "Route hybride"),
+  Coût = c("0 (forme fermée)", "Newton jusqu'au mode, puis 1", "Newton jusqu'au mode, puis k^d", "k^d (GH) ou N points (QMC)", "Laplace pour les bulks éloignés, 0 dans l'optimiseur"),
+  Avantages = c(
+    "Instantanée, dérivable, exacte si le profil est quadratique",
+    "Suit le mode ; coût indépendant de d au-delà de la hessienne",
+    "Erreur contrôlée par k ; k = 1 redonne Laplace ; théorie récente",
+    "Aucune recherche de mode",
+    "Précision de Laplace, forme fermée pour l'optimiseur"
+  ),
+  Limites = c(
+    "Biaisée dès que le mode s'éloigne de l'estimation (δ > 0,13)",
+    "Erreur liée à l'asymétrie du profil ; bornes moins bonnes quand d grandit",
+    "Coût exponentiel en d : 3^13 = 1,6 million d'évaluations",
+    "Nœuds au mauvais endroit si la loi de groupe déplace la masse",
+    "Itérations qui peuvent ne pas se stabiliser (d = 13, ci-dessous)"
+  ),
+  check.names = FALSE
+))
+```
+
+En grande dimension, la précision de Laplace dépend de $d$ rapporté à
+l'information disponible ; les bornes récentes demandent en général
+$d^2\ll n$ et proposent une correction d'asymétrie
+[TODO-cite: Katsevich, « The Laplace approximation accuracy in high dimensions: a refined analysis and new skew adjustment », arXiv:2306.07262, prépublication]{.highlight}.
+Ici, $n$ correspond grossièrement au nombre de gènes (plusieurs milliers)
+et $d\le13$. Ce rapprochement reste heuristique : le profil d'une
+référence mal spécifiée peut être loin d'une forme quadratique.
+
+## Ce que disent nos calculs {#sec-integration-resultats}
+
+Le bac à sable `05_03` (part `adaptive`) compare les règles sur
+198 situations : bulks réels, panels de 200 gènes et panels complets
+(3 617 gènes à 72 h, 5 893 à 96 h), $d$ de 1 à 3, et lois de groupe
+décalées pour faire varier $\delta$. La référence est l'AGHQ de l'ordre le
+plus élevé calculé (11 en $d=1$, 7 en $d=2$, 5 en $d=3$) ; l'erreur de cet
+ordre vaut donc 0 par construction.
+
+```{r}
+#| label: tbl-integration-sandbox
+#| tbl-cap: "Erreur absolue maximale sur $\\log L_i$ (unités de log-vraisemblance) selon le déplacement $\\delta$ du mode, en erreurs-types. GH et QMC non adaptatifs : 5 nœuds par dimension et 1 024 points, centrés en $\\hat{\\boldsymbol{\\rho}}_i$. Source : `output/early_wnt_inference/sandbox_adaptive.csv`."
+tt(width = 1, data.frame(
+  Règle = c("Route gaussienne", "Laplace", "AGHQ, k = 3", "AGHQ, k = 5", "AGHQ, k = 7", "GH non adaptatif, k = 5", "QMC non adaptatif, 1 024 points"),
+  `δ ≤ 0,13` = c("0,032", "0,032", "0,024", "0,0036", "0,00074", "7,8", "88"),
+  `0,13 à 0,5` = c("19", "0,033", "0,023", "0,0032", "0,00058", "6,2 × 10⁵", "3,7"),
+  `0,5 à 1` = c("18", "0,033", "0,019", "0,0021", "0,00018", "6,7 × 10⁵", "29"),
+  `1 à 2` = c("36", "0,032", "0,014", "0,0013", "0,00029", "1,0 × 10⁶", "170"),
+  `> 2` = c("6,1", "0,028", "0,0061", "0,00049", "0", "1,1 × 10⁶", "690"),
+  check.names = FALSE
+))
+```
+
+- La route gaussienne reste sous 0,05 jusqu'à $\delta=0{,}13$ : c'est le
+  seuil $\delta_{\text{close}}$ retenu (`sandbox_adaptive_choice.csv`).
+  Au-delà, l'erreur atteint 36.
+- Laplace reste sous 0,033 quel que soit $\delta$ ; l'AGHQ d'ordre 3 sous
+  0,024.
+- Les grilles non adaptatives sont inutilisables : jusqu'à 10⁶ avec
+  Gauss–Hermite, 690 avec QMC. C'est la raison de l'abandon de la règle
+  d'ordre 5 de `05_03` (erreur 13 en $d=2$ et 21 538 en $d=4$, pour une
+  tolérance de 0,05).
+- Coût médian par bulk sur le panel complet à 96 h ($d=3$) : 260 s pour
+  Laplace, 570 s pour l'AGHQ d'ordre 3, 1 700 s pour l'ordre 5, 12 000 s
+  pour le QMC. La route gaussienne est instantanée.
+
+Sur les vrais bulks, après ajustement, la somme sur les six bulks d'un temps
+donne (@tbl-integration-reel) :
+
+```{r}
+#| label: tbl-integration-reel
+#| tbl-cap: "Somme sur les six bulks de $\\log L_i$, au modèle ajusté par la route gaussienne puis par la route hybride. AGHQ d'ordre 3 seulement si $3^d\\le300$, soit $d\\le5$ (V61e) ; au-delà, Laplace sert de référence. Source : `references/<référence>/marginal_check.csv`."
+tt(width = 1, data.frame(
+  Référence = c("Suppinger", "Suppinger", "atlas, classes connues", "atlas, classes connues", "atlas, toutes classes", "atlas, toutes classes", "atlas, toutes classes"),
+  Temps = c("72 h", "96 h", "72 h", "96 h", "48 h", "72 h", "96 h"),
+  d = c(1, 3, 6, 4, 1, 13, 10),
+  `Gaussienne` = c("−0,45", "−11,56", "−1,149", "−17,32", "−7,334", "−72,8", "−34,6"),
+  `Laplace` = c("−0,84", "−11,73", "−1,147", "−18,48", "−7,423", "77,2", "−40,1"),
+  `AGHQ k = 3` = c("−0,84", "−11,72", "—", "−18,48", "−7,412", "—", "—"),
+  `Hybride : gaussienne` = c("−0,65", "−11,62", "−1,151", "−17,51", "−7,335", "−213,0", "−36,1"),
+  `Hybride : Laplace` = c("−0,60", "−11,65", "−1,145", "−18,21", "−7,419", "351,9", "−37,9"),
+  check.names = FALSE
+))
+```
+
+- Partout où l'AGHQ a tourné, Laplace s'accorde avec elle à 0,011 près.
+- La route hybride réduit l'écart entre forme fermée et Laplace : de 0,39
+  à 0,05 pour Suppinger à 72 h, de 1,16 à 0,69 pour les classes connues à
+  96 h, de 5,4 à 1,9 pour toutes les classes à 96 h.
+
+::: {.claude}
+**Désaccord de Claude Code : la référence « toutes classes » à 72 h n'est
+pas vérifiée.**
+
+Avec 14 parts ($d=13$), l'AGHQ demanderait $3^{13}$ = 1,6 million
+d'évaluations par bulk ; seule Laplace sert de contrôle. Les six bulks
+dépassent $\delta_{\text{close}}$, et les itérations hybrides ne se
+stabilisent pas : le déplacement maximal passe de 2,7 à 13 erreurs-types
+en cinq itérations, et forme fermée et Laplace s'écartent de 150 (route
+gaussienne) puis de 565 unités (route hybride). Les estimations ponctuelles
+bougent peu (épiblaste : 0,59 contre 0,51), mais l'intervalle hybride se
+resserre ([−0,23 ; 1,40] contre [0,08 ; 0,95]). Je propose de montrer la
+route gaussienne pour ce cas dans le panneau k, ou de signaler dans la
+légende que son intervalle n'est pas contrôlé.
+:::
+
+## Choix d'implémentation {#sec-integration-choix}
+
+1. **Ajustement : route gaussienne**, exacte sur un profil quadratique
+   (V61c) et gratuite dans l'optimiseur, contrôlée bulk par bulk par
+   $\delta_i$.
+2. **Correction : route hybride** pour les bulks où
+   $\delta_i>0{,}13$. Elle apporte la précision de Laplace, stable dans le
+   bac à sable, sans quitter la forme fermée.
+3. **Contrôle : AGHQ d'ordre 3** tant que $3^d\le300$ ; Laplace au-delà.
+   Le bac à sable le montre : une petite grille centrée au mode vaut
+   mieux qu'une grande grille mal placée.
+4. **Composition moyenne** $\mathbb{E}[\operatorname{softmax}(\boldsymbol{V}\boldsymbol{z})]$,
+   une autre intégrale, régulière et peu coûteuse : Gauss–Hermite d'ordre
+   7 jusqu'à $d=6$, au-delà $2^{14}$ points de Halton randomisés (QMC,
+   [TODO-cite: Dick, Kuo et Sloan 2013, « High-dimensional integration: the quasi-Monte Carlo way », Acta Numerica 22:133-288, doi:10.1017/S0962492913000044]{.highlight}).
+   La grille tensorielle d'ordre 7 en $d=13$ demandait 360,9 Gio
+   d'indices (V61e). <!-- chk: V61e -->
+5. **Écartées** : les grilles non adaptatives, d'erreur jusqu'à $10^6$.
+
+[TODO : pour $d>5$, une vérification indépendante de Laplace reste à
+écrire : échantillonnage préférentiel centré au mode de Laplace, ou
+grilles creuses adaptatives. La correction d'asymétrie de Katsevich est
+une autre piste.]{.highlight}
 
 # Points prioritaires avant publication {#sec-priorites}
 

@@ -2,17 +2,20 @@
 # Figure 4 of article/main_layout.tex: DeCovarT on the Suppinger gastruloids.
 # This script draws the ggplot2 panels and arranges them with
 # cowplot::plot_grid() into one block; article/scripts/fig04_suppinger.tex
-# draws the gastruloid protocol (a), the design (b), the lineage-route
-# schematic (g) and the Suppinger-to-atlas mapping (i) in TikZ, and includes
-# the block, on one portrait page 210 mm wide (taller than A4).
+# draws the gastruloid protocol (a), the design timeline (b, with the
+# organoids of organoids.tex written here) and the lineage-route schematic (g)
+# in TikZ, and includes the block, on one portrait page 210 mm wide (taller
+# than A4).
 #
 #   c  Suppinger, every single-cell slot (alluvial) compositions_all_times.csv
 #      outlined: the slots matched by a bulk time
 #   d  genes kept per time (dumbbell)             gene_filter_summary.csv, selected_<time>.csv
 #   e  correlation of NB Pearson residuals        scored_slots.rds, selected_<time>.csv
-#   f  early against standard Wnt, three tests    output/early_wnt_inference/*.csv
+#   f  ILR effect, early - standard, Suppinger    output/early_wnt_inference/references/suppinger/contrasts_ilr.csv,
+#      reference, three interval methods          estimates_newton.csv (markers)
 #   h  ps2024 atlas, every stage (alluvial)       compositions_all_times.csv
-#   j  avoidable RMSE, time x reference           output/references/pijuan_sala/misspecification_summary.csv
+#   j  RMSE of the proportions, dumbbell of   output/references/pijuan_sala/misspecification_summary.csv
+#      the 3 references, by error model
 #   k  ILR effect, early - standard, 3 references output/early_wnt_inference/references/<ref>/contrasts_ilr.csv
 #
 # Supplementary figure (same folder): profile_correlation_three_ways.{svg,pdf},
@@ -23,9 +26,11 @@
 # (git-ignored): enrichment themes, pooled UMAP, matched-slot mosaic, Kendall
 # tau of the mean profiles, the pre-set CLR contrast, Suppinger against the
 # atlas windows (ps2019 and ps2024), the two-strategy ILR effect, the gate and
-# rank plot, the UpSet of the confirmed genes and the RMSE by error model.
-# The TikZ panels dropped from the page (Waddington landscape, design with
-# the cell-line layer) are in article/scripts/archive/.
+# rank plot, the UpSet of the confirmed genes, the RMSE by error model, the
+# proportion-scale early-Wnt contrasts (former f) and the RMSE with
+# replicate ranges (former j, for the supplement). The TikZ panels dropped
+# from the page (Waddington landscape, design with the cell-line layer, atlas
+# mapping i) are in article/scripts/archive/.
 #
 # Chart review (roast-my-chart, 2026-12-09), deliberate exceptions:
 #   c, h  stacked alluvials (#57) because the question is the composition and
@@ -35,13 +40,17 @@
 #         (#09); the axis title says so.
 #   e     columns in the reverse order of the rows (the 1s on the
 #         anti-diagonal), as in the earlier panel; same in the supplement.
-# Chart review of j and k (2026-12-10): j shows the replicate range behind
-# each mean (#10) instead of a connector between references; k separates
-# the type rows with white rules, labels the red crosses directly (#41),
-# uses round breaks (#43), and shares one reference key with j (#46).
+# Chart review of j and k (2026-12-10, revised 2026-12-11): j is a dumbbell
+# of the three references per method (the replicate ranges moved to the
+# supplement), bands and label colours by error model ordered by complexity,
+# the atlas bound LB as a dashed grey line (RMSE not corrected); k
+# separates the type rows with white rules, labels the red crosses directly
+# (#41), uses round breaks (#43), and shares one reference key with j (#46).
+# f marks the types without an interval with glyphs (skull, half disc, disc)
+# keyed under the panel and repeated in g.
 # Deliberate exceptions:
-#   k     one 95 % profile interval, not nested 50/90/95 %: the profile is
-#         computed at 95 % only (scripts/04_07_stats_reference_ilr.R), as in f.
+#   f, k  one 95 % interval per method, not nested 50/90/95 %: the profile is
+#         computed at 95 % only (scripts/04_07_stats_reference_ilr.R).
 #   e,f,k cell-type labels keep the colours of c, so the light ones (primitive
 #         streak, gut) have low contrast on white (#20) for consistency (#46).
 #
@@ -59,7 +68,7 @@
 #
 # Outputs: article/figs/fig04_suppinger/panel_block.{svg,pdf} (svglite, then
 # Inkscape for the PDF that LuaLaTeX includes), values.tex (cell-type and
-# time colours, and the slots of panels g and i, for TikZ) and
+# time colours, and the slot of panel g, for TikZ), organoids.tex (panel b) and
 # residual_correlation_<time>.csv (cache of panel e). The block is written
 # at the size of its slot in the .tex, in mm, so the 7 pt type stays 7 pt on
 # the page. Needs ggalluvial, legendry, ggarrow, marquee, ComplexUpset,
@@ -223,7 +232,7 @@ order_time <- function(d) {
 }
 # Restyle a reproducibility plot for the page: house theme, smaller text
 # layers, no title or legend.
-restyle <- function(p, text_pt = 5) {
+restyle <- function(p, text_pt = 5.5) {
   for (k in seq_along(p$layers)) {
     if (inherits(p$layers[[k]]$geom, "GeomText")) {
       p$layers[[k]]$aes_params$size <- mm_text(text_pt)
@@ -238,37 +247,39 @@ restyle <- function(p, text_pt = 5) {
 # clipped by the strata; the legends name the classes.
 # h: the extended atlas (ps2024) at every stage.
 h_data <- order_time(shares(comp_all[comp_all$dataset == "ps2024", ], "ps2024 embryos, every stage"))
-# Every second stage is labelled: 13 labels do not fit the width.
+# Every stage labelled: the panel spans its row.
 panel_h <- restyle(pj$plot_composition_alluvial(h_data, pal, min_share = 0, label_share = 2)) +
-  scale_x_discrete(labels = function(x) ifelse(seq_along(x) %% 2L == 1L, sub("^E", "", x), "")) +
-  labs(x = "embryonic day (E)", y = "single-cell annotated composition\n(share of cells per stage)") +
+  scale_x_discrete(labels = function(x) sub("^E", "", x)) +
+  labs(x = "embryonic day (E)", y = "single-cell annotated composition") +
   theme(strip.text = element_text(margin = margin(t = 1, b = 4)))
 
 # c: Suppinger, every single-cell slot of GSE229513. The two 48 h slots
 # (one per series) are pooled, as in the deconvolution reference. Outlined:
 # the three slots matched by a bulk time, in the colours of panel b.
 sc_comp <- comp_all[comp_all$dataset == "Suppinger", , drop = FALSE]
-c_data <- order_time(shares(sc_comp, "Suppinger gastruloids, every single-cell slot"))
+c_data <- order_time(shares(sc_comp, "Cellular composition of Suppinger gastruloids"))
 stopifnot(!anyDuplicated(c_data[, c("time", "class")]))
-panel_c <- restyle(pj$plot_composition_alluvial(c_data, pal, min_share = 0, label_share = 2)) +
-  scale_x_discrete(labels = function(x) sub(" h$", "", x)) +
-  labs(x = "gastruloid time (h), slots evenly spaced", y = "single-cell annotated composition\n(share of cells per slot)")
 c_slots <- data.frame(time = pretty_time(times), colour = unname(time_colours))
 c_slots$x <- match(c_slots$time, levels(c_data$time))
 stopifnot(!anyNA(c_slots$x))
+# x labels: the slots matched by a bulk time in bold, in their colour (marquee).
+c_tick <- function(x) {
+  hit <- match(x, c_slots$time)
+  ifelse(is.na(hit), sub(" h$", "", x), sprintf("{%s **%s**}", c_slots$colour[hit], sub(" h$", "", x)))
+}
+panel_c <- restyle(pj$plot_composition_alluvial(c_data, pal, min_share = 0, label_share = 2)) +
+  scale_x_discrete(labels = c_tick) +
+  labs(x = "gastruloid time (h), slots evenly spaced", y = "single-cell annotated composition")
 # Half the stratum width of plot_composition_alluvial() (0.42) plus a margin.
 panel_c <- panel_c +
   geom_rect(
     data = c_slots, aes(xmin = x - 0.27, xmax = x + 0.27, ymin = -0.015, ymax = 1.015, colour = colour),
     inherit.aes = FALSE, fill = NA, linewidth = 0.8
   ) +
-  geom_text(
-    data = c_slots, aes(x = x, y = 1.015, label = "bulk", colour = colour), inherit.aes = FALSE,
-    vjust = -0.4, size = mm_text(5), family = font_family, fontface = "bold"
-  ) +
   scale_colour_identity() +
   coord_cartesian(clip = "off") +
-  theme(plot.margin = margin(2, 2, 1, 2), strip.text = element_text(margin = margin(t = 1, b = 8)))
+  theme(plot.margin = margin(2, 2, 1, 2), strip.text = element_text(margin = margin(t = 1, b = 3)),
+        axis.text.x = marquee_text())
 
 # Archive: Suppinger 48/72/96 h against the matched atlas windows (ps2019, ps2024).
 atlas_comp <- read_pijuan("atlas_compositions.csv")
@@ -292,8 +303,8 @@ d_comp$facet <- factor(
   levels = c("Suppinger", "ps2019", "ps2024")
 )
 archive_windows <- restyle(pj$plot_composition_alluvial(d_comp, pal, label_share = 2, scales = "free_x")) +
-  labs(x = "gastruloid time | atlas stage window", y = "single-cell annotated composition\n(share of cells per time slot)") +
-  theme(axis.text.x = element_text(size = 5, lineheight = 0.85))
+  labs(x = "gastruloid time | atlas stage window", y = "single-cell annotated composition") +
+  theme(axis.text.x = element_text(size = 5.5, lineheight = 0.85))
 save_panel(archive_windows, "suppinger_atlas_windows", 110, 55, dir = archive_dir)
 
 # Archive: matched slots, column width = cells (scripts/02_07_vis_composition_all_times.R, lines 130-175).
@@ -337,7 +348,7 @@ class_legend <- function(classes, ncol = 1L) {
     theme_slide() +
     theme(
       legend.position = "right",
-      legend.text = element_text(size = 5),
+      legend.text = element_text(size = 5.5),
       legend.title = element_text(size = 5.5, face = "bold"),
       legend.key.size = unit(1.9, "mm"),
       legend.key.spacing.y = unit(0, "mm")
@@ -347,7 +358,13 @@ class_legend <- function(classes, ncol = 1L) {
 # Legends sit at the top left of their column.
 top_left <- function(g) cowplot::ggdraw() + cowplot::draw_grob(g, halign = 0, valign = 1)
 legend_c <- top_left(class_legend(c_data$class))
-legend_h <- top_left(class_legend(h_data$class))
+# The ps2024 legend in two columns of lineage groups, so that it is shorter than the panel.
+h_classes <- unique(as.character(h_data$class))
+h_first <- h_classes[pal$lineages[h_classes] %in% c("Pluripotency", "Epiblast and streak", "Mesoderm")]
+legend_h <- cowplot::plot_grid(
+  top_left(class_legend(h_first)), top_left(class_legend(setdiff(h_classes, h_first))),
+  nrow = 1
+)
 
 # --- Archive: gastruloid-matched against full atlas (ps2024), early - standard
 # DeCovarT shrinkage deconvolved with the ps2024 atlas as reference, twice:
@@ -718,7 +735,7 @@ correlation_pair <- function(r, title, title_colour, legend_name = "Pearson r") 
     geom_point(data = nodes, aes(x = x, y = y), shape = 21, size = 0.9, stroke = 0.25,
                fill = "white", colour = colour_ink) +
     geom_text(data = nodes, aes(x = x, y = y, label = sub("^0", "", sprintf("%.2f", y))),
-              hjust = 1.25, vjust = 0.5, size = mm_text(5), family = font_family, colour = colour_ink) +
+              hjust = 1.25, vjust = 0.5, size = mm_text(5.5), family = font_family, colour = colour_ink) +
     scale_x_continuous(limits = c(0.5, n + 0.5), expand = c(0, 0)) +
     scale_y_reverse(limits = c(top * 1.35, 0), expand = c(0, 0)) +
     coord_flip(clip = "off") +
@@ -992,8 +1009,8 @@ archive_clr <- ggplot(l_data, aes(y = cell_type, colour = cell_type)) +
 
 save_panel(archive_clr, "clr_preset", 70, 60, dir = archive_dir)
 
-# --- f: early against standard Wnt, three inferential tests -------------------
-# After fig_ewnt_contrasts of the reproducibility book
+# --- Archive: early against standard Wnt, proportions, three inferential tests
+# (panel f before 11 Dec 2026, kept for the supplement). After fig_ewnt_contrasts of the reproducibility book
 # (scripts/05_04_vis_early_wnt_inference.R, lines 147-205): early minus
 # standard mean proportion, in percentage points, per cell type and time,
 # with three 95 % intervals: profile of the integrated likelihood
@@ -1058,7 +1075,7 @@ m_arrows <- data.frame(
   label = c("higher in\nstandard", "higher in\nearly"), hjust = c(1, 0)
 )
 
-panel_f <- ggplot(m_ci, aes(y = y)) +
+archive_f_proportion <- ggplot(m_ci, aes(y = y)) +
   geom_rect(data = m_bands, aes(xmin = -Inf, xmax = Inf, ymin = -Inf, ymax = Inf, fill = fill),
             alpha = 0.15, inherit.aes = FALSE) +
   scale_fill_identity() +
@@ -1097,6 +1114,211 @@ panel_f <- ggplot(m_ci, aes(y = y)) +
     legend.margin = margin(-3, 0, 0, 0),
     plot.margin = margin(14, 2, 1, 2)
   )
+save_panel(archive_f_proportion, "early_wnt_proportion_routes", 97, 62, dir = archive_dir)
+
+# --- f: early against standard Wnt, Suppinger reference, ILR scale -------------
+# Same effect as k (scripts/04_07_stats_reference_ilr.R, reference=suppinger):
+# per Suppinger type, the ILR pivot contrast of the group model, rescaled to
+# the change of log(p_j / geometric mean of the parts), with three 95 %
+# intervals: Wald (Gaussian route), profile likelihood (hybrid route, the
+# interval of k), and a Welch t-test (unequal variances) on the per-bulk CLR
+# of the Newton proportions over the same parts, 3 bulks per arm. Types
+# without an interval get a marker, from the per-arm mean of the Newton
+# proportions with an ad hoc 1 % detection threshold:
+#   skull  below 1 % in both arms, drawn at 0;
+#   half   one arm only: the other arm below 1 %, or this arm the only type
+#          (p = 1, epiblast 48 h); the filled half and the edge give that arm.
+f_methods <- c("gaussian wald" = "Wald CI", "hybrid profile" = "profile likelihood")
+fc <- read_repro("output", "early_wnt_inference", "references", "suppinger", "contrasts_ilr.csv")
+fc$interval <- paste(fc$route, fc$method)
+fc <- fc[fc$estimand == "ilr_pivot" & fc$interval %in% names(f_methods), , drop = FALSE]
+stopifnot(nrow(fc) > 0L, all(fc$cell_type %in% scored), all(fc$lower_type == fc$method))
+fc_parts <- lengths(strsplit(fc$parts, "; ", fixed = TRUE))
+fc[c("estimate", "lower", "upper")] <- fc[c("estimate", "lower", "upper")] / sqrt(fc_parts / (fc_parts - 1))
+fc$interval <- f_methods[fc$interval]
+# Welch t on the per-bulk CLR coefficient over the parts of the group model.
+welch_rows <- do.call(rbind, lapply(split(fc[fc$interval == "profile likelihood", ], seq_len(sum(fc$interval == "profile likelihood"))), function(r) {
+  parts <- strsplit(r$parts, "; ", fixed = TRUE)[[1L]]
+  e <- ew_est[ew_est$time == r$time & ew_est$cell_type %in% parts, ]
+  stopifnot(all(e$p_newton > 0), all(table(e$sample_id) == length(parts)))
+  clr <- vapply(split(e, e$sample_id), function(g) {
+    lp <- log(g$p_newton)
+    lp[g$cell_type == r$cell_type] - mean(lp)
+  }, numeric(1))
+  arm <- vapply(split(e$arm, e$sample_id), `[`, "", 1L)
+  tt <- stats::t.test(clr[arm == "early"], clr[arm == "standard"], var.equal = FALSE)
+  data.frame(r[, c("time", "cell_type")], estimate = unname(diff(rev(tt$estimate))),
+             lower = tt$conf.int[1L], upper = tt$conf.int[2L], interval = "Welch t-test")
+}))
+interval_levels <- c("Wald CI", "profile likelihood", "Welch t-test")
+fc <- rbind(fc[, c("time", "cell_type", "estimate", "lower", "upper", "interval")], welch_rows)
+fc$interval <- factor(fc$interval, levels = interval_levels)
+fc$y <- row_of[paste(fc$time, fc$cell_type)] + c(0.25, 0, -0.25)[as.integer(fc$interval)]
+stopifnot(!anyNA(fc$y))
+arm_mean <- stats::reshape(stats::aggregate(p_newton ~ time + cell_type + arm, ew_est, mean),
+                           idvar = c("time", "cell_type"), timevar = "arm", direction = "wide")
+f_marks <- arm_mean[!paste(arm_mean$time, arm_mean$cell_type) %in% paste(fc$time, fc$cell_type), ]
+f_sole <- pmax(f_marks$p_newton.standard, f_marks$p_newton.early) > 1 - 1e-6
+f_n_detected <- (f_marks$p_newton.standard >= 0.01) + (f_marks$p_newton.early >= 0.01)
+f_marks$kind <- ifelse(f_n_detected == 0L, "absent", ifelse(f_n_detected == 1L | f_sole, "one arm", NA))
+stopifnot(!anyNA(f_marks$kind))
+# side: -1 the standard arm, +1 the early arm (the arm at p = 1, else the arm where it is detected)
+f_marks$side <- ifelse(
+  f_marks$kind == "absent", 0,
+  ifelse(f_sole, ifelse(f_marks$p_newton.standard > 1 - 1e-6, -1, 1),
+         ifelse(f_marks$p_newton.early >= 0.01, 1, -1))
+)
+# Left half filled: standard; right half filled: early (the side of its arrow).
+f_marks$glyph <- ifelse(f_marks$side == 0, "\u2620", ifelse(f_marks$side < 0, "\u25d0", "\u25d1"))
+f_glyph_colour <- c(absent = colour_ink, "one arm" = "#b00020")
+glyph_family <- "DejaVu Sans" # monochrome skull and half disc; Noto Sans has neither
+f_lim <- max(abs(c(fc$lower, fc$upper))) * 1.12
+f_marks$x <- f_marks$side * 0.9 * f_lim
+f_marks$y <- row_of[paste(f_marks$time, f_marks$cell_type)]
+fc$time <- pretty_time(fc$time)
+f_marks$time <- pretty_time(f_marks$time)
+f_rows <- early_mean
+f_rows$time <- pretty_time(f_rows$time)
+# Green and red arrows: which arm a positive or negative value favours.
+arm_colours <- c(standard = "#2e9e5b", early = "#b00020")
+lfc_arrows <- function(lim, time, reach = 0.55) {
+  data.frame(
+    time = time, x = c(-0.1, 0.1) * lim, xend = c(-reach, reach) * lim,
+    label = c("higher in\nstandard", "higher in\nearly"), hjust = c(1, 0),
+    colour = unname(arm_colours)
+  )
+}
+lfc_title <- "log fold change, early vs standard"
+f_arrows <- lfc_arrows(f_lim, pretty_time(times[1L]))
+interval_colours <- stats::setNames(c(colour_context, colour_series, colour_mark), interval_levels)
+interval_shapes <- stats::setNames(c(17, 16, 15), interval_levels)
+time_strip <- function() {
+  marquee::element_marquee(size = pt, family = font_family, angle = 0, hjust = 0,
+    style = marquee::modify_style(marquee::classic_style(), "body", weight = "bold"))
+}
+time_strip_label <- as_labeller(function(x) sprintf("{%s %s}", time_colours[sub(" h$", "h", x)], x))
+arrow_layers <- function(arrows) {
+  list(
+    geom_segment(
+      data = arrows, aes(x = x, xend = xend, y = Inf, yend = Inf, colour = I(colour)), inherit.aes = FALSE,
+      arrow = grid::arrow(length = unit(1.2, "mm"), type = "closed"), linewidth = 0.4, show.legend = FALSE
+    ),
+    geom_text(
+      data = arrows, aes(x = xend, y = Inf, label = label, hjust = hjust, colour = I(colour)),
+      inherit.aes = FALSE, vjust = -0.4, lineheight = 0.9, size = mm_text(small),
+      family = font_family, fontface = "bold", show.legend = FALSE
+    )
+  )
+}
+
+panel_f <- ggplot(fc, aes(y = y)) +
+  geom_rect(data = m_bands, aes(xmin = -Inf, xmax = Inf, ymin = -Inf, ymax = Inf, fill = fill),
+            alpha = 0.15, inherit.aes = FALSE) +
+  scale_fill_identity() +
+  geom_vline(xintercept = 0, linetype = "dashed", colour = colour_ink, linewidth = 0.3) +
+  ggdist::geom_pointinterval(
+    aes(x = estimate, xmin = lower, xmax = upper, colour = interval, shape = interval),
+    point_size = 0.9, linewidth = 0.5
+  ) +
+  geom_text(data = f_marks, aes(x = x, y = y, label = glyph, colour = I(f_glyph_colour[kind])),
+            inherit.aes = FALSE, family = glyph_family, size = mm_text(10), show.legend = FALSE) +
+  arrow_layers(f_arrows) +
+  scale_colour_manual(values = interval_colours, name = NULL) +
+  scale_shape_manual(values = interval_shapes, name = NULL) +
+  scale_y_continuous(breaks = f_rows$row, labels = ct_label(f_rows$cell_type),
+                     expand = expansion(add = 0.5)) +
+  scale_x_continuous(limits = c(-f_lim, f_lim), breaks = seq(-4, 4, 2),
+                     labels = scales::label_number(style_negative = "minus")) +
+  facet_grid(time ~ ., scales = "free_y", space = "free_y", labeller = time_strip_label) +
+  coord_cartesian(clip = "off") +
+  guides(colour = guide_legend(nrow = 1), shape = guide_legend(nrow = 1)) +
+  labs(x = lfc_title, y = NULL) +
+  theme_slide() +
+  theme(
+    axis.text.y = marquee_text(),
+    panel.grid.major.y = element_blank(),
+    strip.text.y = time_strip(),
+    legend.position = "bottom",
+    legend.text = element_text(size = 5.5),
+    legend.margin = margin(-3, 0, 0, 0),
+    plot.margin = margin(18, 2, 1, 2) # room for the arrows
+  )
+
+# Key of the markers, under the interval legend.
+f_key <- data.frame(
+  kind = c("absent", "one arm"), x = c(0.2, 1.75), glyph = c("\u2620", "\u25d0\u25d1"),
+  label = c("below 1 % (ad hoc) in both arms",
+            "one arm only; filled half: standard | early")
+)
+f_key_plot <- ggplot(f_key) +
+  geom_text(aes(x = x, y = 0, label = glyph, colour = I(f_glyph_colour[kind])),
+            family = glyph_family, size = mm_text(8), hjust = 0) +
+  geom_text(aes(x = x + c(0.12, 0.24), y = 0, label = label), hjust = 0,
+            family = font_family, size = mm_text(5.5), colour = colour_ink) +
+  scale_x_continuous(limits = c(-0.1, 3.6)) +
+  theme_void()
+
+# The two 96 h outcomes of panel a (\trunklike and \ovoid of fig04_suppinger.tex),
+# redrawn from the same control points as vector grobs: TikZ smooth curves
+# are close to the interpolating X-splines of grid (shape -0.6).
+mix_colour <- function(col, p, with = "white") {
+  m <- p * grDevices::col2rgb(col) + (1 - p) * grDevices::col2rgb(with)
+  grDevices::rgb(t(m), maxColorValue = 255)
+}
+tikz_spline <- function(xy, open = FALSE, ...) {
+  grid::xsplineGrob(xy[, 1], xy[, 2], default.units = "native", open = open, shape = -0.6, ...)
+}
+pts <- function(...) matrix(c(...), ncol = 2, byrow = TRUE)
+organoid_grob <- function(kind) {
+  cc <- all_colours
+  if (kind == "trunk") {
+    outline <- pts(-17, -1.5, -14, 3.6, -6, 6, 4, 6.2, 12, 5, 17.5, 1.8, 18, -2.4, 13, -5, 4, -4.8, -6, -5.6, -14, -5.2)
+    body <- tikz_spline(outline, gp = grid::gpar(
+      fill = grid::linearGradient(c(mix_colour(cc[["Pre-somitic mesoderm"]], 0.4), mix_colour(cc[["Caudal mesoderm"]], 0.85)),
+                                  x1 = 0, y1 = 0.5, x2 = 1, y2 = 0.5),
+      col = mix_colour(cc[["Pre-somitic mesoderm"]], 0.7, "black"), lwd = 0.6))
+    gut <- tikz_spline(pts(-12, -0.6, -4, 0.6, 5, 0.2, 12, -0.4), open = TRUE,
+                       gp = grid::gpar(col = cc[["Gut"]], lwd = 1.4, lineend = "round"))
+    somites <- grid::circleGrob(rep(c(-13, -9.6, -6.2), 2), rep(c(3, -3.6), each = 3), r = 1.1,
+                                default.units = "native",
+                                gp = grid::gpar(fill = mix_colour(cc[["Somite differentiation front"]], 0.4),
+                                                col = mix_colour(cc[["Somite differentiation front"]], 0.8, "black"), lwd = 0.4))
+    parts <- list(body, gut, somites)
+    xs <- c(-18.5, 19.5); ys <- c(-7, 7.5)
+  } else {
+    outline <- pts(-12, 0, -9, 5.4, 0, 7, 9, 5.6, 12.4, 0.4, 9, -5.4, 0, -6.6, -9, -5.2)
+    body <- tikz_spline(outline, gp = grid::gpar(
+      fill = grid::radialGradient(c(mix_colour(cc[["Pre-somitic mesoderm"]], 0.3), mix_colour(cc[["Caudal mesoderm"]], 0.75))),
+      col = mix_colour(cc[["Pre-somitic mesoderm"]], 0.7, "black"), lwd = 0.6))
+    core <- tikz_spline(pts(-7, 0.6, -4.6, 4.4, 1.4, 4.8, 5.6, 2, 5, -2.8, 0.4, -4.4, -5, -3),
+                        gp = grid::gpar(fill = mix_colour(cc[["Ectopic pluripotency"]], 0.85),
+                                        col = mix_colour(cc[["Ectopic pluripotency"]], 0.7, "black"), lwd = 0.4))
+    gut <- tikz_spline(pts(6.4, 3.4, 8.6, 0.4, 7.4, -3), open = TRUE,
+                       gp = grid::gpar(col = cc[["Gut"]], lwd = 1.2, lineend = "round"))
+    parts <- list(body, core, gut)
+    xs <- c(-13.5, 14); ys <- c(-7.5, 8)
+  }
+  list(grob = grid::gTree(children = do.call(grid::gList, parts),
+                          vp = grid::viewport(xscale = xs, yscale = ys)),
+       aspect = diff(xs) / diff(ys))
+}
+# Placed in mm on the slot of the panel (f: left half of row 2, minus the
+# marker key; k: right half of row 4, minus the reference key).
+f_slot <- c(w = 97, h = 68 * (1 - 0.05 / 1.05))
+k_slot <- c(w = 97, h = 72 * 66 / 70)
+place_organoid <- function(kind, x_mm, top_mm, height_mm, slot = f_slot) {
+  o <- organoid_grob(kind)
+  w <- height_mm * o$aspect
+  cowplot::draw_grob(o$grob, x = (x_mm - w / 2) / slot[["w"]], y = 1 - top_mm / slot[["h"]],
+                     width = w / slot[["w"]], height = height_mm / slot[["h"]], vjust = 1)
+}
+# Beside the outer end of each arrow label; mm from the slot's top left corner, tuned by eye.
+panel_f_full <- cowplot::plot_grid(
+  cowplot::ggdraw(panel_f) +
+    place_organoid("trunk", 28, 2.2, 4.4) +
+    place_organoid("ovoid", 92, 2.2, 4.4),
+  f_key_plot, ncol = 1, rel_heights = c(1, 0.05)
+)
 
 # --- Archive: curated enrichment themes and pooled UMAP (not in the figure) ---
 
@@ -1214,7 +1436,7 @@ ref_labels <- c(
 ref_colours <- stats::setNames(c(colour_series, "#E69F00", "#CC79A7"), ref_labels)
 ref_shapes <- stats::setNames(c(16, 17, 15), ref_labels)
 
-# j: avoidable RMSE sqrt(RMSE^2 - LB^2) of the standard-Wnt replicates
+# j: RMSE of the proportions of the standard-Wnt replicates, against the atlas lower bound LB
 # (scripts/04_07_stats_reference_misspecification.R). Classes: scored
 # Suppinger types, the pluripotency states merged (no atlas class carries
 # them), and every other class at truth 0.
@@ -1226,58 +1448,102 @@ if (j_ready) {
   # Only methods run on all three references (no DeCovarT factor sweep on the atlas draws).
   n_ref <- tapply(mis$reference, mis$method, function(r) length(unique(r)))
   mis <- mis[mis$method %in% names(n_ref)[n_ref == length(ref_labels)], , drop = FALSE]
+  # Error model of each method, from the simplest (bottom) to the most
+  # structured (top); DICEPro assumes a likelihood but does not use it for
+  # intervals (semi-supervised, between WLS and the univariate likelihood).
   method_model <- c(
     NNLS = "ls", CIBERSORT = "svr", RLM = "wls", DWLS = "wls", SCDC = "wls",
-    `DeMixSC wNNLS` = "wls", `RNA-Sieve` = "ul", ReDeconv = "ul",
-    `MEAD (pseudo-individuals)` = "gee", DECALS = "gee", BayesPrism = "bayes",
-    `DICEPro (K + 1)` = "kp1", `DeCovarT shrinkage` = "hvr", `DeCovarT factor (rank 12)` = "hvr"
+    `DeMixSC wNNLS` = "wls", `DICEPro (K + 1)` = "semi", `RNA-Sieve` = "ul", ReDeconv = "ul",
+    `DeCovarT shrinkage` = "hvr", `DeCovarT factor (rank 12)` = "hvr",
+    `MEAD (pseudo-individuals)` = "gee", DECALS = "gee", BayesPrism = "bayes"
   )
   stopifnot(all(mis$method %in% names(method_model)))
   method_short <- c(`DeMixSC wNNLS` = "DeMixSC", `MEAD (pseudo-individuals)` = "MEAD",
-                    `DICEPro (K + 1)` = "DICEPro", `DeCovarT factor (rank 12)` = "DeCovarT factor")
+                    `DICEPro (K + 1)` = "DICEPro", `DeCovarT shrinkage` = "DeCovarT",
+                    `DeCovarT factor (rank 12)` = "DeCovarT factor")
   j_model_short <- c(
-    ls = "LS", svr = "SVR", wls = "WLS", ul = "univariate\nlikelihood", gee = "sandwich\n/ GEE",
-    bayes = "Bayesian", kp1 = "K + 1", hvr = "DeCovarT"
+    ls = "LS", wls = "WLS", svr = "SVR", semi = "semi-\nsupervised", ul = "univariate\nlikelihood",
+    hvr = "heterosc.\nvariance\nregression", gee = "sandwich\n/ GEE", bayes = "Bayesian"
   )
-  mis$model <- factor(method_model[mis$method], levels = names(j_model_short))
+  # One hue per error model, in the order of complexity (as before the reorganisation).
+  j_model_colours <- stats::setNames(colorspace::qualitative_hcl(length(j_model_short), "Dark 3"), names(j_model_short))
+  mis$model <- factor(method_model[mis$method], levels = rev(names(j_model_short)))
   mis$label <- ifelse(mis$method %in% names(method_short), method_short[mis$method], mis$method)
-  j_order <- names(sort(tapply(mis$avoidable, mis$label, mean), decreasing = TRUE))
+  j_order <- names(sort(tapply(mis$rmse, mis$label, mean), decreasing = TRUE))
   mis$label <- factor(mis$label, levels = j_order)
   mis$ref <- factor(ref_labels[mis$reference], levels = ref_labels)
-  # Range of the three replicates behind each mean (it reaches 0.44).
-  reps <- read_pijuan("misspecification_metrics.csv")
-  rng <- stats::aggregate(avoidable ~ method + reference + time, reps, range)
-  rng <- data.frame(rng[1:3], rep_min = rng$avoidable[, 1], rep_max = rng$avoidable[, 2])
-  mis <- merge(mis, rng, by = c("method", "reference", "time"), all.x = TRUE)
-  stopifnot(!anyNA(mis$rep_min))
-  # The bound of the atlas references (the merged pluripotency share) in the strip.
-  lb <- tapply(mis$lower_bound[mis$reference != "suppinger" & mis$method != "DICEPro (K + 1)"],
-               mis$time[mis$reference != "suppinger" & mis$method != "DICEPro (K + 1)"], max)
-  j_time_label <- stats::setNames(sprintf("%s (atlas LB %.2f)", pretty_time(names(lb)), lb), names(lb))
-  # Dodged vertically so that equal values of two references stay visible.
-  j_dodge <- position_dodge(width = 0.55, orientation = "y", reverse = TRUE)
-  panel_j <- ggplot(mis, aes(avoidable, label, colour = ref, shape = ref)) +
-    geom_linerange(aes(xmin = rep_min, xmax = rep_max), orientation = "y", linewidth = 0.35,
-                   alpha = 0.7, position = j_dodge, show.legend = FALSE) +
-    geom_point(size = 1.1, alpha = 0.9, stroke = 0.3, position = j_dodge) +
+  mis$time <- pretty_time(mis$time)
+  label_model <- unique(mis[, c("label", "model")])
+  stopifnot(!anyDuplicated(label_model$label))
+  j_label <- stats::setNames(
+    sprintf("{%s %s}", j_model_colours[as.character(label_model$model)], label_model$label),
+    label_model$label
+  )
+  # Bound of the atlas references (the merged pluripotency share), per time.
+  atlas_rows <- mis$reference != "suppinger" & mis$method != "DICEPro (K + 1)"
+  j_lb <- stats::aggregate(lower_bound ~ time, mis[atlas_rows, ], max)
+  # Dumbbell: the three references of one method and time, joined from the lowest to the highest.
+  j_span <- stats::aggregate(rmse ~ label + model + time, mis, range)
+  j_span <- data.frame(j_span[1:3], lo = j_span$rmse[, 1], hi = j_span$rmse[, 2])
+  j_bands <- data.frame(model = factor(names(j_model_short), levels = levels(mis$model)))
+  panel_j <- ggplot(mis, aes(rmse, label)) +
+    geom_rect(data = j_bands, aes(xmin = -Inf, xmax = Inf, ymin = -Inf, ymax = Inf, fill = model),
+              inherit.aes = FALSE, alpha = 0.15) +
+    scale_fill_manual(values = j_model_colours, guide = "none") +
+    # The bound itself, on the RMSE scale (the RMSE is not corrected by it).
+    geom_vline(data = j_lb, aes(xintercept = lower_bound, linetype = "atlas lower bound (LB)"),
+               colour = colour_context, linewidth = 0.3, key_glyph = "path") +
+    scale_linetype_manual(values = c("atlas lower bound (LB)" = "dashed"), name = NULL) +
+    geom_segment(data = j_span, aes(x = lo, xend = hi, y = label, yend = label),
+                 colour = "#bdb6a8", linewidth = 0.7) +
+    geom_point(aes(colour = ref, shape = ref), size = 1.2, stroke = 0.3) +
     scale_colour_manual(values = ref_colours, name = NULL) +
     scale_shape_manual(values = ref_shapes, name = NULL) +
+    scale_y_discrete(labels = j_label) +
     scale_x_continuous(limits = c(0, NA), breaks = seq(0, 1, 0.2), labels = c("0", ".2", ".4", ".6", ".8", "1"),
                        expand = expansion(mult = c(0.02, 0.06))) +
     facet_grid(model ~ time, scales = "free_y", space = "free_y",
-               labeller = labeller(model = j_model_short, time = j_time_label)) +
-    labs(x = "avoidable RMSE √(RMSE² − LB²); mean and range of 3 standard-Wnt replicates", y = NULL) +
+               labeller = labeller(model = j_model_short)) +
+    labs(x = "RMSE of the proportions", y = NULL) +
     theme_slide() +
     theme(
+      axis.text.y = marquee_text(),
       panel.grid.major.y = element_blank(),
-      strip.text.y = element_text(angle = 0, hjust = 0, size = 5.5, face = "plain", colour = colour_ink),
+      strip.text.y = element_text(angle = 0, hjust = 0, size = 5.5, lineheight = 0.8),
+      strip.clip = "off",
       strip.text.x = element_text(size = 6),
       panel.spacing.y = unit(0.6, "mm"),
       panel.spacing.x = unit(3, "mm"),
       legend.position = "bottom",
       legend.text = element_text(size = 5.5),
+      legend.key.width = unit(5, "mm"),
       legend.margin = margin(-3, 0, 0, 0)
     )
+  # Archive (supplement): the same panel with the range of the three replicates behind each mean.
+  reps <- read_pijuan("misspecification_metrics.csv")
+  rng <- stats::aggregate(rmse ~ method + reference + time, reps, range)
+  rng <- data.frame(rng[1:3], rep_min = rng$rmse[, 1], rep_max = rng$rmse[, 2])
+  rng$time <- pretty_time(rng$time)
+  mis_rng <- merge(mis, rng, by = c("method", "reference", "time"), all.x = TRUE)
+  stopifnot(!anyNA(mis_rng$rep_min))
+  j_dodge <- position_dodge(width = 0.55, orientation = "y", reverse = TRUE)
+  archive_j_ranges <- ggplot(mis_rng, aes(rmse, label, colour = ref, shape = ref)) +
+    geom_linerange(aes(xmin = rep_min, xmax = rep_max), orientation = "y", linewidth = 0.35,
+                   alpha = 0.7, position = j_dodge, show.legend = FALSE) +
+    geom_point(size = 1.1, alpha = 0.9, stroke = 0.3, position = j_dodge) +
+    scale_colour_manual(values = ref_colours, name = NULL) +
+    scale_shape_manual(values = ref_shapes, name = NULL) +
+    scale_y_discrete(labels = j_label) +
+    scale_x_continuous(limits = c(0, NA), breaks = seq(0, 1, 0.2), labels = c("0", ".2", ".4", ".6", ".8", "1"),
+                       expand = expansion(mult = c(0.02, 0.06))) +
+    facet_grid(model ~ time, scales = "free_y", space = "free_y",
+               labeller = labeller(model = j_model_short)) +
+    labs(x = "RMSE of the proportions; mean and range of 3 standard-Wnt replicates", y = NULL) +
+    theme_slide() +
+    theme(axis.text.y = marquee_text(), panel.grid.major.y = element_blank(),
+          strip.text.y = element_text(angle = 0, hjust = 0, size = 5.5),
+          panel.spacing.y = unit(0.6, "mm"), legend.position = "bottom")
+  save_panel(archive_j_ranges, "rmse_replicate_ranges", 110, 80, dir = archive_dir)
 } else {
   panel_j <- pending_panel("j: avoidable RMSE, 3 times x 3 references\n(pending: atlas reruns)")
 }
@@ -1341,9 +1607,26 @@ if (k_ready) {
   k_rows$time <- pretty_time(k_rows$time)
   k_bands <- data.frame(time = pretty_time(times), fill = unname(time_colours))
   k_bands <- k_bands[k_bands$time %in% k_rows$time, ]
+  # Underlined: a type of all three references at that time (a scored type
+  # of the reference slot, scored_slots.rds), whatever the deconvolution
+  # estimates. ps2024 all classes has no caudal mesoderm at 96 h (fewer
+  # cells than the 20-cell minimum of scored_types() in that draw).
+  k_ref_types <- do.call(rbind, lapply(names(ref_labels), function(r) {
+    sl <- readRDS(file.path(pj$reference_dirs(r, repro)$tier_01, "scored_slots.rds"))$slots
+    do.call(rbind, lapply(names(sl), function(tm) data.frame(reference = r, time = tm, cell_type = sl[[tm]]$scored_types)))
+  }))
+  k_in_all <- tapply(k_ref_types$reference, paste(k_ref_types$time, k_ref_types$cell_type),
+                     function(r) length(unique(r)) == length(ref_labels))
+  k_rows$label <- ifelse(
+    k_in_all[paste(sub(" h$", "h", k_rows$time), k_rows$cell_type)] %in% TRUE,
+    sprintf("{%s {.ul %s}}", all_colours[k_rows$cell_type], k_rows$cell_type),
+    ct_label(k_rows$cell_type)
+  )
+  k_arrows <- lfc_arrows(k_lim, k_rows$time[nrow(k_rows)], reach = 0.3) # labels clear of the organoids
   panel_k <- ggplot(kc, aes(y = y)) +
+    # Lighter than f (0.15): the pink 72 h band otherwise swallows the pink squares.
     geom_rect(data = k_bands, aes(xmin = -Inf, xmax = Inf, ymin = -Inf, ymax = Inf, fill = fill),
-              alpha = 0.15, inherit.aes = FALSE) +
+              alpha = 0.07, inherit.aes = FALSE) +
     scale_fill_identity() +
     geom_hline(data = k_sep, aes(yintercept = y), colour = "white", linewidth = 0.4) +
     geom_vline(xintercept = 0, linetype = "dashed", colour = colour_ink, linewidth = 0.3) +
@@ -1364,17 +1647,24 @@ if (k_ready) {
                                       size = mm_text(5.5), colour = "#b00020")} +
     scale_colour_manual(values = ref_colours, name = NULL, drop = FALSE) +
     scale_shape_manual(values = ref_shapes, name = NULL, drop = FALSE) +
-    scale_y_continuous(breaks = k_rows$row, labels = ct_label(k_rows$cell_type),
+    arrow_layers(k_arrows) +
+    scale_y_continuous(breaks = k_rows$row, labels = k_rows$label,
                        expand = expansion(add = 0.5)) +
     scale_x_continuous(limits = c(-k_lim, k_lim), breaks = seq(-20, 20, 2),
                        labels = scales::label_number(style_negative = "minus")) +
     facet_grid(time ~ ., scales = "free_y", space = "free_y",
                labeller = as_labeller(function(x) sprintf("{%s %s}", time_colours[sub(" h$", "h", x)], x))) +
     coord_cartesian(clip = "off") +
-    labs(x = "early − standard, log(p / geometric mean of the parts)", y = NULL) +
+    labs(x = lfc_title, y = NULL,
+         caption = "underlined: a cell type of all 3 references at that time") +
     theme_slide() +
     theme(
-      axis.text.y = marquee_text(),
+      plot.caption = element_text(size = 5.5, colour = colour_ink, hjust = 0, margin = margin(2, 0, 0, 0)),
+      plot.caption.position = "plot",
+      axis.text.y = marquee_text(style = marquee::modify_style(
+        marquee::classic_style(), "ul", marquee::style(underline = TRUE)
+      )),
+      plot.margin = margin(16, 2, 1, 2), # room for the arrows
       panel.grid.major.y = element_blank(),
       strip.text.y = marquee::element_marquee(size = pt, family = font_family, angle = 0, hjust = 0,
         style = marquee::modify_style(marquee::classic_style(), "body", weight = "bold")),
@@ -1387,7 +1677,7 @@ if (k_ready) {
 # Rows, top to bottom (the .tex draws a and b above the block):
 #   1  c over d, the class legend of c beside both | e
 #   2  f | slot for g (TikZ lineage routes)
-#   3  h, its class legend | slot for i (TikZ mapping)
+#   3  h, its class legend (two columns)
 #   4  j | k
 row_1_left <- cowplot::plot_grid(
   cowplot::plot_grid(
@@ -1400,18 +1690,21 @@ row_1_left <- cowplot::plot_grid(
 )
 row_1 <- cowplot::plot_grid(row_1_left, labelled(panel_e, labels = "e", rel_widths = 1), nrow = 1, rel_widths = c(0.62, 0.38))
 row_2_widths <- c(0.5, 0.5)
-row_2 <- labelled(panel_f, NULL, labels = c("f", ""), rel_widths = row_2_widths)
-row_3_widths <- c(0.30, 0.21, 0.49) # the ps2024 legend is 40 mm wide, 76 mm tall
-row_3 <- cowplot::plot_grid(labelled(panel_h, labels = "h", rel_widths = 1), legend_h, NULL,
-                            nrow = 1, rel_widths = row_3_widths)
+row_2 <- labelled(panel_f_full, NULL, labels = c("f", ""), rel_widths = row_2_widths)
+row_3 <- cowplot::plot_grid(labelled(panel_h, labels = "h", rel_widths = 1), legend_h,
+                            nrow = 1, rel_widths = c(0.6, 0.4))
 # One key of the three references under j and k (same colours and shapes).
 legend_jk <- if (j_ready) cowplot::get_plot_component(panel_j, "guide-box-bottom")
 row_4 <- cowplot::plot_grid(
-  labelled(panel_j + theme(legend.position = "none"), panel_k, labels = c("j", "k"),
+  labelled(panel_j + theme(legend.position = "none"),
+           if (k_ready) cowplot::ggdraw(panel_k) + place_organoid("trunk", 24, 0.6, 4.4, k_slot) +
+             place_organoid("ovoid", 92, 0.6, 4.4, k_slot) else panel_k,
+           labels = c("j", "k"),
            rel_widths = c(0.5, 0.5)),
   legend_jk, ncol = 1, rel_heights = c(66, 4)
 )
-block_heights <- c(75, 62, 80, 70)
+block_heights <- c(75, 68, 62, 72)
+stopifnot(block_heights[2L] == 68) # the organoid placement in f assumes this slot height
 block_height <- sum(block_heights)
 block <- cowplot::plot_grid(row_1, row_2, row_3, row_4, ncol = 1, rel_heights = block_heights)
 save_panel(block, "block", block_width, block_height)
@@ -1432,7 +1725,7 @@ tikz_names <- c(
   "Gut" = "ctGut"
 )
 stopifnot(all(names(tikz_names) %in% names(all_colours)))
-# atlas classes with no gastruloid counterpart (panel i, box of classes kept out)
+# atlas classes with no gastruloid counterpart (archived panel i, box of classes kept out)
 tikz_classes <- c(
   "Blood and endothelium" = "clBlood",
   "Lateral, intermediate and cardiac mesoderm" = "clLateral",
@@ -1448,8 +1741,6 @@ row_bottom <- 8 + rev(cumsum(rev(block_heights)))[-1L]
 row_bottom <- c(row_bottom, 8) # y of the bottom edge of rows 1-4
 g_slot <- c(x = 8 + block_width * row_2_widths[1L], y = row_bottom[2L],
             w = block_width * row_2_widths[2L], h = block_heights[2L])
-i_slot <- c(x = 8 + block_width * sum(row_3_widths[1:2]), y = row_bottom[3L],
-            w = block_width * row_3_widths[3L], h = block_heights[3L])
 writeLines(
   c(
     "% Written by article/scripts/fig04_suppinger.R; do not edit by hand.",
@@ -1459,10 +1750,65 @@ writeLines(
     sprintf("\\definecolor{%s}{HTML}{%s}", tikz_classes, sub("^#", "", pal$colours[names(tikz_classes)])),
     sprintf("\\definecolor{t%s}{HTML}{%s}", sub("h$", "", times), sub("^#", "", time_colours)),
     sprintf("\\newcommand{\\blockHeight}{%s}", block_height),
-    sprintf("\\newcommand{\\gslot%s}{%s}", c("X", "Y", "W", "H"), signif(g_slot, 6)),
-    sprintf("\\newcommand{\\islot%s}{%s}", c("X", "Y", "W", "H"), signif(i_slot, 6))
+    sprintf("\\newcommand{\\gslot%s}{%s}", c("X", "Y", "W", "H"), signif(g_slot, 6))
   ),
   file.path(out_dir, "values.tex"),
+  useBytes = TRUE
+)
+
+# --- Organoids of panel b (TikZ): one per single-cell slot ---------------------
+# Cells on a hexagonal lattice inside a schematic outline (disc up to 60 h,
+# then an egg that elongates; after the Suppinger stages of panel a), in a
+# frame where the inner disc of the pin has radius 1. Each class gets
+# round(share x cells) cells (largest remainder), stacked from the anterior
+# (top) pole in the dictionary order, so pluripotency sits at the top and
+# mesoderm at the bottom. Positions are schematic; counts follow c_data.
+organoid_shape <- function(h) {
+  if (h <= 60) c(a = 0.8, b = 0.8, egg = 0) else if (h <= 72) c(a = 0.62, b = 0.88, egg = 0.15)
+  else if (h <= 84) c(a = 0.55, b = 0.9, egg = 0.12) else c(a = 0.5, b = 0.92, egg = 0.1)
+}
+organoid_tikz <- function(slot) {
+  h <- as.numeric(sub(" h$", "", slot))
+  sh <- organoid_shape(h)
+  d <- 0.19 # lattice spacing; cell radius 0.085
+  g <- expand.grid(i = -7:7, j = -7:7)
+  x <- g$i * d + (g$j %% 2) * d / 2
+  y <- g$j * d * sqrt(3) / 2
+  half_w <- function(y) sh[["a"]] * (1 + sh[["egg"]] * y / sh[["b"]])
+  inside <- (x / (half_w(y) - 0.08))^2 + (y / (sh[["b"]] - 0.08))^2 <= 1
+  x <- x[inside]
+  y <- y[inside]
+  sl <- c_data[c_data$time == slot, ]
+  sl <- sl[order(match(sl$class, names(pal$colours))), ]
+  raw <- sl$share * length(x)
+  n <- floor(raw)
+  extra <- length(x) - sum(n)
+  n[order(raw - n, decreasing = TRUE)[seq_len(extra)]] <- n[order(raw - n, decreasing = TRUE)[seq_len(extra)]] + 1
+  stopifnot(sum(n) == length(x), extra >= 0)
+  cls <- rep(sl$class, n)
+  ord <- order(-round(y, 6), x)
+  t <- seq(0, 2 * pi, length.out = 33)[-33]
+  my <- sh[["b"]] * sin(t)
+  mx <- half_w(my) * cos(t)
+  c(
+    sprintf("\\expandafter\\def\\csname fourorg%s\\endcsname{%%", h),
+    sprintf("  \\filldraw[fill=white, draw=ink!35, line width=0.25pt] plot[smooth cycle] coordinates {%s};",
+            paste(sprintf("(%.3f,%.3f)", mx, my), collapse = " ")),
+    sprintf("  \\fill[%s] (%.3f,%.3f) circle (0.085);", organoid_colour_id[as.character(cls)], x[ord], y[ord]),
+    "}"
+  )
+}
+organoid_classes <- names(pal$colours)[names(pal$colours) %in% c_data$class]
+organoid_colour_id <- stats::setNames(sprintf("oc%02d", seq_along(organoid_classes)), organoid_classes)
+writeLines(
+  c(
+    "% Written by article/scripts/fig04_suppinger.R; do not edit by hand.",
+    "% Organoids of panel b: cells in proportion to the single-cell shares of each slot",
+    "% (compositions_all_times.csv); positions schematic. \\fourorg<hours> per slot.",
+    sprintf("\\definecolor{%s}{HTML}{%s}", organoid_colour_id, sub("^#", "", pal$colours[organoid_classes])),
+    unlist(lapply(levels(c_data$time), organoid_tikz))
+  ),
+  file.path(out_dir, "organoids.tex"),
   useBytes = TRUE
 )
 

@@ -1,6 +1,6 @@
 {
   "meta": {
-    "date": "2026-12-10",
+    "date": "2026-12-11",
     "sympy": "1.14.0",
     "numpy": "2.5.4",
     "python": "3.13.12"
@@ -373,8 +373,8 @@
       "claim": "With the mean estimated, $\\operatorname{rank}\\bm V=\\operatorname{rank}\\bm X_c\\le\\min(C-1,G)$, with equality for data in general position; $\\bm V\\succ0$ needs $C\\ge G+1$",
       "kind": "exact",
       "status": "pass",
-      "detail": "$G=3$, symbolic data: $\\det\\bm V\\equiv0$ at $C=3$; at $C=4$, $\\det\\bm V$ is a non-zero polynomial (value $\\frac{25281}{4096}$ at a rational point); exact ranks at rational points for $C=2,\\dots,6$: 1, 2, 3, 3, 3",
-      "detail_full": "det V (G=3, C=3, symbolic) == 0: True; det V (G=3, C=4) at a rational point = 25281/4096; rank(I - 11'/5) = 4: True; ranks of V (= ranks of X_c) for C=2..6: {2: 1, 3: 2, 4: 3, 5: 3, 6: 3}",
+      "detail": "$G=3$, symbolic data: $\\det\\bm V\\equiv0$ at $C=3$; at $C=4$, $\\det\\bm V$ is a non-zero polynomial (value $\\frac{98465929}{331776}$ at a rational point); exact ranks at rational points for $C=2,\\dots,6$: 1, 2, 3, 3, 3",
+      "detail_full": "det V (G=3, C=3, symbolic) == 0: True; det V (G=3, C=4) at a rational point = 98465929/331776; rank(I - 11'/5) = 4: True; ranks of V (= ranks of X_c) for C=2..6: {2: 1, 3: 2, 4: 3, 5: 3, 6: 3}",
       "tex_line": "298, 319, 642",
       "script": "verification/sympy/check_V10_empirical_covariance_rank.py",
       "qmd_lines": [
@@ -2776,7 +2776,8 @@
       "qmd_lines": [
         "02-2:966",
         "04-3:550",
-        "R2-matched:135",
+        "R2-matched:137",
+        "R2-matched:495",
         "retour_figure_3:185"
       ]
     },
@@ -2834,7 +2835,7 @@
       "script": "verification/sympy/check_V55_hierarchical_core.py",
       "qmd_lines": [
         "02-3:279",
-        "R2-matched:208"
+        "R2-matched:210"
       ]
     },
     {
@@ -2914,7 +2915,8 @@
       "qmd_lines": [
         "02-2:966",
         "04-3:550",
-        "R2-matched:135",
+        "R2-matched:137",
+        "R2-matched:495",
         "retour_figure_3:185"
       ]
     },
@@ -2972,7 +2974,7 @@
       "script": "verification/sympy/check_V55_terminology.py",
       "qmd_lines": [
         "02-3:279",
-        "R2-matched:208"
+        "R2-matched:210"
       ]
     },
     {
@@ -3418,6 +3420,190 @@
       "tex_line": "not cited",
       "detail_full": "$J=4$, symbolic estimates on the simplex before and after removal",
       "script": "verification/sympy/check_V60_fig4_misspecification.py"
+    },
+    {
+      "id": "V61a",
+      "claim": "Gaussian route, $d=1$: $\\int e^{-(r-\\hat\\rho)^2/(2u)}\\,\\phi(r;m,\\xi)\\,dr=\\sqrt{u/(u+\\xi)}\\,e^{-(\\hat\\rho-m)^2/(2(u+\\xi))}$",
+      "kind": "exact",
+      "status": "pass",
+      "detail": "square completed in r (exponent identity exact), Gaussian kernel integrated by sympy; u, xi > 0",
+      "tex_line": "qmd",
+      "detail_full": "square completed in r (exponent identity exact), Gaussian kernel integrated by sympy; u, xi > 0",
+      "script": "verification/sympy/check_V61_integration_routes.py",
+      "qmd_lines": [
+        "retour_figure_4:870"
+      ]
+    },
+    {
+      "id": "V61b",
+      "claim": "Gaussian route, $d=2$: $\\log\\int e^{-\\frac12(\\rho-\\hat\\rho)^\\top U^{-1}(\\rho-\\hat\\rho)}\\phi(\\rho;m,\\Xi)\\,d\\rho=\\frac12\\log|U|-\\frac12\\log|U+\\Xi|-\\frac12(\\hat\\rho-m)^\\top(U+\\Xi)^{-1}(\\hat\\rho-m)$",
+      "kind": "numeric",
+      "status": "pass",
+      "detail": "full U and Xi, mpmath quad at 20 digits, log error 1.69e-21",
+      "tex_line": "qmd",
+      "detail_full": "full U and Xi, mpmath quad at 20 digits, log error 1.69e-21",
+      "script": "verification/sympy/check_V61_integration_routes.py",
+      "qmd_lines": [
+        "retour_figure_4:871"
+      ]
+    },
+    {
+      "id": "V61c",
+      "claim": "Laplace on a quadratic profile gives the Gaussian route exactly: $f(r^*)+\\frac12\\log 2\\pi-\\frac12\\log A=\\frac12\\log u-\\frac12\\log(u+\\xi)-\\frac{(\\hat\\rho-m)^2}{2(u+\\xi)}$",
+      "kind": "exact",
+      "status": "pass",
+      "detail": "mode and curvature $A=1/u+1/\\xi$ recomputed from $f$",
+      "tex_line": "qmd",
+      "detail_full": "mode and curvature $A=1/u+1/\\xi$ recomputed from $f$",
+      "script": "verification/sympy/check_V61_integration_routes.py",
+      "qmd_lines": [
+        "retour_figure_4:889"
+      ]
+    },
+    {
+      "id": "V61d",
+      "claim": "A Gauss--Hermite rule with $k$ nodes integrates $E[z^j]$ exactly for $j\\le 2k-1$ and not for $j=2k$; $k=1$ is the Laplace formula",
+      "kind": "numeric",
+      "status": "pass",
+      "detail": "nodes from the roots of He_k, sums at 40 digits; k=1: rule 0 vs E z^2 = 1; k=3: rule 9 vs E z^6 = 15; k=5: rule 825 vs E z^10 = 945",
+      "tex_line": "qmd",
+      "detail_full": "nodes from the roots of He_k, sums at 40 digits; k=1: rule 0 vs E z^2 = 1; k=3: rule 9 vs E z^6 = 15; k=5: rule 825 vs E z^10 = 945",
+      "script": "verification/sympy/check_V61_integration_routes.py",
+      "qmd_lines": [
+        "retour_figure_4:896"
+      ]
+    },
+    {
+      "id": "V61e",
+      "claim": "$7^{13}=96\\,889\\,010\\,407$ tensor nodes, one 4-byte integer each per index column: 360.9 GiB; $3^d\\le300$ only for $d\\le5$",
+      "kind": "exact",
+      "status": "pass",
+      "detail": "360.94 GiB; d with 3^d <= 300: [1, 2, 3, 4, 5]",
+      "tex_line": "qmd",
+      "detail_full": "360.94 GiB; d with 3^d <= 300: [1, 2, 3, 4, 5]",
+      "script": "verification/sympy/check_V61_integration_routes.py",
+      "qmd_lines": [
+        "retour_figure_4:1053"
+      ]
+    },
+    {
+      "id": "V62a",
+      "claim": "$\\mathrm{diag}\\,\\boldsymbol S_W(\\boldsymbol p)=\\kappa\\mathbf D$ for every $\\boldsymbol p$, so the oracle WLS weight is $(\\kappa\\mathbf D)^{-1}=\\boldsymbol S_W(\\boldsymbol p_0)^{-1}$ at every composition; at $\\boldsymbol p_0$ WLS and GLS coincide for every bulk",
+      "kind": "exact",
+      "status": "pass",
+      "detail": "$G=8$, $a=p_1-p_2$, $b=p_3-p_4$, $\\delta,\\kappa,d_1,d_2$ symbolic",
+      "tex_line": "qmd",
+      "detail_full": "$G=8$, $a=p_1-p_2$, $b=p_3-p_4$, $\\delta,\\kappa,d_1,d_2$ symbolic",
+      "script": "verification/sympy/check_V62_wls_gls_matched_core.py",
+      "qmd_lines": [
+        "R2-matched:320",
+        "retour_figure_3:503"
+      ]
+    },
+    {
+      "id": "V62b",
+      "claim": "After whitening by $\\mathbf D^{-1/2}$ the error covariance is $\\kappa(\\mathbf I+\\delta(a\\mathbf H_1+b\\mathbf H_2))$; the child design columns span an invariant subspace (Zyskind-Kruskal), so WLS and GLS agree exactly on $p_1-p_2$ and $p_3-p_4$ for interior solutions, while the parent column leaves its span unless $a=0$ or the orbit variances and the two parent spreads are equal",
+      "kind": "exact",
+      "status": "pass",
+      "detail": "$G=8$ symbolic residuals; $G=80$ relative residual of the parent column up to 0.353, children below 1e-12",
+      "tex_line": "qmd",
+      "detail_full": "$G=8$ symbolic residuals; $G=80$ relative residual of the parent column up to 0.353, children below 1e-12",
+      "script": "verification/sympy/check_V62_wls_gls_matched_core.py",
+      "qmd_lines": [
+        "R2-matched:320",
+        "retour_figure_3:503"
+      ]
+    },
+    {
+      "id": "V62c",
+      "claim": "Interior oracle estimators, $G=80$, $n=1000$: $\\mathrm{SD}_{\\mathrm{WLS}}/\\mathrm{SD}_{\\mathrm{GLS}}=1$ on both child contrasts at every composition, and above one only on the parent contrast off $\\boldsymbol p_0$; the benchmark RMSE ratios on interior bulks agree to 0.02 (Monte Carlo error and interior selection)",
+      "kind": "numeric",
+      "status": "pass",
+      "detail": "predicted (observed) parents: C1 rho 0.99: 1.000 (1.000), C2 rho 0.99: 1.009 (1.010), C3 rho 0.99: 1.022 (1.032), C4 rho 0.99: 1.051 (1.070), C1 rho 0.9: 1.000 (1.000), C2 rho 0.9: 1.009 (1.010), C3 rho 0.9: 1.022 (1.034), C4 rho 0.9: 1.051 (1.069)",
+      "tex_line": "qmd",
+      "detail_full": "predicted (observed) parents: C1 rho 0.99: 1.000 (1.000), C2 rho 0.99: 1.009 (1.010), C3 rho 0.99: 1.022 (1.032), C4 rho 0.99: 1.051 (1.070), C1 rho 0.9: 1.000 (1.000), C2 rho 0.9: 1.009 (1.010), C3 rho 0.9: 1.022 (1.034), C4 rho 0.9: 1.051 (1.069)",
+      "script": "verification/sympy/check_V62_wls_gls_matched_core.py",
+      "qmd_lines": [
+        "R2-matched:320",
+        "retour_figure_3:503"
+      ]
+    },
+    {
+      "id": "V62d",
+      "claim": "WLS and GLS are both unbiased (exact, any weight) and GLS is never more variable (Aitken). The SD a WLS routine reports, $\\{(\\mathbf X^\\top\\mathbf W\\mathbf X)^{-1}/n\\}^{1/2}$ with independent genes, overstates the true WLS SD on both child contrasts off $\\boldsymbol p_0$ (conservative), whereas the GLS SD is the true one: ignoring the gene-gene covariance widens the WLS interval, it does not narrow the GLS one",
+      "kind": "exact",
+      "status": "pass",
+      "detail": "reported/true WLS SD, children: C1: 1.000, C2: 1.045, C3: 1.127, C4: 1.098; parents: C1: 1.000, C2: 1.005, C3: 0.978, C4: 1.037",
+      "tex_line": "qmd",
+      "detail_full": "reported/true WLS SD, children: C1: 1.000, C2: 1.045, C3: 1.127, C4: 1.098; parents: C1: 1.000, C2: 1.005, C3: 0.978, C4: 1.037",
+      "script": "verification/sympy/check_V62_wls_gls_matched_core.py",
+      "qmd_lines": [
+        "R2-matched:320",
+        "retour_figure_3:503"
+      ]
+    },
+    {
+      "id": "V62e",
+      "claim": "Along a decoupled contrast $I_T(n)=nM+C$, so $f(n)=C/(nM+C)=f_0/\\{f_0+(n/n_0)(1-f_0)\\}$; $f_0=0.65$ at $n_0=1000$ gives $f=0.317$ at $n=4000$, SD gain $1/\\sqrt{1-f}=1.21$ and SD reduction $17.4\\%$",
+      "kind": "exact",
+      "status": "pass",
+      "detail": "$f=0.3171$, gain $1.2101$, reduction $0.1736$",
+      "tex_line": "qmd",
+      "detail_full": "$f=0.3171$, gain $1.2101$, reduction $0.1736$",
+      "script": "verification/sympy/check_V62_wls_gls_matched_core.py",
+      "qmd_lines": [
+        "R2-matched:381"
+      ]
+    },
+    {
+      "id": "V63a",
+      "claim": "A basis $\\mathbf N$ of the null space of $[\\mathbf 1^\\top;\\boldsymbol u^\\top]$ spans the slice $\\{\\boldsymbol p:\\mathbf 1^\\top\\boldsymbol p=1,\\ \\boldsymbol u^\\top\\boldsymbol p=c\\}$: $[\\mathbf 1^\\top;\\boldsymbol u^\\top]\\mathbf N=0$ and $\\operatorname{rank}\\mathbf N=J-2$",
+      "kind": "exact",
+      "status": "pass",
+      "detail": "p1-p2: rank 2; p3-p4: rank 2; parents: rank 2; generic $u$ ($J=4$): 2 columns",
+      "tex_line": "not cited",
+      "detail_full": "p1-p2: rank 2; p3-p4: rank 2; parents: rank 2; generic $u$ ($J=4$): 2 columns",
+      "script": "verification/sympy/check_V63_contrast_profile.py"
+    },
+    {
+      "id": "V63b",
+      "claim": "The interior point $\\boldsymbol p_0$: mass $\\alpha=(1-\\gamma)(c-\\bar u_-)/(\\bar u_+-\\bar u_-)$ on $\\{u_j>c\\}$, $\\beta=(1-\\gamma)(\\bar u_+-c)/(\\bar u_+-\\bar u_-)$ on $\\{u_j<c\\}$ and $\\gamma$ on $\\{u_j=c\\}$ gives $\\mathbf 1^\\top\\boldsymbol p_0=1$ and $\\boldsymbol u^\\top\\boldsymbol p_0=c$, with every coordinate positive for $\\min_j u_j<c<\\max_j u_j$",
+      "kind": "exact",
+      "status": "pass",
+      "detail": "generic identities; 18 rational $c$ over the three targets, all coordinates $>0$",
+      "tex_line": "not cited",
+      "detail_full": "generic identities; 18 rational $c$ over the three targets, all coordinates $>0$",
+      "script": "verification/sympy/check_V63_contrast_profile.py"
+    },
+    {
+      "id": "V63c",
+      "claim": "On the simplex $\\boldsymbol u^\\top\\boldsymbol p-\\min_j u_j=\\sum_j p_j(u_j-\\min_k u_k)\\ge0$ and $\\max_j u_j-\\boldsymbol u^\\top\\boldsymbol p\\ge0$, both reached at a vertex: the faces of the profile search are $\\min_j u_j$ and $\\max_j u_j$",
+      "kind": "exact",
+      "status": "pass",
+      "detail": "parents: $[-1,1]$; $p_1-p_2$, $p_3-p_4$: $[-1,1]$",
+      "tex_line": "not cited",
+      "detail_full": "parents: $[-1,1]$; $p_1-p_2$, $p_3-p_4$: $[-1,1]$",
+      "script": "verification/sympy/check_V63_contrast_profile.py"
+    },
+    {
+      "id": "V63d",
+      "claim": "$\\mathbf N^\\top\\boldsymbol g=0$ iff $\\boldsymbol g=\\lambda_1\\mathbf 1+\\lambda_2\\boldsymbol u$: a zero reduced score on the slice is the Lagrange condition of $\\max\\ell(\\boldsymbol p)$ under $\\mathbf 1^\\top\\boldsymbol p=1$, $\\boldsymbol u^\\top\\boldsymbol p=c$",
+      "kind": "exact",
+      "status": "pass",
+      "detail": "kernel of $\\mathbf N^\\top$ has dimension 2 and contains $\\mathbf 1$ and $\\boldsymbol u$ (three targets, generic $u$)",
+      "tex_line": "not cited",
+      "detail_full": "kernel of $\\mathbf N^\\top$ has dimension 2 and contains $\\mathbf 1$ and $\\boldsymbol u$ (three targets, generic $u$)",
+      "script": "verification/sympy/check_V63_contrast_profile.py"
+    },
+    {
+      "id": "V63e",
+      "claim": "$\\boldsymbol u=\\boldsymbol e_j$ gives the slice $\\{p_j=c\\}$ of the marginal profile (no move along coordinate $j$); for $J=2$, $\\{p_1-p_2=c\\}=\\{p_1=(1+c)/2\\}$, so the LR interval of $p_1-p_2$ is $2[L,U]-1$ with $[L,U]$ that of $p_1$",
+      "kind": "exact",
+      "status": "pass",
+      "detail": "$\\boldsymbol e_1,\\ldots,\\boldsymbol e_4$ with $c=3/10$; $J=2$ map",
+      "tex_line": "not cited",
+      "detail_full": "$\\boldsymbol e_1,\\ldots,\\boldsymbol e_4$ with $c=3/10$; $J=2$ map",
+      "script": "verification/sympy/check_V63_contrast_profile.py"
     }
   ]
 }

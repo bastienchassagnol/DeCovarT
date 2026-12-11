@@ -315,6 +315,25 @@ Three findings stand out (@fig-mc-ladder, @tbl-mc-ladder):
   weights give nearly the same medians. As designed, the diagonal of
   $\boldsymbol S_W(\boldsymbol p)$ carries no composition information, so
   the diagonal likelihood equals WLS.
+
+The agreement of WLS and GLS is structural
+(<!-- chk: V62a V62b V62c V62d -->ledger V62a to V62d). Whitened by
+$\mathbf D^{-1/2}$, the error covariance is
+$\kappa(\mathbf I+\delta(a\mathbf H_1+b\mathbf H_2))$, and the two child
+columns of the design span a subspace that this matrix maps into itself.
+By the Zyskind–Kruskal condition, oracle WLS and GLS then return the same
+estimate of $p_1-p_2$ and $p_3-p_4$ for every bulk whose solution is
+interior; on such bulks the benchmark fits agree to $10^{-13}$. The parent
+column leaves that subspace off $\boldsymbol p_0$, so GLS is less variable
+there: predicted SD ratios 1.009, 1.022 and 1.051 at C2, C3 and C4, against
+1.010, 1.03 and 1.07 observed on interior bulks. The 2% gap along
+$p_3-p_4$ in @tbl-mc-ladder comes from the bulks on a face of the simplex,
+where the two constrained fits differ. Both estimators are unbiased; the
+difference lies in the variance each one reports. A WLS routine that treats
+the genes as independent reports an SD 4.5% to 13% larger than its true
+spread on the child contrasts, whereas the GLS SD is the true one. Ignoring
+the gene–gene covariance therefore makes the WLS interval conservative;
+GLS intervals are not wider.
 - The covariance derivative carries $p_1-p_2$. Under EEV, DeCovarT
   divides the RMSE of $p_1-p_2$ by 2.3 at $n=250$, 1.7 at $n=1000$ and
   1.2 at $n=4000$. Under matched EEE it returns the oracle GLS estimate
@@ -351,6 +370,117 @@ simplex, so the GLS error is bounded by the faces and the ratio is
 compressed.
 
 ![Paired RMSE difference, DeCovarT minus oracle GLS, per contrast (rows within each family) and composition (columns), against $n$; colour: $G$. Point: difference over the same 1000 bulks; thick and thin bars: 50% and 95% Monte Carlo intervals (delta method). $\varrho=0.99$; free vertical scales.](figures/fig07/fig07e_paired_rmse.svg){#fig-mc-paired fig-alt="Grid of six rows and four columns. The three EEE rows scatter around zero on scales of 1e-8 to 1e-10. Under EEV, the CT1 minus CT2 row is negative everywhere, from about minus 0.27 at n equal 250 to about minus 0.02 at n equal 4000; the CT3 minus CT4 row is negative and smaller, down to minus 0.04; the parents row is slightly positive, at most 2e-4."}
+
+## Covariance share, interactively {#sec-mc-interactive}
+
+Along a contrast that decouples from the others (every contrast at the
+barycentre $\boldsymbol p_0$), the information has a mean part that grows
+with $n$ and a covariance part that does not: $I_T(n)=nM+C$. The share is
+therefore $f(n)=f_0/\{f_0+(n/n_0)(1-f_0)\}$, and the Cramér–Rao gain over
+GLS is $1/\sqrt{1-f}$
+(<!-- chk: V62e -->ledger V62e). With $f_0=0.65$ at $n_0=1000$, the share
+falls to 31.7% at $n=4000$, a predicted SD gain of 1.21 (SD reduced by
+17.4%). In this design both $M$ and $C=G\delta^2$ grow in proportion to
+$G$, so $G$ narrows the intervals without changing the share. The widget
+uses the constants of `output/fig07/fig07_design.csv` at $G=80$,
+$n=1000$, $\boldsymbol p_0$; the parent information scales with
+$(1+\varrho_{12})/(1-\varrho_{12})$ and, by up to 5% over the simulated
+$G$, not exactly with $G$ (interpolated). It is exact at $\boldsymbol p_0$
+only.
+
+```{r}
+#| label: check-share-cap
+#| eval: true
+#| echo: false
+# Same closed form as the widget, against ledger V62e.
+f_n <- function(n, f0 = 0.65, n0 = 1000) f0 / (f0 + (n / n0) * (1 - f0))
+stopifnot(
+  abs(f_n(4000) - 0.317) < 5e-4,
+  abs(1 / sqrt(1 - f_n(4000)) - 1.21) < 5e-3,
+  abs(1 - sqrt(1 - f_n(4000)) - 0.174) < 5e-4
+)
+```
+
+```{ojs}
+//| eval: true
+//| echo: false
+viewof mc = Inputs.form({
+  logn: Inputs.range([2, 5], {value: 3, step: 0.05, label: "log10 cells per bulk n"}),
+  G: Inputs.range([20, 640], {value: 80, step: 20, label: "Genes G"}),
+  rho: Inputs.range([0.8, 0.999], {value: 0.9, step: 0.001, label: "Child correlation ϱ12"}),
+  f1: Inputs.range([0.05, 0.95], {value: 0.65, step: 0.01, label: "Share on CT1 − CT2 at n0 = 1000"}),
+  f2: Inputs.range([0.01, 0.95], {value: 0.15, step: 0.01, label: "Share on CT3 − CT4 at n0 = 1000"})
+})
+```
+
+```{ojs}
+//| eval: true
+//| echo: false
+mcOut = {
+  const delta = 0.85, n0 = 1000, z = 1.959964, n = 10 ** mc.logn;
+  // parent mean information per gene at n0, rho = 0.90 (fig07_design.csv, C1)
+  const pg = [[40, 5691.168 / 40], [80, 10863.728 / 80], [160, 21259.618 / 160]];
+  const lg = Math.log(mc.G);
+  const per = lg <= Math.log(40) ? pg[0][1] : lg >= Math.log(160) ? pg[2][1]
+    : (lg <= Math.log(80)
+      ? pg[0][1] + (pg[1][1] - pg[0][1]) * (lg - Math.log(40)) / Math.log(2)
+      : pg[1][1] + (pg[2][1] - pg[1][1]) * (lg - Math.log(80)) / Math.log(2));
+  const odds = r => (1 + r) / (1 - r);
+  const info = (G, n) => {
+    const C = G * delta ** 2;
+    const M1 = C * (1 - mc.f1) / (mc.f1 * n0), M2 = C * (1 - mc.f2) / (mc.f2 * n0);
+    const M3 = G * per * odds(mc.rho) / odds(0.9) / n0;
+    return [
+      {contrast: "CT1 − CT2", mean: n * M1, cov: C, scale: 2},
+      {contrast: "CT3 − CT4", mean: n * M2, cov: C, scale: 2},
+      {contrast: "parents", mean: n * M3, cov: 0, scale: 4}
+    ];
+  };
+  const rows = info(mc.G, n).map(r => {
+    const f = r.cov / (r.mean + r.cov);
+    return {...r, f, gain: 1 / Math.sqrt(1 - f),
+      wFull: 2 * z * Math.sqrt(r.scale / (r.mean + r.cov)),
+      wMean: 2 * z * Math.sqrt(r.scale / r.mean)};
+  });
+  const shareCurve = d3.range(2, 5.01, 0.05).flatMap(l => info(mc.G, 10 ** l).slice(0, 2)
+    .map(r => ({n: 10 ** l, share: r.cov / (r.mean + r.cov), contrast: r.contrast})));
+  const widthCurve = d3.range(20, 641, 10).flatMap(G => info(G, n)
+    .map(r => ({G, width: 2 * z * Math.sqrt(r.scale / (r.mean + r.cov)), contrast: r.contrast})));
+  return {n, rows, shareCurve, widthCurve};
+}
+```
+
+```{ojs}
+//| eval: true
+//| echo: false
+html`<table style="font-size:0.9em">
+<tr><th>contrast</th><th>covariance share</th><th>predicted SD gain over GLS</th><th>95% CR width, full</th><th>95% CR width, means only</th></tr>
+${mcOut.rows.map(r => html`<tr><td>${r.contrast}</td><td>${(100 * r.f).toFixed(1)}%</td><td>${r.gain.toFixed(2)}×</td><td>${r.wFull.toFixed(3)}</td><td>${r.wMean.toFixed(3)}</td></tr>`)}
+</table><p>n = ${Math.round(mcOut.n)}, G = ${mc.G}, ϱ12 = ${mc.rho}.</p>`
+```
+
+```{ojs}
+//| eval: true
+//| echo: false
+{
+  const colours = {domain: ["CT1 − CT2", "CT3 − CT4", "parents"], range: ["#C62828", "#E3A008", "#3E8E41"], legend: true};
+  const left = Plot.plot({
+    width: 330, height: 280, grid: true, color: colours,
+    x: {type: "log", label: "Cells per bulk n"},
+    y: {domain: [0, 1], label: "Covariance share", tickFormat: "%"},
+    marks: [Plot.line(mcOut.shareCurve, {x: "n", y: "share", stroke: "contrast", strokeWidth: 2}),
+            Plot.ruleX([mcOut.n], {stroke: "#555", strokeDasharray: "4,3"})]
+  });
+  const right = Plot.plot({
+    width: 330, height: 280, grid: true, color: colours,
+    x: {type: "log", label: "Genes G"},
+    y: {type: "log", label: "95% Cramér–Rao width, full likelihood"},
+    marks: [Plot.line(mcOut.widthCurve, {x: "G", y: "width", stroke: "contrast", strokeWidth: 2}),
+            Plot.ruleX([mc.G], {stroke: "#555", strokeDasharray: "4,3"})]
+  });
+  return html`<div style="display:flex;flex-wrap:wrap;gap:12px">${left}${right}</div>`;
+}
+```
 
 ## Child correlation {#sec-mc-rho}
 

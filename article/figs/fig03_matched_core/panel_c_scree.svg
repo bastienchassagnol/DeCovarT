@@ -1,0 +1,51 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='45.35pt' height='39.69pt' viewBox='0 0 45.35 39.69'>
+<g class='svglite'>
+<defs>
+  <style type='text/css'><![CDATA[
+    .svglite line, .svglite polyline, .svglite polygon, .svglite path, .svglite rect, .svglite circle {
+      fill: none;
+      stroke: #000000;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-miterlimit: 10.00;
+    }
+    .svglite text {
+      white-space: pre;
+    }
+    .svglite g.glyphgroup path {
+      fill: inherit;
+      stroke: none;
+    }
+  ]]></style>
+</defs>
+<rect width='100%' height='100%' style='stroke: none; fill: none;'/>
+<defs>
+  <clipPath id='cpMC4wMHw0NS4zNXwwLjAwfDM5LjY5'>
+    <rect x='0.00' y='0.00' width='45.35' height='39.69' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMC4wMHw0NS4zNXwwLjAwfDM5LjY5)'>
+<rect x='0.00' y='0.00' width='45.35' height='39.69' style='stroke-width: 0.53; stroke: none;' />
+</g>
+<defs>
+  <clipPath id='cpMS4wMHw0NC4zNnwxLjAwfDMwLjk3'>
+    <rect x='1.00' y='1.00' width='43.36' height='29.97' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMS4wMHw0NC4zNnwxLjAwfDMwLjk3)'>
+<rect x='1.00' y='1.00' width='43.36' height='29.97' style='stroke-width: 0.53; stroke: none;' />
+<rect x='4.38' y='7.21' width='9.49' height='22.40' style='stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #3E8E41;' />
+<rect x='17.93' y='28.98' width='9.49' height='0.62' style='stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #3E8E41;' />
+<rect x='31.49' y='29.53' width='9.49' height='0.072' style='stroke-width: 0.53; stroke: none; stroke-linecap: butt; stroke-linejoin: miter; fill: #3E8E41;' />
+<text x='9.13' y='6.14' text-anchor='middle' style='font-size: 5.00px; font-family: "Noto Sans";' textLength='9.88px' lengthAdjust='spacingAndGlyphs'>97%</text>
+<text x='22.68' y='27.91' text-anchor='middle' style='font-size: 5.00px; font-family: "Noto Sans";' textLength='7.02px' lengthAdjust='spacingAndGlyphs'>3%</text>
+<text x='36.23' y='28.46' text-anchor='middle' style='font-size: 5.00px; font-family: "Noto Sans";' textLength='7.02px' lengthAdjust='spacingAndGlyphs'>0%</text>
+</g>
+<g clip-path='url(#cpMC4wMHw0NS4zNXwwLjAwfDM5LjY5)'>
+<text x='9.13' y='37.36' text-anchor='middle' style='font-size: 5.50px;fill: #1C2B24; font-family: "Noto Sans";' textLength='3.14px' lengthAdjust='spacingAndGlyphs'>1</text>
+<text x='22.68' y='37.36' text-anchor='middle' style='font-size: 5.50px;fill: #1C2B24; font-family: "Noto Sans";' textLength='3.14px' lengthAdjust='spacingAndGlyphs'>2</text>
+<text x='36.23' y='37.36' text-anchor='middle' style='font-size: 5.50px;fill: #1C2B24; font-family: "Noto Sans";' textLength='3.14px' lengthAdjust='spacingAndGlyphs'>3</text>
+</g>
+</g>
+</svg>

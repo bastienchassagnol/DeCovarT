@@ -1,0 +1,37 @@
+% Appendix figure of the matched core (article/appendix_layout.tex).
+% Glyphs: article/scripts/figS_matched_core_appendix.R. Build, from the
+% DeCovarT repository root:
+%   Rscript --no-save --no-restore article/scripts/figS_matched_core_appendix.R
+%   cd article/scripts && latexmk -lualatex -outdir=../figs figS_matched_core_appendix.tex
+%   latexmk -c -outdir=../figs figS_matched_core_appendix.tex
+\documentclass[border=0pt]{standalone}
+\usepackage{iftex}
+\ifPDFTeX
+  \PackageError{figS}{Use LuaLaTeX}{}
+\fi
+\usepackage{fontspec}
+\setmainfont{Noto Sans}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{tikz}
+\graphicspath{{../figs/figS_matched_core_appendix/}}
+\definecolor{ink}{HTML}{1C2B24}
+\begin{document}
+\begin{tikzpicture}[x=1mm, y=1mm]
+\useasboundingbox (0,0) rectangle (182,156);
+\tikzset{letter/.style={font=\bfseries\fontsize{8}{9.6}\selectfont, anchor=north west, inner sep=0pt, text=ink},
+  title/.style={font=\bfseries\fontsize{7}{8.4}\selectfont, anchor=north west, inner sep=0pt, text=ink}}
+\node[letter] at (0,155) {a};
+\node[title] at (5,155) {Separability of each contrast: quadratic boundary in the MclustDR plane ($G=80$, $\varrho_{12}=0.90$), Bayes error and overlap};
+\node[anchor=north west, inner sep=0pt] at (0,150) {\includegraphics{panel_a_qda.pdf}};
+\node[anchor=north west, inner sep=0pt, font=\fontsize{6.5}{7.8}\selectfont] at (2,101) {\input{../figs/figS_matched_core_appendix/table_a_separability.tex}};
+\node[anchor=north west, text width=52mm, inner sep=0pt, font=\fontsize{6}{7.2}\selectfont, align=left] at (128,99)
+  {Bayes: misclassification rate of the true densities (Monte Carlo, $2\times20{,}000$ draws); overlap: MixSim
+   overlap of two Gaussians; $^{*}$for the lineages, of moment-matched Gaussians, which overstate the overlap of the
+   true mixtures.};
+\node[letter] at (0,66) {b};
+\node[title] at (5,66) {Matching the theory: observed against Cram\'er--Rao gain of DeCovarT over GLS (EEV, $\varrho_{12}=0.90$)};
+\node[anchor=north west, inner sep=0pt] at (30,61) {\includegraphics{panel_b_gain.pdf}};
+\end{tikzpicture}
+\end{document}

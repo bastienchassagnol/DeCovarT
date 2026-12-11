@@ -105,18 +105,45 @@ restricted_mle_single_cell <- function(
       )
     ))
   }
-  if (known) {
-    fixed_args <- function(p) {
-      list(p, y, mean_signature_matrix, Sigma, mean_scale, variance_scale)
+  objective <- .single_cell_objective(
+    y,
+    mean_signature_matrix,
+    Sigma,
+    mean_scale,
+    variance_scale
+  )
+  .fit_on_face(
+    nms,
+    fixed,
+    loglik = objective$loglik,
+    score = objective$score,
+    hessian = objective$hessian,
+    epsilon = epsilon,
+    itmax = itmax
+  )
+}
+
+#' Log-likelihood, score and Hessian of the single-cell model in p
+#'
+#' With both scales given they are held fixed; otherwise they are
+#' concentrated out at every composition (profile log-likelihood).
+#'
+#' @noRd
+.single_cell_objective <- function(
+  y,
+  mean_signature_matrix,
+  Sigma,
+  mean_scale = NULL,
+  variance_scale = NULL
+) {
+  if (!is.null(mean_scale) && !is.null(variance_scale)) {
+    at_scales <- function(p, fun) {
+      fun(p, y, mean_signature_matrix, Sigma, mean_scale, variance_scale)
     }
-    return(.fit_on_face(
-      nms,
-      fixed,
-      loglik = function(p) do.call(loglik_single_cell, fixed_args(p)),
-      score = function(p) do.call(gradient_loglik_single_cell, fixed_args(p)),
-      hessian = function(p) do.call(hessian_loglik_single_cell, fixed_args(p)),
-      epsilon = epsilon,
-      itmax = itmax
+    return(list(
+      loglik = function(p) at_scales(p, loglik_single_cell),
+      score = function(p) at_scales(p, gradient_loglik_single_cell),
+      hessian = function(p) at_scales(p, hessian_loglik_single_cell)
     ))
   }
   at_scales <- function(p, fun) {
@@ -130,16 +157,12 @@ restricted_mle_single_cell <- function(
       scales$variance_scale
     )
   }
-  .fit_on_face(
-    nms,
-    fixed,
+  list(
     loglik = function(p) {
       .single_cell_profile_value(p, y, mean_signature_matrix, Sigma)
     },
     score = function(p) at_scales(p, gradient_loglik_single_cell),
-    hessian = function(p) at_scales(p, .profile_hessian_single_cell),
-    epsilon = epsilon,
-    itmax = itmax
+    hessian = function(p) at_scales(p, .profile_hessian_single_cell)
   )
 }
 
@@ -329,8 +352,16 @@ restricted_mle_single_cell <- function(
 #' @param mean_scale,variance_scale Optional known scales, as in
 #'   [restricted_mle_single_cell()]; the interval then inverts the
 #'   likelihood ratio at those scales with the \eqn{\chi^2_1} cut-off.
+#' @param contrast Optional linear contrasts \eqn{\boldsymbol{u}^\top
+#'   \boldsymbol{p}} to profile instead of the coordinates: a numeric
+#'   vector of length \eqn{J} or a matrix with one row per contrast and
+#'   one column per cell type. Each row must vary across cell types. The
+#'   restricted fit holds \eqn{\boldsymbol{u}^\top\boldsymbol{p}} fixed on
+#'   the simplex, and the profile search runs over
+#'   \eqn{[\min_j u_j, \max_j u_j]}. `celltypes` is then ignored.
 #'
-#' @return A matrix with columns `estimate`, `lower` and `upper`.
+#' @return A matrix with columns `estimate`, `lower` and `upper`, one row
+#'   per cell type, or per row of `contrast` when given.
 #'
 #' @seealso [confint_single_cell()], [lrt_single_cell()]
 #' @family decovart_inference
@@ -351,14 +382,17 @@ confint_profile_single_cell <- function(
   epsilon = 1e-8,
   itmax = 100L,
   mean_scale = NULL,
-  variance_scale = NULL
+  variance_scale = NULL,
+  contrast = NULL
 ) {
   level <- .check_level(level)
   variance <- match.arg(variance)
   if (!is.null(mean_scale)) {
     variance <- "ml"
   }
-  if (is.null(celltypes)) {
+  if (!is.null(contrast)) {
+    contrast <- .check_contrast(contrast, ncol(as.matrix(mean_signature_matrix)))
+  } else if (is.null(celltypes)) {
     stop("`mean_signature_matrix` needs column names.", call. = FALSE)
   }
   full <- restricted_mle_single_cell(
@@ -378,6 +412,50 @@ confint_profile_single_cell <- function(
     n_genes * log1p(stats::qf(level, 1, df) / df)
   } else {
     stats::qchisq(level, df = 1L)
+  }
+  if (!is.null(contrast)) {
+    checked <- .check_single_cell_inputs(
+      y,
+      mean_signature_matrix,
+      Sigma,
+      scales_known = !is.null(mean_scale) && !is.null(variance_scale)
+    )
+    objective <- .single_cell_objective(
+      checked$y,
+      checked$mean,
+      Sigma,
+      mean_scale,
+      variance_scale
+    )
+    nms <- names(full$coefficients)
+    intervals <- vapply(
+      seq_len(nrow(contrast)),
+      function(k) {
+        u <- contrast[k, ]
+        estimate <- sum(u * full$coefficients)
+        deviance <- function(value) {
+          restricted <- .fit_on_contrast(
+            nms,
+            u,
+            value,
+            objective$loglik,
+            objective$score,
+            objective$hessian,
+            epsilon,
+            itmax
+          )
+          2 * (full$loglik - restricted$loglik) - cutoff
+        }
+        c(
+          estimate = estimate,
+          lower = .profile_root(deviance, estimate = estimate, face = min(u)),
+          upper = .profile_root(deviance, estimate = estimate, face = max(u))
+        )
+      },
+      numeric(3)
+    )
+    colnames(intervals) <- rownames(contrast)
+    return(t(intervals))
   }
   intervals <- vapply(
     celltypes,
@@ -405,6 +483,31 @@ confint_profile_single_cell <- function(
     numeric(3)
   )
   t(intervals)
+}
+
+#' @noRd
+.check_contrast <- function(contrast, n_types) {
+  if (is.null(dim(contrast))) {
+    contrast <- matrix(contrast, nrow = 1L, dimnames = list("contrast", NULL))
+  }
+  if (
+    !is.numeric(contrast) ||
+      ncol(contrast) != n_types ||
+      any(!is.finite(contrast))
+  ) {
+    stop(
+      "`contrast` must be a finite numeric matrix with one column per ",
+      "cell type.",
+      call. = FALSE
+    )
+  }
+  if (any(apply(contrast, 1L, function(u) diff(range(u)) <= 0))) {
+    stop("Each row of `contrast` must vary across cell types.", call. = FALSE)
+  }
+  if (is.null(rownames(contrast))) {
+    rownames(contrast) <- paste0("contrast", seq_len(nrow(contrast)))
+  }
+  contrast
 }
 
 #' Likelihood-ratio test for one single-cell composition

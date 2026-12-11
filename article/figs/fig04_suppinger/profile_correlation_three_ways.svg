@@ -103,8 +103,8 @@
 <line x1='30.62' y1='51.47' x2='39.37' y2='51.47' style='stroke-width: 0.64; stroke: #1C2B24; stroke-linecap: butt;' />
 <circle cx='30.62' cy='56.54' r='1.14' style='stroke-width: 0.35; stroke: #1C2B24; fill: #FFFFFF;' />
 <circle cx='15.74' cy='69.22' r='1.14' style='stroke-width: 0.35; stroke: #1C2B24; fill: #FFFFFF;' />
-<text x='28.85' y='58.33' text-anchor='end' style='font-size: 5.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='7.06px' lengthAdjust='spacingAndGlyphs'>.02</text>
-<text x='13.98' y='71.00' text-anchor='end' style='font-size: 5.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='7.06px' lengthAdjust='spacingAndGlyphs'>.06</text>
+<text x='28.68' y='58.51' text-anchor='end' style='font-size: 5.50px;fill: #1C2B24; font-family: "Noto Sans";' textLength='7.75px' lengthAdjust='spacingAndGlyphs'>.02</text>
+<text x='13.81' y='71.18' text-anchor='end' style='font-size: 5.50px;fill: #1C2B24; font-family: "Noto Sans";' textLength='7.75px' lengthAdjust='spacingAndGlyphs'>.06</text>
 </g>
 <defs>
   <clipPath id='cpMTE3LjM1fDE3NS44NHw0MS4zM3wxMDIuMTg='>
@@ -244,8 +244,8 @@
 <line x1='30.61' y1='135.98' x2='44.90' y2='135.98' style='stroke-width: 0.64; stroke: #1C2B24; stroke-linecap: butt;' />
 <circle cx='30.61' cy='141.05' r='1.14' style='stroke-width: 0.35; stroke: #1C2B24; fill: #FFFFFF;' />
 <circle cx='17.18' cy='153.72' r='1.14' style='stroke-width: 0.35; stroke: #1C2B24; fill: #FFFFFF;' />
-<text x='28.84' y='142.83' text-anchor='end' style='font-size: 5.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='7.06px' lengthAdjust='spacingAndGlyphs'>.02</text>
-<text x='15.41' y='155.51' text-anchor='end' style='font-size: 5.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='7.06px' lengthAdjust='spacingAndGlyphs'>.04</text>
+<text x='28.67' y='143.01' text-anchor='end' style='font-size: 5.50px;fill: #1C2B24; font-family: "Noto Sans";' textLength='7.75px' lengthAdjust='spacingAndGlyphs'>.02</text>
+<text x='15.24' y='155.69' text-anchor='end' style='font-size: 5.50px;fill: #1C2B24; font-family: "Noto Sans";' textLength='7.75px' lengthAdjust='spacingAndGlyphs'>.04</text>
 </g>
 <defs>
   <clipPath id='cpMTA3LjIyfDE3NS44NHwxMjUuODN8MTg2LjY4'>
@@ -397,10 +397,10 @@
 <circle cx='32.69' cy='238.14' r='1.14' style='stroke-width: 0.35; stroke: #1C2B24; fill: #FFFFFF;' />
 <circle cx='22.26' cy='254.57' r='1.14' style='stroke-width: 0.35; stroke: #1C2B24; fill: #FFFFFF;' />
 <circle cx='15.36' cy='272.89' r='1.14' style='stroke-width: 0.35; stroke: #1C2B24; fill: #FFFFFF;' />
-<text x='34.08' y='227.29' text-anchor='end' style='font-size: 5.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='7.06px' lengthAdjust='spacingAndGlyphs'>.01</text>
-<text x='30.93' y='239.93' text-anchor='end' style='font-size: 5.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='7.06px' lengthAdjust='spacingAndGlyphs'>.02</text>
-<text x='20.49' y='256.35' text-anchor='end' style='font-size: 5.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='7.06px' lengthAdjust='spacingAndGlyphs'>.05</text>
-<text x='13.60' y='274.67' text-anchor='end' style='font-size: 5.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='7.06px' lengthAdjust='spacingAndGlyphs'>.07</text>
+<text x='33.91' y='227.47' text-anchor='end' style='font-size: 5.50px;fill: #1C2B24; font-family: "Noto Sans";' textLength='7.75px' lengthAdjust='spacingAndGlyphs'>.01</text>
+<text x='30.76' y='240.11' text-anchor='end' style='font-size: 5.50px;fill: #1C2B24; font-family: "Noto Sans";' textLength='7.75px' lengthAdjust='spacingAndGlyphs'>.02</text>
+<text x='20.32' y='256.53' text-anchor='end' style='font-size: 5.50px;fill: #1C2B24; font-family: "Noto Sans";' textLength='7.75px' lengthAdjust='spacingAndGlyphs'>.05</text>
+<text x='13.42' y='274.85' text-anchor='end' style='font-size: 5.50px;fill: #1C2B24; font-family: "Noto Sans";' textLength='7.75px' lengthAdjust='spacingAndGlyphs'>.07</text>
 </g>
 <defs>
   <clipPath id='cpMTIwLjA1fDE3NS44NHwyMTAuMzR8MzExLjQz'>
@@ -631,8 +631,8 @@
 <line x1='206.92' y1='51.47' x2='222.68' y2='51.47' style='stroke-width: 0.64; stroke: #1C2B24; stroke-linecap: butt;' />
 <circle cx='206.92' cy='56.54' r='1.14' style='stroke-width: 0.35; stroke: #1C2B24; fill: #FFFFFF;' />
 <circle cx='199.05' cy='69.22' r='1.14' style='stroke-width: 0.35; stroke: #1C2B24; fill: #FFFFFF;' />
-<text x='205.16' y='58.33' text-anchor='end' style='font-size: 5.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='7.06px' lengthAdjust='spacingAndGlyphs'>.20</text>
-<text x='197.28' y='71.00' text-anchor='end' style='font-size: 5.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='7.06px' lengthAdjust='spacingAndGlyphs'>.30</text>
+<text x='204.98' y='58.51' text-anchor='end' style='font-size: 5.50px;fill: #1C2B24; font-family: "Noto Sans";' textLength='7.75px' lengthAdjust='spacingAndGlyphs'>.20</text>
+<text x='197.11' y='71.18' text-anchor='end' style='font-size: 5.50px;fill: #1C2B24; font-family: "Noto Sans";' textLength='7.75px' lengthAdjust='spacingAndGlyphs'>.30</text>
 </g>
 <defs>
   <clipPath id='cpMzAwLjY1fDM1OS4xNHw0MS4zM3wxMDIuMTg='>
@@ -772,8 +772,8 @@
 <line x1='209.27' y1='135.98' x2='228.21' y2='135.98' style='stroke-width: 0.64; stroke: #1C2B24; stroke-linecap: butt;' />
 <circle cx='209.27' cy='141.05' r='1.14' style='stroke-width: 0.35; stroke: #1C2B24; fill: #FFFFFF;' />
 <circle cx='200.48' cy='153.72' r='1.14' style='stroke-width: 0.35; stroke: #1C2B24; fill: #FFFFFF;' />
-<text x='207.51' y='142.83' text-anchor='end' style='font-size: 5.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='7.06px' lengthAdjust='spacingAndGlyphs'>.17</text>
-<text x='198.72' y='155.51' text-anchor='end' style='font-size: 5.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='7.06px' lengthAdjust='spacingAndGlyphs'>.24</text>
+<text x='207.34' y='143.01' text-anchor='end' style='font-size: 5.50px;fill: #1C2B24; font-family: "Noto Sans";' textLength='7.75px' lengthAdjust='spacingAndGlyphs'>.17</text>
+<text x='198.55' y='155.69' text-anchor='end' style='font-size: 5.50px;fill: #1C2B24; font-family: "Noto Sans";' textLength='7.75px' lengthAdjust='spacingAndGlyphs'>.24</text>
 </g>
 <defs>
   <clipPath id='cpMjkwLjUyfDM1OS4xNHwxMjUuODN8MTg2LjY4'>
@@ -925,10 +925,10 @@
 <circle cx='206.29' cy='225.50' r='1.14' style='stroke-width: 0.35; stroke: #1C2B24; fill: #FFFFFF;' />
 <circle cx='202.06' cy='240.67' r='1.14' style='stroke-width: 0.35; stroke: #1C2B24; fill: #FFFFFF;' />
 <circle cx='198.67' cy='263.41' r='1.14' style='stroke-width: 0.35; stroke: #1C2B24; fill: #FFFFFF;' />
-<text x='207.82' y='267.72' text-anchor='end' style='font-size: 5.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='7.06px' lengthAdjust='spacingAndGlyphs'>.16</text>
-<text x='204.53' y='227.29' text-anchor='end' style='font-size: 5.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='7.06px' lengthAdjust='spacingAndGlyphs'>.21</text>
-<text x='200.29' y='242.45' text-anchor='end' style='font-size: 5.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='7.06px' lengthAdjust='spacingAndGlyphs'>.27</text>
-<text x='196.90' y='265.20' text-anchor='end' style='font-size: 5.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='7.06px' lengthAdjust='spacingAndGlyphs'>.31</text>
+<text x='207.65' y='267.90' text-anchor='end' style='font-size: 5.50px;fill: #1C2B24; font-family: "Noto Sans";' textLength='7.75px' lengthAdjust='spacingAndGlyphs'>.16</text>
+<text x='204.36' y='227.47' text-anchor='end' style='font-size: 5.50px;fill: #1C2B24; font-family: "Noto Sans";' textLength='7.75px' lengthAdjust='spacingAndGlyphs'>.21</text>
+<text x='200.12' y='242.63' text-anchor='end' style='font-size: 5.50px;fill: #1C2B24; font-family: "Noto Sans";' textLength='7.75px' lengthAdjust='spacingAndGlyphs'>.27</text>
+<text x='196.73' y='265.38' text-anchor='end' style='font-size: 5.50px;fill: #1C2B24; font-family: "Noto Sans";' textLength='7.75px' lengthAdjust='spacingAndGlyphs'>.31</text>
 </g>
 <defs>
   <clipPath id='cpMzAzLjM2fDM1OS4xNHwyMTAuMzR8MzExLjQz'>
@@ -1159,8 +1159,8 @@
 <line x1='404.58' y1='51.47' x2='405.99' y2='51.47' style='stroke-width: 0.64; stroke: #1C2B24; stroke-linecap: butt;' />
 <circle cx='404.58' cy='56.54' r='1.14' style='stroke-width: 0.35; stroke: #1C2B24; fill: #FFFFFF;' />
 <circle cx='382.36' cy='69.22' r='1.14' style='stroke-width: 0.35; stroke: #1C2B24; fill: #FFFFFF;' />
-<text x='402.82' y='58.33' text-anchor='end' style='font-size: 5.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='7.06px' lengthAdjust='spacingAndGlyphs'>.11</text>
-<text x='379.88' y='71.00' text-anchor='end' style='font-size: 5.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='9.92px' lengthAdjust='spacingAndGlyphs'>1.90</text>
+<text x='402.65' y='58.51' text-anchor='end' style='font-size: 5.50px;fill: #1C2B24; font-family: "Noto Sans";' textLength='7.75px' lengthAdjust='spacingAndGlyphs'>.11</text>
+<text x='379.63' y='71.18' text-anchor='end' style='font-size: 5.50px;fill: #1C2B24; font-family: "Noto Sans";' textLength='10.89px' lengthAdjust='spacingAndGlyphs'>1.90</text>
 </g>
 <defs>
   <clipPath id='cpNDgzLjk2fDU0Mi40NXw0MS4zM3wxMDIuMTg='>
@@ -1300,8 +1300,8 @@
 <line x1='408.43' y1='135.98' x2='411.52' y2='135.98' style='stroke-width: 0.64; stroke: #1C2B24; stroke-linecap: butt;' />
 <circle cx='408.43' cy='141.05' r='1.14' style='stroke-width: 0.35; stroke: #1C2B24; fill: #FFFFFF;' />
 <circle cx='383.79' cy='153.72' r='1.14' style='stroke-width: 0.35; stroke: #1C2B24; fill: #FFFFFF;' />
-<text x='406.67' y='142.83' text-anchor='end' style='font-size: 5.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='7.06px' lengthAdjust='spacingAndGlyphs'>.21</text>
-<text x='381.31' y='155.51' text-anchor='end' style='font-size: 5.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='9.92px' lengthAdjust='spacingAndGlyphs'>1.92</text>
+<text x='406.50' y='143.01' text-anchor='end' style='font-size: 5.50px;fill: #1C2B24; font-family: "Noto Sans";' textLength='7.75px' lengthAdjust='spacingAndGlyphs'>.21</text>
+<text x='381.07' y='155.69' text-anchor='end' style='font-size: 5.50px;fill: #1C2B24; font-family: "Noto Sans";' textLength='10.89px' lengthAdjust='spacingAndGlyphs'>1.92</text>
 </g>
 <defs>
   <clipPath id='cpNDczLjgzfDU0Mi40NXwxMjUuODN8MTg2LjY4'>
@@ -1453,10 +1453,10 @@
 <circle cx='394.32' cy='225.50' r='1.14' style='stroke-width: 0.35; stroke: #1C2B24; fill: #FFFFFF;' />
 <circle cx='392.04' cy='238.14' r='1.14' style='stroke-width: 0.35; stroke: #1C2B24; fill: #FFFFFF;' />
 <circle cx='381.98' cy='257.09' r='1.14' style='stroke-width: 0.35; stroke: #1C2B24; fill: #FFFFFF;' />
-<text x='393.46' y='287.94' text-anchor='end' style='font-size: 5.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='7.06px' lengthAdjust='spacingAndGlyphs'>.60</text>
-<text x='392.55' y='227.29' text-anchor='end' style='font-size: 5.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='7.06px' lengthAdjust='spacingAndGlyphs'>.66</text>
-<text x='390.28' y='239.93' text-anchor='end' style='font-size: 5.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='7.06px' lengthAdjust='spacingAndGlyphs'>.81</text>
-<text x='379.49' y='258.88' text-anchor='end' style='font-size: 5.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='9.92px' lengthAdjust='spacingAndGlyphs'>1.46</text>
+<text x='393.28' y='288.12' text-anchor='end' style='font-size: 5.50px;fill: #1C2B24; font-family: "Noto Sans";' textLength='7.75px' lengthAdjust='spacingAndGlyphs'>.60</text>
+<text x='392.38' y='227.47' text-anchor='end' style='font-size: 5.50px;fill: #1C2B24; font-family: "Noto Sans";' textLength='7.75px' lengthAdjust='spacingAndGlyphs'>.66</text>
+<text x='390.11' y='240.11' text-anchor='end' style='font-size: 5.50px;fill: #1C2B24; font-family: "Noto Sans";' textLength='7.75px' lengthAdjust='spacingAndGlyphs'>.81</text>
+<text x='379.25' y='259.06' text-anchor='end' style='font-size: 5.50px;fill: #1C2B24; font-family: "Noto Sans";' textLength='10.89px' lengthAdjust='spacingAndGlyphs'>1.46</text>
 </g>
 <defs>
   <clipPath id='cpNDg2LjY2fDU0Mi40NXwyMTAuMzR8MzExLjQz'>
