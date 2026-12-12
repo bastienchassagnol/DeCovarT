@@ -49,6 +49,8 @@ Quarto: `diagram.engine.tikz.header-includes` in `_quarto.yml`. LaTeX: macros
 preamble once. The first five lines are the `latex-scientific` font block
 (STIX Two Math, TeX Gyre Heros; `\symbf`, not `bm`), repeated so the preamble
 can be pasted whole ([quarto-cli#13113](https://github.com/quarto-dev/quarto-cli/issues/13113)).
+Plates keep this journal pairing in Quarto and in LaTeX. Fira Math is only
+the diagrams pairing in `latex-scientific` (a computational `{.tikz}` schema).
 
 ```latex
 \usepackage{amsmath}

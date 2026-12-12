@@ -596,3 +596,191 @@ fcov_modes <- function(
   }
   e$vectors %*% (1 / sqrt(e$values) * t(e$vectors))
 }
+
+#' Hierarchical four-type design with covariance-identified contrasts
+#'
+#' @description
+#' Builds the means and per-cell covariances of four cell types organised
+#' in two pairs (CT1, CT2) and (CT3, CT4). The tangent basis is made of the
+#' balances of the partition \{12|34\}, \{1|2\}, \{3|4\}:
+#' \eqn{\boldsymbol b_1=(1,-1,0,0)/\sqrt2},
+#' \eqn{\boldsymbol b_2=(0,0,1,-1)/\sqrt2} and
+#' \eqn{\boldsymbol b_3=(1,1,-1,-1)/2}.
+#'
+#' Two gene involutions carry the covariance signal: \eqn{\mathbf H_1}
+#' swaps gene \eqn{g} with gene \eqn{g+G/2}, \eqn{\mathbf H_2} swaps the
+#' genes \eqn{2m-1} and \eqn{2m} within each half. They are symmetric,
+#' square to the identity, commute and have \eqn{\mathrm{tr}(\mathbf
+#' H_1\mathbf H_2)=0}. The base variance \eqn{\mathbf D} is constant on
+#' each orbit \eqn{\{2m-1,2m,2m-1+G/2,2m+G/2\}} of the two involutions, so
+#' it commutes with both. The EEV family is
+#' \deqn{\boldsymbol\Sigma_{W,1|2}=\kappa\mathbf D^{1/2}(\mathbf I\pm
+#' \delta\mathbf H_1)\mathbf D^{1/2},\qquad
+#' \boldsymbol\Sigma_{W,3|4}=\kappa\mathbf D^{1/2}(\mathbf I\pm
+#' \delta\mathbf H_2)\mathbf D^{1/2}:}
+#' the four matrices have the same spectrum
+#' \eqn{\kappa d_k(1\pm\delta)}, \eqn{\boldsymbol S_W(\boldsymbol p_0)=
+#' \kappa\mathbf D} at the barycentre, and the covariance information
+#' of the single-cell law is \eqn{G\delta^2} along \eqn{\boldsymbol b_1}
+#' and \eqn{\boldsymbol b_2}, zero along \eqn{\boldsymbol b_3}. The
+#' matched EEE family gives every type the covariance
+#' \eqn{\boldsymbol S_W^{\mathrm{EEV}}(\boldsymbol p^\star)}: the same
+#' bulk law at the truth, with no covariance information.
+#'
+#' The child means are \eqn{\boldsymbol m_A\pm\boldsymbol d_1/\sqrt2}
+#' and \eqn{\boldsymbol m_B\pm\boldsymbol d_2/\sqrt2}. The contrasts
+#' \eqn{\boldsymbol d_q} are scaled so that the mean information at
+#' \eqn{n_0} cells and \eqn{\boldsymbol p_0} gives the covariance share
+#' `f_target[q]` along \eqn{\boldsymbol b_q}. The parents
+#' \eqn{\boldsymbol m_A}, \eqn{\boldsymbol m_B} are constant on the first
+#' and second half of the genes, with a spread chosen so that the Pearson
+#' correlation of the two child profiles of each pair is `rho_children`.
+#' Finally one constant is added to every mean, large enough that a
+#' Gaussian cell is negative with probability below `tail_probability`
+#' over a panel of `n_reference` cells per type. The constant changes
+#' neither the covariances, nor the information (the proportions sum to
+#' one), nor the Pearson correlations.
+#'
+#' @param n_genes Number of genes \eqn{G}, a multiple of 4.
+#' @param delta Mode strength \eqn{\delta\in(0,1)}.
+#' @param kappa Per-cell variance scale \eqn{\kappa}.
+#' @param variance_range Range of the base variances, log-spaced over the
+#'   \eqn{G/4} orbits.
+#' @param n0 Number of cells at which the shares are calibrated.
+#' @param f_target Covariance shares along \eqn{\boldsymbol b_1} and
+#'   \eqn{\boldsymbol b_2} at \eqn{n_0} and \eqn{\boldsymbol p_0}.
+#' @param rho_children Pearson correlation of the two child mean profiles.
+#' @param family `"EEV"` or `"EEE"` (matched; needs `p_true`).
+#' @param p_true True composition, for the matched EEE family.
+#' @param tail_probability,n_reference Positivity target of the shift.
+#' @return A list with `mu` (\eqn{G\times4}), `sigma`
+#'   (\eqn{G\times G\times4}), `basis` (\eqn{4\times3}), `involutions`,
+#'   `base_variance`, `shift`, `parent_spread` (one per pair),
+#'   `information_mean`
+#'   (target mean information along \eqn{\boldsymbol b_1},
+#'   \eqn{\boldsymbol b_2} at \eqn{n_0}), `information_cov`
+#'   (\eqn{G\delta^2}) and the input settings.
+#' @examples
+#' d <- hierarchical_eev_design(16)
+#' p0 <- rep(0.25, 4)
+#' f <- fisher_split(p0, d$mu, d$sigma, "single_cell", n_cells = 1000,
+#'   basis = d$basis)
+#' round(diag(f$tangent$cov) / diag(f$tangent$total), 3)
+#' @export
+#' @seealso [fisher_split()], [generate_gpcm_covariances()]
+hierarchical_eev_design <- function(
+  n_genes,
+  delta = 0.85,
+  kappa = 1,
+  variance_range = c(1, 10),
+  n0 = 1000,
+  f_target = c(0.65, 0.15),
+  rho_children = 0.99,
+  family = c("EEV", "EEE"),
+  p_true = NULL,
+  tail_probability = 1e-6,
+  n_reference = 500L
+) {
+  family <- match.arg(family)
+  g <- as.integer(n_genes)
+  if (length(g) != 1L || is.na(g) || g < 4L || g %% 4L != 0L) {
+    stop("`n_genes` must be a multiple of 4.", call. = FALSE)
+  }
+  if (delta <= 0 || delta >= 1) stop("`delta` must lie in (0, 1).", call. = FALSE)
+  if (length(f_target) != 2L || any(f_target <= 0 | f_target >= 1)) {
+    stop("`f_target` needs two shares in (0, 1).", call. = FALSE)
+  }
+  if (rho_children <= -1 || rho_children >= 1) {
+    stop("`rho_children` must lie in (-1, 1).", call. = FALSE)
+  }
+  h <- g %/% 2L
+  first <- seq_len(h)
+  second <- h + first
+  h1 <- matrix(0, g, g)
+  h1[cbind(first, second)] <- 1
+  h1[cbind(second, first)] <- 1
+  odd <- seq(1L, g, by = 2L)
+  h2 <- matrix(0, g, g)
+  h2[cbind(odd, odd + 1L)] <- 1
+  h2[cbind(odd + 1L, odd)] <- 1
+  # Orbit m = {2m - 1, 2m, 2m - 1 + h, 2m + h}.
+  n_orbits <- g %/% 4L
+  orbit <- rep(rep(seq_len(n_orbits), each = 2L), 2L)
+  levels <- exp(seq(log(variance_range[[1L]]), log(variance_range[[2L]]),
+    length.out = n_orbits
+  ))
+  base <- levels[orbit]
+  root <- sqrt(base)
+  eev <- array(0, c(g, g, 4L))
+  signs <- c(1, -1, 1, -1)
+  modes <- list(h1, h1, h2, h2)
+  for (j in 1:4) {
+    eev[,, j] <- kappa * (root * t(root * (diag(g) + signs[[j]] * delta * modes[[j]])))
+  }
+  basis <- cbind(
+    b1 = c(1, -1, 0, 0) / sqrt(2),
+    b2 = c(0, 0, 1, -1) / sqrt(2),
+    b3 = c(1, 1, -1, -1) / 2
+  )
+  information_cov <- g * delta^2
+  information_mean <- information_cov * (1 - f_target) / f_target
+  # Whitened contrasts alternate within the pairs (2m - 1, 2m), which share
+  # one base variance: they sum to zero against any profile constant on
+  # pairs.
+  alternate <- rep(c(1, -1), length.out = h)
+  v1 <- c(alternate, rep(0, h)) / sqrt(h)
+  v2 <- c(rep(0, h), alternate) / sqrt(h)
+  d1 <- sqrt(information_mean[[1L]] * kappa / n0) * root * v1
+  d2 <- sqrt(information_mean[[2L]] * kappa / n0) * root * v2
+  # Pearson correlation of m +/- d/sqrt(2) with m = s on one half:
+  # rho = (s^2/4 - var(d)/2) / (s^2/4 + var(d)/2), var() over genes;
+  # one spread per pair, so both pairs reach rho_children.
+  spread <- vapply(
+    list(d1, d2),
+    function(d) 2 * sqrt(.pop_var(d) / 2 * (1 + rho_children) / (1 - rho_children)),
+    numeric(1)
+  )
+  m_a <- c(rep(spread[[1L]], h), rep(0, h))
+  m_b <- c(rep(0, h), rep(spread[[2L]], h))
+  mu <- cbind(
+    CT1 = m_a + d1 / sqrt(2),
+    CT2 = m_a - d1 / sqrt(2),
+    CT3 = m_b + d2 / sqrt(2),
+    CT4 = m_b - d2 / sqrt(2)
+  )
+  k <- stats::qnorm(tail_probability / (g * 4 * n_reference), lower.tail = FALSE)
+  sd_max <- sqrt(kappa * max(base))
+  shift <- max(0, max(k * sd_max - mu))
+  mu <- mu + shift
+  sigma <- eev
+  if (identical(family, "EEE")) {
+    if (is.null(p_true) || length(p_true) != 4L) {
+      stop("The matched EEE family needs `p_true` (four entries).", call. = FALSE)
+    }
+    common <- .mixture_covariance(as.numeric(p_true), eev)
+    for (j in 1:4) sigma[,, j] <- common
+  }
+  genes <- sprintf("g%03d", seq_len(g))
+  dimnames(mu) <- list(genes, colnames(mu))
+  dimnames(sigma) <- list(genes, genes, colnames(mu))
+  list(
+    mu = mu,
+    sigma = sigma,
+    basis = basis,
+    involutions = list(h1, h2),
+    base_variance = base,
+    shift = shift,
+    parent_spread = spread,
+    information_mean = stats::setNames(information_mean, c("b1", "b2")),
+    information_cov = information_cov,
+    settings = list(
+      n_genes = g, delta = delta, kappa = kappa, n0 = n0,
+      f_target = f_target, rho_children = rho_children, family = family,
+      p_true = p_true, tail_probability = tail_probability,
+      n_reference = n_reference, positivity_k = k
+    )
+  )
+}
+
+#' @noRd
+.pop_var <- function(x) mean((x - mean(x))^2)

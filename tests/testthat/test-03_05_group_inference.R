@@ -135,3 +135,66 @@ test_that("the bootstrap works with one ILR coordinate", {
   cb <- contrast_composition_groups(fit, "bootstrap", n_boot = 39L)
   expect_false(anyNA(cb$lower))
 })
+
+test_that("above six ILR coordinates the default nodes are QMC, not a tensor grid", {
+  set.seed(3L)
+  rho <- matrix(stats::rnorm(6 * 13, sd = 0.3), 6, 13) + rep(0:1, each = 3) * 0.5
+  fit <- fit_composition_groups(rho, rep(list(diag(0.01, 13)), 6), rep(0:1, each = 3))
+  expect_identical(fit$setup$nodes$method, "qmc")
+  expect_equal(sum(fit$mean_composition["reference", ]), 1)
+  expect_identical(fit_composition_groups(group_toy()$rho, group_toy()$U,
+    group_toy()$group)$setup$nodes$method, "gauss_hermite")
+})
+
+test_that("the ILR-pivot profile interval agrees with Wald on tight data", {
+  toy <- group_toy()
+  fit <- fit_composition_groups(toy$rho, toy$U, toy$group)
+  w <- contrast_composition_groups(fit, "wald")
+  w <- w[w$estimand == "ilr_pivot", ]
+  pr <- contrast_composition_groups(fit, "profile", estimand = "ilr_pivot")
+  expect_identical(unique(pr$estimand), "ilr_pivot")
+  expect_equal(pr$estimate, w$estimate, tolerance = 1e-10)
+  # Gaussian model, linear constraint: profile and Wald ends agree closely.
+  expect_equal(pr$lower, w$lower, tolerance = 0.05)
+  expect_equal(pr$upper, w$upper, tolerance = 0.05)
+})
+
+test_that("adaptive Gauss-Hermite reduces to Laplace and matches a dense grid", {
+  toy <- withr::with_seed(1, {
+    G <- 40
+    mu <- matrix(stats::rgamma(G * 3, 2, 0.1), G, 3)
+    list(
+      mu = mu,
+      sigma = array(rep(diag(4, G), 3), c(G, G, 3)),
+      y = drop(mu %*% c(0.5, 0.3, 0.2)) + stats::rnorm(G, 0, 4)
+    )
+  })
+  fit <- deconvolute_single_cell(toy$y, toy$mu, toy$sigma, optimiser = "newton")
+  # Group mean two standard errors away: the quadratic profile is off.
+  m <- fit$rho + 2 * sqrt(diag(fit$vcov_rho))
+  xi <- diag(0.05, 2)
+  marg <- function(method, order = 3L) {
+    log_marginal_single_cell(toy$y, toy$mu, toy$sigma, fit$rho, fit$vcov_rho,
+      m, xi, method, order = order)
+  }
+  lap <- marg("laplace")
+  expect_true(lap$converged)
+  expect_equal(marg("adaptive", 1L)$value, lap$value, tolerance = 1e-10)
+  a9 <- marg("adaptive", 9L)
+  V <- helmert_basis(3L)
+  ell_hat <- profile_loglik_single_cell_ilr(fit$rho, toy$y, toy$mu, toy$sigma, V)
+  sd <- sqrt(diag(solve(lap$precision)))
+  h <- sd / 6
+  g1 <- seq(lap$mode[1] - 7 * sd[1], lap$mode[1] + 7 * sd[1], by = h[1])
+  g2 <- seq(lap$mode[2] - 7 * sd[2], lap$mode[2] + 7 * sd[2], by = h[2])
+  vals <- outer(g1, g2, Vectorize(function(a, b) {
+    r <- c(a, b)
+    profile_loglik_single_cell_ilr(r, toy$y, toy$mu, toy$sigma, V) - ell_hat +
+      DeCovarT:::.ldmvnorm(r, m, xi)
+  }))
+  grid <- max(vals) + log(sum(exp(vals - max(vals))) * prod(h))
+  expect_lt(abs(a9$value - grid), 1e-3)
+  # Laplace and the Gaussian closed form are further from the grid.
+  expect_gt(abs(marg("gaussian")$value - grid), abs(a9$value - grid))
+  expect_gt(abs(lap$value - grid), abs(a9$value - grid))
+})

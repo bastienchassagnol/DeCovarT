@@ -107,6 +107,35 @@ transformation]
 
 
 
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\textwidth]{"figs/Figure 2_ the synthetic simulation framework.jpg"}
+  \caption{Synthetic simulation framework.
+    Panel~A, left to right and top to bottom:
+    Gram--Schmidt / spectral construction of the mean profiles;
+    stochastic block model and Barab\'asi--Albert precision graphs;
+    Shannon entropy of \(\boldsymbol{p}\) across six types;
+    overlap of two purified Gaussians (linear and quadratic decision boundaries).
+    Panel~B: root-mean-square error, Aitchison distance on the simplex,
+    and the split between theoretical failure of the likelihood and numerical failure of the solver.}
+  \label{fig:scenarios}
+\end{figure}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\textwidth]{figs/Fig4_HD_framework.png}
+  \caption{Covariance-driven scenario.
+    Top left: unscaled mean signature \(\boldsymbol{\mu}\);
+    types 1 and 2 share the high-cosine block, type 3 carries the contrasting block.
+    Networks: scale-free and stochastic-block skeletons.
+    Two descriptor strips, both at high overlap:
+    balanced composition, then highly unbalanced composition
+    (Shannon entropy, overlap, conditioning, divergences; SF/SF and SBM/SBM rows).
+    Forests: mean confidence interval of each method and interval construction, with its coverage and width,
+    for those two regimes.}
+  \label{fig:hd}
+\end{figure}
+
 \section{Review of deconvolution algorithms leveraging cell-type-specific variances}
 \label{app:review}
 
@@ -1633,8 +1662,9 @@ Derivations in the \vignette{02-1-single-cell-generative-optimisation.html}{sing
         \texttt{confint\_single\_cell()} returns the Schur-complement Wald, ILR, profile and REML intervals, with intervals
         for the two scales; their coverage is checked on the calibration design of Section~\ref{sec:sc-synthetic} and
         benchmarked in Section~\ref{sec:sc-hierarchical}
-  \item[] \todo[inline]{Report the production run of the single-cell benchmark (Section~\ref{sec:sc-hierarchical})
-        before any claim rests on it \cite{morrisUsingSimulationStudies2019}.}
+  \item coverage on the matched core (Section~\ref{sec:sc-hierarchical}): likelihood-ratio intervals 0.944 to 0.964,
+        Wald intervals 0.951 to 0.975 where they exist, parametric bootstrap of the contrasts 0.935 to 0.948 under EEV
+        \cite{morrisUsingSimulationStudies2019}
 \end{itemize}
 
 \subsection{Derivation of the constrained likelihood on log-ratio charts}
@@ -2623,7 +2653,8 @@ Density pages, under \texttt{density\_visualisations/}, use the correlation corn
         log-likelihood at the true \(\boldsymbol{p}\); it is maximised at \(\boldsymbol{p}^{\star}\) exactly (information
         inequality), so the red point is the Monte Carlo mean of \(\hat{\boldsymbol{p}}\), whose distance to the white
         diamond is the finite-sample bias
-  \item \texttt{loglik\_rgl.pdf}: the same relative likelihood as a 3D surface, same scales and markers
+  \item \texttt{loglik\_rgl.pdf}: the same relative likelihood as a 3D surface, same scales and markers.
+        Drawn only for this bivariate two-gene figure (\(J = 2\), and never for \(J > 3\))
 \end{itemize}
 
 Performance pages, under \texttt{performance\_visualisations/}:
@@ -2692,7 +2723,6 @@ Density pages, under \texttt{density\_visualisations/}:
   \item \texttt{pairwise\_network\_aware\_distances.pdf}: pairwise discrepancy of the purified laws
   \item \texttt{loglik\_surface\_p.pdf}, \texttt{loglik\_expected\_surface\_p.pdf}: log-likelihood on the plane of the
         balances \(1\mid2\) and \(\{1,2\}\mid3\), with the scales and markers of Appendix~\ref{app:fig02}
-  \item \texttt{loglik\_rgl.pdf}: 3D relative likelihood; same markers as in the bivariate book
 \end{itemize}
 
 Performance pages, under \texttt{performance\_visualisations/}, follow Appendix~\ref{app:fig02} with the methods of
@@ -2713,13 +2743,71 @@ recomputed Fisher and Godambe intervals.
 \subsection{Matched core plot books}
 \label{app:fig07}
 
-Plot books of the matched core experiment (Section~\ref{sec:sc-hierarchical-design}) will be in the
-\repo{tree/main/output/fig07}{fig07 output directory}.
-\todo[inline]{Describe the books once the stage-2 run is done: the mean and covariance parts of the information
-(stacked bars), the paired gain of the dense likelihood over the frozen GLS against \(f_{\mathrm{cov}}\), and the
-error against the overlap coloured by \(f_{\mathrm{cov}}\).}
+Plot books of the matched core experiment (Section~\ref{sec:sc-hierarchical-design}) are in the
+\repo{tree/main/output/fig07}{fig07 output directory}: one page per covariance family, child correlation and
+composition, with panels for the number of cells and of genes. The density books hold the mean signatures, the
+latent projections, the two-dimensional log-likelihood surfaces and the scenario descriptors; the performance books
+hold the RMSE heatmaps, the interval forests, the Wald calibration plots and the run times.
 The former single-cell scenario with two lineages, its design and the numbers of its last run are archived in
 appendix S7 of the package site (\vignette{S7-single-cell-network-driven.html}{S7}).
+
+\subsection{Matched core: full design, separability per contrast and the Cram\'er--Rao gain}
+\label{app:fig07-separability}
+
+\begin{itemize}
+  \item full factorial of the benchmark: 144 scenarios of 1000 bulks, crossing the 36 scenarios of
+        Figure~\ref{fig:sc-hierarchical} with a second child correlation, \(\varrho_{12}=0.99\), and with a matched
+        control (EEE) that gives every type the covariance of the bulk at the truth, so that the covariance carries no
+        information and the likelihood reduces to generalised least squares; under that control DeCovarT and
+        generalised least squares agree to \(3.5\times10^{-8}\) on the interior bulks, so the gain of
+        Figure~\ref{fig:sc-hierarchical} comes from the dependence of the covariance on the composition, not from the
+        optimiser
+  \item \emph{DECALS} returns the RMSE of \emph{DWLS} to six digits in all 108 scenario and contrast pairs of
+        Figure~\ref{fig:sc-hierarchical} (ratio between 0.999\,999\,7 and 1.000\,001), so the figure shows
+        \emph{DWLS} only; \emph{NNLS} matches \emph{DWLS} to \(10^{-10}\) and \emph{DeMixSC} to 0.03\%
+  \item separability is measured per contrast, not over the four types at once
+        (Figure~\ref{fig:sc-hierarchical-appendix}a): the quadratic discriminant boundary of the compared pair in the
+        MclustDR plane, the Bayes misclassification rate of the true \(G\)-dimensional densities (Monte Carlo,
+        \(2\times20{,}000\) draws), and the MixSim overlap of the two Gaussians; the two lineages are mixtures, so
+        their overlap is computed on moment-matched Gaussians and labelled as such
+  \item every compared pair is separable in the \(G\)-dimensional space of the purified profiles: the Bayes
+        misclassification rate is at most \(10^{-4}\) in all 18 combinations of contrast, \(G\) and
+        \(\varrho_{12}\), and the MixSim overlap of the child pairs is below \(10^{-4}\); the overlap seen in the
+        MclustDR plane comes from the projection on two directions; the moment-matched Gaussians of the lineages
+        overlap by 0.23, 0.10 and 0.02 at \(G=40\), 80 and 160 (\(\varrho_{12}=0.90\)), against a Bayes rate of the
+        true mixtures of at most \(10^{-4}\), so a Gaussian summary of a lineage misstates its separability; the difficulty of
+        a contrast in deconvolution therefore comes from the bulk average, not from the overlap of the cell types
+  \item the observed gain of DeCovarT over generalised least squares, the ratio of their RMSE, follows the
+        Cram\'er--Rao gain in rank (Spearman correlation 0.980 over the 72 EEV points of the two child contrasts) and
+        approaches it as \(n\) and \(G\) grow; under the matched control the observed gain is 1
+        (Figure~\ref{fig:sc-hierarchical-appendix}b)
+  \item why oracle weighted and generalised least squares coincide on the child contrasts (ledger V62a--V62d): the
+        diagonal of \(\boldsymbol{S}_{W}(\boldsymbol{p})\) is \(\kappa\mathbf{D}\) at every composition, so weighted least
+        squares always weighs by \(\boldsymbol{S}_{W}(\boldsymbol{p}_{0})^{-1}\); after whitening by \(\mathbf{D}^{-1/2}\) the
+        error covariance is \(\kappa(\mathbf{I}+\delta(a\mathbf{H}_{1}+b\mathbf{H}_{2}))\), which maps the span of the two child
+        design columns into itself (the Zyskind--Kruskal condition), so the two estimates of \(p_{1}-p_{2}\) and
+        \(p_{3}-p_{4}\) agree on every bulk with an interior solution (to \(10^{-13}\) in the benchmark); the parent
+        column leaves that span off \(\boldsymbol{p}_{0}\), where generalised least squares is less variable by
+        0.9\%, 2.2\% and 5.1\% of the standard deviation at C2, C3 and C4
+  \item both estimators are unbiased; a weighted least-squares routine that treats the genes as independent reports
+        a standard deviation 4.5\% to 13\% above its true spread on the child contrasts, so ignoring the gene--gene
+        covariance makes its interval conservative, while the generalised least-squares variance is exact
+\end{itemize}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\textwidth]{figs/figS_matched_core_appendix.pdf}
+  \caption{Matched core, complements to Figure~\ref{fig:sc-hierarchical}.
+    (a) Top: purified profiles of the anchor scenario (EEV, \(\varrho_{12}=0.90\), \(G=80\)) in the MclustDR plane,
+    the compared pair in colour (orange and blue), the other types in grey; black line, quadratic discriminant
+    boundary fitted in that plane. Table: Bayes misclassification rate of the compared pair from the true densities
+    (Monte Carlo, \(2\times20{,}000\) draws) and MixSim overlap, EEV, C1, by \(\varrho_{12}\) and \(G\).
+    (b) Observed gain (RMSE of generalised least squares over RMSE of DeCovarT) against the Cram\'er--Rao gain on the
+    two child contrasts, \(\varrho_{12}=0.90\), one point per EEV scenario; fill, number of genes \(G\); shape,
+    contrast; grey segments join the same contrast, composition and \(n\) from \(G=40\) to 160; grey crosses, the
+    matched EEE control, all at (1, 1); dashed, identity.}
+  \label{fig:sc-hierarchical-appendix}
+\end{figure}
 
 \section{Supplementary simulations}
 \label{app:supp-sim}

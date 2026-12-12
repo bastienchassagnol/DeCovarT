@@ -338,3 +338,160 @@
     )
   )
 }
+
+#' Maximum likelihood on a slice of the simplex where a contrast is fixed
+#'
+#' Maximises `loglik` over \eqn{\{\boldsymbol{p}\ge 0,\
+#' \mathbf{1}^\top\boldsymbol{p}=1,\ \boldsymbol{u}^\top\boldsymbol{p}=c\}}
+#' (ledger V63). The slice is \eqn{\boldsymbol{p}_0+N\boldsymbol{z}}, with
+#' \eqn{N} an orthonormal basis of the complement of
+#' \eqn{\mathrm{span}\{\mathbf{1},\boldsymbol{u}\}} (V63a) and
+#' \eqn{\boldsymbol{p}_0} a strictly positive point of the slice: mass
+#' \eqn{\alpha} spread evenly on \eqn{\{u_j>c\}}, \eqn{\beta} on
+#' \eqn{\{u_j<c\}} and \eqn{\gamma=|U_0|/J} on \eqn{\{u_j=c\}} (V63b).
+#' [stats::constrOptim()] keeps \eqn{\boldsymbol{p}_0+N\boldsymbol{z}\ge 0};
+#' a zero reduced score \eqn{N^\top\nabla\ell} is the Lagrange condition of
+#' the constrained problem (V63d). At \eqn{c=\min_j u_j} or
+#' \eqn{\max_j u_j} (V63c) only the coordinates with \eqn{u_j=c} can be
+#' positive, and the fit is [.fit_on_face()] with the others at zero.
+#'
+#' @param nms Cell-type names, length \eqn{J}.
+#' @param u Contrast weights, length \eqn{J}, not all equal.
+#' @param value The fixed value \eqn{c} of \eqn{\boldsymbol{u}^\top\boldsymbol{p}}.
+#' @param loglik,score,hessian As in [.fit_on_face()].
+#' @param epsilon,itmax Convergence tolerance and iteration cap.
+#'
+#' @return A list with `coefficients`, `loglik`, `contrast` and
+#'   `convergence` (`code`, `iterations`, `message`, `rdm`).
+#'
+#' @noRd
+.fit_on_contrast <- function(
+  nms,
+  u,
+  value,
+  loglik,
+  score,
+  hessian,
+  epsilon,
+  itmax
+) {
+  n_celltypes <- length(nms)
+  tol <- 1e-12 * max(1, abs(u))
+  upper <- which(u > value + tol)
+  lower <- which(u < value - tol)
+  level <- setdiff(seq_len(n_celltypes), c(upper, lower))
+  result <- function(p, convergence) {
+    p <- stats::setNames(pmax(p, 0) / sum(pmax(p, 0)), nms)
+    list(
+      coefficients = p,
+      loglik = loglik(p),
+      contrast = value,
+      convergence = convergence
+    )
+  }
+  if (length(upper) == 0L || length(lower) == 0L) {
+    if (length(level) == 0L) {
+      stop("`value` lies outside the range of the contrast.", call. = FALSE)
+    }
+    zeros <- setdiff(seq_len(n_celltypes), level)
+    fit <- .fit_on_face(
+      nms,
+      stats::setNames(rep(0, length(zeros)), nms[zeros]),
+      loglik,
+      score,
+      hessian,
+      epsilon,
+      itmax
+    )
+    return(result(fit$coefficients, fit$convergence))
+  }
+  gamma <- if (length(level) > 0L) length(level) / n_celltypes else 0
+  mean_upper <- mean(u[upper])
+  mean_lower <- mean(u[lower])
+  alpha <- (1 - gamma) * (value - mean_lower) / (mean_upper - mean_lower)
+  beta <- (1 - gamma) * (mean_upper - value) / (mean_upper - mean_lower)
+  p0 <- numeric(n_celltypes)
+  p0[upper] <- alpha / length(upper)
+  p0[lower] <- beta / length(lower)
+  p0[level] <- gamma / max(1L, length(level))
+  if (n_celltypes == 2L) {
+    return(result(
+      p0,
+      list(code = 0L, iterations = 0L, message = "closed form", rdm = NA_real_)
+    ))
+  }
+  basis <- qr.Q(qr(cbind(1, u)), complete = TRUE)[, -(1:2), drop = FALSE]
+  objective <- function(z) {
+    ll <- loglik(p0 + drop(basis %*% z))
+    if (is.finite(ll)) -ll else .Machine$double.xmax
+  }
+  gradient <- function(z) -drop(crossprod(basis, score(p0 + drop(basis %*% z))))
+  # shortcut: the log barrier biases a boundary maximum by about mu;
+  # 1e-9 keeps the deviance error far below the root tolerance.
+  fit <- stats::constrOptim(
+    theta = rep(0, ncol(basis)),
+    f = objective,
+    grad = gradient,
+    ui = basis,
+    ci = -p0,
+    mu = 1e-9,
+    method = "BFGS",
+    outer.iterations = itmax,
+    outer.eps = epsilon,
+    control = list(maxit = 500L, reltol = epsilon)
+  )
+  out <- result(
+    p0 + drop(basis %*% fit$par),
+    list(
+      code = as.integer(fit$convergence),
+      iterations = as.integer(fit$outer.iterations),
+      message = if (is.null(fit$message)) "" else as.character(fit$message),
+      rdm = NA_real_
+    )
+  )
+  # The barrier stalls BFGS next to a face: refit with the near-zero
+  # coordinates at exactly zero and keep the better of the two maxima.
+  zero <- which(out$coefficients < 1e-4)
+  keep <- setdiff(seq_len(n_celltypes), zero)
+  if (length(zero) == 0L || length(keep) < 2L) {
+    return(out)
+  }
+  embed <- function(q) {
+    p <- numeric(n_celltypes)
+    p[keep] <- q
+    p
+  }
+  reduced <- tryCatch(
+    if (diff(range(u[keep])) <= tol) {
+      .fit_on_face(
+        nms,
+        stats::setNames(rep(0, length(zero)), nms[zero]),
+        loglik,
+        score,
+        hessian,
+        epsilon,
+        itmax
+      )
+    } else {
+      .fit_on_contrast(
+        nms[keep],
+        u[keep],
+        value,
+        function(q) loglik(embed(q)),
+        function(q) score(embed(q))[keep],
+        function(q) hessian(embed(q))[keep, keep, drop = FALSE],
+        epsilon,
+        itmax
+      )
+    },
+    error = function(e) NULL
+  )
+  if (
+    is.null(reduced) ||
+      abs(sum(u[keep] * reduced$coefficients[nms[keep]]) - value) > 1e-8 ||
+      !(reduced$loglik > out$loglik)
+  ) {
+    return(out)
+  }
+  result(embed(reduced$coefficients[nms[keep]]), reduced$convergence)
+}

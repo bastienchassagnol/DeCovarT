@@ -59,8 +59,9 @@ description, and none of its code chunks can be rerun. Three reasons:
   (`fixed_cell_counts()`).
 
 The questions it asked are now split. The matched core
-([§2.4](R2-matched-core.html)) compares the two laws at fixed composition,
-known scales and a designed covariance share of the information; the
+([§2.4](R2-matched-core.html)) measures, at fixed composition, known
+scales and a designed covariance share of the information, what each
+estimator gains from the covariance; the
 reference-estimation experiment ([§2.4, reference estimation](R4-reference-estimation.html))
 estimates the covariances; the technical factors become the stress test
 planned in @sec-s7-stress, on top of the core.
@@ -507,9 +508,9 @@ scenarios and cell types.
 
 # Technical stress test on top of the matched core (perspective) {#sec-s7-stress}
 
-Not run. The stress test reuses the matched core
-([§2.4](R2-matched-core.html)): $G=20$ genes, $J=3$ types, the same mean
-profiles, compositions and covariances, bulks at fixed composition, and
+Not run. The stress test reuses the design of the matched core
+([§2.4](R2-matched-core.html)): its genes, types, mean profiles,
+compositions and covariances, bulks at fixed composition, and
 common random numbers between arms. It switches the technical factors
 back on one at a time, so that each loss can be read against the core.
 

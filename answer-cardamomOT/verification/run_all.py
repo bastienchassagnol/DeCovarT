@@ -144,6 +144,9 @@ GROUPS = {
     "V57": "Complement to Figs 2 and 3: profiling, Fisher split under ILR and nuisances, bridge numbers",
     "V58": "Bivariate single-cell toy: closed form of the mean and covariance Fisher information of p_1",
     "V59": "Fig. 2 bivariate single-cell: bulk law of the cell sum, iso-rho_1 paths, interval ceiling, p_1* = 0.99 exclusion, locality of the covariance information",
+    "V61": "Integration of the per-bulk ILR composition: Gaussian route, Laplace, adaptive Gauss-Hermite and node counts",
+    "V62": "Matched core: why oracle WLS and GLS coincide on the child contrasts, and the n-cap of the covariance share",
+    "V63": "Likelihood-ratio interval of a linear contrast of the composition: slice, interior point, faces, stationarity",
 }
 
 

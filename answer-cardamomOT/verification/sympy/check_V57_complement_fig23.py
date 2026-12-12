@@ -3,7 +3,8 @@
 # dependencies = ["sympy==1.14.0"]
 # ///
 """V57: claims of review-decovart-bastien-elias-marielle-anais/
-complement_fig_2_and_3.md, checked for the report retour_figure_2_and_3.qmd.
+complement_fig_2_and_3.md, checked for the report retour_figure_2.qmd
+(formerly retour_figure_2_and_3.qmd).
 
 Derivation routes (nothing is copied from the note):
 * V57a: (c, phi) -> (a, n) with c = a n, phi = a^2 n is a bijection of

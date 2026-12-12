@@ -178,3 +178,37 @@ test_that("flat modes give an EEV family with t_max = sqrt(3G / 2)", {
     "even number of genes"
   )
 })
+
+test_that("hierarchical_eev_design reaches its information targets", {
+  g <- 16L
+  d <- hierarchical_eev_design(g, rho_children = 0.95)
+  p0 <- rep(0.25, 4)
+  # Equal spectra kappa d_k (1 +/- delta) and S_W(p0) = kappa D.
+  spectra <- apply(d$sigma, 3L, function(s) {
+    sort(eigen(s, symmetric = TRUE, only.values = TRUE)$values)
+  })
+  for (j in 2:4) expect_equal(spectra[, j], spectra[, 1L], tolerance = 1e-10)
+  s_w <- apply(d$sigma, c(1L, 2L), mean)
+  expect_equal(unname(s_w), diag(d$base_variance), tolerance = 1e-12)
+  info <- fisher_split(p0, d$mu, d$sigma, "single_cell", 1000, basis = d$basis)
+  expect_equal(
+    unname(diag(info$tangent$cov)),
+    c(g * 0.85^2, g * 0.85^2, 0),
+    tolerance = 1e-10
+  )
+  share <- diag(info$tangent$cov) / diag(info$tangent$total)
+  expect_equal(unname(share), c(0.65, 0.15, 0), tolerance = 1e-10)
+  expect_equal(cor(d$mu[, 1], d$mu[, 2]), 0.95, tolerance = 1e-10)
+  expect_equal(cor(d$mu[, 3], d$mu[, 4]), 0.95, tolerance = 1e-10)
+  expect_gt(min(d$mu), 0)
+  # The matched EEE control has the same bulk covariance at p_true and no
+  # covariance information.
+  p_true <- c(0.45, 0.10, 0.35, 0.10)
+  e <- hierarchical_eev_design(g, family = "EEE", p_true = p_true)
+  s_true <- function(x) apply(sweep(x$sigma, 3L, p_true, `*`), c(1L, 2L), sum)
+  expect_equal(s_true(e), s_true(d), tolerance = 1e-12)
+  info_e <- fisher_split(p_true, e$mu, e$sigma, "single_cell", 1000)
+  expect_lt(max(abs(info_e$tangent$cov)), 1e-12)
+  expect_error(hierarchical_eev_design(10), "multiple of 4")
+  expect_error(hierarchical_eev_design(8, family = "EEE"), "p_true")
+})

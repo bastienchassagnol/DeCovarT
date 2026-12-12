@@ -12,6 +12,8 @@ output/**
 !output/**/
 !output/**/*.pdf
 !output/**/*.png
+# DVC pointer of the round-3 matched-core benchmark (data in .dvc/cache)
+!output/old_fig07_benchmark.rds.dvc
 # Generated RDS artefacts from simulation scripts
 data/synthetic_networks/*.rds
 
@@ -104,8 +106,17 @@ graphify-out/
 article/*.pdf
 # Figure design references (e.g. article/figs/*/inspiration)
 **/inspiration/
-# Panels dropped from a figure, kept for reference (one SVG + PDF per plot)
+# Panels dropped from a figure, kept for reference (one SVG + PDF per plot).
+# The four manuscript figures keep their archive folders in git.
 article/figs/*/archive/
+!article/figs/fig01_pipeline/archive/
+!article/figs/fig01_pipeline/archive/**
+!article/figs/fig02_bivariate_single_cell/archive/
+!article/figs/fig02_bivariate_single_cell/archive/**
+!article/figs/fig03_matched_core/archive/
+!article/figs/fig03_matched_core/archive/**
+!article/figs/fig04_suppinger/archive/
+!article/figs/fig04_suppinger/archive/**
 output/manual/
 
 # scripts/generate_random_markov_network.R: exploratory outputs (gene
@@ -150,13 +161,29 @@ suppinger_complete.pdf
 # CodeGraph local index
 .codegraph/
 codegraph.json
-# Elias review: only source and Ghostscript-compressed PDF are versioned.
+# Elias review: sources, compressed PDFs, and the inputs those sources
+# read at render time (data, figure previews, Quarto extensions, OJS, bibliography).
 review-decovart-bastien-elias-marielle-anais/**
 !review-decovart-bastien-elias-marielle-anais/
 !review-decovart-bastien-elias-marielle-anais/retour_figure_1_and_4.qmd
 !review-decovart-bastien-elias-marielle-anais/retour_figure_1_and_4.pdf
-!review-decovart-bastien-elias-marielle-anais/retour_figure_2_and_3.qmd
-!review-decovart-bastien-elias-marielle-anais/retour_figure_2_and_3.pdf
+!review-decovart-bastien-elias-marielle-anais/retour_figure_1.qmd
+!review-decovart-bastien-elias-marielle-anais/retour_figure_1.pdf
+!review-decovart-bastien-elias-marielle-anais/retour_figure_4.qmd
+!review-decovart-bastien-elias-marielle-anais/retour_figure_4.pdf
+!review-decovart-bastien-elias-marielle-anais/retour_figure_2.qmd
+!review-decovart-bastien-elias-marielle-anais/retour_figure_2.pdf
+!review-decovart-bastien-elias-marielle-anais/retour_figure_3.qmd
+!review-decovart-bastien-elias-marielle-anais/retour_figure_3.pdf
 !review-decovart-bastien-elias-marielle-anais/answer_elias*
+!review-decovart-bastien-elias-marielle-anais/references.bib
+!review-decovart-bastien-elias-marielle-anais/data/
+!review-decovart-bastien-elias-marielle-anais/data/**
+!review-decovart-bastien-elias-marielle-anais/figures/
+!review-decovart-bastien-elias-marielle-anais/figures/**
+!review-decovart-bastien-elias-marielle-anais/_extensions/
+!review-decovart-bastien-elias-marielle-anais/_extensions/**
+!review-decovart-bastien-elias-marielle-anais/_ojs-vendor/
+!review-decovart-bastien-elias-marielle-anais/_ojs-vendor/**
 luque_villaonga.pdf
 inst/python/__pycache__/

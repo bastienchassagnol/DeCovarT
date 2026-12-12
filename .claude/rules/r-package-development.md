@@ -110,8 +110,14 @@ and read **incoming pretest** logs, not only GitHub Actions.
 - **testthat** edition 3 (`Config/testthat/edition: 3`).
 - **`usethis::use_test("file_stem")`:** `R/foo.R` → `tests/testthat/test-foo.R`.
 - Self-contained files: mostly `test_that()`; minimal top-level scope.
+- One behaviour per `test_that()`. Arrange, act, assert. Boundaries are
+  concrete rows on both sides of the threshold (9, 10 and 11), not a range.
+  `expect_error()` matches the full message.
 - Behaviour, edges, missing values, regressions—not every trivial line.
 - Smoke or correctness test per exported function unless explicitly deferred.
+- Mock only clocks, randomness, network and subprocesses
+  (`local_mocked_bindings()`). Never mock the function under test. Files go
+  through `withr` temp directories.
 - Style (goodpractice / lintr):
   - `expect_identical()` when exact match matters; `expect_equal()` for tolerance.
   - `expect_named`, `expect_length`, `expect_type` over verbose `expect_true(is.*)`.
@@ -122,6 +128,63 @@ and read **incoming pretest** logs, not only GitHub Actions.
 - Checks: `devtools::check()` **and** `pkgcheck::pkgcheck()`; optional
   `pkgcheck::checks_to_markdown()`.
 - CI: keep `R-CMD-check` and `test-coverage` meaningful (`needs: check|coverage`).
+
+### Behaviour table
+
+`behavior-r.md` sits beside `DESCRIPTION`. `R/` is flat, so this one file is
+the catalogue: a heading per `R/<file>.R`, then one section per function.
+Write or update it before tests. Do not write tests in that step. A row
+inferred only from the implementation is marked `NEEDS REVIEW` and is not
+tested until the user accepts it. Expected values come from the reviewed
+table.
+
+```markdown
+## `volume_discount(quantity)`
+
+Returns the bulk discount rate.
+
+Source: roxygen.
+
+| quantity | expected | note |
+| --- | --- | --- |
+| 10 | 0.05 | boundary |
+| -1 | error: "quantity must be positive" | error |
+```
+
+Notes start with happy, boundary, edge, or error.
+
+### Coverage gate
+
+A suite for a file is finished when `devtools::test()` passes and
+`covr::percent_coverage()` on that file, or on the package, is at least 90%
+line coverage. `covr` does not measure branches the way
+`coverage.py --cov-branch` does, so the R number is line coverage. Report the
+number. If a `test-coverage` workflow already exists, its fail-under is 90.
+Add a workflow only when the user asks. A one-line change still follows
+`ponytail`.
+
+### Mutation testing
+
+Do not reimplement mutation testing. [muttest](https://cran.r-project.org/package=muttest)
+(CRAN, MIT, testthat) is the tool. It pairs `R/foo.R` with `test-foo.R`:
+
+```r
+plan <- muttest::muttest_plan(
+  source_files = "R/foo.R",
+  mutators = muttest::comparison_operators()
+)
+muttest::muttest(plan, "tests/testthat")
+```
+
+Run it only when the user asks, and only in an R package. One source file per
+interactive session. The whole-package run, when the user asks for it, is a
+GitHub Actions workflow with `on.schedule.cron: "0 0 1 * *"` (00:00 UTC on the
+first day of each month), following muttest's "Running muttest in CI"
+vignette. Not on every push or pull request. For each survivor: strengthen
+the test when a table row already covers that behaviour; otherwise add a
+`NEEDS REVIEW` row and do not write the test yet; report an equivalent mutant
+instead of testing it. `muttest` stays in Suggests, and only after the user
+asks. If the repo already uses `mutator`, leave it.
 
 Record `sessioninfo` for scientific outputs when the repo does so.
 

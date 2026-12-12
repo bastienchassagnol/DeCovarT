@@ -283,7 +283,7 @@ c_tiles <- function(lam, genes = 10L) {
 }
 
 # --- c7: profile likelihood in two genes -------------------------------------
-# After review-decovart-bastien-elias-marielle-anais/retour_figure_2_and_3.qmd
+# After review-decovart-bastien-elias-marielle-anais/retour_figure_2.qmd
 # (fig-profil-moments). Before: the pseudo-bulk law N(mu_p, S) at c = phi = 1.
 # After: c_hat moves the centre along the ray t mu_p, phi_hat dilates the
 # ellipse until the bulk y sits on the Mahalanobis contour of radius sqrt(G);

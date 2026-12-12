@@ -1,9 +1,9 @@
 {
   "meta": {
-    "date": "2026-12-07",
+    "date": "2026-12-11",
     "sympy": "1.14.0",
     "numpy": "2.5.4",
-    "python": "3.14.3"
+    "python": "3.13.12"
   },
   "records": [
     {
@@ -373,8 +373,8 @@
       "claim": "With the mean estimated, $\\operatorname{rank}\\bm V=\\operatorname{rank}\\bm X_c\\le\\min(C-1,G)$, with equality for data in general position; $\\bm V\\succ0$ needs $C\\ge G+1$",
       "kind": "exact",
       "status": "pass",
-      "detail": "$G=3$, symbolic data: $\\det\\bm V\\equiv0$ at $C=3$; at $C=4$, $\\det\\bm V$ is a non-zero polynomial (value $\\frac{2476953361}{331776}$ at a rational point); exact ranks at rational points for $C=2,\\dots,6$: 1, 2, 3, 3, 3",
-      "detail_full": "det V (G=3, C=3, symbolic) == 0: True; det V (G=3, C=4) at a rational point = 2476953361/331776; rank(I - 11'/5) = 4: True; ranks of V (= ranks of X_c) for C=2..6: {2: 1, 3: 2, 4: 3, 5: 3, 6: 3}",
+      "detail": "$G=3$, symbolic data: $\\det\\bm V\\equiv0$ at $C=3$; at $C=4$, $\\det\\bm V$ is a non-zero polynomial (value $\\frac{11689561}{36864}$ at a rational point); exact ranks at rational points for $C=2,\\dots,6$: 1, 2, 3, 3, 3",
+      "detail_full": "det V (G=3, C=3, symbolic) == 0: True; det V (G=3, C=4) at a rational point = 11689561/36864; rank(I - 11'/5) = 4: True; ranks of V (= ranks of X_c) for C=2..6: {2: 1, 3: 2, 4: 3, 5: 3, 6: 3}",
       "tex_line": "298, 319, 642",
       "script": "verification/sympy/check_V10_empirical_covariance_rank.py",
       "qmd_lines": [
@@ -854,7 +854,7 @@
       "kind": "numeric",
       "status": "pass",
       "detail": "Stationary point and closed form symbolic; MC seed 20261101: mean of $n=50$ NB($\\mu=3,r=2$), $2\\times10^5$ replicates, at $u=1$ tail 0.0080 vs bound 0.0584; range filter $K=3$, $\\mu_k=(1,3,6)$, $r=2$, $\\bm\\alpha=(0.98,0.01,0.01)$, $n=c_k=100$, $2\\times10^4$ replicates; first bound below 1 at $t=1.3$: 0.950 vs 0.0000",
-      "detail_full": "stationary True; value True; I(mu)=0 True; I(0) True; Poisson True; mc mean True; mc range True; rows1 [(np.float64(0.25), np.float64(0.250755), 0.8191222798121917), (np.float64(0.5), np.float64(0.104585), 0.46483651141055676), (np.float64(0.75), np.float64(0.031525), 0.19054680128421148), (np.float64(1.0), np.float64(0.008), 0.058428736187140666), (np.float64(1.25), np.float64(0.001495), 0.013803780896935488), (np.float64(1.5), np.float64(0.00023), 0.0025766546404857892), (np.float64(1.75), np.float64(1.5e-05), 0.00038834040310004795), (np.float64(2.0), np.float64(5e-06), 4.815319224121735e-05)]; rows2 [(np.float64(0.1), np.float64(0.1841), 7.679298686113857), (np.float64(0.2), np.float64(0.0742), 6.832060069075939), (np.float64(0.3), np.float64(0.02225), 5.732183646870965), (np.float64(0.4), np.float64(0.00515), 4.658039569254736), (np.float64(0.5), np.float64(0.0011), 3.771385390272215), (np.float64(0.6), np.float64(0.0001), 3.0993283428761904), (np.float64(0.7), np.float64(0.0), 2.5932749625084637), (np.float64(0.7999999999999999), np.float64(0.0), 2.1942241653636816), (np.float64(0.8999999999999999), np.float64(0.0), 1.8630035956471986), (np.float64(0.9999999999999999), np.float64(0.0), 1.580289412662661), (np.float64(1.0999999999999999), np.float64(0.0), 1.3372227524636773), (np.float64(1.2), np.float64(0.0), 1.1285832532401443), (np.float64(1.3), np.float64(0.0), 0.9500266175550489), (np.float64(1.4), np.float64(0.0), 0.797470414266428), (np.float64(1.5), np.float64(0.0), 0.66715993174676), (np.float64(1.5999999999999999), np.float64(0.0), 0.5558157697059918), (np.float64(1.7), np.float64(0.0), 0.4606969080901964), (np.float64(1.8), np.float64(0.0), 0.37956817477025473), (np.float64(1.9), np.float64(0.0), 0.310608812975563), (np.float64(2.0), np.float64(0.0), 0.25230407293654583), (np.float64(2.0999999999999996), np.float64(0.0), 0.20334961727953843), (np.float64(2.1999999999999997), np.float64(0.0), 0.16258260245300055), (np.float64(2.3), np.float64(0.0), 0.128940700529097), (np.float64(2.4), np.float64(0.0), 0.10144328196760943), (np.float64(2.5), np.float64(0.0), 0.07918677133646959)]",
+      "detail_full": "stationary True; value True; I(mu)=0 True; I(0) True; Poisson True; mc mean True; mc range True; rows1 [(np.float64(0.25), np.float64(0.250755), 0.8191222798121917), (np.float64(0.5), np.float64(0.104585), 0.46483651141055676), (np.float64(0.75), np.float64(0.031525), 0.19054680128421148), (np.float64(1.0), np.float64(0.008), 0.058428736187140666), (np.float64(1.25), np.float64(0.001495), 0.013803780896935488), (np.float64(1.5), np.float64(0.00023), 0.0025766546404857892), (np.float64(1.75), np.float64(1.5e-05), 0.00038834040310004795), (np.float64(2.0), np.float64(5e-06), 4.815319224121735e-05)]; rows2 [(np.float64(0.1), np.float64(0.1841), 7.6792986861138575), (np.float64(0.2), np.float64(0.0742), 6.832060069075939), (np.float64(0.3), np.float64(0.02225), 5.732183646870965), (np.float64(0.4), np.float64(0.00515), 4.658039569254735), (np.float64(0.5), np.float64(0.0011), 3.771385390272215), (np.float64(0.6), np.float64(0.0001), 3.099328342876186), (np.float64(0.7), np.float64(0.0), 2.5932749625084637), (np.float64(0.7999999999999999), np.float64(0.0), 2.1942241653636816), (np.float64(0.8999999999999999), np.float64(0.0), 1.8630035956471986), (np.float64(0.9999999999999999), np.float64(0.0), 1.580289412662661), (np.float64(1.0999999999999999), np.float64(0.0), 1.3372227524636773), (np.float64(1.2), np.float64(0.0), 1.1285832532401443), (np.float64(1.3), np.float64(0.0), 0.9500266175550489), (np.float64(1.4), np.float64(0.0), 0.797470414266428), (np.float64(1.5), np.float64(0.0), 0.66715993174676), (np.float64(1.5999999999999999), np.float64(0.0), 0.5558157697059918), (np.float64(1.7), np.float64(0.0), 0.4606969080901964), (np.float64(1.8), np.float64(0.0), 0.37956817477025473), (np.float64(1.9), np.float64(0.0), 0.3106088129755633), (np.float64(2.0), np.float64(0.0), 0.25230407293654583), (np.float64(2.0999999999999996), np.float64(0.0), 0.20334961727953843), (np.float64(2.1999999999999997), np.float64(0.0), 0.16258260245300055), (np.float64(2.3), np.float64(0.0), 0.128940700529097), (np.float64(2.4), np.float64(0.0), 0.10144328196760943), (np.float64(2.5), np.float64(0.0), 0.07918677133646959)]",
       "tex_line": "qmd",
       "script": "verification/sympy/check_V20_subexponential_nb.py",
       "qmd_lines": [
@@ -1555,7 +1555,7 @@
       "detail_full": "values 0.8244, 0.2805, 0.4785 (rounded to 2 decimals)",
       "script": "verification/sympy/check_V41_covariance_plugin_numbers.py",
       "qmd_lines": [
-        "03-2:1349"
+        "03-2:1458"
       ]
     },
     {
@@ -1634,6 +1634,7 @@
       "script": "verification/sympy/check_V46_tail_scale.py",
       "qmd_lines": [
         "03-1:1971",
+        "retour_figure_2:322",
         "retour_figure_2_and_3:313"
       ]
     },
@@ -1714,6 +1715,7 @@
       "qmd_lines": [
         "answer_elias:853",
         "answer_elias:952",
+        "retour_figure_2:703",
         "retour_figure_2_and_3:782"
       ]
     },
@@ -1729,6 +1731,7 @@
       "qmd_lines": [
         "answer_elias:853",
         "answer_elias:952",
+        "retour_figure_2:840",
         "retour_figure_2_and_3:919"
       ]
     },
@@ -1848,6 +1851,7 @@
       "qmd_lines": [
         "answer_elias:770",
         "answer_elias:1396",
+        "retour_figure_2:794",
         "retour_figure_2_and_3:873"
       ]
     },
@@ -1900,7 +1904,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V48_elias_review.py",
       "qmd_lines": [
-        "04-3:342",
+        "04-3:325",
         "answer_elias:1139"
       ]
     },
@@ -1914,7 +1918,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V48_elias_review.py",
       "qmd_lines": [
-        "04-3:366",
+        "04-3:349",
         "answer_elias:1604"
       ]
     },
@@ -1928,7 +1932,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V48_elias_review.py",
       "qmd_lines": [
-        "04-3:354",
+        "04-3:337",
         "answer_elias:1604"
       ]
     },
@@ -1943,6 +1947,7 @@
       "script": "verification/sympy/check_V49_bivariate_single_cell.py",
       "qmd_lines": [
         "R3-bivariate:94",
+        "retour_figure_1:630",
         "retour_figure_1_and_4:629"
       ]
     },
@@ -1956,6 +1961,7 @@
       "detail_full": "25 random rational $2\\times2$ models, $c=\\phi=n$; largest residual $2.07 \\cdot 10^{-171}$ (mpmath, 40 digits)",
       "script": "verification/sympy/check_V49_bivariate_single_cell.py",
       "qmd_lines": [
+        "retour_figure_1:630",
         "retour_figure_1_and_4:629"
       ]
     },
@@ -1979,6 +1985,7 @@
       "detail_full": "first derivative in $p_1$ at $p_1^\\star$; 25 random rational models; largest value $0$",
       "script": "verification/sympy/check_V49_bivariate_single_cell.py",
       "qmd_lines": [
+        "retour_figure_1:1074",
         "retour_figure_1_and_4:1073"
       ]
     },
@@ -2008,6 +2015,7 @@
       "qmd_lines": [
         "02-2:941",
         "R3-bivariate:160",
+        "retour_figure_2:714",
         "retour_figure_2_and_3:793"
       ]
     },
@@ -2022,6 +2030,7 @@
       "script": "verification/sympy/check_V49_retour_fig1_fig4.py",
       "qmd_lines": [
         "R3-bivariate:94",
+        "retour_figure_1:630",
         "retour_figure_1_and_4:629"
       ]
     },
@@ -2035,6 +2044,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V49_retour_fig1_fig4.py",
       "qmd_lines": [
+        "retour_figure_1:630",
         "retour_figure_1_and_4:629"
       ]
     },
@@ -2058,6 +2068,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V49_retour_fig1_fig4.py",
       "qmd_lines": [
+        "retour_figure_1:1074",
         "retour_figure_1_and_4:1073"
       ]
     },
@@ -2071,7 +2082,8 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V49_retour_fig1_fig4.py",
       "qmd_lines": [
-        "retour_figure_1_and_4:1651"
+        "retour_figure_1_and_4:1651",
+        "retour_figure_4:200"
       ]
     },
     {
@@ -2084,7 +2096,8 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V49_retour_fig1_fig4.py",
       "qmd_lines": [
-        "retour_figure_1_and_4:1907"
+        "retour_figure_1_and_4:1907",
+        "retour_figure_4:459"
       ]
     },
     {
@@ -2097,7 +2110,8 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V49_retour_fig1_fig4.py",
       "qmd_lines": [
-        "retour_figure_1_and_4:1932"
+        "retour_figure_1_and_4:1932",
+        "retour_figure_4:484"
       ]
     },
     {
@@ -2110,7 +2124,8 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V49_retour_fig1_fig4.py",
       "qmd_lines": [
-        "retour_figure_1_and_4:2009"
+        "retour_figure_1_and_4:2009",
+        "retour_figure_4:561"
       ]
     },
     {
@@ -2123,6 +2138,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V49_retour_fig1_fig4.py",
       "qmd_lines": [
+        "retour_figure_1:269",
         "retour_figure_1_and_4:268"
       ]
     },
@@ -2136,6 +2152,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V49_retour_fig1_fig4.py",
       "qmd_lines": [
+        "retour_figure_1:396",
         "retour_figure_1_and_4:395"
       ]
     },
@@ -2149,6 +2166,8 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V49_retour_fig1_fig4.py",
       "qmd_lines": [
+        "retour_figure_1:1310",
+        "retour_figure_1:1408",
         "retour_figure_1_and_4:1309",
         "retour_figure_1_and_4:1407"
       ]
@@ -2173,6 +2192,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V50_deseq2_shrinkage.py",
       "qmd_lines": [
+        "retour_figure_1:780",
         "retour_figure_1_and_4:779"
       ]
     },
@@ -2186,6 +2206,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V50_deseq2_shrinkage.py",
       "qmd_lines": [
+        "retour_figure_1:800",
         "retour_figure_1_and_4:799"
       ]
     },
@@ -2199,6 +2220,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V50_deseq2_shrinkage.py",
       "qmd_lines": [
+        "retour_figure_1:800",
         "retour_figure_1_and_4:799"
       ]
     },
@@ -2212,6 +2234,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V50_deseq2_shrinkage.py",
       "qmd_lines": [
+        "retour_figure_1:833",
         "retour_figure_1_and_4:832"
       ]
     },
@@ -2241,6 +2264,7 @@
       "qmd_lines": [
         "02-2:941",
         "R3-bivariate:160",
+        "retour_figure_2:714",
         "retour_figure_2_and_3:793"
       ]
     },
@@ -2255,6 +2279,7 @@
       "script": "verification/sympy/check_V51_group_inference.py",
       "qmd_lines": [
         "02-2:937",
+        "retour_figure_2:703",
         "retour_figure_2_and_3:782"
       ]
     },
@@ -2411,9 +2436,7 @@
       "detail_full": "generic symmetric $2\\times2$ $\\boldsymbol\\Sigma_{B,j}$, $J=2$; residuals $0$",
       "script": "verification/sympy/check_V52_matched_core.py",
       "qmd_lines": [
-        "02-3:351",
-        "04-3:492",
-        "R2-matched:128"
+        "02-3:351"
       ]
     },
     {
@@ -2479,7 +2502,7 @@
       "script": "verification/sympy/check_V52_matched_core.py",
       "qmd_lines": [
         "02-3:501",
-        "R2-matched:188",
+        "retour_figure_2:840",
         "retour_figure_2_and_3:919"
       ]
     },
@@ -2493,8 +2516,9 @@
       "detail_full": "block construction, $G\\in\\{4,20\\}$; residuals $0$",
       "script": "verification/sympy/check_V53_eev_bridge.py",
       "qmd_lines": [
-        "04-3:436",
+        "04-3:421",
         "answer_elias:1578",
+        "retour_figure_2:654",
         "retour_figure_2_and_3:733"
       ]
     },
@@ -2508,9 +2532,9 @@
       "detail_full": "orthonormal Helmert loadings, $G\\in\\{4,20\\}$, symbolic $t$, $G$, $x$",
       "script": "verification/sympy/check_V53_eev_bridge.py",
       "qmd_lines": [
-        "04-3:448",
-        "R2-matched:161",
+        "04-3:433",
         "answer_elias:1578",
+        "retour_figure_2:654",
         "retour_figure_2_and_3:733"
       ]
     },
@@ -2525,9 +2549,9 @@
       "script": "verification/sympy/check_V53_eev_bridge.py",
       "qmd_lines": [
         "02-3:510",
-        "04-3:458",
-        "R2-matched:165",
+        "04-3:443",
         "answer_elias:1578",
+        "retour_figure_2:654",
         "retour_figure_2_and_3:733"
       ]
     },
@@ -2542,8 +2566,7 @@
       "script": "verification/sympy/check_V53_eev_bridge.py",
       "qmd_lines": [
         "02-3:510",
-        "04-3:469",
-        "R2-matched:176",
+        "04-3:454",
         "answer_elias:1578"
       ]
     },
@@ -2558,8 +2581,8 @@
       "script": "verification/sympy/check_V53_eev_bridge.py",
       "qmd_lines": [
         "02-3:501",
-        "R2-matched:188",
         "answer_elias:1578",
+        "retour_figure_2:840",
         "retour_figure_2_and_3:919"
       ]
     },
@@ -2587,9 +2610,7 @@
       "detail_full": "tangent trace of the Gram $\\frac{4}{3}$; hard-contrast share $\\frac{3}{20}$; directional covariance share at $f=0.025,0.05,0.10$: 0.07874, 0.1493, 0.2703; CR SD (mean only, full) at $n=10^2,10^3,10^4$: (0.710, 0.327), (0.224, 0.192), (0.0710, 0.0697)",
       "script": "verification/sympy/check_V53_eev_bridge.py",
       "qmd_lines": [
-        "02-3:510",
-        "R2-matched:141",
-        "R2-matched:720"
+        "02-3:510"
       ]
     },
     {
@@ -2616,7 +2637,7 @@
       "script": "verification/sympy/check_V54_round3.py",
       "qmd_lines": [
         "03-2:757",
-        "04-3:148",
+        "04-3:152",
         "R4-reference:195"
       ]
     },
@@ -2631,7 +2652,7 @@
       "script": "verification/sympy/check_V54_round3.py",
       "qmd_lines": [
         "03-2:757",
-        "04-3:149",
+        "04-3:153",
         "R4-reference:178"
       ]
     },
@@ -2641,12 +2662,9 @@
       "kind": "series",
       "status": "pass",
       "detail": "at $p_0$: $- \\frac{G \\epsilon^{4} n_{d}^{2}}{4 s_{0}^{2}}$; away: $\\epsilon^2$ coefficient $- \\frac{G a^{2}}{s_{0}^{2}}$",
-      "tex_line": "qmd",
+      "tex_line": "not cited",
       "detail_full": "at $p_0$: $- \\frac{G \\epsilon^{4} n_{d}^{2}}{4 s_{0}^{2}}$; away: $\\epsilon^2$ coefficient $- \\frac{G a^{2}}{s_{0}^{2}}$",
-      "script": "verification/sympy/check_V54_round3.py",
-      "qmd_lines": [
-        "R2-matched:583"
-      ]
+      "script": "verification/sympy/check_V54_round3.py"
     },
     {
       "id": "V54e",
@@ -2654,12 +2672,9 @@
       "kind": "exact",
       "status": "pass",
       "detail": "$\\mathbf I=\\mathrm{diag}(100,1)$, $c=101/2$: trace share $\\frac{1}{3}$, drop 0.00332 (along $e_1$) and 0.971 (along $e_2$)",
-      "tex_line": "qmd",
+      "tex_line": "not cited",
       "detail_full": "$\\mathbf I=\\mathrm{diag}(100,1)$, $c=101/2$: trace share $\\frac{1}{3}$, drop 0.00332 (along $e_1$) and 0.971 (along $e_2$)",
-      "script": "verification/sympy/check_V54_round3.py",
-      "qmd_lines": [
-        "R2-matched:632"
-      ]
+      "script": "verification/sympy/check_V54_round3.py"
     },
     {
       "id": "V54f",
@@ -2680,11 +2695,147 @@
       "kind": "exact",
       "status": "pass",
       "detail": "$G$, $t$, $\\kappa$, $n_0$, $\\boldsymbol w$ symbolic; Helmert $\\mathbf A$",
-      "tex_line": "qmd",
+      "tex_line": "not cited",
       "detail_full": "$G$, $t$, $\\kappa$, $n_0$, $\\boldsymbol w$ symbolic; Helmert $\\mathbf A$",
-      "script": "verification/sympy/check_V54_round3.py",
+      "script": "verification/sympy/check_V54_round3.py"
+    },
+    {
+      "id": "V55a",
+      "claim": "The balances $\\boldsymbol b_1=(1,-1,0,0)/\\sqrt2$, $\\boldsymbol b_2=(0,0,1,-1)/\\sqrt2$, $\\boldsymbol b_3=(1,1,-1,-1)/2$ are orthonormal with zero sums",
+      "kind": "exact",
+      "status": "pass",
+      "detail": "$\\mathbf B^\\top\\mathbf B=\\mathbf I_3$, $\\mathbf 1^\\top\\mathbf B=\\mathbf 0$",
+      "tex_line": "qmd",
+      "detail_full": "$\\mathbf B^\\top\\mathbf B=\\mathbf I_3$, $\\mathbf 1^\\top\\mathbf B=\\mathbf 0$",
+      "script": "verification/sympy/check_V55_hierarchical_core.py",
       "qmd_lines": [
-        "R2-matched:221"
+        "02-3:291",
+        "03-1:1500",
+        "04-3:480",
+        "05-1:717"
+      ]
+    },
+    {
+      "id": "V55b",
+      "claim": "$\\mathbf H_1$ (swap of the two halves) and $\\mathbf H_2$ (swap within pairs) are symmetric involutions that commute with $\\mathrm{tr}(\\mathbf H_1\\mathbf H_2)=0$; a variance constant on the orbits $\\{2m-1,2m,2m-1+G/2,2m+G/2\\}$ commutes with both, and the four covariances $\\kappa\\mathbf D^{1/2}(\\mathbf I\\pm\\delta\\mathbf H_q)\\mathbf D^{1/2}$ share one spectrum",
+      "kind": "exact",
+      "status": "pass",
+      "detail": "$G=8$, $\\delta,\\kappa,d_1,d_2$ symbolic; characteristic polynomials equal",
+      "tex_line": "qmd",
+      "detail_full": "$G=8$, $\\delta,\\kappa,d_1,d_2$ symbolic; characteristic polynomials equal",
+      "script": "verification/sympy/check_V55_hierarchical_core.py",
+      "qmd_lines": [
+        "01-1:1960",
+        "01-2:184",
+        "02-2:156",
+        "02-3:697",
+        "04-3:492"
+      ]
+    },
+    {
+      "id": "V55c",
+      "claim": "$\\boldsymbol S_W(\\boldsymbol p_0)=\\kappa\\mathbf D$ and the single-cell covariance information along $(\\boldsymbol b_1,\\boldsymbol b_2,\\boldsymbol b_3)$ is $\\mathrm{diag}(G\\delta^2,G\\delta^2,0)$ at $\\boldsymbol p_0$; the matched EEE family carries none",
+      "kind": "exact",
+      "status": "pass",
+      "detail": "$G=8$, $\\tfrac12\\mathrm{tr}(\\boldsymbol S^{-1}\\partial_q\\boldsymbol S\\,\\boldsymbol S^{-1}\\partial_r\\boldsymbol S)$ from the matrices",
+      "tex_line": "qmd",
+      "detail_full": "$G=8$, $\\tfrac12\\mathrm{tr}(\\boldsymbol S^{-1}\\partial_q\\boldsymbol S\\,\\boldsymbol S^{-1}\\partial_r\\boldsymbol S)$ from the matrices",
+      "script": "verification/sympy/check_V55_hierarchical_core.py",
+      "qmd_lines": [
+        "01-1:1974",
+        "02-3:672",
+        "02-3:697",
+        "04-3:510",
+        "retour_figure_2:794",
+        "retour_figure_2_and_3:873"
+      ]
+    },
+    {
+      "id": "V55d",
+      "claim": "With $\\boldsymbol d_q=\\sqrt{I_q\\kappa/n_0}\\,\\mathbf D^{1/2}\\boldsymbol v_q$ ($\\boldsymbol v_q$ alternating within the pairs of one half), $n_0\\boldsymbol d_q^\\top\\boldsymbol S_W(\\boldsymbol p_0)^{-1}\\boldsymbol d_q=I_q$, the mean cross terms vanish at $\\boldsymbol p_0$, and $I_q=G\\delta^2(1-f_q)/f_q$ gives the covariance share $f_q$",
+      "kind": "exact",
+      "status": "pass",
+      "detail": "$G=8$, parent spreads $s_A,s_B$ symbolic",
+      "tex_line": "qmd",
+      "detail_full": "$G=8$, parent spreads $s_A,s_B$ symbolic",
+      "script": "verification/sympy/check_V55_hierarchical_core.py",
+      "qmd_lines": [
+        "02-3:153",
+        "04-3:533"
+      ]
+    },
+    {
+      "id": "V55e",
+      "claim": "Tangent information at any composition: covariance part $\\delta^2(G/4)\\sum_{\\epsilon}\\epsilon_q\\epsilon_r/\\lambda_\\epsilon^2$, mean part $(n/n_0)\\sqrt{I_qI_r}\\,\\tfrac12(1/\\lambda_{+-}\\pm1/\\lambda_{--})$ with $\\lambda_{\\epsilon}=1+\\delta(a\\epsilon_1+b\\epsilon_2)$, $a=p_1-p_2$, $b=p_3-p_4$; the parent balance decouples, so $\\rho_{12}$ leaves the contrast widths unchanged; Cram\\'er--Rao widths at all 144 design cells; framework tables reproduced",
+      "kind": "numeric",
+      "status": "pass",
+      "detail": "exact at G=8 (a, b, delta symbolic): True; brute force G x G, 144 cells, max rel. error 2.2e-15; G=80, n0: gain b1 1.690, width p1 0.294, gain b2 1.085, width p3 0.141; G=160 width p1 0.208; ranges over cells: p1-p2 [0.227, 2.811]; p3-p4 [0.087, 0.866]; p1 [0.114, 1.406]; p3 [0.044, 0.436]; gain_b1 [1.000, 3.814]; framework tables to 3 decimals",
+      "tex_line": "qmd",
+      "detail_full": "exact at G=8 (a, b, delta symbolic): True; brute force G x G, 144 cells, max rel. error 2.2e-15; G=80, n0: gain b1 1.690, width p1 0.294, gain b2 1.085, width p3 0.141; G=160 width p1 0.208; ranges over cells: p1-p2 [0.227, 2.811]; p3-p4 [0.087, 0.866]; p1 [0.114, 1.406]; p3 [0.044, 0.436]; gain_b1 [1.000, 3.814]; framework tables to 3 decimals",
+      "script": "verification/sympy/check_V55_hierarchical_core.py",
+      "qmd_lines": [
+        "02-2:966",
+        "04-3:550",
+        "R2-matched:137",
+        "R2-matched:495",
+        "retour_figure_3:185"
+      ]
+    },
+    {
+      "id": "V55f",
+      "claim": "The oracle GLS estimator (covariance frozen at $\\boldsymbol p^\\star$) is unbiased in tangent coordinates with covariance $\\mathbf I_{\\rm mean}^{-1}$; its SD ratio to the full likelihood is $\\sqrt{[\\mathbf I_{\\rm mean}^{-1}]_{qq}/[\\mathbf I_T^{-1}]_{qq}}$, $\\sqrt{I_T/I_{\\rm mean}}$ at $\\boldsymbol p_0$",
+      "kind": "exact",
+      "status": "pass",
+      "detail": "$3\\times2$ symbolic design, diagonal precision",
+      "tex_line": "qmd",
+      "detail_full": "$3\\times2$ symbolic design, diagonal precision",
+      "script": "verification/sympy/check_V55_hierarchical_core.py",
+      "qmd_lines": [
+        "01-1:1996"
+      ]
+    },
+    {
+      "id": "V55g",
+      "claim": "The Pearson correlation of the child profiles $\\boldsymbol m\\pm\\boldsymbol d/\\sqrt2$ is unchanged by a common shift and equals $(s^2/4-v_d/2)/(s^2/4+v_d/2)$ ($v_d$ the variance of $\\boldsymbol d$ over genes, $s$ the parent spread); with $\\mathbf D=\\mathbf I$ and one spread, $1-\\rho=4I_1/I_3+O((I_1/I_3)^2)$",
+      "kind": "series",
+      "status": "pass",
+      "detail": "$G=8$ symbolic; the last relation holds only for $\\mathbf D=\\mathbf I$, one spread",
+      "tex_line": "qmd",
+      "detail_full": "$G=8$ symbolic; the last relation holds only for $\\mathbf D=\\mathbf I$, one spread",
+      "script": "verification/sympy/check_V55_hierarchical_core.py",
+      "qmd_lines": [
+        "01-2:1997",
+        "02-3:179",
+        "04-3:538"
+      ]
+    },
+    {
+      "id": "V55h",
+      "claim": "$\\mathrm{cond}\\,\\boldsymbol S_W(\\boldsymbol p)=(d_{\\max}/d_{\\min})\\,(1+\\delta(|a|+|b|))/(1-\\delta(|a|+|b|))$; in the $\\mathbf D$-metric $1$, $1.68$, $3.08$, $3.94$ at the four compositions, and $\\mathrm{cond}\\,\\boldsymbol\\Sigma_{W,j}=(1+\\delta)/(1-\\delta)=12.3$",
+      "kind": "exact",
+      "status": "pass",
+      "detail": "D-metric values 1.000, 1.685, 3.082, 3.938",
+      "tex_line": "qmd",
+      "detail_full": "D-metric values 1.000, 1.685, 3.082, 3.938",
+      "script": "verification/sympy/check_V55_hierarchical_core.py",
+      "qmd_lines": [
+        "03-1:3025",
+        "04-3:566",
+        "05-1:1318"
+      ]
+    },
+    {
+      "id": "V55i",
+      "claim": "The raw bulk $\\boldsymbol y\\sim\\mathcal N(n\\tilde{\\boldsymbol\\mu}\\boldsymbol p,n\\boldsymbol S_W)$ and the per-cell bulk $\\boldsymbol y/n\\sim\\mathcal N(\\tilde{\\boldsymbol\\mu}\\boldsymbol p,\\boldsymbol S_W/n)$ have log-likelihoods that differ by $-G\\log n$, free of $\\boldsymbol p$: same MLE and likelihood-ratio intervals",
+      "kind": "exact",
+      "status": "pass",
+      "detail": "$G=3$, Cholesky factor symbolic",
+      "tex_line": "qmd",
+      "detail_full": "$G=3$, Cholesky factor symbolic",
+      "script": "verification/sympy/check_V55_hierarchical_core.py",
+      "qmd_lines": [
+        "02-3:279",
+        "R2-matched:210"
       ]
     },
     {
@@ -2699,6 +2850,7 @@
       "qmd_lines": [
         "02-3:291",
         "03-1:1500",
+        "04-3:480",
         "05-1:717"
       ]
     },
@@ -2715,7 +2867,8 @@
         "01-1:1960",
         "01-2:184",
         "02-2:156",
-        "02-3:697"
+        "02-3:697",
+        "04-3:492"
       ]
     },
     {
@@ -2731,6 +2884,8 @@
         "01-1:1974",
         "02-3:672",
         "02-3:697",
+        "04-3:510",
+        "retour_figure_2:794",
         "retour_figure_2_and_3:873"
       ]
     },
@@ -2744,7 +2899,8 @@
       "detail_full": "$G=2$, $J=2$, rational moments, rank at $u=1/3$; reparametrisation $u=s^2/(1+s^2)$ at $s=1/2$",
       "script": "verification/sympy/check_V55_terminology.py",
       "qmd_lines": [
-        "02-3:153"
+        "02-3:153",
+        "04-3:533"
       ]
     },
     {
@@ -2757,7 +2913,11 @@
       "detail_full": "$N_0=N_1=3$, symbolic data; $K=3$ for the link",
       "script": "verification/sympy/check_V55_terminology.py",
       "qmd_lines": [
-        "02-2:966"
+        "02-2:966",
+        "04-3:550",
+        "R2-matched:137",
+        "R2-matched:495",
+        "retour_figure_3:185"
       ]
     },
     {
@@ -2784,7 +2944,8 @@
       "script": "verification/sympy/check_V55_terminology.py",
       "qmd_lines": [
         "01-2:1997",
-        "02-3:179"
+        "02-3:179",
+        "04-3:538"
       ]
     },
     {
@@ -2798,6 +2959,7 @@
       "script": "verification/sympy/check_V55_terminology.py",
       "qmd_lines": [
         "03-1:3025",
+        "04-3:566",
         "05-1:1318"
       ]
     },
@@ -2811,7 +2973,8 @@
       "detail_full": "binomial generating function; Beta moments as Beta-function ratios",
       "script": "verification/sympy/check_V55_terminology.py",
       "qmd_lines": [
-        "02-3:279"
+        "02-3:279",
+        "R2-matched:210"
       ]
     },
     {
@@ -2863,6 +3026,7 @@
       "detail_full": "both compositions reduce to the identity",
       "script": "verification/sympy/check_V57_complement_fig23.py",
       "qmd_lines": [
+        "retour_figure_2:322",
         "retour_figure_2_and_3:313"
       ]
     },
@@ -2876,6 +3040,7 @@
       "detail_full": "both partial derivatives vanish at $(\\hat c,\\hat\\phi)$; constant $-\\tfrac G2+\\tfrac G2\\log G$ ($G=2$, symbolic $\\bm y,\\bm m,\\bm W$)",
       "script": "verification/sympy/check_V57_complement_fig23.py",
       "qmd_lines": [
+        "retour_figure_2:344",
         "retour_figure_2_and_3:335"
       ]
     },
@@ -2889,6 +3054,7 @@
       "detail_full": "exact derivative of the profile against the formula at 3 rational $(\\bm p,\\bm y,\\tilde{\\bm\\mu},\\bm\\Sigma_{W,j})$, $G=3$, $J=2$",
       "script": "verification/sympy/check_V57_complement_fig23.py",
       "qmd_lines": [
+        "retour_figure_2:431",
         "retour_figure_2_and_3:422"
       ]
     },
@@ -2902,6 +3068,7 @@
       "detail_full": "chain rule with $\\partial p_j/\\partial w_k=(\\delta_{jk}-p_j)/\\mathbf 1^\\top\\bm w$, $J=3$",
       "script": "verification/sympy/check_V57_complement_fig23.py",
       "qmd_lines": [
+        "retour_figure_2:452",
         "retour_figure_2_and_3:443"
       ]
     },
@@ -2915,6 +3082,7 @@
       "detail_full": "information from the rho-derivatives against the congruence, max abs error 8.77e-193 (40 digits, G = 2, J = 3, n = 50)",
       "script": "verification/sympy/check_V57_complement_fig23.py",
       "qmd_lines": [
+        "retour_figure_2:714",
         "retour_figure_2_and_3:793"
       ]
     },
@@ -2928,6 +3096,7 @@
       "detail_full": "trace ratio $\\frac{4}{9}$, after the Jacobian $\\frac{7}{15}$, after a rotation $\\frac{4}{9}$; directional $\\frac{13}{17}$ in both",
       "script": "verification/sympy/check_V57_complement_fig23.py",
       "qmd_lines": [
+        "retour_figure_2:742",
         "retour_figure_2_and_3:821"
       ]
     },
@@ -2951,6 +3120,7 @@
       "detail_full": "full $4\\times4$ information of $(p_1,p_2,c,\\phi)$ at 3 rational points, $G=3$, $J=2$; $I_{\\phi\\phi}=G/2\\phi^2$",
       "script": "verification/sympy/check_V57_complement_fig23.py",
       "qmd_lines": [
+        "retour_figure_2:794",
         "retour_figure_2_and_3:873"
       ]
     },
@@ -2964,6 +3134,7 @@
       "detail_full": "$\\bm S_W(\\bm p_0)=\\kappa\\mathbf I$ and traceless modes ($G=4$, symbolic $\\kappa,t$)",
       "script": "verification/sympy/check_V57_complement_fig23.py",
       "qmd_lines": [
+        "retour_figure_2:807",
         "retour_figure_2_and_3:886"
       ]
     },
@@ -2977,6 +3148,7 @@
       "detail_full": "independent unit-variance $t_c,\\bm z_c$; $G=3$, $d_{\\mathrm{lat}}=2$",
       "script": "verification/sympy/check_V57_complement_fig23.py",
       "qmd_lines": [
+        "retour_figure_2:679",
         "retour_figure_2_and_3:758"
       ]
     },
@@ -2990,6 +3162,7 @@
       "detail_full": "symbolic $2\\times2$ covariances and means, $\\bm p=(1/3,2/3)$",
       "script": "verification/sympy/check_V57_complement_fig23.py",
       "qmd_lines": [
+        "retour_figure_2:941",
         "retour_figure_2_and_3:1020"
       ]
     },
@@ -3003,6 +3176,7 @@
       "detail_full": "$4f/(1+3f)$: [0.0930, 0.174, 0.308]; $f/(f+(1-f)n/n_0)$: [0.526, 0.100, 0.0110]",
       "script": "verification/sympy/check_V57_complement_fig23.py",
       "qmd_lines": [
+        "retour_figure_2:840",
         "retour_figure_2_and_3:919"
       ]
     },
@@ -3016,6 +3190,7 @@
       "detail_full": "$(\\mathrm{diag}\\,\\bm p_0-\\bm p_0\\bm p_0^\\top)\\mathbf V=\\mathbf V/3$ since $\\mathbf 1^\\top\\mathbf V=\\mathbf 0$; trace ratios equal for a rational pair, $J=3$",
       "script": "verification/sympy/check_V57_complement_fig23.py",
       "qmd_lines": [
+        "retour_figure_2:759",
         "retour_figure_2_and_3:838"
       ]
     },
@@ -3107,6 +3282,338 @@
       "tex_line": "not cited",
       "detail_full": "$I_{\\mathrm{cov}}(0.99)=27.84$, $I_{\\mathrm{cov}}(0.94)=15.05$, ratio $0.541$",
       "script": "verification/sympy/check_V59_fig2_geometry.py"
+    },
+    {
+      "id": "V60a",
+      "claim": "$\\mathrm{cor}(a\\boldsymbol\\mu_1,b\\boldsymbol\\mu_2)=\\mathrm{cor}(\\boldsymbol\\mu_1,\\boldsymbol\\mu_2)$ and Kendall $\\tau$ unchanged for $a,b>0$: a size factor per type cannot create the correlation of mean profiles",
+      "kind": "exact",
+      "status": "pass",
+      "detail": "$G=4$ symbolic profiles; $r^2$ equal, covariance scaled by $ab>0$; each pair product scaled by $ab$",
+      "tex_line": "qmd",
+      "detail_full": "$G=4$ symbolic profiles; $r^2$ equal, covariance scaled by $ab>0$; each pair product scaled by $ab$",
+      "script": "verification/sympy/check_V60_fig4_misspecification.py",
+      "qmd_lines": [
+        "03-2:1354"
+      ]
+    },
+    {
+      "id": "V60b",
+      "claim": "$\\mu_{jg}=\\theta_g\\nu_{jg}$, $\\nu\\perp\\theta$, $\\mathrm E\\nu=1$, $\\mathrm{Var}\\,\\nu=v$: $\\mathrm{cor}_g(\\mu_{1g},\\mu_{2g})=\\mathrm{Var}\\,\\theta/\\{\\mathrm E\\theta^2(1+v)-(\\mathrm E\\theta)^2\\}>0$",
+      "kind": "exact",
+      "status": "pass",
+      "detail": "moments factorised under independence; positive whenever $\\mathrm{Var}\\,\\theta>0$",
+      "tex_line": "qmd",
+      "detail_full": "moments factorised under independence; positive whenever $\\mathrm{Var}\\,\\theta>0$",
+      "script": "verification/sympy/check_V60_fig4_misspecification.py",
+      "qmd_lines": [
+        "03-2:1356"
+      ]
+    },
+    {
+      "id": "V60c",
+      "claim": "Profiles centred per gene, $\\bar{\\boldsymbol r}_g=(\\boldsymbol I-\\boldsymbol 1\\boldsymbol w^\\top)\\boldsymbol x_g$ with $\\mathrm{Cov}\\,\\boldsymbol x_g=\\sigma^2\\boldsymbol I$, equal weights: $\\mathrm{cor}=-1/(J-1)$",
+      "kind": "exact",
+      "status": "pass",
+      "detail": "$J=3,\\ldots,6$: - \\frac{1}{2}, - \\frac{1}{3}, - \\frac{1}{4}, - \\frac{1}{5}",
+      "tex_line": "qmd",
+      "detail_full": "$J=3,\\ldots,6$: - \\frac{1}{2}, - \\frac{1}{3}, - \\frac{1}{4}, - \\frac{1}{5}",
+      "script": "verification/sympy/check_V60_fig4_misspecification.py",
+      "qmd_lines": [
+        "03-2:1358"
+      ]
+    },
+    {
+      "id": "V60d",
+      "claim": "$(1-\\lambda)\\boldsymbol R+\\lambda\\boldsymbol I$ multiplies every off-diagonal entry by $1-\\lambda$: the ratio of size-induced to biological correlation does not depend on $\\lambda$ (hypothesis 1 lowers the size bias in absolute value only)",
+      "kind": "exact",
+      "status": "pass",
+      "detail": "$G=3$, symbolic split $\\boldsymbol R=\\boldsymbol I+\\boldsymbol S+\\boldsymbol B$",
+      "tex_line": "qmd",
+      "detail_full": "$G=3$, symbolic split $\\boldsymbol R=\\boldsymbol I+\\boldsymbol S+\\boldsymbol B$",
+      "script": "verification/sympy/check_V60_fig4_misspecification.py",
+      "qmd_lines": [
+        "03-2:1364"
+      ]
+    },
+    {
+      "id": "V60e",
+      "claim": "$\\boldsymbol X=s\\boldsymbol Y$, genes independent in $\\boldsymbol Y$: $\\mathrm{cor}(X_g,X_h)=\\mathrm{Var}(s)\\mu_g\\mu_h/\\sqrt{(\\mathrm Es^2\\sigma_g^2+\\mathrm{Var}(s)\\mu_g^2)(\\mathrm Es^2\\sigma_h^2+\\mathrm{Var}(s)\\mu_h^2)}$",
+      "kind": "exact",
+      "status": "pass",
+      "detail": "from $E(X_gX_h)=\\mathrm Es^2E(Y_gY_h)$, $E X_g=\\mathrm Es\\,\\mu_g$ (route of V49h)",
+      "tex_line": "qmd",
+      "detail_full": "from $E(X_gX_h)=\\mathrm Es^2E(Y_gY_h)$, $E X_g=\\mathrm Es\\,\\mu_g$ (route of V49h)",
+      "script": "verification/sympy/check_V60_fig4_misspecification.py",
+      "qmd_lines": [
+        "03-2:1361"
+      ]
+    },
+    {
+      "id": "V60f",
+      "claim": "$\\boldsymbol R=(1-c)\\boldsymbol I+c\\boldsymbol 1\\boldsymbol 1^\\top$: $\\kappa(\\lambda)=\\{(1-\\lambda)(1+(G-1)c)+\\lambda\\}/\\{(1-\\lambda)(1-c)+\\lambda\\}$, decreasing in $\\lambda$ for $c>0$ (hypothesis 2: conditioning, no change of rank)",
+      "kind": "exact",
+      "status": "pass",
+      "detail": "eigenvalues from the characteristic polynomial ($G=4$); $\\partial_\\lambda\\kappa=-Gc/\\{(1-\\lambda)(1-c)+\\lambda\\}^2$",
+      "tex_line": "qmd",
+      "detail_full": "eigenvalues from the characteristic polynomial ($G=4$); $\\partial_\\lambda\\kappa=-Gc/\\{(1-\\lambda)(1-c)+\\lambda\\}^2$",
+      "script": "verification/sympy/check_V60_fig4_misspecification.py",
+      "qmd_lines": [
+        "03-2:1370"
+      ]
+    },
+    {
+      "id": "V60g",
+      "claim": "Two cells, three genes: $\\boldsymbol S=\\boldsymbol X_c\\boldsymbol X_c^\\top$ has rank $1\\le N-1$; $\\boldsymbol S+\\varepsilon\\boldsymbol I$ has eigenvalues $\\mathrm{eig}(\\boldsymbol S)+\\varepsilon$, rank 3; $E[(\\boldsymbol x+\\boldsymbol e)(\\boldsymbol x+\\boldsymbol e)^\\top]=\\boldsymbol x\\boldsymbol x^\\top+\\varepsilon\\boldsymbol I$",
+      "kind": "exact",
+      "status": "pass",
+      "detail": "cells $(3,1,4)$, $(1,5,8)$: $\\boldsymbol S$ has eigenvalues $18,0,0$; $\\det(\\boldsymbol S+\\varepsilon\\boldsymbol I)=\\varepsilon^2(\\varepsilon+\\mathrm{tr}\\,\\boldsymbol S)$; $(1-\\lambda)\\boldsymbol S+\\lambda\\boldsymbol I=(1-\\lambda)\\{\\boldsymbol S+\\tfrac{\\lambda}{1-\\lambda}\\boldsymbol I\\}$",
+      "tex_line": "qmd",
+      "detail_full": "cells $(3,1,4)$, $(1,5,8)$: $\\boldsymbol S$ has eigenvalues $18,0,0$; $\\det(\\boldsymbol S+\\varepsilon\\boldsymbol I)=\\varepsilon^2(\\varepsilon+\\mathrm{tr}\\,\\boldsymbol S)$; $(1-\\lambda)\\boldsymbol S+\\lambda\\boldsymbol I=(1-\\lambda)\\{\\boldsymbol S+\\tfrac{\\lambda}{1-\\lambda}\\boldsymbol I\\}$",
+      "script": "verification/sympy/check_V60_fig4_misspecification.py",
+      "qmd_lines": [
+        "03-2:1282",
+        "03-2:1290",
+        "03-2:1298",
+        "03-2:1371"
+      ]
+    },
+    {
+      "id": "V60h",
+      "claim": "$\\boldsymbol R\\boldsymbol v=\\rho\\boldsymbol v\\Rightarrow\\{(1-\\lambda)\\boldsymbol R+\\lambda\\boldsymbol I\\}\\boldsymbol v=\\{(1-\\lambda)\\rho+\\lambda\\}\\boldsymbol v$: eigenvectors free of $\\lambda$",
+      "kind": "exact",
+      "status": "pass",
+      "detail": "$G=3$ symbolic $\\boldsymbol R$ and $\\boldsymbol v$",
+      "tex_line": "qmd",
+      "detail_full": "$G=3$ symbolic $\\boldsymbol R$ and $\\boldsymbol v$",
+      "script": "verification/sympy/check_V60_fig4_misspecification.py",
+      "qmd_lines": [
+        "03-2:1290",
+        "03-2:1373"
+      ]
+    },
+    {
+      "id": "V60i",
+      "claim": "Missing class of mass $a$, $C$ classes scored: $\\mathrm{RMSE}^2=a^2/(C-1)+\\lVert\\boldsymbol d\\rVert^2/C$, so $\\mathrm{LB}=a/\\sqrt{C-1}$ and $\\sqrt{\\mathrm{RMSE}^2-\\mathrm{LB}^2}=\\lVert\\boldsymbol d\\rVert/\\sqrt C$",
+      "kind": "exact",
+      "status": "pass",
+      "detail": "$C=4$, $C=6$, $C=9$; minimum of the constrained quadratic equals $\\mathrm{LB}^2$; $\\boldsymbol 1^\\top\\boldsymbol d=0$",
+      "tex_line": "not cited",
+      "detail_full": "$C=4$, $C=6$, $C=9$; minimum of the constrained quadratic equals $\\mathrm{LB}^2$; $\\boldsymbol 1^\\top\\boldsymbol d=0$",
+      "script": "verification/sympy/check_V60_fig4_misspecification.py"
+    },
+    {
+      "id": "V60j",
+      "claim": "Uniform $P(C)$: $I(X;C)=H\\bigl(\\tfrac1K\\sum_cP_c\\bigr)-\\tfrac1K\\sum_cH(P_c)$, the generalised Jensen--Shannon divergence",
+      "kind": "exact",
+      "status": "pass",
+      "detail": "$K=3$ classes, 3 outcomes, symbolic $P_c(x)$",
+      "tex_line": "not cited",
+      "detail_full": "$K=3$ classes, 3 outcomes, symbolic $P_c(x)$",
+      "script": "verification/sympy/check_V60_fig4_misspecification.py"
+    },
+    {
+      "id": "V60k",
+      "claim": "Type $k$ removed: $A_{kj}=(\\hat q^{(-k)}_j-\\hat q_j)/\\hat q_k$ and the closure $A^0_{kj}=\\hat q_j/(1-\\hat q_k)$ both sum to 1 over $j\\ne k$; the excess $E_{kj}=A_{kj}-A^0_{kj}$ sums to 0",
+      "kind": "exact",
+      "status": "pass",
+      "detail": "$J=4$, symbolic estimates on the simplex before and after removal",
+      "tex_line": "not cited",
+      "detail_full": "$J=4$, symbolic estimates on the simplex before and after removal",
+      "script": "verification/sympy/check_V60_fig4_misspecification.py"
+    },
+    {
+      "id": "V61a",
+      "claim": "Gaussian route, $d=1$: $\\int e^{-(r-\\hat\\rho)^2/(2u)}\\,\\phi(r;m,\\xi)\\,dr=\\sqrt{u/(u+\\xi)}\\,e^{-(\\hat\\rho-m)^2/(2(u+\\xi))}$",
+      "kind": "exact",
+      "status": "pass",
+      "detail": "square completed in r (exponent identity exact), Gaussian kernel integrated by sympy; u, xi > 0",
+      "tex_line": "qmd",
+      "detail_full": "square completed in r (exponent identity exact), Gaussian kernel integrated by sympy; u, xi > 0",
+      "script": "verification/sympy/check_V61_integration_routes.py",
+      "qmd_lines": [
+        "retour_figure_4:870"
+      ]
+    },
+    {
+      "id": "V61b",
+      "claim": "Gaussian route, $d=2$: $\\log\\int e^{-\\frac12(\\rho-\\hat\\rho)^\\top U^{-1}(\\rho-\\hat\\rho)}\\phi(\\rho;m,\\Xi)\\,d\\rho=\\frac12\\log|U|-\\frac12\\log|U+\\Xi|-\\frac12(\\hat\\rho-m)^\\top(U+\\Xi)^{-1}(\\hat\\rho-m)$",
+      "kind": "numeric",
+      "status": "pass",
+      "detail": "full U and Xi, mpmath quad at 20 digits, log error 1.69e-21",
+      "tex_line": "qmd",
+      "detail_full": "full U and Xi, mpmath quad at 20 digits, log error 1.69e-21",
+      "script": "verification/sympy/check_V61_integration_routes.py",
+      "qmd_lines": [
+        "retour_figure_4:871"
+      ]
+    },
+    {
+      "id": "V61c",
+      "claim": "Laplace on a quadratic profile gives the Gaussian route exactly: $f(r^*)+\\frac12\\log 2\\pi-\\frac12\\log A=\\frac12\\log u-\\frac12\\log(u+\\xi)-\\frac{(\\hat\\rho-m)^2}{2(u+\\xi)}$",
+      "kind": "exact",
+      "status": "pass",
+      "detail": "mode and curvature $A=1/u+1/\\xi$ recomputed from $f$",
+      "tex_line": "qmd",
+      "detail_full": "mode and curvature $A=1/u+1/\\xi$ recomputed from $f$",
+      "script": "verification/sympy/check_V61_integration_routes.py",
+      "qmd_lines": [
+        "retour_figure_4:889"
+      ]
+    },
+    {
+      "id": "V61d",
+      "claim": "A Gauss--Hermite rule with $k$ nodes integrates $E[z^j]$ exactly for $j\\le 2k-1$ and not for $j=2k$; $k=1$ is the Laplace formula",
+      "kind": "numeric",
+      "status": "pass",
+      "detail": "nodes from the roots of He_k, sums at 40 digits; k=1: rule 0 vs E z^2 = 1; k=3: rule 9 vs E z^6 = 15; k=5: rule 825 vs E z^10 = 945",
+      "tex_line": "qmd",
+      "detail_full": "nodes from the roots of He_k, sums at 40 digits; k=1: rule 0 vs E z^2 = 1; k=3: rule 9 vs E z^6 = 15; k=5: rule 825 vs E z^10 = 945",
+      "script": "verification/sympy/check_V61_integration_routes.py",
+      "qmd_lines": [
+        "retour_figure_4:896"
+      ]
+    },
+    {
+      "id": "V61e",
+      "claim": "$7^{13}=96\\,889\\,010\\,407$ tensor nodes, one 4-byte integer each per index column: 360.9 GiB; $3^d\\le300$ only for $d\\le5$",
+      "kind": "exact",
+      "status": "pass",
+      "detail": "360.94 GiB; d with 3^d <= 300: [1, 2, 3, 4, 5]",
+      "tex_line": "qmd",
+      "detail_full": "360.94 GiB; d with 3^d <= 300: [1, 2, 3, 4, 5]",
+      "script": "verification/sympy/check_V61_integration_routes.py",
+      "qmd_lines": [
+        "retour_figure_4:1053"
+      ]
+    },
+    {
+      "id": "V62a",
+      "claim": "$\\mathrm{diag}\\,\\boldsymbol S_W(\\boldsymbol p)=\\kappa\\mathbf D$ for every $\\boldsymbol p$, so the oracle WLS weight is $(\\kappa\\mathbf D)^{-1}=\\boldsymbol S_W(\\boldsymbol p_0)^{-1}$ at every composition; at $\\boldsymbol p_0$ WLS and GLS coincide for every bulk",
+      "kind": "exact",
+      "status": "pass",
+      "detail": "$G=8$, $a=p_1-p_2$, $b=p_3-p_4$, $\\delta,\\kappa,d_1,d_2$ symbolic",
+      "tex_line": "qmd",
+      "detail_full": "$G=8$, $a=p_1-p_2$, $b=p_3-p_4$, $\\delta,\\kappa,d_1,d_2$ symbolic",
+      "script": "verification/sympy/check_V62_wls_gls_matched_core.py",
+      "qmd_lines": [
+        "R2-matched:320",
+        "retour_figure_3:503"
+      ]
+    },
+    {
+      "id": "V62b",
+      "claim": "After whitening by $\\mathbf D^{-1/2}$ the error covariance is $\\kappa(\\mathbf I+\\delta(a\\mathbf H_1+b\\mathbf H_2))$; the child design columns span an invariant subspace (Zyskind-Kruskal), so WLS and GLS agree exactly on $p_1-p_2$ and $p_3-p_4$ for interior solutions, while the parent column leaves its span unless $a=0$ or the orbit variances and the two parent spreads are equal",
+      "kind": "exact",
+      "status": "pass",
+      "detail": "$G=8$ symbolic residuals; $G=80$ relative residual of the parent column up to 0.353, children below 1e-12",
+      "tex_line": "qmd",
+      "detail_full": "$G=8$ symbolic residuals; $G=80$ relative residual of the parent column up to 0.353, children below 1e-12",
+      "script": "verification/sympy/check_V62_wls_gls_matched_core.py",
+      "qmd_lines": [
+        "R2-matched:320",
+        "retour_figure_3:503"
+      ]
+    },
+    {
+      "id": "V62c",
+      "claim": "Interior oracle estimators, $G=80$, $n=1000$: $\\mathrm{SD}_{\\mathrm{WLS}}/\\mathrm{SD}_{\\mathrm{GLS}}=1$ on both child contrasts at every composition, and above one only on the parent contrast off $\\boldsymbol p_0$; the benchmark RMSE ratios on interior bulks agree to 0.02 (Monte Carlo error and interior selection)",
+      "kind": "numeric",
+      "status": "pass",
+      "detail": "predicted (observed) parents: C1 rho 0.99: 1.000 (1.000), C2 rho 0.99: 1.009 (1.010), C3 rho 0.99: 1.022 (1.032), C4 rho 0.99: 1.051 (1.070), C1 rho 0.9: 1.000 (1.000), C2 rho 0.9: 1.009 (1.010), C3 rho 0.9: 1.022 (1.034), C4 rho 0.9: 1.051 (1.069)",
+      "tex_line": "qmd",
+      "detail_full": "predicted (observed) parents: C1 rho 0.99: 1.000 (1.000), C2 rho 0.99: 1.009 (1.010), C3 rho 0.99: 1.022 (1.032), C4 rho 0.99: 1.051 (1.070), C1 rho 0.9: 1.000 (1.000), C2 rho 0.9: 1.009 (1.010), C3 rho 0.9: 1.022 (1.034), C4 rho 0.9: 1.051 (1.069)",
+      "script": "verification/sympy/check_V62_wls_gls_matched_core.py",
+      "qmd_lines": [
+        "R2-matched:320",
+        "retour_figure_3:503"
+      ]
+    },
+    {
+      "id": "V62d",
+      "claim": "WLS and GLS are both unbiased (exact, any weight) and GLS is never more variable (Aitken). The SD a WLS routine reports, $\\{(\\mathbf X^\\top\\mathbf W\\mathbf X)^{-1}/n\\}^{1/2}$ with independent genes, overstates the true WLS SD on both child contrasts off $\\boldsymbol p_0$ (conservative), whereas the GLS SD is the true one: ignoring the gene-gene covariance widens the WLS interval, it does not narrow the GLS one",
+      "kind": "exact",
+      "status": "pass",
+      "detail": "reported/true WLS SD, children: C1: 1.000, C2: 1.045, C3: 1.127, C4: 1.098; parents: C1: 1.000, C2: 1.005, C3: 0.978, C4: 1.037",
+      "tex_line": "qmd",
+      "detail_full": "reported/true WLS SD, children: C1: 1.000, C2: 1.045, C3: 1.127, C4: 1.098; parents: C1: 1.000, C2: 1.005, C3: 0.978, C4: 1.037",
+      "script": "verification/sympy/check_V62_wls_gls_matched_core.py",
+      "qmd_lines": [
+        "R2-matched:320",
+        "retour_figure_3:503"
+      ]
+    },
+    {
+      "id": "V62e",
+      "claim": "Along a decoupled contrast $I_T(n)=nM+C$, so $f(n)=C/(nM+C)=f_0/\\{f_0+(n/n_0)(1-f_0)\\}$; $f_0=0.65$ at $n_0=1000$ gives $f=0.317$ at $n=4000$, SD gain $1/\\sqrt{1-f}=1.21$ and SD reduction $17.4\\%$",
+      "kind": "exact",
+      "status": "pass",
+      "detail": "$f=0.3171$, gain $1.2101$, reduction $0.1736$",
+      "tex_line": "qmd",
+      "detail_full": "$f=0.3171$, gain $1.2101$, reduction $0.1736$",
+      "script": "verification/sympy/check_V62_wls_gls_matched_core.py",
+      "qmd_lines": [
+        "R2-matched:381"
+      ]
+    },
+    {
+      "id": "V62f",
+      "claim": "Fisher information along $\\boldsymbol b$, $\\boldsymbol y\\sim\\mathcal N(n\\tilde{\\boldsymbol\\mu}\\boldsymbol p,\\,n\\boldsymbol S_W(\\boldsymbol p))$, known scales: $I(\\boldsymbol b)=n(\\tilde{\\boldsymbol\\mu}\\boldsymbol b)^\\top\\boldsymbol S_W(\\boldsymbol p)^{-1}\\tilde{\\boldsymbol\\mu}\\boldsymbol b+\\tfrac12\\operatorname{tr}[\\{\\boldsymbol S_W(\\boldsymbol p)^{-1}\\boldsymbol S_W(\\boldsymbol b)\\}^2]$; on the design $\\boldsymbol S_W(\\boldsymbol b_3)=\\mathbf 0$, so the trace term vanishes on the parent contrast",
+      "kind": "exact",
+      "status": "pass",
+      "detail": "E[-d2 log f/dt2] = claim (G = J = 2, generic moments): True; S_W(b3) = 0 (G = 4, symbolic D, H1, H2): True",
+      "tex_line": "not cited",
+      "detail_full": "E[-d2 log f/dt2] = claim (G = J = 2, generic moments): True; S_W(b3) = 0 (G = 4, symbolic D, H1, H2): True",
+      "script": "verification/sympy/check_V62_wls_gls_matched_core.py"
+    },
+    {
+      "id": "V63a",
+      "claim": "A basis $\\mathbf N$ of the null space of $[\\mathbf 1^\\top;\\boldsymbol u^\\top]$ spans the slice $\\{\\boldsymbol p:\\mathbf 1^\\top\\boldsymbol p=1,\\ \\boldsymbol u^\\top\\boldsymbol p=c\\}$: $[\\mathbf 1^\\top;\\boldsymbol u^\\top]\\mathbf N=0$ and $\\operatorname{rank}\\mathbf N=J-2$",
+      "kind": "exact",
+      "status": "pass",
+      "detail": "p1-p2: rank 2; p3-p4: rank 2; parents: rank 2; generic $u$ ($J=4$): 2 columns",
+      "tex_line": "not cited",
+      "detail_full": "p1-p2: rank 2; p3-p4: rank 2; parents: rank 2; generic $u$ ($J=4$): 2 columns",
+      "script": "verification/sympy/check_V63_contrast_profile.py"
+    },
+    {
+      "id": "V63b",
+      "claim": "The interior point $\\boldsymbol p_0$: mass $\\alpha=(1-\\gamma)(c-\\bar u_-)/(\\bar u_+-\\bar u_-)$ on $\\{u_j>c\\}$, $\\beta=(1-\\gamma)(\\bar u_+-c)/(\\bar u_+-\\bar u_-)$ on $\\{u_j<c\\}$ and $\\gamma$ on $\\{u_j=c\\}$ gives $\\mathbf 1^\\top\\boldsymbol p_0=1$ and $\\boldsymbol u^\\top\\boldsymbol p_0=c$, with every coordinate positive for $\\min_j u_j<c<\\max_j u_j$",
+      "kind": "exact",
+      "status": "pass",
+      "detail": "generic identities; 18 rational $c$ over the three targets, all coordinates $>0$",
+      "tex_line": "not cited",
+      "detail_full": "generic identities; 18 rational $c$ over the three targets, all coordinates $>0$",
+      "script": "verification/sympy/check_V63_contrast_profile.py"
+    },
+    {
+      "id": "V63c",
+      "claim": "On the simplex $\\boldsymbol u^\\top\\boldsymbol p-\\min_j u_j=\\sum_j p_j(u_j-\\min_k u_k)\\ge0$ and $\\max_j u_j-\\boldsymbol u^\\top\\boldsymbol p\\ge0$, both reached at a vertex: the faces of the profile search are $\\min_j u_j$ and $\\max_j u_j$",
+      "kind": "exact",
+      "status": "pass",
+      "detail": "parents: $[-1,1]$; $p_1-p_2$, $p_3-p_4$: $[-1,1]$",
+      "tex_line": "not cited",
+      "detail_full": "parents: $[-1,1]$; $p_1-p_2$, $p_3-p_4$: $[-1,1]$",
+      "script": "verification/sympy/check_V63_contrast_profile.py"
+    },
+    {
+      "id": "V63d",
+      "claim": "$\\mathbf N^\\top\\boldsymbol g=0$ iff $\\boldsymbol g=\\lambda_1\\mathbf 1+\\lambda_2\\boldsymbol u$: a zero reduced score on the slice is the Lagrange condition of $\\max\\ell(\\boldsymbol p)$ under $\\mathbf 1^\\top\\boldsymbol p=1$, $\\boldsymbol u^\\top\\boldsymbol p=c$",
+      "kind": "exact",
+      "status": "pass",
+      "detail": "kernel of $\\mathbf N^\\top$ has dimension 2 and contains $\\mathbf 1$ and $\\boldsymbol u$ (three targets, generic $u$)",
+      "tex_line": "not cited",
+      "detail_full": "kernel of $\\mathbf N^\\top$ has dimension 2 and contains $\\mathbf 1$ and $\\boldsymbol u$ (three targets, generic $u$)",
+      "script": "verification/sympy/check_V63_contrast_profile.py"
+    },
+    {
+      "id": "V63e",
+      "claim": "$\\boldsymbol u=\\boldsymbol e_j$ gives the slice $\\{p_j=c\\}$ of the marginal profile (no move along coordinate $j$); for $J=2$, $\\{p_1-p_2=c\\}=\\{p_1=(1+c)/2\\}$, so the LR interval of $p_1-p_2$ is $2[L,U]-1$ with $[L,U]$ that of $p_1$",
+      "kind": "exact",
+      "status": "pass",
+      "detail": "$\\boldsymbol e_1,\\ldots,\\boldsymbol e_4$ with $c=3/10$; $J=2$ map",
+      "tex_line": "not cited",
+      "detail_full": "$\\boldsymbol e_1,\\ldots,\\boldsymbol e_4$ with $c=3/10$; $J=2$ map",
+      "script": "verification/sympy/check_V63_contrast_profile.py"
     }
   ]
 }

@@ -23,6 +23,23 @@ Package work adds `r-package-development`; language details are in
 - Never weaken tests, validation, statistical safeguards or error handling to
   pass a check. Never silently discard user data, citations, metadata or
   meaningful output.
+- Before generating or extending a suite, write or update one table at the
+  project root and stop there. R: `behavior-r.md`. Python:
+  `behavior-python.md`. A row inferred only from the implementation is marked
+  `NEEDS REVIEW` and stays untested until the user accepts it. Expected values
+  in later tests come from the reviewed table. Commands are in
+  `r-package-development` and `python-development`.
+- A suite for one module is finished when its tests pass and coverage of that
+  module is at least 90%. The gate is part of the task. Hitting it by deleting
+  or loosening assertions breaks the rule above. A one-line change still
+  follows `ponytail`: one small test, not a package-wide coverage run.
+- Mutation testing runs only when the user asks in that conversation, and only
+  in an R package (`DESCRIPTION`, `R/`, `tests/testthat/`) or a Python
+  installable module or tool (`pyproject.toml` and an importable package).
+  Scripts, Quarto projects and analysis repositories do not qualify. The
+  automated run is a GitHub Actions `schedule` cron once a month
+  (`0 0 1 * *`). CRAN, Bioconductor and PyPI packages are the ones worth that
+  cron. Add the workflow only when the user asks.
 - Before finishing: inspect the diff, run the narrowest relevant checks, and
   report any check that could not run.
 

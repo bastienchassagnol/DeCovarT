@@ -172,6 +172,10 @@ expected_fisher_single_cell <- function(
 #' @param n_cells Number of cells \eqn{n} (single-cell law only).
 #' @param direction Optional contrast \eqn{\boldsymbol d} (length
 #'   \eqn{J}, summing to zero).
+#' @param basis Optional orthonormal contrast basis (\eqn{J\times(J-1)},
+#'   columns summing to zero), for instance the balances of a sequential
+#'   binary partition. `NULL` uses [helmert_basis()]. Traces, hence
+#'   `f_cov`, do not depend on this choice; the entries of `tangent` do.
 #' @return A list with the \eqn{J\times J} blocks `mean`, `cov`, `total`;
 #'   `tangent`, the same three blocks projected on the simplex; `f_cov`;
 #'   `f_cov_direction` and `direction_information` (mean, cov, total)
@@ -193,7 +197,8 @@ fisher_split <- function(
   Sigma,
   law = c("population", "single_cell"),
   n_cells = 1,
-  direction = NULL
+  direction = NULL,
+  basis = NULL
 ) {
   law <- match.arg(law)
   .check_fisher_inputs(p, mean_signature_matrix, Sigma, n_cells)
@@ -203,7 +208,17 @@ fisher_split <- function(
     .information_blocks_single_cell(p, mean_signature_matrix, Sigma, n_cells)
   }
   total <- blocks$mean + blocks$cov
-  v <- helmert_basis(length(p))
+  v <- if (is.null(basis)) helmert_basis(length(p)) else as.matrix(basis)
+  if (
+    !identical(dim(v), c(length(p), length(p) - 1L)) ||
+      max(abs(crossprod(v) - diag(ncol(v)))) > 1e-8 ||
+      max(abs(colSums(v))) > 1e-8
+  ) {
+    stop(
+      "`basis` must be an orthonormal J x (J - 1) matrix, zero column sums.",
+      call. = FALSE
+    )
+  }
   project <- function(x) crossprod(v, x %*% v)
   tangent <- list(
     mean = project(blocks$mean),

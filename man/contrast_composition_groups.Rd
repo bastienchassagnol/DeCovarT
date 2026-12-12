@@ -10,7 +10,8 @@ contrast_composition_groups(
   level = 0.95,
   n_boot = 1000L,
   cores = 1L,
-  seed = 1L
+  seed = 1L,
+  estimand = c("proportion", "ilr_pivot")
 )
 }
 \arguments{
@@ -21,6 +22,10 @@ contrast_composition_groups(
 \item{level}{Confidence level.}
 
 \item{n_boot, cores, seed}{Bootstrap settings.}
+
+\item{estimand}{Profiled quantity of \code{method = "profile"}: the
+difference of mean proportions (\code{"proportion"}) or the ILR pivot
+(\code{"ilr_pivot"}). Ignored by the other methods.}
 }
 \value{
 A data frame with \code{cell_type}, \code{estimand}, \code{estimate}, \code{lower},
@@ -42,7 +47,10 @@ pivot contrast \eqn{\boldsymbol{u}_j^{\top}\boldsymbol{\beta}_1}
   \mathbf{1}/J)}), which equals a scaled centred log-ratio contrast.
 \item \code{"profile"}: constrained refits along \eqn{\vartheta_j}, inverted at the
 \eqn{\chi^2_1} quantile; the p-value is the \eqn{\chi^2_1} tail of the
-profile statistic at zero.
+profile statistic at zero. With \code{estimand = "ilr_pivot"} the profiled
+quantity is the ILR pivot \eqn{\boldsymbol{u}_j^{\top}\boldsymbol{\beta}_1},
+a linear constraint \eqn{\boldsymbol{\beta}_1=\mathbf{Q}\boldsymbol{a}+
+  v\boldsymbol{u}_j} with no feasible limit.
 \item \code{"bootstrap"}: parametric bootstrap from the full fit (summary level,
 Gaussian marginal), percentile interval, and the p-value obtained by
 inverting that interval, \eqn{\min\{1,2\min(\#\{\vartheta^\ast_b\le0\}+1,
@@ -60,6 +68,7 @@ contrast_composition_groups(fit, "wald")
 Other decovart_group_inference:
 \code{\link[=fit_composition_groups]{fit_composition_groups()}},
 \code{\link[=integration_nodes_single_cell]{integration_nodes_single_cell()}},
+\code{\link[=log_marginal_single_cell]{log_marginal_single_cell()}},
 \code{\link[=mean_composition_logistic_normal]{mean_composition_logistic_normal()}},
 \code{\link[=standard_normal_nodes]{standard_normal_nodes()}},
 \code{\link[=test_composition_groups]{test_composition_groups()}}

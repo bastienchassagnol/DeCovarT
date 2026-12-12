@@ -10,7 +10,8 @@ fisher_split(
   Sigma,
   law = c("population", "single_cell"),
   n_cells = 1,
-  direction = NULL
+  direction = NULL,
+  basis = NULL
 )
 }
 \arguments{
@@ -29,6 +30,11 @@ fisher_split(
 
 \item{direction}{Optional contrast \eqn{\boldsymbol d} (length
 \eqn{J}, summing to zero).}
+
+\item{basis}{Optional orthonormal contrast basis (\eqn{J\times(J-1)},
+columns summing to zero), for instance the balances of a sequential
+binary partition. \code{NULL} uses \code{\link[=helmert_basis]{helmert_basis()}}. Traces, hence
+\code{f_cov}, do not depend on this choice; the entries of \code{tangent} do.}
 }
 \value{
 A list with the \eqn{J\times J} blocks \code{mean}, \code{cov}, \code{total};

@@ -478,6 +478,60 @@ test_that("the REML profile cut-off is the exact linear-model one", {
   expect_true(all(reml[, "upper"] >= ml[, "upper"] - 1e-8))
 })
 
+test_that("a unit contrast reproduces the coordinate profile interval", {
+  setup <- .single_cell_three_types()
+  unit <- diag(3)
+  rownames(unit) <- colnames(setup$mu)
+  expect_equal(
+    confint_profile_single_cell(setup$y, setup$mu, setup$sigma, contrast = unit),
+    confint_profile_single_cell(setup$y, setup$mu, setup$sigma),
+    tolerance = 1e-6
+  )
+})
+
+test_that("with two cell types the p1 - p2 interval is 2 [p1 interval] - 1", {
+  mu <- matrix(
+    c(20, 22, 22, 20),
+    nrow = 2,
+    dimnames = list(c("g1", "g2"), c("ct1", "ct2"))
+  )
+  sigma <- array(c(500, 400, 400, 500, 500, -400, -400, 500), dim = c(2, 2, 2))
+  n <- 1000
+  y <- withr::with_seed(
+    4,
+    simulate_bulk_from_cells(mu, sigma, p = c(0.6, 0.4), n_cells = n)$Y[, 1]
+  )
+  marginal <- confint_profile_single_cell(
+    y,
+    mu,
+    sigma,
+    mean_scale = n,
+    variance_scale = n
+  )
+  difference <- confint_profile_single_cell(
+    y,
+    mu,
+    sigma,
+    mean_scale = n,
+    variance_scale = n,
+    contrast = c(1, -1)
+  )
+  expect_equal(unname(difference[1, ]), unname(2 * marginal["ct1", ] - 1))
+})
+
+test_that("a contrast with the wrong number of columns is rejected", {
+  setup <- .single_cell_three_types()
+  expect_error(
+    confint_profile_single_cell(
+      setup$y,
+      setup$mu,
+      setup$sigma,
+      contrast = c(1, -1)
+    ),
+    "^`contrast` must be a finite numeric matrix with one column per cell type\\.$"
+  )
+})
+
 test_that("platform scale and cell count intervals are positive and consistent", {
   setup <- .single_cell_interval_setup()
   fit <- confint_single_cell(setup$y, setup$mu, setup$sigma, method = "wald")

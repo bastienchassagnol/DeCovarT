@@ -137,3 +137,23 @@ test_that("an array covariance is frozen at the given composition and law", {
   )
   expect_error(deconvolute_ratios_gls(y, mu, s), "p_frozen")
 })
+
+test_that("deconvolute_ratios_ols clips and renormalises", {
+  mu <- cbind(a = c(10, 0, 0, 5), b = c(0, 10, 0, 5), c = c(0, 0, 10, 5))
+  p <- c(0.5, 0.3, 0.2)
+  expect_equal(deconvolute_ratios_ols(mu %*% p, mu), c(a = 0.5, b = 0.3, c = 0.2))
+  # A negative coefficient is set to zero before the division.
+  y <- mu %*% c(0.6, 0.5, -0.1)
+  expect_equal(deconvolute_ratios_ols(y, mu), c(a = 6, b = 5, c = 0) / 11)
+  expect_true(all(is.na(deconvolute_ratios_ols(-mu %*% p, mu))))
+})
+
+test_that("deconvolute_ratios_cibersort is invariant to a baseline shared by every type", {
+  skip_if_not_installed("e1071")
+  mu <- withr::with_seed(1L, matrix(stats::runif(60, 0, 4), 20, 3,
+    dimnames = list(NULL, c("a", "b", "c"))))
+  y <- drop(mu %*% c(0.5, 0.3, 0.2)) + withr::with_seed(2L, stats::rnorm(20, sd = 0.1))
+  fit <- function(y, mu) withr::with_seed(3L, deconvolute_ratios_cibersort(y, mu))
+  # CIBERSORT's standardisation removes the shift; the fit sees the same data.
+  expect_equal(fit(y + 20, mu + 20), fit(y, mu), tolerance = 1e-8)
+})

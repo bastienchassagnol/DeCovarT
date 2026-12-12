@@ -341,6 +341,7 @@ reference:
       - standard_normal_nodes
       - mean_composition_logistic_normal
       - integration_nodes_single_cell
+      - log_marginal_single_cell
       - fit_composition_groups
       - test_composition_groups
       - contrast_composition_groups
@@ -389,6 +390,7 @@ reference:
       - principal_angles
       - perturb_covariances_fcov
       - fcov_modes
+      - hierarchical_eev_design
   - subtitle: Covariance estimation
     desc: |
       Shrinkage with a penalty chosen by held-out log-score, Gaussian

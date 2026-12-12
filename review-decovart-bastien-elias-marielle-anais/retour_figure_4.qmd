@@ -1,0 +1,1105 @@
+---
+title: "`DeCovarT` : justifier la régularisation des covariances"
+subtitle: "Retour sur la figure 4 du manuscrit, pour Elias, Marielle et Anaïs"
+author: "Bastien Chassagnol"
+date: 2026-12-09
+lang: fr
+bibliography: ../inst/REFERENCES.bib
+link-citations: true
+number-sections: true
+crossref:
+  eq-prefix: "équation"
+  sec-prefix: "section"
+  fig-prefix: "figure"
+  fig-title: "Figure"
+  tbl-prefix: "tableau"
+  tbl-title: "Tableau"
+execute:
+  echo: false
+  warning: false
+  message: false
+extensions:
+  highlight-text:
+    styles:
+      cle: {bg-colour: "#fff1a8"}
+      claude: {bg-colour: "#fbe3d4", border-colour: "#c45c26", par: true}
+filters:
+  - highlight-text
+format:
+  html:
+    embed-resources: true
+    self-contained-math: true
+    toc: true
+    toc-depth: 2
+    toc-title: "Sommaire"
+    html-math-method:
+      method: mathjax
+      url: "https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg-full.js"
+    fig-cap-location: bottom
+    include-in-header:
+      text: |
+        <script src="_ojs-vendor/d3.min.js"></script>
+        <script src="_ojs-vendor/plot.umd.min.js"></script>
+        <script src="_ojs-vendor/htl.min.js"></script>
+        <script src="_ojs-vendor/inputs.min.js"></script>
+        <style>
+          .claude { display: block; padding: .6em .9em; margin: .8em 0; }
+          form label { min-width: 13em; }
+        </style>
+  pdf:
+    fig-dpi: 150
+    pdf-engine: lualatex
+    documentclass: article
+    papersize: a4
+    geometry: margin=2.3cm
+    fontsize: 11pt
+    mainfont: "Noto Serif"
+    sansfont: "Noto Sans"
+    monofont: "DejaVu Sans Mono"
+    mathfont: "STIX Two Math"
+    colorlinks: true
+    toc: true
+    toc-depth: 1
+    fig-pos: "tbp"
+    include-in-header:
+      text: |
+        \AtBeginDocument{\renewcommand{\boldsymbol}[1]{\symbfit{#1}}}
+---
+
+```{r}
+#| label: setup
+library(ggplot2)
+library(tinytable)
+knitr::opts_chunk$set(
+  dev = if (knitr::is_html_output()) "svglite" else "ragg_png",
+  dpi = 300, fig.width = 7, fig.height = 4
+)
+family <- if ("Noto Sans" %in% systemfonts::system_fonts()$family) "Noto Sans" else "sans"
+theme_slide <- function(base_size = 12) {
+  theme_minimal(base_size = base_size, base_family = family) +
+    theme(
+      panel.grid.minor = element_blank(),
+      panel.grid.major = element_line(colour = "#e6e1d8"),
+      plot.title = element_text(face = "bold", colour = "#0e4d3a"),
+      axis.title = element_text(colour = "#1c2b24"),
+      strip.text = element_text(face = "bold", colour = "#0e4d3a"),
+      legend.position = "bottom",
+      plot.background = element_rect(fill = "white", colour = NA),
+      panel.background = element_rect(fill = "white", colour = NA)
+    )
+}
+col_main <- "#1d4e89"
+col_second <- "#c45c26"
+col_guide <- "#1c2b24"
+dat <- function(f) utils::read.csv(file.path("data", f), fileEncoding = "UTF-8")
+fr <- function(x, d = 2) formatC(x, format = "f", digits = d, decimal.mark = ",", big.mark = " ")
+book <- "https://bastienchassagnol.github.io/DeCovarT_reproducibility/"
+vig <- "https://bastienchassagnol.github.io/DeCovarT/articles/"
+```
+
+::: {.content-visible when-format="html"}
+```{ojs}
+//| echo: false
+// Libraries vendored in _ojs-vendor/ (pinned to the Quarto 1.10 runtime) so
+// that the self-contained HTML never fetches them from a CDN.
+d3 = window.d3
+Plot = window.Plot
+Inputs = window.Inputs
+colMain = "#1d4e89"
+colSecond = "#c45c26"
+```
+:::
+
+**Pourquoi ce document.** Il corrige et complète un premier brouillon rédigé
+avec ChatGPT. Il répond aux questions soulevées
+par la figure 4 (application aux gastruloïdes) du manuscrit :
+comment choisir la régularisation des covariances et le rang des
+modèles factoriels. La sélection des gènes (figure 1) est traitée dans
+[un document à part](retour_figure_1.qmd). Les chiffres viennent des sorties
+locales du [livre de reproductibilité](`r book`), extraites par
+`scripts/extract_local_results.R`. Dans la version HTML, les figures
+interactives se manipulent avec des curseurs ; la version PDF en montre une
+position fixe.
+
+**Code couleur.**
+
+- [Passage important]{.cle}.
+- Encadré orangé : un **désaccord de Claude Code**, l'assistant qui a relu le
+  brouillon, avec mon raisonnement ou avec la version ChatGPT. Je les laisse
+  visibles pour qu'on en discute.
+
+Les équations nouvelles sont recalculées dans le registre SymPy du dépôt
+(`answer-cardamomOT/verification/`, identifiants V49a à V49l, V50a à V50d et V61a à V61e, tous validés ;
+V49b confirme l'erreur du brouillon sur le modèle Gamma–Poisson).
+
+# Philosophie générale du pipeline {#sec-intro}
+
+[`DeCovarT` choisit des gènes qui permettent d'estimer, de façon stable et
+interprétable, la composition cellulaire d'un bulk RNA-seq à partir d'une
+référence single-cell.]{.cle} Cette liste est plus courte que celle des gènes
+différentiellement exprimés : un bon marqueur pour annoter un cluster n'est
+pas forcément un bon gène pour déconvoluer.
+
+`DeCovarT` utilise les moyennes d'expression de chaque population, mais
+aussi leurs variances et leurs covariances : les gènes d'un même programme
+transcriptionnel ne sont pas traités comme des sources d'information
+indépendantes. Le modèle retenu pour les données de
+@suppingerMultimodalCharacterizationMurine2023 est
+
+$$
+\boldsymbol{y}_{\cdot i}\mid\boldsymbol{p}_{\cdot i}
+\sim\mathcal{N}_G\bigl(c_i\tilde{\boldsymbol{\mu}}\boldsymbol{p}_{\cdot i},\;
+\phi_i\boldsymbol{S}_W(\boldsymbol{p}_{\cdot i})\bigr),
+\qquad
+\boldsymbol{S}_W(\boldsymbol{p})=\sum_{j}p_j\boldsymbol{\Sigma}_{W,j},
+$$ {#eq-sc-model}
+
+avec $\boldsymbol{y}_{\cdot i}$ le profil bulk de l'échantillon $i$ sur $G$
+gènes, $\boldsymbol{p}_{\cdot i}$ ses proportions sur $J$ types,
+$\tilde{\boldsymbol{\mu}}$ la matrice $G\times J$ des profils moyens de
+référence, $\boldsymbol{\Sigma}_{W,j}$ la covariance entre cellules du type
+$j$, et $c_i$, $\phi_i$ deux échelles libres. Les notations complètes sont
+dans la [note de réponse à Elias](answer_elias.qmd) et la
+[page de notation](`r vig`notation.html).
+
+@Fig-pipeline résume les étapes : contrôle qualité et *presence gate*,
+sélection statistique, moments de référence régularisés, puis déconvolution.
+
+::: {#fig-pipeline}
+Figure 1 du manuscrit : le pipeline `DeCovarT` appliqué aux gastruloïdes.
+(a) Les trois filtres de la sélection de gènes ; (b) les moments de
+référence et le *shrinkage* de la covariance ; (c) le modèle de bruit du
+bulk ; (d) le plan Wnt standard et précoce.
+[Vecteur du manuscrit](../article/figs/fig01_pipeline.pdf) ;
+[aperçu PNG](figures/fig01_pipeline.png).
+:::
+
+# Régularisation des covariances et choix de λ {#sec-lambda}
+
+## Pourquoi régulariser ? {#sec-lambda-pourquoi}
+
+On estime souvent les relations entre des milliers de gènes à partir de
+quelques dizaines de cellules (29 pour le *somite differentiation front*).
+La covariance empirique est alors singulière ou très mal conditionnée. Nous
+utilisons le *shrinkage* de @schäferShrinkageApproachLargescale2005 :
+
+$$
+\hat{\boldsymbol{\Sigma}}_{W,j}(\lambda)=(1-\lambda)\hat{\boldsymbol{\Sigma}}_{W,j}+\lambda\boldsymbol{\Delta}_j,
+\qquad
+\boldsymbol{R}_j(\lambda)=(1-\lambda)\boldsymbol{R}_j+\lambda\mathbf{I},
+$$ {#eq-shrinkage}
+
+avec $\boldsymbol{\Delta}_j$ la diagonale des variances et $\boldsymbol{R}_j$
+la corrélation empirique. Les variances sont conservées, les corrélations
+réduites d'un facteur $1-\lambda$. Si $\omega_r$ sont les valeurs propres de
+$\boldsymbol{R}_j$, celles de $\boldsymbol{R}_j(\lambda)$ sont
+
+$$
+\omega_r(\lambda)=(1-\lambda)\,\omega_r+\lambda .
+$$ {#eq-spectre-shrink}
+<!-- chk: V49e -->
+
+Toutes deviennent strictement positives dès que $\lambda>0$ : la matrice
+est inversible. À $\lambda=0$ on garde toute la structure empirique, bruit
+compris ; à $\lambda=1$ toutes les corrélations disparaissent
+(@fig-shrinkage).
+
+::: {#fig-shrinkage}
+::: {.content-visible when-format="html"}
+```{ojs}
+//| echo: false
+viewof shr = Inputs.form({
+  lambda: Inputs.range([0, 1], {value: 0.25, step: 0.01, label: "Intensité λ"}),
+  cells: Inputs.range([10, 400], {value: 30, step: 5, label: "Cellules (spectre)"})
+})
+```
+
+```{ojs}
+//| echo: false
+shrHeat = {
+  const R0 = [[1, .8, .6, .1, 0], [.8, 1, .7, .2, .1], [.6, .7, 1, .1, 0], [.1, .2, .1, 1, -.5], [0, .1, 0, -.5, 1]];
+  const genes = ["g1", "g2", "g3", "g4", "g5"];
+  return R0.flatMap((row, i) => row.map((v, k) => ({a: genes[i], b: genes[k], v: i === k ? 1 : (1 - shr.lambda) * v})));
+}
+```
+
+```{ojs}
+//| echo: false
+shrSpec = {
+  // Illustrative spectrum of a sample correlation: G = 300 genes, rank
+  // cells - 1, eigenvalues decaying as r^-1.2, rescaled to trace G.
+  const G = 300, rk = Math.min(shr.cells - 1, G);
+  const raw = d3.range(1, rk + 1).map(r => r ** -1.2), s = d3.sum(raw);
+  const om = raw.map(v => v * G / s).concat(Array(G - rk).fill(0));
+  return d3.range(0, 1.0001, 0.01).map(l => {
+    const w = om.map(o => (1 - l) * o + l), tot = d3.sum(w);
+    const pr = tot * tot / d3.sum(w, x => x * x);
+    const ent = Math.exp(-d3.sum(w, x => x > 0 ? x / tot * Math.log(x / tot) : 0));
+    return {lambda: l, pr: pr / G, ent: ent / G, kappa: d3.max(w) / d3.min(w)};
+  });
+}
+```
+
+```{ojs}
+//| echo: false
+html`<div style="display:flex;flex-wrap:wrap;gap:1em;align-items:flex-start">${Plot.plot({
+  width: 260, height: 240, marginLeft: 30, padding: 0.05,
+  x: {label: null}, y: {label: null},
+  color: {type: "diverging", domain: [-1, 1], scheme: "rdbu", legend: false},
+  marks: [Plot.cell(shrHeat, {x: "b", y: "a", fill: "v"}), Plot.text(shrHeat, {x: "b", y: "a", text: d => d.v.toFixed(2), fill: d => Math.abs(d.v) > 0.6 ? "white" : "black"})]
+})}${Plot.plot({
+  width: 380, height: 240, marginLeft: 50,
+  x: {label: "λ"}, y: {label: "Rang effectif / G", domain: [0, 1]},
+  color: {legend: true, domain: ["participation ratio", "rang entropique"], range: [colMain, colSecond]},
+  marks: [Plot.line(shrSpec, {x: "lambda", y: "pr", stroke: () => "participation ratio", strokeWidth: 2}),
+          Plot.line(shrSpec, {x: "lambda", y: "ent", stroke: () => "rang entropique", strokeWidth: 2}),
+          Plot.ruleX([shr.lambda], {stroke: "#1c2b24", strokeDasharray: "4 3"})]
+})}</div>`
+```
+
+```{ojs}
+//| echo: false
+{
+  const at = shrSpec[Math.round(shr.lambda * 100)];
+  return html`<span style="color:#3d4a42">À λ = ${shr.lambda.toFixed(2)} : corrélations hors diagonale gardées à ${(100 * (1 - shr.lambda)).toFixed(0)} %, conditionnement κ = ${isFinite(at.kappa) ? at.kappa.toPrecision(3) : "∞ (matrice singulière)"}.</span>`;
+}
+```
+:::
+::: {.content-visible when-format="pdf"}
+```{r}
+#| fig-height: 3.2
+R0 <- matrix(c(1, .8, .6, .1, 0, .8, 1, .7, .2, .1, .6, .7, 1, .1, 0, .1, .2, .1, 1, -.5, 0, .1, 0, -.5, 1), 5)
+heat <- do.call(rbind, lapply(c(0, 0.25, 0.75), function(l) {
+  R <- (1 - l) * R0
+  diag(R) <- 1
+  data.frame(a = rep(paste0("g", 1:5), 5), b = rep(paste0("g", 1:5), each = 5), v = as.vector(R), lambda = paste("λ =", fr(l)))
+}))
+ggplot(heat, aes(b, a, fill = v)) +
+  geom_tile(colour = "white") +
+  geom_text(aes(label = fr(v)), size = 2.6, family = family, colour = ifelse(abs(heat$v) > 0.6, "white", "black")) +
+  facet_wrap(~lambda) +
+  scale_fill_distiller(palette = "RdBu", limits = c(-1, 1), direction = 1, name = "corrélation") +
+  coord_equal() +
+  labs(x = NULL, y = NULL) +
+  theme_slide(10)
+```
+:::
+Effet du *shrinkage* (@eq-shrinkage). À gauche (HTML) ou en facettes
+(PDF) : corrélation de cinq gènes fictifs, deux modules ; la diagonale ne
+bouge pas, les corrélations sont multipliées par $1-\lambda$. À droite
+(HTML) : rangs effectifs (@eq-rangs) d'un spectre illustratif de 300 gènes
+estimé sur $n$ cellules (rang $n-1$, valeurs propres décroissant comme
+$r^{-1{,}2}$), selon $\lambda$ ; tirets : λ courant.
+:::
+
+## Deux façons de choisir λ {#sec-lambda-choix}
+
+Nous avons d'abord choisi λ sur les seules données single-cell, par
+validation croisée imbriquée : la valeur qui prédit le mieux de nouvelles
+cellules. L'approche actuelle choisit λ en maximisant la vraisemblance
+profilée des bulks
+([équation du retour sur la figure 1](retour_figure_1.qmd#eq-loglik-profil)), sommée sur les trois réplicats d'un
+temps (@tbl-lambda-criteres).
+
+```{r}
+#| label: tbl-lambda-criteres
+#| tbl-cap: "Deux critères pour choisir λ."
+tt(width = 1, data.frame(
+  Critère = c("Objet optimisé", "Utilise le bulk", "Utilise les vraies compositions", "Adaptation au changement de plateforme", "Objectif"),
+  `Validation croisée single-cell` = c("Loi de nouvelles cellules", "non", "non", "indirecte", "Moments single-cell"),
+  `Vraisemblance bulk` = c("Loi des profils bulk", "oui", "non", "directe", "Modèle de déconvolution"),
+  check.names = FALSE
+))
+```
+
+[Une covariance optimale pour décrire des cellules isolées n'est pas
+forcément optimale pour un agrégat de milliers de cellules mesuré par une
+autre technologie.]{.cle}
+
+## Est-ce du *data leakage* ? {#sec-leakage}
+
+Les vraies proportions ne servent jamais à choisir λ : elles n'interviennent
+qu'après coup, pour mesurer l'erreur. Il n'y a donc pas de fuite de la
+variable cible. Mais les bulks sur lesquels porte l'inférence servent à
+régler un hyperparamètre. [C'est une adaptation non supervisée au domaine
+cible, défendable dans un cadre de maximum de vraisemblance, pas une
+validation indépendante :]{.cle} une meilleure vraisemblance sur ces bulks
+ne prouve pas la généralisation. Un seul λ commun aux types d'un temps
+limite les degrés de liberté et le risque de surajustement, sans le
+supprimer.
+
+## Des stratégies proches dans d'autres méthodes {#sec-autres-methodes}
+
+Plusieurs méthodes ne traitent pas la référence single-cell comme une
+vérité fixe (@tbl-adaptation) : RNA-Sieve
+[@erdmann-phamLikelihoodbasedDeconvolutionBulk2021], Bisque
+[@jewAccurateEstimationCell2020], DeMixSC
+[@guoDeMixSCDeconvolutionFramework2023], DWLS
+[@tsoucasAccurateEstimationCelltype2019], MuSiC [@wangBulkTissueCell2019]
+et ReDeconv [@luTranscriptomeSizeMatters2025].
+
+```{r}
+#| label: tbl-adaptation
+#| tbl-cap: "Méthodes de déconvolution qui adaptent la référence au bulk."
+tt(width = 1, data.frame(
+  Méthode = c("RNA-Sieve", "Bisque", "DeMixSC", "DWLS", "MuSiC", "ReDeconv", "DeCovarT"),
+  Adaptation = c(
+    "Optimisation alternée qui raffine les moyennes de référence avec les compositions",
+    "Transformation de l'expression propre à chaque gène, pour corriger la technologie",
+    "Correction interplateforme sur données appariées, puis mise à jour itérative des poids",
+    "Mise à jour itérative des poids des gènes selon les expressions estimées",
+    "Pondération des gènes selon leur stabilité, poids mis à jour sur le mélange",
+    "Taille du transcriptome, longueur des gènes, variance d'expression",
+    "Niveau global de régularisation de la covariance choisi par la vraisemblance bulk"
+  )
+))
+```
+
+Ces méthodes ne sont pas équivalentes, mais elles montrent que se servir
+du bulk pour améliorer l'estimation est un principe établi. RNA-Sieve est
+le précédent le plus proche de notre approche probabiliste.
+
+## Résultats empiriques {#sec-lambda-resultats}
+
+```{r}
+#| label: fig-lambda-rmse
+#| fig-cap: "RMSE des proportions selon λ, panel Welch, *shrinkage* brut à échelles libres, protocole Wnt standard (3 réplicats bulk par temps). Points pleins : λ choisi par la vraisemblance bulk ; cercles : minimum de RMSE sur la grille (repère *oracle*, inaccessible sans composition connue). Échelle log en ordonnée, pour voir 72 h et 96 h ensemble. Source : `deconvolution/lambda_selection.csv`."
+#| fig-height: 3.6
+lr <- dat("lambda_rmse.csv")
+best <- do.call(rbind, lapply(split(lr, lr$time), function(d) d[which.min(d$rmse), ]))
+sel <- lr[lr$selected_profile, ]
+ends <- lr[lr$tuning == max(lr$tuning), ]
+ggplot(lr, aes(tuning, rmse, colour = time)) +
+  geom_line(linewidth = 1) +
+  geom_point(data = best, shape = 21, size = 4, stroke = 1, fill = "white") +
+  geom_point(data = sel, size = 2.6) +
+  geom_text(data = ends, aes(label = time), hjust = -0.3, family = family, show.legend = FALSE) +
+  scale_y_log10() +
+  scale_x_continuous(limits = c(0.1, 1.08), breaks = c(0.1, 0.25, 0.5, 0.75, 1)) +
+  scale_colour_manual(values = c("48h" = "#9a9a9a", "72h" = col_main, "96h" = col_second), guide = "none") +
+  labs(x = "λ", y = "RMSE (échelle log)") +
+  theme_slide()
+```
+
+```{r}
+#| label: tbl-lambda
+#| tbl-cap: "λ choisi par la vraisemblance bulk et RMSE correspondante, contre le minimum de la grille (0,1 ; 0,25 ; 0,375 ; 0,5 ; 0,625 ; 0,75 ; 0,9 ; 1). Les choix sur les bulks Wnt précoces (sans composition de référence) sont identiques aux trois temps."
+fam <- dat("family_rmse.csv")
+s <- fam[fam$family == "shrinkage", ]
+s <- s[order(s$time), ]
+tt(data.frame(
+  Temps = s$time, `λ choisi` = fr(s$tuning_selected, 3), `RMSE au λ choisi` = fr(s$rmse_selected, 4),
+  `λ oracle` = fr(s$tuning_best, 3), `RMSE minimale` = fr(s$rmse_best, 4), check.names = FALSE
+))
+```
+
+- À 96 h, le choix par la vraisemblance (λ = 0,5) est quasi optimal
+  (0,0335 contre 0,0333 à λ = 0,375). Une régularisation trop faible y est
+  catastrophique : 0,437 à λ = 0,1.
+- À 72 h, l'écart est net : 0,0431 au λ choisi contre 0,0262 à λ = 0,1. La
+  vraisemblance n'est pas un substitut parfait de l'erreur de composition.
+- Les λ choisis indépendamment sur les bulks Wnt standard et précoces sont
+  identiques aux trois temps. Sans composition de référence pour le
+  protocole précoce, on ne peut pas en conclure à une bonne exactitude dans
+  ce protocole.
+
+::: {.cle}
+**Attention à 48 h.** La RMSE vaut 0,0213 pour tous les λ et toutes les
+familles de covariance, parce que toutes les variantes prédisent
+pratiquement 100 % d'épiblaste (BayesPrism compris : 0,99999). Avec les
+proportions observées 0,972 / 0,024 / 0,003, on retrouve
+$\sqrt{[(1-0{,}972)^{2}+0{,}024^{2}+0{,}003^{2}]/3}\approx0{,}0213$. Le
+« λ optimal » à 48 h ne dit donc rien du choix de λ.
+:::
+
+@Fig-suppinger montre l'application complète : sélection, enrichissement,
+benchmark et comparaison des deux protocoles Wnt.
+
+::: {#fig-suppinger}
+Figure 4 du manuscrit : `DeCovarT` sur les gastruloïdes de
+@suppingerMultimodalCharacterizationMurine2023. (a) Pipeline ; (b) plan
+expérimental ; (c) gènes retirés par règle ; (d) filtre et classement
+($G$ de Welch permuté) ; (e) gènes confirmés ; (f) thèmes
+d'enrichissement ; (g) UMAP ; (h) corrélation de Kendall des profils
+moyens ; (i) benchmark sur l'échelle des modèles ; (j) Wnt précoce contre
+standard.
+[Vecteur du manuscrit](../article/figs/fig04_suppinger.pdf) ;
+[aperçu PNG](figures/fig04_suppinger.png).
+:::
+
+Sources : [choix de λ](`r book`04-deconvolution-pipeline.html#sec-deconv-selection),
+[stratégie retenue](`r book`04-deconvolution-pipeline.html#sec-deconv-strategy-ranking).
+
+## Pourquoi une régularisation intermédiaire fonctionne-t-elle ? {#sec-lambda-spectre}
+
+Mon hypothèse : les gènes ne forment pas des milliers de dimensions
+biologiques indépendantes, mais des programmes transcriptionnels, des voies
+et des modules de co-expression. Deux outils permettent de l'étudier.
+
+**Le conditionnement.** Pour une matrice définie positive,
+
+$$
+\kappa=\frac{\omega_{\max}}{\omega_{\min}} .
+$$ {#eq-kappa}
+
+Un $\kappa$ élevé signifie que certaines directions varient énormément et
+d'autres presque pas. En inversant la covariance, les directions de très
+faible variance reçoivent des poids démesurés, et le modèle devient
+sensible aux erreurs d'estimation. À $\lambda=0$, $\kappa$ est infini pour
+tous les types sauf l'épiblaste à 48 h (2 341).
+
+**Le rang effectif.** Il mesure combien de directions portent réellement la
+variance. Deux définitions coexistent, avec $\pi_r=\omega_r/\sum_s\omega_s$ :
+
+$$
+r_{\mathrm{PR}}=\frac{\left(\sum_r\omega_r\right)^{2}}{\sum_r\omega_r^{2}},
+\qquad
+r_{\mathrm{H}}=\exp\Bigl(-\sum_r\pi_r\log\pi_r\Bigr).
+$$ {#eq-rangs}
+<!-- chk: V49f -->
+
+Le script du livre utilise le *participation ratio* $r_{\mathrm{PR}}$, pas
+le rang entropique $r_{\mathrm{H}}$ cité dans le brouillon. Les deux valent
+$G$ quand toutes les valeurs propres sont égales et 1 quand une seule
+domine, mais $r_{\mathrm{PR}}$ est dominé par les plus grandes valeurs
+propres, alors que $r_{\mathrm{H}}$ compte aussi la masse des petites
+(voir aussi l'entropie spectrale de la
+[vignette 3.1](`r vig`03-1-feature-selection.html#sec-fs-vn-entropy)).
+
+::: {.claude}
+**Désaccord de Claude Code : comparer le rang effectif à un rang « nul »,
+pas au nombre de gènes.**
+
+Le brouillon lisait un rang effectif d'environ 5 % des gènes comme le signe
+d'un espace biologique de faible dimension. Deux corrections :
+
+1. Avec $n_j$ cellules, la corrélation empirique a au plus $n_j-1$ valeurs
+   propres non nulles : 29 cellules donnent au plus 28 directions. Pour
+   des gènes **indépendants**, $\sum_r\omega_r=G$ et
+   $\mathbb{E}\lVert\boldsymbol{R}_j\rVert_F^{2}\approx G+G(G-1)/(n_j-1)$,
+   d'où un *participation ratio* nul
+   $$
+   r_{\mathrm{PR}}^{0}\approx\frac{G}{1+(G-1)/(n_j-1)} .
+   $$ {#eq-pr-nul}
+   <!-- chk: V49g -->
+   Le bon repère est ce rang nul (formule, ou permutation de chaque gène
+   dans son type), pas $G$.
+2. Les deux définitions racontent des histoires différentes
+   (@fig-rang-effectif, @tbl-rang-nul). Pour les populations de plus de
+   1 000 cellules, le *participation ratio* observé ne vaut que 2 à 7 % du
+   rang nul : une poignée de directions domine. Le rang entropique, lui,
+   vaut encore 44 à 59 % de son rang nul : la masse des petites directions
+   reste. Pour les populations de moins de 300 cellules, les deux mesures
+   sont surtout limitées par $n_j$ (23 à 86 % du nul).
+
+[Le spectre est calculé sur les comptes bruts, où le premier axe est celui
+de la taille cellulaire (@sec-covariance-technique) : une seule direction
+très forte suffit à faire chuter le *participation ratio*.]{.cle} « Faible
+dimension » décrit donc surtout cet axe dominant, pas un petit nombre de
+programmes biologiques.
+:::
+
+```{r}
+#| label: fig-rang-effectif
+#| fig-cap: "Rang effectif observé à λ = 0, rapporté au rang nul obtenu en permutant chaque gène dans son type (3 permutations), pour les deux définitions de @eq-rangs. Un rapport de 1 : aucune structure au-delà de ce qu'imposent le nombre de cellules et de gènes. Types classés par nombre de cellules. Recalcul sur `scored_slots.rds` (copie locale, à laquelle manquent 2, 35 et 39 gènes du panel Welch à 48, 72 et 96 h) ; le *participation ratio* recalculé retrouve celui de `regularisation_spectra.csv`."
+#| fig-height: 4.2
+er <- dat("effective_rank.csv")
+z <- er[er$lambda == 0, ]
+z$label <- paste0(z$cell_type, " (", z$time, ", ", fr(z$cells, 0), ")")
+d <- rbind(
+  data.frame(label = z$label, cells = z$cells, ratio = z$participation / z$participation_null, mesure = "participation ratio"),
+  data.frame(label = z$label, cells = z$cells, ratio = z$entropy / z$entropy_null, mesure = "rang entropique")
+)
+d$label <- stats::reorder(d$label, d$cells)
+ggplot(d, aes(ratio, label)) +
+  geom_line(aes(group = label), colour = "#d9d3c7", linewidth = 1.2) +
+  geom_point(aes(colour = mesure), size = 2.8) +
+  geom_vline(xintercept = 1, linetype = 2, colour = col_guide) +
+  scale_x_continuous(limits = c(0, 1), labels = scales::label_percent()) +
+  scale_colour_manual(values = c(col_main, col_second), name = NULL) +
+  labs(x = "Rang effectif observé / rang nul", y = NULL) +
+  theme_slide(11)
+```
+
+```{r}
+#| label: tbl-rang-nul
+#| tbl-cap: "Rangs effectifs à λ = 0 : observés, nuls par permutation, et *participation ratio* nul de @eq-pr-nul."
+z <- z[order(z$time, -z$cells), ]
+tt(width = 1, data.frame(
+  Temps = z$time, Type = z$cell_type, Cellules = fr(z$cells, 0), Gènes = fr(z$genes, 0),
+  `PR observé` = fr(z$participation, 1), `PR nul` = fr(z$participation_null, 1),
+  `PR nul (formule)` = fr(z$participation_null_formula, 1),
+  `Entropique observé` = fr(z$entropy, 1), `Entropique nul` = fr(z$entropy_null, 1),
+  check.names = FALSE
+))
+```
+
+Le *shrinkage* agit comme un compromis spectral : un λ faible garde la
+structure mais laisse les petites valeurs propres instables ; un λ
+intermédiaire stabilise le spectre tout en gardant les grandes directions ;
+à $\lambda=1$, la corrélation devient l'identité et le rang effectif vaut
+mécaniquement $G$, sans que le modèle ait « découvert » de nouvelles
+dimensions.
+
+Source : [spectres de régularisation](`r book`04-deconvolution-pipeline.html#fig-deconv-reg-spectra).
+
+## Variabilité technique et biologique extrinsèque {#sec-covariance-technique}
+
+@fangExtrinsicBiologicalStochasticity2025 distinguent la variabilité
+intrinsèque de chaque gène et la variabilité **extrinsèque**, qui touche
+beaucoup de gènes à la fois et peut être biologique (cycle cellulaire,
+taille du transcriptome, différenciation) ou technique (capture,
+profondeur, préparation des librairies). Si une cellule est capturée avec
+une efficacité $s$ plus élevée, beaucoup de gènes ont plus de comptes à la
+fois, même sans co-régulation. Avec $X_g=sY_g$ et $s$ indépendant de
+$\boldsymbol{Y}$,
+
+$$
+\operatorname{Cov}(X_g,X_h)=\mathbb{E}(s^{2})\operatorname{Cov}(Y_g,Y_h)
++\operatorname{Var}(s)\,\mu_g\mu_h ,
+$$ {#eq-capture}
+<!-- chk: V49h -->
+
+avec $\mu_g=\mathbb{E}(Y_g)$. Le second terme est de rang 1 et peut créer
+une direction dominante du spectre (@fig-capture).
+
+::: {#fig-capture}
+::: {.content-visible when-format="html"}
+```{ojs}
+//| echo: false
+viewof cap = Inputs.form({
+  nu: Inputs.range([0, 1], {value: 0.3, step: 0.05, label: "Variance de la capture Var(s)"}),
+  seed: Inputs.button("Nouveau tirage", {value: 1, reduce: s => s + 1})
+})
+```
+
+```{ojs}
+//| echo: false
+capData = {
+  // 500 cells, two genes with independent Poisson counts given s;
+  // s ~ Gamma(mean 1, variance nu).
+  let a = 977 * cap.seed >>> 0;
+  const rand = () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const norm = () => Math.sqrt(-2 * Math.log(rand() + 1e-300)) * Math.cos(2 * Math.PI * rand());
+  const gamma = k => { if (k < 1) return gamma(k + 1) * rand() ** (1 / k); const d = k - 1 / 3, c = 1 / Math.sqrt(9 * d); for (;;) { let x, v; do { x = norm(); v = 1 + c * x; } while (v <= 0); v = v ** 3; const u = rand(); if (Math.log(u) < 0.5 * x * x + d - d * v + d * Math.log(v)) return d * v; } };
+  const pois = m => { let L = Math.exp(-m), k = 0, p = 1; do { k++; p *= rand(); } while (p > L); return k - 1; };
+  const mu = [8, 12];
+  return d3.range(500).map(() => {
+    const s = cap.nu === 0 ? 1 : gamma(1 / cap.nu) * cap.nu;
+    return {x: pois(s * mu[0]), y: pois(s * mu[1])};
+  });
+}
+```
+
+```{ojs}
+//| echo: false
+{
+  const r = d3.mean(capData, d => (d.x - d3.mean(capData, e => e.x)) * (d.y - d3.mean(capData, e => e.y))) / (d3.deviation(capData, d => d.x) * d3.deviation(capData, d => d.y));
+  const th = cap.nu * 8 * 12 / Math.sqrt((8 + cap.nu * 64) * (12 + cap.nu * 144));
+  return html`${Plot.plot({
+    width: 420, height: 320, marginLeft: 50, grid: true,
+    x: {label: "Comptes du gène g"}, y: {label: "Comptes du gène h"},
+    marks: [Plot.dot(capData, {x: "x", y: "y", fill: colMain, fillOpacity: 0.35, r: 2.5})]
+  })}<br><span style="color:#3d4a42">Corrélation empirique ${r.toFixed(2)} ; théorique ${th.toFixed(2)}, alors que les deux gènes sont indépendants à capture fixée.</span>`;
+}
+```
+:::
+::: {.content-visible when-format="pdf"}
+```{r}
+#| fig-height: 3.2
+set.seed(20261125)
+sims <- do.call(rbind, lapply(c(0, 0.3), function(nu) {
+  s <- if (nu == 0) rep(1, 500) else rgamma(500, shape = 1 / nu, scale = nu)
+  data.frame(x = rpois(500, 8 * s), y = rpois(500, 12 * s), nu = nu)
+}))
+lab <- vapply(split(sims, sims$nu), function(d) paste0("Var(s) = ", fr(d$nu[1]), ", corrélation ", fr(cor(d$x, d$y))), "")
+sims$panel <- lab[as.character(sims$nu)]
+ggplot(sims, aes(x, y)) +
+  geom_point(colour = col_main, alpha = 0.35, size = 1.2) +
+  facet_wrap(~panel) +
+  labs(x = "Comptes du gène g", y = "Comptes du gène h") +
+  theme_slide(11)
+```
+:::
+Deux gènes indépendants à capture fixée (Poisson de moyennes $8s$ et
+$12s$, 500 cellules), avec une efficacité de capture $s$ de moyenne 1 et de
+variance $\operatorname{Var}(s)$. Une capture variable suffit à créer une
+corrélation positive (@eq-capture).
+:::
+
+La technologie bulk n'a pas cette étape de capture cellule par cellule. Une
+régularisation intermédiaire pourrait donc atténuer des corrélations peu
+transférables. [Mais le *shrinkage* ne distingue pas corrélations
+biologiques et techniques : il atténue les deux.]{.cle}
+
+::: {.claude}
+**Désaccord de Claude Code : ce que disent les analyses factorielles
+locales.**
+
+Le brouillon suggérait que le bulk « agrège » les fluctuations de capture.
+Dans @eq-sc-model, la variance du bulk est linéaire en $\boldsymbol{p}$ :
+un terme $\operatorname{Var}(s)\boldsymbol{\mu}\boldsymbol{\mu}^{\top}$ par
+cellule s'additionne comme la covariance biologique, l'agrégation ne
+l'efface pas. Le bon argument est que l'étape de capture n'existe pas en
+bulk : ce terme n'est à transférer que s'il est biologique (taille du
+transcriptome, @luTranscriptomeSizeMatters2025).
+
+Les sorties locales permettent de le confronter (@tbl-familles) :
+
+1. **Le terme de taille est confirmé.** Sur les comptes bruts, le premier
+   facteur est l'axe de taille cellulaire : à 48 h, son cosinus avec le
+   profil moyen standardisé de l'épiblaste vaut 0,99, donc
+   $\boldsymbol{\Sigma}_j\approx\nu_j\boldsymbol{\mu}_{\cdot j}\boldsymbol{\mu}_{\cdot j}^{\top}+\boldsymbol{\Delta}_j$
+   ([livre, *factor arm*](`r book`04-deconvolution-pipeline.html#sec-deconv-scale-positivity)).
+2. **Le corriger ne fait pas mieux pour l'instant.** Sur les vrais bulks,
+   la covariance normalisée par la taille donne 0,046 et 0,035 de RMSE à 72
+   et 96 h, contre 0,043 et 0,034 pour le *shrinkage* brut. La famille
+   factorielle choisit le rang 12, au bord de la grille, et fait nettement
+   moins bien (0,051 et 0,164). Sur les pseudo-bulks, même conclusion :
+   *shrinkage* brut 0,032, factoriel brut 0,044, *shrinkage* normalisé
+   0,044.
+3. **Mais le choix du rang est en cause.** Avec le meilleur rang a
+   posteriori, le modèle factoriel atteint 0,007 à 48 h et 0,010 à 72 h,
+   mieux que le meilleur *shrinkage* (0,021 et 0,026), et 0,145 à 96 h.
+
+Les données disent donc que le terme de taille domine la covariance brute,
+pas encore s'il est technique, ni qu'un modèle factoriel corrige mieux,
+faute d'un bon critère de rang.
+:::
+
+```{r}
+#| label: tbl-familles
+#| tbl-cap: "RMSE des proportions par famille de covariance, panel Welch, protocole Wnt standard : au réglage choisi par la vraisemblance bulk, et au meilleur réglage de la grille (oracle). Réglage : λ pour le *shrinkage*, rang pour l'analyse factorielle. Source : `deconvolution/lambda_selection.csv`."
+fam <- dat("family_rmse.csv")
+keep <- c("shrinkage" = "*shrinkage* brut", "size-normalised shrinkage, free scales" = "*shrinkage* normalisé par la taille", "factor" = "analyse factorielle par type", "two_param" = "*shrinkage* à deux paramètres")
+f <- fam[fam$family %in% names(keep), ]
+f$Famille <- keep[f$family]
+f <- f[order(match(f$family, names(keep)), f$time), ]
+tt(width = 1, data.frame(
+  Famille = f$Famille, Temps = f$time,
+  `Réglage choisi` = fr(f$tuning_selected, 3), `RMSE choisie` = fr(f$rmse_selected, 4),
+  `Réglage oracle` = fr(f$tuning_best, 3), `RMSE oracle` = fr(f$rmse_best, 4),
+  check.names = FALSE
+)) |> format_tt(markdown = TRUE)
+```
+
+**Tester ces hypothèses sur une vérité connue.** L'expérience
+d'[estimation de la référence](https://bastienchassagnol.github.io/DeCovarT/articles/R4-reference-estimation.html)
+simule des covariances à structure connue (deux facteurs biologiques à
+30°, 60° ou 90°, un axe de taille plus deux facteurs, trois modules de
+gènes, et les familles de Celeux et Govaert), pour $G$ de 20 à 200 gènes
+et $C_j$ de 10 à 200 cellules de référence. Elle compare le *shrinkage*
+vers l'isotrope, le *shrinkage* vers la diagonale et l'estimateur de la
+famille vraie (analyse factorielle au rang vrai, modules connus), avec
+les pertes de Frobenius et de Stein, l'angle principal du sous-espace
+estimé, les rangs effectifs (*participation ratio* et entropique) et
+l'erreur de déconvolution qui en résulte, sous les lois single-cell et de
+population. Elle répond donc, à vérité connue, à la question « *shrinkage*
+ou modèle factoriel », et dit à partir de quel $C_j$ l'angle entre les
+sous-espaces de deux types, qui porte l'information de covariance, est
+retrouvé.
+
+## Renforcer la justification de λ {#sec-lambda-perspectives}
+
+- Pour chaque temps, choisir λ sur deux réplicats bulk et l'appliquer au
+  troisième, puis tourner (il n'y a que trois réplicats par temps et par
+  protocole).
+- Fixer λ sur le protocole Wnt standard et l'appliquer tel quel au
+  protocole précoce, puis comparer à une réoptimisation.
+- Comparer à une covariance diagonale, pour chiffrer ce que les covariances
+  apportent face aux méthodes qui ne pondèrent que gène par gène.
+- Décomposer la covariance en trois termes (ci-dessous).
+
+**Une covariance en trois termes.** Plutôt qu'un *shrinkage* uniforme, on
+peut séparer l'axe de taille, les programmes biologiques et un résidu :
+
+$$
+\boldsymbol{\Sigma}_{W,j}=\nu_j\,\boldsymbol{\mu}_{\cdot j}\boldsymbol{\mu}_{\cdot j}^{\top}
++\boldsymbol{B}_j\boldsymbol{B}_j^{\top}+\boldsymbol{\Psi}_j,
+\qquad
+\boldsymbol{B}_j^{\top}\boldsymbol{\Delta}_j^{-1/2}\boldsymbol{\mu}_{\cdot j}=\mathbf{0},
+$$ {#eq-trois-termes}
+
+où $\nu_j\boldsymbol{\mu}_{\cdot j}\boldsymbol{\mu}_{\cdot j}^{\top}$ est le
+terme de taille (rang 1, direction fixée par le profil moyen),
+$\boldsymbol{B}_j$ porte $q_j$ facteurs biologiques et
+$\boldsymbol{\Psi}_j$ est un résidu diagonal positif. La contrainte
+d'orthogonalité rend la décomposition identifiable : sans elle, la part de
+$\boldsymbol{\mu}_{\cdot j}$ contenue dans les facteurs se confondrait avec
+$\nu_j$. L'estimation peut être séquentielle avec le code existant : une
+taille par cellule
+$\hat s_c=\boldsymbol{\mu}^{\top}\boldsymbol{H}\boldsymbol{x}_c/\boldsymbol{\mu}^{\top}\boldsymbol{H}\boldsymbol{\mu}$
+($\boldsymbol{H}$ diagonale de poids), $\hat\nu_j$ sa variance, puis une
+analyse factorielle par EM de $\boldsymbol{x}_c-\hat s_c\boldsymbol{\mu}_{\cdot j}$
+(`fit_factor_types()` du livre), le rang $q_j$ étant choisi par
+validation croisée. Côté bulk, un seul scalaire $\theta\in[0,1]$ dose le
+terme de taille :
+
+$$
+\boldsymbol{S}_W(\boldsymbol{p})=\sum_j p_j\bigl(\theta\,\nu_j\boldsymbol{\mu}_{\cdot j}\boldsymbol{\mu}_{\cdot j}^{\top}
++\boldsymbol{B}_j\boldsymbol{B}_j^{\top}+\boldsymbol{\Psi}_j\bigr),
+$$ {#eq-bulk-theta}
+
+choisi par la vraisemblance bulk comme λ aujourd'hui. $\theta=1$ redonne la
+covariance brute, $\theta=0$ la covariance normalisée par la taille : les
+deux variantes déjà testées sont des cas particuliers. Deux limites : les
+données single-cell seules ne séparent pas taille technique et taille
+biologique, c'est $\theta$, estimé sur le bulk, qui tranche ; et le choix du
+rang a échoué dans le benchmark actuel. Rien de cela n'est encore
+implémenté.
+
+## Choisir le rang par seuil universel quantile (QUT) {#sec-qut}
+
+Le rang $q_j$ des modèles factoriels est aujourd'hui pris dans une
+grille (1, 2, 3, 5, 8 et 12) : on garde, pour chaque temps, panel et
+protocole, celui qui maximise la vraisemblance profilée des bulks
+sommée sur les réplicats, comme pour λ. Le seuil universel quantile
+(QUT) propose une autre règle, calibrée sous une hypothèse nulle plutôt
+que sur la prédiction du bulk.
+[TODO-cite: Giacobino et al. 2017, quantile universal threshold, Electronic Journal of Statistics ; page à vérifier]{.highlight}
+
+**Principe.** Un estimateur à seuillage met tout à zéro au-delà d'un
+certain niveau de pénalité. Sous un modèle nul sans signal, ce niveau
+est aléatoire ; QUT prend son quantile $1-\alpha$. Pour le rang :
+
+1. simuler des résidus standardisés $\boldsymbol{Z}_j^{(0)}$ sous des
+   marges binomiales négatives indépendantes, avec les moyennes et les
+   dispersions ajustées de chaque type ;
+2. calculer
+   $\Lambda_{\mathrm{spec}}=\max_j s_1\bigl(\boldsymbol{Z}_j^{(0)}\bigr)$,
+   la plus grande première valeur singulière sur les types ;
+3. garder un facteur tant que la plus grande valeur singulière observée
+   dépasse le quantile $1-\alpha$ de $\Lambda_{\mathrm{spec}}$, puis
+   retirer ce facteur (déflation) et recommencer.
+
+Sous l'hypothèse nulle globale, la probabilité de garder au moins un
+facteur vaut $\alpha$ : c'est un contrôle de type FWER, mais sous
+l'hypothèse nulle globale seulement. Après une déflation, le test
+suivant doit être recalibré par simulation. Le modèle nul doit aussi
+garder le facteur de taille des cellules, sinon le premier facteur est
+toujours retenu.
+
+**Ce que QUT ne fait pas.** Il ne choisit pas le λ du *shrinkage* :
+$(1-\lambda)\boldsymbol{R}_j+\lambda\mathbf{I}$ ne met aucune
+corrélation à zéro avant $\lambda=1$, il n'y a donc pas de niveau de
+seuillage à calibrer. QUT répond à une question de détection (combien
+de facteurs dépassent le bruit) ; la vraisemblance bulk, à une question
+de prédiction (quel réglage déconvolue le mieux). Les deux peuvent
+préférer des niveaux différents.
+
+**Comparaison avec CardamomOT.** Selon sa documentation, CardamomOT
+utilise QUT pour calibrer une pénalité $\ell_1$ sur les coefficients
+d'interaction d'un réseau de régulation mécaniste. Sous l'hypothèse
+nulle, la cible est permutée et le modèle est ajusté sans interaction ;
+la pénalité retenue est un quantile haut du score maximal, soit, par
+les conditions KKT, le niveau où aucun régulateur n'entre. Après la
+sélection du support, un réajustement relâché retire la pénalité en
+gardant le support, ce qui réduit le biais de *shrinkage*.
+[TODO-cite: documentation de CardamomOT, version et page à vérifier]{.highlight}
+`DeCovarT` ne cherche pas de support : sa covariance est un *plug-in*
+dense, qu'il faut seulement rendre inversible et bien conditionné pour
+prédire le bulk. Le parallèle avec CardamomOT porte donc sur le rang
+des facteurs, pas sur les entrées de la covariance.
+
+```{r}
+#| label: tbl-qut
+#| tbl-cap: "QUT pour le rang des modèles factoriels : avantages et limites."
+tt(width = 1, data.frame(
+  Aspect = c("Calibration", "Choix du niveau", "Théorie", "Implémentation", "Portée"),
+  Avantages = c(
+    "Contrôle de type FWER : sous l'hypothèse nulle globale, un faux facteur avec probabilité α",
+    "Statistique : quantile d'une loi nulle simulée, avec son erreur Monte-Carlo",
+    "Cadre établi pour le lasso et les matrices de rang faible",
+    "Simulation simple et parallélisable",
+    "Rang des facteurs, par type ou partagé"
+  ),
+  Limites = c(
+    "Aucune garantie sous des alternatives partielles ni après une déflation",
+    "Dépend du modèle nul (marges binomiales négatives, facteur de taille)",
+    "Reste à développer pour les covariances de comptes et la déflation séquentielle",
+    "Le paquet CRAN qut ne couvre que le lasso des GLM, pas les covariances : code à écrire",
+    "Ne choisit pas le λ continu du shrinkage"
+  )
+))
+```
+
+La proposition est notée comme TODO dans le chapitre 3 du livre de
+reproductibilité ([analyse factorielle](`r book`03-covariance-estimation.html#sec-cov-factor)) ;
+rien n'est implémenté.
+
+# Intégration numérique dans le modèle à deux groupes {#sec-integration}
+
+Le panneau k de la figure 4 compare les effets ILR du Wnt précoce et du
+Wnt standard. Il repose sur un modèle à deux groupes
+(`fit_composition_groups()`) : la composition ILR vraie
+$\boldsymbol{\rho}_i\in\mathbb{R}^d$ de chaque bulk ($d$ = nombre de types
+gardés moins un) suit une loi normale de groupe
+$\mathcal{N}(\boldsymbol{m}_i,\boldsymbol{\Xi}_i)$, dont les paramètres
+$\boldsymbol{\theta}$ dépendent du protocole. Chaque bulk contribue à la
+vraisemblance par l'intégrale de sa vraisemblance profilée
+$\ell_i(\boldsymbol{\rho})$ (échelles $c_i$ et $\phi_i$ profilées) :
+
+$$
+L_i(\boldsymbol{\theta})=\int_{\mathbb{R}^d}
+e^{\ell_i(\boldsymbol{\rho})-\hat\ell_i}\,
+\phi\bigl(\boldsymbol{\rho};\boldsymbol{m}_i,\boldsymbol{\Xi}_i\bigr)\,
+d\boldsymbol{\rho},
+\qquad \hat\ell_i=\ell_i(\hat{\boldsymbol{\rho}}_i).
+$$ {#eq-marginale}
+
+L'optimiseur évalue cette intégrale pour tous les bulks à chaque essai de
+$\boldsymbol{\theta}$, soit des milliers de fois. Or une seule évaluation
+de $\ell_i$ coûte une factorisation $G\times G$, avec $G$ de l'ordre de
+plusieurs milliers de gènes. La règle d'intégration fixe donc à la fois l'exactitude et la
+faisabilité du modèle.
+
+## Cinq façons de calculer l'intégrale {#sec-integration-methodes}
+
+**Route gaussienne.** On remplace $\ell_i$ par son développement
+quadratique en $\hat{\boldsymbol{\rho}}_i$, de covariance
+$\boldsymbol{U}_i$ (inverse de l'information observée). L'intégrale
+devient une convolution de deux gaussiennes :
+
+$$
+\log L_i\approx\tfrac12\log\lvert\boldsymbol{U}_i\rvert
+-\tfrac12\log\lvert\boldsymbol{U}_i+\boldsymbol{\Xi}_i\rvert
+-\tfrac12(\hat{\boldsymbol{\rho}}_i-\boldsymbol{m}_i)^{\top}
+(\boldsymbol{U}_i+\boldsymbol{\Xi}_i)^{-1}
+(\hat{\boldsymbol{\rho}}_i-\boldsymbol{m}_i).
+$$ {#eq-route-gaussienne}
+<!-- chk: V61a -->
+<!-- chk: V61b -->
+
+Le calcul est immédiat et dérivable en $\boldsymbol{\theta}$. Il est exact
+si $\ell_i$ est quadratique, et il se dégrade quand la masse de
+l'intégrande s'éloigne de $\hat{\boldsymbol{\rho}}_i$. On mesure cet écart
+par le déplacement $\delta_i$ du mode de l'intégrande, en erreurs-types de
+$\hat{\boldsymbol{\rho}}_i$.
+
+**Laplace** [@tierneyAccurateApproximationsPosterior1986]. On cherche le
+mode $\boldsymbol{\rho}_i^{*}$ de
+$f_i=\ell_i+\log\phi(\cdot;\boldsymbol{m}_i,\boldsymbol{\Xi}_i)$ par
+Newton, puis on intègre la gaussienne de même courbure
+$\boldsymbol{A}_i=-\nabla^2 f_i(\boldsymbol{\rho}_i^{*})$ :
+$\log L_i\approx f_i(\boldsymbol{\rho}_i^{*})-\hat\ell_i
++\tfrac d2\log 2\pi-\tfrac12\log\lvert\boldsymbol{A}_i\rvert$. Sur un
+profil quadratique, Laplace redonne exactement @eq-route-gaussienne
+(V61c) ; sinon, il suit le mode là où la route gaussienne reste en
+$\hat{\boldsymbol{\rho}}_i$.
+<!-- chk: V61c -->
+
+**Gauss–Hermite adaptatif (AGHQ)**
+[TODO-cite: Liu et Pierce 1994, « A note on Gauss–Hermite quadrature », Biometrika 81(3):624-629, doi:10.2307/2337136]{.highlight}.
+On place une grille de Gauss–Hermite de $k$ nœuds par dimension au mode
+$\boldsymbol{\rho}_i^{*}$, mise à l'échelle par
+$\boldsymbol{A}_i^{-1/2}$. La règle est exacte pour une gaussienne
+multipliée par un polynôme de degré au plus $2k-1$ (V61d), et $k=1$ <!-- chk: V61d -->
+redonne Laplace. Elle coûte $k^d$ évaluations de $\ell_i$.
+@pinheiroApproximationsLogLikelihoodFunction1995 l'ont comparée, dans les
+modèles non linéaires à effets mixtes, à Laplace, à la quadrature non
+adaptative et à l'échantillonnage préférentiel.
+[TODO-cite: Jin et Andersson 2020, « A note on the accuracy of adaptive Gauss–Hermite quadrature », Biometrika 107(3):737-744, doi:10.1093/biomet/asz080]{.highlight}
+corrigent le taux d'erreur donné par Liu et Pierce : l'AGHQ est moins
+précise qu'annoncé, et ils relient son erreur à celle de Laplace.
+La référence la plus récente et la plus complète est
+[TODO-cite: Bilodeau, Stringer et Tang 2024, « Stochastic convergence rates and applications of adaptive quadrature in Bayesian inference », JASA 119(545):690-700, doi:10.1080/01621459.2022.2141635]{.highlight}.
+Ils donnent les premiers taux de convergence stochastiques d'une famille
+de règles adaptatives, AGHQ comprise, pour normaliser une loi a
+posteriori. Leur cas $k=1$ retrouve le taux de Laplace. L'implémentation
+de référence est le paquet R `aghq`.
+[TODO-cite: Stringer 2021, « Implementing approximate Bayesian inference using adaptive quadrature: the aghq package », arXiv:2101.04468]{.highlight}
+
+**Grilles non adaptatives.** Gauss–Hermite ou quasi-Monte-Carlo (QMC),
+centrés en $\hat{\boldsymbol{\rho}}_i$ et mis à l'échelle par
+$\boldsymbol{U}_i$, sans recherche de mode. Leurs nœuds ne suivent pas la
+masse de l'intégrande quand la loi de groupe tire le mode loin de
+$\hat{\boldsymbol{\rho}}_i$.
+
+**Route hybride** (`fit_groups_hybrid()` du livre). L'optimiseur garde la
+forme fermée @eq-route-gaussienne, mais, pour chaque bulk dont
+$\delta_i>\delta_{\text{close}}$, on remplace
+$(\hat{\boldsymbol{\rho}}_i,\boldsymbol{U}_i)$ par la pseudo-observation
+gaussienne qui reproduit le développement de Laplace en
+$\boldsymbol{\rho}_i^{*}$. On réajuste ensuite $\boldsymbol{\theta}$, au
+plus six fois. Elle vise la précision de Laplace sans quitter la forme
+fermée.
+
+## Avantages et limites {#sec-integration-bilan}
+
+```{r}
+#| label: tbl-integration
+#| tbl-cap: "Règles d'intégration de @eq-marginale. Coût en évaluations de la vraisemblance profilée par bulk, $d$ = dimension ILR, $k$ = nœuds par dimension."
+tt(width = 1, data.frame(
+  Règle = c("Route gaussienne", "Laplace", "AGHQ d'ordre k", "Grilles non adaptatives (GH, QMC)", "Route hybride"),
+  Coût = c("0 (forme fermée)", "Newton jusqu'au mode, puis 1", "Newton jusqu'au mode, puis k^d", "k^d (GH) ou N points (QMC)", "Laplace pour les bulks éloignés, 0 dans l'optimiseur"),
+  Avantages = c(
+    "Instantanée, dérivable, exacte si le profil est quadratique",
+    "Suit le mode ; coût indépendant de d au-delà de la hessienne",
+    "Erreur contrôlée par k ; k = 1 redonne Laplace ; théorie récente",
+    "Aucune recherche de mode",
+    "Précision de Laplace, forme fermée pour l'optimiseur"
+  ),
+  Limites = c(
+    "Biaisée dès que le mode s'éloigne de l'estimation (δ > 0,13)",
+    "Erreur liée à l'asymétrie du profil ; bornes moins bonnes quand d grandit",
+    "Coût exponentiel en d : 3^13 = 1,6 million d'évaluations",
+    "Nœuds au mauvais endroit si la loi de groupe déplace la masse",
+    "Itérations qui peuvent ne pas se stabiliser (d = 13, ci-dessous)"
+  ),
+  check.names = FALSE
+))
+```
+
+En grande dimension, la précision de Laplace dépend de $d$ rapporté à
+l'information disponible ; les bornes récentes demandent en général
+$d^2\ll n$ et proposent une correction d'asymétrie
+[TODO-cite: Katsevich, « The Laplace approximation accuracy in high dimensions: a refined analysis and new skew adjustment », arXiv:2306.07262, prépublication]{.highlight}.
+Ici, $n$ correspond grossièrement au nombre de gènes (plusieurs milliers)
+et $d\le13$. Ce rapprochement reste heuristique : le profil d'une
+référence mal spécifiée peut être loin d'une forme quadratique.
+
+## Ce que disent nos calculs {#sec-integration-resultats}
+
+Le bac à sable `05_03` (part `adaptive`) compare les règles sur
+198 situations : bulks réels, panels de 200 gènes et panels complets
+(3 617 gènes à 72 h, 5 893 à 96 h), $d$ de 1 à 3, et lois de groupe
+décalées pour faire varier $\delta$. La référence est l'AGHQ de l'ordre le
+plus élevé calculé (11 en $d=1$, 7 en $d=2$, 5 en $d=3$) ; l'erreur de cet
+ordre vaut donc 0 par construction.
+
+```{r}
+#| label: tbl-integration-sandbox
+#| tbl-cap: "Erreur absolue maximale sur $\\log L_i$ (unités de log-vraisemblance) selon le déplacement $\\delta$ du mode, en erreurs-types. GH et QMC non adaptatifs : 5 nœuds par dimension et 1 024 points, centrés en $\\hat{\\boldsymbol{\\rho}}_i$. Source : `output/early_wnt_inference/sandbox_adaptive.csv`."
+tt(width = 1, data.frame(
+  Règle = c("Route gaussienne", "Laplace", "AGHQ, k = 3", "AGHQ, k = 5", "AGHQ, k = 7", "GH non adaptatif, k = 5", "QMC non adaptatif, 1 024 points"),
+  `δ ≤ 0,13` = c("0,032", "0,032", "0,024", "0,0036", "0,00074", "7,8", "88"),
+  `0,13 à 0,5` = c("19", "0,033", "0,023", "0,0032", "0,00058", "6,2 × 10⁵", "3,7"),
+  `0,5 à 1` = c("18", "0,033", "0,019", "0,0021", "0,00018", "6,7 × 10⁵", "29"),
+  `1 à 2` = c("36", "0,032", "0,014", "0,0013", "0,00029", "1,0 × 10⁶", "170"),
+  `> 2` = c("6,1", "0,028", "0,0061", "0,00049", "0", "1,1 × 10⁶", "690"),
+  check.names = FALSE
+))
+```
+
+- La route gaussienne reste sous 0,05 jusqu'à $\delta=0{,}13$ : c'est le
+  seuil $\delta_{\text{close}}$ retenu (`sandbox_adaptive_choice.csv`).
+  Au-delà, l'erreur atteint 36.
+- Laplace reste sous 0,033 quel que soit $\delta$ ; l'AGHQ d'ordre 3 sous
+  0,024.
+- Les grilles non adaptatives sont inutilisables : jusqu'à 10⁶ avec
+  Gauss–Hermite, 690 avec QMC. C'est la raison de l'abandon de la règle
+  d'ordre 5 de `05_03` (erreur 13 en $d=2$ et 21 538 en $d=4$, pour une
+  tolérance de 0,05).
+- Coût médian par bulk sur le panel complet à 96 h ($d=3$) : 260 s pour
+  Laplace, 570 s pour l'AGHQ d'ordre 3, 1 700 s pour l'ordre 5, 12 000 s
+  pour le QMC. La route gaussienne est instantanée.
+
+Sur les vrais bulks, après ajustement, la somme sur les six bulks d'un temps
+donne (@tbl-integration-reel) :
+
+```{r}
+#| label: tbl-integration-reel
+#| tbl-cap: "Somme sur les six bulks de $\\log L_i$, au modèle ajusté par la route gaussienne puis par la route hybride. AGHQ d'ordre 3 seulement si $3^d\\le300$, soit $d\\le5$ (V61e) ; au-delà, Laplace sert de référence. Source : `references/<référence>/marginal_check.csv`."
+tt(width = 1, data.frame(
+  Référence = c("Suppinger", "Suppinger", "atlas, classes connues", "atlas, classes connues", "atlas, toutes classes", "atlas, toutes classes", "atlas, toutes classes"),
+  Temps = c("72 h", "96 h", "72 h", "96 h", "48 h", "72 h", "96 h"),
+  d = c(1, 3, 6, 4, 1, 13, 10),
+  `Gaussienne` = c("−0,45", "−11,56", "−1,149", "−17,32", "−7,334", "−72,8", "−34,6"),
+  `Laplace` = c("−0,84", "−11,73", "−1,147", "−18,48", "−7,423", "77,2", "−40,1"),
+  `AGHQ k = 3` = c("−0,84", "−11,72", "—", "−18,48", "−7,412", "—", "—"),
+  `Hybride : gaussienne` = c("−0,65", "−11,62", "−1,151", "−17,51", "−7,335", "−213,0", "−36,1"),
+  `Hybride : Laplace` = c("−0,60", "−11,65", "−1,145", "−18,21", "−7,419", "351,9", "−37,9"),
+  check.names = FALSE
+))
+```
+
+- Partout où l'AGHQ a tourné, Laplace s'accorde avec elle à 0,011 près.
+- La route hybride réduit l'écart entre forme fermée et Laplace : de 0,39
+  à 0,05 pour Suppinger à 72 h, de 1,16 à 0,69 pour les classes connues à
+  96 h, de 5,4 à 1,9 pour toutes les classes à 96 h.
+
+::: {.claude}
+**Désaccord de Claude Code : la référence « toutes classes » à 72 h n'est
+pas vérifiée.**
+
+Avec 14 parts ($d=13$), l'AGHQ demanderait $3^{13}$ = 1,6 million
+d'évaluations par bulk ; seule Laplace sert de contrôle. Les six bulks
+dépassent $\delta_{\text{close}}$, et les itérations hybrides ne se
+stabilisent pas : le déplacement maximal passe de 2,7 à 13 erreurs-types
+en cinq itérations, et forme fermée et Laplace s'écartent de 150 (route
+gaussienne) puis de 565 unités (route hybride). Les estimations ponctuelles
+bougent peu (épiblaste : 0,59 contre 0,51), mais l'intervalle hybride se
+resserre ([−0,23 ; 1,40] contre [0,08 ; 0,95]). Je propose de montrer la
+route gaussienne pour ce cas dans le panneau k, ou de signaler dans la
+légende que son intervalle n'est pas contrôlé.
+:::
+
+## Choix d'implémentation {#sec-integration-choix}
+
+1. **Ajustement : route gaussienne**, exacte sur un profil quadratique
+   (V61c) et gratuite dans l'optimiseur, contrôlée bulk par bulk par
+   $\delta_i$.
+2. **Correction : route hybride** pour les bulks où
+   $\delta_i>0{,}13$. Elle apporte la précision de Laplace, stable dans le
+   bac à sable, sans quitter la forme fermée.
+3. **Contrôle : AGHQ d'ordre 3** tant que $3^d\le300$ ; Laplace au-delà.
+   Le bac à sable le montre : une petite grille centrée au mode vaut
+   mieux qu'une grande grille mal placée.
+4. **Composition moyenne** $\mathbb{E}[\operatorname{softmax}(\boldsymbol{V}\boldsymbol{z})]$,
+   une autre intégrale, régulière et peu coûteuse : Gauss–Hermite d'ordre
+   7 jusqu'à $d=6$, au-delà $2^{14}$ points de Halton randomisés (QMC,
+   [TODO-cite: Dick, Kuo et Sloan 2013, « High-dimensional integration: the quasi-Monte Carlo way », Acta Numerica 22:133-288, doi:10.1017/S0962492913000044]{.highlight}).
+   La grille tensorielle d'ordre 7 en $d=13$ demandait 360,9 Gio
+   d'indices (V61e). <!-- chk: V61e -->
+5. **Écartées** : les grilles non adaptatives, d'erreur jusqu'à $10^6$.
+
+[TODO : pour $d>5$, une vérification indépendante de Laplace reste à
+écrire : échantillonnage préférentiel centré au mode de Laplace, ou
+grilles creuses adaptatives. La correction d'asymétrie de Katsevich est
+une autre piste.]{.highlight}
+
+# Points prioritaires avant publication {#sec-priorites}
+
+```{r}
+#| label: tbl-priorites
+#| tbl-cap: "Points méthodologiques à consolider avant soumission."
+tt(width = 1, data.frame(
+  Point = c(
+    "Calibration du pipeline Welch complet", "Validation indépendante de la déconvolution",
+    "Pseudoréplication et circularité des annotations", "Validation du choix de λ",
+    "Covariance technique et biologique", "Enrichissement Reactome",
+    "Stabilité et sensibilité du panel", "Harmonisation des figures"
+  ),
+  Priorité = c("très haute", "très haute", "très haute", "haute", "haute", "haute", "haute", "modérée"),
+  Action = c(
+    "Simulations répétées : hétéroscédasticité, autres lois, presence gate, hypothèses nulles partielles",
+    "Comparer des panels de même taille sur des pseudobulks et des spécimens indépendants",
+    "Vérifier si les mêmes gènes ont défini les clusters puis démontré leur spécificité ; lignée confondue avec le temps",
+    "Laisser un bulk de côté ; transfert du protocole standard au précoce sans réoptimisation",
+    "Comptes bruts, normalisation par la taille, modèle à trois termes, covariance diagonale",
+    "ORA sur un univers bien défini, GSEA en sensibilité, examen des gènes responsables",
+    "Seuils de présence, comptes fractionnaires, sous-échantillonnage, marqueurs parfaits",
+    "Nomenclature, palette commune, correspondances avec Ornella"
+  )
+))
+```
+
+# Conclusion {#sec-conclusion}
+
+`DeCovarT` cherche à dépasser une déconvolution fondée sur les seules
+signatures moyennes, en combinant l'information discriminante des
+moyennes, la variabilité intra-population, la covariance entre gènes, la
+transférabilité entre technologies et les connaissances biologiques. La
+sélection par Welch permuté vise une meilleure calibration face à
+l'hétéroscédasticité et au déséquilibre des populations ; la régularisation
+des covariances, une structure informative sans instabilité numérique.
+L'enrichissement, la comparaison à des classifieurs et la qualité de la
+déconvolution sont trois niveaux de validation complémentaires.
+[Notre hypothèse centrale reste à démontrer : qu'une sélection cohérente,
+discriminante et stable, combinée à une régularisation adaptée au bulk,
+rende la déconvolution plus robuste.]{.cle}
+
+# Références {.unnumbered}
+
+::: {#refs}
+:::

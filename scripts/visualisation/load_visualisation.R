@@ -152,7 +152,9 @@ figure_plot_data <- function(
     11.5,
     surface = "expected"
   )
-  if (!identical(figure, "fig05")) {
+  # rgl only for the bivariate two-gene figure (J = 2, at most 3). fig05 is
+  # the same model drawn as a one-dimensional profile; J > 3 has no rgl book.
+  if (identical(figure, "fig02")) {
     books$loglik_rgl <- .book(
       "plot_loglik_rgl",
       surfaces[c("surface", "markers", "axis_labels")],

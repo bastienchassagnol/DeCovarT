@@ -1,0 +1,10 @@
+statistical congruence: |
+  How the expected Fisher information changes under a smooth reparametrisation p = h(rho), such as the isometric log-ratio map: the information in rho is J' I J, with J the Jacobian of h. The mean part and the covariance part are carried over separately, so their split survives the change of coordinates. The maximum-likelihood estimate is invariant (the estimate of h(rho) is h of the estimate of rho), and so are likelihood-ratio intervals; Wald intervals are not.
+involution: |
+  A symmetric matrix H with H H = I. Here it is a permutation that pairs the genes without fixed point. Its eigenvalues are +1 and -1, each G/2 times, so the covariances I + delta H and I - delta H share one spectrum; its zero trace leaves the bulk covariance at the barycentre unchanged; and tr(H H) = G sets the covariance information to G delta^2.
+orbit: |
+  A set of genes that two commuting involutions permute among themselves, here {2m - 1, 2m, 2m - 1 + G/2, 2m + G/2}. A diagonal variance that is constant on every orbit commutes with both involutions, so it can make the genes heteroscedastic without changing the spectra of the covariance family.
+directional quotient: |
+  The covariance share of the information along one contrast d: f_cov(d) = d' I_cov d / d' I d, a Rayleigh quotient of the tangent information. It answers how much of what is known about this contrast comes from the covariance. Unlike the ratio of traces, it does not depend on the choice of basis away from the barycentre.
+balance: |
+  A contrast of the isometric log-ratio geometry built from a sequential binary partition of the cell types: the balance of {1, 2 | 3, 4} is (1, 1, -1, -1)/2. A full set of balances is an orthonormal basis of the contrasts (columns sum to zero).

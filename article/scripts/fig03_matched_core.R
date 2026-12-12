@@ -1,27 +1,34 @@
 #!/usr/bin/env Rscript
-# Figure 3 of article/main_layout.tex: the matched core in G = 20 genes,
-# single-cell law (vignettes/R2-matched-core.qmd). This script draws the
-# ggplot2 glyphs only; the workflow, the information cards, the two-axis
-# schematic and the layout are drawn by article/scripts/fig03_matched_core.tex.
+# Figure 3 of article/main_layout.tex: the hierarchical matched core, J = 4
+# cell types in two lineages, single-cell law (vignettes/R2-matched-core.qmd).
+# This script draws the ggplot2 glyphs and writes values.tex; the lineage
+# tree, the boxes, the road, the gauges, the pins and the layout are drawn by
+# article/scripts/fig03_matched_core.tex.
 #
-#   gram, sig      design glyphs: Gram cosines of the three mean profiles and
-#                  the 20 x 3 mean signature
-#   dens_<f>_<n>   per-cell bulk law z ~ N(mu p*, V), V = (1/n) sum_j p_j S_j,
-#                  in the plane where the EEV covariances act (two latent
-#                  dimensions), at the four corners EEV/VII x n = 100/10,000;
-#                  95 % ellipse of V with its two eigen-axes, the contributions
-#                  p_j S_j / n (dashed) and the projected type means
-#   mag_<f>        the n = 10,000 law magnified 10 times (identical shape:
-#                  V scales as 1/n)
-#   pan_<f>_<n>    interval forest (DeCovarT) and 50 quantile dots of p_1 hat
-#   c_share        share of the information on p from the means and from the
-#                  covariances, f* = 0.1
-#   d_gain         RMSE(best DeCovarT optimiser) - RMSE(GLS at p*) against the
-#                  realised covariance share f_cov
+#   b_prof_<k>   expected profile log-likelihood along balance k (full
+#                model, GLS frozen at p*), anchor scenario
+#   c_proj_<k>   MclustDR projection of purified profiles, only the pair (or
+#                the two lineages, b3) compared by contrast k in colour
+#   c_dots_<k>   Monte Carlo estimates of the contrast for the seven shown
+#                methods (quantile dot plots, 50 dots, as fig02), RMSE at right
+#   c_ci_<k>     mean 95% intervals of DeCovarT (LR inversion, bootstrap,
+#                Wald), coverage at right
+#   d            RMSE relative to DeCovarT, per contrast and composition,
+#                against n
+#   e            RMSE of the two child contrasts against their Cramer-Rao SD
+#   f            DeCovarT interval calibration on the child contrasts: mean
+#                width / Cramer-Rao width against coverage, coloured by the
+#                entropy of the composition, one facet per interval
 #
-# Corners: moderately unbalanced p* = (0.84, 0.08, 0.08), f* = 0.1,
-# realisation 1. Data: output/fig07/fig07_benchmark.rds and fig07_rmse.rds
-# written by scripts/fig07_matched_core.R (1,000 bulks per scenario).
+# Anchor of panels b and c: EEV, rho_12 = 0.90, G = 80, n = 250,
+# composition C3 = (0.45, 0.10, 0.35, 0.10). Panels d-f: the 36 EEV
+# scenarios with rho_12 = 0.90. DECALS is left out (its RMSE equals that of
+# DWLS to four digits; appendix figure).
+# Data: output/fig07/fig07_benchmark.rds (scripts/fig07_matched_core.R,
+# 1,000 bulks per scenario) and output/fig07/fig07_lr_contrasts.rds
+# (scripts/fig07_lr_contrasts.R, LR intervals of the contrasts on the same
+# bulks); the derived tables are cached in output/fig07/fig03_panel_data.rds
+# (FIG03_REFRESH=1 rebuilds them).
 #
 # Build, from the DeCovarT repository root:
 #   Rscript --no-save --no-restore article/scripts/fig03_matched_core.R
@@ -29,8 +36,12 @@
 #   latexmk -c -outdir=../figs fig03_matched_core.tex
 #   cd ../figs && pdftocairo -svg fig03_matched_core.pdf fig03_matched_core.svg
 
-library(ggplot2)
+suppressMessages({
+  library(ggplot2)
+  library(DeCovarT)
+})
 source(file.path("scripts", "visualisation", "load_visualisation.R"))
+source(file.path("scripts", "fig07_matched_core.R")) # builders only (guarded main)
 
 out_dir <- file.path("article", "figs", "fig03_matched_core")
 dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
@@ -39,11 +50,6 @@ dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 
 colour_ink <- "#1c2b24"
 colour_grid <- "#e6e1d8"
-colour_mean <- "#5AAE61" # information from the means (green), as the TikZ cards
-colour_cov <- "#B2182B" # information from the covariances (red)
-colour_axis1 <- "#1D4E89" # first eigen-direction
-colour_axis2 <- "#E69F00" # second eigen-direction
-type_greys <- c("Cell type 1" = colour_ink, "Cell type 2" = "grey45", "Cell type 3" = "grey65")
 font_family <- "Noto Sans"
 pt <- 7
 
@@ -67,398 +73,432 @@ theme_slide <- function(base_size = pt) {
 save_panel <- function(plot, name, width_mm, height_mm) {
   svg <- file.path(out_dir, paste0("panel_", name, ".svg"))
   pdf <- sub("\\.svg$", ".pdf", svg)
-  ggplot2::ggsave(
-    svg, plot,
-    device = svglite::svglite,
-    width = width_mm, height = height_mm, units = "mm",
-    bg = "transparent"
-  )
+  ggplot2::ggsave(svg, plot, device = svglite::svglite,
+    width = width_mm, height = height_mm, units = "mm", bg = "transparent")
   inkscape <- Sys.which("inkscape")
   if (!nzchar(inkscape)) stop("Inkscape is needed to turn ", svg, " into PDF.")
-  status <- system2(
-    inkscape,
+  status <- system2(inkscape,
     c(shQuote(svg), "--export-type=pdf", paste0("--export-filename=", shQuote(pdf))),
-    stdout = FALSE, stderr = FALSE
-  )
+    stdout = FALSE, stderr = FALSE)
   if (status != 0L || !file.exists(pdf)) stop("Inkscape failed on ", svg)
   invisible(pdf)
 }
 
-# --- Data ---------------------------------------------------------------------
+# --- Design of the figure -------------------------------------------------------
 
-benchmark <- readRDS(file.path("output", "fig07", "fig07_benchmark.rds"))
-rmse_all <- readRDS(file.path("output", "fig07", "fig07_rmse.rds"))
-if (nrow(benchmark$config) != 480L || benchmark$meta$n_replicates != 1000L) {
-  stop("output/fig07/fig07_benchmark.rds is not the full matched-core run (480 scenarios, 1,000 bulks).")
-}
-config <- benchmark$config
-kappa <- benchmark$meta$kappa
+anchor <- list(cov_family = "EEV", rho = 0.90, n_genes = 80L, n_cells = 250L, composition = "C3")
+contrasts <- c(b3 = "parents", b2 = "CT3 - CT4", b1 = "CT1 - CT2") # road order
+contrast_tex <- c(b3 = "parents", b2 = "CT3−CT4", b1 = "CT1−CT2")
+# Shown methods. lsei and DeCovarT (L-BFGS-B) keep their fig02 colours
+# (.base_method_palette: lsei, and L-BFGS-B, the DeCovarT solver); the
+# competitors keep the fig04 family hues ("Dark 3"); GLS, the benchmark,
+# in ink grey.
+shown <- tibble::tribble(
+  ~algorithm, ~short, ~colour,
+  "lsei", "lsei", unname(.base_method_palette[["lsei"]]),
+  "DWLS", "DWLS", "#C7821C",
+  "RNA-Sieve", "RNA-Sieve", "#00AD9A",
+  "ReDeconv", "ReDeconv", "#006B5F",
+  "MEAD", "MEAD", "#9183E6",
+  "GLS (oracle)", "GLS", "#4D4D4D",
+  "DeCovarT (L-BFGS-B)", "DeCovarT", unname(.base_method_palette[["L-BFGS-B"]])
+)
+shown$text <- colorspace::darken(shown$colour, 0.25) # labels: darker for contrast on white
+method_colours <- stats::setNames(shown$colour, shown$short)
+# Cell types and lineages (after inspiration/cell_lauout_scehma.svg).
+type_colours <- c(CT1 = "#D55E00", CT2 = "#F2A65A", CT3 = "#2B5C8A", CT4 = "#8DB7DE",
+  `lineage A` = "#D55E00", `lineage B` = "#497DAD", other = "#C9C9C9")
+# Interval rows as fig02 (forest_rows): yellow to red, LR inversion first.
+ci_rows <- tibble::tibble(
+  method = c("profile", "bootstrap", "wald"),
+  ci = c("LR inversion", "bootstrap", "Wald"),
+  colour = colorspace::sequential_hcl(7L, palette = "YlOrRd", rev = TRUE)[c(3L, 5L, 6L)]
+)
+ci_rows$text <- colorspace::darken(ci_rows$colour, 0.3)
+ci_colours <- stats::setNames(ci_rows$colour, ci_rows$ci)
 
-corners <- config |>
-  dplyr::filter(
-    .data$arm == "single_cell", .data$f_target == 0.1, .data$realisation == 1L,
-    .data$proportions == "moderately unbalanced", .data$n_cells %in% c(100, 10000)
-  ) |>
-  dplyr::mutate(
-    family = tolower(.data$cov_family),
-    n_tag = paste0("n", .data$n_cells),
-    p1_star = vapply(benchmark$theta_true[.data$ID], function(th) th$p[[1L]], numeric(1))
+# --- Data (cached) ----------------------------------------------------------------
+
+cache_file <- file.path("output", "fig07", "fig03_panel_data.rds")
+lr_file <- file.path("output", "fig07", "fig07_lr_contrasts.rds")
+if (!file.exists(cache_file) || identical(Sys.getenv("FIG03_REFRESH"), "1")) {
+  if (!file.exists(lr_file)) stop("Run scripts/fig07_lr_contrasts.R first: ", lr_file, " is missing.")
+  b <- readRDS(file.path("output", "fig07", "fig07_benchmark.rds"))
+  stopifnot(nrow(b$config) == 144L, b$meta$n_replicates == 1000L)
+  cfg <- b$config
+  eev <- cfg$ID[cfg$cov_family == "EEV" & cfg$rho == anchor$rho]
+  keep <- cfg$ID[cfg$rho == anchor$rho]
+  id_anchor <- cfg$ID[cfg$cov_family == anchor$cov_family & cfg$rho == anchor$rho &
+    cfg$n_genes == anchor$n_genes & cfg$n_cells == anchor$n_cells &
+    cfg$composition == anchor$composition]
+  stopifnot(length(id_anchor) == 1L)
+  sub <- list(
+    optimisation = b$optimisation[b$optimisation$ID %in% keep, ],
+    theta_true = b$theta_true[keep], config = cfg[cfg$ID %in% keep, ]
   )
-stopifnot(nrow(corners) == 4L)
+  # every algorithm and both families (EEE feeds the appendix figure)
+  rmse <- fig07_rmse(sub)
+  rmse <- rmse[rmse$target %in% contrasts, ]
 
-# Best DeCovarT optimiser: lowest mean RMSE over the four corners.
-decovart <- c("Newton-Raphson", "L-BFGS-B", "Firth")
-best_table <- rmse_all |>
-  dplyr::filter(.data$ID %in% corners$ID, .data$algorithm %in% decovart) |>
-  dplyr::summarise(rmse = mean(.data$rmse), .by = "algorithm") |>
-  dplyr::arrange(.data$rmse)
-best <- best_table$algorithm[[1L]]
-cat("Mean RMSE over the four corners:", paste(sprintf("%s %.4f", best_table$algorithm, best_table$rmse), collapse = "; "), "\n")
-cat("Best DeCovarT optimiser:", best, "\n")
-
-# --- Design glyphs: Gram cosines and mean signature ----------------------------
-
-mu <- benchmark$theta_true[[corners$ID[[1L]]]]$mu
-gram <- crossprod(mu) / sqrt(outer(colSums(mu^2), colSums(mu^2)))
-gram_df <- expand.grid(row = 1:3, col = 1:3)
-gram_df$cosine <- gram[cbind(gram_df$row, gram_df$col)]
-panel_gram <- ggplot(gram_df, aes(col, row, fill = cosine)) +
-  geom_tile(colour = "white", linewidth = 0.4) +
-  geom_text(
-    aes(label = sub("^0", "", sprintf("%.1f", cosine)), colour = cosine > 0.6),
-    size = 6 / .pt, family = font_family
-  ) +
-  colorspace::scale_fill_continuous_sequential(palette = "Blues 3", limits = c(0, 1)) +
-  scale_colour_manual(values = c(`TRUE` = "white", `FALSE` = colour_ink)) +
-  scale_x_continuous(breaks = 1:3, position = "top", expand = c(0, 0)) +
-  scale_y_reverse(breaks = 1:3, expand = c(0, 0)) +
-  coord_equal() +
-  labs(x = NULL, y = NULL) +
-  theme_slide(6) +
-  theme(panel.grid.major = element_blank(), axis.text = element_text(size = 6))
-save_panel(panel_gram, "gram", 15, 15)
-
-sig <- readRDS(file.path("output", "fig07", "fig07_plot_data.rds"))$mean_signature$data
-sig$gene <- factor(sig$gene, unique(sig$gene))
-panel_sig <- ggplot(sig, aes(cell_type, gene, fill = value)) +
-  geom_raster() +
-  colorspace::scale_fill_continuous_sequential(palette = "Blues 2") +
-  scale_x_discrete(labels = 1:3, position = "top", expand = c(0, 0)) +
-  scale_y_discrete(expand = c(0, 0)) +
-  labs(x = NULL, y = NULL) +
-  theme_slide(6) +
-  theme(axis.text.y = element_blank(), panel.grid.major = element_blank(), axis.text.x = element_text(size = 6))
-save_panel(panel_sig, "sig", 8, 18)
-
-# --- Densities in the latent plane of the EEV covariances ----------------------
-
-# EEV: S_j = kappa I + D_j with D_j in the span of two anticommuting symmetric
-# matrices (scripts/fig07_matched_core.R, build_matched_core_covariances). The
-# plane span{u, M2 u}, u an eigenvector of M1, is invariant under both, so each
-# S_j keeps its two eigenvalues there and only its orientation changes.
-eev <- benchmark$theta_true[[corners$ID[corners$family == "eev"][[1L]]]]
-dev <- lapply(1:3, function(j) eev$sigma[, , j] - kappa * diag(nrow(mu)))
-frob <- function(a, b) sum(a * b)
-m1 <- dev[[1L]] / sqrt(frob(dev[[1L]], dev[[1L]]) / nrow(mu))
-m2 <- dev[[2L]] - frob(dev[[2L]], m1) / frob(m1, m1) * m1
-m2 <- m2 / sqrt(frob(m2, m2) / nrow(mu))
-stopifnot(max(abs(m1 %*% m2 + m2 %*% m1)) < 1e-8) # anticommuting, as assumed
-u <- eigen(m1, symmetric = TRUE)$vectors[, 1L]
-w <- drop(m2 %*% u)
-plane <- cbind(u, w / sqrt(sum(w^2)))
-
-chi2 <- stats::qchisq(0.95, 2)
-ellipse <- function(centre, sigma, n_points = 120L) {
-  e <- eigen(sigma, symmetric = TRUE)
-  a <- seq(0, 2 * pi, length.out = n_points)
-  pts <- t(e$vectors %*% (sqrt(chi2 * e$values) * rbind(cos(a), sin(a))))
-  data.frame(x = centre[[1L]] + pts[, 1L], y = centre[[2L]] + pts[, 2L])
-}
-
-law_2d <- function(id) {
-  th <- benchmark$theta_true[[id]]
-  n <- th$n_cells
-  contrib <- lapply(1:3, function(j) th$p[[j]] * crossprod(plane, th$sigma[, , j] %*% plane) / n)
-  v <- Reduce(`+`, contrib)
-  centre <- drop(crossprod(plane, th$mu %*% th$p))
-  list(n = n, v = v, contrib = contrib, centre = centre, means = t(crossprod(plane, th$mu)))
-}
-
-laws <- lapply(stats::setNames(corners$ID, paste(corners$family, corners$n_tag, sep = "_")), law_2d)
-half_width <- 14 # common scale of the four glyphs, per-cell expression units
-
-plot_law <- function(law, half, labels = TRUE) {
-  e <- eigen(law$v, symmetric = TRUE)
-  isotropic <- abs(diff(e$values)) < 1e-6 * e$values[[1L]]
-  if (isotropic) e$vectors <- diag(2L) # VII: any pair of axes; draw them along x and y
-  axes <- data.frame(
-    k = c("1", "2"),
-    xend = law$centre[[1L]] + sqrt(chi2 * e$values) * e$vectors[1L, ],
-    yend = law$centre[[2L]] + sqrt(chi2 * e$values) * e$vectors[2L, ]
+  # Contrast estimates at the anchor, every bulk.
+  opt <- b$optimisation[b$optimisation$ID == id_anchor & b$optimisation$algorithm %in% shown$algorithm, ]
+  est <- as.matrix(opt[FIG07_TYPES]) %*% t(FIG07_TARGETS[contrasts, ])
+  estimates <- tibble::tibble(
+    algorithm = rep(opt$algorithm, length(contrasts)),
+    sample_id = rep(opt$sample_id, length(contrasts)),
+    target = rep(contrasts, each = nrow(opt)),
+    estimate = as.numeric(est)
   )
-  lab <- if (isotropic) {
-    sprintf("sqrt(lambda*chi[2]^2*(0.05))==%.2g", sqrt(chi2 * e$values[[1L]]))
-  } else {
-    sprintf("sqrt(lambda[%d]*chi[2]^2*(0.05))==%.2g", 1:2, sqrt(chi2 * e$values))
+  truth <- drop(FIG07_TARGETS[contrasts, ] %*% b$theta_true[[id_anchor]]$p[FIG07_TYPES])
+  names(truth) <- contrasts
+
+  # Contrast intervals of DeCovarT, EEV, rho = 0.90: Wald and bootstrap from
+  # the benchmark, LR inversion from fig07_lr_contrasts.rds (same bulks).
+  cols <- c("ID", "sample", "method", "target", "estimate", "truth", "lower", "upper")
+  ci <- b$contrast_intervals
+  ci <- ci[ci$ID %in% eev & ci$target %in% contrasts & ci$method %in% c("wald", "bootstrap"), cols]
+  lr <- readRDS(lr_file)
+  stopifnot(setequal(unique(lr$ID), eev), all(table(lr$ID) == 3000L))
+  ci <- dplyr::bind_rows(ci, lr[, cols])
+  ci$finite <- is.finite(ci$lower) & is.finite(ci$upper)
+
+  # MclustDR projection of purified profiles at the anchor (independent of
+  # the composition and of n under EEV).
+  th <- b$theta_true[[id_anchor]]
+  draws <- withr::with_seed(20261211L, do.call(rbind, lapply(1:4, function(j) {
+    MASS::mvrnorm(400L, th$mu[, j], th$sigma[, , j])
+  })))
+  class <- factor(rep(FIG07_TYPES, each = 400L))
+  dr <- withr::with_package("mclust", {
+    da <- mclust::MclustDA(draws, class, modelType = "EDDA", modelNames = "VVV", verbose = FALSE)
+    mclust::MclustDR(da, lambda = 1)
+  })
+  projection <- tibble::tibble(cell_type = class, dim_1 = dr$dir[, 1L], dim_2 = dr$dir[, 2L])
+  scree <- tibble::tibble(direction = seq_along(dr$evalues), share = dr$evalues / sum(dr$evalues))
+
+  # Centred Pearson correlation of the mean profiles (tree labels of panel a).
+  m <- th$mu
+  colnames(m) <- FIG07_TYPES
+  corr <- stats::cor(m)
+
+  # Expected profile log-likelihoods along each balance (profile_scenario()
+  # of scripts/fig07_information_mosaic.R, evaluated without its plots).
+  mosaic <- parse(file.path("scripts", "fig07_information_mosaic.R"))
+  wanted <- c(".mixture", "balance_labels", "profile_scenario")
+  for (e in mosaic) {
+    if (is.call(e) && identical(e[[1L]], as.name("<-")) && is.name(e[[2L]]) &&
+      as.character(e[[2L]]) %in% wanted) eval(e)
   }
-  vol <- sprintf("volume~group('|', V, '|')^{1/2}==%.2g", sqrt(det(law$v)))
-  contrib <- do.call(rbind, lapply(1:3, function(j) {
-    cbind(ellipse(law$centre, law$contrib[[j]]), cell_type = paste("Cell type", j))
-  }))
-  means <- data.frame(x = law$means[, 1L], y = law$means[, 2L], cell_type = paste("Cell type", 1:3))
-  grid_x <- seq(law$centre[[1L]] - half, law$centre[[1L]] + half, length.out = 140L)
-  grid_y <- seq(law$centre[[2L]] - half, law$centre[[2L]] + half, length.out = 140L)
-  dens <- expand.grid(x = grid_x, y = grid_y)
-  dens$density <- .dmvnorm_rows(as.matrix(dens), law$centre, law$v)
-  p <- ggplot() +
-    geom_raster(data = dens, aes(x, y, fill = density), interpolate = TRUE) +
-    geom_path(data = contrib, aes(x, y, group = cell_type, colour = cell_type), linetype = "22", linewidth = 0.3) +
-    geom_path(data = ellipse(law$centre, law$v), aes(x, y), colour = colour_ink, linewidth = 0.45) +
-    geom_segment(
-      data = axes, aes(x = law$centre[[1L]], y = law$centre[[2L]], xend = xend, yend = yend, colour = k),
-      linewidth = 0.6, arrow = grid::arrow(length = unit(0.9, "mm"), type = "closed")
-    ) +
-    geom_point(data = means, aes(x, y, shape = cell_type, colour = cell_type), size = 1.1) +
-    annotate("point", x = law$centre[[1L]], y = law$centre[[2L]], shape = 3, size = 1.2, colour = colour_ink) +
-    colorspace::scale_fill_continuous_sequential(palette = "Grays", rev = TRUE, begin = 0, end = 0.35) +
-    scale_colour_manual(values = c(type_greys, "1" = colour_axis1, "2" = colour_axis2)) +
-    scale_shape_manual(values = c("Cell type 1" = 16, "Cell type 2" = 17, "Cell type 3" = 15)) +
-    coord_equal(
-      xlim = law$centre[[1L]] + c(-half, half), ylim = law$centre[[2L]] + c(-half, half), expand = FALSE
-    ) +
+  profiles <- profile_scenario(g = anchor$n_genes, rho = anchor$rho, comp = anchor$composition,
+    n = anchor$n_cells)
+  profiles <- profiles[profiles$surface == "expected" & profiles$model != "diagonal", ]
+
+  saveRDS(list(id_anchor = id_anchor, config = cfg, rmse = rmse, estimates = estimates,
+    truth = truth, ci = ci, projection = projection, scree = scree, corr = corr,
+    profiles = profiles, meta = b$meta[c("date", "git_commit", "n_replicates", "n_boot", "n_boot_bulks")]),
+    cache_file)
+  rm(b)
+}
+d <- readRDS(cache_file)
+cfg <- d$config
+anc <- cfg[cfg$ID == d$id_anchor, ]
+cat("Anchor:", d$id_anchor, "; benchmark", d$meta$date, d$meta$git_commit, "\n")
+cat(sprintf("a: centred Pearson correlation of the mean profiles: CT1-CT2 %.3f, CT3-CT4 %.3f, between lineages [%.3f, %.3f]\n",
+  d$corr["CT1", "CT2"], d$corr["CT3", "CT4"], min(d$corr[1:2, 3:4]), max(d$corr[1:2, 3:4])))
+cat(sprintf("c: MclustDR direction shares %s\n", paste(sprintf("%.3f", d$scree$share[1:3]), collapse = ", ")))
+
+# --- b: profile log-likelihood along each balance ------------------------------
+
+prof <- d$profiles
+prof$value <- prof$total - stats::ave(prof$total, prof$balance, prof$model, FUN = max)
+prof$model <- factor(prof$model, c("GLS (frozen at p*)", "full"), c("GLS, frozen at p*", "full likelihood"))
+for (k in names(contrasts)) {
+  pk <- prof[prof$balance == k, ]
+  pk$dz <- pk$z - pk$z_star
+  panel <- ggplot(pk, aes(dz, value, colour = model, linetype = model)) +
+    geom_vline(xintercept = 0, colour = colour_ink, linewidth = 0.25, linetype = "22") +
+    geom_line(linewidth = 0.6) +
+    scale_colour_manual(values = c(`GLS, frozen at p*` = "#4D4D4D", `full likelihood` = method_colours[["DeCovarT"]])) +
+    scale_linetype_manual(values = c(`GLS, frozen at p*` = "42", `full likelihood` = "solid")) +
+    coord_cartesian(ylim = c(-6, 0.2), expand = FALSE) +
+    scale_y_continuous(breaks = c(-6, -3, 0)) +
+    labs(x = sprintf("balance %s, distance to the truth", k), y = "log-lik. (nats)") +
+    theme_slide(5.5) +
+    theme(axis.title = element_text(size = 5.5), panel.grid.major.x = element_blank())
+  save_panel(panel, paste0("b_prof_", k), 36, 18)
+}
+
+# --- c: projections, estimates, intervals ------------------------------------------
+
+groups <- list(b3 = c(CT1 = "lineage A", CT2 = "lineage A", CT3 = "lineage B", CT4 = "lineage B"),
+  b2 = c(CT1 = "other", CT2 = "other", CT3 = "CT3", CT4 = "CT4"),
+  b1 = c(CT1 = "CT1", CT2 = "CT2", CT3 = "other", CT4 = "other"))
+for (k in names(contrasts)) {
+  pr <- d$projection
+  pr$group <- unname(groups[[k]][as.character(pr$cell_type)])
+  pr$shown <- pr$group != "other"
+  pr <- pr[order(pr$shown), ]
+  # one 95% ellipse per compared group: per cell type for b1, b2, per lineage for b3
+  panel <- ggplot(pr, aes(dim_1, dim_2)) +
+    geom_point(aes(colour = group), size = 0.25, alpha = 0.55, stroke = 0) +
+    stat_ellipse(data = pr[pr$shown, ], aes(colour = group, group = group), level = 0.95, linewidth = 0.5) +
+    scale_colour_manual(values = type_colours) +
+    coord_cartesian(expand = TRUE) +
     theme_void() +
     theme(legend.position = "none", plot.margin = margin(0, 0, 0, 0))
-  if (labels) {
-    p <- p +
-      annotate(
-        "text", x = law$centre[[1L]] - 0.97 * half, y = law$centre[[2L]] + c(0.86, 0.66)[seq_along(lab)] * half,
-        label = lab, parse = TRUE, hjust = 0, size = 5.5 / .pt, family = font_family,
-        colour = c(colour_axis1, colour_axis2)[seq_along(lab)]
-      ) +
-      annotate(
-        "text", x = law$centre[[1L]] - 0.97 * half, y = law$centre[[2L]] - 0.86 * half,
-        label = vol, parse = TRUE, hjust = 0, size = 5.5 / .pt, family = font_family, colour = colour_ink
-      )
-  }
-  p
+  save_panel(panel, paste0("c_proj_", k), 32, 32)
 }
 
-for (key in names(laws)) {
-  law <- laws[[key]]
-  # labels on the glyph only when the ellipse is large enough to carry them;
-  # the n = 10,000 values are printed in the magnified inset instead
-  save_panel(plot_law(law, half_width, labels = law$n == 100), paste0("dens_", key), 36, 36)
-  if (law$n == 10000) {
-    save_panel(plot_law(law, half_width / 10, labels = FALSE), paste0("mag_", sub("_n10000", "", key)), 24, 24)
-  }
-}
-
-# --- Forest + quantile dots per corner -----------------------------------------
-
-method_short <- c(
-  "Newton-Raphson" = "NR", "L-BFGS-B" = "L-BFGS-B", "Firth" = "Firth",
-  "lsei" = "lsei", "GLS (oracle)" = "GLS at p*", "CIBERSORT" = "CIBERSORT",
-  "MuSiC" = "MuSiC", "RNA-Sieve" = "RNA-Sieve"
-)
-dot_methods <- c("lsei", "GLS (oracle)", "CIBERSORT", "MuSiC", "RNA-Sieve", best)
-forest_rows <- tibble::tribble(
-  ~algorithm, ~ci_method, ~ci_name,
-  "Newton-Raphson", "profile", "LR inversion",
-  "Newton-Raphson", "wald", "Wald",
-  "Newton-Raphson", "ilr", "ILR",
-  "L-BFGS-B", "wald", "Wald",
-  "L-BFGS-B", "ilr", "ILR"
-)
-forest_rows$colour <- unname(.ci_palette[ifelse(
-  forest_rows$ci_method == "profile", "LR inversion, known scales", .ci_labels[forest_rows$ci_method]
-)])
-forest_rows$label <- sprintf(
-  "{%s %s} · {%s %s}", forest_rows$colour, forest_rows$ci_name,
-  .base_method_palette[forest_rows$algorithm], method_short[forest_rows$algorithm]
-)
-stopifnot(!anyNA(forest_rows$colour), all(dot_methods %in% names(.base_method_palette)))
-method_label <- function(short) {
-  sprintf("{%s %s}", .base_method_palette[names(method_short)[match(short, method_short)]], short)
-}
-x_range <- c(-0.25, 1.25)
-simplex_band <- function() {
-  list(
-    annotate("rect", xmin = -Inf, xmax = 0, ymin = -Inf, ymax = Inf, fill = "grey93"),
-    annotate("rect", xmin = 1, xmax = Inf, ymin = -Inf, ymax = Inf, fill = "grey93")
+est <- dplyr::inner_join(d$estimates, shown, by = "algorithm")
+anchor_rmse <- d$rmse[d$rmse$ID == d$id_anchor, ]
+ci_anchor <- d$ci[d$ci$ID == d$id_anchor & d$ci$finite, ]
+ci_level <- function(lo, hi, truth) mean(lo <= truth & truth <= hi)
+anchor_ci <- list()
+for (k in names(contrasts)) {
+  tgt <- contrasts[[k]]
+  tr <- d$truth[[tgt]]
+  ek <- est[est$target == tgt, ]
+  rk <- anchor_rmse[anchor_rmse$target == tgt, c("algorithm", "rmse")]
+  rk <- dplyr::inner_join(rk, shown, by = "algorithm")
+  ek$short <- factor(ek$short, rev(shown$short))
+  # window: outermost of the 50 quantile dots of every method (levels 0.01 to
+  # 0.99), widened to hold the truth, so no dot is drawn over the labels
+  lim <- range(c(unlist(tapply(ek$estimate, ek$short, stats::quantile, probs = c(0.01, 0.99), na.rm = TRUE)), tr))
+  lim <- lim + c(-1, 1) * 0.06 * diff(lim)
+  true_line <- geom_vline(xintercept = tr, linetype = "22", linewidth = 0.35, colour = colour_ink)
+  x_axis <- theme(
+    axis.line.x = element_line(colour = colour_ink, linewidth = 0.25),
+    axis.ticks.x = element_line(colour = colour_ink, linewidth = 0.25),
+    axis.ticks.length.x = unit(0.6, "mm"),
+    axis.title.x = element_text(size = 5.5, margin = margin(0.5, 0, 0, 0))
   )
-}
-marquee_axis <- marquee::element_marquee(
-  family = font_family, size = 6, colour = colour_ink, margin = margin(0, 0.8, 0, 0, "mm")
-)
-
-opt <- benchmark$optimisation
-opt <- opt[opt$ID %in% corners$ID & opt$algorithm %in% dot_methods, c("ID", "algorithm", "celltype_1")]
-intervals <- benchmark$intervals[
-  benchmark$intervals$ID %in% corners$ID & benchmark$intervals$parameter == "celltype_1",
-] |>
-  dplyr::inner_join(forest_rows, by = c("algorithm", "ci_method"))
-cut_arrow <- grid::arrow(length = unit(0.9, "mm"), type = "closed")
-
-for (k in seq_len(nrow(corners))) {
-  id <- corners$ID[[k]]
-  p1_star <- corners$p1_star[[k]]
-  ci <- intervals[intervals$ID == id, ]
-  stopifnot(nrow(ci) == nrow(forest_rows))
-  ci$label <- factor(ci$label, rev(forest_rows$label))
-  ci$bias <- ci$mean_estimate - ci$mean_truth
-  ci$lo <- pmax(ci$mean_lower, x_range[[1L]])
-  ci$hi <- pmin(ci$mean_upper, x_range[[2L]])
-  forest <- ggplot(ci, aes(y = label, colour = colour)) +
-    simplex_band() +
-    geom_vline(xintercept = p1_star, linetype = "22", linewidth = 0.3, colour = colour_ink) +
-    geom_segment(aes(x = lo, xend = hi, yend = label), linewidth = 0.6) +
-    geom_segment(
-      data = ci[ci$mean_lower < x_range[[1L]], ],
-      aes(x = mean_estimate, xend = lo, yend = label), linewidth = 0.6, arrow = cut_arrow
-    ) +
-    geom_segment(
-      data = ci[ci$mean_upper > x_range[[2L]], ],
-      aes(x = mean_estimate, xend = hi, yend = label), linewidth = 0.6, arrow = cut_arrow
-    ) +
-    geom_point(aes(x = mean_estimate), size = 0.9) +
-    geom_text(
-      aes(x = x_range[[2L]], label = sprintf("%+.3f", bias)),
-      hjust = -0.15, size = 6 / .pt, family = font_family, colour = colour_ink
-    ) +
-    annotate(
-      "text", x = x_range[[2L]], y = Inf, label = "bias", hjust = -0.6, vjust = -0.3,
-      size = 6 / .pt, family = font_family, colour = colour_ink, fontface = "italic"
-    ) +
-    scale_colour_identity() +
-    scale_x_continuous(expand = c(0, 0)) +
-    scale_y_discrete(expand = expansion(add = c(0.6, 1.1))) +
-    coord_cartesian(xlim = x_range, clip = "off") +
-    labs(x = NULL, y = NULL) +
-    theme_slide(6) +
-    theme(axis.text.x = element_blank(), panel.grid.major = element_blank(), axis.text.y = marquee_axis)
-  est <- opt[opt$ID == id, ]
-  est$method <- factor(method_short[est$algorithm], rev(method_short[dot_methods]))
-  dots <- ggplot(est, aes(celltype_1, method, fill = algorithm, colour = algorithm)) +
-    simplex_band() +
-    geom_vline(xintercept = p1_star, linetype = "22", linewidth = 0.3, colour = colour_ink) +
+  # Quantile dot plots of the 1,000 estimates (50 dots per method), as fig02.
+  dots <- ggplot(ek, aes(estimate, short, fill = short)) +
+    true_line +
     ggdist::stat_dots(
-      quantiles = 50L, side = "top", scale = 0.95, linewidth = 0,
-      binwidth = unit(1.0, "mm"), overflow = "compress"
+      quantiles = 50L, side = "top", scale = 0.95, linewidth = 0.15, colour = "white",
+      binwidth = unit(0.85, "mm"), overflow = "compress", na.rm = TRUE
     ) +
-    scale_fill_manual(values = .base_method_palette) +
-    scale_colour_manual(values = .base_method_palette) +
-    scale_x_continuous(breaks = c(0, 0.5, 1), labels = c("0", "0.5", "1")) +
-    scale_y_discrete(labels = method_label) +
-    coord_cartesian(xlim = x_range, expand = FALSE) +
-    labs(x = expression(hat(p)[1]), y = NULL) +
-    theme_slide(6) +
-    theme(
-      panel.grid.major.y = element_blank(), axis.text.y = marquee_axis,
-      axis.title.x = element_text(size = 6, margin = margin(0, 0, 0, 0))
-    )
-  no_fill <- theme(plot.background = element_rect(fill = NA, colour = NA))
-  panel <- patchwork::wrap_plots(forest, dots, ncol = 1L, heights = c(1, 1.15)) +
-    patchwork::plot_annotation(theme = no_fill) &
-    theme(plot.margin = margin(1.6, 7, 0.3, 0.3, "mm"))
-  save_panel(panel, paste0("pan_", corners$family[[k]], "_", corners$n_tag[[k]]), 62, 46)
+    annotate("text", x = tr, y = Inf, label = "truth", vjust = -0.2, size = 5.5 / .pt,
+      family = font_family, colour = colour_ink) +
+    scale_fill_manual(values = method_colours) +
+    scale_y_discrete(sec.axis = dup_axis(name = NULL,
+      labels = sprintf("%.3f", rk$rmse[match(levels(ek$short), rk$short)]))) +
+    coord_cartesian(xlim = lim, expand = FALSE, clip = "off") +
+    labs(x = sprintf("estimate of %s", contrast_tex[[k]]), y = NULL, subtitle = "RMSE") +
+    theme_slide(5.5) +
+    x_axis +
+    theme(panel.grid.major = element_blank(),
+      plot.title.position = "plot",
+      plot.subtitle = element_text(hjust = 1, face = "bold", size = 5.5, margin = margin(0, 0, 0.3, 0, "mm")),
+      axis.text.y.left = element_text(colour = rev(shown$text), face = "bold"),
+      axis.text.y.right = element_text(colour = colour_ink, hjust = 0),
+      plot.margin = margin(0.3, 0.3, 0.3, 0.3, "mm"))
+  save_panel(dots, paste0("c_dots_", k), 62, 36)
+
+  # Mean 95% intervals of DeCovarT over the bulks where the interval exists.
+  ck <- ci_anchor[ci_anchor$target == tgt, ]
+  rows <- dplyr::summarise(ck, est = mean(estimate), lo = mean(lower), hi = mean(upper),
+    coverage = ci_level(lower, upper, truth), n = dplyr::n(), .by = "method") |>
+    dplyr::inner_join(ci_rows, by = "method")
+  rows$ci <- factor(rows$ci, rev(ci_rows$ci))
+  anchor_ci[[k]] <- dplyr::mutate(rows, target = tgt)
+  cat(sprintf("c %s: truth %.3f; %s\n", tgt, tr,
+    paste(sprintf("%s width %.3f cov %.3f (n %d)", rows$ci, rows$hi - rows$lo, rows$coverage, rows$n), collapse = "; ")))
+  cut_arrow <- grid::arrow(length = unit(0.8, "mm"), type = "closed")
+  rows$lo_c <- pmax(rows$lo, lim[[1L]])
+  rows$hi_c <- pmin(rows$hi, lim[[2L]])
+  forest <- ggplot(rows, aes(y = ci, colour = colour)) +
+    true_line +
+    geom_segment(data = rows[rows$lo < lim[[1L]], ], aes(x = est, xend = lo_c, yend = ci), linewidth = 0.6, arrow = cut_arrow) +
+    geom_segment(data = rows[rows$hi > lim[[2L]], ], aes(x = est, xend = hi_c, yend = ci), linewidth = 0.6, arrow = cut_arrow) +
+    # shortcut: only the 95% bounds are stored, so one level is drawn
+    ggdist::geom_pointinterval(aes(x = est, xmin = lo_c, xmax = hi_c), linewidth = 0.7, point_size = 1.4,
+      shape = 21, stroke = 0.5, point_fill = "white", point_colour = colour_ink) +
+    scale_colour_identity() +
+    scale_y_discrete(expand = expansion(add = c(0.6, 0.6)), sec.axis = dup_axis(name = NULL,
+      labels = sprintf("%.0f%%", 100 * rows$coverage[match(levels(rows$ci), as.character(rows$ci))]))) +
+    coord_cartesian(xlim = lim, expand = FALSE, clip = "off") +
+    labs(x = sprintf("DeCovarT interval of %s", contrast_tex[[k]]), y = NULL, subtitle = "coverage") +
+    theme_slide(5.5) +
+    x_axis +
+    theme(panel.grid.major = element_blank(),
+      plot.title.position = "plot",
+      plot.subtitle = element_text(hjust = 1, face = "bold", size = 5.5, margin = margin(0, 0, 0.3, 0, "mm")),
+      axis.text.y.left = element_text(colour = rev(ci_rows$text), face = "bold"),
+      axis.text.y.right = element_text(colour = colour_ink, hjust = 0),
+      plot.margin = margin(0.3, 0.3, 0.3, 0.3, "mm"))
+  save_panel(forest, paste0("c_ci_", k), 50, 22)
 }
+anchor_ci <- dplyr::bind_rows(anchor_ci)
 
-# --- c: share of the information from the means and the covariances -----------
+# --- d: RMSE relative to DeCovarT --------------------------------------------------
 
-share <- config |>
-  dplyr::filter(.data$arm == "single_cell", .data$f_target == 0.1) |>
-  dplyr::summarise(f_cov = mean(.data$f_cov), .by = c("cov_family", "n_cells", "proportions")) |>
-  dplyr::mutate(
-    n = factor(scales::label_comma()(.data$n_cells), c("100", "1,000", "10,000")),
-    composition = factor(.data$proportions, c("balanced", "moderately unbalanced", "highly unbalanced"))
-  )
-share_long <- rbind(
-  transform(share, source = "covariances", value = f_cov),
-  transform(share, source = "means", value = 1 - f_cov)
+rel <- d$rmse[d$rmse$cov_family == "EEV" & d$rmse$composition %in% c("C1", "C3", "C4"), ]
+ref <- rel[rel$algorithm == "DeCovarT (L-BFGS-B)", c("ID", "target", "rmse")]
+rel <- dplyr::inner_join(rel, dplyr::rename(ref, rmse_dc = "rmse"), by = c("ID", "target")) |>
+  dplyr::inner_join(shown, by = "algorithm")
+rel <- rel[rel$algorithm != "DeCovarT (L-BFGS-B)", ]
+rel$ratio <- rel$rmse / rel$rmse_dc
+rel$contrast <- factor(rel$target, rev(contrasts), rev(contrast_tex))
+rel$composition <- factor(rel$composition, c("C1", "C3", "C4"), c("C1, balanced", "C3", "C4"))
+rel$short <- factor(rel$short, shown$short)
+cat("d: ratio range by contrast:\n")
+print(as.data.frame(dplyr::summarise(rel, lo = min(ratio), hi = max(ratio), .by = c("contrast", "composition"))), digits = 3)
+panel <- ggplot(rel, aes(n_cells, ratio, colour = short)) +
+  geom_hline(yintercept = 1, colour = colour_ink, linewidth = 0.35) +
+  geom_line(data = rel[rel$n_genes == 80L, ], aes(group = short), linewidth = 0.35, alpha = 0.8) +
+  geom_point(aes(shape = factor(n_genes)), size = 0.9, stroke = 0.35,
+    position = position_dodge(width = 0.12)) +
+  scale_x_log10(breaks = FIG07_N, labels = c("250", "1k", "4k")) +
+  scale_y_log10(breaks = c(0.5, 1, 2, 5, 10), labels = c("0.5", "1", "2", "5", "10")) +
+  scale_colour_manual(NULL, values = method_colours) +
+  scale_shape_manual("G", values = c(`40` = 1, `80` = 16, `160` = 2)) +
+  facet_grid(composition ~ contrast) +
+  labs(x = "cells per bulk n", y = "RMSE / RMSE of DeCovarT") +
+  theme_slide(6) +
+  theme(legend.position = "bottom", legend.box = "vertical", legend.spacing.y = unit(0, "mm"),
+    legend.key.size = unit(2.6, "mm"), legend.text = element_text(size = 5.5),
+    legend.title = element_text(size = 5.5), legend.margin = margin(0, 0, 0, 0),
+    panel.spacing = unit(1.2, "mm"), strip.text = element_text(size = 5.5),
+    panel.border = element_rect(fill = NA, colour = colour_grid, linewidth = 0.3)) +
+  guides(colour = guide_legend(nrow = 2, override.aes = list(size = 1.2)),
+    shape = guide_legend(nrow = 1))
+save_panel(panel, "d", 78, 68)
+
+# --- e: RMSE against the contrast-specific Cramer-Rao SD -----------------------------
+
+z <- stats::qnorm(0.975)
+child <- c("CT3 - CT4", "CT1 - CT2")
+rm_ <- d$rmse[d$rmse$cov_family == "EEV" & d$rmse$target %in% child &
+  d$rmse$algorithm %in% c("DeCovarT (L-BFGS-B)", "GLS (oracle)"), ]
+rm_$cr_sd <- vapply(seq_len(nrow(rm_)), function(i) {
+  col <- if (rm_$algorithm[[i]] == "GLS (oracle)") "cr_width_gls_" else "cr_width_"
+  rm_[[paste0(col, rm_$target[[i]])]][[i]]
+}, numeric(1)) / (2 * z)
+rm_$contrast <- factor(rm_$target, child, c("CT3−CT4", "CT1−CT2"))
+rm_$method <- factor(ifelse(rm_$algorithm == "GLS (oracle)", "GLS, means-only bound", "DeCovarT, full bound"),
+  c("DeCovarT, full bound", "GLS, means-only bound"))
+cat("e: RMSE / CR SD, range by method and contrast:\n")
+print(as.data.frame(dplyr::summarise(rm_, lo = min(rmse / cr_sd), hi = max(rmse / cr_sd), .by = c("method", "contrast"))), digits = 3)
+panel <- ggplot(rm_, aes(cr_sd, rmse, colour = factor(n_cells), shape = method)) +
+  geom_abline(slope = 1, intercept = 0, linetype = "22", colour = colour_ink, linewidth = 0.35) +
+  geom_point(size = 1.1, stroke = 0.45) +
+  scale_x_log10() + scale_y_log10() +
+  scale_colour_manual("cells per bulk n", values = colorspace::sequential_hcl(4, "Blues 3")[3:1]) +
+  scale_shape_manual(NULL, values = c(16, 2)) +
+  facet_wrap(~contrast, ncol = 1, scales = "free") +
+  labs(x = "Cramér–Rao SD of the contrast", y = "RMSE", caption = "dashed: RMSE = Cramér–Rao SD") +
+  theme_slide(6) +
+  theme(legend.position = "bottom", legend.box = "vertical", legend.spacing.y = unit(0, "mm"),
+    legend.key.size = unit(2.6, "mm"), legend.margin = margin(0, 0, 0, 0),
+    legend.text = element_text(size = 5.5), legend.title = element_text(size = 5.5),
+    strip.text = element_text(size = 5.5), panel.spacing = unit(1.2, "mm"),
+    plot.caption = element_text(size = 5.5, colour = colour_ink, hjust = 0.5),
+    panel.border = element_rect(fill = NA, colour = colour_grid, linewidth = 0.3)) +
+  guides(shape = guide_legend(nrow = 2), colour = guide_legend(nrow = 1))
+save_panel(panel, "e", 52, 68)
+
+# --- f: DeCovarT interval calibration on the child contrasts ------------------------
+
+cal <- d$ci[d$ci$finite & d$ci$target %in% child, ] |>
+  dplyr::summarise(coverage = mean(lower <= truth & truth <= upper), width = mean(upper - lower),
+    n = dplyr::n(), .by = c("ID", "method", "target")) |>
+  dplyr::inner_join(cfg, by = "ID")
+cal$cr <- vapply(seq_len(nrow(cal)), function(i) cal[[paste0("cr_width_", cal$target[[i]])]][[i]], numeric(1))
+wilson <- function(x, n, z = 1.96) {
+  centre <- (x + z^2 / 2) / (n + z^2)
+  half <- z * sqrt(x * (n - x) / n + z^2 / 4) / (n + z^2)
+  cbind(centre - half, centre + half)
+}
+w <- wilson(cal$coverage * cal$n, cal$n)
+cal$nominal <- w[, 1] <= 0.95 & 0.95 <= w[, 2]
+cal$ci <- factor(cal$method, ci_rows$method, ci_rows$ci)
+cal$contrast <- factor(cal$target, rev(child), c("CT1−CT2", "CT3−CT4"))
+cal$ratio <- cal$width / cal$cr
+cal$glyph <- factor(paste(cal$contrast, ifelse(cal$nominal, "filled", "open")),
+  c("CT1−CT2 filled", "CT1−CT2 open", "CT3−CT4 filled", "CT3−CT4 open"))
+cat("f: by interval and composition (child contrasts, mean over the 9 G x n scenarios):\n")
+print(as.data.frame(dplyr::summarise(cal, coverage = mean(coverage), ratio = mean(ratio), n_bulks = mean(n),
+  .by = c("ci", "composition", "entropy"))[order(cal$ci[!duplicated(cal[c("ci", "composition")])]), ]), digits = 3)
+cat(sprintf("f: %d points; nominal within Wilson: %s\n", nrow(cal),
+  paste(sprintf("%s %d/%d", levels(cal$ci), tapply(cal$nominal, cal$ci, sum), tapply(cal$nominal, cal$ci, length)), collapse = ", ")))
+cat("f: coverage range by interval:\n")
+print(as.data.frame(dplyr::summarise(cal, lo = min(coverage), hi = max(coverage), ratio_lo = min(ratio), ratio_hi = max(ratio), .by = "ci")), digits = 3)
+# Reading key (ggarrow), in the empty lower left of the Wald facet (Wald
+# widths are all at or above the bound): arrows from a centre point, one per
+# direction, each labelled at its tip.
+key_facet <- factor("Wald", levels(cal$ci))
+key_x <- 0.85
+key_y <- 0.885
+arrows <- tibble::tibble(ci = key_facet,
+  x = key_x, y = key_y,
+  xend = c(key_x * 0.89, key_x / 0.89, key_x, key_x),
+  yend = c(key_y, key_y, key_y + 0.02, key_y - 0.02))
+arrow_labels <- tibble::tibble(ci = key_facet,
+  x = c(key_x * 0.89, key_x / 0.89, key_x, key_x), y = c(key_y + 0.003, key_y - 0.003, key_y + 0.022, key_y - 0.022),
+  label = c("narrower", "wider", "over-covers", "under-covers"),
+  hjust = 0.5, vjust = c(0, 1, 0, 1)) # horizontal labels on two rows: the facet is too narrow for one
+cal$nominal_glyph <- ifelse(cal$contrast == "CT1−CT2", 1, 2)
+cal <- cal[order(cal$entropy, decreasing = TRUE), ]
+panel <- ggplot(cal, aes(ratio, coverage)) +
+  geom_hline(yintercept = 0.95, colour = colour_ink, linewidth = 0.3, linetype = "22") +
+  geom_vline(xintercept = 1, colour = colour_ink, linewidth = 0.3, linetype = "22") +
+  ggarrow::geom_arrow_segment(data = arrows, aes(x = x, y = y, xend = xend, yend = yend), inherit.aes = FALSE,
+    linewidth = 0.45, colour = "grey35", arrow_head = ggarrow::arrow_head_wings(), length_head = 1.4) +
+  geom_text(data = arrow_labels, aes(x = x, y = y, label = label, hjust = hjust, vjust = vjust), inherit.aes = FALSE,
+    size = 4.8 / .pt, family = font_family, colour = "grey25") +
+  # open symbols for every point, filled on top where 0.95 lies in the Wilson interval
+  geom_point(aes(colour = entropy, shape = I(nominal_glyph)), size = 1.2, stroke = 0.5) +
+  geom_point(data = cal[cal$nominal, ], aes(colour = entropy, shape = contrast), size = 1.2, stroke = 0.5) +
+  colorspace::scale_colour_continuous_sequential(name = "composition entropy", palette = "Viridis", rev = FALSE,
+    breaks = c(0.557, 0.618, 0.721), labels = c("C4 0.56", "C3 0.62", "C1 0.72")) +
+  scale_shape_manual(NULL, values = c(`CT1−CT2` = 16, `CT3−CT4` = 17)) +
+  scale_x_log10(breaks = c(0.8, 1), labels = c("0.8", "1")) +
+  coord_cartesian(clip = "off") +
+  facet_wrap(~ci, nrow = 1) +
+  labs(x = "mean width / Cramér–Rao width", y = "coverage of the 95% interval",
+    caption = "open: 0.95 outside the Wilson 95% interval") +
+  theme_slide(6) +
+  theme(legend.position = "bottom", legend.box = "vertical", legend.key.size = unit(2.6, "mm"),
+    legend.margin = margin(0, 0, 0, 0), legend.spacing.y = unit(0, "mm"),
+    legend.text = element_text(size = 5.5), legend.title = element_text(size = 5.5),
+    strip.text = element_text(size = 5.5), panel.spacing = unit(2, "mm"),
+    plot.caption = element_text(size = 5.5, colour = colour_ink, hjust = 0.5),
+    plot.margin = margin(1, 1, 1, 1, "mm"),
+    panel.border = element_rect(fill = NA, colour = colour_grid, linewidth = 0.3)) +
+  guides(colour = guide_colourbar(barwidth = unit(30, "mm"), barheight = unit(1.6, "mm"), title.vjust = 0.9),
+    shape = guide_legend(nrow = 1, override.aes = list(size = 1.3)))
+save_panel(panel, "f", 64, 68)
+
+# --- values.tex -------------------------------------------------------------------
+
+fmt <- function(x, digits = 2) formatC(x, format = "f", digits = digits)
+rm_anchor <- function(alg, tgt) anchor_rmse$rmse[anchor_rmse$algorithm == alg & anchor_rmse$target == tgt]
+values <- c(
+  sprintf("\\newcommand{\\fcovbone}{%s}", fmt(anc$f_cov_b1)),
+  sprintf("\\newcommand{\\fcovbtwo}{%s}", fmt(anc$f_cov_b2)),
+  sprintf("\\newcommand{\\fcovbthree}{%s}", fmt(max(anc$f_cov_b3, 0))),
+  sprintf("\\newcommand{\\gainbone}{%s}", fmt(anc$gain_b1)),
+  sprintf("\\newcommand{\\infomeanbone}{%s}", fmt(anc$info_mean_b1, 1)),
+  sprintf("\\newcommand{\\infocovbone}{%s}", fmt(anc$info_cov_b1, 1)),
+  sprintf("\\newcommand{\\infomeanbtwo}{%s}", fmt(anc$info_mean_b2, 1)),
+  sprintf("\\newcommand{\\infocovbtwo}{%s}", fmt(anc$info_cov_b2, 1)),
+  sprintf("\\newcommand{\\infomeanbthree}{%s}", formatC(anc$info_mean_b3, format = "f", digits = 0, big.mark = "{,}")),
+  sprintf("\\newcommand{\\gainbtwo}{%s}", fmt(anc$gain_b2)),
+  sprintf("\\newcommand{\\corrwithin}{%s}", fmt(mean(c(d$corr["CT1", "CT2"], d$corr["CT3", "CT4"])))),
+  sprintf("\\newcommand{\\corrbetween}{%s}", fmt(mean(d$corr[1:2, 3:4]))), # used in maths mode
+  sprintf("\\newcommand{\\rmseDCbone}{%s}", fmt(rm_anchor("DeCovarT (L-BFGS-B)", "CT1 - CT2"), 3)),
+  sprintf("\\newcommand{\\rmseGLSbone}{%s}", fmt(rm_anchor("GLS (oracle)", "CT1 - CT2"), 3)),
+  sprintf("\\newcommand{\\rmseDCbtwo}{%s}", fmt(rm_anchor("DeCovarT (L-BFGS-B)", "CT3 - CT4"), 3)),
+  sprintf("\\newcommand{\\rmseGLSbtwo}{%s}", fmt(rm_anchor("GLS (oracle)", "CT3 - CT4"), 3)),
+  sprintf("\\newcommand{\\rmseDCbthree}{%s}", fmt(rm_anchor("DeCovarT (L-BFGS-B)", "parents"), 3)),
+  sprintf("\\newcommand{\\rmseGLSbthree}{%s}", fmt(rm_anchor("GLS (oracle)", "parents"), 3)),
+  sprintf("\\newcommand{\\screeone}{%s}", fmt(100 * d$scree$share[[1L]], 0)),
+  # method label colours of panel a (the darkened `text` colours of `shown`)
+  sprintf("\\definecolor{m%s}{HTML}{%s}", c("lsei", "dwls", "sieve", "redeconv", "mead", "gls", "decovart"),
+    sub("^#", "", toupper(shown$text)))
 )
-share_long$source <- factor(share_long$source, c("means", "covariances"))
-# direct labels of the two sources in the first bar of the first facet
-first <- share[share$cov_family == "EEV" & share$composition == "balanced" & share$n == "100", ]
-share_keys <- data.frame(
-  cov_family = "EEV", composition = factor("balanced", levels(share$composition)), n = first$n,
-  y = (1 - first$f_cov) / 2, label = "means"
-)
-share$lab <- scales::label_percent(accuracy = 1)(share$f_cov)
-is_first <- share$cov_family == "EEV" & share$composition == "balanced" & share$n == "100"
-share$lab[is_first] <- paste0("cov.\n", share$lab[is_first])
-panel_c <- ggplot(share_long, aes(n, value, fill = source)) +
-  geom_col(width = 0.86, position = position_stack(reverse = TRUE)) +
-  # covariance share printed inside the red segment, or just under it when thin
-  geom_text(
-    data = share, aes(
-      n, ifelse(f_cov >= 0.12, 1 - f_cov / 2, 1 - f_cov),
-      label = lab, lineheight = 0.9, vjust = ifelse(f_cov >= 0.12, 0.5, 1.4),
-      colour = f_cov >= 0.12
-    ),
-    inherit.aes = FALSE, size = 6 / .pt, family = font_family
-  ) +
-  geom_text(
-    data = share_keys, aes(n, y, label = label), inherit.aes = FALSE,
-    size = 6 / .pt, family = font_family, colour = "white", vjust = 0.5
-  ) +
-  scale_colour_manual(values = c(`TRUE` = "white", `FALSE` = colour_ink)) +
-  facet_grid(cov_family ~ composition, labeller = labeller(composition = function(x) sub(" unbalanced", "\nunbalanced", x))) +
-  scale_fill_manual(values = c(means = colour_mean, covariances = colour_cov)) +
-  scale_y_continuous(labels = scales::label_percent(), breaks = c(0, 0.5, 1), expand = c(0, 0)) +
-  coord_cartesian(ylim = c(0, 1), clip = "off") +
-  labs(x = "cells per bulk n", y = "share of the information on p") +
-  theme_slide() +
-  theme(panel.grid.major.x = element_blank(), panel.spacing.x = unit(2.5, "mm"), panel.spacing.y = unit(4, "mm"))
-save_panel(panel_c, "c_share", 96, 62)
-
-# --- d: gain of the best optimiser over GLS frozen at p* -----------------------
-
-gain <- rmse_all |>
-  dplyr::filter(.data$arm == "single_cell", .data$algorithm == best) |>
-  dplyr::mutate(
-    n = factor(scales::label_comma()(.data$n_cells), c("100", "1,000", "10,000")),
-    composition = factor(.data$proportions, c("balanced", "moderately unbalanced", "highly unbalanced"))
-  )
-n_colours <- stats::setNames(colorspace::sequential_hcl(4, "Blues 3")[1:3], c("100", "1,000", "10,000"))
-gain_ends <- gain |>
-  dplyr::summarise(f_cov = max(.data$f_cov), delta = stats::median(.data$delta[.data$f_cov == max(.data$f_cov)]), .by = c("cov_family", "n"))
-panel_d <- ggplot(gain, aes(f_cov, delta, colour = n)) +
-  geom_hline(yintercept = 0, linewidth = 0.3, colour = colour_ink) +
-  geom_line(aes(group = interaction(realisation, proportions, n)), linewidth = 0.25, alpha = 0.5) +
-  geom_linerange(aes(ymin = delta - 1.96 * delta_mcse, ymax = delta + 1.96 * delta_mcse), linewidth = 0.3) +
-  geom_point(aes(shape = composition), size = 0.9) +
-  facet_wrap(~cov_family, nrow = 1L) +
-  scale_colour_manual(values = n_colours) +
-  scale_shape_manual(values = c("balanced" = 16, "moderately unbalanced" = 17, "highly unbalanced" = 15)) +
-  scale_x_continuous(labels = scales::label_percent(), breaks = c(0, 0.25, 0.5, 0.75)) +
-  labs(
-    x = expression("realised covariance share " * f[cov]),
-    y = sprintf("RMSE(%s) − RMSE(GLS at p*)", method_short[[best]]),
-    colour = "n", shape = NULL
-  ) +
-  guides(colour = guide_legend(order = 1L), shape = guide_legend(order = 2L)) +
-  theme_slide() +
-  theme(
-    legend.position = "bottom", legend.box = "horizontal", legend.margin = margin(0, 0, 0, 0),
-    legend.text = element_text(size = 6), legend.title = element_text(size = 6),
-    legend.key.width = unit(2, "mm"), legend.spacing.x = unit(0.5, "mm"), panel.spacing = unit(3, "mm")
-  )
-save_panel(panel_d, "d_gain", 104, 62)
-
-# --- Checks against vignettes/R2-matched-core.qmd ------------------------------
-
-fcov_eev <- share |>
-  dplyr::filter(.data$cov_family == "EEV", .data$proportions == "balanced") |>
-  dplyr::arrange(.data$n_cells)
-cat("f_cov, EEV balanced, f* = 0.1, n = 100 / 1,000 / 10,000:", sprintf("%.3f", fcov_eev$f_cov), "(R2: 0.526 / 0.100 / 0.011)\n")
-nr_gain <- rmse_all |>
-  dplyr::filter(
-    .data$arm == "single_cell", .data$algorithm == "Newton-Raphson", .data$cov_family == "EEV",
-    .data$f_target == 0.1, .data$n_cells == 100
-  ) |>
-  dplyr::summarise(delta = mean(.data$delta), .by = "proportions")
-cat("NR - GLS(oracle), EEV, n = 100, f* = 0.1:", paste(sprintf("%s %.3f", nr_gain$proportions, nr_gain$delta), collapse = "; "), "(R2: -0.045 / -0.107 / -0.134)\n")
-prof <- intervals[intervals$ci_method == "profile", c("ID", "coverage")]
-cat("NR LR-inversion coverage at the corners:", paste(sprintf("%s %.2f", prof$ID, prof$coverage), collapse = "; "), "\n")
-mod <- nr_gain$delta[nr_gain$proportions == "moderately unbalanced"]
-if (abs(mod - (-0.107)) > 0.005) stop("NR gain at EEV / moderately unbalanced / n = 100 is ", round(mod, 3), ", not -0.107 as in R2.")
+writeLines(c("% Written by article/scripts/fig03_matched_core.R; do not edit.", values),
+  file.path(out_dir, "values.tex"))
+cat(values, sep = "\n")

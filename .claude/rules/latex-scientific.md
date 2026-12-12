@@ -151,19 +151,49 @@ TikZ, pgfplots, and `curve2e`. Do not use PSTricks. Its pictures need
   full-canvas white rectangle. After any PDF-to-SVG conversion, delete a
   converter-added white page rectangle.
 
-### Fonts (default)
+### Fonts
 
-STIX Two Math for equations. Diagram labels use **Noto Sans** when it is
-installed on the system (same default as `slide_family()` in ggplot figures);
-use **TeX Gyre Heros** only when Noto is absent (bundled with TeX Live). Both
-are system fonts Inkscape can edit as live text.
+Two pairings. Journal policy first, then whether the figure is a Quarto
+computational diagram, then which of those faces is installed on Linux and
+Windows. No other label or maths faces.
+
+**Journal** (default). Nature and Bioinformatics specify Helvetica or Arial
+for figures. Labels use **TeX Gyre Heros** (a Helvetica-metric face shipped
+with TeX Live on Linux and Windows). Equations use **STIX Two Math** (also in
+TeX Live). This pairing covers publication figures, ggplot labels
+(`data-visualisation`), posters, standalone TikZ, and plate diagrams.
+
+**Diagrams.** **TeX Gyre Heros + Fira Math**, only for a computational schema
+drawn as a Quarto `{.tikz}` block (an architecture or an inference pipeline).
+Fira Math is heavier than STIX and reads oddly beside journal maths, so it is
+not used in plots, posters, plates, standalone figures, or the manuscript. If
+Fira Math is not installed, keep STIX Two Math. The CTAN package is
+`firamath`; it is not in every TeX Live install.
+
+If Heros itself is missing, use Arial, then Helvetica — the names those
+journals print. Do not substitute another sans.
 
 ```latex
 \usepackage{amsmath}               % before unicode-math
 \usepackage{fontspec}
 \usepackage{unicode-math}          % no amssymb or bm; use \symbf
 \setmathfont{STIX Two Math}
-\setmainfont{Noto Sans}[Ligatures=CommonOff] % figure sources; Heros if Noto missing
+\IfFontExistsTF{TeX Gyre Heros}{%
+  \setmainfont{TeX Gyre Heros}[Ligatures=CommonOff]%
+}{%
+  \IfFontExistsTF{Arial}{%
+    \setmainfont{Arial}[Ligatures=CommonOff]%
+  }{%
+    \setmainfont{Helvetica}[Ligatures=CommonOff]%
+  }%
+}
+```
+
+Quarto computational schema only — same label font, maths swapped when
+`firamath` is installed:
+
+```latex
+\IfFontExistsTF{Fira Math}{\setmathfont{Fira Math}}{\setmathfont{STIX Two Math}}
 ```
 
 In a figure source, set the diagram sans as the main font: a TikZ
@@ -171,7 +201,10 @@ In a figure source, set the diagram sans as the main font: a TikZ
 leaves Latin Modern in some labels. `Ligatures=CommonOff` keeps "fi" and "fl"
 as two letters: ligature glyphs carry no Unicode, so Inkscape drops them from
 the SVG text. In a manuscript, keep the body font and use
-`\setsansfont{Noto Sans}` (or Heros) with `font=\sffamily` in TikZ styles.
+`\setsansfont{TeX Gyre Heros}` (Arial, then Helvetica, only when Heros is not
+installed) with `font=\sffamily` in TikZ styles. The standalone SVG pipeline
+below is the journal pairing. A Quarto computational schema uses the diagrams
+pairing in its TikZ header and is exported as a portable SVG, text outlined.
 
 ### TikZ figures: SVG first, PDF last
 
@@ -180,7 +213,7 @@ schematics). R plots follow `data-visualisation`; Quarto `{.tikz}` blocks
 get the portable SVG only (`graphical-models`).
 
 Inkscape is the vector target. Each figure gets an **editable** SVG (labels
-as live sans text (Noto Sans by default), maths as exact outlines or TexText
+as live sans text (TeX Gyre Heros by default), maths as exact outlines or TexText
 objects) and a
 **portable** SVG (all glyphs as outlines). The PDF is rendered from the
 portable SVG, never from the editable one.
@@ -272,8 +305,9 @@ against this rule and produce a short report:
 4. References: `cleveref` preferred over manual `Eq.~\ref`.
 5. Code: `minted` + `-shell-escape`; if `listings`, UTF-8 `literate` or accent risk.
 6. Graphics: R plots as SVG-derived PDF; TikZ figures SVG-first (editable +
-   portable SVG, PDF from the portable one); STIX Two Math for maths, TeX
-   Gyre Heros for labels; no PSTricks.
+   portable SVG, PDF from the portable one); journal pairing (TeX Gyre Heros,
+   STIX Two Math) except a Quarto computational `{.tikz}` schema (Fira Math);
+   no PSTricks.
 7. Packages: `siunitx`, `booktabs`, `tcolorbox[most]` callouts when used.
 8. Bibliography: citekeys resolvable; no invented `\cite{}`.
 9. Glossaries: `\gls` used consistently when `glossaries` is loaded.

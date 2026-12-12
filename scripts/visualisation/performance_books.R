@@ -290,14 +290,16 @@ plot_rmse_aitchison_dots <- function(
     intervals <- intervals[intervals$parameter == "celltype_1", ]
   }
   # Profile intervals refit from the bulk whatever the solver: keep them
-  # once, under Newton-Raphson (benchmarks run before 2.5.0 repeat them).
+  # once, under Newton-Raphson (benchmarks run before 2.5.0 repeat them);
+  # round-4 fig07 has the L-BFGS-B fit only.
   intervals <- intervals[
     !grepl("^profile", intervals$ci_method) |
-      .base_method(intervals$algorithm) == "Newton-Raphson",
+      .base_method(intervals$algorithm) %in%
+        c("Newton-Raphson", "DeCovarT (L-BFGS-B)"),
   ]
   intervals$algorithm <- .method_factor(intervals$algorithm)
   labels <- .ci_labels
-  if (identical(figure, "fig05")) {
+  if (figure %in% c("fig05", "fig07")) {
     # No nuisance parameter is profiled at known scales.
     labels[["profile"]] <- "LR inversion, known scales"
   }

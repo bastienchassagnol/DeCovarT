@@ -62,8 +62,10 @@ not depend on the solver that produced \code{p_hat};
 \item \code{bootstrap}: percentile interval of a parametric bootstrap refitted by
 \code{ci$optimiser} (single-cell model at known scales: \code{ci$n_cells_sdlog}
 draws an uncertain cell count, see \code{\link[=bootstrap_single_cell]{bootstrap_single_cell()}});
-\item \code{oracle}: \code{p_hat} plus or minus the Wald half-width evaluated at the
-true composition.
+\item \code{oracle}: \code{p_hat} plus or minus the Wald half-width from the expected
+Fisher information at the true composition (single-cell model:
+\code{\link[=expected_fisher_single_cell]{expected_fisher_single_cell()}} with \eqn{n=c^2/\phi}, efficient
+information when the scales are estimated).
 }
 
 For the single-cell model, \verb{_reml} appended to \code{wald}, \code{ilr} or

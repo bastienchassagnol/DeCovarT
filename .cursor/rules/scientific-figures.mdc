@@ -34,7 +34,8 @@ Try these in order. Stop at the first one that works.
 
 | Content | Tool |
 | --- | --- |
-| Pipeline or workflow whose steps carry equations, distributions or model notation (LaTeX or Quarto) | TikZ `standalone` source; Quarto `{.tikz}` block with the `graphical-models` preamble |
+| Pipeline or plate for a journal figure (LaTeX, or Quarto `{.tikz}`) | TikZ with the journal pairing in `latex-scientific` (TeX Gyre Heros + STIX Two Math); plates use the `graphical-models` preamble |
+| Computational schema that exists only as a Quarto `{.tikz}` block | TikZ with the diagrams pairing in `latex-scientific` (TeX Gyre Heros + Fira Math) |
 | Workflow, decision path or architecture without maths (Quarto, Markdown) | Mermaid (`quarto-presentations` rule) |
 | Generative model, plates | `graphical-models` (`bayesnet`) |
 | Curved outlines, traced shapes | `curve2e` (`latex-scientific`) |
@@ -66,6 +67,7 @@ Try these in order. Stop at the first one that works.
   deficiency.
 - Missing is distinct from zero.
 - Inspect at final size (column width, slide, poster) before calling a
-  figure done; fonts follow `latex-scientific` (Noto Sans, STIX Two Math).
+  figure done; fonts follow `latex-scientific` (TeX Gyre Heros + STIX Two Math;
+  Fira Math only on a Quarto computational TikZ schema).
 - Record every transform, exclusion and smoothing choice in the figure
   script or caption.

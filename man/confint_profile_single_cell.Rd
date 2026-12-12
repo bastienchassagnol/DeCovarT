@@ -14,7 +14,8 @@ confint_profile_single_cell(
   epsilon = 1e-08,
   itmax = 100L,
   mean_scale = NULL,
-  variance_scale = NULL
+  variance_scale = NULL,
+  contrast = NULL
 )
 }
 \arguments{
@@ -42,9 +43,18 @@ when the scales are known.}
 \item{mean_scale, variance_scale}{Optional known scales, as in
 \code{\link[=restricted_mle_single_cell]{restricted_mle_single_cell()}}; the interval then inverts the
 likelihood ratio at those scales with the \eqn{\chi^2_1} cut-off.}
+
+\item{contrast}{Optional linear contrasts \eqn{\boldsymbol{u}^\top
+\boldsymbol{p}} to profile instead of the coordinates: a numeric
+vector of length \eqn{J} or a matrix with one row per contrast and
+one column per cell type. Each row must vary across cell types. The
+restricted fit holds \eqn{\boldsymbol{u}^\top\boldsymbol{p}} fixed on
+the simplex, and the profile search runs over
+\eqn{[\min_j u_j, \max_j u_j]}. \code{celltypes} is then ignored.}
 }
 \value{
-A matrix with columns \code{estimate}, \code{lower} and \code{upper}.
+A matrix with columns \code{estimate}, \code{lower} and \code{upper}, one row
+per cell type, or per row of \code{contrast} when given.
 }
 \description{
 Inverts the likelihood-ratio test for one coordinate of the profile

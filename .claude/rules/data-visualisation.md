@@ -25,10 +25,12 @@ disables it).
 
 - `theme_slide()` on every ggplot (code, colour roles and multi-panel sizes in
   `references/ggplot2-production.md`; `slide_family()` in `fonts.md`).
-- Fonts: default sans **Noto Sans** when it is installed (`slide_family()` in
-  `fonts.md`); otherwise a file in project `fonts/`, then `systemfonts`, then the
-  device (`system_fonts` in `svglite`). Mixed faces or text boxes use `marquee`;
-  no `showtext`, `extrafont` or `ggtext`.
+- Fonts: journal sans **TeX Gyre Heros** (`slide_family()` in `fonts.md`).
+  If that family is not visible, **Arial**, then **Helvetica** (the faces
+  Nature and Bioinformatics name), then the device sans — and say which
+  family was used. A single family in project `fonts/` overrides this.
+  Mixed faces or text boxes use `marquee`; no `showtext`, `extrafont` or
+  `ggtext`.
 - Devices, SVG first: vector with `svglite::svglite`, raster with `ragg`
   (`ggsave(..., device = ragg::agg_png)`) on a white background, size and
   resolution stated in the call. Never `pdf()` or `cairo_pdf`. A venue or
@@ -47,6 +49,15 @@ disables it).
 
 - **Distributions:** `ggdist` rainclouds when shape matters; report the binning
   rule for histograms.
+- **Intervals:** `ggdist::geom_pointinterval()` for an estimate with a
+  confidence or credible interval. Default to three nested levels, 50%, 90%
+  and 95%, as three rows sharing the point and carrying `.width` of `0.50`,
+  `0.90` and `0.95` with the matching `xmin` and `xmax`. `ggdist` draws the
+  thicker line on the inner interval. Name the interval and the three levels
+  in the caption. One precomputed interval and no inner levels: `geom_pointrange()`.
+  A continuous estimate along a covariate: `ggdist::geom_lineribbon()`. The
+  distribution itself is the question: `ggdist::stat_halfeye()`. `geom_errorbar()`
+  is not the default.
 - **Benchmarks:** forest or dot-whisker plots; facet the metrics; do not map
   two primary metrics to colour and size.
 - **Heatmaps:** `geom_tile()` by default; `ComplexHeatmap` only for rich

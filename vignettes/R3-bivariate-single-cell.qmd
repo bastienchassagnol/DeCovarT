@@ -685,6 +685,6 @@ scalar MLE.
   [generative model and optimisation](02-1-single-cell-generative-optimisation.html)
 - Single-cell intervals and tests:
   [inference](02-2-single-cell-inference.html)
-- Twenty genes, three types, both laws: [matched core](R2-matched-core.html)
+- Four types in two pairs, 40 to 160 genes: [matched core](R2-matched-core.html)
 
 ## References

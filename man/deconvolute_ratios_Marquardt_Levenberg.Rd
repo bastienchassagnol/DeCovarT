@@ -5,6 +5,7 @@
 \alias{deconvolute_ratios_cibersort}
 \alias{deconvolute_ratios_rlm}
 \alias{deconvolute_ratios_nnls}
+\alias{deconvolute_ratios_ols}
 \alias{deconvolute_ratios_deconrnaseq}
 \alias{deconvolute_ratios_Marquardt_Levenberg}
 \alias{deconvolute_ratios_simulated_annealing}
@@ -18,6 +19,8 @@ deconvolute_ratios_cibersort(y, mean_signature_matrix)
 deconvolute_ratios_rlm(y, mean_signature_matrix)
 
 deconvolute_ratios_nnls(y, mean_signature_matrix)
+
+deconvolute_ratios_ols(y, mean_signature_matrix)
 
 deconvolute_ratios_deconrnaseq(y, mean_signature_matrix)
 
@@ -144,7 +147,10 @@ recovering sample-specific latents is a Bayesian / MAP problem
 \itemize{
 \item \code{deconvolute_ratios_cibersort()}: Linear baseline
 \eqn{\hat{\boldsymbol{y}}=\boldsymbol{\mu}\hat{\boldsymbol{p}}} via nu-SVR
-(CIBERSORT-style); no covariance prior is used.
+(CIBERSORT-style); no covariance prior is used. As in CIBERSORT
+\insertCite{newmanRobustEnumerationCell2015}{DeCovarT}, the signature is
+standardised by its global mean and standard deviation and the bulk by
+its own before the fit.
 
 \item \code{deconvolute_ratios_rlm()}: Robust linear model
 \eqn{\boldsymbol{y}\approx\boldsymbol{\mu}\boldsymbol{p}}
@@ -154,6 +160,13 @@ recovering sample-specific latents is a Bayesian / MAP problem
 \item \code{deconvolute_ratios_nnls()}: Non-negative least squares
 for \eqn{\boldsymbol{y}\approx\boldsymbol{\mu}\boldsymbol{p}}
 (\code{\link[nnls:nnls]{nnls::nnls()}}), then simplex projection.
+
+\item \code{deconvolute_ratios_ols()}: Ordinary least squares
+for \eqn{\boldsymbol{y}\approx\boldsymbol{\mu}\boldsymbol{p}} without
+any constraint, then renormalisation: negative coefficients are set to
+zero and the rest divided by their sum. All entries are \code{NA} when no
+coefficient is positive. This is the usual naive practice; unlike
+\code{deconvolute_ratios_deconrnaseq()}, the simplex is imposed after the fit.
 
 \item \code{deconvolute_ratios_deconrnaseq()}: Equality- and
 inequality-constrained least squares on the simplex
