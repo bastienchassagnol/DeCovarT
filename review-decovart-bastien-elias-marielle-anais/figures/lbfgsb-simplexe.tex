@@ -1,0 +1,41 @@
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\usepackage{amsmath}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\definecolor{ink}{HTML}{1F2937}
+\definecolor{main}{HTML}{1d4e89}
+\definecolor{second}{HTML}{c45c26}
+\begin{document}
+\begin{tikzpicture}[x=1.15cm,y=1.15cm,>=stealth,every node/.style={text=ink}]
+  % Positive orthant and the closure onto the unit simplex (J = 2).
+  \fill[main!8] (0,0) rectangle (3.6,3.6);
+  \draw[->,semithick] (0,0) -- (3.85,0) node[right] {$w_1$};
+  \draw[->,semithick] (0,0) -- (0,3.85) node[above] {$w_2$};
+  \draw[very thick,second] (2.6,0) -- (0,2.6);
+  \node[second,anchor=west,inner sep=1pt] at (1.55,2.25) {$w_1+w_2=1$};
+
+  \draw[dashed,main] (0,0) -- (3.15,1.35);
+  \fill[main] (2.52,1.08) circle[radius=1.5pt] node[above=2pt] {$w$};
+  \fill[second] (1.82,0.78) circle[radius=1.6pt] node[below right=1pt] {$p$};
+
+  \draw[dashed,ink!70] (0,0) -- (2.15,0);
+  \fill[ink] (1.85,0) circle[radius=1.4pt] node[below=3pt] {$w_2=0$};
+  \fill[second] (2.6,0) circle[radius=1.6pt] node[above right=1pt] {$p=(1,0)$};
+
+  \begin{scope}[xshift=5.5cm]
+    \draw[->,semithick] (0,0) -- (3.4,0) node[right] {$p_1$};
+    \draw[thick] (0,0) -- (3.2,0);
+    \foreach \x/\lab in {0/0,1.6/0{,}5,3.2/1} {
+      \draw (\x,0.08) -- (\x,-0.08) node[below] {\lab};
+    }
+    \fill[main] (0.55,0) circle[radius=1.5pt];
+    \fill[main] (2.15,0) circle[radius=1.5pt];
+    \node[main,anchor=south] at (1.35,0.18) {Newton, $\operatorname{softmax}(V\rho)$};
+    \fill[second] (0,0) circle[radius=1.6pt];
+    \fill[second] (3.2,0) circle[radius=1.6pt];
+    \node[second,anchor=north] at (1.6,-0.55) {L-BFGS-B, zéros exacts};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

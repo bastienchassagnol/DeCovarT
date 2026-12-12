@@ -1,0 +1,32 @@
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\usepackage{amsmath}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\definecolor{ink}{HTML}{1F2937}
+\definecolor{main}{HTML}{1d4e89}
+\definecolor{second}{HTML}{c45c26}
+\definecolor{third}{HTML}{2e7d4f}
+\begin{document}
+\begin{tikzpicture}[>=stealth,every node/.style={text=ink,font=\small}]
+  % Same spectrum, three orientations: the flat EEV family at the anchor.
+  \draw[->] (-2.4,-1.7) -- (4.6,-1.7) node[right] {gène 1};
+  \draw[->] (-2.4,-1.7) -- (-2.4,2.6) node[above] {gène 2};
+
+  \begin{scope}[shift={(-0.6,-0.2)},rotate=18]
+    \draw[main,thick,fill=main!12] (0,0) ellipse (1.35 and 0.48);
+  \end{scope}
+  \fill[main] (-0.6,-0.2) circle[radius=1.3pt] node[below left=1pt] {$j=1$};
+
+  \begin{scope}[shift={(2.15,0.15)},rotate=78]
+    \draw[second,thick,fill=second!12] (0,0) ellipse (1.35 and 0.48);
+  \end{scope}
+  \fill[second] (2.15,0.15) circle[radius=1.3pt] node[below right=1pt] {$j=2$};
+
+  \begin{scope}[shift={(0.85,1.55)},rotate=138]
+    \draw[third,thick,fill=third!12] (0,0) ellipse (1.35 and 0.48);
+  \end{scope}
+  \fill[third] (0.85,1.55) circle[radius=1.3pt] node[above=1pt] {$j=3$};
+\end{tikzpicture}
+\end{document}
