@@ -107,9 +107,10 @@ transformation]
 
 
 
-\begin{figure}[tbp]
+\clearpage
+\begin{figure*}[p]
   \centering
-  \includegraphics[width=\textwidth]{"figs/Figure 2_ the synthetic simulation framework.jpg"}
+  \includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{"figs/Figure 2_ the synthetic simulation framework.jpg"}
   \caption{Synthetic simulation framework.
     Panel~A, left to right and top to bottom:
     Gram--Schmidt / spectral construction of the mean profiles;
@@ -119,11 +120,13 @@ transformation]
     Panel~B: root-mean-square error, Aitchison distance on the simplex,
     and the split between theoretical failure of the likelihood and numerical failure of the solver.}
   \label{fig:scenarios}
-\end{figure}
+\end{figure*}
+\clearpage
 
-\begin{figure}[tbp]
+\clearpage
+\begin{figure*}[p]
   \centering
-  \includegraphics[width=\textwidth]{figs/Fig4_HD_framework.png}
+  \includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{figs/Fig4_HD_framework.png}
   \caption{Covariance-driven scenario.
     Top left: unscaled mean signature \(\boldsymbol{\mu}\);
     types 1 and 2 share the high-cosine block, type 3 carries the contrasting block.
@@ -134,7 +137,8 @@ transformation]
     Forests: mean confidence interval of each method and interval construction, with its coverage and width,
     for those two regimes.}
   \label{fig:hd}
-\end{figure}
+\end{figure*}
+\clearpage
 
 \section{Review of deconvolution algorithms leveraging cell-type-specific variances}
 \label{app:review}
@@ -1376,7 +1380,7 @@ Model \eqref{eq:sc-model} of Section~\ref{sec:sc-tailored}, derived under (B1)--
   \end{tabular}
 \end{table}
 
-\todo[inline]{Implement the denoised variants of Table~\ref{tab:sc-factorial} and compare all six in an ADEMP study,
+\todo[inline]{Implement the denoised variants of Table~\ref{tab:sc-factorial} and compare all six in a simulation study,
 with the bulk Poisson term of Appendix~\ref{app:which-covariance} switched on and off.}
 
 \subsubsection{Which within-type covariance enters the bulk}
@@ -1924,7 +1928,7 @@ Full derivations, worked examples and a figure in the
 
 \begin{figure}[tbp]
   \centering
-  \includegraphics[width=\textwidth]{figs/fig_trust_region_steps.pdf}
+  \includegraphics[width=\textwidth,height=0.62\textheight,keepaspectratio]{figs/fig_trust_region_steps.pdf}
   \caption{Trust-region step control of \texttt{stats::nlminb} on the single-cell profile log-likelihood
     \(\ell^{\ast}\) (\(J=3\), \(G=10\), \(n=10^{4}\) cells, cell sizes \((1,2,5)\), true fractions \((0.6,0.3,0.1)\)), started near
     the corner \(\boldsymbol{p}=(0.02,0.02,0.96)\). Every trial is an objective evaluation of \texttt{nlminb}; an iterate (black dot)
@@ -2570,7 +2574,7 @@ Formulas and simulations in the
 Notation: \(\boldsymbol{e}=\hat{\boldsymbol{p}}-\boldsymbol{p}^{\star}\).
 
 \begin{itemize}
-  \item framing: ADEMP, with absolute, angular, association, inference and optimisation scores kept in separate
+  \item framing: absolute, angular, association, inference and optimisation scores kept in separate
         tables and no composite score
         \cite{morrisUsingSimulationStudies2019,sturmComprehensiveEvaluationTranscriptomebased2019}
   \item regression-type scores
@@ -2796,7 +2800,7 @@ appendix S7 of the package site (\vignette{S7-single-cell-network-driven.html}{S
 
 \begin{figure}[tbp]
   \centering
-  \includegraphics[width=\textwidth]{figs/figS_matched_core_appendix.pdf}
+  \includegraphics[width=\textwidth,height=0.62\textheight,keepaspectratio]{figs/figS_matched_core_appendix.pdf}
   \caption{Matched core, complements to Figure~\ref{fig:sc-hierarchical}.
     (a) Top: purified profiles of the anchor scenario (EEV, \(\varrho_{12}=0.90\), \(G=80\)) in the MclustDR plane,
     the compared pair in colour (orange and blue), the other types in grey; black line, quadratic discriminant

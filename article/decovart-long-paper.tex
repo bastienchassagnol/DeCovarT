@@ -1,30 +1,19 @@
-\documentclass[pdflatex, sn-nature]{sn-jnl}
+\documentclass[numbered,unnumsec,webpdf,contemporary,large]{oup-authoring-template}
+\pdfminorversion=5
 
-%%%% Standard Packages
-%%<additional latex packages if required can be included here>
-
-\usepackage{graphicx}%
-\usepackage{multirow}%
-\usepackage{amsmath, amssymb, amsfonts, cancel}%
-\usepackage{amsthm}%
-\usepackage[title]{appendix}%
-\usepackage{xcolor}%
+%%%% Packages not already loaded by oup-authoring-template
+\usepackage{cancel}%
 \usepackage{textcomp}%
 \usepackage{manyfoot}%
 \usepackage{booktabs}%
 \usepackage{tabularx}%
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}%
-\usepackage{algorithm}%
-\usepackage{algorithmicx}%
-\usepackage{algpseudocode}%
-\usepackage{listings}%
-\usepackage{enumitem}%
 \usepackage{float}%
-\usepackage{array}%
-\usepackage{tikz}%
+% figure* ignores [H]. A float page plus \clearpage keeps each figure and its title on one page.
+\renewcommand{\dblfloatpagefraction}{0.5}
+\renewcommand{\floatpagefraction}{0.5}
 \usepackage{xurl}%
 \usetikzlibrary{bayesnet,positioning,fit,calc}%
-\setlist[itemize]{leftmargin=1.5em,itemsep=0.2em,topsep=0.3em,parsep=0pt}
 
 % to add notes
 \usepackage[colorinlistoftodos]{todonotes}
@@ -45,8 +34,9 @@
 \usepackage{multicol}
 
 \input{macros}
+\newcommand{\societylogo}{}
 
-% Links to the package website and repository (hyperref is loaded by sn-jnl).
+% Links to the package website and repository (hyperref is loaded by the class).
 \newcommand{\vignette}[2]{\href{https://bastienchassagnol.github.io/DeCovarT/articles/#1}{#2}}
 \newcommand{\repo}[2]{\href{https://github.com/bastienchassagnol/DeCovarT/#1}{#2}}
 
@@ -159,119 +149,108 @@
   (\(p_{j}=0\)) and its multiplier may be positive; it identifies the constraints that determine
   the optimum}}
 
+\newglossaryentry{celltype}{name={cell type},sort={cell type},
+  description={annotated category of cells whose proportion in a bulk sample is estimated; written
+  cell-type when it modifies a noun (cell-type proportions). Grouped synonyms, not used: cell population,
+  subpopulation}}
+\newglossaryentry{sample}{name={sample},sort={sample},
+  description={the biological unit that is measured: one bulk library, one donor or one pool of gastruloids.
+  Grouped synonyms, not used: specimen}}
+\newglossaryentry{bulkprofile}{name={bulk profile},sort={bulk profile},
+  description={the measured expression vector of one bulk sample, over the selected genes. Grouped synonyms,
+  not used: bulk transcriptome, bulk analysis}}
+\newglossaryentry{screference}{name={single-cell reference},sort={single-cell reference},
+  description={the annotated single-cell RNA-seq dataset from which every cell-type signature is estimated.
+  Grouped synonyms, not used: single cells, reference population}}
+\newglossaryentry{signature}{name={cell-type signature},sort={cell-type signature},
+  description={the mean expression \(\tilde{\boldsymbol{\mu}}_{\cdot j}\) and the within-type covariance
+  \(\boldsymbol{\Sigma}_{W,j}\) of one cell type, estimated from the single-cell reference. Grouped synonyms,
+  not used: reference profile, purified profile, signature matrix (for the mean alone)}}
+\newglossaryentry{proportions}{name={cell-type proportions},sort={cell-type proportions},
+  description={the proportions \(p_{ji}\) of the cell types in bulk sample \(i\), on the simplex; the vector
+  \(\boldsymbol{p}_{\cdot i}\) is the composition of the sample. Grouped synonyms, not used: ratios,
+  fractions, abundances}}
+\newglossaryentry{simulation}{name={simulation},sort={simulation},
+  description={a simulation framework, that is a generator and its factorial design (the simple and the
+  advanced simulation); one configuration of its design parameters is a scenario. Grouped synonyms, not used:
+  experiment, toy model, setting, and scenario for a whole simulation}}
+\newglossaryentry{withincov}{name={within-type covariance},sort={within-type covariance},
+  description={the gene--gene covariance \(\boldsymbol{\Sigma}_{W,j}\) of the cells of one type; the bulk
+  covariance is \(\boldsymbol{S}_{W}(\boldsymbol{p})=\sum_{j}p_{j}\boldsymbol{\Sigma}_{W,j}\). Grouped
+  synonyms, not used in the main paper: precision matrix, network}}
+
 \raggedbottom
 
 \begin{document}
     \title[DeCovarT: a Covariance-driven statistical framework to retrieve the cellular composition of bulk transcriptomic profiles]{DeCovarT: a Covariance-driven statistical framework to retrieve the cellular composition of bulk transcriptomic profiles}
 
-    \author*[1,2]{\fnm{Bastien} \sur{Chassagnol}}
-    \email{bastien\_chassagnol@laposte.net}
-    \equalcont{B.C.\ and M.P.\ contributed equally to this work.}
+    \journaltitle{Bioinformatics}
+    \pubyear{}
+    \copyrightyear{}
+    \appnotes{Original Paper}
+    \subtitle{Gene expression}
 
-    \author[3]{\fnm{Marielle} \sur{P\'{e}r\'{e}}}
-    \email{marielle.pere@inria.fr}
-    \equalcont{B.C.\ and M.P.\ contributed equally to this work.}
+    \author[1,2,$\ast$]{Bastien Chassagnol}
+    \author[3]{Marielle P\'{e}r\'{e}}
+    \author[1]{Mohamad Al Charif}
+    \author[2]{Gr\'{e}gory Nuel}
+    \author[4]{Etienne Becht}
+    \author[5]{Elias Ventre}
+    \author[1]{Ana\"{i}s Baudot}
 
-    \author[1]{\fnm{Mohamad} \sur{Al Charif}}
-
-    \author[2]{\fnm{Gr\'{e}gory} \sur{Nuel}}
-    \email{nuel@math.cnrs.fr}
-
-    \author[4]{\fnm{Etienne} \sur{Becht}}
-    \email{etienne.becht@inserm.fr}
-
-    \author[5]{\fnm{Elias} \sur{Ventre}}
-    \email{elias.ventre@inria.fr}
-
-    \author[1]{\fnm{Ana\"{i}s} \sur{Baudot}}
-    \email{anais.baudot@univ-amu.fr}
-
-    \affil[1]{\orgdiv{Marseille Medical Genetics (MMG), Systems Biomedicine team},
+    \address[1]{\orgdiv{Marseille Medical Genetics (MMG), Systems Biomedicine team},
       \orgname{Aix-Marseille University, Inserm U1251},
       \orgaddress{\street{Facult\'{e} de M\'{e}decine, 27 Bd Jean Moulin},
-        \city{Marseille}, \postcode{13385}, \country{France}}}
+        Marseille, \postcode{13385}, \country{France}}}
 
-    \affil[2]{\orgdiv{Laboratoire de Probabilit\'{e}s, Statistique et
+    \address[2]{\orgdiv{Laboratoire de Probabilit\'{e}s, Statistique et
       Mod\'{e}lisation (LPSM), UMR 8001},
       \orgname{Sorbonne Universit\'{e} / CNRS},
-      \orgaddress{\city{Paris}, \country{France}}}
+      \orgaddress{Paris, \country{France}}}
 
-    \affil[3]{\orgdiv{MacBes team},
+    \address[3]{\orgdiv{MacBes team},
       \orgname{Inria Centre at Universit\'{e} C\^{o}te d'Azur;
         Institut de Pharmacologie Mol\'{e}culaire et Cellulaire (IPMC)},
-      \orgaddress{\city{Sophia-Antipolis}, \country{France}}}
+      \orgaddress{Sophia-Antipolis, \country{France}}}
 
-    \affil[4]{\orgdiv{Centre de Recherche sur l'Inflammation (CRI),
+    \address[4]{\orgdiv{Centre de Recherche sur l'Inflammation (CRI),
       UMR 1149},
       \orgname{Inserm / Universit\'{e} Paris Cit\'{e}},
       \orgaddress{\street{Facult\'{e} de m\'{e}decine -- site Bichat,
         16 rue Henri Huchard},
-        \city{Paris}, \postcode{75018}, \country{France}}}
+        Paris, \postcode{75018}, \country{France}}}
 
-    \affil[5]{\orgdiv{team COMPO (COMPutational pharmacology and clinical
+    \address[5]{\orgdiv{team COMPO (COMPutational pharmacology and clinical
       Oncology)},
       \orgname{Inria},
-      \orgaddress{\city{Marseille}, \country{France}}}
+      \orgaddress{Marseille, \country{France}}}
+
+    \corresp[$\ast$]{Corresponding author. \href{mailto:bastien_chassagnol@laposte.net}{bastien\_chassagnol@laposte.net}}
+    \thanks{B.C.\ and M.P.\ contributed equally to this work.}
 
 
         \abstract{%
-        \textbf{Introduction.}
-        Bulk transcriptomic analyses have contributed to the characterisation of
-        tissues and diseases, but each profile averages the expression of every cell
-        in the sample, so a shift in cell-type composition and a change of expression
-        within a cell type are confounded.
-        Single-cell assays separate those signals, yet their cost and the destruction
-        of the sample limit them to a few specimens per condition.
-        Computational deconvolution estimates the cell-type composition of a bulk
-        profile from reference profiles of purified populations or of annotated single
-        cells.
-        Current methods perform poorly on closely related cell populations, whose
-        average profiles nearly coincide, and most return a point estimate without
-        uncertainty.
-        We hypothesised that the gene--gene covariance of each reference population,
-        which encodes its gene-regulatory network, carries the information needed to
-        separate them.
-
-        \textbf{Methods.}
-        We developed DeCovarT, a generative model of the bulk profile in which the
-        expression of each cell type is a latent multivariate Gaussian vector with its
-        own mean and its own sparse precision matrix.
-        The bulk is the sum of the cell-type profiles weighted by their relative
-        abundances, so its law is a weighted Gaussian convolution with an explicit
-        likelihood.
-        Reference profiles supply the means; the cell-type covariances are estimated
-        from single cells by the graphical lasso or by covariance shrinkage, and weights
-        on the \(\ell_{1}\) penalty can carry prior mechanistic knowledge.
-        We estimate the proportions by maximum likelihood with a Newton--Raphson
-        algorithm, after a reparametrisation of the log-likelihood on the isometric
-        log-ratio chart that enforces the simplex constraint exactly.
-        For a single-cell reference, a second model writes the bulk as a sum of
-        independent cells, with two technical scales profiled out of the likelihood.
-        The likelihood also supplies Wald, profile-likelihood and parametric-bootstrap
-        intervals, and boundary likelihood-ratio tests for the absence of a cell type.
-
-        \textbf{Results.}
-        In synthetic scenarios, we changed the overlap between cell-type profiles by
-        changing only their gene--gene correlations.
-        Larger overlap lowered the accuracy of standard deconvolution methods,
-        including quadratic programming as implemented in \emph{DeconRNASeq}, while
-        DeCovarT had lower error in the scenarios we evaluated, most clearly when the
-        cell-type profiles overlapped strongly.
-
-        \textbf{Use case.}
-        Gastruloids are stem-cell aggregates that recapitulate early embryonic
-        development, and their viability and morphology vary widely, even among
-        structures grown with the same protocol.
-        We apply DeCovarT to gastruloid bulk profiles with a single-cell reference, and
-        use the estimated proportions to define a time-dependent potency score: how far
-        the pluripotent cells present at a snapshot can still give rise to mature cell
-        types.
-
-        \textbf{Code and resources.}
-        Theory, graphical models and derivations are in the
-        \href{https://cnrs.hal.science/hal-04208010}{HAL preprint};
-        the R package and its vignettes are on
-        \href{https://github.com/bastienchassagnol/DeCovarT}{GitHub}.
+        \textbf{Motivation:}
+        Bulk RNA-seq measures one expression profile per sample, summed over all of its cells.
+        Single-cell assays resolve cell types directly, but sequencing consumes the cells, so one sample cannot be followed across time points.
+        Their cost also limits them to a few samples per condition.
+        Deconvolution estimates the cell-type proportions of a bulk profile using cell-type signatures derived from an annotated single-cell reference.
+        Current methods, such as the weighted least squares of DWLS and SCDC, fit only the mean expression of each cell type.
+        They separate closely related cell types poorly, and they return proportions without a standard error.
+        A change of composition between conditions then cannot be tested statistically: there is neither a confidence interval nor a \textit{P}-value to compare with a significance level.
+        \textbf{Results:}
+        Closely related cell types can still differ in how their genes co-vary.
+        DeCovarT models a bulk profile as the sum of independent cells, each drawn from a Gaussian distribution with the mean and the regularised gene--gene covariance of its cell type.
+        Maximising this likelihood gives the cell-type proportions with confidence intervals and a test for an absent cell type.
+        In simulations where closely related cell types differed mainly in their gene--gene covariance, DeCovarT estimated the proportions with lower error than mean-based methods [CHECK: error reduction, Figure 3].
+        In murine gastruloids, it estimated how the timing of a Wnt pulse changes the cell-type composition, with an interval for each proportion.
+        \textbf{Availability and Implementation:}
+        R source is freely available at \url{https://github.com/bastienchassagnol/DeCovarT} under the MIT licence.
+        \textbf{Contact:}
+        \href{mailto:bastien_chassagnol@laposte.net}{bastien\_chassagnol@laposte.net}
+        \textbf{Supplementary information:}
+        Theory, graphical models and derivations are in the \href{https://cnrs.hal.science/hal-04208010}{HAL preprint};
+        vignettes are at \url{https://bastienchassagnol.github.io/DeCovarT/}.
         }
 
         \keywords{deconvolution, bulk RNA-seq, weighted multivariate Gaussian distribution, covariance-driven model}
@@ -519,58 +498,8 @@ estimate some of these terms from the bulk cohort, DeCovarT plugs in
   \item larger effect expected on interval coverage than on point bias
   \item separation is possible when means match and precision graphs do not
   \item rare types give wide intervals; pool them, or treat them as a residual component
-  \item reporting frame: ADEMP (bias, RMSE, coverage, failure), no composite score
-        \cite{morrisUsingSimulationStudies2019}
 \end{itemize}
 
-\begin{figure}[ht]
-  \centering
-  \includegraphics[width=\textwidth]{figs/fig01_pipeline.pdf}
-  \caption{\textbf{The DeCovarT pipeline, from a single-cell reference to compositions compared between
-    conditions.}
-    \textbf{a},~Two gates and an omnibus test select the cell types and genes of the reference.
-    \textbf{b},~Each bulk sample is fitted by maximising its profile likelihood, at the covariance regularisation
-    level that the bulk samples support best.
-    \textbf{c},~The estimated compositions are compared between conditions.
-    Cell types CT1--CT4, genes g1--g4 and all values are illustrative.
-    Arrows show the flow of data from one step to the next.
-    (a)~Preprocessing and feature selection.
-    Gate~1 removes cell types with fewer than 20 cells in the reference (CT4, 8 cells).
-    Gate~2 removes null genes (no expression in any type) and perfect markers (expression in one type only).
-    The remaining genes then go through an omnibus test of the cell-type effect, which splits the
-    total sum of squares into between-type (\(\mathrm{SS}_B\)) and within-type (\(\mathrm{SS}_W\)) parts;
-    g3 is dropped and g4 is kept.
-    (b)~Deconvolution. Steps 1--3 are repeated for each regularisation level \(\lambda\),
-    and the \(\lambda\) with the highest summed profile log-likelihood of the bulk samples is kept.
-    (1)~Each sample correlation matrix \(\boldsymbol{R}_j\) is shrunk towards the identity.
-    (2)~Profile likelihood, in two genes. With
-    \(d_i^2=\min_c(\boldsymbol{y}_{\cdot i}-c\boldsymbol{\mu}_{\boldsymbol{p}})^{\top}\boldsymbol{\Omega}
-    (\boldsymbol{y}_{\cdot i}-c\boldsymbol{\mu}_{\boldsymbol{p}})\), the squared Mahalanobis distance from the
-    bulk sample to the scaled pseudo-bulk, \(\hat c_i\) attains the minimum and \(\hat\phi_i=d_i^2/G\);
-    the bulk sample then lies on the Mahalanobis contour of radius \(\sqrt{G}\) of the rescaled pseudo-bulk
-    (blue ellipse, solid). The profile log-likelihood is
-    \(\ell_i(\boldsymbol{p})=-\tfrac{G}{2}\log d_i^2-\tfrac12\log|\boldsymbol{S}_W(\boldsymbol{p})|+\mathrm{const}\),
-    so that, up to \(\log|\boldsymbol{S}_W(\boldsymbol{p})|\), maximising \(\ell_i\) minimises the distance
-    from the bulk sample to the scaled pseudo-bulk. The linear shift by \(\hat c_i\) moves the mean (box~1);
-    the dispersion \(\hat\phi_i\) scales the total variance (box~2, dashed: \(\boldsymbol{S}_W(\boldsymbol{p})\);
-    solid: \(\hat\phi_i\boldsymbol{S}_W(\boldsymbol{p})\)), and the orientation of
-    \(\boldsymbol{S}_W(\boldsymbol{p})\) is unchanged. Orange: bulk sample \(\boldsymbol{y}_{\cdot i}\) and its spread.
-    (3)~Plate diagram of the model: grey circles are observed, diamonds computed, squares estimated.
-    The Gaussian law is maximised over \(\boldsymbol{p}\) in the simplex, by Newton--Raphson in
-    isometric log-ratio coordinates or by L-BFGS-B.
-    Middle row: summed profile log-likelihood, root-mean-square error of the composition and effective rank
-    of the regularised correlation, against \(\lambda\); the lenses mark \(\lambda=0\) (sample correlation),
-    \(\lambda=0.5\) (selected) and \(\lambda=1\) (diagonal). The root-mean-square error needs the true
-    composition and is shown for illustration only.
-    Bottom row: the bulk noise model, a fixed-composition sum of independent single cells,
-    whose covariance \(\boldsymbol{\Sigma}_i\) is linear in \(\boldsymbol{p}\).
-    (c)~Downstream analysis: contrasts (log-ratio of treatment to control per type, with an interval),
-    an omnibus test of the composition between conditions, and tests for absent cell types.
-    Under the null hypothesis, the likelihood-ratio statistic follows
-    \(\tfrac12\chi^2_0+\tfrac12\chi^2_1\) when one type is tested absent (a face of the simplex), and
-    \(\tfrac14\chi^2_0+\tfrac12\chi^2_1+\tfrac14\chi^2_2\) when two types are tested absent (an edge).}
-  \label{fig:overview}
-\end{figure}
 
 \subsection{Bivariate toy: two genes, two cell types}
 \label{sec:bivariate}
@@ -657,49 +586,6 @@ estimate some of these terms from the bulk cohort, DeCovarT plugs in
         file-by-file reading in Appendix~\ref{app:fig02}
 \end{itemize}
 
-\begin{figure}[ht]
-  \centering
-  \includegraphics[width=\textwidth]{figs/fig02_bivariate_single_cell.pdf}
-  \caption{\textbf{Two genes, two cell types: what sets the error of the estimated fraction \(\hat p_{1}\).}
-    \textbf{a},~Bulks are sums of simulated cells, fitted by one least-squares and two likelihood solvers.
-    \textbf{b},~At the balanced composition the error is lowest when the genes correlate positively in both types.
-    \textbf{c},~At the unbalanced composition the correlation \(\rho_{1}\) of the dominant type sets the error.
-    \textbf{d},~The overlap of the two types, \(\rho_{1}\) and the Fisher information predict the error and the
-    interval width.
-    (a)~Simulation design. A bulk sums \(n=1000\) cells, \(m_{j}=np_{j}\) of type \(j\), each drawn
-    from \(\mathcal N(\boldsymbol\mu_{j},n\boldsymbol R_{j})\); 2 centroid separations \(\times\) 3 compositions
-    \(\times\) \(9\times9\) correlation pairs \((\rho_{1},\rho_{2})\), \(N=2000\) bulks per scenario.
-    Every fit uses the raw bulk \(\boldsymbol y\); dividing by \(n\) would not change the Fisher information.
-    (b)~Small centroid separation, balanced composition \(\boldsymbol p^{\star}=(0.5,0.5)\).
-    Centre: RMSE of \(\hat p_{1}\) (L-BFGS-B) on the \((\rho_{1},\rho_{2})\) grid; one colour scale for
-    (b) and (c) (0.13 to 0.36).
-    Insets: per-cell density at four tiles, with the \(95\%\) ellipses of the two types; the ring colour links
-    the tile, the inset and the side panel.
-    Side panels: 50 quantile dots of the Monte Carlo distribution of \(\hat p_{1}\) for \texttt{lsei},
-    Newton--Raphson (NR) and L-BFGS-B (top), and three \(95\%\) intervals around the L-BFGS-B estimate,
-    ordered and coloured from yellow to red by increasing mean width, each label in the colour of its
-    interval, open circle at the mean estimate (bottom); dashed line, \(p_{1}^{\star}\);
-    arrows, interval cut at the panel edge.
-    LR inversion and the bootstrap reuse the NR fit: in each bulk, both solvers return the same maximiser
-    (median difference below \(10^{-5}\)).
-    (c)~As (b) at \(\boldsymbol p^{\star}=(0.85,0.15)\).
-    (d)~Small centroid separation, L-BFGS-B, one point per \((\rho_{1},\rho_{2})\) pair (81 per
-    composition); point colour, \(\rho_{2}\); shape and line colour, composition; lines, least-squares fits
-    of \(\log\) RMSE per composition, with their \(R^{2}\).
-    The highly unbalanced composition \(p_{1}^{\star}=0.99\) is left out: it lies 0.01 from the bound, so the
-    Gaussian limit \(\mathcal N(p_{1}^{\star},1/I)\) puts 47--49\% of its mass above 1.
-    (i)~RMSE against \(\rho_{1}\): for the unbalanced composition, \(\rho_{1}\) of the dominant type predicts
-    the error (quadratic fit, \(R^{2}=0.98\); linear fit when balanced, \(R^{2}=0.43\)).
-    (ii)~RMSE against the MixSim overlap: for the balanced composition, the overlap predicts the error
-    (linear fit on log--log axes, \(R^{2}=0.93\), against \(0.40\) when unbalanced).
-    (iii)~Mean width of the LR-inversion interval against the Fisher information \(I(p_{1})\). Each path
-    joins the pairs that share \(\rho_{1}\) (labelled at its end for \(\rho_{1}\ge0.4\), unbalanced
-    composition), by increasing \(\rho_{2}\): the width falls as \(\rho_{2}\) rises.
-    (iv)~RMSE against the Cramér--Rao standard deviation \(1/\sqrt{I}\); dashed, identity; linear fits on
-    log--log axes (\(R^{2}=0.89\) balanced, \(0.85\) unbalanced).
-    Estimates are kept in \([0,1]\), so the RMSE can fall below this bound.}
-  \label{fig:bivariate}
-\end{figure}
 
 From this simplest synthetic setting (Figure~\ref{fig:bivariate}), we observe that the overlap was a good proxy
     of the quality of the estimation: the less the overlap between the two cell distributions, the
@@ -822,61 +708,6 @@ every bulk: on \(p_{1}-p_{2}\) at the anchor, its mean width is 0.494 with cover
 for the parametric bootstrap and 0.566 and 0.973 for the Wald interval, which exists on 895 of the 1000 bulks. Over
 the 108 scenario and contrast pairs, the coverage of the likelihood-ratio interval lies between 0.912 and 0.977.
 
-\begin{figure}[tbp]
-  \centering
-  \includegraphics[width=\textwidth]{figs/fig03_matched_core.pdf}
-  \caption{\textbf{Matched core: modelling the composition-dependent covariance pays on the contrast between
-    closely related cell types.}
-    \textbf{a},~Four cell types in two lineages are simulated over 36 scenarios and fitted by seven methods.
-    \textbf{b},~At one scenario, the covariance carries 89\% of the Fisher information on CT1 \(-\) CT2, 44\% on
-    CT3 \(-\) CT4 and none on the parent contrast.
-    \textbf{c},~DeCovarT gains over generalised least squares (GLS) where the covariance carries the information,
-    and its three intervals cover close to 95\%.
-    \textbf{d},~At compositions C1, C3 and C4, every other method has a higher RMSE than DeCovarT on the
-    within-lineage contrasts, except MEAD at the balanced composition.
-    \textbf{e},~The RMSE of DeCovarT follows the Cram\'er--Rao bound of the full model.
-    \textbf{f},~The Wald interval over-covers as the composition moves away from the barycentre; the
-    likelihood-ratio and bootstrap intervals stay closer to 95\%.
-    (a)~Arrows mean data flow. Tree: centred Pearson correlation \(r\) of the mean profiles at \(G=80\), within a
-    lineage (balances \(\boldsymbol{b}_{1}\), \(\boldsymbol{b}_{2}\)) and between the lineages
-    (\(\boldsymbol{b}_{3}\)); the two types of a lineage differ in their covariance \(\boldsymbol{\Sigma}_{W,j}\)
-    (EEV). Compositions: C1 \(=(0.25, 0.25, 0.25, 0.25)\), C2 \(=(0.35, 0.15, 0.30, 0.20)\),
-    C3 \(=(0.45, 0.10, 0.35, 0.10)\), C4 \(=(0.55, 0.05, 0.30, 0.10)\). GLS uses the covariance at the true
-    composition \(\boldsymbol{p}^{\star}\). DWLS stands for the weighted least-squares family: NNLS gives the same
-    RMSE to \(10^{-10}\), DeMixSC to 0.03\% and DECALS to \(10^{-6}\) (Appendix~\ref{app:fig07-separability}).
-    (b)~Anchor scenario: EEV, \(G=80\), \(n=250\), composition C3. Bars: share of the Fisher information on
-    \(\boldsymbol{b}_{k}\) carried by the means (grey) and by the covariance (colour), \(f_{\mathrm{cov}}\).
-    Formula: the two terms of the information, with
-    \(\boldsymbol{S}_{W}(\boldsymbol{b})=\sum_{j}b_{j}\boldsymbol{\Sigma}_{W,j}\); the covariance term vanishes on
-    \(\boldsymbol{b}_{3}\), where \(\boldsymbol{S}_{W}(\boldsymbol{b}_{3})=\boldsymbol{0}\), and is the same on
-    \(\boldsymbol{b}_{1}\) and \(\boldsymbol{b}_{2}\) by design. Curves: expected profile log-likelihood along
-    \(\boldsymbol{b}_{k}\), relative to its maximum, for the full model (blue) and for GLS (dashed).
-    (c)~Anchor scenario, from the contrast the means resolve (\(\boldsymbol{b}_{3}\)) to the one the covariance
-    carries (\(\boldsymbol{b}_{1}\)). Gauges: \(f_{\mathrm{cov}}\). Circles: 400 purified profiles per type
-    projected on the first two MclustDR directions (the first holds 97\% of the discriminant information), with
-    ellipses holding 95\% of each type (of each lineage for \(\boldsymbol{b}_{3}\)); the overlap is that of the
-    projection, since every pair is separable in \(G\) dimensions (Appendix~\ref{app:fig07-separability}).
-    Left: 50 quantile dots of the 1000 Monte Carlo estimates of the contrast per method, RMSE at right. On
-    \(\boldsymbol{b}_{3}\) the means carry all the information and every mean-based method is close to GLS (RMSE
-    0.039 for both GLS and DeCovarT); on \(\boldsymbol{b}_{2}\) DeCovarT reaches 0.099 against 0.128; on
-    \(\boldsymbol{b}_{1}\) 0.141 against 0.341, for a Cram\'er--Rao gain of 3.26. Right: mean bounds of the
-    DeCovarT 95\% intervals of the contrast, coverage at right: likelihood-ratio (LR) inversion on the 1000 bulks,
-    parametric bootstrap on 200 bulks, and Wald on the 895 bulks where the estimate is interior; arrows, interval
-    cut at the panel edge. The competitors report no interval for a contrast.
-    (d)~RMSE of each method divided by that of DeCovarT, log scale, for compositions C1, C3 and C4; lines join
-    \(G=80\). On C1 the barycentre is the truth, so MEAD, which shrinks towards it, falls below 1 on
-    \(p_{1}-p_{2}\) (down to 0.31).
-    (e)~RMSE of the two within-lineage contrasts against their Cram\'er--Rao standard deviation, for DeCovarT
-    against the bound of the full model (ratio 0.87 to 1.14) and for GLS against the bound of the means
-    (0.56 to 1.05; estimates kept in the simplex can fall below it); dashed, identity.
-    (f)~Coverage of the DeCovarT 95\% intervals of the two within-lineage contrasts against their mean width
-    divided by the Cram\'er--Rao width at \(\boldsymbol{p}^{\star}\), one point per scenario; colour, entropy of
-    the composition; dashed lines cross at nominal coverage and the bound; filled symbols mark a coverage whose
-    Wilson 95\% interval contains 0.95 (LR inversion 54 of 72, bootstrap 59, Wald 39). From C1 to C4, the mean
-    Wald coverage rises from 0.939 to 0.967, on 981 to 786 bulks with an interior estimate, and the mean width
-    ratio of the bootstrap falls from 0.99 to 0.90.}
-  \label{fig:sc-hierarchical}
-\end{figure}
 
 \subsection{Biological application: gastruloid development}
 \label{sec:gastruloid}
@@ -926,39 +757,6 @@ the 108 scenario and contrast pairs, the coverage of the likelihood-ratio interv
         against the morphotype annotations.}
 \end{itemize}
 
-\begin{figure}[tbp]
-  \centering
-  \includegraphics[height=0.72\textheight]{figs/fig04_suppinger.pdf}
-  \caption{\textbf{Murine gastruloids: how an early Wnt pulse changes the composition.}
-    \textbf{a},~A Wnt pulse at 48~h gives elongated gastruloids at 96~h; a pulse at 24~h gives ovoid gastruloids
-    with an ectopic pluripotent core.
-    \textbf{b},~The series pairs 12 single-cell slots with bulk samples at 48, 72 and 96~h in both arms.
-    \textbf{c},~Composition of the single-cell reference at every slot.
-    \textbf{d},~Genes kept for deconvolution at each bulk time.
-    \textbf{e},~Correlation between the cell-type profiles at each bulk time.
-    \textbf{f},~Change of each cell type between the arms with the Suppinger reference, under three intervals.
-    \textbf{g},~Lineage routes under the two protocols.
-    \textbf{h},~Composition of the ps2024 embryo atlas, every stage.
-    \textbf{j},~Error of the estimated proportions for each method with three references.
-    \textbf{k},~Change of each cell type between the arms with the three references.
-    (b)~Single-cell RNA-seq: GSE229513, 12 slots from 0 to 120~h; bulk RNA-seq: GSE229386, three replicates per arm
-    and time \cite{suppingerMultimodalCharacterizationMurine2023}; organoids in the pins follow the single-cell shares
-    of their slot, outlines and positions schematic.
-    (c,~h)~Stacked alluvials of the annotated single-cell composition; in (c) the slots matched by a bulk time are
-    outlined, and the slots are evenly spaced although the gaps between them are not.
-    (d)~Number of genes kept per time by the permuted Welch \(G\) test (Benjamini--Hochberg, 0.05), against the genes
-    present in every type.
-    (e)~Pearson correlation of the mean negative-binomial Pearson residuals of the cell types, with their clustering.
-    (f)~Log fold change of each type, early against standard, on the scale of \(\log(p_{j}/\text{geometric mean of
-    the parts})\), with 95\% Wald, profile-likelihood and Welch \(t\) intervals (three bulks per arm); glyphs mark
-    the types without an interval: below 1\% in both arms (skull), or present in one arm only (half disc, the filled
-    half giving that arm).
-    (j)~RMSE of the proportions of the standard-Wnt replicates, one dumbbell per method across the three references
-    (Suppinger matched, ps2024 knowledge classes, ps2024 all classes), methods grouped by error model; dashed grey,
-    the lower bound of the atlas (LB).
-    (k)~As (f) with the three references; underlined, a type present in all three references at that time.}
-  \label{fig:gastruloid}
-\end{figure}
 
 \section{Methods}
 \label{sec:methods}
@@ -2254,8 +2052,6 @@ Each extension keeps one of the two generative models and changes one part of it
         from cell state to kinetics, molecule counts and the technical layer
 \end{itemize}
 
-\backmatter
-
 \section{Code availability}
 
 DeCovarT is an R package \cite{R-base}, available on
@@ -2324,10 +2120,211 @@ gene-regulatory networks. Elias~Ventre, whose work covers stochastic models of g
 gene-regulatory-network inference and trajectory reconstruction from single-cell data, suggested the
 ablation study and the GRNBoost2-based gene selection.
 
+\bibliographystyle{oup-plain}
+\bibliography{decovart_library,packages}
+
+
+\clearpage
+\begin{figure*}[p]
+  \centering
+  \includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figs/fig01_pipeline.pdf}
+  \caption{\textbf{The DeCovarT pipeline, from a single-cell reference to compositions compared between
+    conditions.}}
+  \label{fig:overview}
+\end{figure*}
+\clearpage
+\clearpage
+\begin{figure*}[p]
+  \centering
+  \includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figs/fig02_bivariate_single_cell.pdf}
+  \caption{\textbf{Two genes, two cell types: what sets the error of the estimated fraction \(\hat p_{1}\).}}
+  \label{fig:bivariate}
+\end{figure*}
+\clearpage
+\clearpage
+\begin{figure*}[p]
+  \centering
+  \includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figs/fig03_matched_core.pdf}
+  \caption{\textbf{Matched core: modelling the composition-dependent covariance pays on the contrast between
+    closely related cell types.}}
+  \label{fig:sc-hierarchical}
+\end{figure*}
+\clearpage
+\clearpage
+\begin{figure*}[p]
+  \centering
+  \includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figs/fig04_suppinger.pdf}
+  \caption{\textbf{Murine gastruloids: how an early Wnt pulse changes the composition.}}
+  \label{fig:gastruloid}
+\end{figure*}
+\clearpage
+\clearpage
+\section*{Figure legends}
+
+\noindent\textbf{Figure~\ref{fig:overview}.}
+\textbf{a},~Two gates and an omnibus test select the cell types and genes of the reference.
+    \textbf{b},~Each bulk sample is fitted by maximising its profile likelihood, at the covariance regularisation
+    level that the bulk samples support best.
+    \textbf{c},~The estimated compositions are compared between conditions.
+    Cell types CT1--CT4, genes g1--g4 and all values are illustrative.
+    Arrows show the flow of data from one step to the next.
+    (a)~Preprocessing and feature selection.
+    Gate~1 removes cell types with fewer than 20 cells in the reference (CT4, 8 cells).
+    Gate~2 removes null genes (no expression in any type) and perfect markers (expression in one type only).
+    The remaining genes then go through an omnibus test of the cell-type effect, which splits the
+    total sum of squares into between-type (\(\mathrm{SS}_B\)) and within-type (\(\mathrm{SS}_W\)) parts;
+    g3 is dropped and g4 is kept.
+    (b)~Deconvolution. Steps 1--3 are repeated for each regularisation level \(\lambda\),
+    and the \(\lambda\) with the highest summed profile log-likelihood of the bulk samples is kept.
+    (1)~Each sample correlation matrix \(\boldsymbol{R}_j\) is shrunk towards the identity.
+    (2)~Profile likelihood, in two genes. With
+    \(d_i^2=\min_c(\boldsymbol{y}_{\cdot i}-c\boldsymbol{\mu}_{\boldsymbol{p}})^{\top}\boldsymbol{\Omega}
+    (\boldsymbol{y}_{\cdot i}-c\boldsymbol{\mu}_{\boldsymbol{p}})\), the squared Mahalanobis distance from the
+    bulk sample to the scaled pseudo-bulk, \(\hat c_i\) attains the minimum and \(\hat\phi_i=d_i^2/G\);
+    the bulk sample then lies on the Mahalanobis contour of radius \(\sqrt{G}\) of the rescaled pseudo-bulk
+    (blue ellipse, solid). The profile log-likelihood is
+    \(\ell_i(\boldsymbol{p})=-\tfrac{G}{2}\log d_i^2-\tfrac12\log|\boldsymbol{S}_W(\boldsymbol{p})|+\mathrm{const}\),
+    so that, up to \(\log|\boldsymbol{S}_W(\boldsymbol{p})|\), maximising \(\ell_i\) minimises the distance
+    from the bulk sample to the scaled pseudo-bulk. The linear shift by \(\hat c_i\) moves the mean (box~1);
+    the dispersion \(\hat\phi_i\) scales the total variance (box~2, dashed: \(\boldsymbol{S}_W(\boldsymbol{p})\);
+    solid: \(\hat\phi_i\boldsymbol{S}_W(\boldsymbol{p})\)), and the orientation of
+    \(\boldsymbol{S}_W(\boldsymbol{p})\) is unchanged. Orange: bulk sample \(\boldsymbol{y}_{\cdot i}\) and its spread.
+    (3)~Plate diagram of the model: grey circles are observed, diamonds computed, squares estimated.
+    The Gaussian law is maximised over \(\boldsymbol{p}\) in the simplex, by Newton--Raphson in
+    isometric log-ratio coordinates or by L-BFGS-B.
+    Middle row: summed profile log-likelihood, root-mean-square error of the composition and effective rank
+    of the regularised correlation, against \(\lambda\); the lenses mark \(\lambda=0\) (sample correlation),
+    \(\lambda=0.5\) (selected) and \(\lambda=1\) (diagonal). The root-mean-square error needs the true
+    composition and is shown for illustration only.
+    Bottom row: the bulk noise model, a fixed-composition sum of independent single cells,
+    whose covariance \(\boldsymbol{\Sigma}_i\) is linear in \(\boldsymbol{p}\).
+    (c)~Downstream analysis: contrasts (log-ratio of treatment to control per type, with an interval),
+    an omnibus test of the composition between conditions, and tests for absent cell types.
+    Under the null hypothesis, the likelihood-ratio statistic follows
+    \(\tfrac12\chi^2_0+\tfrac12\chi^2_1\) when one type is tested absent (a face of the simplex), and
+    \(\tfrac14\chi^2_0+\tfrac12\chi^2_1+\tfrac14\chi^2_2\) when two types are tested absent (an edge).
+
+\noindent\textbf{Figure~\ref{fig:bivariate}.}
+\textbf{a},~Bulks are sums of simulated cells, fitted by one least-squares and two likelihood solvers.
+    \textbf{b},~At the balanced composition the error is lowest when the genes correlate positively in both types.
+    \textbf{c},~At the unbalanced composition the correlation \(\rho_{1}\) of the dominant type sets the error.
+    \textbf{d},~The overlap of the two types, \(\rho_{1}\) and the Fisher information predict the error and the
+    interval width.
+    (a)~Simulation design. A bulk sums \(n=1000\) cells, \(m_{j}=np_{j}\) of type \(j\), each drawn
+    from \(\mathcal N(\boldsymbol\mu_{j},n\boldsymbol R_{j})\); 2 centroid separations \(\times\) 3 compositions
+    \(\times\) \(9\times9\) correlation pairs \((\rho_{1},\rho_{2})\), \(N=2000\) bulks per scenario.
+    Every fit uses the raw bulk \(\boldsymbol y\); dividing by \(n\) would not change the Fisher information.
+    (b)~Small centroid separation, balanced composition \(\boldsymbol p^{\star}=(0.5,0.5)\).
+    Centre: RMSE of \(\hat p_{1}\) (L-BFGS-B) on the \((\rho_{1},\rho_{2})\) grid; one colour scale for
+    (b) and (c) (0.13 to 0.36).
+    Insets: per-cell density at four tiles, with the \(95\%\) ellipses of the two types; the ring colour links
+    the tile, the inset and the side panel.
+    Side panels: 50 quantile dots of the Monte Carlo distribution of \(\hat p_{1}\) for \texttt{lsei},
+    Newton--Raphson (NR) and L-BFGS-B (top), and three \(95\%\) intervals around the L-BFGS-B estimate,
+    ordered and coloured from yellow to red by increasing mean width, each label in the colour of its
+    interval, open circle at the mean estimate (bottom); dashed line, \(p_{1}^{\star}\);
+    arrows, interval cut at the panel edge.
+    LR inversion and the bootstrap reuse the NR fit: in each bulk, both solvers return the same maximiser
+    (median difference below \(10^{-5}\)).
+    (c)~As (b) at \(\boldsymbol p^{\star}=(0.85,0.15)\).
+    (d)~Small centroid separation, L-BFGS-B, one point per \((\rho_{1},\rho_{2})\) pair (81 per
+    composition); point colour, \(\rho_{2}\); shape and line colour, composition; lines, least-squares fits
+    of \(\log\) RMSE per composition, with their \(R^{2}\).
+    The highly unbalanced composition \(p_{1}^{\star}=0.99\) is left out: it lies 0.01 from the bound, so the
+    Gaussian limit \(\mathcal N(p_{1}^{\star},1/I)\) puts 47--49\% of its mass above 1.
+    (i)~RMSE against \(\rho_{1}\): for the unbalanced composition, \(\rho_{1}\) of the dominant type predicts
+    the error (quadratic fit, \(R^{2}=0.98\); linear fit when balanced, \(R^{2}=0.43\)).
+    (ii)~RMSE against the MixSim overlap: for the balanced composition, the overlap predicts the error
+    (linear fit on log--log axes, \(R^{2}=0.93\), against \(0.40\) when unbalanced).
+    (iii)~Mean width of the LR-inversion interval against the Fisher information \(I(p_{1})\). Each path
+    joins the pairs that share \(\rho_{1}\) (labelled at its end for \(\rho_{1}\ge0.4\), unbalanced
+    composition), by increasing \(\rho_{2}\): the width falls as \(\rho_{2}\) rises.
+    (iv)~RMSE against the Cramér--Rao standard deviation \(1/\sqrt{I}\); dashed, identity; linear fits on
+    log--log axes (\(R^{2}=0.89\) balanced, \(0.85\) unbalanced).
+    Estimates are kept in \([0,1]\), so the RMSE can fall below this bound.
+
+\noindent\textbf{Figure~\ref{fig:sc-hierarchical}.}
+\textbf{a},~Four cell types in two lineages are simulated over 36 scenarios and fitted by seven methods.
+    \textbf{b},~At one scenario, the covariance carries 89\% of the Fisher information on CT1 \(-\) CT2, 44\% on
+    CT3 \(-\) CT4 and none on the parent contrast.
+    \textbf{c},~DeCovarT gains over generalised least squares (GLS) where the covariance carries the information,
+    and its three intervals cover close to 95\%.
+    \textbf{d},~At compositions C1, C3 and C4, every other method has a higher RMSE than DeCovarT on the
+    within-lineage contrasts, except MEAD at the balanced composition.
+    \textbf{e},~The RMSE of DeCovarT follows the Cram\'er--Rao bound of the full model.
+    \textbf{f},~The Wald interval over-covers as the composition moves away from the barycentre; the
+    likelihood-ratio and bootstrap intervals stay closer to 95\%.
+    (a)~Arrows mean data flow. Tree: centred Pearson correlation \(r\) of the mean profiles at \(G=80\), within a
+    lineage (balances \(\boldsymbol{b}_{1}\), \(\boldsymbol{b}_{2}\)) and between the lineages
+    (\(\boldsymbol{b}_{3}\)); the two types of a lineage differ in their covariance \(\boldsymbol{\Sigma}_{W,j}\)
+    (EEV). Compositions: C1 \(=(0.25, 0.25, 0.25, 0.25)\), C2 \(=(0.35, 0.15, 0.30, 0.20)\),
+    C3 \(=(0.45, 0.10, 0.35, 0.10)\), C4 \(=(0.55, 0.05, 0.30, 0.10)\). GLS uses the covariance at the true
+    composition \(\boldsymbol{p}^{\star}\). DWLS stands for the weighted least-squares family: NNLS gives the same
+    RMSE to \(10^{-10}\), DeMixSC to 0.03\% and DECALS to \(10^{-6}\) (Appendix~\ref{app:fig07-separability}).
+    (b)~Anchor scenario: EEV, \(G=80\), \(n=250\), composition C3. Bars: share of the Fisher information on
+    \(\boldsymbol{b}_{k}\) carried by the means (grey) and by the covariance (colour), \(f_{\mathrm{cov}}\).
+    Formula: the two terms of the information, with
+    \(\boldsymbol{S}_{W}(\boldsymbol{b})=\sum_{j}b_{j}\boldsymbol{\Sigma}_{W,j}\); the covariance term vanishes on
+    \(\boldsymbol{b}_{3}\), where \(\boldsymbol{S}_{W}(\boldsymbol{b}_{3})=\boldsymbol{0}\), and is the same on
+    \(\boldsymbol{b}_{1}\) and \(\boldsymbol{b}_{2}\) by design. Curves: expected profile log-likelihood along
+    \(\boldsymbol{b}_{k}\), relative to its maximum, for the full model (blue) and for GLS (dashed).
+    (c)~Anchor scenario, from the contrast the means resolve (\(\boldsymbol{b}_{3}\)) to the one the covariance
+    carries (\(\boldsymbol{b}_{1}\)). Gauges: \(f_{\mathrm{cov}}\). Circles: 400 purified profiles per type
+    projected on the first two MclustDR directions (the first holds 97\% of the discriminant information), with
+    ellipses holding 95\% of each type (of each lineage for \(\boldsymbol{b}_{3}\)); the overlap is that of the
+    projection, since every pair is separable in \(G\) dimensions (Appendix~\ref{app:fig07-separability}).
+    Left: 50 quantile dots of the 1000 Monte Carlo estimates of the contrast per method, RMSE at right. On
+    \(\boldsymbol{b}_{3}\) the means carry all the information and every mean-based method is close to GLS (RMSE
+    0.039 for both GLS and DeCovarT); on \(\boldsymbol{b}_{2}\) DeCovarT reaches 0.099 against 0.128; on
+    \(\boldsymbol{b}_{1}\) 0.141 against 0.341, for a Cram\'er--Rao gain of 3.26. Right: mean bounds of the
+    DeCovarT 95\% intervals of the contrast, coverage at right: likelihood-ratio (LR) inversion on the 1000 bulks,
+    parametric bootstrap on 200 bulks, and Wald on the 895 bulks where the estimate is interior; arrows, interval
+    cut at the panel edge. The competitors report no interval for a contrast.
+    (d)~RMSE of each method divided by that of DeCovarT, log scale, for compositions C1, C3 and C4; lines join
+    \(G=80\). On C1 the barycentre is the truth, so MEAD, which shrinks towards it, falls below 1 on
+    \(p_{1}-p_{2}\) (down to 0.31).
+    (e)~RMSE of the two within-lineage contrasts against their Cram\'er--Rao standard deviation, for DeCovarT
+    against the bound of the full model (ratio 0.87 to 1.14) and for GLS against the bound of the means
+    (0.56 to 1.05; estimates kept in the simplex can fall below it); dashed, identity.
+    (f)~Coverage of the DeCovarT 95\% intervals of the two within-lineage contrasts against their mean width
+    divided by the Cram\'er--Rao width at \(\boldsymbol{p}^{\star}\), one point per scenario; colour, entropy of
+    the composition; dashed lines cross at nominal coverage and the bound; filled symbols mark a coverage whose
+    Wilson 95\% interval contains 0.95 (LR inversion 54 of 72, bootstrap 59, Wald 39). From C1 to C4, the mean
+    Wald coverage rises from 0.939 to 0.967, on 981 to 786 bulks with an interior estimate, and the mean width
+    ratio of the bootstrap falls from 0.99 to 0.90.
+
+\noindent\textbf{Figure~\ref{fig:gastruloid}.}
+\textbf{a},~A Wnt pulse at 48~h gives elongated gastruloids at 96~h; a pulse at 24~h gives ovoid gastruloids
+    with an ectopic pluripotent core.
+    \textbf{b},~The series pairs 12 single-cell slots with bulk samples at 48, 72 and 96~h in both arms.
+    \textbf{c},~Composition of the single-cell reference at every slot.
+    \textbf{d},~Genes kept for deconvolution at each bulk time.
+    \textbf{e},~Correlation between the cell-type profiles at each bulk time.
+    \textbf{f},~Change of each cell type between the arms with the Suppinger reference, under three intervals.
+    \textbf{g},~Lineage routes under the two protocols.
+    \textbf{h},~Composition of the ps2024 embryo atlas, every stage.
+    \textbf{j},~Error of the estimated proportions for each method with three references.
+    \textbf{k},~Change of each cell type between the arms with the three references.
+    (b)~Single-cell RNA-seq: GSE229513, 12 slots from 0 to 120~h; bulk RNA-seq: GSE229386, three replicates per arm
+    and time \cite{suppingerMultimodalCharacterizationMurine2023}; organoids in the pins follow the single-cell shares
+    of their slot, outlines and positions schematic.
+    (c,~h)~Stacked alluvials of the annotated single-cell composition; in (c) the slots matched by a bulk time are
+    outlined, and the slots are evenly spaced although the gaps between them are not.
+    (d)~Number of genes kept per time by the permuted Welch \(G\) test (Benjamini--Hochberg, 0.05), against the genes
+    present in every type.
+    (e)~Pearson correlation of the mean negative-binomial Pearson residuals of the cell types, with their clustering.
+    (f)~Log fold change of each type, early against standard, on the scale of \(\log(p_{j}/\text{geometric mean of
+    the parts})\), with 95\% Wald, profile-likelihood and Welch \(t\) intervals (three bulks per arm); glyphs mark
+    the types without an interval: below 1\% in both arms (skull), or present in one arm only (half disc, the filled
+    half giving that arm).
+    (j)~RMSE of the proportions of the standard-Wnt replicates, one dumbbell per method across the three references
+    (Suppinger matched, ps2024 knowledge classes, ps2024 all classes), methods grouped by error model; dashed grey,
+    the lower bound of the atlas (LB).
+    (k)~As (f) with the three references; underlined, a type present in all three references at that time.
+
+
 \begin{appendices}
 \input{appendix_layout}
 \end{appendices}
-
-\bibliography{decovart_library,packages}
 
 \end{document}

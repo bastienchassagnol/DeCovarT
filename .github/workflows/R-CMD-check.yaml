@@ -277,8 +277,9 @@ jobs:
       #   working-directory: article
       #   run: |
       #     latexmk -pdf -f -interaction=nonstopmode -file-line-error \
-      #       -synctex=1 main_layout.tex
-      #     test -f main_layout.pdf
+      #       -synctex=1 decovart.tex
+      #     latexmk -c decovart.tex
+      #     test -f decovart.pdf
 
       # - name: Upload article PDF artifact
       #   if: >-
@@ -287,7 +288,7 @@ jobs:
       #   uses: actions/upload-artifact@v7
       #   with:
       #     name: article-main-pdf
-      #     path: article/main_layout.pdf
+      #     path: article/decovart.pdf
       #     if-no-files-found: error
 
       # - name: Copy article PDF into pkgdown docs
@@ -296,7 +297,7 @@ jobs:
       #     contains(github.event.head_commit.message, 'article generation')
       #   run: |
       #     mkdir -p docs/article
-      #     cp -a article/main_layout.pdf docs/article/main.pdf
+      #     cp -a article/decovart.pdf docs/article/main.pdf
       #     test -f docs/article/main.pdf
 
       - name: Deploy to GitHub Pages

@@ -4,8 +4,8 @@
 Literature (Zotero / Better BibTeX):
   - article/decovart_library.bib
   - inst/REFERENCES.bib
-  Field whitelist, DOI-dedupe, copies identical; article cites (main_layout.tex and
-  appendix_layout.tex) resolve here.
+  Field whitelist, DOI-dedupe, copies identical; article cites (decovart.tex,
+  decovart-long-paper.tex and appendix_layout.tex) resolve here.
 
 Software (knitr::write_bib — not Zotero):
   - inst/packages.bib
@@ -41,8 +41,11 @@ ARTICLE_BIB = ROOT / "article" / "decovart_library.bib"
 INST_BIB = ROOT / "inst" / "REFERENCES.bib"
 INST_PKG_BIB = ROOT / "inst" / "packages.bib"
 ARTICLE_PKG_BIB = ROOT / "article" / "packages.bib"
-MAIN_TEX = ROOT / "article" / "main_layout.tex"
-APPENDIX_TEX = ROOT / "article" / "appendix_layout.tex"
+ARTICLE_TEX = (
+    ROOT / "article" / "decovart.tex",
+    ROOT / "article" / "decovart-long-paper.tex",
+    ROOT / "article" / "appendix_layout.tex",
+)
 VIGNETTES = ROOT / "vignettes"
 
 ALLOWED_FIELDS = {
@@ -359,16 +362,18 @@ def check_copies_identical() -> list[str]:
 
 def article_tex_source() -> str:
     """Text of the article sources whose citations must resolve."""
-    parts = [MAIN_TEX.read_text(encoding="utf-8", errors="replace")]
-    if APPENDIX_TEX.is_file():
-        parts.append(APPENDIX_TEX.read_text(encoding="utf-8", errors="replace"))
-    return "\n".join(parts)
+    return "\n".join(
+        path.read_text(encoding="utf-8", errors="replace")
+        for path in ARTICLE_TEX
+        if path.is_file()
+    )
 
 
 def check_main_tex() -> list[str]:
     errors: list[str] = []
-    if not MAIN_TEX.is_file():
-        return [f"missing {MAIN_TEX.relative_to(ROOT)}"]
+    missing_tex = [path for path in ARTICLE_TEX if not path.is_file()]
+    if missing_tex:
+        return [f"missing {path.relative_to(ROOT)}" for path in missing_tex]
     if not ARTICLE_BIB.is_file():
         return [f"missing {ARTICLE_BIB.relative_to(ROOT)}"]
     keys = bib_keys(ARTICLE_BIB)
@@ -446,7 +451,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--skip-main-tex",
         action="store_true",
-        help="do not validate article/main_layout.tex and appendix_layout.tex citations",
+        help="do not validate article .tex citations",
     )
     args = parser.parse_args(argv)
 
@@ -474,14 +479,14 @@ def main(argv: list[str] | None = None) -> int:
         return 1
 
     print("bibliography check passed")
-    if not args.skip_main_tex and MAIN_TEX.is_file():
+    if not args.skip_main_tex:
         cited = {
             p.strip()
             for m in CITE_CMD_RE.finditer(article_tex_source())
             for p in m.group(1).split(",")
             if p.strip()
         }
-        print(f"  article/main_layout.tex + appendix: {len(cited)} citation keys resolved")
+        print(f"  article .tex: {len(cited)} citation keys resolved")
     return 0
 
 
