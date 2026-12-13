@@ -89,26 +89,47 @@
 <div class="section level2">
 <h2 id="package-conventions-decovart">Package conventions (DeCovarT)<a class="anchor" aria-label="anchor" href="#package-conventions-decovart"></a></h2>
 <p>Scope: no unrelated tasks (docs, commits, refactors) unless asked; new non-trivial logic still gets one small test (<code>ponytail</code>), and exported functions their smoke tests. British English in prose. Repository-specific, rarely needed material is in <code>dev/package-dev-notes.md</code> (CRAN incoming lessons, CRAN Cookbook, GitHub Actions, pkgdown, load hooks, Roxygen, testing, plotting, bibliography streams, Nature Methods limits, scientific review). Read the relevant section on demand. Generic R, Python, Quarto and writing guidance comes from the bundle rules.</p>
-<ul><li>
-<strong>Layout.</strong> <code>R/</code> (package API, numeric prefixes <code>02_01_…</code>, keep the convention), <code>scripts/</code> (one-off analyses), <code>tests/testthat/</code> (<code>R/foo.R</code> maps to <code>test-foo.R</code>), <code>vignettes/</code> (Quarto), <code>inst/</code> (assets, <code>CITATION</code>, bib), <code>article/</code> (LaTeX and TikZ manuscript), <code>data/</code> (<code>raw/</code> immutable, DVC pointers only), <code>output/</code>, <code>docs/</code> (pkgdown build, gitignored).</li>
+<ul><li><p><strong>Layout.</strong> <code>R/</code> (package API, numeric prefixes <code>02_01_…</code>, keep the convention), <code>scripts/</code> (one-off analyses), <code>tests/testthat/</code> (<code>R/foo.R</code> maps to <code>test-foo.R</code>), <code>vignettes/</code> (Quarto), <code>inst/</code> (assets, <code>CITATION</code>, bib), <code>article/</code> (LaTeX and TikZ manuscript), <code>data/</code> (<code>raw/</code> immutable, DVC pointers only), <code>output/</code>, <code>docs/</code> (pkgdown build, gitignored).</p></li>
+<li><p><strong>Package code.</strong> R only in <code>R/</code>; Python only in <code>scripts/</code>. <code>R/</code> and <code>NAMESPACE</code> stay ASCII. Document with roxygen2 (<code>devtools::document()</code>); a documented function carries <code>@export</code>, and <code>@noRd</code> only on undocumented helpers.</p></li>
+<li><p><strong>Checks before a push</strong> touching package code: <code>devtools::check()</code> and <code>pkgcheck::pkgcheck()</code>, warnings included; a local <code><a href="https://pkgdown.r-lib.org/reference/build_site.html" class="external-link">pkgdown::build_site()</a></code> when exports, <code>_pkgdown.yml</code>, vignettes or docs workflows change. Before a CRAN submission follow <code>dev/package-dev-notes.md</code> (CRAN incoming section).</p></li>
+<li><p><strong>Package checks go to Cursor; simulations stay in Claude Code.</strong> <code><a href="https://pkgdown.r-lib.org/reference/build_site.html" class="external-link">pkgdown::build_site()</a></code>, <code>quarto render</code> (vignettes, article, slides), <code>devtools::document()</code>, <code>devtools::test()</code>, <code>devtools::check()</code> and <code>pkgcheck::pkgcheck()</code> are run by the Cursor native agent (Grok). Claude Code runs narrow checks (one test file with <code><a href="https://testthat.r-lib.org/reference/test_file.html" class="external-link">testthat::test_file()</a></code>, smoke runs, the verification ledger) and the long simulations themselves (<code>scripts/fig*.R</code>, <code>scripts/run_figure_benchmarks.sh</code>), as background bash jobs with a log under <code>logs/</code> and a monitor. A stage that includes simulations reaches its checkpoint only after its full runs have finished; Claude Code then hands over the exact package-check commands to run in Cursor.</p></li>
+<li><p><strong>pre-commit.</strong> <code>pre-commit clean</code>, stage everything, <code>pre-commit run</code>, re-stage autofixes, commit. Autofix hooks fail once by design. No <code>--no-verify</code> unless asked. The project does not use <code>renv</code>: the R hooks are local <code>language: system</code> hooks running the scripts of the <code>precommit</code> R package (<code>scripts/dev/precommit_hook.sh</code>), so that package must be installed. <code>slides/_extensions/</code> is excluded from the whitespace hooks.</p></li>
+<li><p><strong>Diagrams (TikZ).</strong> Sources stay in the vignette inside <code>::: {.content-hidden}</code>; the SVG is pre-compiled locally with <code>Rscript scripts/dev/compile_vignette_tikz.R</code> (needs LuaLaTeX with tikz-bayesnet, <code>gs</code>, <code>pdftocairo</code>) and committed under <code>vignettes/figures/tikz/</code> (preamble: <code>vignettes/figures/tikz/preamble.tex</code>). CI never compiles TikZ. If CI ever gets a TeX distribution (e.g. a cached TinyTeX with tikz-bayesnet), the pandoc-ext/diagram filter with <code>TIKZ_BIN</code> pointing at <code>scripts/dev/tikz-lualatex.sh</code> could compile the blocks at render time instead.</p></li>
+<li><p><strong>Terminology.</strong> Say “omnibus test” for the per-gene test of the cell-type effect in gene selection, not “ANOVA” or “Welch”; name one-way ANOVA only where a figure illustrates that specific test.</p></li>
 <li>
-<strong>Package code.</strong> R only in <code>R/</code>; Python only in <code>scripts/</code>. <code>R/</code> and <code>NAMESPACE</code> stay ASCII. Document with roxygen2 (<code>devtools::document()</code>); a documented function carries <code>@export</code>, and <code>@noRd</code> only on undocumented helpers.</li>
-<li>
-<strong>Checks before a push</strong> touching package code: <code>devtools::check()</code> and <code>pkgcheck::pkgcheck()</code>, warnings included; a local <code><a href="https://pkgdown.r-lib.org/reference/build_site.html" class="external-link">pkgdown::build_site()</a></code> when exports, <code>_pkgdown.yml</code>, vignettes or docs workflows change. Before a CRAN submission follow <code>dev/package-dev-notes.md</code> (CRAN incoming section).</li>
-<li>
-<strong>Package checks go to Cursor; simulations stay in Claude Code.</strong> <code><a href="https://pkgdown.r-lib.org/reference/build_site.html" class="external-link">pkgdown::build_site()</a></code>, <code>quarto render</code> (vignettes, article, slides), <code>devtools::document()</code>, <code>devtools::test()</code>, <code>devtools::check()</code> and <code>pkgcheck::pkgcheck()</code> are run by the Cursor native agent (Grok). Claude Code runs narrow checks (one test file with <code><a href="https://testthat.r-lib.org/reference/test_file.html" class="external-link">testthat::test_file()</a></code>, smoke runs, the verification ledger) and the long simulations themselves (<code>scripts/fig*.R</code>, <code>scripts/run_figure_benchmarks.sh</code>), as background bash jobs with a log under <code>logs/</code> and a monitor. A stage that includes simulations reaches its checkpoint only after its full runs have finished; Claude Code then hands over the exact package-check commands to run in Cursor.</li>
-<li>
-<strong>pre-commit.</strong> <code>pre-commit clean</code>, stage everything, <code>pre-commit run</code>, re-stage autofixes, commit. Autofix hooks fail once by design. No <code>--no-verify</code> unless asked. The project does not use <code>renv</code>: the R hooks are local <code>language: system</code> hooks running the scripts of the <code>precommit</code> R package (<code>scripts/dev/precommit_hook.sh</code>), so that package must be installed. <code>slides/_extensions/</code> is excluded from the whitespace hooks.</li>
-<li>
-<strong>Diagrams (TikZ).</strong> Sources stay in the vignette inside <code>::: {.content-hidden}</code>; the SVG is pre-compiled locally with <code>Rscript scripts/dev/compile_vignette_tikz.R</code> (needs LuaLaTeX with tikz-bayesnet, <code>gs</code>, <code>pdftocairo</code>) and committed under <code>vignettes/figures/tikz/</code> (preamble: <code>vignettes/figures/tikz/preamble.tex</code>). CI never compiles TikZ. If CI ever gets a TeX distribution (e.g. a cached TinyTeX with tikz-bayesnet), the pandoc-ext/diagram filter with <code>TIKZ_BIN</code> pointing at <code>scripts/dev/tikz-lualatex.sh</code> could compile the blocks at render time instead.</li>
-<li>
-<strong>Terminology.</strong> Say “omnibus test” for the per-gene test of the cell-type effect in gene selection, not “ANOVA” or “Welch”; name one-way ANOVA only where a figure illustrates that specific test.</li>
-<li>
-<strong>Plots.</strong> Faceted <code>ggplot2</code> figures use <code><a href="reference/theme_decovart_facets.html">theme_decovart_facets()</a></code>. Confidence intervals use <code><a href="https://mjskay.github.io/ggdist/reference/geom_pointinterval.html" class="external-link">ggdist::geom_pointinterval()</a></code> on precomputed bounds (<code>x</code>, <code>xmin</code>, <code>xmax</code>, <code>.width</code>); when two levels exist, show the 50% and 95% intervals nested (the 50% bar thicker), not <code>geom_errorbar()</code>. The three-dimensional <code>rgl</code> log-likelihood book (<code>loglik_rgl.pdf</code>) is reported only for the bivariate two-gene scenario (figure 2: <span class="math inline">J = 2</span> cell types, and never for more than <span class="math inline">J = 3</span>). Scenarios with more cell types keep the two-dimensional log-likelihood surfaces and do not draw <code>rgl</code>.</li>
-<li>
-<strong>Two citation streams, never mixed.</strong> Literature: Zotero export into <code>inst/REFERENCES.bib</code> and <code>article/decovart_library.bib</code>, checked with <code>scripts/curate_bibliography/check_bibliography.py --clean</code>. Software: <code>packages.bib</code> from <code>scripts/curate_bibliography/generate_packages_bib.R</code>. Never invent citekeys, DOIs or BibTeX.</li>
-<li>
-<strong>Manuscript (<code>article/</code>)</strong>: Nature Methods Article: abstract at most 150 words and unreferenced, main text about 3,000 words, no footnotes, at most 50 references, at most 6 display items. Details in <code>dev/package-dev-notes.md</code>.</li>
+<p><strong>Lexicon (article, vignettes, slides).</strong> One term per concept, used everywhere in new prose; the supplement glossary (<code>article/decovart-long-paper.tex</code> preamble) defines each and groups its synonyms.</p>
+<table class="table"><colgroup><col width="33%"><col width="33%"><col width="33%"></colgroup><thead><tr><th>Use</th>
+<th>Not</th>
+<th>Meaning</th>
+</tr></thead><tbody><tr><td>cell type (noun); cell-type (modifier: cell-type proportions)</td>
+<td>cell population, subpopulation</td>
+<td>the annotated category being deconvolved</td>
+</tr><tr><td>sample</td>
+<td>specimen</td>
+<td>the biological unit (one bulk library, one donor, one gastruloid pool)</td>
+</tr><tr><td>bulk profile</td>
+<td>bulk transcriptome, bulk analysis</td>
+<td>the measured expression vector of one bulk sample</td>
+</tr><tr><td>single-cell reference</td>
+<td>single cells, reference population</td>
+<td>the annotated scRNA-seq dataset</td>
+</tr><tr><td>cell-type signature</td>
+<td>reference profile, purified profile, signature matrix (for the mean alone)</td>
+<td>the mean and the within-type covariance of one cell type, estimated from the single-cell reference</td>
+</tr><tr><td>cell-type proportions; composition (the vector)</td>
+<td>ratios, fractions, abundances</td>
+<td>
+<code>p_j</code>, on the simplex</td>
+</tr><tr><td>within-type covariance; gene–gene covariance</td>
+<td>precision matrix, network (in the main paper)</td>
+<td><code>Sigma_W,j</code></td>
+</tr><tr><td>simulation (a framework: the simple and the advanced simulation); scenario (one configuration of its design parameters)</td>
+<td>scenario for a whole simulation; experiment, toy model, setting</td>
+<td>simulation = generator plus factorial design; scenario = one cell of that design</td>
+</tr></tbody></table></li>
+<li><p><strong>Plots.</strong> Faceted <code>ggplot2</code> figures use <code><a href="reference/theme_decovart_facets.html">theme_decovart_facets()</a></code>. Confidence intervals use <code><a href="https://mjskay.github.io/ggdist/reference/geom_pointinterval.html" class="external-link">ggdist::geom_pointinterval()</a></code> on precomputed bounds (<code>x</code>, <code>xmin</code>, <code>xmax</code>, <code>.width</code>); when two levels exist, show the 50% and 95% intervals nested (the 50% bar thicker), not <code>geom_errorbar()</code>. The three-dimensional <code>rgl</code> log-likelihood book (<code>loglik_rgl.pdf</code>) is reported only for the bivariate two-gene scenario (figure 2: <span class="math inline">J = 2</span> cell types, and never for more than <span class="math inline">J = 3</span>). Scenarios with more cell types keep the two-dimensional log-likelihood surfaces and do not draw <code>rgl</code>.</p></li>
+<li><p><strong>Two citation streams, never mixed.</strong> Literature: Zotero export into <code>inst/REFERENCES.bib</code> and <code>article/decovart_library.bib</code>, checked with <code>scripts/curate_bibliography/check_bibliography.py --clean</code>. Software: <code>packages.bib</code> from <code>scripts/curate_bibliography/generate_packages_bib.R</code>. Never invent citekeys, DOIs or BibTeX.</p></li>
+<li><p><strong>Manuscript (<code>article/</code>)</strong>: Bioinformatics Original Paper, Gene expression category. <code>article/decovart.tex</code> is the submitted manuscript, single-cell model only (about 5,000 words and 7 pages excluding figures, structured abstract of about 150 words, Oxford class). <code>article/decovart-long-paper.tex</code> is the preserved outline; do not restyle its body. Venue structure is the <code>bioinformatics-article</code> skill; phrase-level cleanup is deslop.</p></li>
 </ul></div>
 <div class="section level2">
 <h2 id="rules-and-skills-where-they-live">Rules and skills: where they live<a class="anchor" aria-label="anchor" href="#rules-and-skills-where-they-live"></a></h2>
@@ -125,9 +146,11 @@
 <td>
 <code>.cursor/rules/*.mdc</code>, <code>.claude/rules/*.md</code>
 </td>
-<td>none</td>
 <td>
-<code>agent-sync install-project</code> (bundle copies, committed)</td>
+<code>bioinformatics-article</code> in <code>.cursor/skills/</code> and <code>.claude/skills/</code>
+</td>
+<td>
+<code>agent-sync install-project</code> for bundle rules; the Bioinformatics skill is project-only</td>
 </tr><tr><td>2. User</td>
 <td>
 <code>~/.cursor/rules</code>, <code>~/.claude/rules</code>

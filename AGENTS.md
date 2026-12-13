@@ -22,16 +22,19 @@ from the bundle rules.
   (assets, `CITATION`, bib), `article/` (LaTeX and TikZ manuscript),
   `data/` (`raw/` immutable, DVC pointers only), `output/`, `docs/`
   (pkgdown build, gitignored).
+
 - **Package code.** R only in `R/`; Python only in `scripts/`. `R/` and
   `NAMESPACE` stay ASCII. Document with roxygen2
   (`devtools::document()`); a documented function carries `@export`, and
   `@noRd` only on undocumented helpers.
+
 - **Checks before a push** touching package code: `devtools::check()`
   and `pkgcheck::pkgcheck()`, warnings included; a local
   [`pkgdown::build_site()`](https://pkgdown.r-lib.org/reference/build_site.html)
   when exports, `_pkgdown.yml`, vignettes or docs workflows change.
   Before a CRAN submission follow `dev/package-dev-notes.md` (CRAN
   incoming section).
+
 - **Package checks go to Cursor; simulations stay in Claude Code.**
   [`pkgdown::build_site()`](https://pkgdown.r-lib.org/reference/build_site.html),
   `quarto render` (vignettes, article, slides), `devtools::document()`,
@@ -45,6 +48,7 @@ from the bundle rules.
   that includes simulations reaches its checkpoint only after its full
   runs have finished; Claude Code then hands over the exact
   package-check commands to run in Cursor.
+
 - **pre-commit.** `pre-commit clean`, stage everything,
   `pre-commit run`, re-stage autofixes, commit. Autofix hooks fail once
   by design. No `--no-verify` unless asked. The project does not use
@@ -52,6 +56,7 @@ from the bundle rules.
   scripts of the `precommit` R package
   (`scripts/dev/precommit_hook.sh`), so that package must be installed.
   `slides/_extensions/` is excluded from the whitespace hooks.
+
 - **Diagrams (TikZ).** Sources stay in the vignette inside
   `::: {.content-hidden}`; the SVG is pre-compiled locally with
   `Rscript scripts/dev/compile_vignette_tikz.R` (needs LuaLaTeX with
@@ -62,9 +67,27 @@ from the bundle rules.
   tikz-bayesnet), the pandoc-ext/diagram filter with `TIKZ_BIN` pointing
   at `scripts/dev/tikz-lualatex.sh` could compile the blocks at render
   time instead.
+
 - **Terminology.** Say “omnibus test” for the per-gene test of the
   cell-type effect in gene selection, not “ANOVA” or “Welch”; name
   one-way ANOVA only where a figure illustrates that specific test.
+
+- **Lexicon (article, vignettes, slides).** One term per concept, used
+  everywhere in new prose; the supplement glossary
+  (`article/decovart-long-paper.tex` preamble) defines each and groups
+  its synonyms.
+
+  | Use | Not | Meaning |
+  |----|----|----|
+  | cell type (noun); cell-type (modifier: cell-type proportions) | cell population, subpopulation | the annotated category being deconvolved |
+  | sample | specimen | the biological unit (one bulk library, one donor, one gastruloid pool) |
+  | bulk profile | bulk transcriptome, bulk analysis | the measured expression vector of one bulk sample |
+  | single-cell reference | single cells, reference population | the annotated scRNA-seq dataset |
+  | cell-type signature | reference profile, purified profile, signature matrix (for the mean alone) | the mean and the within-type covariance of one cell type, estimated from the single-cell reference |
+  | cell-type proportions; composition (the vector) | ratios, fractions, abundances | `p_j`, on the simplex |
+  | within-type covariance; gene–gene covariance | precision matrix, network (in the main paper) | `Sigma_W,j` |
+  | simulation (a framework: the simple and the advanced simulation); scenario (one configuration of its design parameters) | scenario for a whole simulation; experiment, toy model, setting | simulation = generator plus factorial design; scenario = one cell of that design |
+
 - **Plots.** Faceted `ggplot2` figures use
   [`theme_decovart_facets()`](https://bastienchassagnol.github.io/DeCovarT/reference/theme_decovart_facets.md).
   Confidence intervals use
@@ -76,16 +99,21 @@ from the bundle rules.
   scenario (figure 2: J = 2 cell types, and never for more than J = 3).
   Scenarios with more cell types keep the two-dimensional log-likelihood
   surfaces and do not draw `rgl`.
+
 - **Two citation streams, never mixed.** Literature: Zotero export into
   `inst/REFERENCES.bib` and `article/decovart_library.bib`, checked with
   `scripts/curate_bibliography/check_bibliography.py --clean`. Software:
   `packages.bib` from
   `scripts/curate_bibliography/generate_packages_bib.R`. Never invent
   citekeys, DOIs or BibTeX.
-- **Manuscript (`article/`)**: Nature Methods Article: abstract at most
-  150 words and unreferenced, main text about 3,000 words, no footnotes,
-  at most 50 references, at most 6 display items. Details in
-  `dev/package-dev-notes.md`.
+
+- **Manuscript (`article/`)**: Bioinformatics Original Paper, Gene
+  expression category. `article/decovart.tex` is the submitted
+  manuscript, single-cell model only (about 5,000 words and 7 pages
+  excluding figures, structured abstract of about 150 words, Oxford
+  class). `article/decovart-long-paper.tex` is the preserved outline; do
+  not restyle its body. Venue structure is the `bioinformatics-article`
+  skill; phrase-level cleanup is deslop.
 
 ## Rules and skills: where they live
 
@@ -101,7 +129,7 @@ project_rules: copy
 
 | Level | Rules | Skills | Written by |
 |----|----|----|----|
-| 1\. Project | `.cursor/rules/*.mdc`, `.claude/rules/*.md` | none | `agent-sync install-project` (bundle copies, committed) |
+| 1\. Project | `.cursor/rules/*.mdc`, `.claude/rules/*.md` | `bioinformatics-article` in `.cursor/skills/` and `.claude/skills/` | `agent-sync install-project` for bundle rules; the Bioinformatics skill is project-only |
 | 2\. User | `~/.cursor/rules`, `~/.claude/rules` | `~/.cursor/skills`, `~/.claude/skills` | `agent-sync install-user`; do not hand-edit |
 | 3\. Machine-local | none | `firecrawl*`, `~/.agents/skills` | not vendored |
 | 4\. Host built-in | none | `~/.cursor/skills-cursor`, plugins, `~/.claude/skills/synced/` | the tool itself |
