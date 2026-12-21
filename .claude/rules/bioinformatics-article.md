@@ -25,6 +25,6 @@ Supplementary: one file holding all supplementary text, figures and tables, each
 
 Submission build: the first submission may be the PDF from the LaTeX source, double-spaced, with line numbers and a 12 pt font; the revision must use the OUP template. Figures at 350 dpi (1200 dpi for line art), labels legible on screen. The cover letter lists related preprints, theses and papers by the authors and says how this manuscript differs.
 
-`article/decovart-long-paper.tex` is the preserved outline that `decovart.tex` draws from; it is not submitted. Do not restyle its body. Do not edit `appendix_layout.tex`, `macros.tex`, the two `.bib` files, `figs/` or `scripts/` unless asked. Do not state the potency score as a result. It is still a to-do in the outline.
+`article/decovart-long-paper.tex` is the preserved outline that `decovart.tex` draws from; it is not submitted. Do not restyle its body. Its appendices are `decovart-appendix.tex`, the supplementary information shared with `decovart.tex` (Appendices A–E follow the figures, F holds the outline material), cited with the `SI-` prefix through `xr-hyper`. Do not edit `macros.tex`, the two `.bib` files, `figs/` or `scripts/` unless asked. Do not state the potency score as a result. It is still a to-do in the outline.
 
 After new prose, invoke the `deslop` skill. Deslop does not set the section order or the abstract headings.

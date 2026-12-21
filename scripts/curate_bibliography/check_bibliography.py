@@ -5,7 +5,7 @@ Literature (Zotero / Better BibTeX):
   - article/decovart_library.bib
   - inst/REFERENCES.bib
   Field whitelist, DOI-dedupe, copies identical; article cites (decovart.tex,
-  decovart-long-paper.tex and appendix_layout.tex) resolve here.
+  decovart-long-paper.tex and decovart-appendix.tex) resolve here.
 
 Software (knitr::write_bib — not Zotero):
   - inst/packages.bib
@@ -44,7 +44,7 @@ ARTICLE_PKG_BIB = ROOT / "article" / "packages.bib"
 ARTICLE_TEX = (
     ROOT / "article" / "decovart.tex",
     ROOT / "article" / "decovart-long-paper.tex",
-    ROOT / "article" / "appendix_layout.tex",
+    ROOT / "article" / "decovart-appendix.tex",
 )
 VIGNETTES = ROOT / "vignettes"
 

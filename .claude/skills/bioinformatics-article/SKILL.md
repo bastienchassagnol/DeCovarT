@@ -38,7 +38,7 @@ Bioinformatics Original Paper, subject category Gene expression. Checked 12 Dece
 
 - `article/decovart.tex` is the manuscript submitted to Bioinformatics. Edit this file.
 - `article/decovart-long-paper.tex` is the preserved outline. Do not restyle its body, abstract or section order.
-- Do not edit `article/appendix_layout.tex`, `article/macros.tex`, `article/decovart_library.bib`, `article/packages.bib`, `article/figs/` or `article/scripts/` unless asked.
+- Do not edit `article/macros.tex`, `article/decovart_library.bib`, `article/packages.bib`, `article/figs/` or `article/scripts/` unless asked.
 - Do not describe a result that the outline marks as not yet run. The potency score is one such item.
 
 ## After drafting

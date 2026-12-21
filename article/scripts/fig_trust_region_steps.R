@@ -262,7 +262,11 @@ path_panel <- function(
       drop = FALSE
     ) +
     scale_linetype_manual(
-      values = c(accepted = "solid", superseded = "dotdash", rejected = "dashed"),
+      values = c(
+        accepted = "solid",
+        superseded = "dotdash",
+        rejected = "dashed"
+      ),
       name = "trial step",
       drop = FALSE
     ) +
@@ -401,7 +405,11 @@ inkscape <- Sys.which("inkscape")
 if (nzchar(inkscape)) {
   system2(
     inkscape,
-    c(shQuote(output_svg), "--export-type=pdf", paste0("--export-filename=", shQuote(output_pdf)))
+    c(
+      shQuote(output_svg),
+      "--export-type=pdf",
+      paste0("--export-filename=", shQuote(output_pdf))
+    )
   )
 } else {
   message("Inkscape not found: export ", output_svg, " to PDF by hand.")

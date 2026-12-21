@@ -3,10 +3,13 @@
 # R hooks:   https://lorenzwalthert.github.io/precommit/
 # Inspired by ropensci/skimr, tailored for Air + Quarto README.
 #
-# Global exclude: build artefacts, article sources, and any dotfile/dotfolder.
+# Global exclude: build artefacts, generated article figures and PDFs,
+# archived article scripts, and any dotfile/dotfolder.
 exclude: |
   (?x)^(
-    (article|output|data|docs)/.*|
+    (output|data|docs)/.*|
+    article/(figs|scripts/archive)/.*|
+    article/.*\.pdf|
     \..*
   )$
 
@@ -42,7 +45,7 @@ repos:
         entry: scripts/dev/precommit_hook.sh deps-in-desc
         language: system
         files: '(\.[rR]profile|\.R|\.Rmd|\.r|\.rmd)$'
-        exclude: '^(scripts/|vignettes/)'
+        exclude: '^(scripts/|vignettes/|article/)'
 
   # Scripts and vignettes use the exported API only: a function they need
   # is exported (@export) and documented, never reached with ::: or
@@ -87,3 +90,13 @@ repos:
         pass_filenames: false
         always_run: true
         verbose: true
+
+  # LaTeX sources of the article: lines over 80 characters that can be split
+  # safely. Fix with `python3 scripts/dev/wrap_tex.py FILE.tex`.
+  - repo: local
+    hooks:
+      - id: wrap-tex
+        name: wrap-tex (80 columns)
+        entry: python3 scripts/dev/wrap_tex.py --check
+        language: system
+        files: '^article/[^/]+\.tex$'

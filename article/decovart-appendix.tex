@@ -7,8 +7,27 @@
 
 \usepackage{booktabs}
 \usepackage{tabularx}
+\usepackage{cancel}
+\usepackage{textcomp}
+\usepackage{float}
+\usepackage{xurl}
+\usepackage{multicol}
+\usepackage[colorinlistoftodos]{todonotes}
+\setlength{\marginparwidth}{2cm}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\usetikzlibrary{bayesnet,positioning,fit,calc}
+\theoremstyle{thmstyleone}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{thmstyletwo}
+\newtheorem{example}{Example}
+\newtheorem{remark}{Remark}
+\theoremstyle{thmstylethree}
+\newtheorem{definition}{Definition}
 \input{macros}
 \externaldocument[M-][decovart.pdf]{decovart}
+% Archive version, for the outline material of Appendix F.
+\externaldocument[L-][decovart-long-paper.pdf]{decovart-long-paper}
 \newcommand{\vignette}[2]{%
   \href{https://bastienchassagnol.github.io/DeCovarT/articles/#1}{#2}}
 \newcommand{\repo}[2]{%
@@ -69,8 +88,9 @@ Appendices~A to D follow Figures~1 to 4 of the main text: the pipeline and its
 statistical model, the simple simulation, the advanced simulation and the
 gastruloid data.
 Appendix~E lists the pitfalls of the model and the perspectives they open.
+Appendix~F keeps, in outline form, material that supports no figure.
 Section, figure and equation numbers without the prefix S refer to the main
-text.
+text; ``the long version'' is the archive version of the paper.
 Symbolic checks are cited by their identifier in the verification ledger of
 the package (V\(nn\)).}
 
@@ -156,7 +176,7 @@ efronSteinSEstimation1973}.
 % Schafer and Strimmer 2005, p. 5
 The mean squared error of an estimate is the sum of its squared bias and of its
 variance; the sample covariance is unbiased, so only a lower variance can
-improve it, at the price of some bias
+improve it, at the price of a bias
 \cite{schäferShrinkageApproachLargescale2005}.
 % Schafer and Strimmer 2005, eq. 2, p. 6
 
@@ -215,7 +235,8 @@ Frobenius distance between the estimate and the covariance of the cells
 \cite{schäferShrinkageApproachLargescale2005,%
 ledoitImprovedEstimationCovariance2003}.
 % Schafer and Strimmer 2005, eqs. 6 and 10, pp. 8 and 13
-It is invariant to translations of the data, and, because target~D works on
+This intensity is invariant to translations of the data, and, because target~D
+works on
 correlations, to any positive rescaling of each gene; the intensity of a
 target with a fixed scale, such as target~A, is not invariant to a common
 rescaling (check V65g)
@@ -270,6 +291,19 @@ criterion of selection is neutral: a gene that varies little within a cell
 type can separate it from the others, and strongly correlated genes carry
 redundant information that a marginal criterion cannot see.
 
+\textbf{Penalised estimators.}
+\label{app:networks}
+Without a penalty, the maximum-likelihood estimate of a covariance needs more
+cells than genes, \(C_{j}>G\) \cite{chiquetContributionsSparseMethods2015}.
+Penalised estimators of the covariance or of its inverse exist below that
+threshold once every variance is positive
+\cite{carterExistencePenalisedLikelihood2025}, but they add an assumption of
+sparsity and a selection step.
+Linear shrinkage towards the diagonal needs neither: it has a closed form for
+every \(\lambda\) and is positive definite for any number of cells and genes
+once \(\lambda\) and every variance are positive
+\cite{schäferShrinkageApproachLargescale2005}.
+
 \subsection{Covariance in \texttt{DECALS} and \texttt{MEAD}}
 \label{app:decals-mead}
 
@@ -308,6 +342,7 @@ lacks and which separates closely related cell types
 
 \subsection{Profile likelihood and reparametrisation}
 \label{app:profile}
+\label{app:mle-nuisance}
 
 \textbf{The envelope theorem.}
 Write \(\boldsymbol{\eta}=(c,\phi)\) for the scale factors of one bulk sample
@@ -357,18 +392,1470 @@ Knowing only the number of cells would fix \(\phi_{i}=c_{i}^{2}/n_{i}\) and
 leave one free scale; the package does not offer this partial plug-in yet.
 
 \textbf{The ILR transformation.}
+\label{app:constrained}
 The envelope theorem plays no role in the change of coordinates.
 The maximum-likelihood estimate is invariant to a bijective reparametrisation:
-the estimate of \(\boldsymbol{p}=\operatorname{softmax}(\mathbf{V}
-\boldsymbol{\rho})\) is the inverse ILR transformation of the estimate of
-\(\boldsymbol{\rho}\) \cite{zehnaInvarianceMaximumLikelihood1966}.
+the estimate of \(\boldsymbol{p}\) is the inverse ILR transformation of the
+estimate of \(\boldsymbol{\rho}\) \cite{zehnaInvarianceMaximumLikelihood1966},
+\begin{equation}
+  p_{j}=\psi_{j}(\boldsymbol{\rho})=\frac{e^{z_{j}}}{\sum_{\ell=1}^{J}e^{z_{\ell}}},
+  \qquad
+  \boldsymbol{z}=\mathbf{V}\boldsymbol{\rho},
+  \qquad
+  \boldsymbol{\rho}=\mathbf{V}^{\top}\log\boldsymbol{p}.
+  \label{eq-mapping-function}
+\end{equation}
 The score and the Hessian in \(\boldsymbol{\rho}\) follow by the chain rule,
-and the expected information by congruence,
-\(\mathbf{I}_{\rho}=\mathbf{J}^{\top}\mathbf{I}_{p}\mathbf{J}\)
-(checks V57e and V64c).
+with Jacobian \(\mathbf{J}_{\psi}=\boldsymbol{S}(\boldsymbol{p})\mathbf{V}\) and
+\(\boldsymbol{S}(\boldsymbol{p})=\operatorname{diag}\boldsymbol{p}
+-\boldsymbol{p}\boldsymbol{p}^{\top}\), and the expected information by
+congruence, \(\mathbf{I}_{\rho}=\mathbf{J}_{\psi}^{\top}\mathbf{I}_{p}
+\mathbf{J}_{\psi}\) (checks V57e and V64c); the delta method returns
+\begin{equation}
+  \operatorname{Var}(\hat{\boldsymbol{p}})=\mathbf{J}_{\psi}\mathbf{I}_{\rho}^{-1}
+  \mathbf{J}_{\psi}^{\top}.
+  \label{eq-delta-method-p}
+\end{equation}
 The simplex constraint holds because the inverse ILR transformation sends every
 \(\boldsymbol{\rho}\in\mathbb{R}^{J-1}\) to positive proportions that sum to
 one.
+
+\textbf{Four transformations of the simplex.}
+\label{app:charts}
+A constraint can be removed by a change of parameters, enforced softly by a
+penalty or a barrier, or enforced exactly by projection or Lagrangian methods
+\cite{boydConvexOptimization2004}; \texttt{DeCovarT} changes the parameters.
+Four transformations map free coordinates onto the open simplex
+(Supplementary Table~\ref{tab:charts}).
+The softmax of \(J\) scores is over-parametrised: adding a constant to every
+score leaves \(\boldsymbol{p}\) unchanged, its Jacobian
+\(\boldsymbol{S}(\boldsymbol{p})\) is singular, and a Newton system in the
+scores has no unique solution.
+The additive log-ratio (ALR) transformation,
+\(\boldsymbol{\rho}^{\mathrm{alr}}=\boldsymbol{D}_{r}\log\boldsymbol{p}\),
+privileges a reference cell type \(r\); it is not an isometry, and changing the
+reference is an oblique change of basis, with condition number \(\sqrt{J}\).
+The centred log-ratio (CLR) transformation,
+\(\boldsymbol{H}_{J}\log\boldsymbol{p}\) with
+\(\boldsymbol{H}_{J}=\mathbf{I}_{J}
+-J^{-1}\mathbf{1}\mathbf{1}^{\top}\), is an isometry but keeps \(J\)
+coordinates that sum to zero, so its Hessian is singular as well.
+The isometric log-ratio (ILR) transformation \eqref{eq-mapping-function} is the
+only one of the four that is minimal, with \(J-1\) free coordinates, symmetric
+in the cell types and an isometry for the Aitchison distance, so that a rare
+cell type weighs as much as an abundant one
+\cite{aitchisonStatisticalAnalysisCompositional1982,%
+egozcueIsometricLogratioTransformations2003,CoordinateRepresentation2015}.
+
+\textbf{The Helmert basis.}
+\label{app:helmert}
+Column \(j\) of \(\mathbf{V}\) is \((1,\ldots,1,-j,0,\ldots,0)^{\top}/
+\sqrt{j(j+1)}\), with \(j\) ones, so \(\rho_{j}\) is a balance of the first
+\(j\) cell types against type \(j+1\)
+\cite{egozcueIsometricLogratioTransformations2003}.
+Every other orthonormal basis is \(\mathbf{V}\boldsymbol{Q}\) with
+\(\boldsymbol{Q}\)
+orthogonal: it changes which balances are reported, not the estimate.
+
+\textbf{Same statistics, different numerics.}
+\label{app:chart-derivatives}
+\label{sec:ilr-choice}
+The likelihood depends on \(\boldsymbol{p}\) only, so the four transformations
+give the same estimate, the same maximised log-likelihood and the same
+delta-method covariance.
+They differ in the numerics.
+A change of ILR basis is a rotation, which keeps the eigenvalues of the
+Hessian, so gradient norms, step sizes and stopping rules are the same in every
+basis; a change of ALR reference multiplies the condition number of the Hessian
+by up to \(J\), most when the reference cell type is rare.
+
+\textbf{Karush--Kuhn--Tucker points.}
+\label{app:kkt}
+Since \(\boldsymbol{S}(\boldsymbol{p})\mathbf{1}=\mathbf{0}\), the ILR score is
+\(\nabla_{\rho}\ell=\mathbf{V}^{\top}\boldsymbol{S}(\boldsymbol{p})\{\nabla_{p}\ell
+-\lambda(\boldsymbol{p})\mathbf{1}\}\) with
+\(\lambda(\boldsymbol{p})=\boldsymbol{p}^{\top}\nabla_{p}\ell\), and it vanishes
+if and only if \(\nabla_{p}\ell=\lambda\mathbf{1}\): the stationary points in
+ILR coordinates are exactly the interior Karush--Kuhn--Tucker points of the
+constrained problem, and a negative-definite ILR Hessian is there the
+second-order sufficient condition \cite{boydConvexOptimization2004}.
+The price is that a zero proportion lies at infinity in ILR coordinates, so the
+faces of the simplex need restricted fits and boundary tests
+(Appendix~\ref{app:mle-boundary}).
+
+\begin{table}[ht]
+  \centering
+  \small
+  \caption{Four transformations of the open simplex. \(\kappa\) is the condition
+  number; \(\boldsymbol{A}_{r}=\boldsymbol{D}_{r}\mathbf{V}\)
+    maps ILR to ALR coordinates.}
+  \label{tab:charts}
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.21\textwidth}>{\raggedright\arraybackslash}p{0.14\textwidth}>{\raggedright\arraybackslash}p{0.16\textwidth}>{\raggedright\arraybackslash}p{0.16\textwidth}>{\raggedright\arraybackslash}p{0.16\textwidth}@{}}
+    \toprule
+    Property & Softmax & ALR & CLR & ILR \\
+    \midrule
+    Free coordinates & \(J\), one redundant & \(J-1\) & \(J\) summing to zero & \(J-1\) \\
+    Privileged cell type & none & reference \(r\) & none & none \\
+    Isometry for the Aitchison distance & no & no (oblique basis) & yes & yes \\
+    Change of convention & -- & oblique, \(\kappa(\boldsymbol{A}_{r})=\sqrt{J}\) & -- & orthogonal rotation \\
+    Hessian conditioning & singular & depends on \(r\) & singular & invariant \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+
+
+\subsection{Score and Hessian of the single-cell likelihood}
+\label{app:sc-fit}
+
+\textbf{Single-cell model.} This subsection treats the single-cell model,
+Equation~\ref{M-eq:model} of Section~\ref{M-sec:model}, from its derivation to
+its fit and inference.
+
+\subsubsection{Derivation and reparametrisation}
+\label{app:sc-derivation}
+
+\textbf{Moments of the bulk profile.} We derive the model under assumptions
+(B1)--(B3); the full derivations are in the
+\vignette{02-1-single-cell-generative-optimisation.html\#sec-general}
+{single-cell
+generative and optimisation vignette}. In \eqref{eq:sc-derivation}, the scale
+factors and the composition are coloured.
+
+\begin{subequations}
+  \label{eq:sc-derivation}
+  \begin{align}
+    \mathbb{E}\boldsymbol{T}_{ji}
+    &=\sum_{c=1}^{m_{ji}}\mathbb{E}\boldsymbol{X}_{jic}
+    =m_{ji}\,\tilde{\boldsymbol{\mu}}_{\cdot j},
+    \qquad
+    \operatorname{Cov}\boldsymbol{T}_{ji}
+    =\sum_{c=1}^{m_{ji}}\operatorname{Cov}\boldsymbol{X}_{jic}
+    =m_{ji}\,\boldsymbol{\Sigma}_{W,j},
+    \label{eq:sc-type-total}\\
+    \mathbb{E}\boldsymbol{y}_{\cdot i}
+    &=a_{i}\sum_{j}m_{ji}\,\tilde{\boldsymbol{\mu}}_{\cdot j}
+    =\underbrace{\textcolor{scalecol}{a_{i}n_{i}}}_{c_{i}}\;
+    \sum_{j}\textcolor{compcol}{p_{ji}}\,\tilde{\boldsymbol{\mu}}_{\cdot j}
+    =c_{i}\,\tilde{\boldsymbol{\mu}}\boldsymbol{p}_{\cdot i},
+    \label{eq:sc-mean}\\
+    \operatorname{Cov}\boldsymbol{y}_{\cdot i}
+    &=a_{i}^{2}\sum_{j}m_{ji}\,\boldsymbol{\Sigma}_{W,j}
+    =\underbrace{\textcolor{scalecol}{a_{i}^{2}n_{i}}}_{\phi_{i}}\;
+    \overbrace{\bigl(\textcolor{compcol}{p_{1i}}\boldsymbol{\Sigma}_{W,1}+\cdots+\textcolor{compcol}{p_{Ji}}\boldsymbol{\Sigma}_{W,J}\bigr)}^{\boldsymbol{S}_{W}(\boldsymbol{p}_{\cdot i})}
+    \label{eq:sc-cov}\\
+    \tilde{\boldsymbol{y}}_{\cdot i}=\frac{\boldsymbol{y}_{\cdot i}}{c_{i}}:
+    \quad
+    \mathbb{E}\tilde{\boldsymbol{y}}_{\cdot i}
+    &=\tilde{\boldsymbol{\mu}}\boldsymbol{p}_{\cdot i},
+    \qquad
+    \operatorname{Cov}\tilde{\boldsymbol{y}}_{\cdot i}
+    =\frac{\textcolor{scalecol}{\phi_{i}}}{\textcolor{scalecol}{c_{i}^{2}}}\,\boldsymbol{S}_{W}(\boldsymbol{p}_{\cdot i})
+    =\frac{\textcolor{scalecol}{a_{i}^{2}n_{i}}}{\textcolor{scalecol}{a_{i}^{2}n_{i}^{2}}}\,\boldsymbol{S}_{W}(\boldsymbol{p}_{\cdot i})
+    =\frac{1}{n_{i}}\,\boldsymbol{S}_{W}(\boldsymbol{p}_{\cdot i}).
+    \label{eq:sc-per-cell}
+  \end{align}
+\end{subequations}
+
+\textbf{Sums over independent cells.} Cells are independent (B2), so their means
+and covariances add by Bienaym\'e's identity, which gives
+\eqref{eq:sc-type-total}. Equations \eqref{eq:sc-mean} and \eqref{eq:sc-cov}
+then substitute \(m_{ji}=n_{i}p_{ji}\) and factor out the scale factors. The
+within-type covariance \(\boldsymbol{\Sigma}_{W,j}\) therefore receives the
+weight \(p_{ji}\). In contrast, one random profile of a sorted cell population
+multiplied by \(p_{ji}\) has covariance \(p_{ji}^{2}\boldsymbol{\Sigma}_{j}\),
+which is the weight of \eqref{eq:population-model}.
+
+\textbf{Gaussian law.} By (B3), the multivariate central limit theorem applies
+to each sum of \(m_{ji}\) independent cells with finite second moments.
+\texttt{RNA-Sieve} makes the same argument gene by gene
+\cite{erdmann-phamLikelihoodbasedDeconvolutionBulk2021}; here, the limit holds
+jointly for the \(G\) genes.
+
+\textbf{One model in two forms.} The two lines of Equation~\ref{M-eq:model} are
+\eqref{eq:sc-mean}--\eqref{eq:sc-cov} and \eqref{eq:sc-per-cell}. The division
+\(\boldsymbol{y}\mapsto\boldsymbol{y}/c_{i}\) is linear with constant Jacobian
+\(c_{i}^{-G}\). Both lines therefore give the same likelihood up to a constant
+and the same maximiser in \(\boldsymbol{p}\). Moreover, \((a_{i},n_{i})
+\mapsto(c_{i},\phi_{i})\) is a bijection, with \(a_{i}=\phi_{i}/c_{i}\) and
+\(n_{i}=c_{i}^{2}/\phi_{i}\).
+
+\textbf{Why the per-cell form.} The per-cell form divides \(\boldsymbol{y}\) by
+\(c_{i}\), which expresses the bulk profile as one cell's worth of signal. Four
+properties motivate this choice: separation of the composition, orthogonality of
+the scale factors, numerical conditioning and a direct reading of the
+small-dispersion limit.
+
+\textbf{Separation of the composition.} The log-determinant splits as \(\log\det
+\{\phi_{i}\boldsymbol{S}_{W}(\boldsymbol{p})\}=G\log\phi_{i}+\log\det
+\boldsymbol{S}_{W}(\boldsymbol{p})\), and the Mahalanobis quadratic form is
+divided by \(\phi_{i}\). The composition therefore enters only through
+\(\tilde{\boldsymbol{\mu}}\boldsymbol{p}\) and
+\(\boldsymbol{S}_{W}(\boldsymbol{p})\), both of order one per cell. In contrast,
+the raw bulk profile has a mean of order \(n_{i}\tilde{\boldsymbol{\mu}}\).
+
+\textbf{Orthogonal scale factors.} In the coordinates \((\log c,\log\phi)\), the
+scale factors are orthogonal, \(I_{c\phi}=0\) (Appendix~\ref{app:sc-inference}).
+Both scale factors therefore have closed-form maximisers, and the composition is
+fitted on \(J-1\) coordinates.
+
+\textbf{Numerical conditioning.} We checked the conditioning numerically with
+\(G=30\), \(J=3\) and a generic \(\boldsymbol{S}_{W}\). In
+\((\boldsymbol{\rho},a,n)\), the condition number of the expected information is
+\(8.8\times10^{9}\), \(3.5\times10^{18}\) and \(8.8\times10^{18}\) at \((a,n)=
+(1,10^{3})\), \((0.05,10^{5})\) and \((1,10^{6})\); the last two values make the
+matrix singular in double precision. In \((\boldsymbol{\rho},\log a,\log n)\),
+where the two scales are almost collinear, the condition number falls to \(3.5
+\times10^{4}\), \(3.5\times10^{6}\) and \(3.5\times10^{7}\). In
+\((\boldsymbol{\rho},\log c,\log\phi)\), it is \(8.8\times10^{3}\), \(8.8
+\times10^{5}\) and \(8.8\times10^{6}\). Profiling the scale factors out then
+removes the remaining growth with \(n\).
+
+\textbf{Small-dispersion limit.} The covariance \(\operatorname{Cov}
+\tilde{\boldsymbol{y}}_{\cdot i}=n_{i}^{-1}\boldsymbol{S}_{W}(\boldsymbol{p})\)
+makes the small-dispersion limit in the number of cells explicit
+(Section~\ref{M-sec:inference}).
+
+\subsubsection{Estimand: cell fractions, transcript fractions and cell sizes}
+\label{sec:estimand}
+
+\textbf{Population-level model.} In the population-level model
+\eqref{eq:population-model}, \(\boldsymbol{p}\) is the share of each cell type
+on the scale of the cell-type signatures. This share equals the cell fraction
+only if capture efficiency and RNA content per cell are shared across cell types
+\cite{racleSimultaneousEnumerationCancer2017}.
+
+\textbf{Three single-cell estimands.} In the single-cell model,
+Equation~\ref{M-eq:model}, the averaged contribution of a cell type can be built
+in three ways, labelled (a) to (c) below. These three constructions form the
+first factor of Table~\ref{tab:sc-factorial}.
+
+\textbf{(a) Transcript fractions.} Construction (a) uses the library-normalised
+profiles \(\boldsymbol{\theta}_{\cdot j}=\tilde{\boldsymbol{\mu}}_{\cdot
+j}/S_{j}\) and estimates the unknown transcript fractions
+\(\boldsymbol{q}_{\cdot i}\). The user then converts
+\(\hat{\boldsymbol{q}}_{\cdot i}\) into cell fractions with their own cell
+sizes, from spike-ins, imaging or RNA-content assays, as \(p_{ji}=
+(q_{ji}/S_{j})/\sum_{\ell}q_{\ell i}/S_{\ell}\).
+
+\textbf{(b) Reference cell sizes.} Construction (b), the model of
+Section~\ref{M-sec:model}, estimates cell fractions with cell sizes taken from
+the reference. Here \(S_{j}\) is the mean raw UMI total of a cell of type \(j\),
+which is the measured transcriptome size of \texttt{ReDeconv}
+\cite{luTranscriptomeSizeMatters2025}. \texttt{ReDeconv} shows that a
+CP10K-normalised reference inflates the fractions of cell types with small
+transcriptomes. It aligns sizes across reference samples by its CLTS
+normalisation and keeps raw counts for a single-sample reference, as we do here.
+On the bulk side, however, \texttt{ReDeconv} normalises by gene length and
+library size, a closure that Equation~\ref{M-eq:model} avoids
+(Remark~\ref{rem:scale-not-closure}).
+
+\textbf{(c) External cell sizes.} Construction (c) estimates cell fractions with
+external sizes \(\hat S_{j}\). It sets \(\tilde{\boldsymbol{\mu}}_{\cdot j}=\hat
+S_{j}\boldsymbol{\theta}_{\cdot j}\) and \(\boldsymbol{\Sigma}_{W,j}=\hat
+S_{j}^{2}\boldsymbol{\Sigma}^{\theta}_{j}\), with
+\(\boldsymbol{\Sigma}^{\theta}_{j}\) the covariance of library-normalised cells.
+This construction is a first-order approximation when cell totals vary within a
+cell type. The \(\hat S_{j}\) are inputs of
+Algorithm~\ref{M-alg:profile-newton}, and only their ratios matter.
+
+\textbf{Transcript-fraction parametrisation.} For construction (a), define
+\(L_{i}=c_{i}\sum_{\ell}p_{\ell i}S_{\ell}\) and \(\kappa_{i}=\phi_{i}
+\sum_{\ell}p_{\ell i}S_{\ell}\). Then
+        \begin{equation}
+          \boldsymbol{y}_{\cdot i}\mid\boldsymbol{q}_{\cdot i}\sim\mathcal{N}_{G}\Bigl(L_{i}\boldsymbol{\Theta}\boldsymbol{q}_{\cdot i},\;
+          \kappa_{i}\sum_{j}q_{ji}\frac{\boldsymbol{\Sigma}_{W,j}}{S_{j}}\Bigr)
+          \label{eq:sc-model-transcript}
+        \end{equation}
+because \(\boldsymbol{\Theta}\boldsymbol{q}_{\cdot i}=\tilde{\boldsymbol{\mu}}
+\boldsymbol{p}_{\cdot i}/\sum_{\ell}p_{\ell i}S_{\ell}\) and \(\sum_{j}q_{ji}
+\boldsymbol{\Sigma}_{W,j}/S_{j}=\boldsymbol{S}_{W}(\boldsymbol{p}_{\cdot
+i})/\sum_{\ell}p_{\ell i}S_{\ell}\). The covariance is therefore weighted by
+\(q_{ji}\) only through the per-transcript covariances
+\(\boldsymbol{\Sigma}_{W,j}/S_{j}\). The parametrisation
+\eqref{eq:sc-model-transcript} and Equation~\ref{M-eq:model} describe one model,
+so their maximum-likelihood estimates correspond: \(\hat{\boldsymbol{p}}_{\cdot
+i}\) is the conversion of \(\hat{\boldsymbol{q}}_{\cdot i}\). Construction (a)
+thus needs no cell size, at the price of returning transcript fractions.
+\label{app:sc-transcript}
+
+\textbf{No absolute cell counts.} The model does not target absolute cell
+counts, because capture efficiency is not observed.
+
+\begin{table}[ht]
+  \centering
+  \small
+  \caption{Variants of the single-cell model: three ways to build the averaged
+  type contribution (rows) crossed
+    with two within-type covariances (columns). Inputs are listed in each cell;
+    the estimand is given per row. The raw
+    column is implemented (\texttt{rescale\_single\_cell\_moments()}, references
+    \texttt{transcript\_raw} for (a) and
+    \texttt{cellular\_raw} for (b) and (c)); the denoised column is planned.}
+  \label{tab:sc-factorial}
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.31\textwidth}>{\raggedright\arraybackslash}p{0.31\textwidth}@{}}
+    \toprule
+    Averaged contribution (estimand) & Denoised covariance \(\boldsymbol{\Sigma}^{\mathrm{bio}}_{j}\) & Raw covariance \\
+    \midrule
+    (a) library-normalised profiles (transcript fractions \(\boldsymbol{q}\)) & \(\boldsymbol{\Theta}\), \(\boldsymbol{\Sigma}^{\mathrm{bio}}_{j}/S_{j}\) &
+      \(\boldsymbol{\Theta}\), raw \(\boldsymbol{\Sigma}_{j}/S_{j}\) \\
+    (b) raw per-cell means (cell fractions, reference sizes) & \(\tilde{\boldsymbol{\mu}}\), \(\boldsymbol{\Sigma}^{\mathrm{bio}}_{j}\) & \(\tilde{\boldsymbol{\mu}}\),
+      raw \(\boldsymbol{\Sigma}_{j}\) \\
+    (c) external sizes (cell fractions) & \(\hat S_{j}\boldsymbol{\theta}_{\cdot j}\), \(\hat S_{j}^{2}\boldsymbol{\Sigma}^{\theta,\mathrm{bio}}_{j}\) &
+      \(\hat S_{j}\boldsymbol{\theta}_{\cdot j}\), \(\hat S_{j}^{2}\boldsymbol{\Sigma}^{\theta}_{j}\) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsubsection{Which within-type covariance enters the bulk}
+\label{app:which-covariance}
+
+\textbf{Scope of the derivation.} The derivation below is our own, applies to
+UMI-like counts and is not implemented yet.
+
+\textbf{Reference covariance.} Consider a cell \(c\) of type \(j\) with latent
+RNA expression \(\boldsymbol{\lambda}_{c}\) and \(\boldsymbol{x}_{\cdot c}\mid
+\boldsymbol{\lambda}_{c}\sim\mathrm{Poisson}(\boldsymbol{\lambda}_{c})\). The
+law of total covariance gives \(\operatorname{Cov}\boldsymbol{x}_{\cdot c}=
+\boldsymbol{\Sigma}^{\mathrm{bio}}_{j}+
+\operatorname{diag}(\tilde{\boldsymbol{\mu}}_{\cdot j})\). The raw covariance
+therefore adds a Poisson sampling diagonal to the biological covariance, plus a
+term from cell-to-cell variation in capture
+\cite{sarkarSeparatingMeasurementExpression2021}.
+
+\textbf{Bulk covariance.} The bulk profile pools the transcripts of \(n_{i}\)
+cells, sequenced at depth \(a_{i}\) per reference unit. With UMI-like counts,
+the same identity gives
+        \begin{equation}
+          \operatorname{Cov}\boldsymbol{y}_{\cdot i}
+          =\underbrace{a_{i}^{2}n_{i}\,\boldsymbol{S}^{\mathrm{bio}}(\boldsymbol{p}_{\cdot i})}_{\text{biological}}
+          +\underbrace{a_{i}n_{i}\operatorname{diag}(\tilde{\boldsymbol{\mu}}\boldsymbol{p}_{\cdot i})}_{\text{bulk sampling}}
+          =\phi_{i}\boldsymbol{S}^{\mathrm{bio}}(\boldsymbol{p}_{\cdot i})+\operatorname{diag}(c_{i}\tilde{\boldsymbol{\mu}}\boldsymbol{p}_{\cdot i})
+          \label{eq:bulk-poisson-layer}
+        \end{equation}
+so the Poisson term is the diagonal of the mean and adds no parameter. Read
+counts, however, need a dispersion \(\omega_{i}\ge1\) in front of this term, and
+one sample identifies \(\omega_{i}\) only weakly.
+
+\textbf{Raw covariance as plug-in.} The raw covariance gives \(\phi_{i}
+\{\boldsymbol{S}^{\mathrm{bio}}(\boldsymbol{p}_{\cdot i})+
+\operatorname{diag}(\tilde{\boldsymbol{\mu}}\boldsymbol{p}_{\cdot i})\}\), whose
+sampling term is \(a_{i}\) times that of \eqref{eq:bulk-poisson-layer}. This
+plug-in is therefore right only when the bulk is sequenced at the per-cell depth
+of the reference (\(a_{i}=1\)). Otherwise, it under-weights (\(a_{i}<1\)) or
+over-weights (\(a_{i}>1\)) the bulk sampling noise.
+
+\textbf{When sampling noise dominates.} For gene \(g\), the sampling term
+outweighs the biological term when \(\tilde
+\mu_{g}(\boldsymbol{p})>a_{i}S^{\mathrm{bio}}_{gg}(\boldsymbol{p})\). This
+inequality holds for lowly expressed genes or with few reads per cell.
+
+\textbf{Recommended plug-in.} We recommend the denoised covariance on the count
+scale, \(\hat{\boldsymbol{\Sigma}}^{\mathrm{bio}}_{j}=
+\widehat{\operatorname{Cov}}(\boldsymbol{x}_{\cdot
+c})-\operatorname{diag}(\bar{\boldsymbol{x}}_{j})\). This estimate is projected
+on the positive semidefinite cone, regularised and combined with the sampling
+term of \eqref{eq:bulk-poisson-layer}.
+
+\textbf{Pearson residuals.} Analytic Pearson residuals and those of
+\texttt{sctransform} divide by a negative-binomial standard deviation whose
+quadratic term is biological overdispersion
+\cite{hafemeisterNormalizationVarianceStabilization2019,
+lauseAnalyticPearsonResiduals2021}.
+Their covariance therefore lives on a standardised scale and removes part of the
+biological variance that the bulk profile carries, so it would need a
+back-transformation. Pearson residuals thus suit gene selection
+(Section~\ref{L-sec:feature-selection} of the long version) but not the plug-in.
+
+\subsubsection{Alternative alignment strategies}
+\label{app:alignment}
+
+\textbf{Reference regimes.} The derivations of this subsection are in the
+\vignette{02-1-single-cell-generative-optimisation.html}{single-cell generative
+and optimisation vignette}. The covariance of the bulk profile depends on the
+reference regime. With sorted cell populations, one random population vector per
+cell type is scaled by \(p_{ji}\), so \(\operatorname{Cov}=\sum_{j}p_{ji}^{2}
+\boldsymbol{\Sigma}_{B,j}\), the covariance of the population-level model
+\eqref{eq:population-model}. With one single-cell replicate, the covariance of
+the bulk profile per cell is \(n_{i}^{-1}\sum_{j}p_{ji}
+\boldsymbol{\Sigma}_{W,j}+\boldsymbol{D}_{i}\). With \(R\ge2\) replicates, the
+method of moments gives \(\hat{\boldsymbol{\Sigma}}_{B,j}=
+\boldsymbol{S}_{B,j}-\hat{\boldsymbol{\Sigma}}_{W,j}/\bar C_{j}\), projected on
+the positive semidefinite cone, and the three-layer law \(\sum_{j}p_{ji}^{2}
+\boldsymbol{\Sigma}_{B,j}+n_{i}^{-1}\sum_{j}p_{ji}\boldsymbol{\Sigma}_{W,j}+
+\boldsymbol{D}_{i}\). Small cohorts, however, support only a scalar or sparse
+\(\boldsymbol{\Sigma}_{B,j}\), not a dense one. One identity covers all three
+regimes: \(\operatorname{Cov}(\sum_{r=1}^{a}\boldsymbol{X}_{r})=a[1+(a-1)
+\varrho]\boldsymbol{\Sigma}\).
+
+\textbf{Strategy 1: cell-count convolution.} The first strategy targets
+\(\boldsymbol{m}_{\cdot i}\in\mathbb{N}^{J}\) with a covariance linear in
+\(\boldsymbol{m}_{\cdot i}\), as \texttt{MuSiC} does before library division
+\cite{wangBulkTissueCell2019}. The variance then identifies the number of cells,
+as in \texttt{RNA-Sieve}
+\cite{erdmann-phamLikelihoodbasedDeconvolutionBulk2021}. \texttt{RNA-Sieve}
+draws the cell type of each cell at random, so its per-gene variance \(\sum_{k}
+\alpha_{k}(s_{gk}+m_{gk}^{2})-(\boldsymbol{M}\boldsymbol{\alpha})_{g}^{2}\) adds
+the spread between cell-type means. Conditioning on the counts \(m_{ji}\), as in
+Equation~\ref{M-eq:model}, removes that term.
+
+\textbf{Strategy 2: averaged mixture.} The second strategy is the averaged
+mixture on the simplex, \(\mathcal{N}_{G}(a_{i}\tilde{\boldsymbol{\mu}}
+\boldsymbol{p}_{\cdot i},a_{i}^{2}[\boldsymbol{S}_{B}(\boldsymbol{p}_{\cdot i})+
+n_{i}^{-1}\boldsymbol{S}_{W}(\boldsymbol{p}_{\cdot i})]+\boldsymbol{D}_{i})\).
+The population-level model and \texttt{DECALS} keep only \(\boldsymbol{S}_{B}\)
+\cite{caiStatisticalInferenceCelltype2024}. Strategies 1 and 2 belong to one
+Gaussian family.
+
+\textbf{Strategy 3: library-size closure.} The third strategy closes the bulk
+profile by its library size. The closed bulk profile has a singular covariance,
+and independent genes become negatively correlated. The target then becomes RNA
+fractions \cite{aitchisonStatisticalAnalysisCompositional1982}.
+
+\textbf{Strategy 4: plug-in scales.} The fourth strategy plugs in quantities
+estimated from auxiliary data: a technical size factor, \(S_{j}\), a platform
+ratio \(\tilde{\boldsymbol{b}}\) or a library offset, as in \texttt{RCTD}
+\cite{cableRobustDecompositionCell2022a}. For a plug-in
+\(\hat{\boldsymbol{\eta}}\) of covariance \(\boldsymbol{V}_{\eta}\), the
+variance of \(\hat{\boldsymbol{p}}\) gains the term \(I_{pp}^{-1}I_{p\eta}
+\boldsymbol{V}_{\eta}I_{\eta p}I_{pp}^{-1}\).
+
+\textbf{Choice of the model.} We chose the model of Section~\ref{M-sec:model}
+because each alternative has a cost. Strategy 1 needs a lattice search over
+integer cell counts for rare cell types. The full strategy 2 needs \(R\ge2\)
+donors. Strategy 3 breaks the additive mixture. Finally, a gene-wise
+\(\tilde{\boldsymbol{b}}\) needs a paired cohort. With one donor, strategies 1
+and 2 meet in the linear layer: the two scale factors \(c_{i}=a_{i}n_{i}\) and
+\(\phi_{i}=a_{i}^{2}n_{i}\) are estimated jointly, and \(S_{j}\) stays in
+\(\tilde{\boldsymbol{\mu}}\).
+
+\begin{remark}[Link with Poisson measurement models]
+  \label{rem:poisson-link}
+  \texttt{RCTD} writes \(y_{gi}\sim\mathrm{Poisson}(N_{i}\sum_{j}w_{ji}
+  \mu_{jg}e^{\gamma_{g}})\) with log-normal overdispersion, per-UMI cell-type
+  means \(\mu_{jg}\), a platform ratio \(\tilde b_{g}=e^{\gamma_{g}}\) and
+  weights \(\boldsymbol{w}_{\cdot i}=\boldsymbol{p}_{\cdot i}e^{\alpha_{i}}\)
+  left unconstrained \cite{cableRobustDecompositionCell2022a}. Similarly, Sarkar
+  and Stephens write a UMI count as \(\mathrm{Poisson}(x_{+}b_{g}\lambda_{g})\),
+  given the total \(x_{+}\) and the capture \(b_{g}\)
+  \cite{sarkarSeparatingMeasurementExpression2021}.
+
+  \textbf{Rate carried by cell types.} Equation~\ref{M-eq:model} has the same
+  multiplicative mean, but cell types carry the rate. An average cell of type
+  \(j\) contributes \(S_{j}\boldsymbol{\theta}_{\cdot j}\), multiplied by the
+  number of cells and by the sample scale, instead of a free rate per gene. The
+  variance of Equation~\ref{M-eq:model} comes from the cell-to-cell covariance
+  rather than from the Poisson law, which equates variance and mean. This
+  cell-to-cell covariance is why the model carries gene--gene dependence.
+
+  \textbf{Scale and cell number.} The scale (\(n\) in \texttt{RNA-Sieve},
+  \(N_{i}e^{\alpha_{i}}\) in \texttt{RCTD}, \(c_{i}\) here) is not, in general,
+  the number of cells. That reading needs the same sequencing platform, or
+  paired samples with similar biological and technical size factors.
+\end{remark}
+
+\subsubsection{Optimisation}
+\label{sec:sc-newton}
+
+\textbf{Log-likelihood.} For one bulk sample, the parameters are
+\(\boldsymbol{\vartheta}=(\boldsymbol{\rho},\log c,\log\phi)\), with \(c=an\)
+and \(\phi=a^{2}n\). With \(\boldsymbol{W}=
+\boldsymbol{S}_{W}(\boldsymbol{p})^{-1}\) and \(\boldsymbol{r}=\boldsymbol{y}-c
+\tilde{\boldsymbol{\mu}}\boldsymbol{p}\), the log-likelihood is
+        \begin{equation}
+          \ell(\boldsymbol{\vartheta})
+          =-\frac{G}{2}\log\phi-\frac12\log\det\boldsymbol{S}_{W}(\boldsymbol{p})
+          -\frac{1}{2\phi}\,\boldsymbol{r}^{\top}\boldsymbol{W}\boldsymbol{r}
+          \label{eq:sc-loglik}
+        \end{equation}
+
+\textbf{Closed-form scale factors.} For fixed \(\boldsymbol{p}\), write
+\(\boldsymbol{m}=\tilde{\boldsymbol{\mu}}\boldsymbol{p}\). The scale factors
+then have closed-form maximisers. The mean scale factor is the generalised
+least-squares estimate \(\hat c(\boldsymbol{p})=(\boldsymbol{m}^{\top}
+\boldsymbol{W}\boldsymbol{m})^{-1}\boldsymbol{m}^{\top}\boldsymbol{W}
+\boldsymbol{y}\), of the form \(\hat{\boldsymbol{\beta}}=(\boldsymbol{X}^{\top}
+\boldsymbol{\Omega}^{-1}\boldsymbol{X})^{-1}\boldsymbol{X}^{\top}
+\boldsymbol{\Omega}^{-1}\boldsymbol{y}\) with design \(\boldsymbol{X}=
+\boldsymbol{m}\) and \(\boldsymbol{\Omega}\propto
+\boldsymbol{S}_{W}(\boldsymbol{p})\). The covariance scale factor is \(\hat
+\phi(\boldsymbol{p})=Q(\boldsymbol{p})/G\), with \(Q\) the minimised Mahalanobis
+residual \(\hat{\boldsymbol{r}}^{\top}\boldsymbol{W}\hat{\boldsymbol{r}}\). The
+profile log-likelihood is \(\ell^{\ast}(\boldsymbol{\rho})=-\tfrac{G}{2}\log
+Q(\boldsymbol{\psi}(\boldsymbol{\rho}))-\tfrac12\log\det
+\boldsymbol{S}_{W}(\boldsymbol{\psi}(\boldsymbol{\rho}))\), a function of \(J-1
+\) coordinates.
+
+\textbf{Profile score.} By the envelope theorem, the profile score is \(\partial
+\ell^{\ast}/\partial p_{j}=(G/Q)\{\hat c\,\tilde{\boldsymbol{\mu}}_{\cdot
+j}^{\top}\boldsymbol{W}\hat{\boldsymbol{r}} +\tfrac12\hat{\boldsymbol{r}}^{\top}
+\boldsymbol{W}\boldsymbol{\Sigma}_{W,j}\boldsymbol{W}\hat{\boldsymbol{r}}\}
+-\tfrac12\operatorname{tr}(\boldsymbol{W}\boldsymbol{\Sigma}_{W,j})\). The
+transposed Jacobian \(\mathbf{J}_{\psi}^{\top}\) maps this score to ILR
+coordinates.
+
+\textbf{Profile Hessian.} Write \(\boldsymbol{\eta}=(c,\phi)\). Differentiating
+\(\ell(\boldsymbol{p},\hat{\boldsymbol{\eta}}(\boldsymbol{p}))\) twice and using
+\(\partial\hat{\boldsymbol{\eta}}/\partial\boldsymbol{p}^{\top}=
+-\boldsymbol{H}_{\eta\eta}^{-1}\boldsymbol{H}_{\eta p}\) gives the Schur
+complement of the observed Hessian of \eqref{eq:sc-loglik}. With
+\(\boldsymbol{w}=\boldsymbol{W}\boldsymbol{r}\), this Schur complement,
+evaluated at the closed-form scale factors, is
+        \begin{equation}
+          \begin{aligned}
+            \nabla^{2}_{\boldsymbol{p}}\ell^{\ast}
+            &=\boldsymbol{H}_{pp}-\boldsymbol{H}_{p\eta}\boldsymbol{H}_{\eta\eta}^{-1}\boldsymbol{H}_{\eta p},\\
+            (\boldsymbol{H}_{pc})_{j}
+            &=\phi^{-1}\bigl(\tilde{\boldsymbol{\mu}}_{\cdot j}^{\top}\boldsymbol{w}-c\,\tilde{\boldsymbol{\mu}}_{\cdot j}^{\top}\boldsymbol{W}\boldsymbol{m}
+              -\boldsymbol{m}^{\top}\boldsymbol{W}\boldsymbol{\Sigma}_{W,j}\boldsymbol{w}\bigr),\\
+            (\boldsymbol{H}_{p\phi})_{j}
+            &=-\phi^{-2}\bigl(c\,\tilde{\boldsymbol{\mu}}_{\cdot j}^{\top}\boldsymbol{w}+\tfrac12\boldsymbol{w}^{\top}\boldsymbol{\Sigma}_{W,j}\boldsymbol{w}\bigr),\\
+            H_{cc}
+            &=-\boldsymbol{m}^{\top}\boldsymbol{W}\boldsymbol{m}/\phi,
+            \qquad
+            H_{c\phi}=-\boldsymbol{m}^{\top}\boldsymbol{w}/\phi^{2}=0,\\
+            H_{\phi\phi}&=\frac{G}{2\phi^{2}}-\frac{\boldsymbol{r}^{\top}\boldsymbol{w}}{\phi^{3}}=-\frac{G}{2\phi^{2}}
+          \end{aligned}
+          \label{eq:sc-profile-hessian}
+        \end{equation}
+where the two zeros hold at \(\hat c\) and \(\hat\phi\). Here
+\(\boldsymbol{H}_{pp}\) is the Hessian in \(\boldsymbol{p}\) at fixed scale
+factors, and its expectation is \(-I(\boldsymbol{p})\) of
+Algorithm~\ref{M-alg:profile-newton}. The inverse ILR transformation then adds
+its curvature through the chain rule of Appendix~\ref{app:constrained}. We
+checked the score and the Hessian against numerical derivatives with Richardson
+extrapolation \cite{R-numDeriv}, for three and four cell types.
+
+\textbf{Solver.} We maximise \(\ell^{\ast}\) with the trust-region Newton method
+of \texttt{stats::nlminb} \cite{R-base} (Remark~\ref{rem:step-size}), the same
+driver as for the population-level fit. The solver stops on the
+relative-function or relative-step tests of PORT. In ILR coordinates, these
+tests do not depend on the Helmert basis.
+
+\textbf{Starting values.} The fit starts from \((c^{(0)},\boldsymbol{p}^{(0)})=
+\arg\min_{c>0,\,\boldsymbol{p}\in\Delta^{J-1}}\lVert\boldsymbol{y}-c
+\tilde{\boldsymbol{\mu}}\boldsymbol{p}\rVert_{2}^{2}\), the quadratic programme
+of \texttt{DeconRNASeq} \cite{gongDeconRNASeqStatisticalFramework2013}. We solve
+this programme in the products \(w_{j}=c\,p_{j}\) as non-negative least squares,
+exactly, by enumerating the \(2^{J}-1\) active sets (\(J\le12\)). The sum-to-one
+constraint then holds after division by the fitted total \(c^{(0)}=
+\mathbf{1}^{\top}\boldsymbol{w}\), because the free scale factor absorbs it. The
+equality constraint can be imposed directly only when \(c_{i}\) is known. We
+floor \(\boldsymbol{p}^{(0)}\) away from zero. Because \(\ell^{\ast}\) is not
+concave, Dirichlet multistarts remain advisable, as for the population model.
+
+\textbf{Identifiability of the covariance scale factor.} Because \(\hat\phi>0\)
+needs residual degrees of freedom, the fit requires \(G>J\). The estimate \(\hat
+\phi=Q/G\) uses the maximum-likelihood divisor and is biased downwards by a
+factor of about \((G-J)/G\). Consequently, \(\hat n=\hat c^{2}/\hat\phi\) is
+biased upwards. With \(G=10\) and \(J=2\), \(\hat\phi\) has a relative standard
+deviation of about \(\sqrt{2/G}\approx0.45\). Across the four scenarios, \(\hat
+n/n\) had median \(1.24\) and reached \(4.5\). We report \(\hat n\) as a
+descriptor; it is not an input of the fit.
+
+\textbf{Feasible generalised least squares.} The weight matrix \(\boldsymbol{W}=
+\boldsymbol{S}_{W}(\boldsymbol{p})^{-1}\) depends on the unknown composition.
+The profile log-likelihood rebuilds the weights and both scale factors at every
+trial composition, so no outer loop is needed.
+
+\textbf{Block-coordinate alternative.} An alternative fit alternates the
+closed-form scale factors with a full Newton fit in \(\boldsymbol{p}\). Each
+update increases \(\ell\), and the fixed point is the joint maximum. However,
+\(I_{pc}\neq0\) couples the blocks, so the convergence is linear. We ran this
+alternative on the four scenarios of Section~\ref{L-sec:sc-synthetic} of the
+long version (\(G=10\), \(n=10^{4}\), \(a\in\{1,2\}\), 20 replicates each). It
+needed up to 95 outer updates. Stopping after five updates left the composition
+up to \(2.5\times10^{-3}\) from the joint maximum. For comparison, the two-stage
+fit with the start scale factors stopped \(4.8\times10^{-3}\) away, and the
+estimation error against the realised fractions \(\boldsymbol{m}/n\) was \(0.01
+\)--\(0.05\). The profile fit reached the joint maximum in at most four Newton
+iterations.
+
+\textbf{Stopping rules at a linear rate.} At a linear rate \(\kappa\), a
+stopping rule on the change of \(\boldsymbol{p}\) between outer updates is
+misleading. The distance to the limit is the last change times
+\(\kappa/(1-\kappa)\).
+
+\textbf{Reweighted fit of \texttt{MuSiC}.} Other deconvolution methods use
+iteratively reweighted fits of the same form. \texttt{MuSiC}
+\cite{wangBulkTissueCell2019} fits weighted non-negative least squares with gene
+weights \(w_{g}^{-1}=C^{2}\delta_{g}^{2}+C^{2}\sum_{k}p_{k}^{2}S_{k}^{2}
+\sigma_{gk}^{2}\). These weights combine the residual and cross-subject
+variances, ``estimated iteratively, initialized by NNLS''.
+
+\textbf{Reweighted fit of \texttt{DeMixSC}.} \texttt{DeMixSC}
+\cite{guoDeMixSCDeconvolutionFramework2023} writes the bulk profile as \(n_{j}
+\sum_{k}p_{jk}\hat r_{jkg}\). Its reference \(\hat r_{jkg}=\theta_{jkg}s_{jk}\)
+carries the cell size \(s_{jk}\), which gives the mean of
+Equation~\ref{M-eq:model}. \texttt{DeMixSC} fits this model by weighted
+non-negative least squares with gene weights \(w_{g}^{-1}=\hat y_{g}^{2}+
+(y_{g}-\hat y_{g})^{2}+c\), with \(c=2\) by default. The squared fitted value
+down-weights highly expressed genes, and the squared residual down-weights genes
+that the current fit misses. This residual-based reweighting is close to robust
+iteratively reweighted least squares (Supplementary Note, Eq.~S.9).
+\texttt{DeMixSC} starts from a non-negative ordinary least-squares fit, rebuilds
+the weights from the previous estimate \(\hat{\boldsymbol{p}}^{(l-1)}\) and
+refits. It stops at convergence or after a maximum number of iterations, with no
+tolerance reported (Eq.~S.10). The scale \(n_{j}\) is absorbed in the
+non-negative coefficients \(n_{j}\hat{\boldsymbol{p}}_{j}\), as in the start of
+Algorithm~\ref{M-alg:profile-newton}. Genes with a large bulk--single-cell
+discrepancy, found on a matched benchmark set, are divided by a factor \(a\) in
+a partitioned loss.
+
+\textbf{Difference with \texttt{DeCovarT}.} The \texttt{MuSiC} and
+\texttt{DeMixSC} weights are diagonal and empirical: they come from per-gene
+residuals, and in \texttt{DeMixSC} from the residual of one gene in one sample.
+In contrast, the \texttt{DeCovarT} weight matrix is the full inverse model
+covariance \(\boldsymbol{S}_{W}(\boldsymbol{p})^{-1}\) at the current
+composition. The \texttt{DeCovarT} score also differentiates that covariance
+through the determinant term, so the fit is not a weighted least squares alone.
+
+\textbf{Robust weights.} Iteratively reweighted least squares with weights
+\(\min(1/\lvert r_{g}\rvert,M)\) down-weights genes with large residuals. This
+scheme is a majorisation--minimisation of a Huber loss, with global convergence
+guarantees under a bounded fraction of corrupted genes
+(Appendix~\ref{sec:robust}).
+% [CHECK: citation needed, Mukhoty et al. 2020, arXiv:2006.14211, not yet in
+% Zotero]
+
+\begin{remark}[Estimating the sample scale is not a library-size normalisation]
+  \label{rem:scale-not-closure}
+  The scale factor \(c\) of \eqref{eq:sc-loglik} is one parameter. The bulk
+  profile \(\boldsymbol{y}\) keeps its Gaussian law, its covariance \(\phi
+  \boldsymbol{S}_{W}(\boldsymbol{p})\) and its additive mixture, and the cell
+  sizes \(S_{j}\) stay in \(\tilde{\boldsymbol{\mu}}\). The estimand therefore
+  remains the cell fraction.
+
+  \textbf{Two scale estimates.} Write \(\boldsymbol{m}=\tilde{\boldsymbol{\mu}}
+  \boldsymbol{p}\) and \(\boldsymbol{e}=\boldsymbol{y}-c\boldsymbol{m}\sim
+  \mathcal{N}_{G}(\boldsymbol{0},\phi\boldsymbol{S}_{W})\). Both scale estimates
+  are linear in \(\boldsymbol{y}\), and the residual is \(\boldsymbol{r}=
+  (\mathbf{I}-\boldsymbol{H})\boldsymbol{e}\) with a rank-one projector
+  \(\boldsymbol{H}\):
+          \begin{equation}
+            \hat c_{\mathrm{GLS}}=(\boldsymbol{m}^{\top}\boldsymbol{W}\boldsymbol{m})^{-1}\boldsymbol{m}^{\top}\boldsymbol{W}\boldsymbol{y},\quad
+            \boldsymbol{H}_{W}=\frac{\boldsymbol{m}\boldsymbol{m}^{\top}\boldsymbol{W}}{\boldsymbol{m}^{\top}\boldsymbol{W}\boldsymbol{m}};
+            \qquad
+            \hat c_{\mathrm{lib}}=\frac{\mathbf{1}^{\top}\boldsymbol{y}}{\mathbf{1}^{\top}\boldsymbol{m}},\quad
+            \boldsymbol{H}_{1}=\frac{\boldsymbol{m}\mathbf{1}^{\top}}{\mathbf{1}^{\top}\boldsymbol{m}}
+            \label{eq:scale-projectors}
+          \end{equation}
+
+  \textbf{Library-size estimate.} For the library size, \(\mathbf{1}^{\top}
+  \boldsymbol{r}=0\) and \(\boldsymbol{r}=(\mathbf{1}^{\top}\boldsymbol{y})
+  \bigl(\boldsymbol{y}/\mathbf{1}^{\top}\boldsymbol{y}-
+  \boldsymbol{m}/\mathbf{1}^{\top}\boldsymbol{m}\bigr)\), the residual of the
+  closed (TPM-type) bulk profile. Its covariance
+  \(\phi(\mathbf{I}-\boldsymbol{H}_{1})
+  \boldsymbol{S}_{W}(\mathbf{I}-\boldsymbol{H}_{1})^{\top}\) carries the
+  closure-induced gene--gene correlation. Moreover, the Cauchy--Schwarz
+  inequality in the \(\boldsymbol{W}\) inner product gives
+          \begin{equation}
+            \mathbb{E}\bigl[\boldsymbol{r}^{\top}\boldsymbol{W}\boldsymbol{r}\bigr]
+            =\phi\Bigl\{G-2+\frac{(\mathbf{1}^{\top}\boldsymbol{S}_{W}\mathbf{1})(\boldsymbol{m}^{\top}\boldsymbol{W}\boldsymbol{m})}{(\mathbf{1}^{\top}\boldsymbol{m})^{2}}\Bigr\}
+            \ge\phi(G-1)
+            \label{eq:scale-library-excess}
+          \end{equation}
+
+  \textbf{Generalised least-squares estimate.} For generalised least squares,
+  \(\boldsymbol{m}^{\top}\boldsymbol{W}\boldsymbol{r}=0\) and
+  \(\mathbb{E}[\boldsymbol{r}^{\top}\boldsymbol{W}\boldsymbol{r}]=\phi(G-1)\).
+  This expectation is the calibration that \(\hat\phi\) and the profile
+  log-likelihood assume.
+
+  \textbf{When the two estimates differ.} The two estimators coincide only when
+  \(\boldsymbol{S}_{W}(\boldsymbol{p})\mathbf{1}\propto\boldsymbol{m}\), a
+  Poisson-like relation between the row sums of the covariance and the mean.
+  Otherwise, the library-size plug-in inflates \(\hat\phi\) and distorts the
+  score in \(\boldsymbol{p}\) through a closure that the covariance model
+  ignores.
+
+  \textbf{Why the library size is not used.} With one scale factor per sample,
+  the distortion is a rank-one term. This term is much milder than a
+  normalisation of the cell-type signatures, which also erases \(S_{j}\) and
+  changes the estimand to transcript fractions. The library-size estimate is
+  still a closure, however, so we do not use it; the starting value \(c^{(0)}\)
+  comes from the quadratic programme above.
+
+  \textbf{Simulation check.} We checked these results by simulation (\(G=30\),
+  \(J=3\), \(2\times10^{4}\) replicates, generic \(\boldsymbol{S}_{W}\)). For
+  the library size, \(\max\lvert\mathbf{1}^{\top}\boldsymbol{r}\rvert
+  \approx10^{-9}\). The Monte Carlo means of \(\boldsymbol{r}^{\top}
+  \boldsymbol{W}\boldsymbol{r}\) fell within \(0.2\%\) of
+  \eqref{eq:scale-library-excess} and of \(\phi(G-1)\).
+\end{remark}
+
+\subsubsection{Inference}
+\label{app:sc-inference}
+
+\textbf{Expected information.} The expected information has \(I_{c\phi}=0\) and
+\(I_{\phi\phi}=G/(2\phi^{2})\), whereas \(I_{p_{j}\phi}=
+\operatorname{tr}(\boldsymbol{W}\boldsymbol{\Sigma}_{W,j})/(2\phi)\neq0\) and
+\(I_{p_{j}c}=c\,\tilde{\boldsymbol{\mu}}_{\cdot j}^{\top}\boldsymbol{W}
+\tilde{\boldsymbol{\mu}}\boldsymbol{p}/\phi\neq0\). The covariance of
+\(\hat{\boldsymbol{\rho}}\) is the inverse of the Schur complement \(I_{\rho
+\rho}-I_{\rho\eta}I_{\eta\eta}^{-1}I_{\eta\rho}\), with \(\boldsymbol{\eta}=
+(c,\phi)\). Estimating the scale factors therefore widens the intervals
+automatically.
+
+\textbf{Joint or plug-in scale factors.} With one bulk sample and no external
+data, the scale factors have no genuine plug-in
+(\vignette{02-1-single-cell-generative-optimisation.html\#sec-strategy-plugin}
+{plug-in
+strategy}). A two-step moment estimate of \(c\) and \(\phi\) from the same bulk
+profile is possible. The variance of \(\hat{\boldsymbol{p}}\) then needs the
+correction \(I_{pp}^{-1}+I_{pp}^{-1}I_{p\eta}\boldsymbol{V}_{\eta}I_{\eta
+p}I_{pp}^{-1}\) for an estimate \(\hat{\boldsymbol{\eta}}\) of covariance
+\(\boldsymbol{V}_{\eta}\). The joint fit accounts for this correction through
+the Schur complement. External data, in contrast, would allow a true plug-in.
+Cell counts per sample give \(n_{i}\), and spike-ins or paired bulk and
+single-cell profiles give \(a_{i}\) or \(\tilde{\boldsymbol{b}}\). The
+\(\boldsymbol{p}_{\cdot i}\) are then cell fractions free of technical scale.
+
+\textbf{Limitations.} In our assessment, the inference has four limitations.
+First, with \(N=1\), the \(G\) genes are not independent replicates, so
+asymptotics in \(G\) need weak dependence between genes, as assumed by
+\texttt{MEAD} \cite{xieStatisticalInferenceCell2026}. Second, one donor gives no
+between-donor layer. The covariance scale factor \(\phi\) inflates the
+covariance globally but cannot correct its shape, so the intervals are expected
+to under-cover. The sandwich covariance or the reference bootstrap of cells
+(\texttt{reference\_bootstrap\_decovart(method = "cells")}) is the safeguard.
+
+\textbf{Further limitations.} Third, dropping the bulk sampling term of
+\eqref{eq:bulk-poisson-layer} assumes a deep bulk library, and a raw covariance
+is right only at \(a_{i}=1\) (Appendix~\ref{app:which-covariance}). Fourth, the
+determinant term of \eqref{eq:sc-loglik} adds information only if the variance
+function is right. Otherwise, the quasi-score of
+Section~\ref{L-sec:generalized-linear-model} of the long version is the safer
+estimator.
+
+\textbf{Implementation.} The function \texttt{deconvolute\_single\_cell()} fits
+Equation~\ref{M-eq:model} with \(c\) and \(\phi\) profiled out. The function
+\texttt{confint\_single\_cell()} returns the Schur-complement Wald, ILR, profile
+likelihood-ratio and REML intervals, together with intervals for the two scale
+factors. Their coverage is checked on the calibration design of
+Section~\ref{L-sec:sc-synthetic} of the long version and benchmarked in
+Section~\ref{M-sec:res-lineages}.
+
+\textbf{Coverage.} On the advanced simulation
+(Section~\ref{M-sec:res-lineages}), the coverage of the profile likelihood-ratio
+intervals ranged from 0.944 to 0.964. Wald intervals covered 0.951 to 0.975
+where they exist, and the parametric bootstrap of the contrasts covered 0.935 to
+0.948 under EEV \cite{morrisUsingSimulationStudies2019}.
+
+\subsection{Numerical optimisation}
+\label{app:optim}
+\label{app:optim-solvers}
+\label{app:irls}
+\label{sec:robust}
+\label{app:optim-other}
+\label{app:optim-structured}
+\label{app:wiener-blend}
+
+\textbf{What is optimised.}
+For each bulk sample the profile log-likelihood of
+Section~\ref{M-sec:align-distributions} is maximised over the composition.
+This log-likelihood is not concave, also in ILR coordinates, so a converged
+solver certifies a
+local maximum only (Appendix~\ref{app:mle}).
+The package offers two solvers, one for interior and one for boundary
+estimates.
+
+\textbf{Newton--Raphson in ILR coordinates.}
+The default is the trust-region Newton method of \texttt{stats::nlminb}, run on
+the negative profile log-likelihood in ILR coordinates with the analytic score
+and Hessian (Remark~\ref{rem:step-size}, Supplementary
+Figure~\ref{fig:trust-region-steps}).
+Each step maximises the quadratic model of the log-likelihood inside a ball,
+so the shifted system \(\lambda\mathbf{I}-\nabla^{2}\ell\) is positive definite
+even where the Hessian is not; every accepted step increases the likelihood,
+and the quadratic rate of Newton's method is kept near a strict maximum
+\cite{moreComputingTrustRegion1983}.
+Three arguments favour it.
+First, the ILR coordinates remove the constraint and its multiplier
+(Appendix~\ref{app:kkt}), and a rotation of the basis leaves the iterates
+unchanged in \(\boldsymbol{p}\).
+Second, Fisher scoring, which replaces the Hessian by the expected information,
+guarantees an ascent direction far from the maximum but converges only linearly
+near it; the trust region gives the same safety.
+Under the single-cell law the Mahalanobis term of the information grows with
+the number of cells while the covariance-derivative term stays of order one, so
+near the maximum the observed and the expected information nearly coincide and
+scoring would add little.
+With one within-type covariance shared by all cell types and known scales,
+the log-likelihood is even quadratic in \(\boldsymbol{p}\), and both methods
+reach the generalised least-squares estimate in one step
+\cite{agrestiFoundationsLinearGeneralized2015}.
+Third, each evaluation is dominated by the Cholesky factorisation of
+\(\boldsymbol{S}_{W}(\boldsymbol{p})\), of cost \(O(G^{3})\), next to which the
+\((J-1)\times(J-1)\) Newton system is negligible; first-order and stochastic
+methods would therefore save nothing for one bulk sample.
+
+\textbf{L-BFGS-B in closure coordinates.}
+Newton--Raphson never reaches a face of the simplex, where a proportion is zero
+and the ILR coordinates are infinite.
+L-BFGS-B \cite{byrdLimitedMemoryAlgorithm1995} works on the closure
+\(\boldsymbol{p}=\boldsymbol{w}/\mathbf{1}^{\top}\boldsymbol{w}\) with the box
+\(\boldsymbol{w}\ge\mathbf{0}\): its gradient makes a Karush--Kuhn--Tucker point
+of the box a Karush--Kuhn--Tucker point of the simplex, exact zeros sit on the
+lower bound, and the scale of \(\boldsymbol{w}\) is a flat direction that the
+gradient never follows.
+L-BFGS-B is therefore the solver for estimates on or near a face.
+
+\textbf{Solvers we did not keep.}
+A stick-breaking box stopped at vertices that are not maxima: on 180 bulks with
+20 genes and three cell types, its shortfall in log-likelihood reached 2.2,
+against at most \(8\times10^{-4}\) for the closure.
+Marquardt--Levenberg \cite{marquardtAlgorithmLeastSquaresEstimation1963,%
+philippsRobustEfficientOptimization2021} stops on the relative distance to the
+maximum \cite{commengesNewtonLikeAlgorithmLikelihood2006}, a rule that suits a
+balanced ridge but fires early on the tail of a rare cell type
+(Appendix~\ref{app:population-results}).
+Expectation--maximisation fits a latent-profile form of the model, one
+Cholesky factor per iteration, but converges slowly when the residual variance
+is small \cite{dempsterMaximumLikelihoodIncomplete1977}.
+
+\begin{remark}[How the step is chosen]
+  \label{rem:step-size}
+  \textbf{Trust region, no learning rate.}
+  The fit fixes no learning rate beforehand and runs no line search.
+  Given the analytic Hessian, \texttt{stats::nlminb} \cite{R-base} calls the
+  PORT routine \texttt{DRMNH}, a model/trust-region Newton method
+  \cite{gayAlgorithm611Subroutines1983}.
+  Here the routine minimises \(f=-\ell\) in ILR coordinates, and
+  Figure~\ref{fig:trust-region-steps} traces one fit.
+
+  \textbf{Step inside the ball.}
+  At each iterate the quadratic model
+  \(\boldsymbol{U}^{\top}\boldsymbol{\delta}+\tfrac12\boldsymbol{\delta}^{\top}%
+  \boldsymbol{H}\boldsymbol{\delta}\) is maximised over the ball
+  \(\lVert\boldsymbol{D}\boldsymbol{\delta}\rVert_{2}\le\Delta\).
+  The solution is
+  \(\boldsymbol{\delta}=(\lambda\boldsymbol{D}^{2}-\boldsymbol{H})^{-1}%
+  \boldsymbol{U}\).
+  When the full Newton step lies inside the ball and the Hessian is negative
+  definite, \(\lambda=0\); otherwise \(\lambda>0\) is the value that puts the
+  step on the boundary.
+  The routine \texttt{DG7QTS} computes this optimal locally constrained step by
+  the Moré--Hebdon method.
+  Moré and Sorensen prove two properties of the method
+  \cite{moreComputingTrustRegion1983}.
+  First, the step is nearly optimal after finitely many inner iterations.
+  Second, the resulting trust-region Newton method has a limit point that
+  satisfies the first- and second-order necessary conditions.
+  The multiplier \(\lambda\) is therefore a Levenberg--Marquardt damping chosen
+  by the radius, so an indefinite Hessian still gives an ascent step.
+
+  \textbf{Radius update.}
+  The routine \texttt{DA7SST} compares the actual increase with the increase
+  predicted by the quadratic model.
+  When the actual increase is below \(10^{-4}\) of the prediction, the step is
+  rejected and recomputed with a smaller radius.
+  When it is below \(0.1\), the step is accepted and the radius is cut, by half
+  or by a quadratic-interpolation factor bounded below by \(0.1\).
+  In contrast, the radius is multiplied by a factor between \(2\) and \(4\) when
+  two conditions hold: the increase reaches \(0.75\) of the first-order
+  prediction \(\boldsymbol{U}^{\top}\boldsymbol{\delta}\), and the step was not
+  a full Newton step.
+  A trial point where the objective is not finite counts as no increase and
+  shrinks the radius.
+  Such a point arises when a closed-form scale factor of the single-cell
+  profile log-likelihood is non-positive.
+
+  \textbf{Scaling and start.}
+  The scaling \(\boldsymbol{D}\) is the identity by default, so the ball is
+  Euclidean in the ILR coordinates.
+  On the simplex, the ball is therefore a ball of Aitchison distance, the same
+  for every Helmert basis.
+  The first radius is \(1\) (control \texttt{step.min}, PORT \texttt{LMAX0}).
+
+  \textbf{Stopping rules.}
+  Three tests stop the fit.
+  Relative function convergence holds when the predicted increase of a Newton
+  step falls below \texttt{rel.tol} times \(\lvert f\rvert\).
+  Relative step convergence is controlled by \texttt{x.tol}.
+  False convergence, controlled by \texttt{xf.tol}, is declared when the steps
+  shrink without increase.
+  The absolute-function test \(\lvert f\rvert<\texttt{abs.tol}\) is switched off
+  (\(\texttt{abs.tol}=0\)).
+  The reason is that a negative log-likelihood can cross zero, and the test
+  would then stop the fit at an arbitrary point.
+
+  \textbf{Contrast with step-halving.}
+  A line search keeps the Newton or Fisher-scoring direction and shortens it:
+  \(\boldsymbol{\rho}\gets\boldsymbol{\rho}+t\,\boldsymbol{\delta}\), with
+  \(t\in\{1,\tfrac12,\tfrac14,\ldots\}\) the first value that increases
+  \(\ell\) \cite{jennrichNewtonRaphsonRelatedAlgorithms1976}.
+  Because the direction is fixed and only its length adapts, an indefinite
+  Hessian must first be replaced, for example by the expected information.
+  The trust region, in contrast, changes both the length and the direction of
+  the step through \(\lambda\).
+  Moreover, the trust region carries the radius learnt at one iteration over to
+  the next.
+
+  \textbf{Contrast with \texttt{marqLevAlg}.}
+  \texttt{marqLevAlg}
+  \cite{R-marqLevAlg,philippsRobustEfficientOptimization2021} belongs to the
+  same Levenberg--Marquardt family.
+  However, \texttt{marqLevAlg} does not derive the damping from an explicit
+  radius.
+  Instead, the damping of the diagonal is increased until the damped Hessian is
+  positive definite and the step increases \(\ell\), then decreased after a
+  success.
+  \texttt{marqLevAlg} stops on the relative distance to the maximum
+  \cite{commengesNewtonLikeAlgorithmLikelihood2006}.
+\end{remark}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\textwidth,height=0.62\textheight,keepaspectratio]{figs/fig_trust_region_steps.pdf}
+  \caption{Trust-region step control of \texttt{stats::nlminb} on the
+  single-cell profile log-likelihood
+    \(\ell^{\ast}\) (\(J=3\), \(G=10\), \(n=10^{4}\) cells, cell sizes
+    \((1,2,5)\), true fractions \((0.6,0.3,0.1)\)), started near
+    the corner \(\boldsymbol{p}=(0.02,0.02,0.96)\). Every trial is an objective
+    evaluation of \texttt{nlminb}; an iterate (black dot)
+    is a point where it requested the gradient. Blue: accepted step; purple:
+    superseded step, which increased
+    \(\ell^{\ast}\) but was replaced by a longer step from the same iterate
+    after the radius was enlarged; orange: rejected
+    step, after which the radius is cut. \textbf{A}~ILR plane, grey contours of
+    \(\ell^{\ast}\); each circle is centred on the
+    iterate a trial starts from, with the length of that trial step, which
+    equals the radius when the step lies on the
+    boundary of the ball. \textbf{B}~Zoom on the last iterations.
+    \textbf{C}~Length of every trial step (log scale): the
+    radius grows by a factor 4 twice from the first radius 1, overshoots, and is
+    then halved or interpolated down until
+    a step is accepted; the last steps are full Newton steps. \textbf{D}~Ratio
+    of the actual to the predicted
+    increase; below \(10^{-4}\) the trial is rejected, between \(10^{-4}\) and
+    \(0.1\) it is accepted with a smaller radius,
+    and near 1 the quadratic model is exact. Script:
+    \texttt{article/scripts/fig\_trust\_region\_steps.R}; the SVG source is
+    \texttt{article/figs/fig\_trust\_region\_steps.svg}.}
+  \label{fig:trust-region-steps}
+\end{figure}
+
+
+
+\subsection{Maximum-likelihood properties and intervals}
+\label{app:mle}
+
+The \vignette{01-2-population-inference.html}{population inference vignette}
+gives the proofs and simulations for this appendix.
+
+\subsubsection{Existence, uniqueness and identifiability}
+
+\textbf{The maximum exists.} With symmetric positive-definite
+\(\boldsymbol{\Sigma}_{j}\), \(\boldsymbol{\Sigma}(\boldsymbol{p})\) is positive
+definite on the closed simplex. The log-likelihood is therefore continuous on a
+compact set and attains its supremum, possibly on a face.
+
+\textbf{Uniqueness can fail.} The model is heteroscedastic. For example, take
+\(\boldsymbol{\Sigma}_{1}=\boldsymbol{\Sigma}_{2}=\mathbf{I}_{3}\),
+\(\boldsymbol{\mu}_{\cdot1}=(2,1,1)^{\top}\),
+\(\boldsymbol{\mu}_{\cdot2}=(1,2,6/5)^{\top}\) and
+\(\boldsymbol{y}=\boldsymbol{\mu}(1/2,1/2)^{\top}\). The Hessian
+\eqref{eq-hessian-log-likelihood-unconstrained} at \(\boldsymbol{p}=(1/5,3/10)\)
+then has eigenvalues of about \(-654.5\) and \(+53.9\). The log-likelihood is
+therefore not concave, in \(\boldsymbol{p}\) or in ILR coordinates, and a
+converged solver certifies only a local maximum.
+
+\textbf{Asymptotics need replication.} A single bulk profile provides no
+replication of its own composition. Every asymptotic statement below is
+therefore taken in the number of replicate samples sharing one composition. For
+the single-cell model Equation~\ref{M-eq:model}, the statements are taken
+instead in the number of cells (Appendix~\ref{app:mle-regularity}).
+
+\textbf{The population maximiser is the truth.} Under identifiability, the
+expected log-likelihood is maximised only at the true composition. The reason is
+that the gap between its values at the truth and at any other composition is a
+Kullback--Leibler divergence \cite{vaartAsymptoticStatistics2000}.
+
+\textbf{ILR transformation versus \texttt{MEAD}.} \texttt{MEAD} truncates or
+softplus-transforms its estimate, and the resulting estimate is inconsistent for
+a finite softplus constant \cite{xieStatisticalInferenceCell2026}. In contrast,
+the inverse ILR transformation gives exact positivity with no tuning. A true
+zero then sits at infinity in ILR coordinates.
+
+\subsubsection{Regularity conditions and asymptotic regimes}
+\label{app:mle-regularity}
+
+Intervals in this appendix follow the generalised-linear-model treatment of
+likelihood inference
+\cite[Sects.~4.2--4.3]{agrestiFoundationsLinearGeneralized2015}; the asymptotic
+theory is that of \cite[Ch.~9]{coxTheoreticalStatistics1979}.
+
+\begin{proposition}[Large-sample normality and the three first-order tests]
+  \label{pr:mle-regularity}
+  Let \(\boldsymbol{y}_{\cdot1},\ldots,\boldsymbol{y}_{\cdot N}\) be independent
+  bulk profiles of \(N\) biological samples that share one composition
+  \(\boldsymbol{p}_{0}\), and write
+  \(\boldsymbol{\rho}_{0}=\mathbf{V}^{\top}\log\boldsymbol{p}_{0}\).
+  Assume that
+  \begin{enumerate}
+    \item[(R1)] the composition is identifiable: distinct compositions give
+                distinct laws (Appendix~\ref{app:mle});
+    \item[(R2)] the truth is an interior point: \(\boldsymbol{p}_{0}\) lies in
+                the open simplex, so \(\boldsymbol{\rho}_{0}\) is a finite point
+                of the open set \(\mathbb{R}^{J-1}\);
+    \item[(R3)] the number of free parameters \(J-1\), and the number of genes
+                \(G\), stay fixed while \(N\to\infty\);
+    \item[(R4)] the log-density is three times continuously differentiable in
+                \(\boldsymbol{\rho}\) near \(\boldsymbol{\rho}_{0}\), with third
+                derivatives bounded by an integrable function;
+    \item[(R5)] the per-sample Fisher information
+                \(I_{\boldsymbol{\rho}}(\boldsymbol{\rho}_{0})\) is finite and
+                positive definite;
+    \item[(R6)] the support of the law does not depend on \(\boldsymbol{\rho}\),
+                and differentiation and integration can be interchanged.
+  \end{enumerate}
+  Then, with probability tending to one, the likelihood equation has a
+  consistent root, and
+  \(\sqrt{N}(\hat{\boldsymbol{\rho}}-\boldsymbol{\rho}_{0})\rightsquigarrow
+  \mathcal{N}_{J-1}(\boldsymbol{0},
+    I_{\boldsymbol{\rho}}(\boldsymbol{\rho}_{0})^{-1})\).
+  For a null hypothesis that fixes \(k\) smooth functions of
+  \(\boldsymbol{\rho}\), the Wald, likelihood-ratio and score statistics of
+  Appendix~\ref{app:mle-tests} all converge to \(\chi^{2}_{k}\), and they differ
+  by \(o_{P}(1)\) \cite[Sects.~9.2--9.3]{coxTheoreticalStatistics1979}.
+\end{proposition}
+
+\begin{remark}[The same theorem in Keener, and the Godambe generalisation]
+  \label{rem:keener-godambe}
+  \textbf{Keener's statement.} Theorem~9.14 of Keener's \emph{Theoretical
+  Statistics} \cite{keenerEstimatingEquationsMaximum2010} states the result of
+  Proposition~\ref{pr:mle-regularity} for independent and identically
+  distributed observations. Under regularity conditions of the same kind,
+  \(\sqrt{N}(\hat{\boldsymbol{\theta}}_{N}-\boldsymbol{\theta}^{\ast})
+    \rightsquigarrow
+  \mathcal{N}(\boldsymbol{0},I(\boldsymbol{\theta}^{\ast})^{-1})\), with \(I\)
+  the Fisher information of one observation. The estimate is therefore
+  asymptotically efficient, and Wald intervals follow from the diagonal of
+  \(I(\hat{\boldsymbol{\theta}})^{-1}/N\). \texttt{RNA-Sieve} invokes the
+  theorem for its proportions and its scale \(n\), treating the genes of one
+  bulk sample as the replicates
+  \cite{erdmann-phamLikelihoodbasedDeconvolutionBulk2021}.
+
+  \textbf{Misspecification and the Godambe information.} When the data law \(Q\)
+  lies outside the model family, the maximiser converges to the
+  Kullback--Leibler projection \(\boldsymbol{\theta}_{p}\) of \(Q\) on the
+  family. The covariance of the maximiser is then the inverse Godambe
+  information \(\boldsymbol{H}^{-1}\boldsymbol{B}\boldsymbol{H}^{-\top}/N\),
+  with \(\boldsymbol{H}\) the expected Hessian and \(\boldsymbol{B}\) the
+  variance of the score of one observation
+  \cite{godambeOptimumPropertyRegular1960}. When the model is right,
+  \(\boldsymbol{B}=-\boldsymbol{H}=I\), so the Godambe covariance reduces to
+  \(I^{-1}/N\).
+
+  \textbf{The Godambe interval covers the projection.} The Godambe interval
+  covers \(\boldsymbol{\theta}_{p}\), not the truth. \texttt{RNA-Sieve} argues
+  that \(\boldsymbol{\theta}_{p}\approx\boldsymbol{\theta}^{\ast}\) when a
+  protocol shift rescales the reference means globally rather than changing
+  their distribution.
+
+  \textbf{Genes as replicates.} For one bulk sample, the genes are the
+  observations of this argument only if they are independent, as
+  \texttt{RNA-Sieve} assumes. \texttt{DeCovarT} models the dependence between
+  genes, so its replicate unit is the bulk sample, or the cell in the
+  small-dispersion regime below.
+
+  \textbf{Benchmark variances for \texttt{RNA-Sieve}.} In the benchmarks, the
+  per-gene scores and the averaged Hessian of \texttt{RNA-Sieve} give
+  \(\boldsymbol{B}^{-1}/G\) (empirical Fisher) and
+  \(\boldsymbol{H}^{-1}\boldsymbol{B}\boldsymbol{H}^{-\top}/G\) (Godambe) in the
+  coordinates \((\alpha_{1},\ldots,\alpha_{K-1},n)\), with
+  \(\alpha_{K}=1-\sum_{k<K}\alpha_{k}\). The variance of \(\alpha_{K}\) is
+  therefore \(\mathbf{1}^{\top}\boldsymbol{V}\mathbf{1}\) over the first \(K-1\)
+  coordinates (Section~\ref{L-sec:hd} of the long version).
+\end{remark}
+
+\textbf{Regularity in the interior.} The Gaussian convolution meets (R4) and
+(R6) on the open simplex, because \(\boldsymbol{\Sigma}(\boldsymbol{p})\) is
+positive definite on the closed simplex. However, (R5) fails when the mean
+cell-type signatures are collinear and the covariances do not separate the cell
+types.
+
+\textbf{An absent cell type.} When a cell type is absent, (R2) fails, and the
+limit is then a chi-bar-square mixture (Appendix~\ref{app:mle-boundary}).
+
+\textbf{The replicate unit is the sample.} Condition (R3) sets the direction of
+the limit: the replicate unit is the biological sample \(i\), not the gene. The
+\(G\) genes are correlated by construction. Moreover, a design that adds one
+composition for each new sample adds parameters as fast as observations, so no
+single composition gains information \cite[p.~81]{coxTheoreticalStatistics1979}.
+
+\textbf{Small-dispersion regime.} A single bulk sample (\(N=1\)) still has an
+asymptotic direction under Equation~\ref{M-eq:model}. With
+\(\tilde{\boldsymbol{y}}_{\cdot i}=\boldsymbol{y}_{\cdot i}/c_{i}\), the law is
+\(\mathcal{N}_{G}(\tilde{\boldsymbol{\mu}}\boldsymbol{p}_{\cdot i},\,
+n_{i}^{-1}\boldsymbol{S}_{W}(\boldsymbol{p}_{\cdot i}))\). The number of cells
+\(n_{i}\) therefore plays the role of the index parameter of a dispersion
+model, the counterpart of a sample size.
+
+\textbf{J{\o}rgensen's limits.} For one observation of a dispersion model,
+J{\o}rgensen proves consistency,
+\(n_{i}^{1/2}(\hat{\boldsymbol{\beta}}-\boldsymbol{\beta}_{0})\rightsquigarrow
+\mathcal{N}(\boldsymbol{0},i(\boldsymbol{\beta}_{0})^{-1})\), and \(\chi^{2}\)
+limits for deviance differences as \(n_{i}\to\infty\) with the sample size
+fixed. The conditions of these theorems mirror (R2), (R4) and (R5): an open
+parameter set, a full-rank local design matrix and a positive-definite
+information \cite[Theorems~4.1--4.3]{jørgensenSmallDispersionAsymptotics1987}.
+Large expected cell counts in contingency tables are the classical special case.
+
+\textbf{A near-dispersion model.} Equation~\ref{M-eq:model} is not exactly a
+dispersion model, because the term
+\(-\tfrac12\log\det\boldsymbol{S}_{W}(\boldsymbol{p})\) is not multiplied by
+\(n_{i}\). That term is \(O(1)\) against the \(O(n_{i})\) Mahalanobis term. The
+information is therefore dominated by the contribution of the Mahalanobis term,
+\(n_{i}\mathbf{J}_{\psi}^{\top}\tilde{\boldsymbol{\mu}}^{\top}
+  \boldsymbol{S}_{W}^{-1}\tilde{\boldsymbol{\mu}}\mathbf{J}_{\psi}\).
+We expect the quasi-score of Section~\ref{L-sec:generalized-linear-model} of the
+long version to become efficient in this limit, but the proof remains to be
+written.
+
+\textbf{Every cell-type count must grow.} The limit needs every cell-type count
+\(m_{ji}=n_{i}p_{ji}\) to grow, not only \(n_{i}\). The Gaussian law of the bulk
+profile is itself a central-limit approximation over the cells of each cell
+type. A rare cell type with few cells therefore breaks the approximation first.
+
+\textbf{Unknown dispersion.} With the dispersion unknown, J{\o}rgensen estimates
+the dispersion by the deviance divided by its degrees of freedom
+\cite[Sect.~4.5]{jørgensenSmallDispersionAsymptotics1987}. Here the
+corresponding estimate is the closed-form estimate \(\hat\phi_{i}\) of the
+covariance scale factor (Equation~\ref{M-eq:scales}), a Pearson-type statistic.
+It divides the weighted residual sum of squares by \(G\); a degrees-of-freedom
+correction would divide by \(G-J\) instead, because the mean
+\(c\tilde{\boldsymbol{\mu}}\boldsymbol{p}\) is fitted with \(J\) free
+parameters, \(c\) and the \(J-1\) free proportions.
+The number of genes \(G\) must therefore exceed \(J\) by a margin,
+and \(t\) or \(F\) quantiles replace normal and \(\chi^{2}\) quantiles when
+\(G-J\) is small.
+
+\textbf{Reference error persists.} The reference moments
+\((\tilde{\boldsymbol{\mu}},\boldsymbol{\Sigma}_{W,j})\) are estimated from
+\(C_{j}\) cells. The estimation error of these moments does not shrink with
+\(n_{i}\), and it dominates once \(n_{i}\gg C_{j}\). The reference bootstrap
+(Appendix~\ref{app:mle-boundary}) propagates that error.
+
+\textbf{Population-level covariance.} The population-level covariance
+\(\sum_{j}p_{j}^{2}\boldsymbol{\Sigma}_{j}\) has no index parameter. For that
+covariance, only the replicate limit of Proposition~\ref{pr:mle-regularity} is
+available.
+
+\subsubsection{Local geometry of the log-likelihood}
+\label{app:mle-geometry}
+
+\textbf{Curvature sets the width.} Every first-order interval reads the
+curvature of the log-likelihood at the estimate. Near
+\(\hat{\boldsymbol{\rho}}\),
+\(\ell(\boldsymbol{\rho})-\ell(\hat{\boldsymbol{\rho}})\approx
+-\tfrac12(\boldsymbol{\rho}-\hat{\boldsymbol{\rho}})^{\top}
+  \boldsymbol{j}(\hat{\boldsymbol{\rho}})
+  (\boldsymbol{\rho}-\hat{\boldsymbol{\rho}})\),
+with \(\boldsymbol{j}=-\nabla^{2}_{\boldsymbol{\rho}}\ell\) the observed
+information. A scalar Wald half-width is
+\(z_{1-\alpha/2}\,\boldsymbol{j}^{-1/2}\), so a sharp peak gives a narrow
+interval and a plateau gives a wide one. A ridge, as along the contrast of two
+collinear signatures, gives an elongated ellipse.
+
+\textbf{Anisotropy and the condition number.} The condition number
+\(\kappa=\lambda_{\max}/\lambda_{\min}\) of the Hessian at the returned estimate
+measures anisotropy. Wald half-widths along the eigenvectors of the Hessian
+scale as \(\lambda^{-1/2}\). A large \(\kappa\) therefore signals an elongated
+peak. A \(\lambda_{\min}\) close to zero signals a plateau or a ridge along the
+corresponding eigenvector, where the interval is wide and the inversion of
+\(\boldsymbol{j}\) loses accuracy. However, \(\kappa\) alone misses a flat but
+round peak. For example, in the archived run of the covariance-driven scenario
+(\(N=50\)), \(\kappa\) of the ILR information fell from \(6.8\) to \(1.7\) as
+the overlap grew, because both eigenvalues shrank
+(\vignette{R2-covariance-driven.html\#sec-hybrid-findings}{covariance-driven
+vignette}). We therefore read \(\lambda_{\min}\) together with \(\kappa\).
+
+\textbf{The Gaussian linear case is exact.} For a Gaussian response with
+identity link and known covariance, \(\ell\) is exactly quadratic in the
+coefficients. The Wald, likelihood-ratio and score statistics are then equal,
+their \(\chi^{2}\) law is exact, and the symmetric interval is exact
+\cite[Sect.~4.3]{agrestiFoundationsLinearGeneralized2015}.
+
+\textbf{Three departures from the linear case.} \texttt{DeCovarT} departs from
+the Gaussian linear case in three ways. First, the covariance
+\(\boldsymbol{\Sigma}(\boldsymbol{p})\) depends on the parameter, so \(\ell\) is
+not quadratic even in \(\boldsymbol{p}\), where the mean is linear. Second, the
+inverse ILR transformation is nonlinear, so the mean
+\(\boldsymbol{\mu}\boldsymbol{\psi}(\boldsymbol{\rho})\) is not linear in
+\(\boldsymbol{\rho}\). Third, near a face, \(p_{j}\to0\) sends \(\rho\) to
+infinity and \(\ell\) flattens. With few replicates, an unbalanced composition
+or overlapping cell types, the profile log-likelihood is skewed and its plateau
+is wide. The ILR slices of the covariance-driven scenario show these ridges
+(\vignette{R2-covariance-driven.html\#sec-hybrid-findings}{covariance-driven
+vignette}).
+
+\textbf{A diagnostic of the geometry.} To check the geometry, compare the Wald,
+score and profile likelihood-ratio intervals for the same estimate. In addition,
+plot the signed root \(r(\psi)\) of Appendix~\ref{app:mle-inversion} against the
+Wald pivot \((\hat\psi-\psi)/\mathrm{SE}\). The two curves coincide when
+\(\ell\) is quadratic. A curved \(r(\psi)\), or a large gap between the three
+intervals, therefore flags a non-Gaussian geometry. Ratios of the three
+statistics also detect the Hauck--Donner effect
+\cite{yeeHauckDonnerEffectWald2022}.
+
+\subsubsection{Wald, likelihood-ratio and score statistics}
+\label{app:mle-tests}
+\label{app:mle-intervals}
+
+\textbf{Notation.} Partition
+\(\boldsymbol{\theta}=(\boldsymbol{\psi},\boldsymbol{\lambda})\) into \(k\)
+parameters of interest and nuisance parameters, and test
+\(H_{0}:\boldsymbol{\psi}=\boldsymbol{\psi}_{0}\). Write
+\(\tilde{\boldsymbol{\theta}}_{0}=(\boldsymbol{\psi}_{0},
+  \hat{\boldsymbol{\lambda}}_{\boldsymbol{\psi}_{0}})\)
+for the restricted estimate and \(I^{\psi\psi}\) for the \(\boldsymbol{\psi}\)
+block of \(I^{-1}\) \cite[Sect.~9.3]{coxTheoreticalStatistics1979}
+\cite[Sect.~4.3]{agrestiFoundationsLinearGeneralized2015}. The Wald statistic
+\(W\), the likelihood-ratio statistic \(D\) and the score statistic \(S\) are
+then
+        \begin{equation}
+          \begin{aligned}
+            W&=(\hat{\boldsymbol{\psi}}-\boldsymbol{\psi}_{0})^{\top}\{I^{\psi\psi}(\hat{\boldsymbol{\theta}})\}^{-1}(\hat{\boldsymbol{\psi}}-\boldsymbol{\psi}_{0}),
+            \qquad
+            D=2\{\ell(\hat{\boldsymbol{\theta}})-\ell(\tilde{\boldsymbol{\theta}}_{0})\},\\
+            S&=\boldsymbol{U}_{\psi}(\tilde{\boldsymbol{\theta}}_{0})^{\top}I^{\psi\psi}(\tilde{\boldsymbol{\theta}}_{0})\boldsymbol{U}_{\psi}(\tilde{\boldsymbol{\theta}}_{0})
+          \end{aligned}
+          \label{eq-three-tests}
+        \end{equation}
+
+\textbf{Wald statistic.} The Wald statistic needs only the unrestricted fit and
+uses the curvature at \(\hat{\boldsymbol{\theta}}\). With the delta method
+\eqref{eq-delta-method-p}, the interval \(\hat p_{j}\pm
+z_{1-\alpha/2}\mathrm{SE}_{j}\) is symmetric and can leave \([0,1]\) for a rare
+cell type \cite{oehlertNoteDeltaMethod1992}.
+
+\textbf{Likelihood-ratio statistic.} The likelihood-ratio statistic needs both
+fits and is invariant to any smooth reparametrisation of \(\boldsymbol{\psi}\).
+The statistic tests any nested hypothesis, including \(k\) linear constraints
+\(\boldsymbol{C}\boldsymbol{p}=\boldsymbol{d}\), with
+\(D\rightsquigarrow\chi^{2}_{k}\). For example, consider a lineage-aware fit
+(Section~\ref{L-sec:lineage} of the long version). The hypothesis that two child
+lines occur in the ratio \(w_{0}\) measured in their parental line is
+\(p_{c_{1}}-w_{0}(p_{c_{1}}+p_{c_{2}})=0\), one linear constraint. The
+restricted set is still a polytope. However, the constraint is not linear in
+\(\boldsymbol{\rho}\), so the restricted fit is done in \(\boldsymbol{p}\).
+
+\textbf{Score statistic.} The score statistic needs only the restricted fit and
+uses the slope of \(\ell\) at the null. Rao's score test and the
+Lagrange-multiplier test are the same statistic, because the multiplier of
+\(\boldsymbol{\psi}=\boldsymbol{\psi}_{0}\) at the restricted maximum equals
+\(\boldsymbol{U}_{\psi}(\tilde{\boldsymbol{\theta}}_{0})\). Written in
+\(\boldsymbol{p}\) coordinates, the score statistic is defined on a face, where
+the Wald statistic is not.
+
+\textbf{Asymptotic equivalence.} The three statistics are asymptotically
+equivalent under Proposition~\ref{pr:mle-regularity}
+\cite[Sect.~9.3]{coxTheoreticalStatistics1979}. They disagree exactly when the
+geometry of Appendix~\ref{app:mle-geometry} is not quadratic.
+
+\textbf{Link with the solver's stopping rule.} The stopping rule of the
+Marquardt--Levenberg solver uses the relative distance to the maximum,
+\(m^{-1}\boldsymbol{U}(\boldsymbol{\theta}_{k})^{\top}
+  \boldsymbol{G}(\boldsymbol{\theta}_{k})^{-1}
+  \boldsymbol{U}(\boldsymbol{\theta}_{k})\).
+That distance is a score statistic for the null ``the iterate
+\(\boldsymbol{\theta}_{k}\) is the maximiser'', divided by the number of
+parameters \(m\). Here \(\boldsymbol{G}\) is an estimate of the score variance:
+the outer products of individual scores in the robust-variance scoring
+algorithm, and the Hessian in \texttt{marqLevAlg}. Commenges et al.\ note that
+inverting
+\(\boldsymbol{U}^{\top}\boldsymbol{G}^{-1}\boldsymbol{U}
+  \le\chi^{2}_{m,1-\alpha}\)
+gives a confidence region \cite[pp.~10 and
+13]{commengesNewtonLikeAlgorithmLikelihood2006}. However, the null of that
+region is a statement about the iterate. The stopping rule therefore certifies
+convergence and tests nothing about \(\boldsymbol{p}\).
+
+\subsubsection{Confidence intervals by test inversion}
+\label{app:mle-inversion}
+
+\textbf{Test inversion.} A \((1-\alpha)\) confidence set is the set of null
+values that a level-\(\alpha\) test does not reject. For each statistic
+\eqref{eq-three-tests}, the set is
+\(\{\psi_{0}:T(\psi_{0})\le\chi^{2}_{1,1-\alpha}\}\)
+\cite[Sect.~4.3]{agrestiFoundationsLinearGeneralized2015}.
+
+\textbf{Wald interval.} The Wald statistic evaluates the information once, at
+\(\hat\psi\). The inverted set is therefore the symmetric interval \(\hat\psi\pm
+z_{1-\alpha/2}\mathrm{SE}(\hat\psi)\).
+
+\textbf{Score interval.} The score statistic re-evaluates the information at
+each candidate \(\psi_{0}\), so the interval is asymmetric. For a binomial
+proportion, the score interval is the Wilson interval
+\cite{wilsonProbableInferenceLaw1927}.
+
+\textbf{Profile likelihood-ratio interval.} The profile likelihood-ratio
+interval inverts the likelihood-ratio statistic. The statistic \(D(\psi_{0})\)
+is zero at \(\hat\psi\) and grows on both sides. The set
+\(\{\psi_{0}:D(\psi_{0})\le\chi^{2}_{1,1-\alpha}\}\) therefore has a lower and
+an upper endpoint, where the profile deviance crosses the cut-off on each side
+of \(\hat\psi\). The \(\chi^{2}_{1}\) test is two-sided because it squares the
+signed likelihood root
+\(r(\psi_{0})=\operatorname{sign}(\hat\psi-\psi_{0})\sqrt{D(\psi_{0})}
+  \rightsquigarrow
+\mathcal{N}(0,1)\). The lower limit solves \(r(\psi_{L})=z_{1-\alpha/2}\), and
+the upper limit solves \(r(\psi_{U})=-z_{1-\alpha/2}\). One-sided limits use
+\(z_{1-\alpha}\) instead. If \(D\) stays below the cut-off up to the face
+\(p_{j}=0\), the lower limit is \(0\).
+
+\textbf{Joint regions.} For several parameters, the joint region
+\(\{\boldsymbol{\psi}_{0}:D(\boldsymbol{\psi}_{0})\le\chi^{2}_{k,1-\alpha}\}\)
+has simultaneous coverage. In that region, the remaining proportions and the
+scale factors are profiled out as nuisance parameters.
+
+\textbf{Software.} \texttt{DeCovarT} computes the profile likelihood-ratio
+interval with \texttt{confint\_profile\_decovart()}. For generalised linear
+models, \texttt{stats::confint()} inverts the signed root of the profile
+likelihood ratio. In addition, \texttt{ProfileLikelihood} plots normalised
+profile likelihoods and likelihood support intervals. The higher-order package
+\texttt{likelihoodAsy} computes \(r\) and \(r^{\ast}\) for any scalar function
+of the parameters, given a log-likelihood and a data simulator.
+\texttt{likelihoodAsy} therefore applies to \texttt{DeCovarT}, whereas
+\texttt{cond} is restricted to logistic and log-linear models.
+
+\textbf{Back-transformation.} Agresti forms the interval on the scale of the
+linear predictor and back-transforms the endpoints by the inverse link, instead
+of applying the delta method to the fitted mean
+\cite[Sect.~4.2.5]{agrestiFoundationsLinearGeneralized2015}. A smooth, monotone
+transformation preserves quantiles. For \(J=2\), the interval \(\psi(\hat\rho\pm
+z\,\mathrm{SE})\) therefore keeps the coverage of the interval for \(\rho\) and
+stays inside \((0,1)\). For \(J>2\), the inverse ILR transformation
+\(\boldsymbol{\psi}\) is a bijection and carries joint regions over exactly,
+\(\Pr(\boldsymbol{\rho}\in R)=\Pr\{\boldsymbol{p}\in\boldsymbol{\psi}(R)\}\).
+Marginal intervals for \(p_{j}\) are then quantiles of
+\(\boldsymbol{\psi}(\boldsymbol{\rho}^{(b)})\), with
+\(\boldsymbol{\rho}^{(b)}\sim
+  \mathcal{N}(\hat{\boldsymbol{\rho}},I_{\boldsymbol{\rho}}^{-1})\).
+
+\textbf{Choice of transformation.} The free softmax of \(J\) scores is not
+identifiable, and its information is singular. The multinomial logit with a
+reference cell type is the ALR transformation, a linear transform of the ILR
+transformation. The ALR and ILR transformations therefore give the same
+estimate, the same likelihood ratio and the same delta-method covariance
+(Appendix~\ref{app:chart-derivatives}). In contrast, a component-wise logit
+interval adds a second delta method on top of the first. We therefore keep the
+ILR back-transformation, for its numerical invariance.
+
+\textbf{The Wald interval is the weakest.} The Wald interval remains the weakest
+of the three intervals. The Wald interval depends on nonlinear changes of
+coordinates, so \(\boldsymbol{p}\), log-ratio and logit coordinates give
+different intervals. Moreover, the Wald interval is undefined on a face, and its
+symmetry presumes a quadratic log-likelihood.
+
+\subsubsection{Higher-order and finite-sample corrections}
+\label{app:mle-firth}
+
+\textbf{First-order errors.} The first-order approximations have errors
+\(r\sim\mathcal{N}(0,1)+O(n^{-1/2})\) and \(D\sim\chi^{2}_{k}+O(n^{-1})\). Here
+\(n\) is the sample size or any parameter that controls the convergence to the
+asymptotic limit \cite{canoneroHigherorderAsymptoticCorrections2023}. For
+\texttt{DeCovarT}, \(n\) is the number of replicates \(N\) or the number of
+cells \(n_{i}\).
+
+\textbf{Modified likelihood root.} The modified likelihood root
+\(r^{\ast}=r+r^{-1}\log(q/r)\sim \mathcal{N}(0,1)+O(n^{-3/2})\) has a smaller
+error. The quantity \(q\) is built from sample-space derivatives of \(\ell\), or
+from a tangent exponential model when \(\ell\) cannot be written in terms of the
+estimates. The root \(r^{\ast}\) is defined for a scalar interest parameter and
+keeps the sign of \(r\), so \(r^{\ast}\) gives lower and upper limits.
+
+\textbf{Bartlett correction.} The Bartlett correction rescales the deviance,
+\(D^{\ast}=kD/\mathbb{E}(D)\), with \(\mathbb{E}(D)\) from Lawley's expansion or
+from a parametric bootstrap at the restricted estimate. The error of the
+\(\chi^{2}_{k}\) approximation then falls to \(O(n^{-2})\). In the comparison of
+Canonero et al., the Bartlett correction was the more reliable of the two
+corrections, and \(r^{\ast}\) became unstable when the log-likelihood was far
+from quadratic \cite{canoneroHigherorderAsymptoticCorrections2023}.
+
+\textbf{Both corrections in \texttt{DeCovarT}.} For \texttt{DeCovarT}, the
+restricted simulations of \texttt{bootstrap\_decovart()} already estimate
+\(\mathbb{E}(D)\). Similarly, \texttt{likelihoodAsy} needs only the
+log-likelihood and \texttt{simulate\_bulk\_mixture()}. Neither correction
+applies at a face, where the problem is not regular.
+
+\textbf{Firth's penalty.} Firth's penalty \(\ell+\tfrac12\log\det I\) removes
+the first-order bias of canonical exponential families
+\cite{firthBiasReductionMaximum1993}. In ILR coordinates, \(\det I\) vanishes at
+the faces, so the penalised estimate is finite and its Wald interval is defined.
+For this curved Gaussian family, however, the bias removal still needs a
+simulation check.
+
+\textbf{Bias of the plug-in precision.} The plug-in precision is biased,
+\(\mathbb{E}[\hat{\boldsymbol{\Sigma}}_{j}^{-1}]=
+  \tfrac{\nu_{j}}{\nu_{j}-G-1}\boldsymbol{\Sigma}_{j}^{-1}\)
+for \(\nu_{j}=C_{j}-1>G+1\). The factor \((\nu_{j}-G-1)/\nu_{j}\) corrects that
+bias, and \texttt{DECALS} corrects its own covariance estimator
+\cite{caiStatisticalInferenceCelltype2024}.
+
+\textbf{Sandwich covariance.} Under a misspecified covariance, the variance of
+the estimate is the sandwich covariance
+\(\boldsymbol{H}^{-1}\boldsymbol{K}\boldsymbol{H}^{-1}\), as in
+\texttt{RNA-Sieve} \cite{erdmann-phamLikelihoodbasedDeconvolutionBulk2021}. With
+one bulk column, the log-likelihood factorises over whitened genes,
+\(\ell=\sum_{g}\ell_{g}\) with
+\(\boldsymbol{e}=
+  \boldsymbol{L}^{-1}(\boldsymbol{y}-\boldsymbol{\mu}\boldsymbol{p})\).
+Therefore \(\hat{\boldsymbol{K}}=\sum_{g}\nabla\ell_{g}\nabla\ell_{g}^{\top}\),
+and the robust Firth variance is
+\(\boldsymbol{H}_{\mathrm{F}}^{-1}
+  \hat{\boldsymbol{K}}\boldsymbol{H}_{\mathrm{F}}^{-1}\).
+
+\subsubsection{Boundary tests and bootstraps}
+\label{app:mle-boundary}
+
+\textbf{Boundary nulls.} For a null on the boundary, the limit is the projection
+of a Gaussian score on the tangent cone of the simplex
+\cite{selfAsymptoticPropertiesMaximum1987}. With \(q\) active and \(s\) interior
+constraints and orthogonal information blocks,
+\(D\rightsquigarrow\sum_{i=0}^{q}\binom{q}{i}2^{-q}\chi^{2}_{s+i}\). For one
+absent cell type, the limit reduces to
+\(\tfrac12\chi^{2}_{0}+\tfrac12\chi^{2}_{1}\)
+\cite{hermanDistributionLikelihoodRatio1954}.
+
+\textbf{Non-orthogonal information.} Without orthogonality, a restricted
+parametric bootstrap calibrates the mixture weights. The null \(p_{j}=0\) cannot
+be written in ILR coordinates, so the restricted fits substitute the constrained
+value directly.
+
+\textbf{Parametric and reference bootstraps.} The parametric bootstrap simulates
+bulk profiles from
+\(\mathcal{N}_{G}(\boldsymbol{\mu}\hat{\boldsymbol{p}},\boldsymbol{\Sigma}(\hat{\boldsymbol{p}}))\).
+The reference bootstrap resamples donors or cells within each cell type with
+replacement, rebuilds \((\boldsymbol{\mu},\boldsymbol{\Sigma}_{j})\) and refits
+\cite{efronBootstrapMethodsAnother1979}. The reference bootstrap is not a
+permutation test, which draws without replacement to build a null distribution.
+Moreover, shuffling cell-type labels is vacuous by equivariance.
+
+\begin{table}[ht]
+  \centering
+  \small
+  \caption{Which interval or test to report for DeCovarT proportions.}
+  \label{tab:inference-recap}
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.32\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\raggedright\arraybackslash}p{0.16\textwidth}@{}}
+    \toprule
+    Procedure & Calibration & Simplex faces & Status \\
+    \midrule
+    Wald, delta method & \(\mathbf{J}_{\psi}I_{\boldsymbol{\rho}}^{-1}\mathbf{J}_{\psi}^{\top}\); symmetric, may leave \([0,1]\) & unusable & implemented \\
+    ILR back-transformation & quantiles of \(\boldsymbol{\psi}(\boldsymbol{\rho}^{(b)})\) & undefined & implemented \\
+    Score inversion & information at each null value & defined in \(\boldsymbol{p}\) & planned \\
+    Profile likelihood & \(\chi^{2}_{1}\) on the deviance, signed root & inside simplex & implemented \\
+    \(r^{\ast}\) or Bartlett & \(O(n^{-3/2})\) or \(O(n^{-2})\) error & not regular & planned \\
+    Firth-penalised Wald & Jeffreys-penalised likelihood & defined & implemented \\
+    Sandwich & gene-factorised scores & interior only & planned \\
+    Boundary LRT & \(\tfrac12\chi^{2}_{0}+\tfrac12\chi^{2}_{1}\) & designed for it & implemented \\
+    Parametric bootstrap & refit on simulated bulks & automatic & implemented \\
+    Reference bootstrap & resample donors or cells & automatic & implemented \\
+    \bottomrule
+  \end{tabular}
+\end{table}
 
 \subsection{Two-step inference}
 \label{app:two-step}
@@ -420,7 +1907,8 @@ bulk come from the same sample, would bring the cross term back.
 
 \textbf{Joint estimation.}
 Full-information maximum likelihood estimates both steps at once.
-It is costly, the reason Blanchard gave for a two-step procedure, and it needs
+Joint estimation is costly, the reason Blanchard gave for a two-step
+procedure, and it needs
 a joint law of the unobserved profiles and of the measurement errors of both
 steps \cite{blanchardProductionInventoryBehavior1983,%
 murphyEstimationInferenceTwoStep1985}.
@@ -472,7 +1960,8 @@ true scales, the expected negative log-likelihood profiled over \(c\) and
 \(\phi\) and minimised over \(p_{1}\).
 The bias is zero at \(\lambda=0\), where the working covariance is the true
 one.
-It is zero again at \(\lambda=1\): with target~D the working covariance at the
+The bias is zero again at \(\lambda=1\): with target~D the working covariance at
+the
 truth is the diagonal of the true one, \(\boldsymbol{W}\) and
 \(\boldsymbol{C}_{r}\) are diagonal, and an error confined to the off-diagonal
 entries leaves the trace of Equation~\eqref{eq:expected-score} at zero; the mean
@@ -544,73 +2033,85 @@ other, the nominal 95\% interval has width 0.692; its coverage is 95.0\%,
 \section{Figure 2: the simple simulation}
 \label{app:fig2}
 
-\subsection{Design and plot books}
-\label{app:fig2-books}
+\subsection{The population-level model}
+\label{app:population-model}
+\label{app:conv}
+\label{app:derivation}
+\label{pr:decovart-expected-fisher}
 
-The simple simulation crosses two distances between the mean signatures,
-centroids \((20,22)\) and \((22,20)\) or ten times further apart, three
-compositions, \(p_{1}^{\star}\in\{1/2,17/20,99/100\}\), and nine correlations
-\(\varrho_{j}\in[-0.8,0.8]\) for each cell type: 486 scenarios, each with 2000
-bulks of \(n=1000\) cells and known scales (Section~\ref{M-sec:simulation}).
-Eight further scenarios at \(\boldsymbol{p}^{\star}=(1,0)\) calibrate the
-boundary test.
-The plot books are in the \repo{tree/main/output/fig05}{fig05 output
-directory}; each multi-page PDF comes with the RDS file of the data that drew
-it, so that any page can be redrawn without the benchmark
-(\vignette{R3-bivariate-single-cell.html}{vignette R3}).
+The first version of \texttt{DeCovarT} used one purified profile per cell type
+as reference \cite{chassagnolDeCovarTMultidimensionalProbalistic2023}.
+Each profile is a Gaussian vector,
+\(\boldsymbol{x}_{\cdot j}\sim\mathcal{N}_{G}(\boldsymbol{\mu}_{\cdot j},
+\boldsymbol{\Sigma}_{j})\), independent across cell types, and the bulk is
+their mixture with weights \(p_{j}\).
+Since \(p\boldsymbol{x}\sim\mathcal{N}_{G}(p\boldsymbol{\mu},p^{2}
+\boldsymbol{\Sigma})\) and independent Gaussian vectors add their means and
+covariances, the bulk follows
+\begin{equation}
+  \boldsymbol{y}\mid\boldsymbol{p}\sim\mathcal{N}_{G}\Bigl(\boldsymbol{\mu}
+  \boldsymbol{p},\;\boldsymbol{\Sigma}(\boldsymbol{p})\Bigr),\qquad
+  \boldsymbol{\Sigma}(\boldsymbol{p})=\sum_{j=1}^{J}p_{j}^{2}
+  \boldsymbol{\Sigma}_{j},
+  \label{eq:population-model}
+\end{equation}
+whose covariance is quadratic in the proportions.
+With
+\(\boldsymbol{\Omega}(\boldsymbol{p})=\boldsymbol{\Sigma}(\boldsymbol{p})^{-1}\),
+the expected Fisher information of the composition is
+\begin{equation}
+  I(\boldsymbol{p})_{j\ell}
+  =\boldsymbol{\mu}_{\cdot j}^{\top}\boldsymbol{\Omega}(\boldsymbol{p})
+  \boldsymbol{\mu}_{\cdot\ell}
+  +2p_{j}p_{\ell}\operatorname{tr}\bigl(\boldsymbol{\Omega}(\boldsymbol{p})
+  \boldsymbol{\Sigma}_{j}\boldsymbol{\Omega}(\boldsymbol{p})
+  \boldsymbol{\Sigma}_{\ell}\bigr),
+  \label{eq-expected-fisher-p}
+\end{equation}
+the Mahalanobis term followed by the covariance-derivative term; the delta
+method \eqref{eq-delta-method-p} carries it to the composition.
+The model has no scale factor: the bulk and the purified profiles are on the
+same scale.
+The population-level simple simulation draws the bulk directly from
+\eqref{eq:population-model}, with the centroids and correlations of
+Figure~\ref{M-fig:bivariate}, three compositions, a homoscedastic or a
+heteroscedastic variance (\((1,1)\) or \((1,2)\)), 972 scenarios and 500
+bulks per scenario (\vignette{R1-bivariate-toy.html}{vignette R1}), and fits
+it with the same solvers.
 
-Density books draw the law of each cell type and of the bulk, the
-log-likelihood of one bulk and its expectation on \((p_{1},p_{2})\) and along
-the ILR coordinate, a mean-collision slice, in which the mean of cell type~1
-slides onto that of cell type~2, and a working-correlation slice, in which the
-model uses a wrong correlation for cell type~1.
-Performance books draw, on the grid of the two correlations, the RMSE and the
-Aitchison distance of every method and the ratio of each likelihood fit to
-\texttt{lsei}, with \texttt{MixSim} overlap contours
-\cite{melnykovMixSimPackageSimulating2012}.
-They add forests of interval width and coverage, with Wilson intervals, for
-every interval construction; raincloud and quantile-dot plots of the Monte
-Carlo law of \(\hat p_{1}\), including the mass at 0 and 1
-\cite{allenRaincloudPlotsMultiplatform2019}; Q--Q plots of the whitened ILR
-estimate, which test the Wald approximation only; the agreement between methods
-as Hellinger distances with Ward clustering; the projected-score residual of
-every fit; the power and size of the boundary test, with its chi-bar-square
-calibration \cite{selfAsymptoticPropertiesMaximum1987}; and run time and
-memory.
-
-\subsection{Single-cell and population laws}
+\subsection{From one law to the other}
 \label{app:population-law}
 
-An earlier version of \texttt{DeCovarT} used purified profiles, one per cell
-type, as reference, and mixed them with the weights \(p_{j}\).
-On the per-cell scale its bulk covariance is quadratic in the proportions,
-whereas the single-cell law of the main text is linear:
+On the per-cell scale the two bulk covariances are
 \begin{equation}
   \boldsymbol{V}_{\mathrm{pop}}(\boldsymbol{p})=\sum_{j}p_{j}^{2}
   \boldsymbol{\Sigma}_{B,j},\qquad
   \boldsymbol{V}_{\mathrm{sc}}(\boldsymbol{p})=\frac1n\sum_{j}p_{j}
-  \boldsymbol{\Sigma}_{W,j}
+  \boldsymbol{\Sigma}_{W,j},
   \label{eq:two-laws}
 \end{equation}
-(\vignette{02-3-population-single-cell-bridge.html}{vignette 2.3}, section
-``Population and single-cell variance: the bridge'').
-The anchor \(\boldsymbol{\Sigma}_{W,j}=np_{0j}\boldsymbol{\Sigma}_{B,j}\) makes
-the two covariances equal at one composition \(\boldsymbol{p}_{0}\), but their
-derivatives there are in the ratio \(1:2\), so the covariance-derivative term is
-four times larger under the population law (check V52a).
-With \(f^{\star}\) the share of that term under the single-cell law at the
-anchor, the share under the population law is \(4f^{\star}/(1+3f^{\star})\)
-(checks V47b and V57l).
+quadratic and linear in the proportions
+(\vignette{02-3-population-single-cell-bridge.html}{vignette 2.3}).
+To compare them on the same bulks, the single-cell covariances are anchored at
+one composition \(\boldsymbol{p}_{0}\), here the barycentre of the balanced
+composition, by \(\boldsymbol{\Sigma}_{W,j}=np_{0j}\boldsymbol{\Sigma}_{B,j}\):
+the two covariances are then equal at \(\boldsymbol{p}_{0}\).
+Their derivatives are not: \(\partial\boldsymbol{V}_{\mathrm{pop}}/\partial
+p_{j}=2p_{0j}\boldsymbol{\Sigma}_{B,j}\) against \(p_{0j}
+\boldsymbol{\Sigma}_{B,j}\), so in every direction of the simplex the
+covariance-derivative term, quadratic in that derivative, is four times larger
+under the population law (check V52a).
+That factor of four concerns the covariance-derivative term only.
+Were it the whole information, the standard deviations and the interval widths
+would be halved, not divided by four; since the Mahalanobis term is the same
+under both laws, the total gain is smaller, and it vanishes when the means
+dominate.
 The two laws also read different signals.
 Under the single-cell law, the covariance informs the composition only through
 the differences between the cell-type covariances.
-Under the population law, the factor \(\sum_{j}p_{j}^{2}\) gives information
+Under the population law, the factor \(\sum_{j}p_{j}^{2}\) carries information
 even when every cell type has the same covariance, except at the barycentre
 (check V53f).
-With several biological replicates both layers are present,
-\(\boldsymbol{S}_{B}(\boldsymbol{p})+\boldsymbol{S}_{W}(\boldsymbol{p})/n\),
-and the population law is its limit as \(n\to\infty\) (check V52b).
-
 For the design of Figure~\ref{M-fig:bivariate}, with centroid difference
 \(\boldsymbol{d}=(-\delta,\delta)\), unit variances and the weighted
 correlation \(\bar\varrho=p_{1}\varrho_{1}+p_{2}\varrho_{2}\), the two terms of
@@ -696,11 +2197,186 @@ law then gives the covariance the larger share of the information (0.86 against
 \end{table*}
 
 % =========================================================================
+\subsection{Design, metrics and plot books}
+\label{app:fig2-books}
+\label{app:fig02}
+
+The simple simulation crosses two distances between the mean signatures,
+centroids \((20,22)\) and \((22,20)\) or ten times further apart, three
+compositions, \(p_{1}^{\star}\in\{1/2,17/20,99/100\}\), and nine correlations
+\(\varrho_{j}\in[-0.8,0.8]\) for each cell type: 486 scenarios, each with 2000
+bulks of \(n=1000\) cells and known scales (Section~\ref{M-sec:simulation}).
+Eight further scenarios at \(\boldsymbol{p}^{\star}=(1,0)\) calibrate the
+boundary test.
+The plot books are in the \repo{tree/main/output/fig05}{fig05 output
+directory}; each multi-page PDF comes with the RDS file of the data that drew
+it, so that any page can be redrawn without the benchmark
+(\vignette{R3-bivariate-single-cell.html}{vignette R3}).
+
+Density books draw the law of each cell type and of the bulk, the
+log-likelihood of one bulk and its expectation on \((p_{1},p_{2})\) and along
+the ILR coordinate, a mean-collision slice, in which the mean of cell type~1
+slides onto that of cell type~2, and a working-correlation slice, in which the
+model uses a wrong correlation for cell type~1.
+Performance books draw, on the grid of the two correlations, the RMSE and the
+Aitchison distance of every method and the ratio of each likelihood fit to
+\texttt{lsei}, with \texttt{MixSim} overlap contours
+\cite{melnykovMixSimPackageSimulating2012}.
+They add forests of interval width and coverage, with Wilson intervals, for
+every interval construction; raincloud and quantile-dot plots of the Monte
+Carlo law of \(\hat p_{1}\), including the mass at 0 and 1
+\cite{allenRaincloudPlotsMultiplatform2019}; Q--Q plots of the whitened ILR
+estimate, which test the Wald approximation only; the agreement between methods
+as Hellinger distances with Ward clustering; the projected-score residual of
+every fit; the power and size of the boundary test, with its chi-bar-square
+calibration \cite{selfAsymptoticPropertiesMaximum1987}; and run time and
+memory.
+
+
+\subsection{Performance metrics}
+\label{app:metrics}
+
+\textbf{Error vector and framing.}
+The
+\vignette{04-1-synthetic-scenarios.html\#sec-performance-metrics}%
+{synthetic-scenarios vignette} gives the formulas and the simulations.
+All scores below use the error vector
+\(\boldsymbol{e}=\hat{\boldsymbol{p}}-\boldsymbol{p}^{\star}\).
+Absolute, angular, association, inference and optimisation scores are kept in
+separate tables, and no composite score is formed
+\cite{morrisUsingSimulationStudies2019,%
+sturmComprehensiveEvaluationTranscriptomebased2019}.
+
+\textbf{Regression-type scores.}
+On the simplex \(\lVert\boldsymbol{e}\rVert_{1}\le2\), so the total variation
+\(\tfrac12\lVert\boldsymbol{e}\rVert_{1}\) lies in \([0,1]\).
+Total variation is therefore the default absolute error.
+The mean absolute error, \(2d_{\mathrm{TV}}/J\), is proportional to the total
+variation and adds nothing at fixed \(J\).
+The root mean squared error (RMSE), \((J^{-1}\sum_{j}e_{j}^{2})^{1/2}\), and
+the maximum error \(\lVert\boldsymbol{e}\rVert_{\infty}\) complete the absolute
+scores.
+These absolute scores share one pitfall: a miss of \(0.05\) counts the same at
+\(p_{j}=0.5\) and at \(p_{j}=0.01\).
+The cross-sample Pearson correlation, in contrast, measures ranking rather than
+calibration.
+Moreover, the correlation is undefined when the true composition is constant
+within a scenario.
+
+\textbf{Compositional scores.}
+The Aitchison distance
+\(\lVert\operatorname{clr}\boldsymbol{p}^{\star}-%
+\operatorname{clr}\hat{\boldsymbol{p}}\rVert_{2}\), with \(\operatorname{clr}\)
+the centred log-ratio transformation, equals the Euclidean distance between ILR
+coordinates
+\cite{aitchisonStatisticalAnalysisCompositional1982,%
+egozcueIsometricLogratioTransformations2003}.
+However, the Aitchison distance is undefined at zero.
+With a machine-epsilon floor, \(\boldsymbol{p}^{\star}=(0.98,0.01,0.01)\) and
+\(\hat{\boldsymbol{p}}=(1,0,0)\) give a total variation of \(0.02\) but an
+Aitchison distance near \(26\).
+Averages of the Aitchison distance therefore count exact zeros rather than
+accuracy.
+Similarly, the Kullback--Leibler divergence is infinite as soon as
+\(\hat p_{j}=0<p^{\star}_{j}\).
+In contrast, the Jensen--Shannon divergence stays finite with zeros.
+
+\textbf{Monte Carlo summaries.}
+Across the replications of a scenario, the summaries are the bias, the
+empirical standard deviation, the Monte Carlo RMSE and the ratio of the model
+standard error to the empirical standard deviation.
+Coverage has target \(1-\alpha\).
+Its Monte Carlo standard error is \(\sqrt{\hat\pi(1-\hat\pi)/B}\)
+(\(0.022\) at \(B=100\)), and its interval is a Wilson interval
+\cite{wilsonProbableInferenceLaw1927}.
+The mean interval width is reported alongside coverage, because wide intervals
+inflate coverage.
+
+\textbf{Failure categories.}
+Each fit falls into one of three categories: theoretical success, theoretical
+failure with numerical success, and numerical failure.
+
+\begin{table}[ht]
+  \centering
+  \small
+  \caption{Accuracy metrics for \(\hat{\boldsymbol{p}}\) on the simplex, with
+  \(\boldsymbol{e}=\hat{\boldsymbol{p}}-\boldsymbol{p}^{\star}\).}
+  \label{tab:perf-metrics}
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.30\textwidth}l>{\raggedright\arraybackslash}p{0.30\textwidth}l@{}}
+    \toprule
+    Metric & Range & Zeros and rare types & Role \\
+    \midrule
+    Total variation \(\tfrac12\lVert\boldsymbol{e}\rVert_{1}\) & \([0,1]\) & finite; absolute scale & primary \\
+    RMSE & \([0,\sqrt{2/J}]\) & finite; abundant types dominate & primary \\
+    Maximum error \(\lVert\boldsymbol{e}\rVert_{\infty}\) & \([0,1]\) & finite & primary \\
+    Pearson \(r_{j}\) across samples & \([-1,1]\) & undefined if truth constant & per type \\
+    Aitchison distance & \([0,\infty)\) & undefined at zero & secondary \\
+    Jensen--Shannon & \([0,\log 2]\) & finite with zeros & not implemented \\
+    Coverage & \([0,1]\) & Wald invalid near a face & primary \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+
+\subsubsection{Scenario descriptors}
+\label{app:descriptors}
+
+\textbf{Descriptors and their source.}
+Every in silico scenario is reported with the descriptors of
+Table~\ref{tab:descriptors}, computed from
+\((\boldsymbol{p},\boldsymbol{\mu},\{\boldsymbol{\Sigma}_{j}\})\) by
+\texttt{describe\_simulation\_scenario()}
+(\vignette{04-1-synthetic-scenarios.html\#sec-scenario-descriptors}%
+{synthetic-scenarios vignette}).
+Each column answers its own question, so no composite score is formed.
+
+\begin{table}[ht]
+  \centering
+  \footnotesize
+  \caption{Scenario descriptors. \(H(\boldsymbol{p})=-\sum_{j}p_{j}\log p_{j}\);
+  \(\sigma_{\ell}(\boldsymbol{\mu})\) are the singular values of
+    the signature; \(I_{T}=\mathbf{V}^{\top}I(\boldsymbol{p})\mathbf{V}\) is the
+    Fisher information on the simplex tangent space and
+    \(I^{\mathrm{cov}}\) its covariance block; \(d_{R}\) is the affine-invariant
+    Riemannian distance.}
+  \label{tab:descriptors}
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.33\textwidth}>{\raggedright\arraybackslash}p{0.11\textwidth}>{\raggedright\arraybackslash}p{0.3\textwidth}@{}}
+    \toprule
+    Descriptor & Formula & Range & Captures \\
+    \midrule
+    \multicolumn{4}{@{}l}{\emph{Composition}}\\
+    normalised entropy & \(H^{\star}=H(\boldsymbol{p})/\log J\) & \([0,1]\) & evenness; \(0\) at a vertex \\
+    effective number & \(\exp\{H(\boldsymbol{p})\}\) & \([1,J]\) & Hill number of order 1 \\
+    active count & \(\#\{j:p_{j}>\varepsilon\}\) & \(\{0,\ldots,J\}\) & simplex stratum \\
+    concentration & \(\lVert\boldsymbol{p}\rVert_{2}^{2}\) & \([1/J,1]\) & weight in \(\sum_{j}p_{j}^{2}\boldsymbol{\Sigma}_{j}\) \\
+    \multicolumn{4}{@{}l}{\emph{Mean geometry}}\\
+    cosines & mean of \(\lvert\cos(\boldsymbol{\mu}_{\cdot j},\boldsymbol{\mu}_{\cdot k})\rvert\); its maximum & \([0,1]\) & typical and worst signature confusion \\
+    Euclidean gap & mean of \(\lVert\boldsymbol{\mu}_{\cdot j}-\boldsymbol{\mu}_{\cdot k}\rVert_{2}\) & \([0,\infty)\) & centroid separation \\
+    conditioning & \(\kappa(\boldsymbol{\mu})=\sigma_{\max}/\sigma_{\min}\); volume \(\prod_{\ell}\sigma_{\ell}\) & \([1,\infty]\); \([0,\infty)\) & near-collinearity of the signature \\
+    \multicolumn{4}{@{}l}{\emph{Bulk covariance}}\\
+    spectrum & \(\lambda_{\min}\{\boldsymbol{\Sigma}(\boldsymbol{p})\}\); \(\lambda_{\max}/\lambda_{\min}\) & \([0,\infty)\); \([1,\infty]\) & distance to singularity; anisotropy \\
+    \multicolumn{4}{@{}l}{\emph{Tangent Fisher information}}\\
+    weakest contrast & \(\lambda_{\min}(I_{T})\); \(\kappa(I_{T})\) & \([0,\infty)\); \([1,\infty]\) & least identified simplex direction \\
+    covariance share & \(f_{\mathrm{cov}}=\operatorname{tr}(I^{\mathrm{cov}})/\operatorname{tr}(I)\); its maximum over \(\boldsymbol{e}_{j}-\boldsymbol{e}_{k}\) & \([0,1]\) & information a mean-only solver ignores \\
+    \multicolumn{4}{@{}l}{\emph{Network sparsity}}\\
+    density & \(2\lvert E\rvert/\{G(G-1)\}\); mean degree \(2\lvert E\rvert/G\) & \([0,1]\) & support of the precision graphs \\
+    Hoyer sparsity & \((\sqrt{M}-\lVert\boldsymbol{w}\rVert_{1}/\lVert\boldsymbol{w}\rVert_{2})/(\sqrt{M}-1)\) on \(\lvert r_{gh}\rvert\) & \([0,1]\) & magnitude sparsity of the correlations \\
+    \multicolumn{4}{@{}l}{\emph{Separation of the cell-type Gaussians}}\\
+    MixSim overlap & mean pairwise misclassification \(\bar\omega\) & \([0,1]\) & overlap of the \(J\) components \\
+    Hellinger & mean of \(H_{2}(f_{j},f_{k})\) & \([0,1]\) & symmetric affinity, closed form \\
+    AIRM & mean of \(d_{R}(\boldsymbol{\Sigma}_{j},\boldsymbol{\Sigma}_{k})\) & \([0,\infty)\) & covariance gap, inversion-invariant \\
+    Jeffreys & \(\mathrm{KL}(f\Vert g)+\mathrm{KL}(g\Vert f)\), averaged & \([0,\infty)\) & symmetrised divergence; not a metric \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+
 \section{Figure 3: the advanced simulation}
 \label{app:fig3}
 
 \subsection{Information along a contrast}
 \label{app:contrast-information}
+\label{app:fig07-separability}
 
 \textbf{From one proportion to a linear constraint.}
 With the scale factors profiled out, the information on the composition is the
@@ -1064,6 +2740,1548 @@ Finally, simulation from a count model with distinct capture ratios for the
 reference and the bulk would measure the coverage of the profile
 likelihood-ratio interval under the misspecification of
 Appendix~\ref{app:count-noise}.
+
+% =========================================================================
+\section{Extended material}
+\label{app:extended}
+
+This appendix keeps, in outline form, material that supports no figure of the
+main text: a review of deconvolution algorithms, an earlier covariance-driven
+simulator and supplementary simulations.
+
+\subsection{Review of deconvolution algorithms leveraging cell-type-specific variances}
+\label{app:review}
+
+Detailed review in the \vignette{05-1-review-distribution-aware.html}{review
+vignette}.
+
+\subsubsection{Measurement versus expression models}
+
+\begin{itemize}
+  \item a measurement model \(p(\boldsymbol{x}\mid\boldsymbol{\lambda})\) is
+  separated from an expression model
+        \(p(\boldsymbol{\lambda})\); for UMI counts
+        \(x_{gc}\sim\mathrm{Poisson}(s_{c}b_{g}m_{gc})\), and the capture
+        \(b_{g}\) cancels within one protocol but not between a single-cell
+        reference and a bulk library
+        \cite{sarkarSeparatingMeasurementExpression2021}
+  \item overdispersion in UMI data is an expression property plus extrinsic
+  noise, so a moment-based method needs no
+        zero-inflated layer
+  \item the size factor splits into a biological and a technical part;
+  normalising by total counts removes the
+        biological part, including cell size
+        \cite{fangExtrinsicBiologicalStochasticity2025}
+  \item early methods fitted unlogged microarray intensities of sorted
+  populations
+        \cite{abbasDeconvolutionBloodMicroarray2009,shen-orrCellTypeSpecific2010,lahdesmakiSilicoMicrodissectionMicroarray2005},
+        whose only second moment was a between-replicate variance
+\end{itemize}
+
+\subsubsection{Errors in variables and moment estimators}
+\label{app:review-eiv}
+
+\begin{itemize}
+  \item errors-in-variables reading: every method fits \(\boldsymbol{y}_{\cdot
+  i}=\hat{\boldsymbol{\mu}}\boldsymbol{p}_{\cdot i}+\boldsymbol{e}_{i}\) with
+  latent
+        profiles \(\boldsymbol{x}_{\cdot j,i}=\boldsymbol{\mu}_{\cdot
+        j}+\boldsymbol{u}_{\cdot j,i}\) and reference error
+        \(\hat{\boldsymbol{\mu}}=\boldsymbol{\mu}+\boldsymbol{v}\);
+        \texttt{RNA-Sieve} and \texttt{MEAD} model \(\boldsymbol{v}\)
+        \cite{erdmann-phamLikelihoodbasedDeconvolutionBulk2021,xieStatisticalInferenceCell2026}, the others plug
+        \(\hat{\boldsymbol{\mu}}\) in
+  \item the error law is parametric (DeCovarT, \emph{RCTD}), asymptotic
+  (\texttt{RNA-Sieve}, \texttt{MEAD}) or given by its
+        first two moments only (\texttt{DECALS}, \texttt{MuSiC}, \texttt{DWLS},
+        \emph{deMixSC})
+        \cite{agrestiFoundationsLinearGeneralized2015}; the classical
+        assumptions fail because the error variance
+        \(\sum_{j}p_{ji}^{2}\boldsymbol{\Sigma}_{j}\) (DeCovarT) or the Poisson
+        mean (\emph{RCTD}) depends on \(\boldsymbol{p}\)
+  \item our reading: \(\boldsymbol{u}\) is a Berkson error weighted by
+  \(p_{ji}\); \(\boldsymbol{v}\) is a classical error that
+        DeCovarT ignores
+  \item weighted NNLS (\texttt{MuSiC}, \texttt{DWLS}, \emph{deMixSC}) and
+  \texttt{Unico} are generalised-method-of-moments
+        estimators: point estimates, and no interval without a variance model, a
+        sandwich or a resampling unit
+        \cite{wangBulkTissueCell2019,tsoucasAccurateEstimationCelltype2019,chenUnicoUnifiedModelCell2025}
+  \item \texttt{Unico}'s conditions are per bulk sample, because each sample has
+  its own law: the first matches the model
+        mean \(\boldsymbol{p}_{\cdot i}^{\top}\boldsymbol{\mu}_{g\cdot}\) with
+        \(y_{gi}\), the second the model variance
+        \(\boldsymbol{p}_{\cdot
+        i}^{\top}\boldsymbol{\Gamma}_{g}\boldsymbol{p}_{\cdot i}+\tau_{g}^{2}\)
+        with the squared residual; the estimate minimises the
+        quadratic form of these \(2N\) conditions in the inverse of their
+        covariance, diagonal for independent samples,
+        hence weighted least squares
+        \cite[pp.~13--14]{chenUnicoUnifiedModelCell2025}; see
+        \cite{hansenLargeSampleProperties1982}
+        for the general estimator
+  \item \emph{deMixSC} \cite{guoDeMixSCDeconvolutionFramework2023}: weighted
+  NNLS with weight
+        \(w_{gi}^{-1}=\hat y_{gi}^{2}+(y_{gi}-\hat y_{gi})^{2}+2\), combining
+        the \texttt{DWLS} relative-error term and
+        \texttt{MuSiC}'s residual variance; genes discordant between matched
+        bulk and pseudo-bulk are down-weighted by
+        \(a^{-2}=10^{-6}\); point estimates
+\end{itemize}
+
+\subsubsection{Cell-type-specific moments given the composition}
+\label{app:cts}
+
+\begin{itemize}
+  \item with \(\{\boldsymbol{p}_{\cdot i}\}\) known, the unknowns become the
+  type moments or the sample-level profiles
+  \item \emph{CSNet}: gene-wise least squares for the means, regression of
+  residual products on \(p_{ji}^{2}\) for
+        each covariance entry, then SCAD on the correlation; a marginal
+        co-expression graph that needs many bulks
+        of varying composition \cite{suEstimatingCellTypeSpecificGene2024}
+  \item \emph{bMIND}: a \(J\times J\) covariance across types within each gene,
+  with an inverse-Wishart prior from
+        single-cell summaries; proportions fixed beforehand
+        \cite{wangBayesianEstimationCelltypespecific2020}
+  \item \emph{EPIC-unmix} re-centres that prior on a first-step posterior, using
+  the target samples twice
+        \cite{tangCellTypespecificInference2025}
+  \item \texttt{Unico}: proportions given,
+  \(\operatorname{Var}(y_{gi})=\boldsymbol{p}_{\cdot
+  i}^{\top}\boldsymbol{\Gamma}_{g}\boldsymbol{p}_{\cdot i}+\tau_{g}^{2}\) with a
+        \(J\times J\) covariance \(\boldsymbol{\Gamma}_{g}\) across cell types,
+        fitted by moments; sample-level profiles by a
+        conditional expectation \cite{chenUnicoUnifiedModelCell2025}
+  \begin{itemize}
+    \item inputs are the bulk matrix and proportions estimated beforehand;
+    single cells serve only to build benchmark
+          pseudo-bulks with known profiles \cite[pp.~11
+          and~17]{chenUnicoUnifiedModelCell2025}; \texttt{Bisque}'s unpaired
+          mode, by contrast, matches the mean and variance of each bulk gene
+          across samples with those of single-cell
+          pseudo-bulks \cite[p.~10]{jewAccurateEstimationCell2020}
+    \item fit: non-negative means by the constrained least-squares solver
+    \texttt{pcls}, variances and covariances by
+          COBYLA with a small \(L_{2}\) penalty, samples beyond two standard
+          deviations dropped, weights updated over two
+          (means) and three ((co)variances) iterations
+          \cite[p.~14]{chenUnicoUnifiedModelCell2025}
+    \item our remark: since \(\mathbf{1}^{\top}\boldsymbol{p}_{\cdot i}=1\),
+          \(\boldsymbol{p}_{\cdot
+          i}^{\top}(\boldsymbol{\Gamma}_{g}+c\mathbf{1}\mathbf{1}^{\top})\boldsymbol{p}_{\cdot i}=\boldsymbol{p}_{\cdot i}^{\top}\boldsymbol{\Gamma}_{g}\boldsymbol{p}_{\cdot i}+c\), so the constant
+          part of \(\boldsymbol{\Gamma}_{g}\) and \(\tau_{g}^{2}\) are
+          identified only together; the choice still moves the
+          profiles of Theorem~1 and the cross-type correlations
+    \item the von Neumann entropy of the cross-type correlation only stratifies
+    genes at the median for evaluation; it
+          does not filter them \cite[pp.~19--20]{chenUnicoUnifiedModelCell2025}
+  \end{itemize}
+  \item \emph{imply}: repeated bulk samples of one subject share one reference;
+  stage I estimates proportions by
+        \(\nu\)-support vector regression on a population signature, stage II
+        fits per gene the linear mixed model
+        \(\mathbb{E}(y_{g,ni})=\sum_{j}(m_{gj}+\beta_{gj}z_{n}+u_{gjn})\hat\theta_{j,ni}\) by REML, with a subject random effect
+        \(u_{gjn}\), and predicts the subject reference \(r_{gjn}=\hat
+        m_{gj}+z_{n}\hat\beta_{gj}+\hat u_{gjn}\); stage III refits
+        the proportions by non-negative least squares with that reference
+        \cite[pp.~4--5]{mengImplyImprovingCelltype2024}
+  \begin{itemize}
+    \item our remarks: stage II is the gene-wise BLUP of the linear-mixed-model
+    reading of Section~\ref{L-sec:wiener} of the long version, with
+          one random effect per subject; the joint stage-III objective separates
+          into one NNLS per sample; the same
+          samples build the reference and are deconvolved with it, and no
+          interval is returned
+    \item our perspective: a negative-binomial mixed model with an identity link
+    on the mixture mean would carry the
+          same structure to counts
+          % TODO-cite: Brooks et al. 2017, glmmTMB, The R Journal 9(2):378-400, doi:10.32614/RJ-2017-066 (not in decovart_library.bib)
+  \end{itemize}
+  \item a \(J\times J\) covariance within a gene and DeCovarT's \(G\times G\)
+  covariance within a type answer different
+        questions; no reviewed method fits both
+\end{itemize}
+
+\subsubsection{Bayesian approaches}
+
+\begin{itemize}
+  \item \texttt{BLADE}: log-normal profiles with priors centred on single-cell
+  moments, variational inference
+        \cite{andrade-barbosaBayesianLogNormalDeconvolution2021}
+  \item \emph{BEDwARS}: log-scale profiles around a noisy reference,
+  Metropolis--Hastings, a cohort-level signature
+        \cite{ghaffariBEDwARSRobustBayesian2023}
+  \item \texttt{BayesPrism}: multinomial counts with a single-cell prior, Gibbs
+  sampling, transcript fractions
+        \cite{chuCellTypeGeneExpression2022}
+  \item \emph{DSection}: Gaussian on linear intensities with a Dirichlet prior
+  centred on a prior guess of the
+        proportions \cite{erkkilaProbabilisticAnalysisGene2010}
+  \item \emph{gnSPADE}: reference-free topic model whose network prior acts on
+  labels, not on expression
+        \cite{xieGnSPADEIncorporatingGene2026}
+  \item \emph{DeconV}: zero-inflated Poisson or negative-binomial counts fitted
+  to the single-cell reference, then a bulk
+        \(y_{gi}\sim\mathrm{Poisson}(K_{i}\sum_{j}p_{ji}\theta_{gj})\) with
+        \(\theta_{gj}\sim\mathrm{Gamma}(\hat\alpha_{gj},\hat\beta_{gj})\), or
+        \(\mathrm{NB}(K_{i}\sum_{j}p_{ji}r_{gj},P_{g})\), and
+        \(\boldsymbol{p}_{\cdot i}\sim\mathrm{Dirichlet}(\boldsymbol{N})\);
+        intervals read from the fitted
+        Dirichlet \cite[pp.~6--7]{gynterDeconvProbabilisticCellType2023}
+  \begin{itemize}
+    \item our remark: a sum of Poisson cells is Poisson, and a sum of negative
+    binomials is negative binomial only because
+          \(P_{g}\) is shared across types; with a type-specific \(P_{gj}\) the
+          bulk law is a finite convolution, as in
+          \emph{DeMixNB}; the Gamma rate, drawn once per bulk, adds a variance
+          term quadratic in \(p_{ji}\)
+    \item \emph{deMixSC} writes the bulk as the same sum over cells but with an
+    additive noise of unspecified law, fitted by
+          weighted NNLS \cite{guoDeMixSCDeconvolutionFramework2023}; it is not a
+          negative-binomial convolution
+  \end{itemize}
+  \item \texttt{BLEND}: multinomial reads whose type-\(j\) profile in sample
+  \(i\) is the convex combination
+        \(\sum_{m}\psi_{j,i,m}\boldsymbol{\Phi}_{j,m}\) of \(M_{j}\) observed
+        references, Dirichlet priors on the fractions and the
+        weights, Gibbs sampling or EM for the posterior mode; the fractions are
+        RNA fractions, converted with cell sizes
+        \cite[pp.~8--10]{huangBLENDProbabilisticCellular2024}; compared with the
+        Wiener filter in
+        Appendix~\ref{app:wiener-blend}
+\end{itemize}
+
+\subsubsection{Semi-reference and reference-free methods}
+
+\begin{itemize}
+  \item one unknown component: \emph{DeMix} and \emph{DeMixT} mix
+  \(\log_{2}\)-normal components on the raw scale
+        \cite{ahnDeMixDeconvolutionMixed2013,wangTranscriptomeDeconvolutionHeterogeneous2018}; \emph{DeMixNB} uses an
+        exact negative-binomial convolution
+        \cite{montierthDeconvolutionSparsecountRNA2025}; \emph{BayICE} mixes on
+        the
+        log scale, a mean regression rather than a convolution
+        \cite{taiBayiceBayesianHierarchicalModel2021};
+        \emph{ISOpureR} is a multinomial with a Dirichlet-shrunk tumour profile
+        \cite{anghelISOpureRImplementationComputational2015}
+  \item reference-free with co-expression structure: \emph{DSSC} fits similarity
+  kernels built from the same bulk
+        \cite{wangDeconvolutionBulkGene2024}; \emph{GSNMF+} regularises the
+        signature with a co-expression graph
+        \cite{liAugmentedGSNMFModel2025}; \emph{swCAM} penalises sample-specific
+        deviations with a nuclear norm, which
+        implies a low-rank gene covariance
+        \cite{chenSwCAMEstimationSubtypespecific2022}; all three use a Frobenius
+        loss and ignore the mean--variance relationship of counts
+\end{itemize}
+
+\subsubsection{Optimisation when the likelihood is not explicit}
+\label{app:review-optim}
+
+\begin{itemize}
+  \item the bulk density is explicit when the cell-type profiles are Gaussian on
+  the linear scale, as in DeCovarT; it is not
+        when the components are log-normal or negative binomial, nor when one
+        component is unknown, as in semi-reference
+        methods; three strategies follow, summarised in
+        Table~\ref{tab:review-optim}
+  \item first and second moments only: \texttt{MEAD} solves a bias-corrected
+  estimating equation in closed form,
+        \(\hat{\boldsymbol{\beta}}=(\hat{\boldsymbol{U}}^{\top}\boldsymbol{W}\hat{\boldsymbol{U}}-\hat{\boldsymbol{V}})^{-1}\hat{\boldsymbol{U}}^{\top}\boldsymbol{W}\boldsymbol{y}\), then truncates or constrains the
+        negative coefficients and renormalises
+        \cite[pp.~8--10]{xieStatisticalInferenceCell2026}; \texttt{DECALS} fits
+        constrained ordinary least squares, a quadratic programme solved by the
+        dual active-set method of Goldfarb and
+        Idnani, and iterates cell-type covariances estimated across the bulk
+        cohort, whose asymptotic normality in the
+        number of genes serves the intervals
+        \cite[pp.~6--9]{caiStatisticalInferenceCelltype2024}; neither needs a
+        distribution, and neither provides a likelihood for tests
+  \item a likelihood from the central limit theorem: \texttt{RNA-Sieve} writes
+  the bulk as a sum of \(n\) cells, Gaussian by the
+        central limit theorem, with Gaussian errors on the reference means, and
+        maximises this composite likelihood over the
+        proportions, the cell-type means and \(n\) by alternating quadratic
+        programmes and gradient steps, then projects the
+        proportions onto the simplex by weighted least squares; the first phase
+        has no convergence guarantee
+        \cite[p.~1804 and Supplemental
+        Sect.~S1.6]{erdmann-phamLikelihoodbasedDeconvolutionBulk2021}; the
+        single-cell model
+        of Section~\ref{M-sec:model} rests on the same argument, with a fully
+        parametrised Gaussian likelihood maximised
+        jointly by profile Newton (Appendix~\ref{app:optim})
+  \item a numerically approximated likelihood
+  \begin{itemize}
+    \item \emph{DeMix} evaluates the density of a sum of two log-normal
+    components by numerical integration and maximises
+          it over all sample proportions jointly with the Nelder--Mead simplex
+          method; at each candidate the tumour
+          log-mean and log-variance are sample moments, and the search stops
+          when the proportions change by less than
+          1\%; a per-gene search then splits each bulk into its two components,
+          and the two steps alternate
+          \cite[p.~1866 and Supplementary
+          Sect.~1.1]{ahnDeMixDeconvolutionMixed2013}
+    \item \emph{DeMixT} keeps the numerical integration, a single or a double
+    integral for two or three components, and
+          replaces the joint search by iterated conditional modes: sample-wise
+          proportions and gene-wise parameters are
+          maximised in turn, each block in parallel, by golden-section search
+          with successive parabolic interpolation
+          under box bounds \cite[p.~453 and Transparent
+          Methods]{wangTranscriptomeDeconvolutionHeterogeneous2018}
+    \item \emph{DeMixNB} writes the convolution of two negative-binomial
+    components exactly as a finite sum, and
+          alternates the same blocks with L-BFGS-B, the proportions bounded to
+          \([0.05,0.95]\), from three random starts
+          \cite{montierthDeconvolutionSparsecountRNA2025}
+    \item \emph{ISOpureR} maximises a multinomial--Dirichlet posterior by block
+    coordinate descent; each block is fitted by
+          Rasmussen's nonlinear conjugate gradient, with the Polak--Ribi\`ere
+          direction and a Wolfe--Powell line search
+          (\texttt{cg\_code} in the package source)
+          \cite[pp.~6--7]{anghelISOpureRImplementationComputational2015}
+  \end{itemize}
+  \item strengths and pitfalls of those algorithms
+  \begin{itemize}
+    \item Nelder--Mead needs no derivative; it stops when the spread of the
+    objective over the simplex is small, a test
+          that is large on a curved region and small on a flat one
+          \cite[Sect.~7.5,
+          pp.~119--124]{kochenderferAlgorithmsOptimization2026}, so a flat
+          likelihood ridge can stop it early; with all sample proportions in one
+          simplex, its dimension grows with the
+          number of samples (our assessment)
+    \item golden-section search and parabolic interpolation are one-dimensional
+    bracketing methods, reliable on a
+          unimodal block \cite[Sects.~3.4--3.5,
+          pp.~47--53]{kochenderferAlgorithmsOptimization2026}
+    \item iterated conditional modes and block coordinate descent increase the
+    likelihood at every update, but a search
+          along coordinates ``can fail to find even a local minimum'' along a
+          diagonal valley
+          \cite[Sect.~7.1, p.~114]{kochenderferAlgorithmsOptimization2026}, and
+          the rate is linear when the blocks are coupled; the single-cell
+          alternation of Section~\ref{L-sec:optim-perspective} of the long
+          version needed up to 95 updates
+    \item nonlinear conjugate gradient: the Polak--Ribi\`ere coefficient
+          \(\beta_{k}=\boldsymbol{g}_{k}^{\top}(\boldsymbol{g}_{k}-\boldsymbol{g}_{k-1})/\boldsymbol{g}_{k-1}^{\top}\boldsymbol{g}_{k-1}\) sets the search direction, the step length comes
+          from a line search under the strong Wolfe conditions, and
+          \(\beta=\max(\beta_{k},0)\) restarts it along the
+          gradient \cite[Sects.~4.4 and 5.2, pp.~65--70 and
+          79--81]{kochenderferAlgorithmsOptimization2026}
+          (\href{https://en.wikipedia.org/wiki/Nonlinear_conjugate_gradient_method}{nonlinear conjugate gradient}); it uses no
+          curvature beyond the line search, whereas Newton's method converges
+          quadratically near the optimum
+          \cite[Sect.~6.1, pp.~95--97]{kochenderferAlgorithmsOptimization2026}
+    \item L-BFGS-B handles box constraints only \cite[Sects.~6.5 and 10.5,
+    pp.~103--106 and 188]{kochenderferAlgorithmsOptimization2026}: in
+          \emph{DeMixNB} the sum-to-one constraint is imposed afterwards, and
+          bounds at 0.05 and 0.95 exclude the faces where a
+          type is absent; optimising the likelihood of the closure
+          \(\boldsymbol{p}=\boldsymbol{w}/\mathbf{1}^{\top}\boldsymbol{w}\) over
+          the box
+          \(\boldsymbol{w}\ge\mathbf{0}\) instead keeps a box solver exact on
+          the closed simplex (Appendix~\ref{app:optim-solvers})
+    \item a line search fixes the direction and then the step length, a trust
+    region the step length and then the
+          direction \cite[Sects.~4.4--4.5,
+          pp.~65--73]{kochenderferAlgorithmsOptimization2026}; DeCovarT uses the
+          second (Remark~\ref{rem:step-size})
+  \end{itemize}
+  \item constraint handling not used by those methods: a transformation to
+  unconstrained coordinates, the ILR transformation of
+        DeCovarT \cite[Sect.~10.3,
+        pp.~185--187]{kochenderferAlgorithmsOptimization2026}; a projection onto
+        the feasible set after each step
+        \cite[Sect.~10.5, pp.~188--189]{kochenderferAlgorithmsOptimization2026},
+        which is proximal gradient when the non-smooth term is the indicator
+        of the simplex, since the proximal step of an indicator returns the
+        closest feasible point
+        \cite[Example~11.6, p.~228]{kochenderferAlgorithmsOptimization2026};
+        penalty and augmented-Lagrangian methods, the latter converging without
+        driving the penalty to infinity \cite[Sects.~10.9--10.10,
+        pp.~195--199]{kochenderferAlgorithmsOptimization2026}; interior-point
+        methods with a
+        logarithmic barrier \cite[Chap.~11,
+        pp.~561--615]{boydConvexOptimization2004}; the KKT conditions at a face
+        \cite[Sect.~5.5.3, pp.~243--244]{boydConvexOptimization2004}
+        (Appendix~\ref{app:kkt}); active-set solvers for the mean-only
+        quadratic programme and non-negative least squares \cite[Sect.~13.5,
+        pp.~285--287]{kochenderferAlgorithmsOptimization2026}
+\end{itemize}
+
+\begin{table}[ht]
+  \centering
+  \small
+  \caption{Optimisation in likelihood- and moment-based deconvolution methods.}
+  \label{tab:review-optim}
+  \begin{tabularx}{\textwidth}{@{}lYYY@{}}
+    \toprule
+    Method & Bulk likelihood & Algorithm & Constraints \\
+    \midrule
+    MEAD & none: first and second moments & closed-form estimating equation & truncation or constrained fit, renormalisation \\
+    DECALS & none for the estimate; normal limit in the number of genes for intervals & dual active-set quadratic programme, iterated covariances & inside the quadratic programme \\
+    RNA-Sieve & Gaussian composite likelihood from the central limit theorem & alternating quadratic programmes and gradient steps & weighted projection onto the simplex \\
+    DeMix & log-normal convolution, numerical integration & Nelder--Mead over all proportions, per-gene search & implicit in the log-normal moments \\
+    DeMixT & log-normal convolution, single or double numerical integral & iterated conditional modes, golden section and parabolic interpolation & box bounds \\
+    DeMixNB & exact negative-binomial convolution sum & iterated conditional modes, L-BFGS-B & box \([0.05,0.95]\) \\
+    ISOpureR & multinomial with Dirichlet priors & block coordinate descent, Polak--Ribi\`ere conjugate gradient & log domain \\
+    Unico & none: first two moments of each bulk sample, proportions given & \texttt{pcls} for the means; COBYLA with an \(L_{2}\) penalty for the (co)variances; diagonal weights updated over two and three iterations & non-negative means; samples beyond two standard deviations dropped \\
+    DeconV & Poisson or negative binomial given Gamma or log-normal rates, Dirichlet proportions & stochastic gradient in Pyro, clipped Adam with learning-rate decay; only the Dirichlet concentration is fitted on the bulk & Dirichlet support \\
+    imply & Gaussian linear mixed model for the subject references; none for the proportions & REML penalised least squares, then non-negative least squares by quadratic programming & non-negativity \\
+    BLEND & multinomial given latent fractions and reference weights & Gibbs sampling, or EM for the posterior mode & simplex constraints in the M-step \\
+    DeCovarT & explicit Gaussian & trust-region Newton in ILR coordinates, or L-BFGS-B in closure coordinates & ILR transformation and
+      restricted fits on faces, or the box \(\boldsymbol{w}\ge\mathbf{0}\) \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsubsection{Deep-learning deconvolution: where the non-linearity sits}
+\label{app:review-deep}
+
+\begin{itemize}
+  \item motivation (our perspective): a latent space indexed by pathways,
+  modules or sets of strongly co-expressed
+        genes would average out technical effects that act gene by gene, such as
+        transcript length or capture; the
+        linear projections of Section~\ref{L-sec:latent-space} of the long
+        version keep the mixture exact, deep networks drop the linearity
+        of the projection
+  \item a PRISMA systematic review retains 13 deep-learning tools out of 171
+  records (searched February 2025)
+        (Lomas Redondo et al., 2025, pp.~2550--2551)
+        % TODO-cite: Lomas Redondo et al. 2025, Comput Struct Biotechnol J 27:2544-2565, doi:10.1016/j.csbj.2025.05.038
+  \begin{itemize}
+    \item 11 of the 13 are multilayer perceptrons; \emph{Autoptcr} is
+    convolutional, \emph{TAPE} an autoencoder,
+          \emph{CONVdeconv} a hybrid with attention (Sect.~3.2.6); 10 of the 12
+          tools analysed for their data train
+          on pseudo-bulks simulated from scRNA-seq
+    \item comparisons are mostly against \texttt{CIBERSORTx} and \texttt{MuSiC}
+    (8 of 13 papers), and only 7 of 13 compare
+          with \texttt{Scaden}; the gain of \emph{DAISM-DNN} over
+          \texttt{Scaden} disappears when both are trained on the
+          same calibration data (Sect.~3.2.7)
+    \item gaps stated by the authors: limited interpretability, a SoftMax output
+    with a regression loss, transfer of
+          one architecture across tissues, dominance of PBMC data, and
+          pseudo-bulk generation that differs between
+          studies (Sect.~4)
+    \item our remark: a network trained on sums of single cells learns a
+    non-linear inverse of a linear forward
+          model, not a non-linear mixture
+  \end{itemize}
+  \item level 1, between proportions and bulk:
+  \(\hat{\boldsymbol{p}}=f(\boldsymbol{y})\) directly, as in \texttt{Scaden}
+        \cite{mendenDeepLearningBased2020} and most perceptron-based tools;
+        additivity is no longer modelled, and the
+        drawbacks listed in Section~\ref{L-sec:latent-space} of the long version
+        apply
+  \item level 2, non-linear projection and linear unmixing in the latent space:
+  \emph{DECIPHER} (Lai et al., 2026) learns a
+        domain-constant representation \(\boldsymbol{Z}_{c}\), aligned between
+        simulated and real samples by maximum mean
+        discrepancy, and a domain-specific representation
+        \(\boldsymbol{Z}_{s}\), supervised by a domain classifier;
+        differentiable non-negative least squares writes \(\boldsymbol{Z}_{c}\)
+        as a combination of cell-type prototypes,
+        and the weights are closed to sum to one (Methods, eqs~4--5); replacing
+        this step by a perceptron lowered the
+        concordance in its ablation
+        % TODO-cite: Lai et al. 2026, DECIPHER, bioRxiv, doi:10.64898/2026.09.24.753940
+  \begin{itemize}
+    \item our remark: linearity in \(\boldsymbol{Z}_{c}\) is imposed by training
+    on simulated mixtures, not derived, since
+          \(f(\sum_{j}p_{j}\boldsymbol{x}_{\cdot
+          j})\neq\sum_{j}p_{j}f(\boldsymbol{x}_{\cdot j})\); its input is
+          log1p-CPM, not counts;
+          \emph{DECONVersation} is the analogue with a frozen foundation-model
+          encoder
+          \cite{okuDECONVersationSingleCell2026}
+  \end{itemize}
+  \item level 3, a non-linear technical layer
+  \(\boldsymbol{y}=\mathcal{T}(\boldsymbol{\mu}\boldsymbol{p})+\boldsymbol{e}\),
+  with
+        \(\mathcal{T}\) covering capture bias, RNA content, normalisation and
+        the log transform
+  \begin{itemize}
+    \item \emph{DECODE} removes batch effects by adversarial training between
+    pseudo-bulk and target tissue, then an
+          attention-based denoiser trained by contrastive learning on noisy and
+          clean pseudo-bulk pairs separates
+          noise features from tissue features before deconvolution
+          \cite{zhaoDecodeDeepLearningBased2026}
+    \item \emph{DISSECT} (Khatri et al., 2024) regularises two networks for
+    consistency between the simulated training domain and the
+          real target domain
+          % TODO-cite: Khatri, Machart & Bonn 2024, Genome Biol 25:112, doi:10.1186/s13059-024-03251-5
+    \item our view: this is the level where non-linearity is justified; on
+    counts, with technical bias accounted
+          for, the cells add up and the mixture should stay linear
+  \end{itemize}
+  \item continuous populations (our perspective): \emph{DECODE} deconvolves cell
+  states as well as types
+        \cite{zhaoDecodeDeepLearningBased2026}; a latent space could index a
+        continuum of states, and the composition
+        of a sample would become a distribution over that space rather than a
+        vector over \(J\) labels; identifiability
+        would then need anchors such as reference types, sparsity or pathway
+        constraints
+  \item interpretability: unconstrained latent dimensions are not identified
+  with populations and may encode batch,
+        donor or other biological axes (our remark); two methods constrain them
+        with prior knowledge
+  \begin{itemize}
+    \item \emph{DeSide} (Xiong et al., 2024) integrates biological pathways and
+    estimates the non-cancer cell types first, for 16 cell types
+          and subtypes in solid tumours; by the account of \emph{iDCF}, pathways
+          enter by element-wise multiplication
+          of the expression with pathway annotations
+          % TODO-cite: Xiong et al. 2024, DeSide, PNAS 121:e2407096121, doi:10.1073/pnas.2407096121
+    \item \emph{iDCF} (Guo et al., 2026) pairs a standard network with a
+    knowledge-based sparse network whose connections are masked by
+          pathway definitions (MSigDB) and protein--protein interactions
+          (STRING), and explains each proportion by
+          SHAP attributions
+          % TODO-cite: Guo et al. 2026, iDCF, PLoS Comput Biol 22(8):e1014727, doi:10.1371/journal.pcbi.1014727
+    \item our perspective: such masks are the closest deep-learning counterpart
+    of a module-level likelihood, whose
+          covariance would be block-structured by pathways
+  \end{itemize}
+  \item outside our scope
+  \begin{itemize}
+    \item \emph{TAPE} (Chen et al., 2022) and \emph{BLUE} also estimate
+    cell-type-specific expression; \emph{DAISM-DNN} and other
+          augmentation schemes enlarge the training set
+          % TODO-cite: Chen et al. 2022, TAPE, Nat Commun 13:6735, doi:10.1038/s41467-022-34550-9
+    \item \emph{scpDeconv} aligns reference and target domains adversarially;
+    our remark: no alignment predicts how
+          a disease changes expression or composition, so a reference matched to
+          the condition of the bulk is
+          preferable to a broad atlas of conditions
+          % TODO-cite: scpDeconv original paper (not retrieved)
+    \item benchmarks disagree: with matched, mismatched and mixed lupus and
+    healthy references, the choice of method
+          mattered more than reference matching, \emph{DISSECT} performed best,
+          and matching mattered most for
+          regression-based methods
+          \cite{zhaoEvaluatingReferencemixtureMatching2026}; in a ten-method
+          benchmark (Malik et al., 2026),
+          \texttt{MuSiC}, \texttt{DWLS} and \texttt{BayesPrism} were strongest
+          at baseline, and deep-learning methods varied more
+          % TODO-cite: Malik et al. 2026, Comput Biol Chem 126:109370, doi:10.1016/j.compbiolchem.2026.109370
+  \end{itemize}
+\end{itemize}
+
+\subsubsection{Caveats shared across methods}
+
+\begin{itemize}
+  \item mixing is additive only on a linear scale; methods that mix logarithms
+  fit a different model
+  \item count and topic models, and any fit on library-normalised bulk, return
+  transcript fractions; cell
+        fractions need the cell sizes \(S_{j}\)
+  \item independent cells give weight \(p_{ji}\), a random population profile
+  gives \(p_{ji}^{2}\); a one-donor
+        reference identifies only the first
+  \item data reuse inflates apparent accuracy: empirical-Bayes re-centring on
+  the target samples, similarity
+        graphs built from the bulk being factorised, and priors from the
+        benchmark's own single-cell source
+  \item collinear reference means, perfect markers with gene-wise scales, or
+  factorisations without separability
+        leave proportions unidentified at any sample size
+\end{itemize}
+
+\subsubsection{Dynamic and mechanistic models of single-cell expression}
+\label{app:dynamic}
+
+This subsection expands Section~\ref{L-sec:dynamic-inference} of the long
+version. Its symbols are local and aligned with the three
+main sources in Table~\ref{tab:dynamic-notation}; DeCovarT symbols keep their
+meaning.
+% TODO-cite: Gorin, Vastola, Fang & Pachter 2022, Nat Commun 13:7620, doi:10.1038/s41467-022-34857-7
+% TODO-cite: Maugé & Ventre 2026, CardamomOT, PLoS Comput Biol 22(10), doi:10.1371/journal.pcbi.1014838
+% TODO-cite: Tang, Jørgensen, Marguerat, Thomas & Shahrezaei 2023, Bioinformatics 39(7):btad395, doi:10.1093/bioinformatics/btad395
+% TODO-cite: Sukys & Grima 2025, Nucleic Acids Res 53(7), doi:10.1093/nar/gkaf295
+
+\begin{table}[ht]
+  \centering
+  \small
+  \caption{Symbols of Appendix~\ref{app:dynamic} and their names in the sources.
+  A dash: the quantity is absent.
+    Rates are written \(k^{\mathrm{label}}\), indexed by gene \(g\) and, when
+    they vary, by cell \(c\).}
+  \label{tab:dynamic-notation}
+  \begin{tabularx}{\textwidth}{@{}lYlll@{}}
+    \toprule
+    Here & Meaning & Gorin et al. & CardamomOT & Tang et al. \\
+    \midrule
+    \(x^{\mathrm{mol}}_{gc}\); \(x^{\mathrm{N}}_{gc}\), \(x^{\mathrm{M}}_{gc}\) & molecules in cell \(c\) before capture; nascent
+      and mature & \(x_{N}\), \(x_{M}\) & \(M_{i}\) (total) & \(X_{ij}\) \\
+    \(x_{gc}\) & observed UMI count (article notation) & -- & \(M_{i}\) & \(x_{ij}\) \\
+    \(k^{\mathrm{tx}}_{gc}(t)\) & effective transcription rate & \(K(t)\) & -- & -- \\
+    \(k^{\mathrm{on}}_{g}\), \(k^{\mathrm{off}}_{g}\), \(k^{\mathrm{syn}}_{g}\) & promoter activation, inactivation;
+      synthesis while active & -- & \(k_{\mathrm{on}}\), \(k_{\mathrm{off}}\), \(s_{0}\) & \(k_{\mathrm{on}}\), \(k_{\mathrm{off}}\),
+      \(k_{\mathrm{syn}}\) \\
+    \(k^{\mathrm{spl}}_{g}\), \(k^{\mathrm{deg}}_{g}\) & splicing; mRNA degradation & \(\beta\), \(\gamma\) & --, \(d_{0}\) &
+      --, \(\phi_{i}\) (plus growth) \\
+    \(k^{\mathrm{rev}}_{g}\), \(k^{\mathrm{arr}}_{g}\), \(\varsigma_{g}\) & mean reversion, arrival rate and gain of the
+      rate process & \(\kappa\), \(a\), \(\theta\) & -- & -- \\
+    \(x^{\mathrm{prot}}_{gc}\); \(k^{\mathrm{tl}}_{g}\), \(k^{\mathrm{pdeg}}_{g}\) & protein level; translation, protein
+      degradation & -- & \(P_{i}\); \(s_{1}\), \(d_{1}\) & -- \\
+    \(\boldsymbol{\Xi}=(\Xi_{gh})\) & regulatory interactions, effect of gene \(h\) on gene \(g\) & -- & \(\theta_{ij}\) & -- \\
+    \(\zeta_{c}\) & cell state: type, cycle phase, promoter basin, condition & -- & \(z\) (basin) & -- \\
+    \(\upsilon_{c}\) & relative cell size & -- & -- & \(s_{j}\) \\
+    \(b_{c}\), \(b_{g}\) & capture efficiency of cell \(c\); of gene \(g\) (article notation) & -- & -- (code: depth
+      \(s_{c}\)) & \(b_{j}\) \\
+    \(\psi_{g}\) & negative-binomial size, variance \(m+m^{2}/\psi_{g}\) (article notation) & \(\alpha\) (mixture) &
+      \(a\) & -- \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{itemize}
+  \item the question: between two conditions or time points, a gene may change
+  because of technical factors
+        (capture, depth), the composition \(\boldsymbol{p}(t)\), a new kinetic
+        regime inside a cell type, or a
+        combination; the first is a measurement effect, the second the target of
+        deconvolution, the third the target of
+        mechanistic models; telling them apart needs several time points and
+        several independent replicates, the
+        donors, which form the outer plate of Figure~\ref{fig:dyn-layers}
+  \item interpretable and tractable models (Gorin et al., 2022): a model is
+  \emph{tractable} when its count
+        distribution, moments or generating function can be computed exactly or
+        at a small numerical cost, and
+        \emph{interpretable} when each parameter has a mechanistic meaning, such
+        as a burst frequency, a burst size, a
+        degradation rate or a gain; competing hypotheses are written as such
+        models, the experiment that best
+        separates their predictions is chosen, and the data refine or reject
+        them (their Fig.~1a)
+  \item their model class: a continuous transcription rate
+  \(k^{\mathrm{tx}}_{gc}(t)\) follows a stochastic differential equation,
+        mean reversion plus noise, and drives nascent RNA, spliced at rate
+        \(k^{\mathrm{spl}}_{g}\) into mature RNA degraded
+        at rate \(k^{\mathrm{deg}}_{g}\); in both cases below the stationary
+        rate is
+        \(\mathrm{Gamma}(k^{\mathrm{arr}}_{g}/k^{\mathrm{rev}}_{g},\ \text{scale
+        }\varsigma_{g})\), with mean
+        \(\langle
+        k^{\mathrm{tx}}_{g}\rangle=k^{\mathrm{arr}}_{g}\varsigma_{g}/k^{\mathrm{rev}}_{g}\)
+  \begin{itemize}
+    \item gamma Ornstein--Uhlenbeck (\(\Gamma\)-OU), DNA mechanics:
+    transcription twists the DNA and lowers the rate at the
+          first-order rate \(k^{\mathrm{rev}}_{g}\); topoisomerases arrive at
+          rate \(k^{\mathrm{arr}}_{g}\) and raise it by exponential jumps of
+          mean \(\varsigma_{g}\)
+    \item Cox--Ingersoll--Ross (CIR), regulation: an abundant regulator produced
+    at rate \(k^{\mathrm{arr}}_{g}\) and degraded at
+          rate \(k^{\mathrm{rev}}_{g}\);
+          \(k^{\mathrm{tx}}=\varsigma_{g}\times\)(regulator count), with a noise
+          that grows with the rate
+  \end{itemize}
+  \item four limits (their Fig.~2) on two axes,
+  \(k^{\mathrm{rev}}/(k^{\mathrm{rev}}+k^{\mathrm{spl}}+k^{\mathrm{deg}})\) and
+  the gain ratio
+        \(\varsigma/(\varsigma+k^{\mathrm{arr}})\)
+  \begin{itemize}
+    \item fast reversion or low gain: a rate constant in time and across cells,
+    the constitutive model; nascent and
+          mature counts are independent Poisson with means
+          \(k^{\mathrm{tx}}/k^{\mathrm{spl}}\) and
+          \(k^{\mathrm{tx}}/k^{\mathrm{deg}}\)
+    \item slow reversion: a rate frozen in each cell but different between
+    cells, the mixture model; mature counts are
+          negative binomial with size
+          \(\psi_{g}=k^{\mathrm{arr}}_{g}/k^{\mathrm{rev}}_{g}\)
+          % chk: V34b
+    \item high gain: the two models part; \(\Gamma\)-OU gives geometric bursts,
+    the usual bursty model, whose mean size we
+          read as \(\varsigma_{g}/k^{\mathrm{rev}}_{g}\) at frequency
+          \(k^{\mathrm{arr}}_{g}\); CIR gives an inverse-Gaussian-driven family
+          with
+          heavier tails
+  \end{itemize}
+  \item the two models have the same means, variances, covariances and
+  autocorrelation functions (their Table~1), so no
+        summary of the first two moments, and no measurement that averages
+        cells, can separate them; whole joint
+        distributions can, and fitting nascent and mature counts together beats
+        either species alone, usually by an
+        order of magnitude in Bayes factor (their Fig.~3b); in real data the
+        differences lie near the peaks and in the
+        tails of the distributions; DeCovarT, built on two moments per type,
+        sits on the wrong side of this limit for
+        mechanism; the limit does not concern composition, which DeCovarT
+        estimates from these two moments
+  \item \emph{CardamomOT} (Maugé and Ventre, 2026), a mechanistic model of a
+  regulatory network
+  \begin{itemize}
+    \item each gene has a two-state promoter in the bursty regime
+    \(k^{\mathrm{on}}\ll k^{\mathrm{off}}\); proteins set the activation rate,
+          \(k^{\mathrm{on}}_{g}(\boldsymbol{x}^{\mathrm{prot}})\), through a
+          sigmoid of \(\sum_{h}\Xi_{gh}x^{\mathrm{prot}}_{h}\), and
+          \(k^{\mathrm{off}}_{g}\) is fixed
+    \item given proteins, the mRNA count is negative binomial with shape
+    \(k^{\mathrm{on}}_{g}/k^{\mathrm{deg}}_{g}\) and rate
+          \(k^{\mathrm{off}}_{g}/k^{\mathrm{syn}}_{g}\): mean
+          \(k^{\mathrm{on}}_{g}k^{\mathrm{syn}}_{g}/(k^{\mathrm{deg}}_{g}k^{\mathrm{off}}_{g})\), Fano factor
+          \(1+k^{\mathrm{syn}}_{g}/k^{\mathrm{off}}_{g}\), and
+          \(\psi_{g}=k^{\mathrm{on}}_{g}/k^{\mathrm{deg}}_{g}\), the burst
+          frequency in units of mRNA
+          lifetime (their Eq.~3)
+          % chk: V34a
+    \item over promoter basins the population law is a negative-binomial mixture
+    (their Eq.~4), so multimodality comes
+          from regulation; proteins are slow and deterministic, a
+          piecewise-deterministic Markov process, and are
+          reconstructed between snapshots by optimal transport with a cost set
+          by the network; the fit needs exact
+          time labels and protein degradation rates
+    \item inputs are raw total counts, with no nascent--mature split; cells
+    neither proliferate nor die between
+          snapshots, so the transport is balanced (their p.~28); network
+          identifiability limits a fit without prior
+          structure to about 100 genes (p.~27)
+  \end{itemize}
+\end{itemize}
+
+\begin{figure}[ht]
+  \centering
+  \begin{tikzpicture}[>=stealth, font=\small]
+    % (a) Gorin et al.: one gene, nascent and mature RNA
+    \begin{scope}
+      \node[fixedpar] (drv) at (0,0) {\(k^{\mathrm{arr}}_{g},\varsigma_{g},k^{\mathrm{rev}}_{g}\)};
+      \node[fixedpar] (rna) at (2.5,0) {\(k^{\mathrm{spl}}_{g},k^{\mathrm{deg}}_{g}\)};
+      \node[latent, minimum size=26pt] (ktx) at (0,-1.8) {\(k^{\mathrm{tx}}_{gc}\)};
+      \node[obs, minimum size=26pt] (xn) at (0,-3.6) {\(x^{\mathrm{N}}_{gc}\)};
+      \node[obs, minimum size=26pt] (xm) at (2.0,-3.6) {\(x^{\mathrm{M}}_{gc}\)};
+      \node[eqnote, left=2pt of ktx] (nk) {SDE:\\reversion\\+ noise};
+      \node[eqnote, below=3pt of xm] (nm) {Poisson given\\the rate history};
+      \draw[->] (drv) -- (ktx);
+      \draw[->] (ktx) -- (xn);
+      \draw[->] (xn) -- node[eqnote, above] {splicing} (xm);
+      \draw[->] (rna) -- (xn);
+      \draw[->] (rna) -- (xm);
+      \plate[inner sep=6pt]{cellsA}{(nk)(ktx)(xn)(xm)(nm)}{cells \(c\)};
+      \plate[inner sep=6pt]{genesA}{(drv)(rna)(cellsA)(cellsA-caption)}{one gene \(g\), steady state};
+      \node[panellabel] at ([yshift=2pt]genesA.north west) {(a) Gorin et al.};
+    \end{scope}
+    % (b) CardamomOT: regulatory network through proteins, total mRNA, snapshots
+    \begin{scope}[xshift=6.3cm]
+      \node[fixedpar] (xi) at (0,0) {\(\boldsymbol{\Xi}\)};
+      \node[fixedpar] (kin) at (2.7,0) {\(k^{\mathrm{off}}_{g},k^{\mathrm{syn}}_{g},k^{\mathrm{deg}}_{g}\)};
+      \node[latent, minimum size=26pt] (prot) at (-0.4,-3.6) {\(\boldsymbol{x}^{\mathrm{prot}}_{c}\)};
+      \node[det, minimum size=30pt, inner sep=0pt] (kon) at (1.2,-1.8) {\(k^{\mathrm{on}}_{gc}\)};
+      \node[obs, minimum size=26pt] (x) at (2.0,-3.6) {\(x_{gc}\)};
+      \node[eqnote, right=2pt of x] (nx) {negative\\binomial};
+      \draw[->] (xi) -- (kon);
+      \draw[->] (prot) -- (kon);
+      \draw[->] (kon) -- (x);
+      \draw[->] (kin) -- (x);
+      \draw[->, dashed] (x) to[bend left=30] node[eqnote, below] {translation} (prot);
+      \plate[inner sep=5pt]{genesB}{(kon)(x)(nx)}{genes \(g\)};
+      \plate[inner sep=5pt]{cellsB}{(prot)(genesB)(genesB-caption)}{cells \(c\)};
+      \plate[inner sep=5pt]{timeB}{(xi)(kin)(cellsB)(cellsB-caption)}{snapshots \(t_{1}<t_{2}<\cdots\), OT coupling};
+      \node[panellabel] at ([yshift=2pt]timeB.north west) {(b) \emph{CardamomOT}};
+    \end{scope}
+  \end{tikzpicture}
+  \caption{Two mechanistic models of the same counts. Squares: fixed parameters;
+  white circles: latent variables;
+    grey circles: observed counts; diamond: a deterministic function; dashed
+    edge: the slow, deterministic protein
+    dynamics. (a) Gorin et al.\ (2022): for one gene, a stochastic transcription
+    rate \(k^{\mathrm{tx}}_{gc}(t)\)
+    (\(\Gamma\)-OU or CIR) drives nascent and mature RNA, observed separately;
+    genes are fitted one at a time, at steady
+    state, with no technical layer. (b) \emph{CardamomOT} (Maugé and Ventre,
+    2026): the activation rate of each gene is a
+    sigmoid of the proteins of the other genes, weighted by the network
+    \(\boldsymbol{\Xi}\); only total mRNA is observed,
+    at several snapshots linked by optimal transport (OT). Panel (a) resolves
+    the mechanism of one gene; panel (b)
+    couples the genes but stops at total counts.}
+  \label{fig:dyn-models}
+\end{figure}
+
+\begin{table}[ht]
+  \centering
+  \footnotesize
+  \caption{Models of single-cell transcription reviewed here, and DeCovarT for
+  comparison.}
+  \label{tab:dynamic-classes}
+  \begin{tabularx}{\textwidth}{@{}lYYYYY@{}}
+    \toprule
+    Model & Driver of transcription & RNA species & Technical layer & Coupling of genes & Time \\
+    \midrule
+    Gorin et al.\ 2022 & rate process, \(\Gamma\)-OU or CIR & nascent and mature & none (extensions discussed) & none, genes
+      fitted one by one & steady state \\
+    \emph{CardamomOT} 2026 & bursts, activation set by proteins & total & none in the paper; per-cell depth in the
+      code & network \(\boldsymbol{\Xi}\) through proteins & snapshots, exact labels \\
+    Tang et al.\ 2023 & telegraph, rate proportional to cell size & total & binomial capture \(b_{c}\), cell size
+      \(\upsilon_{c}\) & none & steady state of a growing population \\
+    Sukys and Grima 2025 & bursts per allele, by cycle phase & total & binomial capture & none & G1 versus G2/M \\
+    \emph{bayNorm} \cite{tangBayNormBayesianGene2020} & none: negative-binomial prior & total & binomial capture \(b_{c}\) &
+      none & none \\
+    DeCovarT & none: two moments per type & total & bulk scales \(c_{i}\), \(\phi_{i}\) & Gaussian covariance
+      \(\boldsymbol{\Sigma}_{W,j}\) & none \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{itemize}
+  \item two partitions organise Table~\ref{tab:dynamic-classes}: the models that
+  write a technical layer (Tang et al.,
+        \emph{bayNorm}, Sukys and Grima) and those that do not (Gorin et al.,
+        \emph{CardamomOT}); and the models that
+        need nascent and mature counts (Gorin et al.) and those that use total
+        counts; nascent and mature counts need the
+        reads (FASTQ or BAM files) and a spliced--unspliced quantification, as
+        for RNA velocity (La Manno et al., 2018)
+        % TODO-cite: La Manno et al. 2018, Nature 560:494-498, doi:10.1038/s41586-018-0414-6 (Zotero: lamannoRNAVelocitySingle2018)
+  \item intrinsic and extrinsic noise: promoter switching and bursting are not
+  two mechanisms; the telegraph model,
+        a promoter switching on and off, has a Beta--Poisson steady state, and
+        bursting is its regime
+        \(k^{\mathrm{on}}\ll k^{\mathrm{off}}\) with a large
+        \(k^{\mathrm{syn}}\), where the law tends to a negative binomial; the
+        useful partition is
+  \begin{itemize}
+    \item intrinsic: the random timing of promoter switches, synthesis, splicing
+    and degradation in one cell
+    \item extrinsic: variation of the rates themselves, from cell size and age,
+    cell-cycle phase and gene copy number,
+          or regulators and proteins; a fluctuating \(k^{\mathrm{tx}}(t)\) is
+          its dynamic form
+    \item Tang et al.\ write transcription proportional to cell size,
+          \(x^{\mathrm{mol}}_{gc}\sim\mathrm{Poisson}(\upsilon_{c}k^{\mathrm{syn}}_{g}U_{g}/k^{\mathrm{deg}}_{g})\),
+          \(U_{g}\sim\mathrm{Beta}(k^{\mathrm{on}}_{g}/k^{\mathrm{deg}}_{g},k^{\mathrm{off}}_{g}/k^{\mathrm{deg}}_{g})\), with growth added to degradation
+          (their Eq.~1)
+    \item Sukys and Grima find that, per allele, the median burst frequency
+    roughly halves after DNA replication
+          while the burst size changes little; estimates of these changes need
+          gene copy number and the coupling of
+          transcription to cell age, whereas a capture correction matters less
+  \end{itemize}
+  \item technical layer: each molecule is captured with probability
+  \(b_{c}b_{g}\),
+        \(x_{gc}\mid
+        x^{\mathrm{mol}}_{gc}\sim\mathrm{Binomial}(x^{\mathrm{mol}}_{gc},b_{c}b_{g})\) (\emph{bayNorm}, Tang et al.); \(b_{g}\) gathers
+        gene-specific biases such as transcript length in full-length protocols;
+        in every model above the molecule
+        count is Poisson given a random mean \(\Lambda\), which carries all
+        upstream variation
+        (\(\upsilon_{c}k^{\mathrm{syn}}_{g}U_{g}/k^{\mathrm{deg}}_{g}\) for the
+        telegraph model, a Gamma variable for the negative binomial, the
+        integrated rate history for a rate process);
+        binomial capture of a Poisson count with mean \(\Lambda\) is Poisson
+        with mean \(b\Lambda\), \(b=b_{c}b_{g}\); for \(b\)
+        independent of \(\Lambda\), the law of total variance gives
+        % chk: V32a, V32b
+        \begin{equation}
+          \begin{aligned}
+            \operatorname{Var}x_{gc}
+            &=\underbrace{\mathbb{E}b\,\mathbb{E}\Lambda}_{\text{Poisson capture}}
+            +\underbrace{\mathbb{E}b^{2}\operatorname{Var}\Lambda}_{\text{upstream biology}}
+            +\underbrace{\operatorname{Var}b\,(\mathbb{E}\Lambda)^{2}}_{\text{capture variability}},\\
+            \operatorname{Var}\Lambda
+            &=\mathbb{E}_{\zeta}\operatorname{Var}(\Lambda\mid\zeta)+\operatorname{Var}_{\zeta}\mathbb{E}(\Lambda\mid\zeta),
+          \end{aligned}
+          \label{eq:dyn-variance-split}
+        \end{equation}
+        % chk: V32c
+        where the second identity splits the biological term within and between
+        cell states \(\zeta\): cell type, cycle
+        phase, condition or time point
+  \begin{itemize}
+    \item capture and size enter the mean only through
+    \(b_{c}\upsilon_{c}k^{\mathrm{syn}}_{g}\) (Tang et al., Eq.~2): from counts
+    alone
+          they are not separated, and the size factor \(s_{c}\) of the reference
+          cells confounds \(b_{c}\) and \(\upsilon_{c}\);
+          \emph{bayNorm} fits the capture model with an empirical-Bayes
+          negative-binomial prior, and its posterior cell totals
+          give the plug-in \(S_{j}\) of the
+          \vignette{02-1-single-cell-generative-optimisation.html\#sec-uncoupling}{single-cell vignette}
+    \item limiting capture: binomial capture of a negative binomial with mean
+    \(\mu_{g}\) and size \(\psi_{g}\) is negative
+          binomial with mean \(b\mu_{g}\) and the same size, of variance
+          \(b\mu_{g}+b^{2}\mu_{g}^{2}/\psi_{g}\); the Poisson term is the
+          larger when
+          % chk: V33a, V33b
+          \begin{equation}
+            b<\frac{\psi_{g}}{\mu_{g}}=\frac{k^{\mathrm{off}}_{g}}{k^{\mathrm{syn}}_{g}},
+            \label{eq:dyn-limiting-capture}
+          \end{equation}
+          the inverse of the mean burst size in the model of \emph{CardamomOT};
+          at a capture of 0.1, the overdispersion of genes
+          whose bursts carry fewer than ten molecules on average is smaller than
+          the Poisson noise, which agrees with Tang
+          et al.'s finding that weakly expressed genes are better fitted by
+          Poisson or negative-binomial laws than by the
+          telegraph law; the bulk depth \(a_{i}\) plays the role of \(b\) in the
+          inequality of
+          Appendix~\ref{app:which-covariance}
+  \end{itemize}
+\end{itemize}
+
+\begin{figure}[ht]
+  \centering
+  \begin{tikzpicture}[>=stealth, font=\small]
+    \node[latent, minimum size=26pt] (z) at (0,0) {\(\zeta_{c}\)};
+    \node[latent, minimum size=26pt] (u) at (2.4,0) {\(\upsilon_{c}\)};
+    \node[det, minimum size=32pt, inner sep=0pt] (k) at (0,-1.9) {\(\boldsymbol{k}_{gc}\)};
+    \node[latent, minimum size=26pt] (xn) at (-1.0,-3.8) {\(x^{\mathrm{N}}_{gc}\)};
+    \node[latent, minimum size=26pt] (xm) at (1.0,-3.8) {\(x^{\mathrm{M}}_{gc}\)};
+    \node[techobs, minimum size=26pt] (x) at (0,-5.7) {\(x_{gc}\)};
+    \node[latent, minimum size=26pt] (bc) at (2.4,-5.7) {\(b_{c}\)};
+    \node[fixedpar] (bg) at (-2.2,-5.7) {\(b_{g}\)};
+    \draw[->] (z) -- (k);
+    \draw[->] (u) -- (k);
+    \draw[->] (k) -- (xn);
+    \draw[->] (k) -- (xm);
+    \draw[->] (xn) -- (xm);
+    \draw[->] (xn) -- (x);
+    \draw[->] (xm) -- (x);
+    \draw[->, draw=scalecol] (bc) -- (x);
+    \draw[->, draw=scalecol] (bg) -- (x);
+    \node[eqnote, right=2pt of k] (nk) {\(k^{\mathrm{on}},k^{\mathrm{off}},k^{\mathrm{syn}}\) or \(k^{\mathrm{tx}}(t)\),\\
+      \(k^{\mathrm{spl}},k^{\mathrm{deg}}\)};
+    \plate[inner sep=6pt]{genes}{(k)(nk)(xn)(xm)(x)(bg)}{genes \(g\)};
+    \plate[inner sep=6pt]{cells}{(z)(u)(genes)(genes-caption)(bc)}{cells \(c\)};
+    \plate[inner sep=6pt]{units}{(cells)(cells-caption)}{donors \(r\), time points \(t\)};
+    % levels of variation, right margin
+    \node[eqnote, anchor=west, align=left] at (5.1,0) {cell state: type, cycle, condition\\(extrinsic, between states)};
+    \node[eqnote, anchor=west, align=left] at (5.1,-1.9) {kinetics and cell size\\(extrinsic, within a state)};
+    \node[eqnote, anchor=west, align=left] at (5.1,-3.8) {molecules in the cell\\(intrinsic)};
+    \node[eqnote, anchor=west, align=left, text=scalecol] at (5.1,-5.7) {observed counts: capture \(b_{c}b_{g}\)\\(technical)};
+  \end{tikzpicture}
+  \caption{Sources of variation of one count, from cell state to measurement.
+  The state \(\zeta_{c}\) and the size
+    \(\upsilon_{c}\) set the kinetic rates \(\boldsymbol{k}_{gc}\) (diamond, a
+    deterministic function); the rates generate nascent
+    and mature molecules \(x^{\mathrm{N}}_{gc}\), \(x^{\mathrm{M}}_{gc}\) by
+    intrinsic noise; capture, with efficiencies
+    \(b_{c}\) and \(b_{g}\), gives the observed count \(x_{gc}\) (orange,
+    technical layer), the total of the two species
+    unless the reads are quantified as spliced and unspliced. The outer plate,
+    donors and time points, is the
+    independent unit; cells and genes are replicates within it.
+    Equation~\eqref{eq:dyn-variance-split} splits the
+    variance of \(x_{gc}\) along these layers.}
+  \label{fig:dyn-layers}
+\end{figure}
+
+\begin{remark}[Identifiability]
+  \label{rem:dyn-identifiability}
+  What can be estimated depends on the species observed, the number of time
+  points and the replication.
+  \begin{itemize}
+    \item total counts at one time point identify a negative binomial per gene
+    and state, that is \(\psi_{g}\) and
+          the mean burst size, not \(k^{\mathrm{on}}\), \(k^{\mathrm{off}}\) and
+          \(k^{\mathrm{syn}}\) separately: Tang et al.\ find
+          \(k^{\mathrm{off}}\) the least
+          identifiable of the telegraph rates, and Gorin et al.\ find
+          \(k^{\mathrm{rev}}\) unidentifiable for Poisson-like
+          data (their Fig.~3e); capture and cell size stay confounded without an
+          anchor such as spike-ins, smFISH or a
+          prior
+    \item nascent and mature counts identify splicing against degradation and
+    separate the \(\Gamma\)-OU and CIR mechanisms,
+          which share their first two moments
+    \item time points: three at least for dynamic interactions between genes;
+    \emph{CardamomOT} also needs exact time
+          labels and protein degradation rates, and a change of composition
+          between snapshots is outside its model
+    \item replicates: a condition effect is separated from donor-to-donor
+    variation, the between-donor covariance
+          \(\boldsymbol{\Sigma}_{B,j}\) of model~\eqref{L-eq:four-layer} of the
+          long version, only with several donors per condition
+    \item the aim decides the data: explaining one gene across cells, down to
+    promoter switching or a rate process,
+          needs nascent and mature counts and whole distributions; explaining
+          the joint variation of many genes needs
+          the extrinsic layers of Figure~\ref{fig:dyn-layers}, state, cycle
+          phase and condition, and less the intrinsic
+          mechanism of each gene, which is the level of DeCovarT's covariance
+    \item ordering states: an order of cells along a process needs a root from
+    domain knowledge (pseudotime) or nascent
+          and mature counts (RNA velocity); potency scores have no unit, so they
+          identify an order, not rates
+          (Appendix~\ref{app:dynamic-potency})
+  \end{itemize}
+\end{remark}
+
+\begin{itemize}
+  \item a perspective we suggest: \emph{CardamomOT} keeps cell numbers fixed
+  between snapshots and names unbalanced
+        transport and external growth rates as future work; bulk samples matched
+        to each time point and deconvolved
+        by DeCovarT would give \(\boldsymbol{p}(t)\), with intervals, as
+        marginals for that transport, smoothed by the
+        random-walk prior on log-ratio coordinates of
+        Section~\ref{L-sec:dynamic-inference} of the long version
+\end{itemize}
+
+\paragraph{Population-level dynamics: pseudotime, RNA velocity and cell potency}
+\label{app:dynamic-potency}
+
+The models above describe one gene inside a cell state. The methods below order
+the states themselves: they model
+the between-state layer \(\zeta_{c}\) of Figure~\ref{fig:dyn-layers}, the term
+\(\operatorname{Var}_{\zeta}\mathbb{E}(\Lambda\mid\zeta)\) of
+Equation~\eqref{eq:dyn-variance-split}. The classification follows the review of
+Wang et al.\ (2026); the
+mathematical reading follows Teschendorff and Feinberg (2021). Local symbols:
+\(x^{\log}_{gc}\) is the
+log-normalised expression of gene \(g\) in cell \(c\),
+\(\boldsymbol{A}^{\mathrm{PPI}}\) the binary adjacency of a
+protein--protein interaction (PPI) network, \(\mathrm{ne}(g)\) the neighbours of
+\(g\) in it, \(\theta_{gc}\) the relative
+expression of \(g\) in \(c\) (the cell-level analogue of
+\(\boldsymbol{\theta}_{\cdot j}\)), \(\iota_{g}\) a gene importance score;
+\(\nu_{t}\), \(\mathcal{F}\), \(\mathcal{V}\), \(\mathcal{U}\),
+\(D_{\mathrm{diff}}\) and \(k^{\mathrm{net}}\) are defined in
+Equation~\eqref{eq:dyn-fokker-planck}.
+% TODO-cite: Wang, Zhai, Lian, Song & Li 2026, Cell Syst 17:101762, doi:10.1016/j.cels.2026.101762
+% TODO-cite: Teschendorff & Feinberg 2021, Nat Rev Genet 22:459-476, doi:10.1038/s41576-021-00341-z
+
+\begin{table}[ht]
+  \centering
+  \footnotesize
+  \caption{Three paradigms for reading dynamics from single-cell snapshots,
+  after Table~1 of Wang et al.\ (2026); the
+    last column is the model behind each paradigm (Teschendorff and Feinberg,
+    2021, and Appendix~\ref{app:dynamic}).}
+  \label{tab:dyn-paradigms}
+  \begin{tabularx}{\textwidth}{@{}lYYYlY@{}}
+    \toprule
+    Paradigm & Quantity & Input & Output & Root & Model behind it \\
+    \midrule
+    Pseudotime & progress of a cell along a process & low-dimensional embedding, cluster labels, a root cell &
+      cell \(\times\) trajectory matrix & needed & a Markov chain on a nearest-neighbour graph of cells, or the
+      drift--diffusion equation~\eqref{eq:dyn-fokker-planck} \\
+    RNA velocity & time derivative of the expression state & spliced and unspliced count matrices &
+      cell \(\times\) gene matrix & not needed & per-gene ODE: the mean of the nascent--mature model of Gorin et al. \\
+    Potency & capacity to adopt several fates & gene \(\times\) cell matrix; optionally a PPI network, gene similarities,
+      clusters & one score per cell & not needed & the potency gradient \(\mathcal{V}\) of
+      Equation~\eqref{eq:dyn-fokker-planck}, or an entropy \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{itemize}
+  \item scope: pseudotime and RNA velocity apply to any dynamic process (an
+  immune response, development); potency
+        applies to differentiation only; the cores differ, a minimum spanning
+        tree through clusters for most pseudotime
+        methods (Trapnell et al., 2014; Saelens et al., 2019), ordinary
+        differential equations fitted per gene for RNA velocity, and anything
+        from a summary statistic
+        to a trained classifier for potency (Wang et al., 2026); the three
+        outputs of Figure~\ref{fig:dyn-paradigms}
+        can order the same cells differently, because only pseudotime is
+        anchored by a root chosen by the user
+        % TODO-cite: Trapnell et al. 2014, Nat Biotechnol 32:381-386, doi:10.1038/nbt.2859 (Zotero: trapnellDynamicsRegulatorsCell2014)
+        % TODO-cite: Saelens et al. 2019, Nat Biotechnol 37:547-554, doi:10.1038/s41587-019-0071-9 (Zotero: saelensComparisonSinglecellTrajectory2019)
+  \item three processes that a dynamic description must cover: differentiation,
+  from immature to mature and functional
+        cells; reprogramming, the conversion of one type into another by
+        external factors; and pathological fate
+        changes, such as dedifferentiation in disease and the stem-like states
+        of cancer cells; the atavistic theory
+        reads the latter as the reactivation of an ancestral programme of
+        loosely differentiated cells (Davies and
+        Lineweaver, 2011), and Teschendorff and Feinberg describe cancer onset
+        as a saddle-node bifurcation, in which
+        differentiated attractors flatten and the diversity of epigenetic states
+        rises before a clone is selected
+        % TODO-cite: Davies & Lineweaver 2011, Phys Biol 8:015001, doi:10.1088/1478-3975/8/1/015001
+  \item RNA velocity in the notation of the kinetic models (our remark): for a
+  constant transcription rate, the
+        nascent--mature model of Gorin et al.\ has mean
+        \(\mathrm{d}\langle
+        x^{\mathrm{M}}_{gc}\rangle/\mathrm{d}t=k^{\mathrm{spl}}_{g}\langle
+        x^{\mathrm{N}}_{gc}\rangle-k^{\mathrm{deg}}_{g}\langle
+        x^{\mathrm{M}}_{gc}\rangle\),
+        % chk: V35e
+        which is the velocity of La Manno et al.\ (2018); velocity thus uses the
+        first moment of a model whose full
+        distribution is needed to separate mechanisms (the two-moment limit
+        above); its estimation needs a fraction of
+        cells at steady state (relaxed by \emph{scVelo}), a sampling matched to
+        mRNA half-lives, and it can follow the
+        cell cycle rather than differentiation (Teschendorff and Feinberg, 2021)
+        % TODO-cite: La Manno et al. 2018, Nature 560:494-498, doi:10.1038/s41586-018-0414-6 (Zotero: lamannoRNAVelocitySingle2018)
+  \item pseudotime as a drift--diffusion process: the density
+  \(\nu_{t}(\boldsymbol{\zeta})\) of cells in a continuous state space
+        follows (their Box~1)
+        \begin{equation}
+          \partial_{t}\nu_{t}=\nabla\cdot(\nu_{t}\nabla\mathcal{F})+D_{\mathrm{diff}}\nabla^{2}\nu_{t}+k^{\mathrm{net}}(\boldsymbol{\zeta})\,\nu_{t},
+          \qquad \mathcal{F}=\mathcal{V}+\mathcal{U},
+          \label{eq:dyn-fokker-planck}
+        \end{equation}
+        % chk: V35d
+        with \(\mathcal{V}\) the potential of the potency gradient,
+        \(\mathcal{U}=-D_{\mathrm{diff}}\log\nu\) a containment
+        potential, \(D_{\mathrm{diff}}\) a diffusion coefficient and
+        \(k^{\mathrm{net}}\) the net birth rate (birth minus death);
+        population balance analysis solves it at steady state, given
+        \(D_{\mathrm{diff}}\) and \(k^{\mathrm{net}}\), on a
+        nearest-neighbour graph of cells, where \(\mathcal{V}\) follows from the
+        graph Laplacian and transitions between
+        neighbours have Arrhenius weights
+        \(\exp[\{\mathcal{V}(\boldsymbol{\zeta}_{c})-\mathcal{V}(\boldsymbol{\zeta}_{c'})\}/D_{\mathrm{diff}}]\); given a root, the
+        chain returns pseudotime and fate probabilities
+  \begin{itemize}
+    \item our remark: the composition is the mass of each type's region,
+    \(p_{j}(t)=\int_{\Omega_{j}}\nu_{t}/\int\nu_{t}\); with
+          \(k^{\mathrm{net}}=0\), as in \emph{CardamomOT}, the total mass is
+          constant and \(p_{j}(t)\) changes only by the flux across
+          the boundary of \(\Omega_{j}\), that is by transitions between types;
+          a type that grows faster than its neighbours
+          needs \(k^{\mathrm{net}}\neq0\), which deconvolved bulk time courses
+          can inform
+  \end{itemize}
+  \item potency: 16 methods in three families (Figure~\ref{fig:dyn-potency}): 3
+  average-based, 9 entropy-based and 4
+        knowledge-based; all but \emph{stemID} score single cells, and none
+        needs a root
+  \begin{itemize}
+    \item the families disagree on what marks potency: average- and
+    knowledge-based methods weight genes by an
+          importance \(\iota_{g}\), learnt or taken from a network;
+          entropy-based methods take expression spread evenly
+          over genes as the mark of a potent cell, with no gene importance (Wang
+          et al., 2026, Discussion)
+    \item the signalling entropy of \emph{SCENT} is the entropy rate of a random
+    walk on the PPI network weighted by the
+          expression of cell \(c\),
+          \begin{equation}
+            \begin{aligned}
+              \mathcal{E}_{c}&=-\sum_{g}\Pi_{gc}\sum_{h\in\mathrm{ne}(g)}P_{c}(g\to h)\log P_{c}(g\to h),\\
+              P_{c}(g\to h)&=\frac{x^{\log}_{hc}}{\sum_{h'\in\mathrm{ne}(g)}x^{\log}_{h'c}},\qquad
+              \Pi_{gc}=\frac{x^{\log}_{gc}(\boldsymbol{A}^{\mathrm{PPI}}\boldsymbol{x}^{\log}_{\cdot c})_{g}}{\boldsymbol{x}^{\log\top}_{\cdot c}\boldsymbol{A}^{\mathrm{PPI}}\boldsymbol{x}^{\log}_{\cdot c}},
+            \end{aligned}
+            \label{eq:dyn-scent}
+          \end{equation}
+          % chk: V35a, V35b
+          where \(\Pi_{\cdot c}\) is the stationary law of \(P_{c}\); the
+          potency is
+          \(\mathcal{E}_{c}/\log\lambda_{\max}(\boldsymbol{A}^{\mathrm{PPI}})\),
+          since
+          \(\log\lambda_{\max}\) is the largest entropy rate of a walk on that
+          graph; the Shannon entropy
+          \(-\sum_{g}\theta_{gc}\log\theta_{gc}\) of the relative expression is
+          the network-free version
+    \item the Gaussian covariance entropy \(\tfrac12\log\det(2\pi
+    e\boldsymbol{\Sigma})\) measures the spread of a population in
+          gene space (their Box~2); our remark: with DeCovarT's within-type
+          covariance, \(\tfrac12\log\det\boldsymbol{\Sigma}_{W,j}\)
+          % chk: V35c
+          comes with the reference fit; it summarises one type, not one cell,
+          and its link to potency is untested
+    \item gene count, the basis of \emph{CytoTRACE}, cannot be separated from
+    library size; in DeCovarT's terms, a
+          transcriptome size \(S_{j}\) that changes along a differentiation axis
+          makes transcript fractions and cell
+          fractions diverge along that axis (Table~\ref{L-tab:notation} of the
+          long version); potency methods also fix their own
+          normalisation, so a potency score inherits the technical layer that
+          Tang et al.\ and \emph{bayNorm} model
+  \end{itemize}
+  \item critical transitions (their Box~3): near a fate bifurcation, the
+  variance and covariance of the genes that specify
+        the downstream fates rise while the correlation between cells falls; a
+        criticality index for a gene module
+        \(\mathcal{G}\) at time \(t\) is
+        \(\overline{\mathrm{SD}}_{\mathcal{G},t}\,\overline{|\mathrm{cor}|}_{\mathcal{G},t}/\overline{|\mathrm{cor}|}_{\mathrm{o},t}\), the averages
+        taken over the genes of \(\mathcal{G}\), the pairs inside
+        \(\mathcal{G}\), and the pairs with one gene outside; our
+        perspective: this is a summary of DeCovarT's within-type covariance
+        \(\boldsymbol{\Sigma}_{W,j}(t)\) followed over time
+        points, estimable only with the replication of
+        Remark~\ref{rem:dyn-identifiability}
+  \item comparison with the kinetic models: Gorin et al.\ and Sukys and Grima
+  explain the law of one gene within a state
+        and do not order states; \emph{CardamomOT} orders states by real time
+        and a regulatory network, with
+        \(k^{\mathrm{net}}=0\); pseudotime and potency order states without
+        kinetics; RNA velocity alone shares the
+        nascent and mature input of Gorin et al.
+\end{itemize}
+
+\begin{figure}[ht]
+  \centering
+  \begin{tikzpicture}[font=\scriptsize,
+      ct/.style={rectangle, rounded corners=2pt, draw=black!60, fill=white, inner sep=1.5pt, minimum height=9pt},
+      hl/.style={ct, draw=scalecol, thick},
+      lin/.style={line width=1.1pt},
+      val/.style={font=\tiny, inner sep=0.5pt}]
+    % (B) pseudotime
+    \begin{scope}
+      \node[ct] (csc) at (1.6,0) {CSC};
+      \node[ct] (ta) at (0.4,-1.3) {TA};
+      \node[hl] (pro) at (1.65,-1.3) {proCSC};
+      \node[ct] (rev) at (3.05,-1.3) {revCSC};
+      \node[ct] (ee) at (0,-2.6) {EE};
+      \node[ct] (gd) at (1.2,-2.6) {GD};
+      \node[ct] (er) at (3.05,-2.6) {ER};
+      \node[ct] (le) at (0,-3.9) {LE};
+      \draw[lin, compcol] (csc) -- (ta) -- (ee) -- (le);
+      \draw[lin, scalecol] (ta) -- (gd);
+      \draw[lin, compcol, dashed] (csc) -- (pro);
+      \draw[lin, black!45] (csc) -- (rev) -- (er);
+      \node[val, above=1pt of csc] {0};
+      \node[val, left=1pt of ta] {0.33};
+      \node[val, below=1pt of pro] {0.5};
+      \node[val, right=1pt of rev] {0.5};
+      \node[val, left=1pt of ee] {0.67};
+      \node[val, below=1pt of gd] {1};
+      \node[val, right=1pt of er] {1};
+      \node[val, below=1pt of le] {1};
+      \node[panellabel] at (-0.3,0.45) {(a) pseudotime};
+    \end{scope}
+    % (C) RNA velocity
+    \begin{scope}[xshift=5.1cm]
+      \node[hl] (pro) at (1.4,0) {proCSC};
+      \node[ct] (csc) at (0.6,-1.0) {CSC};
+      \node[ct] (rev) at (2.3,-1.0) {revCSC};
+      \node[ct] (ta) at (0.6,-2.0) {TA};
+      \node[ct] (er) at (2.3,-2.0) {ER};
+      \node[ct] (ee) at (0.1,-3.0) {EE};
+      \node[ct] (gd) at (1.2,-3.0) {GD};
+      \node[ct] (le) at (0.1,-3.9) {LE};
+      \draw[->] (pro) -- (csc);
+      \draw[->] (pro) -- (rev);
+      \draw[->, thick] (csc) -- (ta);
+      \draw[->] (rev) -- (er);
+      \draw[->] (ta) -- (ee);
+      \draw[->] (ta) -- (gd);
+      \draw[->] (ee) -- (le);
+      \node[panellabel] at (-0.3,0.45) {(b) RNA velocity};
+    \end{scope}
+    % (D) potency
+    \begin{scope}[xshift=9.3cm]
+      \draw[->] (0,-4.1) -- (0,0.2);
+      \node[val, left=2pt] at (0,0) {max};
+      \node[val, left=2pt] at (0,-3.9) {0};
+      \node[hl, fill=compcol!60] at (1.0,0) {proCSC};
+      \node[ct, fill=compcol!50] at (1.0,-0.6) {CSC};
+      \node[ct, fill=compcol!40] at (1.0,-1.2) {revCSC};
+      \node[ct, fill=compcol!30] at (1.0,-1.8) {TA};
+      \node[ct, fill=compcol!20] at (1.0,-2.4) {ER};
+      \node[ct, fill=compcol!11] at (1.0,-3.0) {EE};
+      \node[ct, fill=compcol!4] at (0.65,-3.9) {LE};
+      \node[ct, fill=compcol!4] at (1.4,-3.9) {GD};
+      \node[panellabel] at (-0.6,0.45) {(c) potency};
+    \end{scope}
+  \end{tikzpicture}
+  \caption{Three outputs for the same cells, adapted from Wang et al.\ (2026),
+  Fig.~1B--D (CC BY-NC 4.0). (a)
+    Pseudotime: lineages from a root chosen by the user (CSC), with a value
+    between 0 and 1 along each lineage; line
+    colour and style mark the four lineages. (b) RNA velocity: arrows give the
+    direction of change, inferred without
+    a root. (c) Potency: one score per cell type, which ranks the types; darker
+    is more potent. The orders differ
+    (proCSC, outlined in orange, comes first in (b) and (c) but not in (a))
+    because only pseudotime is anchored by a
+    root. Types: colonic stem cells (CSC) and two variants, transit-amplifying
+    cells (TA), cells under
+    endoplasmic-reticulum stress (ER), early and late enterocytes (EE, LE),
+    goblet and deep crypt secretory cells (GD).}
+  \label{fig:dyn-paradigms}
+\end{figure}
+
+\begin{figure}[ht]
+  \centering
+  \begin{tikzpicture}[font=\scriptsize,
+      band/.style={rectangle, minimum height=11pt, inner sep=2pt, font=\small\bfseries, text width=\linewidth-4pt, align=center},
+      mb/.style={rectangle, draw=black!50, inner sep=3pt, align=left, anchor=north west},
+      nm/.style={font=\scriptsize\bfseries}]
+    % (A) average-based
+    \node[band, fill=compcol!15, anchor=north west] (bA) at (0,0) {(a) average-based};
+    \node[mb, text width={(\linewidth-8pt)/3-7pt}, minimum height=2.5cm] (a1) at ([yshift=-3pt]bA.south west)
+      {{\bfseries CytoTRACE}\\ in: expression\\[1pt]
+       geometric mean of the 200 genes most correlated with the gene count, the number of genes with \(x_{gc}>0\); smoothed, ranked};
+    \node[mb, text width={(\linewidth-8pt)/3-7pt}, minimum height=2.5cm, right=4pt of a1.north east, anchor=north west] (a2)
+      {{\bfseries ORIGINS}\\ in: expression, PPI\\[1pt]
+       \(\sum_{g}\sum_{h\neq g}A^{\mathrm{PPI}}_{gh}x^{\log}_{gc}x^{\log}_{hc}\), scaled to \([0,1]\)};
+    \node[mb, text width={(\linewidth-8pt)/3-7pt}, minimum height=2.5cm, right=4pt of a2.north east, anchor=north west] (a3)
+      {{\bfseries NCG}\\ in: expression, PPI, GO similarity\\[1pt]
+       \(\sum_{g}\iota_{g}x^{\log}_{gc}\), with \(\iota_{g}\) from the PPI network and GO terms};
+    % (B) entropy-based
+    \node[band, fill=scalecol!15, anchor=north west] (bB) at ([yshift=-6pt]a1.south west -| bA.west) {(b) entropy-based};
+    \node[mb, text width={(\linewidth-12pt)/4-7pt}, minimum height=3.4cm] (b1) at ([yshift=-3pt]bB.south west)
+      {{\bfseries stemID}\\ in: expression, clusters\\ out: one score per cluster\\[1pt]
+       \(\Delta\)entropy of the cluster \(\times\) its significant links to other clusters};
+    \node[mb, text width={(\linewidth-12pt)/4-7pt}, minimum height=3.4cm, right=4pt of b1.north east, anchor=north west] (b2)
+      {{\bfseries SLICE, dpath, scEnergy, cmEntropy}\\ in: expression (+ gene similarity)\\[1pt]
+       \(-\sum_{g}\theta_{gc}\log\theta_{gc}\), over genes or gene groups};
+    \node[mb, text width={(\linewidth-12pt)/4-7pt}, minimum height=3.4cm, right=4pt of b2.north east, anchor=north west] (b3)
+      {{\bfseries SCENT, MCE, SPIDE}\\ in: expression, PPI\\[1pt]
+       entropy rate of a walk on the network, Equation~\eqref{eq:dyn-scent}};
+    \node[mb, text width={(\linewidth-12pt)/4-7pt}, minimum height=3.4cm, right=4pt of b3.north east, anchor=north west] (b4)
+      {{\bfseries stemFinder}\\ in: expression, cell-cycle genes \(\mathcal{C}\)\\[1pt]
+       \(\sum_{g\in\mathcal{C}}q_{gc}(1-q_{gc})\), \(q_{gc}\) the share of the \(k\) nearest cells in the binarised state of \(c\)};
+    % (C) knowledge-based
+    \node[band, fill=black!8, anchor=north west] (bC) at ([yshift=-6pt]b4.south west -| bA.west) {(c) knowledge-based};
+    \node[mb, text width={(\linewidth-4pt)/2-7pt}, minimum height=1.95cm] (c1) at ([yshift=-3pt]bC.south west)
+      {{\bfseries mRNAsi, CCAT, FitDevo}\\ in: expression (+ PPI for CCAT)\\[1pt]
+       \(\operatorname{cor}(\boldsymbol{x}^{\log}_{\cdot c},\boldsymbol{\iota})\), with \(\boldsymbol{\iota}\) from a stemness classifier, PPI degrees, or pre-trained
+       and sample-specific weights};
+    \node[mb, text width={(\linewidth-4pt)/2-7pt}, minimum height=1.95cm, right=4pt of c1.north east, anchor=north west] (c2)
+      {{\bfseries CytoTRACE2}\\ in: expression\\[1pt]
+       a neural network on predefined gene sets returns a potency category and a score};
+  \end{tikzpicture}
+  \caption{Three families of potency estimators, adapted from Wang et
+  al.\ (2026), Fig.~2 (CC BY-NC 4.0), in the
+    notation of Appendix~\ref{app:dynamic-potency}. Each box gives the method,
+    its inputs and the score of cell \(c\).
+    All methods score single cells except \emph{stemID}, which scores clusters;
+    \emph{stemFinder}'s final score,
+    \(1-\mathcal{H}_{c}/\max_{c'}\mathcal{H}_{c'}\) with \(\mathcal{H}_{c}\) the
+    sum shown, runs from stem-like (0) to
+    differentiated (1), opposite to the others.}
+  \label{fig:dyn-potency}
+\end{figure}
+
+
+\subsection{A covariance-driven statistical simulator}
+\label{app:simulator}
+
+\subsubsection{Synthetic network simulation}
+\label{sec-synthetic-network}
+
+Three families of random graphs generate the skeletons of the precision
+matrices.
+\begin{itemize}
+    \item generalised random graph: given an arbitrary degree distribution,
+    edges are placed so that
+        the graph is no longer forced to be homogeneous
+        \cite{newmanRandomGraphsModels2002}
+    \item Preferential attachment: nodes are added one at a time and connect
+    preferentially to
+        well-connected nodes
+        \cite{barabasiEmergenceScalingRandom1999,newmanStructureDynamicsNetworks2011}.
+        The degree distribution follows a power law, which produces hubs; such
+        scale-free graphs are often
+        assumed for biological networks, although the evidence is debated
+        \cite{lima-mendezPowerfulLawPower2009,broidoScalefreeNetworksAre2019}.
+    \item Stochastic block model (affiliation model): a latent label assigns
+    each node to a community,
+        and edges are more likely within a block than between blocks
+        \cite{hollandStochasticBlockmodelsFirst1983}.
+\end{itemize}
+
+Signed weights on the edges give a symmetric matrix \(\boldsymbol{W}\), which is
+turned into a
+positive definite precision by the affine spectrum transformation
+\begin{equation}
+  \boldsymbol{\Omega}=\boldsymbol{W}+\bigl(\lvert\lambda_{\min}(\boldsymbol{W})\rvert+u\bigr)\mathbf{I}_{G},
+  \qquad u>0,
+  \label{eq-affine-spectrum-transformation}
+\end{equation}
+which keeps the off-diagonal support and signs (Theorem~\ref{supp-thm-affine})
+and sets the
+smallest eigenvalue of \(\boldsymbol{\Omega}\) to \(u\)
+\cite{chiquetVariationalInferenceSparse2018}.
+
+
+
+\begin{theorem}[Invariance of the spectrum function by affine
+transformation]
+    \label{supp-thm-affine}
+
+    Let $X$ be any square matrix, and consider the affine transformation:
+
+    \[
+        Y = aX + bI
+    \]
+
+    with $a$ and $b$ positive scalars, and $I$ the identity matrix. Then
+    $Y$ has the same eigenvectors as $X$, and every eigenvalue
+    $\lambda$ of $X$ becomes $a\lambda+b$: the spectrum is scaled by $a$ and
+    shifted by $b$.
+\end{theorem}
+
+
+\subsubsection{Covariance-driven plot books}
+\label{app:fig03}
+
+Plot books of the \(G=20\), \(J=3\) design (\(36\) scenarios) are in the
+\repo{tree/main/output/fig03}{fig03 output directory}.
+Density pages, under \texttt{density\_visualisations/}:
+
+\begin{itemize}
+  \item \texttt{mean\_signature.pdf}: heatmap of \(\boldsymbol{\mu}\) before
+  scaling
+  \item \texttt{network\_topologies.pdf}: graph skeletons, one page per overlap
+  target; edge width and colour give
+        \(\Sigma_{ij}\), nodes of a stochastic block model are coloured by block
+        (thin black outline), and the hubs of a scale-free graph are
+        highlighted with an ellipse around their neighbourhood
+  \item \texttt{scenario\_metrics.pdf}: descriptors per scenario as shapes, one
+  geometry and one palette per column
+        group, each column scaled from its minimum to its maximum;
+        \texttt{scenario\_metrics\_table.pdf} (and its
+        \texttt{.html} version) gives the same values as numbers; the PDF marks
+        the easiest value of each column in green and
+        the hardest in red, shades and enlarges the entries of the Shannon
+        entropy, the mean overlap and the condition
+        number of \(\boldsymbol{\Sigma}(\boldsymbol{p})\) with their value, and
+        reports the conditioning of the mean
+        signature in a note; the maximal pairwise overlap joins the
+        statistical-information columns
+  \item \texttt{latent\_projections.pdf}: principal components of the pooled
+  purified profiles, which only the means
+        drive, and the supervised \texttt{MclustDR} projection
+        \cite{scruccaDimensionReductionModelbased2010a}, which
+        also uses the covariance differences that DeCovarT exploits; an inset
+        scree plot gives the share of the total variance
+        of each of the first ten principal components
+  \item \texttt{pairwise\_network\_aware\_distances.pdf}: pairwise discrepancy
+  of the purified laws
+  \item \texttt{loglik\_surface\_p.pdf},
+  \texttt{loglik\_expected\_surface\_p.pdf}: log-likelihood on the plane of the
+        balances \(1\mid2\) and \(\{1,2\}\mid3\), with the scales and markers of
+        Appendix~\ref{app:fig02}
+\end{itemize}
+
+Performance pages, under \texttt{performance\_visualisations/}, follow
+Appendix~\ref{app:fig02} with the methods of
+Section~\ref{L-sec:hd} of the long version; the forests add three
+\texttt{RNA-Sieve} rows, the interval of the released code and the
+recomputed Fisher and Godambe intervals.
+
+\begin{itemize}
+  \item signature heatmap: types 1 and 2 are the collinear pair; type 3 is the
+  separated column
+  \item networks: scale-free versus stochastic block model on types 1 and 2
+  \item descriptor strip: overlap target and \(H^{\star}\) against the design
+  \item forests at high overlap: whether the interval constructions keep their
+  coverage when types 1 and 2 share
+        their means, and how \texttt{MEAD} compares
+  \item rainclouds at \(H^{\star}=0.1\): boundary pile-up of the rare weight
+  \item latent projections: whether a linear plane still shows three clouds
+  \item likelihood surfaces: ridges in the two-dimensional ILR coordinates
+\end{itemize}
+
+
+\subsection{Supplementary simulations}
+\label{app:supp-sim}
+
+The designs below are specified in the supplementary vignettes; none reports
+results yet.
+
+\subsubsection{Sensitivity to initial estimates}
+\label{app:sim-init}
+
+\begin{itemize}
+  \item the one-sample log-likelihood is not concave; a start near a face can
+  stall second-order solvers on a plateau
+  \item toy design: \(G=3\), \(J=2\), \(\boldsymbol{p}=(0.6,0.4)\), with
+  Marquardt--Levenberg and Newton--Raphson started
+        from three Dirichlet\((1,1)\) draws; a spread of several percentage
+        points between starts flags a trapped solver
+  \item factorial design: \(J=2\), \(G=2\), low cosine distance between the mean
+  columns,
+        \(\rho\in\{-0.8,0,0.8\}\), 1000 replicates; expected: the fraction of
+        starts that reach the global mode falls as
+        the mean columns approach each other
+  \item remedy: several Dirichlet starts or a quadratic-programming warm start
+        (\vignette{S1-identifiability.html}{identifiability vignette})
+\end{itemize}
+
+\subsubsection{Active null proportions}
+\label{app:sim-boundary}
+
+\begin{itemize}
+  \item design: \(J=3\), \(G=10\), true \(p_{3}=0\), 1000 replicates; Wald,
+  profile-likelihood and bootstrap intervals
+        compared on coverage near the face
+  \item on the face the delta-method covariance is undefined, and NNLS clips
+  \(p_{3}\) to zero by construction
+  \item the boundary likelihood-ratio test uses
+  \(\tfrac12\chi^{2}_{0}+\tfrac12\chi^{2}_{1}\)
+        \cite{hermanDistributionLikelihoodRatio1954,selfAsymptoticPropertiesMaximum1987}; several absent types sharing
+        signal need bootstrap-calibrated weights
+  \item covariance input, at \(\boldsymbol{p}=\mathbf{1}/J\): true full
+  \(\boldsymbol{\Sigma}_{j}\), cell-type diagonal, global weighted
+        diagonal, identity; mean cosine \(\{0,0.5,0.9\}\), \(G=50\), \(J=3\),
+        200 replicates; expected: the gap to the
+        oracle grows with the mean cosine
+        (\vignette{S4-covariance-modeling.html}{covariance-modelling vignette})
+\end{itemize}
+
+\subsubsection{Model robustness}
+\label{sec:robustness}
+
+\paragraph{Ablation analysis}
+\label{app:ablation}
+
+\begin{itemize}
+  \item timing: once a first relevant gene selection and a model adapted to
+  single-cell data
+        (Section~\ref{M-sec:model}) are available, run a complete ablation study
+  \item open design question: use the Suppinger bulk profiles with the matched
+  single-cell profiles as
+        ground truth, or pseudo-bulks built from the Suppinger single-cell data,
+        whose composition is
+        known exactly \cite{suppingerMultimodalCharacterizationMurine2023}
+  \item factors
+  \begin{enumerate}[label=(\alph*)]
+    \item gene-selection method: our analysis of deviance
+    (Section~\ref{L-sec:feature-selection} of the long version), which
+          plays the role of an ANOVA for non-Gaussian counts; a coarse selection
+          of regulators with
+          \emph{GRNBoost2} \cite{moermanGRNBoost2ArboretoEfficient2019}; and
+          highly variable genes as a
+          baseline \cite{hafemeisterNormalizationVarianceStabilization2019}
+    \item gene-selection stringency: nested panels of increasing size
+    \item covariance-structure inference: the graphical lasso, and a direct,
+    dense covariance estimate
+          that is not sparse \cite{schäferShrinkageApproachLargescale2005}
+          (Section~\ref{L-sec:cov-estimation} of the long version)
+  \end{enumerate}
+  \item expected result: a calibration curve, analogous to the bias--variance
+  trade-off, with an optimum
+        for a parsimonious number of genes; as the number of genes grows,
+        performance stabilises or
+        degrades, and DeCovarT no longer outperforms methods that use mean
+        profiles only
+\end{itemize}
+
+\paragraph{Sensitivity to the reference covariance}
+
+\begin{itemize}
+  \item observation law: Gaussian baseline, multivariate \(t_{3}\), log-normal
+  or Poisson--log-normal counts
+        \cite{chiquetPoissonLognormalModelVersatile2021}, and a contaminated
+        Gaussian (\(\varepsilon=0.05\))
+  \item missing reference component (\(0\), \(2\) or \(10\%\)), handled by
+  ignoring it, renormalising, or adding a null
+        type; metrics: RMSE of the remaining types and the false-inclusion rate
+  \item dependence through Gaussian or Clayton copulas with negative-binomial
+  margins, Kendall's
+        \(\tau\in\{0,0.2,0.5\}\), mirroring a HADACA3 scenario
+        \cite{barbotPromisesLimitsMultimodal2026}
+  \item spillover between types, and a reference covariance estimated from
+  \(20\), \(50\) or \(200\) donors
+  \item outlier genes (\(10\) to \(30\%\)), dropout and protocol shift between
+  reference and bulk
+        \cite{wangBulkTissueCell2019}
+  \item \todo{status: planned}
+\end{itemize}
+
 
 \bibliographystyle{oup-plain}
 \bibliography{decovart_library,packages}
