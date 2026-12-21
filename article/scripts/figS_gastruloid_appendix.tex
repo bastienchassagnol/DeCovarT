@@ -1,0 +1,42 @@
+% Appendix figure of the gastruloid application (article/appendix_layout.tex).
+% (a) Mapping between the Suppinger gastruloid cell types and the Pijuan-Sala
+%     atlas labels: DeCovarT_reproducibility/docs/images/pijuan_sala/
+%     pijuan_mapping_schematic.svg, converted with
+%       inkscape pijuan_mapping_schematic.svg --export-text-to-path \
+%         --export-type=pdf --export-filename=panel_a_pijuan_mapping.pdf
+% (b) Log fold change, early pulse against control, matched reference, three
+%     95 % intervals: written by article/scripts/fig04_suppinger.R (the former
+%     panel f of Figure 4).
+% Build, from the DeCovarT repository root:
+%   Rscript --no-save --no-restore article/scripts/fig04_suppinger.R
+%   cd article/scripts && latexmk -lualatex -outdir=../figs figS_gastruloid_appendix.tex
+%   latexmk -c -outdir=../figs figS_gastruloid_appendix.tex
+\documentclass[border=0pt]{standalone}
+\usepackage{iftex}
+\ifPDFTeX
+  \PackageError{figS}{Use LuaLaTeX}{}
+\fi
+\usepackage{fontspec}
+\setmainfont{Noto Sans}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\graphicspath{{../figs/figS_gastruloid_appendix/}}
+\definecolor{ink}{HTML}{1C2B24}
+\begin{document}
+\begin{tikzpicture}[x=1mm, y=1mm]
+\useasboundingbox (0,0) rectangle (206,116);
+\tikzset{letter/.style={font=\bfseries\fontsize{8}{9.6}\selectfont, anchor=north west, inner sep=0pt, text=ink},
+  title/.style={font=\bfseries\fontsize{7}{8.4}\selectfont, anchor=north west, inner sep=0pt, text=ink,
+    text width=95mm, align=left}}
+\hyphenpenalty=10000
+\node[letter] at (0,115) {a};
+\node[title] at (5,115) {Gastruloid cell types and the embryo atlas labels};
+\node[anchor=north west, inner sep=0pt] at (0,106)
+  {\includegraphics[width=103mm]{panel_a_pijuan_mapping.pdf}};
+\node[letter] at (108,115) {b};
+\node[title] at (113,115) {Early pulse against control: three 95\% intervals};
+\node[anchor=north west, inner sep=0pt] at (108,106)
+  {\includegraphics{panel_b_lfc_three_intervals.pdf}};
+\end{tikzpicture}
+\end{document}

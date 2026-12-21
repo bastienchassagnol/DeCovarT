@@ -251,7 +251,7 @@
 <circle cx='52.50' cy='169.47' r='1.49' style='stroke-width: 0.64; stroke: none; fill: #000000;' />
 <polygon points='52.50,177.51 54.51,180.99 50.49,180.99 ' style='stroke-width: 0.64;' />
 <text x='59.18' y='171.44' style='font-size: 5.50px; font-family: "Noto Sans";' textLength='54.03px' lengthAdjust='spacingAndGlyphs'>DeCovarT, full bound</text>
-<text x='59.18' y='181.80' style='font-size: 5.50px; font-family: "Noto Sans";' textLength='61.23px' lengthAdjust='spacingAndGlyphs'>GLS, means-only bound</text>
+<text x='59.18' y='181.80' style='font-size: 5.50px; font-family: "Noto Sans";' textLength='78.72px' lengthAdjust='spacingAndGlyphs'>GLS, Mahalanobis-term bound</text>
 <text x='84.62' y='190.43' text-anchor='middle' style='font-size: 5.50px;fill: #1C2B24; font-family: "Noto Sans";' textLength='82.64px' lengthAdjust='spacingAndGlyphs'>dashed: RMSE = Cramér–Rao SD</text>
 </g>
 </g>

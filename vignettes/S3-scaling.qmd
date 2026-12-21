@@ -194,7 +194,7 @@ substantial wall-clock time:
 - **Connected-component structure** (1, 2, 4, $J$-linked): predicts exact
   block-factorisation gains (see Appendix S2).
 - **BFGS-in-ALR optimiser**: a fair comparison requires implementing gradient
-  descent in the same $J-1$ dimensional ALR chart as Marquardt–Levenberg; see
+  descent in the same $J-1$ dimensional ALR transformation as Marquardt–Levenberg; see
   `gradient_loglik_constrained()`.
 
 ## See also

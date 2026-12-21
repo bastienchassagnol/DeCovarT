@@ -1,7 +1,7 @@
 # Interval estimation for interior compositions. Wald (delta method) is
 # vcov_ilr_population() / confint.decovart_fit(). The default of
 # confint_population() maps a Wald interval for the ILR coordinate back
-# through the inverse chart. Profile intervals invert the Wilks
+# through the inverse ILR transformation. Profile intervals invert the Wilks
 # chi-square_1 calibration. Boundary nulls are in 03_02_boundary_tests.R
 # and resampling in 03_03_resampling_inference.R.
 # See vignette("01-2-population-inference").
@@ -71,7 +71,7 @@ expected_fisher_population <- function(
 #'
 #' @description
 #' Maps the expected Fisher information of unconstrained proportions
-#' through the isometric log-ratio (ILR) chart and back to the simplex
+#' through the isometric log-ratio (ILR) transformation and back to the simplex
 #' via the delta method.
 #'
 #' Let \eqn{\boldsymbol{p}=\operatorname{softmax}(\mathbf{V}\boldsymbol{z})}
@@ -102,11 +102,11 @@ expected_fisher_population <- function(
 #' }
 #' This simplex covariance is invariant to orthogonal rotations of
 #' \eqn{\mathbf{V}}. The construction is undefined on the simplex
-#' boundary (the log-ratio chart blows up); the function then returns
+#' boundary (the log-ratio transformation blows up); the function then returns
 #' `NA` with a warning.
 #'
 #' Wald intervals in [vcov.decovart_fit()], [confint.decovart_fit()]
-#' and [deconvolute_ratios()] all use this expected-Fisher ILR map.
+#' and [deconvolute_ratios()] all use this expected-Fisher ILR transformation.
 #' The observed Hessian [hessian_loglik_constrained()] is for Newton
 #' steps only; it is not the Wald covariance.
 #'
@@ -510,7 +510,7 @@ confint_profile_population <- function(
 
 # ILR back-transformation --------------------------------------------------
 
-#' Push a Wald normal for rho through the inverse ILR chart
+#' Push a Wald normal for rho through the inverse ILR transformation
 #'
 #' @noRd
 .map_wald_rho <- function(
@@ -579,12 +579,12 @@ confint_profile_population <- function(
   )
 }
 
-#' Confidence intervals by mapping a Wald region through the ILR chart
+#' Confidence intervals by mapping a Wald region through the ILR transformation
 #'
 #' @description
 #' Forms a Wald interval for the unconstrained ILR coordinate
 #' \eqn{\boldsymbol{\rho}} from the expected Fisher information, then
-#' maps it to the simplex by the inverse chart
+#' maps it to the simplex by the inverse ILR transformation
 #' \eqn{\boldsymbol{\psi}}. For two cell types the map is monotone, so
 #' the endpoints of the interval for \eqn{\rho} are transformed. For
 #' more than two cell types the joint normal draw
@@ -726,7 +726,7 @@ confint_ilr_backtransform <- function(
 #' @description
 #' Maximises
 #' \eqn{\ell(\boldsymbol{\rho})+\tfrac12\log\det I_{\boldsymbol{\rho}}}
-#' on the ILR chart. The penalty is Jeffreys' prior for the expected
+#' on the ILR transformation. The penalty is Jeffreys' prior for the expected
 #' Fisher information of one bulk column; extra replicate columns add
 #' only a constant, so they do not change the penalty gradient. The
 #' returned Wald covariance is that information multiplied by the number
@@ -856,12 +856,12 @@ fit_firth_population <- function(
 #'
 #' \describe{
 #'   \item{`ilr`}{Wald interval for \eqn{\boldsymbol{\rho}}, mapped by
-#'     the inverse ILR chart.}
+#'     the inverse ILR transformation.}
 #'   \item{`wald`}{Delta method on \eqn{\boldsymbol{p}}. Endpoints can
 #'     leave \eqn{[0,1]}.}
 #'   \item{`firth`}{Wald interval at the Jeffreys-penalised estimate
 #'     ([fit_firth_population()]). `interval_ilr` is the same estimate
-#'     mapped through the inverse chart.}
+#'     mapped through the inverse ILR transformation.}
 #'   \item{`profile`}{Likelihood-ratio interval
 #'     ([confint_profile_population()]). This is the interior calibration.
 #'     A null on a face is [lrt_population()], not an interval.}

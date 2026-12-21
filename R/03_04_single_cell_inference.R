@@ -1,7 +1,7 @@
 # Intervals for the single-cell mixture. The composition interval uses the
 # profile log-likelihood (the Schur complement that removes c and phi).
 # The two scales use the other Schur complement. The default map from
-# the ILR coordinate to the simplex is the same inverse chart as
+# the ILR coordinate to the simplex is the same inverse ILR transformation as
 # confint_population(). Higher-order and sandwich corrections for a
 # plug-in covariance are not implemented.
 # See vignette("01-2-population-inference") and
@@ -35,7 +35,7 @@
 #' @description
 #' Profiles the two technical scales out. Without `fixed`, this is
 #' [deconvolute_single_cell()]. With `fixed`, the free block is an ILR
-#' chart of the remaining face, so a coordinate can be held at zero, and
+#' transformation of the remaining face, so a coordinate can be held at zero, and
 #' it is fitted by Newton-Raphson on the profile log-likelihood with the
 #' PORT trust region of [stats::nlminb()], as [restricted_mle_population()].
 #'
@@ -391,7 +391,10 @@ confint_profile_single_cell <- function(
     variance <- "ml"
   }
   if (!is.null(contrast)) {
-    contrast <- .check_contrast(contrast, ncol(as.matrix(mean_signature_matrix)))
+    contrast <- .check_contrast(
+      contrast,
+      ncol(as.matrix(mean_signature_matrix))
+    )
   } else if (is.null(celltypes)) {
     stop("`mean_signature_matrix` needs column names.", call. = FALSE)
   }
@@ -1066,7 +1069,7 @@ reference_bootstrap_single_cell <- function(
 #' @description
 #' The composition and the two technical scales are separated by the
 #' Schur complement of the observed Hessian. `method` chooses the
-#' interval for the composition. The default is the inverse ILR chart
+#' interval for the composition. The default is the inverse ILR transformation
 #' applied to a Wald interval for \eqn{\boldsymbol{\rho}}, using the
 #' profile information
 #' \eqn{\{-\nabla^{2}_{\boldsymbol{\rho}}\ell^{\ast}\}^{-1}}.
@@ -1083,11 +1086,11 @@ reference_bootstrap_single_cell <- function(
 #' with percentile intervals.
 #'
 #' \describe{
-#'   \item{`ilr`}{Default. Inverse ILR chart.}
+#'   \item{`ilr`}{Default. Inverse ILR transformation.}
 #'   \item{`wald`}{Delta method on the composition. Endpoints can leave
 #'     \eqn{[0,1]}.}
 #'   \item{`firth`}{Wald interval at the penalised profile estimate.
-#'     `interval_ilr` maps that estimate through the inverse chart.}
+#'     `interval_ilr` maps that estimate through the inverse ILR transformation.}
 #'   \item{`profile`}{Interior likelihood-ratio interval. A face null is
 #'     [lrt_single_cell()].}
 #'   \item{`bootstrap`}{Parametric percentile interval.}
@@ -1102,7 +1105,7 @@ reference_bootstrap_single_cell <- function(
 #' `variance = "reml"` corrects for the \eqn{\nu=G-J} residual degrees of
 #' freedom of the variance scale: covariances are inflated by
 #' \eqn{G/\nu}, Wald and ILR quantiles come from \eqn{t_{\nu}} (a
-#' multivariate \eqn{t} for the ILR map when \eqn{J>2}), \eqn{\phi} gets
+#' multivariate \eqn{t} for the inverse ILR transformation when \eqn{J>2}), \eqn{\phi} gets
 #' the chi-square interval \eqn{[G\hat\phi/\chi^2_{\nu;1-\alpha/2},
 #' G\hat\phi/\chi^2_{\nu;\alpha/2}]}, and the profile interval uses the
 #' cut-off of [confint_profile_single_cell()]. The maximum-likelihood
@@ -1114,7 +1117,7 @@ reference_bootstrap_single_cell <- function(
 #' @param method Interval for the composition. See Description.
 #' @param level Confidence level.
 #' @param variance `"ml"` (default) or `"reml"`; see Description.
-#' @param n_draws Monte Carlo size for the ILR map when \eqn{J>2}.
+#' @param n_draws Monte Carlo size for the inverse ILR transformation when \eqn{J>2}.
 #' @param n_boot Bootstrap size.
 #' @param seed Optional seed, restored on exit, for the ILR Monte Carlo
 #'   map and for the bootstrap methods.

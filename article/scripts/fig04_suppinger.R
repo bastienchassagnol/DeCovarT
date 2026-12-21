@@ -426,7 +426,7 @@ archive_ilr <- ggplot(f_data, aes(x = estimate, xmin = lower, xmax = upper, y = 
   scale_x_continuous(limits = c(-f_lim, f_lim)) +
   facet_grid(lineage ~ time, scales = "free_y", space = "free_y",
              labeller = labeller(lineage = function(x) ifelse(x %in% names(lineage_short), lineage_short[x], x))) +
-  labs(x = "ILR pivot, early − standard Wnt (0: no change)", y = NULL) +
+  labs(x = "ILR pivot, early pulse − control (0: no change)", y = NULL) +
   theme_slide() +
   theme(
     axis.text.y = marquee_text(size = 5.5),
@@ -902,7 +902,7 @@ archive_rmse_model <- ggplot(j_data, aes(rmse, label, colour = model, shape = mo
                      expand = expansion(mult = c(0.02, 0.06))) +
   facet_grid(model ~ time, scales = "free_y", space = "free_y",
              labeller = labeller(model = model_short)) +
-  labs(x = "RMSE of the proportions, standard-Wnt replicates", y = NULL) +
+  labs(x = "RMSE of the proportions, control replicates", y = NULL) +
   theme_slide() +
   theme(
     panel.grid.major.y = element_blank(),
@@ -967,7 +967,7 @@ l_lim <- max(abs(unlist(l_data[log2_cols]))) * 1.05
 l_arrows <- data.frame(
   time = pretty_time(times[1L]),
   x = c(-0.12, 0.12) * l_lim, xend = c(-0.55, 0.55) * l_lim,
-  label = c("higher in\nstandard", "higher in\nearly"),
+  label = c("higher in\ncontrol", "higher in\nearly pulse"),
   hjust = c(1, 0)
 )
 
@@ -998,7 +998,7 @@ archive_clr <- ggplot(l_data, aes(y = cell_type, colour = cell_type)) +
   facet_grid(time ~ ., scales = "free_y", space = "free_y",
              labeller = as_labeller(function(x) sprintf("{%s %s}", time_colours[sub(" h$", "h", x)], x))) +
   coord_cartesian(clip = "off") +
-  labs(x = expression(log[2] ~ "CLR ratio, early / standard"), y = NULL) +
+  labs(x = expression(log[2] ~ "CLR ratio, early pulse / control"), y = NULL) +
   theme_slide() +
   theme(
     axis.text.y = marquee_text(),
@@ -1072,7 +1072,7 @@ m_bands <- data.frame(time = pretty_time(times), fill = unname(time_colours))
 m_arrows <- data.frame(
   time = pretty_time(times[1L]),
   x = c(-0.1, 0.1) * m_lim, xend = c(-0.5, 0.5) * m_lim,
-  label = c("higher in\nstandard", "higher in\nearly"), hjust = c(1, 0)
+  label = c("higher in\ncontrol", "higher in\nearly pulse"), hjust = c(1, 0)
 )
 
 archive_f_proportion <- ggplot(m_ci, aes(y = y)) +
@@ -1102,7 +1102,7 @@ archive_f_proportion <- ggplot(m_ci, aes(y = y)) +
              labeller = as_labeller(function(x) sprintf("{%s %s}", time_colours[sub(" h$", "h", x)], x))) +
   coord_cartesian(clip = "off") +
   guides(colour = guide_legend(ncol = 2), shape = guide_legend(ncol = 2)) +
-  labs(x = "early − standard (percentage points)", y = NULL) +
+  labs(x = "early pulse − control (percentage points)", y = NULL) +
   theme_slide() +
   theme(
     axis.text.y = marquee_text(),
@@ -1180,15 +1180,15 @@ f_marks$time <- pretty_time(f_marks$time)
 f_rows <- early_mean
 f_rows$time <- pretty_time(f_rows$time)
 # Green and red arrows: which arm a positive or negative value favours.
-arm_colours <- c(standard = "#2e9e5b", early = "#b00020")
+arm_colours <- c(standard = colour_series, early = colour_mark) # control, early pulse (panel a)
 lfc_arrows <- function(lim, time, reach = 0.55) {
   data.frame(
     time = time, x = c(-0.1, 0.1) * lim, xend = c(-reach, reach) * lim,
-    label = c("higher in\nstandard", "higher in\nearly"), hjust = c(1, 0),
+    label = c("higher in\ncontrol", "higher in\nearly pulse"), hjust = c(1, 0),
     colour = unname(arm_colours)
   )
 }
-lfc_title <- "log fold change, early vs standard"
+lfc_title <- "log fold change, early pulse vs control"
 f_arrows <- lfc_arrows(f_lim, pretty_time(times[1L]))
 interval_colours <- stats::setNames(c(colour_context, colour_series, colour_mark), interval_levels)
 interval_shapes <- stats::setNames(c(17, 16, 15), interval_levels)
@@ -1248,7 +1248,7 @@ panel_f <- ggplot(fc, aes(y = y)) +
 f_key <- data.frame(
   kind = c("absent", "one arm"), x = c(0.2, 1.75), glyph = c("\u2620", "\u25d0\u25d1"),
   label = c("below 1 % (ad hoc) in both arms",
-            "one arm only; filled half: standard | early")
+            "one arm only; filled half: control | early pulse")
 )
 f_key_plot <- ggplot(f_key) +
   geom_text(aes(x = x, y = 0, label = glyph, colour = I(f_glyph_colour[kind])),
@@ -1319,6 +1319,45 @@ panel_f_full <- cowplot::plot_grid(
     place_organoid("ovoid", 92, 2.2, 4.4),
   f_key_plot, ncol = 1, rel_heights = c(1, 0.05)
 )
+# The log fold changes of the matched reference under three intervals now form
+# panel b of the gastruloid supplementary figure (figS_gastruloid_appendix.tex).
+supp_dir <- file.path("article", "figs", "figS_gastruloid_appendix")
+dir.create(supp_dir, recursive = TRUE, showWarnings = FALSE)
+save_panel(panel_f_full, "b_lfc_three_intervals", 97, 68, dir = supp_dir)
+
+# --- f: composition of each bulk sample, per arm (descriptive) -------------------
+# DeCovarT Newton proportions with the matched (Suppinger) reference, one point
+# per bulk sample: three replicates per arm, dodged by arm, coloured by arm.
+# No interval: the change between arms and its intervals are in k.
+arm_labels <- c(standard = "control (Chir pulse at 48 h)", early = "early pulse (Chir pulse at 24 h)")
+f_comp <- ew_est[paste(ew_est$time, ew_est$cell_type) %in% names(row_of), ]
+f_comp$replicate <- as.integer(sub("^.*rep", "", f_comp$sample_id))
+stopifnot(!anyNA(f_comp$replicate), all(f_comp$arm %in% names(arm_labels)))
+arm_offset <- c(standard = 0.2, early = -0.2)
+f_comp$y <- row_of[paste(f_comp$time, f_comp$cell_type)] + arm_offset[f_comp$arm] +
+  (f_comp$replicate - 2) * 0.09
+f_comp$arm <- factor(f_comp$arm, levels = names(arm_labels))
+f_comp$time <- pretty_time(f_comp$time)
+# Plain panels: the strips carry the time, so colour codes the arm only
+# (roast-my-chart, 2026-12-15).
+panel_f_comp <- ggplot(f_comp, aes(x = p_newton, y = y, colour = arm)) +
+  geom_point(size = 1.3, alpha = 0.9, stroke = 0) +
+  scale_colour_manual(values = arm_colours, labels = arm_labels, name = NULL) +
+  scale_y_continuous(breaks = f_rows$row, labels = ct_label(f_rows$cell_type),
+                     expand = expansion(add = 0.5)) +
+  scale_x_continuous(limits = c(0, 1), breaks = seq(0, 1, 0.25), labels = scales::label_percent(),
+                     expand = expansion(mult = c(0.01, 0.02))) +
+  facet_grid(time ~ ., scales = "free_y", space = "free_y", labeller = time_strip_label) +
+  labs(x = "estimated proportion in each bulk sample", y = NULL) +
+  theme_slide() +
+  theme(
+    axis.text.y = marquee_text(),
+    panel.grid.major.y = element_blank(),
+    strip.text.y = time_strip(),
+    legend.position = "bottom",
+    legend.text = element_text(size = 5.5),
+    legend.margin = margin(-3, 0, 0, 0)
+  )
 
 # --- Archive: curated enrichment themes and pooled UMAP (not in the figure) ---
 
@@ -1538,7 +1577,7 @@ if (j_ready) {
                        expand = expansion(mult = c(0.02, 0.06))) +
     facet_grid(model ~ time, scales = "free_y", space = "free_y",
                labeller = labeller(model = j_model_short)) +
-    labs(x = "RMSE of the proportions; mean and range of 3 standard-Wnt replicates", y = NULL) +
+    labs(x = "RMSE of the proportions; mean and range of 3 control replicates", y = NULL) +
     theme_slide() +
     theme(axis.text.y = marquee_text(), panel.grid.major.y = element_blank(),
           strip.text.y = element_text(angle = 0, hjust = 0, size = 5.5),
@@ -1594,7 +1633,7 @@ if (k_ready) {
   if (!is.null(k_cross)) {
     k_cross$x <- k_cross$side * k_lim
     k_cross$y <- k_row_of[paste(k_cross$time, k_cross$cell_type)]
-    k_cross$label <- ifelse(k_cross$side > 0, "early only", "standard only")
+    k_cross$label <- ifelse(k_cross$side > 0, "early pulse only", "control only")
     k_cross$time <- pretty_time(k_cross$time)
   }
   # Thin rules between the types of one time, so that each dodged point reads
@@ -1608,12 +1647,15 @@ if (k_ready) {
   k_bands <- data.frame(time = pretty_time(times), fill = unname(time_colours))
   k_bands <- k_bands[k_bands$time %in% k_rows$time, ]
   # Underlined: a type of all three references at that time (a scored type
-  # of the reference slot, scored_slots.rds), whatever the deconvolution
-  # estimates. ps2024 all classes has no caudal mesoderm at 96 h (fewer
-  # cells than the 20-cell minimum of scored_types() in that draw).
+  # of the reference slot), whatever the deconvolution estimates. The scored
+  # column of cell_counts.csv equals scored_slots.rds$slots[[t]]$scored_types
+  # (checked on the Suppinger reference) and needs no large RDS. ps2024 all
+  # classes has no caudal mesoderm at 96 h (fewer cells than the 20-cell
+  # minimum of scored_types() in that draw).
   k_ref_types <- do.call(rbind, lapply(names(ref_labels), function(r) {
-    sl <- readRDS(file.path(pj$reference_dirs(r, repro)$tier_01, "scored_slots.rds"))$slots
-    do.call(rbind, lapply(names(sl), function(tm) data.frame(reference = r, time = tm, cell_type = sl[[tm]]$scored_types)))
+    cc <- utils::read.csv(file.path(pj$reference_dirs(r, repro)$tier_01, "cell_counts.csv"))
+    cc <- cc[cc$scored, ]
+    data.frame(reference = r, time = cc$time_point, cell_type = cc$cell_type)
   }))
   k_in_all <- tapply(k_ref_types$reference, paste(k_ref_types$time, k_ref_types$cell_type),
                      function(r) length(unique(r)) == length(ref_labels))
@@ -1671,7 +1713,7 @@ if (k_ready) {
       legend.position = "none"
     )
 } else {
-  panel_k <- pending_panel("k: ILR effect, early \u2212 standard, 3 references\n(pending: group model per reference)")
+  panel_k <- pending_panel("k: ILR effect, early pulse \u2212 control, 3 references\n(pending: group model per reference)")
 }
 
 # Rows, top to bottom (the .tex draws a and b above the block):
@@ -1690,7 +1732,7 @@ row_1_left <- cowplot::plot_grid(
 )
 row_1 <- cowplot::plot_grid(row_1_left, labelled(panel_e, labels = "e", rel_widths = 1), nrow = 1, rel_widths = c(0.62, 0.38))
 row_2_widths <- c(0.5, 0.5)
-row_2 <- labelled(panel_f_full, NULL, labels = c("f", ""), rel_widths = row_2_widths)
+row_2 <- labelled(panel_f_comp, NULL, labels = c("f", ""), rel_widths = row_2_widths)
 row_3 <- cowplot::plot_grid(labelled(panel_h, labels = "h", rel_widths = 1), legend_h,
                             nrow = 1, rel_widths = c(0.6, 0.4))
 # One key of the three references under j and k (same colours and shapes).

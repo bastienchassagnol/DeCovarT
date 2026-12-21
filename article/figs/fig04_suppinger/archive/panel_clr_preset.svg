@@ -55,9 +55,9 @@
 <line x1='137.52' y1='13.95' x2='157.04' y2='13.95' style='stroke-width: 0.64; stroke: #1C2B24; stroke-linecap: butt;' />
 <polygon points='154.10,15.65 157.04,13.95 154.10,12.25 ' style='stroke-width: 0.64; stroke: #1C2B24; stroke-linecap: butt; fill: #1C2B24;' />
 <text x='107.11' y='3.16' text-anchor='end' style='font-size: 6.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='25.33px' lengthAdjust='spacingAndGlyphs'>higher in</text>
-<text x='107.11' y='9.64' text-anchor='end' style='font-size: 6.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='25.20px' lengthAdjust='spacingAndGlyphs'>standard</text>
+<text x='107.11' y='9.64' text-anchor='end' style='font-size: 6.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='19.91px' lengthAdjust='spacingAndGlyphs'>control</text>
 <text x='157.04' y='3.16' style='font-size: 6.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='25.33px' lengthAdjust='spacingAndGlyphs'>higher in</text>
-<text x='157.04' y='9.64' style='font-size: 6.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='13.84px' lengthAdjust='spacingAndGlyphs'>early</text>
+<text x='157.04' y='9.64' style='font-size: 6.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='30.61px' lengthAdjust='spacingAndGlyphs'>early pulse</text>
 <rect x='82.15' y='53.33' width='99.86' height='35.13' style='stroke-width: 0.68; stroke: none;' />
 <polyline points='84.40,88.45 84.40,53.33 ' style='stroke-width: 0.53; stroke: #E6E1D8; stroke-linecap: butt;' />
 <polyline points='108.24,88.45 108.24,53.33 ' style='stroke-width: 0.53; stroke: #E6E1D8; stroke-linecap: butt;' />
@@ -363,12 +363,12 @@
 <path d='M 74.868778 101.778756 Q 74.446903 101.778756 74.103153 101.575631 Q 73.775028 101.356881 73.587528 100.919381 Q 73.400028 100.481881 73.400028 99.794381 Q 73.400028 99.091256 73.587528 98.653756 Q 73.790653 98.200631 74.134403 97.997506 Q 74.478153 97.778756 74.915653 97.778756 Q 75.150028 97.778756 75.368778 97.841256 Q 75.603153 97.888131 75.759403 97.966256 L 75.587528 98.497506 Q 75.446903 98.419381 75.243778 98.356881 Q 75.056278 98.294381 74.900028 98.294381 Q 73.946903 98.294381 73.946903 99.794381 Q 73.946903 100.497506 74.181278 100.888131 Q 74.415653 101.263131 74.868778 101.263131 Q 75.134403 101.263131 75.321903 101.200631 Q 75.525028 101.122506 75.696903 101.028756 L 75.696903 101.606881 Q 75.540653 101.685006 75.337528 101.731881 Q 75.150028 101.778756 74.868778 101.778756 ' />
 <path d='M 75.951903 97.778756 L 76.514403 97.778756 L 77.217528 100.185006 Q 77.311278 100.497506 77.373778 100.778756 Q 77.451903 101.060006 77.483153 101.325631 L 77.514403 101.325631 Q 77.545653 101.122506 77.623778 100.810006 Q 77.701903 100.497506 77.795653 100.169381 L 78.436278 97.778756 L 79.014403 97.778756 L 77.623778 102.497506 Q 77.451903 103.075631 77.186278 103.419381 Q 76.920653 103.778756 76.451903 103.778756 Q 76.311278 103.778756 76.201903 103.763131 Q 76.092528 103.763131 76.014403 103.747506 L 76.014403 103.231881 Q 76.076903 103.247506 76.170653 103.263131 Q 76.264403 103.278756 76.373778 103.278756 Q 76.655028 103.278756 76.811278 103.075631 Q 76.983153 102.872506 77.092528 102.544381 L 77.248778 101.997506 L 75.951903 97.778756 ' />
 </g>
-<text x='81.88' y='165.71' style='font-size: 7.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='1.81px' lengthAdjust='spacingAndGlyphs'>l</text>
-<text x='83.69' y='165.71' style='font-size: 7.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='4.23px' lengthAdjust='spacingAndGlyphs'>o</text>
-<text x='87.92' y='165.71' style='font-size: 7.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='4.31px' lengthAdjust='spacingAndGlyphs'>g</text>
-<text x='92.23' y='167.15' style='font-size: 4.90px;fill: #1C2B24; font-family: "Noto Sans";' textLength='2.80px' lengthAdjust='spacingAndGlyphs'>2</text>
-<text x='95.03' y='165.71' style='font-size: 7.00px;fill: #1C2B24; font-family: "DejaVu Sans";' textLength='2.22px' lengthAdjust='spacingAndGlyphs'> </text>
-<text x='97.26' y='165.71' style='font-size: 7.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='85.02px' lengthAdjust='spacingAndGlyphs'>CLR ratio, early / standard</text>
+<text x='75.19' y='165.71' style='font-size: 7.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='1.81px' lengthAdjust='spacingAndGlyphs'>l</text>
+<text x='77.00' y='165.71' style='font-size: 7.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='4.23px' lengthAdjust='spacingAndGlyphs'>o</text>
+<text x='81.23' y='165.71' style='font-size: 7.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='4.31px' lengthAdjust='spacingAndGlyphs'>g</text>
+<text x='85.53' y='167.15' style='font-size: 4.90px;fill: #1C2B24; font-family: "Noto Sans";' textLength='2.80px' lengthAdjust='spacingAndGlyphs'>2</text>
+<text x='88.34' y='165.71' style='font-size: 7.00px;fill: #1C2B24; font-family: "DejaVu Sans";' textLength='2.22px' lengthAdjust='spacingAndGlyphs'> </text>
+<text x='90.56' y='165.71' style='font-size: 7.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='98.41px' lengthAdjust='spacingAndGlyphs'>CLR ratio, early pulse / control</text>
 </g>
 </g>
 </svg>

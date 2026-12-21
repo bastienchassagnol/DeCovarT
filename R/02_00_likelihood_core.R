@@ -238,7 +238,7 @@
 #'
 #' Coordinates in `fixed` are substituted, so an exact zero is
 #' representable; the free block is \eqn{(1-\sum\mathrm{fixed})
-#' \boldsymbol{\psi}(\boldsymbol{z})} on the ILR chart of the free face.
+#' \boldsymbol{\psi}(\boldsymbol{z})} on the ILR transformation of the free face.
 #' That block is fitted by [.newton_ilr()] from its barycentre, with the
 #' score and Hessian in the full composition pulled back by the chain
 #' rule. The trust region keeps the first step bounded: a quasi-Newton

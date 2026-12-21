@@ -34,7 +34,7 @@ This vignette derives the intervals and tests for the single-cell
 mixture fitted by
 [`deconvolute_single_cell()`](../reference/deconvolute_single_cell.html):
 one bulk sample, one single-cell reference, a composition on the
-simplex and two technical scales estimated with it. The model, the
+simplex and two scale factors estimated with it. The model, the
 closed-form scales and the profile Newton fit are in the
 [single-cell generative and optimisation vignette](02-1-single-cell-generative-optimisation.html#sec-profile-newton).
 The population-level counterpart, with the regularity conditions, the
@@ -99,10 +99,10 @@ $$ {#eq-sc-model}
 
 with $\tilde{\boldsymbol{\mu}}_{\cdot j}$ the mean of a type-$j$ cell on raw
 counts and $\boldsymbol{\Sigma}_{W,j}$ its within-type covariance. The
-composition is charted by
+composition is parametrised by the inverse ILR transformation
 $\boldsymbol{p}=\boldsymbol{\psi}(\boldsymbol{\rho})=\operatorname{softmax}(\mathbf{V}\boldsymbol{\rho})$
 with a Helmert basis $\mathbf{V}$
-([ILR chart](01-1-population-generative-optimisation.html#sec-ilr)).
+([ILR transformation](01-1-population-generative-optimisation.html#sec-ilr)).
 Concentrating the scales out gives the profile log-likelihood
 
 $$
@@ -192,6 +192,9 @@ expected log-likelihood. The limit in which the maximiser converges to
 it is the small-dispersion limit of @sec-sc-small-dispersion, not a
 limit in the number of genes.
 
+**Regularity for $N$ bulk samples.** For $N$ independent bulks of the same composition, the conditions (R1) to (R6) of the
+[population inference vignette](01-2-population-inference.html#sec-regularity) hold. (R1) is the rank condition, (R2) assumes an interior true composition, and (R3) fixes the dimension. (R4) holds because the density is $C^\infty$ in $\boldsymbol p$ on the open simplex, where $\boldsymbol S_W$ is positive definite. (R5) holds because the information is positive definite under the rank condition, and (R6) because the support $\mathbb R^G$ does not depend on $\boldsymbol p$. The maximum-likelihood estimate is then consistent and $\sqrt N$-normal with variance the inverse information. For a single bulk, the relevant limit is the small-dispersion limit of @sec-sc-small-dispersion.
+
 
 {{< pagebreak >}}
 
@@ -219,7 +222,7 @@ I_{\boldsymbol{\rho}\mid\boldsymbol{\eta}}
 -I_{\boldsymbol{\rho}\boldsymbol{\eta}}I_{\boldsymbol{\eta}\boldsymbol{\eta}}^{-1}I_{\boldsymbol{\eta}\boldsymbol{\rho}},
 $$ {#eq-sc-schur}
 
-which is never larger than $I_{\boldsymbol{\rho}\boldsymbol{\rho}}$: estimating the
+The Schur complement is never larger than $I_{\boldsymbol{\rho}\boldsymbol{\rho}}$: estimating the
 scales widens the composition intervals, and the Schur complement
 accounts for it without a separate correction. When an interest
 parameter is orthogonal to the nuisance, its standard error is the same
@@ -228,6 +231,58 @@ whether the nuisance is known or estimated
 that this does not happen here. A scalar interest parameter can always
 be made orthogonal by reparametrisation; a vector one in general
 cannot.
+
+The Schur complement splits exactly into a Mahalanobis term and a covariance-derivative
+term. The mean $c\tilde{\boldsymbol{\mu}}\boldsymbol{p}$ does not depend on
+$\phi$, and the covariance $\phi\boldsymbol{S}_W(\boldsymbol{p})$ does not
+depend on $c$. Hence $I_{c\phi}=0$, the cross block $\mathbf{I}_{pc}$ and
+$I_{cc}$ have a Mahalanobis term only, and $\mathbf{I}_{p\phi}$ and $I_{\phi\phi}$
+have a covariance-derivative term only. In the $\boldsymbol{p}$ coordinates,
+
+$$
+\mathbf{I}_{p\mid\boldsymbol{\eta}}
+=\Bigl[\mathbf{I}_{pp}^{\mathrm{Mah}}-\frac{\mathbf{I}_{pc}\mathbf{I}_{cp}}{I_{cc}}\Bigr]
++\Bigl[\mathbf{I}_{pp}^{\mathrm{cov}}-\frac{\mathbf{I}_{p\phi}\mathbf{I}_{\phi p}}{I_{\phi\phi}}\Bigr],
+\qquad
+I_{p_j\phi}=\frac{\operatorname{tr}(\boldsymbol{S}_W^{-1}\boldsymbol{\Sigma}_{W,j})}{2\phi},
+\quad I_{\phi\phi}=\frac{G}{2\phi^{2}},
+$$ {#eq-eff-split}
+<!-- chk: V57h, V48d, V55c -->
+
+and the same split holds in $\boldsymbol{\rho}$ by congruence
+([bridge vignette](02-3-population-single-cell-bridge.html#eq-congruence)).
+The check V57h verifies it on the full $4\times4$ information of
+$(p_1,p_2,c,\phi)$ at three rational points, and the population law has the
+same structure (V55c). Each part loses only its own nuisance. This agrees
+with the statement of the bridge vignette that the efficient information does
+not depend on the capture ratio (V52d).
+
+At the flat-EEV barycentre, $\boldsymbol{S}_W(\boldsymbol{p}_0)=\kappa\mathbf{I}_G$
+and $\operatorname{tr}(\boldsymbol{S}_W^{-1}\boldsymbol{\Sigma}_{W,j})=G$ for
+every $j$. Then $\boldsymbol{d}^{\top}\mathbf{I}_{p\phi}=0$ on the tangent space
+(V57i), so estimating $\phi$ costs no covariance information there. Only the
+Mahalanobis term loses information, through $c$.
+
+**The contrast form.** A contrast $\boldsymbol d\in\mathbb R^J$ is a direction of displacement on the simplex, with $\sum_jd_j=0$ so that $\boldsymbol p+h\boldsymbol d$ keeps unit sum. It moves the mean through the linear combination $\tilde{\boldsymbol\mu}\boldsymbol d$ of the columns of $\tilde{\boldsymbol\mu}$, which plays the role of the design matrix. For example $\boldsymbol d=(1,-1,0,\ldots)$ transfers mass from type 2 to type 1. Along $\boldsymbol d$, the cross terms of @eq-sc-information are
+
+$$
+I_{d\phi}=\frac{\sum_jd_j\operatorname{tr}\{\boldsymbol S_W(\boldsymbol p)^{-1}\boldsymbol\Sigma_{W,j}\}}{2\phi},
+\qquad
+I_{dc}=\frac{c\,(\tilde{\boldsymbol\mu}\boldsymbol d)^{\top}\boldsymbol S_W^{-1}\tilde{\boldsymbol\mu}\boldsymbol p}{\phi}
+$$ {#eq-sc-contrast-cross}
+
+(ledger V48d). <!-- chk: V48d -->
+The term $I_{d\phi}$ vanishes for every contrast if and only if the traces $\operatorname{tr}(\boldsymbol S_W^{-1}\boldsymbol\Sigma_{W,j})$ are equal, for example when the within-type covariances are identical. The term $I_{dc}$ vanishes only if $\tilde{\boldsymbol\mu}\boldsymbol d$ is $\boldsymbol S_W^{-1}$-orthogonal to the mean. The non-orthogonality does not disappear when the number of reference cells $C_j$ grows: the terms are non-zero at the true covariances. Estimating the scales widens the intervals by the Schur complement of @eq-sc-schur, and plugging them in from outside would give narrower intervals. Spike-ins remain the only absolute measure of RNA content per cell.
+
+**Two levels of orthogonality.** Level 1 is orthogonality of the Fisher information, discussed above: it fails in general. Level 2 concerns the whitened residuals. With $\boldsymbol\beta=c\boldsymbol p$ the mean $\tilde{\boldsymbol\mu}\boldsymbol\beta$ is linear. At a fixed point of a GLS or IRLS with frozen weights, $\tilde{\boldsymbol\mu}^{\top}\boldsymbol W\boldsymbol r=\boldsymbol 0$, so $(\boldsymbol W^{1/2}\boldsymbol m)^{\top}(\boldsymbol W^{1/2}\boldsymbol r)=0$ exactly: after whitening, the residual is orthogonal to the fitted value, as for a projection. At the maximum-likelihood estimate, $\tilde{\boldsymbol\mu}^{\top}\boldsymbol W\boldsymbol r$ equals minus the covariance score, which is of order 1 against $n$ for the Mahalanobis term, so the orthogonality holds only asymptotically (ledger V48e). <!-- chk: V48e --> Its cause is the covariance score, not the isometric log-ratio transformation: stationarity in the interior of the simplex does not depend on the transformation. On a face, only the Karush–Kuhn–Tucker inequality remains.
+
+**Why profiling remains the right tool.** Non-orthogonality does not disqualify the profile likelihood; it is the right way to treat scales that are not orthogonal to the composition.
+
+1. Profiling is joint estimation. Maximising over $(c,\phi)$ at each $\boldsymbol p$, then over $\boldsymbol p$, gives the joint maximum. By the envelope theorem the curvature of the profile is the Schur complement, so profile Wald and likelihood-ratio intervals are first-order correct.
+2. What non-orthogonality forbids is plugging the scales in as if they were known. Fixing $c$ or $\phi$ from outside without propagating their uncertainty keeps only $I_{pp}$ and gives intervals that are too narrow. With orthogonality that shortcut would cost nothing.
+3. The cost is in small samples. The profile likelihood has a bias of order $1/n$ because it treats the profiled scales as known. The Cox–Reid adjustment needs an orthogonal reparametrisation, not always available for a vector $\boldsymbol p$. DeCovarT uses the REML correction of $\phi$ instead (@sec-sc-reml).
+4. The Schur complement is at most $I_{pp}$, so profiling widens the intervals. That is the honest price of estimating the scales.
+
 
 The fit uses the observed counterpart. By the envelope theorem the
 negative Hessian of the profile log-likelihood @eq-sc-profile-recap is
@@ -304,6 +359,36 @@ one does not carry over to another.
 
 : Four asymptotic regimes and what each justifies. {#tbl-sc-regimes}
 
+::: {#thm-sc-small-dispersion}
+## Small-dispersion limit for one bulk
+
+Assume $c$ and $\phi$ known with $n=c^2/\phi$, $\tilde{\boldsymbol\mu}$ of rank $J$, every $\boldsymbol\Sigma_{W,j}$ positive definite and $\boldsymbol p_0$ in the interior of the simplex. Let $\mathbf V$ be a basis of the contrasts and $\boldsymbol p=\boldsymbol p_0+\mathbf V\boldsymbol t$. When $n\to\infty$:
+
+1. $\hat{\boldsymbol p}\to\boldsymbol p_0$ in probability;
+2. $\sqrt n\,(\hat{\boldsymbol t}-\boldsymbol t_0)\rightsquigarrow\mathcal N\bigl(\boldsymbol 0,\{\mathbf V^{\top}\tilde{\boldsymbol\mu}^{\top}\boldsymbol S_W(\boldsymbol p_0)^{-1}\tilde{\boldsymbol\mu}\mathbf V\}^{-1}\bigr)$;
+3. $\hat{\boldsymbol t}-\boldsymbol t_0=(I^{\mathrm{Mah}})^{-1}\boldsymbol U^{\mathrm{Mah}}+O_p(1/n)$: the covariance score enters only at order $1/n$;
+4. the expected log-likelihood is maximal at $\boldsymbol p_0$.
+:::
+
+*Proof.* (i) Let $\tilde{\boldsymbol y}=\boldsymbol y/c\sim\mathcal N(\tilde{\boldsymbol\mu}\boldsymbol p_0,\boldsymbol S_W(\boldsymbol p_0)/n)$. Up to a constant,
+
+$$
+\frac{\ell_n(\boldsymbol p)}{n}
+=-\frac12\,(\tilde{\boldsymbol y}-\tilde{\boldsymbol\mu}\boldsymbol p)^{\top}\boldsymbol S_W(\boldsymbol p)^{-1}(\tilde{\boldsymbol y}-\tilde{\boldsymbol\mu}\boldsymbol p)
+-\frac{1}{2n}\log\det\boldsymbol S_W(\boldsymbol p).
+$$ {#eq-sc-small-disp-loglik}
+
+Since $\tilde{\boldsymbol y}\to\tilde{\boldsymbol\mu}\boldsymbol p_0$ and $\log\det\boldsymbol S_W$ is bounded on the closed simplex, $\ell_n/n$ converges uniformly to $-\tfrac12D(\boldsymbol p)$, with $D(\boldsymbol p)=\{\tilde{\boldsymbol\mu}(\boldsymbol p_0-\boldsymbol p)\}^{\top}\boldsymbol S_W(\boldsymbol p)^{-1}\{\tilde{\boldsymbol\mu}(\boldsymbol p_0-\boldsymbol p)\}$. This is zero if and only if $\boldsymbol p=\boldsymbol p_0$, by the rank condition. The argmax theorem [@vaartAsymptoticStatistics2000, Thm 5.7] gives consistency.
+
+(ii) A Taylor expansion of the score around $\boldsymbol t_0$ gives $\hat{\boldsymbol t}-\boldsymbol t_0=\{-\nabla^2\ell_n(\tilde{\boldsymbol t})\}^{-1}\{\boldsymbol U^{\mathrm{Mah}}+\boldsymbol U^{\mathrm{cov}}\}$. The term $\boldsymbol U^{\mathrm{Mah}}$ is the GLS quasi-score of the [bridge vignette](02-3-population-single-cell-bridge.html#eq-bridge-score-split). It is of order $\sqrt n$, with variance $I^{\mathrm{Mah}}=n\mathbf V^{\top}\tilde{\boldsymbol\mu}^{\top}\boldsymbol S_W^{-1}\tilde{\boldsymbol\mu}\mathbf V$. The covariance score $\boldsymbol U^{\mathrm{cov}}$ is of order 1, with mean zero and a variance $I^{\mathrm{cov}}$ that does not depend on $n$ (ledger V47a, V47b). Because $-\nabla^2\ell_n/n$ converges to $\mathbf V^{\top}\tilde{\boldsymbol\mu}^{\top}\boldsymbol S_W^{-1}\tilde{\boldsymbol\mu}\mathbf V$, parts (ii) and (iii) follow.
+
+(iv) The expected log-likelihood is
+$\mathbb E\,\ell_n(\boldsymbol p)=-\tfrac n2D(\boldsymbol p)-\tfrac12\bigl[\operatorname{tr}\{\boldsymbol S_W(\boldsymbol p)^{-1}\boldsymbol S_W(\boldsymbol p_0)\}+\log\det\boldsymbol S_W(\boldsymbol p)\bigr]+\mathrm{const}$.
+The first term is maximal at $\boldsymbol p_0$, and the bracket is minimal when $\boldsymbol S_W(\boldsymbol p)=\boldsymbol S_W(\boldsymbol p_0)$ (ledger V48a).
+
+When $(c,\phi)$ are estimated, $c$ stays identified by the first moments through the simplex constraint, and the Schur complement of @sec-sc-information replaces $I^{\mathrm{Mah}}$. The reservation that the log-determinant is not multiplied by $n$ has no first-order effect: it enters only at $O(1/n)$. $\square$
+<!-- chk: V48a V47a V47b -->
+
 
 {{< pagebreak >}}
 
@@ -329,7 +414,7 @@ optimises, before any conversion between cell and transcript fractions.
 @eq-sc-vcov [@oehlertNoteDeltaMethod1992]. It is symmetric and can leave
 $[0,1]$ for a rare type.
 
-**Inverse ILR chart.** The `"ilr"` interval forms the Wald interval in
+**Inverse ILR transformation.** The `"ilr"` interval forms the Wald interval in
 $\boldsymbol{\rho}$ and maps it back. For $J=2$ the endpoints of the single
 coordinate are mapped by $\boldsymbol{\psi}$. For $J>2$, draws
 $\boldsymbol{\rho}^{(b)}\sim\mathcal{N}\bigl(\hat{\boldsymbol{\rho}},\widehat{\operatorname{Var}}(\hat{\boldsymbol{\rho}})\bigr)$,
@@ -345,7 +430,10 @@ scales with
 [`restricted_mle_single_cell()`](../reference/restricted_mle_single_cell.html),
 and keeps the values whose deviance stays below the
 $\chi^{2}_{1}$ quantile [@wilksLargeSampleDistributionLikelihood1938].
-It does not depend on the chart and stays in $[0,1]$. An endpoint that
+The restricted fit has $J-2$ free proportions plus the two scale factors;
+$J-2$ is the dimension of that fit, not the degrees of freedom of the
+test, which constrains one coordinate and has one degree of freedom.
+It does not depend on the transformation and stays in $[0,1]$. An endpoint that
 lands on a face is not a Wilks interval and must be read with the
 boundary test of @sec-sc-tests. When both scales are given
 (`mean_scale`, `variance_scale`), no nuisance parameter is profiled: the
@@ -407,7 +495,7 @@ as restricted maximum likelihood does for a variance component:
 
 - the covariances of @eq-sc-vcov are inflated by $G/\nu$;
 - Wald and ILR quantiles come from $t_{\nu}$ instead of the normal, with
-  a multivariate $t$ for the Monte Carlo ILR map when $J>2$;
+  a multivariate $t$ for the Monte Carlo inverse ILR transformation when $J>2$;
 - $\phi$ gets the chi-square interval
   $\bigl[G\hat\phi/\chi^{2}_{\nu;1-\alpha/2},\;G\hat\phi/\chi^{2}_{\nu;\alpha/2}\bigr]$;
 - the profile interval uses the cut-off
@@ -580,11 +668,14 @@ $\mathbf I^{-1}+\mathbf I^{-1}\mathbf C\operatorname{Var}(\hat{\boldsymbol\varth
 The second term shrinks as $1/C_j$, so it matters for rare types and for
 $C_j$ of the order of $G$. The reference bootstrap
 (`reference_bootstrap_single_cell()`, @sec-sc-intervals) estimates it by
-re-estimating $\boldsymbol\vartheta$, shrinkage level included, on resampled
-reference cells. The penalty $\lambda$ is chosen on the reference cells
-alone, by held-out Gaussian log-score; choosing it on the bulks under
-study, or on their true compositions in a simulation, would leak the
-answer into the plug-in.
+re-estimating $\boldsymbol\vartheta$, shrinkage intensity included, on resampled
+reference cells. The shrinkage intensity $\lambda$ is chosen by the bulk likelihood, as in
+[the covariance vignette](03-2-covariance-network-estimation.html#sec-cov-bulk-selection)
+and in the article: the profile log-likelihood summed over the bulk samples.
+The true compositions are never used, so no target leaks into the plug-in.
+Tuning $\lambda$ on the bulk samples that are then deconvolved is a form of
+unsupervised domain adaptation, not independent validation, and the
+interval widths do not correct for that selection.
 
 The reference-estimation experiment ([§2.4, reference estimation](R4-reference-estimation.html))
 measures these effects on known covariances: the error of each estimator
@@ -616,14 +707,14 @@ of a composition change between two groups of bulk samples, then one
 two-sided test and one marginal interval per cell type, from the fits of
 [`deconvolute_single_cell()`](../reference/deconvolute_single_cell.html).
 There is no multiplicity adjustment: each per-type interval answers its
-own question. The application, early-Wnt against standard-Wnt mouse
+own question. The application, the early pulse (Chir pulse at 24 h) against the control (Chir pulse at 48 h) in mouse
 gastruloids at three time points, is in the
 [reproducibility book](https://bastienchassagnol.github.io/DeCovarT_reproducibility/05-early-wnt-inference.html).
 
 ## Design and target {#sec-sc-groups-design}
 
 Each time point is analysed on its own: the reference, the gene panel and
-the shrinkage level change with time, so time is not a covariate. The
+the shrinkage intensity change with time, so time is not a covariate. The
 general composition regression with sample covariates, of which this
 design is the two-arm case, and its extension to repeated samples of one
 individual are in the
@@ -632,7 +723,7 @@ time, bulk sample $i=1,\ldots,N$ carries the indicator
 
 $$
 D_i=\mathbb{I}(\text{bulk } i \text{ is treated})
-=\begin{cases}1&\text{treated arm (early Wnt)},\\0&\text{reference arm (standard Wnt)},\end{cases}
+=\begin{cases}1&\text{treated arm (early pulse, Chir pulse at 24 h)},\\0&\text{reference arm (control, Chir pulse at 48 h)},\end{cases}
 \qquad N_d=\#\{i:D_i=d\},
 $$ {#eq-sc-groups-indicator}
 
@@ -725,7 +816,7 @@ $$ {#eq-sc-groups-pivot}
 <!-- chk: V51j -->
 A pivot contrast is a rescaled centred log-ratio contrast: it can be
 positive while $p_j$ falls, if the other types fall faster. The benefit of
-the ILR chart is a full-rank omnibus in $J-1$ coordinates, not an absolute
+the ILR transformation is a full-rank omnibus in $J-1$ coordinates, not an absolute
 per-type effect; only $\vartheta_j$ has that reading.
 
 An additive log-ratio $\log(p_j/p_r)$ against a reference type $r$ reads
@@ -797,6 +888,100 @@ while @eq-sc-groups-integrated stays finite because $\varphi$ decays.
 Such a bulk needs a broad proposal for its nodes rather than one built
 from $\boldsymbol{U}_i$. The logistic-normal law itself puts no mass on a
 face: a type that is truly absent in an arm needs a zero-augmented model.
+
+**Integration rules.** Write $d=J-1$ for the dimension of $\boldsymbol{\rho}_i$.
+The optimiser evaluates @eq-sc-groups-integrated for every bulk at every trial
+value of the second-stage parameters, so the cost of one evaluation of
+$\ell^{\ast}_i$ (one $G\times G$ factorisation) decides what is feasible.
+Five rules are available.
+
+*Gaussian route.* Replace $\ell^{\ast}_i$ by its quadratic expansion at
+$\hat{\boldsymbol{\rho}}_i$ with covariance $\boldsymbol{U}_i$. The integral
+becomes a convolution of two Gaussians,
+
+$$
+\log L_i\approx\tfrac12\log\lvert\boldsymbol{U}_i\rvert
+-\tfrac12\log\lvert\boldsymbol{U}_i+\boldsymbol{\Xi}_{D_i}\rvert
+-\tfrac12(\hat{\boldsymbol{\rho}}_i-\boldsymbol{m}_i)^{\top}
+(\boldsymbol{U}_i+\boldsymbol{\Xi}_{D_i})^{-1}(\hat{\boldsymbol{\rho}}_i-\boldsymbol{m}_i),
+$$ {#eq-route-gaussienne}
+<!-- chk: V61a, V61b -->
+
+with $\boldsymbol{m}_i=\boldsymbol{\beta}_0+\boldsymbol{\beta}_1D_i$. It is
+closed-form and differentiable in the parameters, and exact when $\ell^{\ast}_i$
+is quadratic. It degrades when the mass of the integrand moves away from
+$\hat{\boldsymbol{\rho}}_i$. The displacement diagnostic $\delta_i$ measures
+that shift: the distance of the integrand mode from $\hat{\boldsymbol{\rho}}_i$
+in standard errors of $\hat{\boldsymbol{\rho}}_i$.
+
+*Laplace.* Find by Newton steps the mode $\boldsymbol{\rho}_i^{\ast}$ of
+$f_i=\ell^{\ast}_i+\log\varphi(\cdot;\boldsymbol{m}_i,\boldsymbol{\Xi}_{D_i})$,
+and integrate the Gaussian with the curvature
+$\boldsymbol{A}_i=-\nabla^{2}f_i(\boldsymbol{\rho}_i^{\ast})$, which gives
+$\log L_i\approx f_i(\boldsymbol{\rho}_i^{\ast})-\ell^{\ast}_i(\hat{\boldsymbol{\rho}}_i)+\tfrac d2\log 2\pi-\tfrac12\log\lvert\boldsymbol{A}_i\rvert$.
+On a quadratic profile Laplace returns @eq-route-gaussienne exactly
+(V61c). <!-- chk: V61c --> On any other profile it follows the mode where the
+Gaussian route stays at $\hat{\boldsymbol{\rho}}_i$.
+
+*Adaptive Gauss–Hermite quadrature (AGHQ).* Place a Gauss–Hermite grid of
+$k$ nodes per dimension at $\boldsymbol{\rho}_i^{\ast}$, scaled by
+$\boldsymbol{A}_i^{-1/2}$
+[TODO-cite: Liu and Pierce 1994, A note on Gauss–Hermite quadrature, Biometrika 81(3):624-629; not in inst/REFERENCES.bib]{.highlight}.
+The rule is exact for a Gaussian times a polynomial of degree at most $2k-1$
+(V61d), <!-- chk: V61d --> and $k=1$ is Laplace. It costs $k^{d}$ evaluations
+of $\ell^{\ast}_i$. @pinheiroApproximationsLogLikelihoodFunction1995 compare it
+with Laplace, non-adaptive quadrature and importance sampling in nonlinear
+mixed-effects models.
+[TODO-cite: Jin and Andersson 2020, A note on the accuracy of adaptive Gauss–Hermite quadrature, Biometrika 107(3):737-744; not in inst/REFERENCES.bib]{.highlight}
+correct the error rate stated by Liu and Pierce and relate the AGHQ error to
+that of Laplace.
+[TODO-cite: Bilodeau, Stringer and Tang 2024, Stochastic convergence rates and applications of adaptive quadrature in Bayesian inference, JASA 119(545):690-700; not in inst/REFERENCES.bib]{.highlight}
+give stochastic convergence rates for a family of adaptive rules that
+includes AGHQ, and recover the Laplace rate at $k=1$. A reference
+implementation is the R package `aghq`
+[TODO-cite: Stringer 2021, aghq package, arXiv:2101.04468; not in inst/REFERENCES.bib]{.highlight}.
+
+*Non-adaptive grids.* Gauss–Hermite or quasi-Monte-Carlo points centred at
+$\hat{\boldsymbol{\rho}}_i$ and scaled by $\boldsymbol{U}_i$, without a mode
+search. The nodes miss the mass of the integrand when the group law pulls the
+mode away from $\hat{\boldsymbol{\rho}}_i$.
+
+*Hybrid route.* The optimiser keeps the closed form
+@eq-route-gaussienne. For each bulk with $\delta_i$ above a threshold
+$\delta_{\mathrm{close}}$, the pair $(\hat{\boldsymbol{\rho}}_i,\boldsymbol{U}_i)$
+is replaced by the Gaussian pseudo-observation that reproduces the Laplace
+expansion at $\boldsymbol{\rho}_i^{\ast}$, and the parameters are refitted. The
+aim is Laplace accuracy without leaving the closed form. This route is not in
+the package: `fit_groups_hybrid()` belongs to the companion book code.
+
+| Rule | Cost per bulk | Main limit |
+|---|---|---|
+| Gaussian route | none (closed form) | biased when $\delta_i$ is large |
+| Laplace | Newton to the mode, then one evaluation | error from the skewness of the profile |
+| AGHQ of order $k$ | Newton to the mode, then $k^{d}$ | cost exponential in $d$ |
+| Non-adaptive grids | $k^{d}$ (Gauss–Hermite) or $N$ points (QMC) | nodes misplaced when the mode shifts |
+| Hybrid route | Laplace for distant bulks, none inside the optimiser | iterations may fail to stabilise |
+
+: Integration rules for @eq-sc-groups-integrated. {#tbl-sc-groups-rules}
+
+The accuracy of Laplace depends on $d$ relative to the information available.
+Recent bounds require in general $d^{2}\ll n$ and propose a skewness
+correction
+[TODO-cite: Katsevich, The Laplace approximation accuracy in high dimensions: a refined analysis and new skew adjustment, arXiv:2306.07262, preprint; not in inst/REFERENCES.bib]{.highlight}.
+Here $n$ plays roughly the role of the number of genes. This comparison is
+heuristic, since the profile of a misspecified reference can be far from
+quadratic.
+
+*Implementation policy.* The package default of `log_marginal_single_cell()` is
+`method = "adaptive"` with `order = 3` (Laplace is `method = "laplace"` or
+`order = 1`; the Gaussian route is `method = "gaussian"`). The policy is to fit
+with the Gaussian route, correct with the hybrid route for the bulks with
+$\delta_i>\delta_{\mathrm{close}}$, and check with AGHQ of order 3 while
+$3^{d}$ stays small. A small grid centred at the mode beats a large grid
+misplaced from it. For the mean composition
+$\mathbb{E}[\operatorname{softmax}(\mathbf{V}\boldsymbol{z})]$, a tensor grid
+of order 7 in $d=13$ would need 360.9 GiB of indices (V61e), <!-- chk: V61e -->
+so we switch to quasi-Monte Carlo points at larger $d$.
 
 **A part at zero in one arm.** The Gaussian routes stay available on the
 sub-composition of the $K$ parts present in every bulk. Log-ratios among
@@ -1027,7 +1212,7 @@ the law of the compositions; "multinomial" is kept for cell counts
 
 | Question | Procedure | Function |
 |:--|:--|:--|
-| interval for a proportion, interior estimate | ILR inverse chart, or profile | `confint_single_cell(method = "ilr")`, `confint_profile_single_cell()` |
+| interval for a proportion, interior estimate | inverse ILR transformation, or profile | `confint_single_cell(method = "ilr")`, `confint_profile_single_cell()` |
 | few genes, $G-J$ small | the same, with the REML calibration | `variance = "reml"` |
 | proportion close to zero | Firth penalty, or profile | `confint_single_cell(method = "firth")` |
 | is type $j$ absent? | boundary likelihood-ratio test | `lrt_single_cell()` |

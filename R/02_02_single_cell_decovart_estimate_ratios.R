@@ -1,6 +1,6 @@
 # Single-cell linear mixture: Sigma(p) = sum_j p_j Sigma_j, with two
 # technical scales c (mean) and phi (covariance), profiled out in closed
-# form. The ILR chart (R/02_00_ilr_chart.R) and the covariance cache and
+# form. The ILR transformation (R/02_00_ilr_chart.R) and the covariance cache and
 # trust-region Newton driver (R/02_00_likelihood_core.R) are shared with
 # the population convolution (R/02_02_population_decovart_estimate_ratios.R),
 # whose covariance uses p_j^2 and is not called here.
@@ -741,7 +741,7 @@ hessian_profile_loglik_single_cell_ilr <- function(
 #'
 #' @inheritParams loglik_single_cell
 #' @param p Fitted composition. A boundary coordinate makes the ILR
-#'   chart undefined.
+#'   transformation undefined.
 #' @param mean_scale,variance_scale Scales at `p`. `NULL` recomputes the
 #'   closed forms.
 #' @param scales_known If `TRUE`, the scales are treated as known: the
@@ -1068,8 +1068,11 @@ deconvolute_single_cell <- function(
     # per cell, the default start of the population solvers as well.
     ols_scale <- .nnls_free_scale(mean_signature_matrix, y)$ols_scale
     p_start <- starting_simplex(
-      ncol(mean_signature_matrix), NULL, nms,
-      y / .positive_scalar(mean_scale, "mean_scale"), mean_signature_matrix
+      ncol(mean_signature_matrix),
+      NULL,
+      nms,
+      y / .positive_scalar(mean_scale, "mean_scale"),
+      mean_signature_matrix
     )
   } else if (is.null(initial_p)) {
     start <- single_cell_nuisance_scales(y, mean_signature_matrix, Sigma)
@@ -1239,7 +1242,7 @@ deconvolute_single_cell <- function(
   }
   names(p) <- nms
   names(q) <- nms
-  # On a face the ILR chart diverges, so the covariances are undefined.
+  # On a face the ILR transformation diverges, so the covariances are undefined.
   uncertainty <- if (interior) {
     tryCatch(
       vcov_single_cell(

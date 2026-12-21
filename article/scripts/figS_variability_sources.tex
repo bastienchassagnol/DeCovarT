@@ -1,0 +1,200 @@
+% Supplementary figure: sources of variability of single-cell RNA expression.
+% Our own schematic; the concepts follow Kolodziejczyk et al. (2015, Mol Cell
+% 58:610-620, Figure 2B-C and pp. 612-617) and Fang and Pachter (2025,
+% bioRxiv, doi:10.1101/2025.05.11.653373). No element is traced or copied.
+%   a  heterogeneous samples: discrete cell types, a spatial gradient, a
+%      continuum of cell states
+%   b  law of total variance: technical part (stylised CV^2 against the mean
+%      for UMI counts, no data) and biological part (cell types and states,
+%      transcription kinetics, cell cycle, shared cell size)
+% Used in article/appendix_layout.tex, README.qmd (man/figures) and
+% vignettes/03-3-measurement-expression-models.qmd (vignettes/figures).
+% Build, from article/scripts:
+%   latexmk -lualatex -outdir=../figs figS_variability_sources.tex
+%   latexmk -c -outdir=../figs figS_variability_sources.tex
+%   cd ../figs && pdftocairo -svg figS_variability_sources.pdf \
+%     figS_variability_sources.svg
+\documentclass[border=0pt]{standalone}
+\usepackage{iftex}
+\ifPDFTeX
+  \PackageError{figS}{Use LuaLaTeX}{}
+\fi
+\usepackage{fontspec}
+\setmainfont{Noto Sans}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,decorations.pathmorphing}
+\definecolor{ink}{HTML}{1C2B24}
+\definecolor{muted}{HTML}{6B7280}
+\definecolor{frame}{HTML}{C9CDD3}
+\definecolor{ctone}{HTML}{0072B2}
+\definecolor{cttwo}{HTML}{E69F00}
+\definecolor{ctthree}{HTML}{009E73}
+\definecolor{tech}{HTML}{747B86}
+\definecolor{bio}{HTML}{1D4E89}
+\begin{document}
+\begin{tikzpicture}[x=1mm, y=1mm, font=\fontsize{6.5}{7.8}\selectfont,
+  text=ink]
+\useasboundingbox (0,0) rectangle (174,94);
+\tikzset{
+  letter/.style={font=\bfseries\fontsize{8}{9.6}\selectfont,
+    anchor=north west, inner sep=0pt},
+  title/.style={font=\bfseries\fontsize{7}{8.4}\selectfont,
+    anchor=north west, inner sep=0pt},
+  sub/.style={font=\bfseries\fontsize{6.5}{7.8}\selectfont,
+    anchor=north west, inner sep=0pt},
+  note/.style={font=\fontsize{6}{7.2}\selectfont, text=muted, inner sep=0pt},
+  box/.style={draw=frame, rounded corners=1.5mm, line width=0.4pt},
+  flow/.style={-{Stealth[length=1.6mm]}, line width=0.5pt, draw=ink},
+}
+% one cell: membrane and nucleus
+\newcommand{\cell}[3][2]{%
+  \fill[#3!35!white, draw=#3!80!black, line width=0.3pt] #2 circle (#1);
+  \fill[#3!80!black] #2 circle ({0.35*#1});}
+
+% ---------------------------------------------------------------- panel a
+\node[letter] at (0,93) {a};
+\node[title] at (5,93) {Heterogeneous samples};
+
+% a1 discrete cell types
+\node[sub] at (0,86) {Discrete cell types};
+\node[note, anchor=north west] at (0,82.5) {for example, blood cells};
+\foreach \p in {(5,70),(9,73),(8,67),(12,69)} {\cell{\p}{ctone}}
+\foreach \p in {(23,72),(27,68),(28,74),(31,71)} {\cell{\p}{cttwo}}
+\foreach \p in {(43,69),(46,74),(50,70),(47,66)} {\cell{\p}{ctthree}}
+
+% a2 spatial gradient along a tissue
+\node[sub] at (0,60) {Spatial gradient};
+\node[note, anchor=north west] at (0,56.5)
+  {for example, a crypt or a developing tissue};
+\draw[frame, rounded corners=2mm, line width=0.4pt] (1,40) rectangle (55,51);
+\foreach \k in {0,...,9} {
+  \pgfmathtruncatemacro{\mix}{100-11*\k}
+  \colorlet{grad}{ctone!\mix!ctthree}
+  \cell[2.1]{(5.5+5*\k,45.5)}{grad}
+}
+\draw[flow] (6,37.5) -- (50,37.5);
+\node[note, anchor=north] at (28,36.5) {position in the tissue};
+
+% a3 continuum of cell states
+\node[sub] at (0,28) {Continuum of cell states};
+\node[note, anchor=north west] at (0,24.5)
+  {for example, a differentiation trajectory};
+\draw[frame, line width=0.8pt] (5,9) .. controls (18,20) and (36,2) .. (50,13);
+\foreach \t/\mix in {0/100,0.14/86,0.28/72,0.42/58,0.56/44,0.70/30,0.84/16,1/0}
+{
+  \colorlet{state}{ctone!\mix!cttwo}
+  \path (5,9) .. controls (18,20) and (36,2) .. (50,13)
+    coordinate[pos=\t] (s);
+  \cell[1.9]{(s)}{state}
+}
+\node[note, anchor=north] at (5,5.5) {state 1};
+\node[note, anchor=north] at (27.5,5.5) {intermediate};
+\node[note, anchor=north] at (50,8.8) {state 2};
+
+% ---------------------------------------------------------------- panel b
+\node[letter] at (62,93) {b};
+\node[title] at (67,93) {Decomposition of the variance between cells};
+
+\node[anchor=north] (tv) at (118,86) {%
+  \(\operatorname{Var}(Y)=
+  \underbrace{\mathbb{E}\{\operatorname{Var}(Y\mid X)\}}_{\text{technical}}
+  +\underbrace{\operatorname{Var}\{\mathbb{E}(Y\mid X)\}}_{\text{biological}}\)};
+\node[note, anchor=north] at (118,76)
+  {\(Y\): measured count of one gene in one cell;
+   \(X\): its RNA content in the cell (law of total variance)};
+\draw[flow] (106,71.5) -- (86,66.5);
+\draw[flow] (130,71.5) -- (140,66.5);
+
+% b1 technical part
+\draw[box] (62,0.5) rectangle (104,65);
+\node[sub, text=tech] at (64,63) {Technical};
+\begin{scope}[shift={(71,32)}]
+  \draw[-{Stealth[length=1.2mm]}, line width=0.4pt] (0,0) -- (30,0);
+  \draw[-{Stealth[length=1.2mm]}, line width=0.4pt] (0,0) -- (0,24);
+  \node[note, anchor=north] at (15,-1) {mean count (log scale)};
+  \node[note, anchor=south, rotate=90] at (-1,12)
+    {\(\mathrm{CV}^{2}\) (log scale)};
+  \draw[tech, line width=0.9pt, domain=-1:3, samples=60, smooth]
+    plot ({7*(\x+1)}, {7*(log10(10^(-\x)+0.06)+1.25)});
+  \draw[tech, dashed, line width=0.4pt] (0,{7*(log10(0.06)+1.25)})
+    -- (29,{7*(log10(0.06)+1.25)});
+  \node[note, anchor=south east] at (29,{7*(log10(0.06)+1.25)+0.5})
+    {floor};
+  \node[note, anchor=west, align=left] at (6.5,20)
+    {Poisson sampling};
+\end{scope}
+\node[note, anchor=north west, align=left, text width=38mm] at (64,22)
+  {UMI counts, illustrative curve, no data.};
+\node[anchor=north west, align=left, text width=38mm] at (64,16)
+  {capture at reverse transcription\\
+   cDNA amplification\\
+   library preparation and depth};
+
+% b2 biological part
+\draw[box] (107,0.5) rectangle (174,65);
+\node[sub, text=bio] at (109,63) {Biological};
+
+% cell types and states: bimodal against unimodal
+\node[anchor=north west, inner sep=0pt] at (109,58) {Cell types and states};
+\begin{scope}[shift={(111,36)}]
+  \draw[line width=0.4pt] (0,0) -- (27,0);
+  \draw[bio, line width=0.9pt, domain=0:27, samples=80, smooth]
+    plot (\x, {12*exp(-((\x-8)^2)/10)+9*exp(-((\x-19)^2)/12)});
+  \draw[muted, dashed, line width=0.5pt, domain=0:27, samples=60, smooth]
+    plot (\x, {9*exp(-((\x-13.5)^2)/40)});
+  \node[note, anchor=north] at (13.5,-0.8) {RNA expression of one gene};
+\end{scope}
+
+% transcription kinetics
+\node[anchor=north west, inner sep=0pt] at (142,58) {Transcription kinetics};
+\begin{scope}[shift={(143,36)}]
+  \node[draw=muted, rounded corners=0.8mm, minimum width=7mm,
+    minimum height=4mm, inner sep=0.5pt] (off) at (4,14) {off};
+  \node[draw=bio, fill=bio!12, rounded corners=0.8mm, minimum width=7mm,
+    minimum height=4mm, inner sep=0.5pt] (on) at (4,4) {on};
+  \draw[flow] ([xshift=-1mm]off.south) -- ([xshift=-1mm]on.north)
+    node[midway, left, inner sep=1pt] {\(k_{\mathrm{on}}\)};
+  \draw[flow] ([xshift=1mm]on.north) -- ([xshift=1mm]off.south)
+    node[midway, right, inner sep=1pt] {\(k_{\mathrm{off}}\)};
+  \draw[flow] (on.east) -- (15,4) node[midway, above, inner sep=1pt] {\(s\)};
+  \draw[bio, line width=0.7pt, decorate,
+    decoration={snake, amplitude=0.5mm, segment length=1.6mm}]
+    (15.5,4) -- (21,4);
+  \node[note, anchor=north] at (18.2,2.6) {RNA};
+  \draw[flow] (21.5,4) -- (21.5,12) node[midway, right, inner sep=1pt]
+    {\(d\)};
+  \node at (21.5,13.6) {\(\varnothing\)};
+\end{scope}
+
+% cell cycle
+\node[anchor=north west, inner sep=0pt] at (109,28) {Cell cycle};
+\begin{scope}[shift={(125,13.5)}]
+  \foreach \a/\b/\lab/\col in {90/-60/G1/ctone, -60/-150/S/cttwo,
+                               -150/-215/G2/ctthree, -215/-270/M/bio} {
+    \draw[\col, line width=2.2pt] (\a:6.5) arc (\a:\b:6.5);
+    \pgfmathsetmacro{\mid}{(\a+\b)/2}
+    \node at (\mid:9.8) {\lab};
+  }
+  \draw[-{Stealth[length=1.4mm]}, line width=0.5pt] (60:3.8) arc (60:-30:3.8);
+\end{scope}
+
+% shared cell size: positive covariance between two genes
+\node[anchor=north west, inner sep=0pt] at (142,28) {Cell size};
+\begin{scope}[shift={(147,4)}]
+  \draw[-{Stealth[length=1.2mm]}, line width=0.4pt] (0,0) -- (22,0);
+  \draw[-{Stealth[length=1.2mm]}, line width=0.4pt] (0,0) -- (0,13);
+  \node[note, anchor=north] at (11,-0.6) {gene \(a\)};
+  \node[note, anchor=south, rotate=90] at (-0.6,6.5) {gene \(b\)};
+  \pgfmathsetseed{11}
+  \foreach \k in {1,...,28} {
+    \pgfmathsetmacro{\u}{2.5+rnd*15}
+    \pgfmathsetmacro{\v}{0.6*\u+(rnd-0.5)*4}
+    \fill[bio!70] (\u,\v) circle (0.45);
+  }
+\end{scope}
+\node[note, anchor=north west, align=left, text width=28mm] at (142,24.5)
+  {a size factor shared by all genes of a cell makes them covary};
+\end{tikzpicture}
+\end{document}

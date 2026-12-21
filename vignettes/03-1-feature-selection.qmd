@@ -386,12 +386,11 @@ of tier (ii) in five ways.
 - **Hurdle models on droplet counts.** DWLS defines markers with the
   `MAST` hurdle model [@tsoucasAccurateEstimationCelltype2019, p. 7].
   Droplet UMI counts show no zero inflation beyond what the NB predicts
-  (Svensson 2020)
-  [TODO-cite: Svensson 2020, Droplet scRNA-seq is not zero-inflated, Nat. Biotechnol., doi:10.1038/s41587-019-0379-5]{.highlight},
+  [@svenssonDropletScRNAseqNot2020],
   and current data do not support zero-inflated *measurement* models
   [@sarkarSeparatingMeasurementExpression2021, p. 5]. The hurdle splits
-  one count into a detection and a magnitude test (Finak et al. 2015)
-  [TODO-cite: Finak et al. 2015, MAST, Genome Biol., doi:10.1186/s13059-015-0844-5]{.highlight}
+  one count into a detection and a magnitude test
+  [@finakMASTFlexibleStatistical2015]
   where one NB test of @eq-fs-nb-main suffices.
 - **Gaussian $t$-tests on counts.** ReDeconv uses a two-sample $t$-test
   between cells [@luTranscriptomeSizeMatters2025, p. 14]; deMixSC uses a
@@ -409,6 +408,29 @@ of tier (ii) in five ways.
   Differential-network screens (`INDEED`, D-trace) and Markov-boundary
   growth of marker seeds need fitted graphs; here they are post hoc
   (@sec-markov-seeds).
+
+A perfect marker is also fragile across platforms. It is sensitive to
+the capture efficiency of each technology, to depth and non-detections,
+to ambient RNA, to doublets and to annotation errors. A single-cell zero
+does not imply that the transcript is absent. Without a gene-wise
+calibration factor, a very specific and weakly variable marker weighs
+heavily in the estimate, and a measurement bias on that gene passes
+directly into the composition. DeMixSC
+[@guoDeMixSCDeconvolutionFramework2023] and Bisque
+[@jewAccurateEstimationCell2020] document this transfer problem; MuSiC
+favours genes that are stable across cells and across individuals
+[@wangBulkTissueCell2019]. The selection therefore compromises between
+five properties (@tbl-fs-gene-properties).
+
+| Property | Aim |
+|---|---|
+| Discrimination | Distinguish the cell types |
+| Within-type stability | Do not depend on a few atypical cells |
+| Transferability | Resist differences between platforms |
+| Numerical stability | Estimate the moments without degeneracy |
+| Complementarity | Add useful information in combination with the other genes |
+
+: Properties sought for a gene of the panel. {#tbl-fs-gene-properties}
 
 ## Comparison of second-generation methods {#sec-fs-review-table}
 
@@ -458,7 +480,10 @@ DeCovarT builds on these methods in three ways.
   markers break identifiability under gene-wise platform ratios
   (@sec-fs-cross-platform); DWLS and DECALS still build marker-only
   signatures. DeCovarT removes perfect markers with the presence gate
-  and weights the remaining genes.
+  and weights the remaining genes. A perfect marker is a gene expressed
+  in one cell type and absent from all the others. Enriched genes and
+  differentially expressed genes stay eligible: the gate removes only
+  the zero and single-cell patterns of @eq-fs-presence.
 
 
 {{< pagebreak >}}
@@ -489,7 +514,14 @@ methods (@tbl-fs-review), not defaults of DeCovarT.
   only if it is independent of the test statistic under the null
   [TODO-cite: Bourgon, Gentleman & Huber 2010, PNAS, doi:10.1073/pnas.0914005107; not in Zotero]{.highlight};
   a filter computed on all cells without labels meets this condition,
-  a filter computed per type does not.
+  a filter computed per type does not. DeCovarT does not remove
+  sex-chromosome, ribosomal or cell-cycle genes on principle. In a
+  developmental system, proliferation, metabolism and the cell cycle are
+  part of the cell state, and the normalisation of
+  @fangExtrinsicBiologicalStochasticity2025 can erase extrinsic
+  biological variability together with technical noise. Modelling that
+  variability instead of removing it is discussed in
+  [5.3](05-3-extensions-roadmap.html#sec-archetypes).
 
 ## Multi-mapping (fractional) counts {#sec-fs-fractional}
 
@@ -516,6 +548,10 @@ The genes are therefore kept, with their fractional counts.
   `tximport` estimates, which are "possibly fractional"
   [TODO-cite: Soneson, Love & Robinson 2015, F1000Research, doi:10.12688/f1000research.7563.2; not in Zotero]{.highlight}.
   No reference recommends rounding up.
+
+Splitting one UMI over several genes creates artificial correlations
+between those genes. This matters for DeCovarT, which estimates the
+within-type covariance from the same counts.
 
 ## Prior-knowledge markers {#sec-fs-prior-markers}
 
@@ -562,8 +598,10 @@ show what the gate excludes.
   and column $g$ of $\boldsymbol{V}_j$ are zero: $\boldsymbol{V}_j$ is
   singular ($\det\boldsymbol{V}_j=0$), the correlation
   $v_{gh}/\sqrt{v_{gg}v_{hh}}$ is $0/0$ and so undefined, and the fitted
-  type-$j$ Gaussian is degenerate, a point mass in coordinate $g$. Its
-  likelihood is unbounded, so no maximum-likelihood estimate exists.
+  type-$j$ Gaussian is degenerate, a point mass in coordinate $g$. This
+  statement concerns the Gaussian fitted to the single-cell reference;
+  the consequence for the bulk likelihood is derived in
+  @sec-fs-presence-zero-bulk.
 - **Detected in a single cell $c$.** With count $a$ in that cell, the
   centred counts of $g$ are $a(\boldsymbol{e}_c-\mathbf{1}/C_j)$, and
   its correlation with any gene $h$ is
@@ -579,7 +617,11 @@ cells in every type, which excludes both cases. It does not
 make $\boldsymbol{V}_j$ invertible: $\operatorname{rank}\boldsymbol{V}_j\le
 \min(C_j-1,G)$, so $\boldsymbol{V}_j$ is singular whenever $G\ge C_j$ or
 genes satisfy an exact linear relation, and shrinkage is still needed
-([3.2](03-2-covariance-network-estimation.html)). Nor does it make
+([3.2](03-2-covariance-network-estimation.html)). The
+Schäfer–Strimmer shrinkage covariance estimator
+[@schäferShrinkageApproachLargescale2005] shrinks the correlations and
+keeps the empirical variances, so shrinkage cannot repair a zero
+variance. Nor does the gate make
 $\boldsymbol{p}$ identifiable, which requires a non-singular Fisher
 information for $\boldsymbol{p}$
 ([1.2](01-2-population-inference.html#sec-identifiability)). The gate
@@ -587,7 +629,120 @@ also removes perfect markers, whose effect under gene-wise platform
 ratios is in @sec-fs-cross-platform.
 :::
 
-[TODO (reply to Elias, 2026-11-20): alternative to exclusion for a gene never detected in a type: a Gamma–Poisson posterior mean $\alpha/(\beta+L)$, with $L$ the summed library sizes of the type ($1/L$ flat prior, $1/(2L)$ Jeffreys; ledger V47f). The within-type variance would still need a prior.]{.highlight}
+### Cost of the second condition for rare cell types {#sec-fs-presence-rare}
+
+Take independent genes (diagonal within-type covariance) and two cell
+types $A$ and $B$. In the Gaussian single-cell model
+([2.2](02-2-single-cell-inference.html#eq-sc-model)), gene $g$ gives the
+Fisher information on $p_A$
+
+$$
+I_g(p_A)=\frac{c^{2}\,(\mu_{gA}-\mu_{gB})^{2}}{\phi\,v_g(p_A)}
++\frac12\left(\frac{\sigma^{2}_{gA}-\sigma^{2}_{gB}}{v_g(p_A)}\right)^{2},
+\qquad v_g(p_A)=p_A\sigma^{2}_{gA}+(1-p_A)\sigma^{2}_{gB}.
+$$ {#eq-fs-info-fisher}
+<!-- chk: V49i -->
+
+For a perfect marker of $A$ ($\mu_{gB}=\sigma^{2}_{gB}=0$), $v_g=p_A\sigma^{2}_{gA}$.
+The first term then grows as $1/p_A$ and the second as $1/p_A^{2}$.
+Perfect markers are thus the most informative genes for rare cell types,
+and the second condition of @eq-fs-presence removes them, so the panel
+leans towards abundant cell types. Near a face of the simplex the
+information diverges as $1/p_A$ and $1/p_A^{2}$, so Newton and L-BFGS-B
+steps become unstable. The matrix $\boldsymbol{S}_W(\boldsymbol{p})$ stays
+positive definite inside the simplex and becomes singular at $p_A=0$.
+<!-- chk: V47e -->
+Gate 2 remains the method: it protects
+the within-type covariance and the identifiability argument above. The
+cost is a loss of information on rare cell types, not a flaw of the
+estimator. Many exclusions also reflect detection power rather than
+biological absence, because a gene missing from the smallest cell type is
+lost by the gate.
+
+Perfect markers raise no identifiability problem in DeCovarT, which
+has one scale factor $c_i$ per bulk sample. When every type has at least
+one perfect marker, the reference mean matrix $\tilde{\boldsymbol{\mu}}$
+is block diagonal, with one block per type, and has rank $J$. A single
+$c_i$ per sample cannot absorb a type-specific factor. A perfect marker of
+type $j$ carries information on $p_{ji}$ of order $n_i/p_{ji}$
+(@eq-fs-single-marker), so it is among the most informative genes of the
+panel. The case changes once the model has a free platform ratio per gene
+(@sec-fs-cross-platform). A variant that applies the gate only at the post hoc
+stage is listed in @sec-fs-multivariate.
+
+### A cell type absent from the bulk {#sec-fs-presence-zero-bulk}
+
+A likelihood that tends to $-\infty$ at the boundary of the simplex is
+unbounded below. It acts as a barrier, and the maximum stays inside the
+simplex. The harmful degeneracy is the opposite one, a supremum equal to
+$+\infty$. Take the profile log-likelihood of the
+[single-cell model](02-2-single-cell-inference.html#eq-sc-profile-recap)
+with the scale $\phi$ concentrated out,
+
+$$
+\ell(\boldsymbol{p})=-\frac{G}{2}\log\hat\phi(\boldsymbol{p})-\frac12\log\det\boldsymbol{S}_W(\boldsymbol{p}),
+\qquad
+\hat\phi(\boldsymbol{p})=\frac{1}{G}\,\boldsymbol{r}^{\top}\boldsymbol{S}_W(\boldsymbol{p})^{-1}\boldsymbol{r},
+$$ {#eq-fs-loglik-profile}
+<!-- chk: V49j -->
+
+with $\boldsymbol{r}=\boldsymbol{y}-c\tilde{\boldsymbol{\mu}}\boldsymbol{p}$,
+and a perfect marker $g$ of $A$ whose modelled variance
+$\varepsilon=p_A\sigma^{2}_{gA}$ tends to 0.
+
+- If the bulk expresses the marker ($y_g>0$), $r_g^{2}/\varepsilon\to\infty$,
+  so $\hat\phi\sim y_g^{2}/(G\varepsilon)$ and
+  $\ell\approx-\tfrac{G-1}{2}\lvert\log\varepsilon\rvert\to-\infty$.
+  The boundary is a barrier that repels $p_A$.
+- If the bulk is exactly 0 on the marker, the residual vanishes with
+  $p_A$ and $-\tfrac12\log\varepsilon\to+\infty$. The likelihood is then
+  unbounded above and no maximum-likelihood estimate exists.
+
+The likelihood is therefore unbounded, in the harmful direction, only when
+the bulk is exactly 0 on a perfect marker. The presence gate removes these
+genes, so the case stays hypothetical here. The scope is the bulk
+likelihood; the degenerate Gaussian of the reference is the statement of
+@sec-fs-presence.
+
+### Genes never detected: a Gamma–Poisson reading {#sec-fs-presence-gamma-poisson}
+
+A single-cell zero is not proof that the transcript is absent. Capture
+efficiency, ambient RNA, doublets and annotation errors all separate the
+observed count from the true expression. One way to keep a gene that is
+never detected in a cell type models the uncertainty of the zeros. Give
+the expression rate $r$ a $\mathrm{Gamma}(\alpha,\beta)$ prior and let the
+counts follow a Poisson law. After zero counts over a total exposure $L$
+(the summed library sizes of the cell type), the posterior mean is
+
+$$
+\mathbb{E}(r\mid X=0)=\frac{\alpha}{\beta+L}.
+$$ {#eq-fs-gamma-poisson}
+<!-- chk: V49a, V49b -->
+
+This mean is not zero and decreases as $L$ grows: the more we sequence
+without seeing the gene, the lower its true expression probably is. A flat
+$1/L$ prior and a Jeffreys $1/(2L)$ prior are special cases (ledger V47f).
+The within-type variance would still need a prior.
+
+Three sources of variability should stay separate: biological variability
+between cells, uncertainty on the expression parameters and measurement
+noise. A hierarchical Bayesian model, with priors on the means, the
+dispersions and the capture efficiencies, fits this aim. A variance floor
+or a penalised likelihood remain frequentist options. We reject
+pseudocounts, which carry no probabilistic justification.
+
+The Gamma prior gives a variance floor with a probabilistic reading. For
+a gene with zero counts in type $j$, we would set the mean and the
+variance of that type equal to $\mathbb{E}(r\mid X=0)$, as for a Poisson
+law, that is $1/L$ for a flat prior and $1/(2L)$ for a Jeffreys prior.
+<!-- chk: V47f -->
+A rigorous justification moves from frequentist to Bayesian inference.
+A frequentist reading remains: the penalty of the lasso or the ridge is a
+prior whose mode is the penalised estimate, so the floor reads as a
+regularisation of the within-type covariance. We would compare fits with
+and without perfect markers, with the floor added so that the problem stays
+well defined. This extension is a perspective, not implemented, and not
+part of DeCovarT.
 
 
 {{< pagebreak >}}
@@ -769,6 +924,18 @@ consequences follow.
 
 : Four tests of the type effect for one gene. $C$ is the number of cells and $J$ the number of types. {#tbl-fs-tests}
 
+Welch's $G$ weights each type mean by $w_j=C_j/s_j^{2}$, with $C_j$ the
+number of cells of type $j$ and $s_j^{2}$ the variance of its Pearson
+residuals $r_{gc}$ of $M_0$. A type that is variable or rare has a less
+precise mean and a lower weight:
+
+$$
+G=\frac{\dfrac{1}{J-1}\sum_j w_j(\bar r_j-\bar r_w)^{2}}
+{1+\dfrac{2(J-2)}{J^{2}-1}\sum_j\dfrac{(1-w_j/W)^{2}}{C_j-1}},
+\qquad W=\sum_j w_j,\quad \bar r_w=\frac{1}{W}\sum_j w_j\bar r_j .
+$$ {#eq-fs-welch-g}
+<!-- chk: V49d -->
+
 When the NB variance function itself fails, quasi-likelihood with an
 empirical variance function is the fallback
 [@agrestiFoundationsLinearGeneralized2015]. When the *shape* differs
@@ -810,11 +977,24 @@ cells.
   type-specific variances, and a label permutation does not reproduce
   them. $G$ stays approximately pivotal, so its permutation $p$-value
   remains close to its nominal level.
+- **The combination is the contribution.** Permuting a studentised
+  statistic is not new
+  [@chungExactAsymptoticallyRobust2013; @winklerPermutationInferenceGeneral2014;
+  @freedmanNonstochasticInterpretation1983]. What we add is the
+  combination of Welch's $G$ with a Freedman–Lane permutation of the
+  Pearson residuals, applied to the type effect of every gene.
 - **One permutation for all genes.** The same $B$ permutations of the
   cell labels are applied to every gene. Each gene keeps its marginal
   distribution and its dependence on the other genes; only the link with
   the label is broken. Shuffling genes, or shuffling within cells, does
   not produce that null.
+- **Meaning of the false discovery rate.** Benjamini–Hochberg at level
+  $q$ controls, under its conditions, the expected share of false
+  discoveries among the genes retained
+  [@benjaminiControllingFalseDiscovery1995]. It does not mean that each
+  retained gene has a 95 % chance of being differentially expressed. We
+  apply it at each time point separately. The union of the panels across
+  time points carries no global false discovery rate guarantee.
 - **Smallest $p$-value.** With
   $p_g=(1+\#\{G^{*}_g\ge G_g\})/(B+1)$, the smallest attainable value
   is $1/(B+1)$. For smaller $p$-values, a generalised Pareto fit to the
@@ -887,6 +1067,10 @@ null is true. On real data the null is built by permuting the labels.
   low-count genes have flatter histograms.
 
 ### The four tests on simulated counts {#sec-fs-tests-simulation}
+
+The choice of Welch's $G$ rests on calibration, not on power. The
+simulation covers a dispersion that varies between types; laws other
+than the negative binomial remain to be simulated.
 
 The tests rank genes by the same type effect, so their gene orders
 should agree; @fig-fs-type-tests measures how far they do. The
@@ -965,14 +1149,124 @@ the same specimen). The reviewed methods handle it in four ways.
 - **Normalisation only.** ReDeconv applies gene-length normalisation to
   the bulk only [@luTranscriptomeSizeMatters2025, p. 2].
 
-Gene-wise ratios have a price. MEAD shows that the proportions are not
-identifiable when all genes are perfect markers and gene-wise ratios
-are allowed: rescaling the ratios of the markers of type $j$ by a
-common factor is absorbed by the proportions
-[@xieStatisticalInferenceCell2026, p. 7]. The presence gate
+Gene-wise ratios have a price. With a free ratio per gene, the first-moment
+model is
+
+$$
+\mathbb{E}(\boldsymbol{y}_{\cdot i})=c_i\tilde{\boldsymbol{B}}\tilde{\boldsymbol{\mu}}\boldsymbol{p}_{\cdot i},
+\qquad \tilde{\boldsymbol{B}}=\operatorname{diag}(\tilde b_1,\ldots,\tilde b_G).
+$$ {#eq-fs-mead-model}
+
+Identifiability is a property of the model, not of an estimator
+([S1](S1-identifiability.html#sec-identifiability-definition)).
+
+::: {#prp-fs-mead}
+## Identifiability with free platform ratios [@xieStatisticalInferenceCell2026, Theorem 1, p. 7]
+
+For $N\ge J$ samples whose composition matrix has rank $J$, the
+composition of @eq-fs-mead-model is identifiable if and only if (a)
+$\tilde{\boldsymbol{\mu}}$ has rank $J$, and (b) for every partition
+$\{I_1,\ldots,I_t\}$ of the genes with $t\ge2$,
+$\sum_{s=1}^{t}\operatorname{rank}(\tilde{\boldsymbol{\mu}}_{I_s})>J$,
+where $\tilde{\boldsymbol{\mu}}_{I_s}$ holds the rows of
+$\tilde{\boldsymbol{\mu}}$ indexed by $I_s$.
+:::
+
+When all genes are perfect markers, condition (b) fails and the proportions
+are not identifiable: rescaling the ratios of the markers of type $j$ by a
+common factor is absorbed by the proportions. The presence gate
 (@sec-fs-presence) excludes these genes. Modelling a gene-wise or
 module-wise scale $\tilde b_g$ inside DeCovarT is a perspective of
 [5.3](05-3-extensions-roadmap.html).
+
+**A two-marker counterexample.** A model is identifiable if two different
+parameter values never give the same law of the data. The mean bulk
+expression of a perfect marker of $A$ depends on its reference mean, on
+$p_A$ and on a possible gene-wise multiplicative factor $b_g$ that
+corrects the difference between single-cell and bulk measurement. If
+that factor is free, two compositions can produce exactly the same bulk,
+and the signal cannot be attributed to composition or to the measurement
+efficiency of the gene. Take two cell types and two perfect markers, one
+per type, with reference mean 100 in its own type. The observed bulk is
+20 for the marker of $A$ and 80 for the marker of $B$. Without
+correction ($b_g=1$), $100\,p_A=20$ gives $p_A=0.2$. For any assumed
+$p_A=p$, the factors
+
+$$
+b_A=\frac{0.2}{p},
+\qquad
+b_B=\frac{0.8}{1-p}
+$$ {#eq-fs-two-marker}
+
+reproduce the two observed values exactly, so every composition is
+compatible with the data. For $p=0.4$ the factors are $0.5$ and $4/3$.
+Three caveats limit the scope.
+
+- Without a free gene-wise factor, as in DeCovarT, perfect markers are
+  very informative and the model stays identifiable. The problem arises
+  with a free factor per gene, as in MEAD
+  [@xieStatisticalInferenceCell2026].
+- A known correction (gene length, for example) applied in the same way
+  to the data and to the moments preserves identifiability.
+- The second moments that DeCovarT uses can restore identifiability when
+  the means alone do not suffice.
+
+**General construction.** Let $I_j$ be the set of perfect markers of type
+$j$, with $\tilde\mu_{gj}>0$ for $g\in I_j$ and $\tilde\mu_{g\ell}=0$ for
+$\ell\ne j$. Ordering the genes by type, $\tilde{\boldsymbol{\mu}}$ is
+block diagonal and each block of genes depends on one proportion only.
+Only the simplex constraint links the blocks. For any $\boldsymbol{\kappa}>0$,
+one factor per type, set
+
+$$
+\tilde b'_g=\frac{\tilde b_g}{\kappa_j}\ (g\in I_j),\qquad
+p'_{ji}=\frac{\kappa_jp_{ji}}{\sum_\ell\kappa_\ell p_{\ell i}},\qquad
+c'_i=c_i\sum_\ell\kappa_\ell p_{\ell i}.
+$$ {#eq-fs-mead-counter}
+
+For $g\in I_j$ one type contributes to the mean, and the factors $\kappa_j$
+and $\sum_\ell\kappa_\ell p_{\ell i}$ cancel:
+$c'_i\tilde b'_g\tilde\mu_{gj}p'_{ji}=c_i\tilde b_g\tilde\mu_{gj}p_{ji}$.
+The mean is unchanged and $\boldsymbol{p}'\ne\boldsymbol{p}$ as soon as the
+$\kappa_j$ differ. Condition (b) fails because the partition
+$\{I_1,\ldots,I_J\}$ gives $\sum_j\operatorname{rank}(\tilde{\boldsymbol{\mu}}_{I_j})=J$.
+<!-- chk: V47d -->
+Perfect markers for every gene are unrealistic except for types at very low
+resolution that are fully differentiated. That is not the case of the
+gastruloids, where the types form a continuum. The first moments alone lose
+identifiability, which is the situation of the estimating equation of
+`MEAD`. A single type known only through its markers has an isolated block
+and the same loss. The other genes identify $\boldsymbol{p}$ if they alone form
+a matrix of rank $J$.
+
+The second moments break the $\boldsymbol{\kappa}$-invariance, but only at order 1.
+With a ratio applied to both moments, the variance of a perfect marker of
+type $j$ is $\tilde b_g^2\phi_i\Sigma_{W,j,gg}p_{ji}$. The transformation
+multiplies it by $1/(\kappa_j\sum_\ell\kappa_\ell p_{\ell i})$, a factor
+that depends on $j$ and that a $\phi_i$ common to all genes cannot offset.
+
+**One marker gene.** Let $g$ be a perfect marker of type $j$ among variable
+genes, with bulk mean $c_i\tilde b_g m\,p_{ji}$ and bulk variance
+$\phi_i s\,p_{ji}$. Its own information on $p_{ji}$ has a Mahalanobis term
+and a covariance-derivative term,
+
+$$
+I_g=\underbrace{\frac{n_i m^2}{p_{ji}\,s}}_{I^{\mathrm{Mah}}}
++\underbrace{\frac{1}{2p_{ji}^{2}}}_{I^{\mathrm{cov}}},
+\qquad
+I_{g\mid\tilde b_g}=\frac{1}{2p_{ji}^{2}}\ \text{if }\tilde b_g\text{ is free (Schur complement)},
+$$ {#eq-fs-single-marker}
+<!-- chk: V48g -->
+
+with $c_i^2/\phi_i=n_i$ and $\tilde b_g=1$ at the evaluation point. Without
+a gene-wise factor, this gene identifies $p_{ji}$ alone, and its information
+diverges as $p_{ji}\to0$, a face where $\boldsymbol{S}_W$ is singular. With a
+free $\tilde b_g$, the factor absorbs the whole $O(n_i)$ information of the
+mean, and only the $O(1)$ information of the variance remains, which is
+negligible asymptotically.
+
+Our interest is not to depend on genes whose interpretation rests on a
+strong assumption of comparability between platforms.
 
 DeCovarT's tier (iii) has two parts: influence diagnostics for cells
 and genes (@sec-fs-leverage), and a bulk filter whose thresholds come
@@ -2311,6 +2605,16 @@ depends on $\boldsymbol{\mu}\boldsymbol{p}$ and on the covariance
 mixture, so this is the geometry of the model; it is also why the stage
 is post hoc.
 
+::: {#nte-fs-gate-post-hoc .callout-note}
+## Presence gate at the post hoc stage only (not implemented)
+
+The presence gate costs information on rare cell types
+(@sec-fs-presence-rare). One option applies the gate only at the post hoc
+stage (contrasts and ranking) and keeps the excluded genes in the
+deconvolution panel with a variance floor. This is a perspective, not an
+implemented part of DeCovarT.
+:::
+
 ::: {#wrn-fs-circularity .callout-warning}
 ## Circularity
 
@@ -2692,6 +2996,27 @@ input: the selected gene set acts as prior information (Maugé & Ventre
 2026, p. 27).
 
 
+## Validation agenda {#sec-fs-validation-agenda}
+
+Two checks remain open.
+
+- **Partial nulls.** A global permutation of the labels does not
+  necessarily give the null law of a contrast when some cell types differ
+  and others do not. Simulate for example $A=B$ with $C$ different, or $A$
+  equal to the mean of $B$ and $C$ while $B$ and $C$ differ, and check the
+  error control of the whole hierarchical procedure.
+- **Lineage and time are confounded.** In the Suppinger reference, the
+  cell line is confounded with the time point (B-S and SBR at 48 h, SBR
+  alone at 72 h, B-S alone at 96 h), so a comparison across time points
+  also compares lines. Cells of one specimen are not independent
+  biological replicates
+  [@zimmermanPracticalSolutionPseudoreplication2021;
+  @squairConfrontingFalseDiscoveries2021]; the procedure says which genes
+  separate the cell types of this reference, not that the differences
+  replicate in other specimens. Independent replicates would allow a
+  pseudo-bulk validation per specimen and cell type.
+
+
 {{< pagebreak >}}
 
 # Appendix {.appendix}
@@ -2722,6 +3047,8 @@ $$ {#eq-fs-posthoc-hypotheses}
   geometric mean. Equal weights make the contrast a property of the
   types, not of how many cells of each type were captured; a
   cell-weighted average would change with the composition of the slot.
+  At 48 h, a mean weighted by cell counts would compare each type
+  almost only with the epiblast, the largest type.
 - $B_{gj}$ (unique superiority) is the stronger claim. It implies
   $A_{gj}$, since the average of the $J-1$ positive differences is
   positive; the converse fails (means 10, 8, 1, 1 make both of the first
@@ -2826,6 +3153,17 @@ Holm on the $A$ family. `graphicalMCP::graph_test_shortcut()` runs it
 
 ![Within-gene graph for $J=3$ types. Enrichment hypotheses $A_j$ (blue, initial weight $1/3$) pass their weight to the unique-superiority hypothesis $B_j$ of the same type (weight 1, a fixed sequence); each $B_j$ passes its weight to the two other enrichment hypotheses (weight $1/2$). The graph is tested at the stage-wise level $\\alpha_I$ of @eq-fs-alpha-stage.](figures/tikz/fig-fs-posthoc-graph.svg){#fig-fs-posthoc-graph fig-alt="Graph with three blue boxes A1, A2, A3 in a top row, each labelled with weight one third, and three grey boxes B1, B2, B3 below, each with weight zero. A solid arrow of weight one goes from each A down to the B of the same type. Dashed arrows of weight one half go from each B up to the two other A boxes."}
 
+The direction of the test depends on the aim (@tbl-fs-posthoc-direction).
+
+| Aim | Approach |
+|---|---|
+| Gene selection for deconvolution | Two-sided or omnibus |
+| Positive biological programmes | One-sided |
+| Loss of transcriptional programmes | One-sided, negative |
+| Very specific markers | Comparison with each other type |
+
+: Test direction by aim. {#tbl-fs-posthoc-direction}
+
 **Two-sided variant.** $A_{gj}$ and $B_{gj}$ look for genes *above*
 the other types only; a type marked by the loss of a gene is missed. The
 two-sided hypotheses keep the same contrasts:
@@ -2874,6 +3212,175 @@ calibrated there.
 | Knockoffs | Select genes that predict the type given the other genes, a conditional question, not a marginal type effect per gene. A group version on gene modules or enriched gene sets is a perspective [TODO-cite: Barber & Candès 2015, Controlling the false discovery rate via knockoffs, Ann. Stat. 43(5):2055-2085, doi:10.1214/15-AOS1336]{.highlight}. |
 
 : Post hoc strategies considered and dropped. {#tbl-fs-posthoc-dropped}
+
+## Empirical Bayes and DESeq2: shrinkage and all-zero types {#sec-fs-deseq2-eb .appendix}
+
+A cell type that is entirely zero for a gene is common in bulk
+differential expression (a gene switched off by a knock-out, a
+tissue-specific gene). DESeq2 [@loveModeratedEstimationFold2014a] handles
+it by borrowing information from the other genes. This section describes
+that machinery and how it transposes to DeCovarT.
+
+::: {#def-fs-empirical-bayes}
+## Empirical Bayes
+
+Let $\beta_1,\ldots,\beta_G$ be one parameter per gene, observed through
+estimates $\hat\beta_g$ of law $p(\hat\beta_g\mid\beta_g)$, with a common
+prior $g(\cdot\,;\eta)$ of unknown hyperparameter $\eta$. The empirical
+Bayes approach estimates $\eta$ over all genes by maximising the marginal
+likelihood
+
+$$
+\hat\eta=\arg\max_{\eta}\ \prod_{g=1}^{G}\int p(\hat\beta_g\mid\beta)\,g(\beta;\eta)\,\mathrm{d}\beta ,
+$$ {#eq-fs-empirical-bayes}
+
+then applies Bayes' rule to each gene with $g(\cdot\,;\hat\eta)$
+[@efronSteinSEstimation1973]. Information is borrowed across genes, not
+across the groups of one gene.
+:::
+
+**The DESeq2 model.** With $g$ the gene, $c$ the sample and $x_{cr}$ the
+design matrix,
+
+$$
+x_{gc}\sim\mathrm{NB}(\mu_{gc},\alpha_g),\qquad
+\mu_{gc}=s_{c}\,q_{gc},\qquad
+\log_2 q_{gc}=\sum_r x_{cr}\beta_{gr},
+$$ {#eq-fs-deseq2-model}
+
+where $\alpha_g=1/\psi_g$ is the DESeq2 dispersion. It is common to all
+groups of a gene, so a group without variance does not make it degenerate
+as long as the other groups vary. It is then shrunk towards a trend
+shared by genes of similar mean expression $\bar\mu_g$:
+
+$$
+\log\alpha_g\sim\mathcal{N}\bigl(\log\alpha_{\mathrm{tr}}(\bar\mu_g),\,\sigma_d^{2}\bigr),
+\qquad
+\alpha_{\mathrm{tr}}(\bar\mu)=a_0+\frac{a_1}{\bar\mu}.
+$$ {#eq-fs-deseq2-dispersion}
+
+The gene-wise estimate maximises the Cox–Reid adjusted profile likelihood
+[@coxParameterOrthogonalityApproximate1987], and the final value is the
+maximum a posteriori. A gene whose estimate lies more than two residual
+standard deviations above the trend keeps its own estimate, and a floor
+of $10^{-8}$ prevents a null dispersion. The procedure is empirical Bayes
+(@def-fs-empirical-bayes).
+
+**Contrast between two types (Wald test).** For an all-zero group the
+maximum-likelihood estimate of its coefficient diverges to $-\infty$.
+DESeq2 adds no pseudocount. By default the coefficients are fitted under
+a very wide normal prior (standard deviation 1,000 on the $\log_2$ fold
+change), which keeps the estimate finite but huge, with a huge standard
+error. The Wald $z$ and the log fold change then say nothing, and
+`results()` sets the log fold change to 0 only when both compared groups
+are zero. Three shrinkage rules for the log fold change are offered, all
+empirical Bayes.
+
+- `normal`, the 2014 version: $\beta_{gr}\sim\mathcal{N}(0,\sigma_r^{2})$,
+  with $\sigma_r$ fitted on the upper 5 % quantile of
+  $\lvert\hat\beta_{gr}\rvert$.
+- `apeglm` [@zhuHeavyTailedPrior2019], a heavy-tailed Cauchy prior and
+  the posterior mode:
+  $$
+  \beta_{gk}\sim\mathrm{Cauchy}(0,S_k),
+  \qquad
+  \tilde{\boldsymbol\beta}_g=\arg\max_{\boldsymbol\beta}\Bigl\{\ell_g(\boldsymbol\beta)+\sum_k\log p(\beta_k;S_k)\Bigr\},
+  $$ {#eq-fs-apeglm}
+  where $\ell_g$ is the NB log-likelihood of the gene and the scale $S_k$
+  is estimated from the estimates of all genes. A Laplace approximation
+  gives the posterior standard deviation. The heavy tails leave a large,
+  well-estimated effect almost intact and pull a poorly estimated effect
+  towards 0.
+- `ashr` [@stephensFalseDiscoveryRates2016] uses only the estimate
+  $\hat\beta_g$ and its standard error $\hat s_g$, with a prior that is
+  unimodal at 0: a mixture of a point mass at 0 and Gaussians on a fixed
+  grid $\sigma_1<\cdots<\sigma_K$:
+  $$
+  \begin{aligned}
+  \hat\beta_g\mid\beta_g&\sim\mathcal{N}(\beta_g,\hat s_g^{2}),
+  \qquad
+  g(\cdot\,;\boldsymbol\pi)=\pi_0\,\delta_0+\sum_{k=1}^{K}\pi_k\,\mathcal{N}(0,\sigma_k^{2}),\\
+  \hat{\boldsymbol\pi}&=\arg\max_{\boldsymbol\pi}\prod_{g}\sum_{k=0}^{K}\pi_k\,\mathcal{N}\bigl(\hat\beta_g;0,\sigma_k^{2}+\hat s_g^{2}\bigr)
+  \quad(\sigma_0=0),\\
+  \mathbb{E}(\beta_g\mid\hat\beta_g)&=\sum_{k=1}^{K}w_{gk}\,\frac{\sigma_k^{2}}{\sigma_k^{2}+\hat s_g^{2}}\,\hat\beta_g,
+  \qquad
+  w_{gk}\propto\hat\pi_k\,\mathcal{N}\bigl(\hat\beta_g;0,\sigma_k^{2}+\hat s_g^{2}\bigr).
+  \end{aligned}
+  $$ {#eq-fs-ashr}
+  <!-- chk: V50a -->
+  The weights $w_{gk}$ are normalised over $k=0,\ldots,K$; the point mass
+  at 0 contributes nothing to the mean. The local false sign rate is
+  $\mathrm{lfsr}_g=\min\{\Pr(\beta_g\ge0\mid\hat\beta_g),\Pr(\beta_g\le0\mid\hat\beta_g)\}$.
+
+For an all-zero group, $\hat s_g$ explodes, the factor
+$\sigma_k^{2}/(\sigma_k^{2}+\hat s_g^{2})$ tends to 0 and the log fold
+change is pulled towards 0. Shrinkage makes the contrast finite by
+declaring it uncertain. It does not use the information "absent from this
+type" that a perfect marker carries.
+
+**Omnibus likelihood-ratio test.** To ask whether a gene changes in at
+least one of $k$ groups, as in a one-way ANOVA, DESeq2 compares the full
+model with the intercept-only model at the same dispersion:
+
+$$
+D_g=2\bigl\{\ell_g(\text{full})-\ell_g(\text{reduced})\bigr\}
+\ \underset{H_0}{\sim}\ \chi^{2}_{k-1}.
+$$ {#eq-fs-deseq2-lrt}
+<!-- chk: V50b, V50c -->
+
+The degrees of freedom are the difference of the residual degrees of
+freedom of the two models, here $k-1$. An all-zero group does not hinder
+this test: the contribution of a zero to the likelihood,
+$\log\Pr(X=0)=-\alpha^{-1}\log(1+\alpha\mu)$, tends to 0 as $\mu\to0$ and
+stays finite. A gene that is null in one group and expressed elsewhere
+therefore receives a small $p$-value. The `log2FoldChange` column shown
+with a likelihood-ratio test reports one coefficient (the last of the
+design) and is unrelated to the $p$-value.
+
+**Modelling the zeros separately.** Instead of shrinking an infinite log
+fold change, one can separate the origin of the zeros. Two families exist,
+here for type $j$ and a count law $f$ (NB or Poisson).
+
+- The zero-inflated mixture [@lambertZeroInflatedPoisson1992] adds
+  structural zeros of probability $\pi_j$:
+  $$
+  \Pr(X=0)=\pi_j+(1-\pi_j)f(0;\mu_j),
+  \qquad
+  \Pr(X=k)=(1-\pi_j)f(k;\mu_j)\quad(k\ge1).
+  $$ {#eq-fs-zinb}
+  For an all-zero group the likelihood is maximal at the boundary
+  ($\pi_j=1$ or $\mu_j=0$), and the two parameters cannot be separated
+  from that group.
+- The hurdle model [@mullahySpecificationTestingSome1986] draws all zeros
+  from a binary part and the positive counts from a zero-truncated law:
+  $$
+  \Pr(X=0)=\pi_j,
+  \qquad
+  \Pr(X=k)=(1-\pi_j)\,\frac{f(k;\mu_j)}{1-f(0;\mu_j)}\quad(k\ge1).
+  $$ {#eq-fs-hurdle}
+  <!-- chk: V50d -->
+  It separates two questions. Detection (the share of positive cells per
+  type) stays defined and very informative for a perfect marker. The
+  level, measured on positive cells only, is undefined for a type with no
+  positive cell. MAST [@finakMASTFlexibleStatistical2015] follows this
+  logic, with a Gaussian on the positives.
+
+Requiring at least two positive cells per type, as the presence gate does,
+is what is needed to estimate the mean and variance of the positive part
+of a hurdle model. Such a model would keep perfect markers in the
+detection part without an infinite log fold change. The limit is that, in
+droplet UMI data, the zeros are largely explained by NB sampling, without
+inflation [@svenssonDropletScRNAseqNot2020]. A hurdle model is then
+justified by the question (presence against level), not by an excess of
+zeros.
+
+**Transposition to DeCovarT.** Our tests run on the cells of one specimen,
+with a gene-wise dispersion that is not shrunk for the likelihood-ratio
+test and for Welch's $G$ (the quasi-likelihood $F$ does shrink it).
+Declining to shrink log fold changes requires the presence gate at the
+post hoc stage. Since `ashr` needs only an estimate and its standard
+error, it could be applied to the contrasts $\hat\Delta_{gj}$
+(@eq-fs-posthoc-hypotheses) of Welch's test.
 
 ## Classifier-based marker selection: choices {#sec-fs-classifier-theory .appendix}
 

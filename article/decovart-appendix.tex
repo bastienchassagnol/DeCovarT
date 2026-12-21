@@ -1,0 +1,1071 @@
+% Supplementary information of decovart.tex, compiled as its own PDF.
+% Build decovart.tex first: xr-hyper reads decovart.aux for the M- labels,
+% and decovart.tex reads decovart-appendix.aux for the SI- labels.
+\RequirePackage{xr-hyper}
+\documentclass[numbered,webpdf,contemporary,large]{oup-authoring-template}
+\pdfminorversion=5
+
+\usepackage{booktabs}
+\usepackage{tabularx}
+\input{macros}
+\externaldocument[M-][decovart.pdf]{decovart}
+\newcommand{\vignette}[2]{%
+  \href{https://bastienchassagnol.github.io/DeCovarT/articles/#1}{#2}}
+\newcommand{\repo}[2]{%
+  \href{https://github.com/bastienchassagnol/DeCovarT/#1}{#2}}
+\newcommand{\repro}[2]{%
+  \href{https://github.com/bastienchassagnol/DeCovarT_reproducibility/#1}{#2}}
+\newcommand{\societylogo}{}
+\renewcommand{\dblfloatpagefraction}{0.5}
+\renewcommand{\floatpagefraction}{0.5}
+\renewcommand{\thesection}{\Alph{section}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\theequation}{S\arabic{equation}}
+
+\makeatletter\global\@numbibtrue\makeatother
+\hypersetup{colorlinks=true, linkcolor=blue!50!black,
+  citecolor=blue!50!black, urlcolor=blue!50!black}
+
+\begin{document}
+
+\journaltitle{Bioinformatics}
+\pubyear{}
+\copyrightyear{}
+\appnotes{Supplementary information}
+\subtitle{Gene expression}
+
+\title[DeCovarT: supplementary information]{Supplementary information for
+``DeCovarT: a covariance-driven framework for the cellular composition of bulk
+transcriptomes''}
+
+\author[1,2,$\ast$]{Bastien Chassagnol}
+\author[1]{Marielle P\'{e}r\'{e}}
+\author[2]{Gr\'{e}gory Nuel}
+\author[3]{Etienne Becht}
+\author[4]{Elias Ventre}
+\author[1]{Ana\"{i}s Baudot}
+
+\address[1]{\orgdiv{Marseille Medical Genetics (MMG), Systems Biomedicine team},
+  \orgname{Aix-Marseille University, Inserm U1251},
+  \orgaddress{Marseille, \country{France}}}
+\address[2]{\orgdiv{Laboratoire de Probabilit\'{e}s, Statistique et
+  Mod\'{e}lisation (LPSM), UMR 8001},
+  \orgname{Sorbonne Universit\'{e} / CNRS},
+  \orgaddress{Paris, \country{France}}}
+\address[3]{\orgdiv{Centre de Recherche sur l'Inflammation (CRI),
+  UMR 1149},
+  \orgname{Inserm / Universit\'{e} Paris Cit\'{e}},
+  \orgaddress{Paris, \country{France}}}
+\address[4]{\orgdiv{team COMPO},
+  \orgname{Inria},
+  \orgaddress{Marseille, \country{France}}}
+
+\corresp[$\ast$]{Corresponding author.
+\href{mailto:bastien_chassagnol@laposte.net}{bastien\_chassagnol@laposte.net}}
+
+\abstract{%
+Appendices~A to D follow Figures~1 to 4 of the main text: the pipeline and its
+statistical model, the simple simulation, the advanced simulation and the
+gastruloid data.
+Appendix~E lists the pitfalls of the model and the perspectives they open.
+Section, figure and equation numbers without the prefix S refer to the main
+text.
+Symbolic checks are cited by their identifier in the verification ledger of
+the package (V\(nn\)).}
+
+\maketitle
+
+% =========================================================================
+\section{Figure 1: the pipeline and its statistical model}
+\label{app:fig1}
+
+\subsection{Sources of variability and the generative model}
+\label{app:variability}
+
+\textbf{Layers of variability.}
+Supplementary Figure~\ref{fig:variability-sources} summarises why RNA
+expression varies between the cells of one sample, and which part of that
+variation the measurement adds.
+Biological variation comes from the cell types and states, from the bursty
+kinetics of transcription, from the cell cycle and from a cell size shared by
+all genes \cite{kolodziejczykTechnologyBiologySingleCell2015}.
+% Kolodziejczyk et al. 2015, pp. 613-615
+Technical variation comes from the capture of the molecules, which has a
+biological and a technical extrinsic part that only external controls can
+separate \cite{fangExtrinsicBiologicalStochasticity2025}.
+% Fang and Pachter 2025, pp. 1 and 4-5
+
+\begin{figure*}[tp]
+  \centering
+  \includegraphics[width=\textwidth,height=0.55\textheight,
+    keepaspectratio]{figs/figS_variability_sources.pdf}
+  \caption{Sources of variability of single-cell RNA expression.
+    (a) Three kinds of heterogeneous samples, drawn as schematic cells:
+    discrete cell types, a spatial gradient along a tissue and a continuum of
+    cell states along a trajectory.
+    (b) Law of total variance for the measured count \(Y\) of one gene in one
+    cell, with \(X\) its RNA content: a technical part, drawn as a stylised
+    squared coefficient of variation against the mean UMI count (no data),
+    and a biological part with four sources (cell types and states,
+    transcription kinetics with switching rates \(k_{\mathrm{on}}\) and
+    \(k_{\mathrm{off}}\), synthesis \(s\) and degradation \(d\), the cell
+    cycle, and a cell size shared by all genes). Read counts without UMIs
+    also carry the noise of PCR duplicates; that curve is not drawn, since
+    every dataset of this paper uses UMIs. Schematic drawn in TikZ; concepts
+    after \cite{kolodziejczykTechnologyBiologySingleCell2015} and
+    \cite{fangExtrinsicBiologicalStochasticity2025}.}
+  \label{fig:variability-sources}
+\end{figure*}
+
+\textbf{What each assumption covers.}
+The four assumptions of Section~\ref{M-sec:model} assign these layers to the
+parameters of the model.
+Assumption A1, a bulk sample summing \(n_{i}\) independent cells with
+\(n_{i}p_{ji}\) of type \(j\), carries the composition, the only layer the
+deconvolution estimates.
+Assumption A2 places every other biological source inside the cell-type
+signature: transcription kinetics, the cell cycle and a shared cell size make
+the genes of one cell type covary, and these covariances enter
+\(\boldsymbol{\Sigma}_{W,j}\).
+Because \(\boldsymbol{\Sigma}_{W,j}\) is estimated on single-cell counts, it
+also carries the capture noise of the reference protocol.
+Assumption A3 reduces the technical gap between the two protocols to one
+capture ratio \(a_{i}\) per bulk sample, absorbed by the scale factors
+\(c_{i}=a_{i}n_{i}\) and \(\phi_{i}=a_{i}^{2}n_{i}\)
+(Equation~\ref{M-eq:model}).
+Assumption A4 makes the sum over cells approximately Gaussian.
+Appendix~\ref{app:pitfalls} shows where A2 and A3 fail for count data.
+
+\subsection{Within-type covariance by shrinkage}
+\label{app:shrinkage}
+
+\textbf{Why not the sample covariance.}
+The \(C_{j}\) centred cells of type \(j\) sum to zero, so they span at most
+\(C_{j}-1\) directions of the gene space, and the sample covariance has no
+inverse when \(G\ge C_{j}\)
+(\vignette{03-2-covariance-network-estimation.html}{vignette 3.2}, section
+``Why \(\lambda\mathbf{I}\) restores positive definiteness'', checks V60g and
+V49e).
+Even when it can be inverted, the sample covariance is a poor estimate in
+high dimension: Stein showed that the maximum-likelihood estimate of a
+multivariate normal mean can be improved upon in three or more dimensions,
+although it is asymptotically efficient, and the same holds for the
+covariance \cite{schäferShrinkageApproachLargescale2005,%
+efronSteinSEstimation1973}.
+% Schafer and Strimmer 2005, p. 5
+The mean squared error of an estimate is the sum of its squared bias and of its
+variance; the sample covariance is unbiased, so only a lower variance can
+improve it, at the price of some bias
+\cite{schäferShrinkageApproachLargescale2005}.
+% Schafer and Strimmer 2005, eq. 2, p. 6
+
+\textbf{Linear shrinkage.}
+Linear shrinkage averages an unrestricted estimate \(\boldsymbol{U}\), which
+has many free parameters and a large variance, with a target \(\boldsymbol{T}\)
+of low dimension, which has a small variance and a bias,
+\(\boldsymbol{U}^{\ast}=\lambda\boldsymbol{T}+(1-\lambda)\boldsymbol{U}\), with
+\(\lambda\in[0,1]\) \cite{schäferShrinkageApproachLargescale2005}.
+% Schafer and Strimmer 2005, eq. 3, p. 7
+For a covariance, the unrestricted estimate has \(G(G+1)/2\) free parameters.
+Target~A, the identity, has none and shrinks the diagonal and the off-diagonal
+entries alike.
+Target~D, the diagonal of the sample variances, has \(G\) parameters and
+shrinks only the off-diagonal entries
+\cite{schäferShrinkageApproachLargescale2005}.
+% Schafer and Strimmer 2005, Table 2, p. 11, and pp. 12-13
+We use target~D: with \(\boldsymbol{\Sigma}=\boldsymbol{\Delta}^{1/2}
+\boldsymbol{R}\boldsymbol{\Delta}^{1/2}\),
+\begin{equation}
+  \widehat{\boldsymbol{\Sigma}}_{W,j}(\lambda)=
+  \boldsymbol{\Delta}_{j}^{1/2}\{(1-\lambda)\boldsymbol{R}_{j}
+  +\lambda\mathbf{I}\}\boldsymbol{\Delta}_{j}^{1/2}
+  =(1-\lambda)\boldsymbol{S}_{j}+\lambda\boldsymbol{\Delta}_{j},
+  \label{eq:target-d}
+\end{equation}
+so shrinking the correlation matrix towards the identity, target~A on
+standardised genes, and rescaling by the variances is target~D (check V65g).
+Every correlation is then shrunk by the same factor \(1-\lambda\), whatever
+the variances of its two genes.
+
+\textbf{Positive definiteness.}
+The eigenvalues of \((1-\lambda)\boldsymbol{R}_{j}+\lambda\mathbf{I}\) are
+\((1-\lambda)\omega_{r}+\lambda\), with \(\omega_{r}\ge0\) those of
+\(\boldsymbol{R}_{j}\), so they are at least \(\lambda\), and every eigenvalue
+of \eqref{eq:target-d} is at least \(\lambda\min_{g}\Delta_{j,gg}\)
+(checks V49e and V65g).
+The estimate is therefore positive definite for every
+\(\lambda\in(0,1]\) as soon as every variance is positive, also when
+\(G\ge C_{j}\); \(\lambda=1\) keeps the diagonal and remains positive definite.
+Schäfer and Strimmer make the same argument: a convex combination of a
+positive-definite target with the positive semi-definite sample covariance is
+positive definite, which holds for targets~A, B and~D but not for targets~C,
+E and~F \cite{schäferShrinkageApproachLargescale2005}.
+% Schafer and Strimmer 2005, p. 13
+A gene without any read in the cells of one type has a zero variance and
+breaks the condition; the shrinkage estimator of the package,
+\texttt{estimate\_covariance\_shrinkage()}, floors each variance at
+\(10^{-8}\) times the mean variance of the type.
+
+\textbf{Choice of the shrinkage intensity.}
+The analytic intensity of Schäfer and Strimmer,
+\(\hat\lambda^{\ast}=\sum_{i\neq j}\widehat{\mathrm{Var}}(r_{ij})/
+\sum_{i\neq j}r_{ij}^{2}\) for target~D, minimises the expected squared
+Frobenius distance between the estimate and the covariance of the cells
+\cite{schäferShrinkageApproachLargescale2005,%
+ledoitImprovedEstimationCovariance2003}.
+% Schafer and Strimmer 2005, eqs. 6 and 10, pp. 8 and 13
+It is invariant to translations of the data, and, because target~D works on
+correlations, to any positive rescaling of each gene; the intensity of a
+target with a fixed scale, such as target~A, is not invariant to a common
+rescaling (check V65g)
+\cite{schäferShrinkageApproachLargescale2005}.
+% Schafer and Strimmer 2005, p. 9 (translation, scale) and p. 13
+The intensity is computed on the reference cells, so neither scale factor of
+the bulk enters it.
+We nonetheless choose \(\lambda\) on a grid, by the profile log-likelihood
+summed over the bulk samples of one condition (Section~\ref{M-sec:covariance}),
+for three reasons.
+First, the Frobenius risk weighs the large eigenvalues of the covariance,
+whereas the bulk likelihood uses its inverse and its log-determinant, which
+the small eigenvalues govern.
+Second, the reference cells are measured on another platform and at another
+depth than the bulk; the bulk likelihood judges the covariance where it is
+used.
+Third, choosing a shrinkage intensity by the likelihood of the data is the
+empirical-Bayes route that Schäfer and Strimmer list beside cross-validation
+and the analytic rule \cite{schäferShrinkageApproachLargescale2005}.
+% Schafer and Strimmer 2005, p. 7
+Resampling the bulk samples is no alternative here: with three bulks per arm, a
+bootstrap over bulks takes ten distinct values.
+
+\textbf{Alternatives we did not use.}
+The Moore--Penrose pseudo-inverse
+\(\boldsymbol{\Sigma}^{+}=\boldsymbol{P}_{1}\boldsymbol{\Lambda}^{-1}
+\boldsymbol{P}_{1}^{\top}\) inverts a singular covariance on its range only.
+The corresponding Gaussian density exists with respect to the Lebesgue measure
+of an affine subspace, \(\{\boldsymbol{y}:\boldsymbol{P}_{2}^{\top}
+\boldsymbol{y}=\boldsymbol{P}_{2}^{\top}\boldsymbol{\mu}\}\), with the product
+of the positive eigenvalues in place of the determinant
+\cite{masmoudiEMAlgorithmSingular2019}.
+% Masmoudi and Masmoudi 2019, pp. 4754-4755, eqs. 2-5
+Three consequences rule it out for deconvolution.
+A bulk profile off that subspace has a zero density, so a singular working
+covariance declares observed profiles impossible.
+The rank must be chosen, for example the \(C_{j}-1\) leading eigenvalues, and
+the likelihoods of two ranks are densities with respect to different measures,
+which cannot be compared.
+Truncating the spectrum also replaces the genes by a subspace of latent
+factors, a different model.
+The bulk covariance itself can be invertible when every cell-type covariance
+is singular: for positive semi-definite matrices and positive proportions, the
+range of \(\sum_{j}p_{j}\boldsymbol{\Sigma}_{W,j}\) is the sum of the ranges
+(check V65i), so \(\boldsymbol{S}_{W}(\boldsymbol{p})\) is invertible as soon
+as these ranges span the gene space, which needs at least
+\(\sum_{j}(C_{j}-1)\ge G\).
+That condition fails for small references, and it fails on every face of the
+simplex where a cell type vanishes.
+Filtering genes until \(G<C_{j}\) would keep every matrix invertible, but no
+criterion of selection is neutral: a gene that varies little within a cell
+type can separate it from the others, and strongly correlated genes carry
+redundant information that a marginal criterion cannot see.
+
+\subsection{Covariance in \texttt{DECALS} and \texttt{MEAD}}
+\label{app:decals-mead}
+
+\texttt{DECALS} estimates each cell-type covariance from many bulk samples of
+varying composition, by regressing products of bulk residuals on the squared
+proportions; it then thresholds the correlations with the SCAD penalty, tuned by
+cross-validation, and projects the result onto the nearest positive
+semi-definite matrix \cite{caiStatisticalInferenceCelltype2024}.
+% Cai et al. 2024, main text pp. 7-8; supplement p. 1, equation S2
+Its generalised least-squares variant inverts the resulting bulk covariance, and
+its authors report that the intervals then cover poorly, so they keep ordinary
+least squares.
+% Cai et al. 2024, main text p. 10; supplement p. 3, Algorithm 2
+No public code accompanies \texttt{DECALS}: our benchmark re-implements its
+least-squares estimator with the sandwich variance of its Theorem~1, fed with
+the reference covariance.
+That theorem assumes every proportion to be positive, whereas Step~4 tests the
+boundary.
+% Cai et al. 2024, supplement p. 22
+\texttt{MEAD} instead estimates one set of dependent gene pairs on the bulk
+data, by multiple testing of their correlations, and plugs it into a sandwich
+estimator \cite{xieStatisticalInferenceCell2026}; it thus corrects the variance
+of a mean-based estimate, without modelling how the bulk covariance changes
+with the composition.
+% Xie et al. 2026 (arXiv v5), pp. 13 and 18
+Our shrinkage, in contrast, induces no sparsity and is therefore less
+interpretable.
+However, for each \(\lambda\) the estimate has a closed form, varies smoothly
+with \(\lambda\) and is positive definite even when \(G\ge C_{j}\), whereas SCAD
+thresholding is not differentiable at its thresholds and its projection can be
+singular.
+Keeping the cell-type covariances also keeps the covariance-derivative term of
+the information, which the Mahalanobis term of a generalised least-squares fit
+lacks and which separates closely related cell types
+(Section~\ref{M-sec:res-lineages}).
+
+\subsection{Profile likelihood and reparametrisation}
+\label{app:profile}
+
+\textbf{The envelope theorem.}
+Write \(\boldsymbol{\eta}=(c,\phi)\) for the scale factors of one bulk sample
+and \(\hat{\boldsymbol{\eta}}(\boldsymbol{p})\) for their closed-form maximisers
+(Equation~\ref{M-eq:scales}).
+Maximising \(\ell(\boldsymbol{p},\boldsymbol{\eta})\) jointly gives the same
+estimate as maximising the profile log-likelihood
+\(\ell_{p}(\boldsymbol{p})=\ell\{\boldsymbol{p},\hat{\boldsymbol{\eta}}
+(\boldsymbol{p})\}\), since a joint maximum is a maximum over
+\(\boldsymbol{\eta}\) followed by one over \(\boldsymbol{p}\).
+The envelope theorem adds that the derivative of the profile is the partial
+derivative at the maximiser,
+\(\nabla\ell_{p}(\boldsymbol{p})=\partial_{\boldsymbol{p}}\ell\{\boldsymbol{p},
+\hat{\boldsymbol{\eta}}(\boldsymbol{p})\}\), because
+\(\partial_{\boldsymbol{\eta}}\ell=\mathbf{0}\) there
+\cite{milgromEnvelopeTheoremsArbitrary2002}, so the score of the profile needs
+no derivative of \(\hat{\boldsymbol{\eta}}\).
+Differentiating once more, with the implicit-function theorem for
+\(\partial\hat{\boldsymbol{\eta}}/\partial\boldsymbol{p}\), gives the Schur
+complement of the observed Hessian,
+\begin{equation}
+  \nabla^{2}\ell_{p}=\boldsymbol{H}_{pp}-\boldsymbol{H}_{p\eta}
+  \boldsymbol{H}_{\eta\eta}^{-1}\boldsymbol{H}_{\eta p},
+  \label{eq:profile-schur}
+\end{equation}
+whose expectation is the efficient information
+\(\mathbf{I}_{pp}-\mathbf{I}_{p\eta}\mathbf{I}_{\eta\eta}^{-1}
+\mathbf{I}_{\eta p}\)
+(\vignette{02-3-population-single-cell-bridge.html}{vignette 2.3}, section
+``Estimated scales''); profile likelihoods behave as ordinary likelihoods for
+the parameter of interest under regularity conditions
+\cite{murphyProfileLikelihood2000}.
+The profile intervals therefore carry the cost of estimating the scales
+(check V65h on the \texttt{DeCovarT} likelihood; check V52d for the
+efficient information).
+
+\textbf{External scales.}
+When outside information fixes the scales, for example a known number of cells
+and capture ratio, \texttt{deconvolute\_single\_cell()} takes
+\texttt{mean\_scale} and \texttt{variance\_scale} and fits the composition at
+these values; its covariance then inverts the Hessian at fixed scales, without
+the Schur complement, and the intervals are narrower.
+A wrong value biases the estimate, and a value estimated elsewhere carries an
+uncertainty that the fit ignores, the two-step problem of
+Appendix~\ref{app:two-step}.
+Knowing only the number of cells would fix \(\phi_{i}=c_{i}^{2}/n_{i}\) and
+leave one free scale; the package does not offer this partial plug-in yet.
+
+\textbf{The ILR transformation.}
+The envelope theorem plays no role in the change of coordinates.
+The maximum-likelihood estimate is invariant to a bijective reparametrisation:
+the estimate of \(\boldsymbol{p}=\operatorname{softmax}(\mathbf{V}
+\boldsymbol{\rho})\) is the inverse ILR transformation of the estimate of
+\(\boldsymbol{\rho}\) \cite{zehnaInvarianceMaximumLikelihood1966}.
+The score and the Hessian in \(\boldsymbol{\rho}\) follow by the chain rule,
+and the expected information by congruence,
+\(\mathbf{I}_{\rho}=\mathbf{J}^{\top}\mathbf{I}_{p}\mathbf{J}\)
+(checks V57e and V64c).
+The simplex constraint holds because the inverse ILR transformation sends every
+\(\boldsymbol{\rho}\in\mathbb{R}^{J-1}\) to positive proportions that sum to
+one.
+
+\subsection{Two-step inference}
+\label{app:two-step}
+
+\textbf{The reference as a first step.}
+\texttt{DeCovarT} estimates the cell-type signatures on the reference cells,
+then plugs them into the bulk likelihood.
+Murphy and Topel give the asymptotic variance of such a two-step estimator
+\cite{murphyEstimationInferenceTwoStep1985}.
+With the first-step estimate \(\hat{\boldsymbol{\theta}}_{1}\) of variance
+\(\mathbf{V}_{1}\), and the second-step information \(\mathbf{I}_{2}\), the
+variance of \(\hat{\boldsymbol{\theta}}_{2}\) is
+\begin{equation}
+  \mathbf{I}_{2}^{-1}+\mathbf{I}_{2}^{-1}\mathbf{R}^{\top}\mathbf{V}_{1}
+  \mathbf{R}\mathbf{I}_{2}^{-1},\qquad
+  \mathbf{R}=-\mathrm{E}\bigl[\partial^{2}\ell_{2}/
+  \partial\boldsymbol{\theta}_{1}\partial\boldsymbol{\theta}_{2}^{\top}\bigr],
+  \label{eq:murphy-topel}
+\end{equation}
+when the two steps use independent samples; it is their Equation~34 with
+\(\mathbf{R}_{4}=\mathbf{0}\), written on the scale of the total information
+so that the two steps may have different sample sizes (check V65c).
+% Murphy and Topel 1985, Section 5.1, eqs. 33-34, reprint p. 95; Theorem 1,
+% eq. 15, p. 92
+The second term is positive semi-definite, so intervals that ignore it are
+never too wide.
+In \texttt{DeCovarT}, \(\boldsymbol{\theta}_{1}\) gathers the means and
+covariances of the reference and \(\boldsymbol{\theta}_{2}\) the composition;
+\(\mathbf{V}_{1}\) shrinks with the number \(C_{j}\) of reference cells, and
+\(\mathbf{I}_{2}^{-1}\) with the number \(n_{i}\) of cells in the bulk.
+With two cell types, one gene, known scales and a common variance
+\(\sigma^{2}\) per cell, the two terms are
+\(\sigma^{2}/(n d^{2})\) and \((p_{1}^{2}/C_{1}+p_{2}^{2}/C_{2})
+\sigma^{2}/d^{2}\), with \(d\) the difference of the two means (check V65c), so
+the reference term dominates once \(n(p_{1}^{2}/C_{1}+p_{2}^{2}/C_{2})>1\).
+
+\textbf{One sample for both steps.}
+When both steps use the same observations, a cross-covariance between the two
+scores enters the correction, which can then be negative
+(their Theorem~2, Equation~24; check V65b)
+\cite{murphyEstimationInferenceTwoStep1985}.
+% Murphy and Topel 1985, Theorem 2, eqs. 18-24, pp. 93-94
+Instrumental variables and two-stage least squares are special cases of this
+setting.
+% Murphy and Topel 1985, p. 94
+Deconvolution falls under the independent case as long as the reference cells
+and the bulks are different samples; a paired design, in which reference and
+bulk come from the same sample, would bring the cross term back.
+
+\textbf{Joint estimation.}
+Full-information maximum likelihood estimates both steps at once.
+It is costly, the reason Blanchard gave for a two-step procedure, and it needs
+a joint law of the unobserved profiles and of the measurement errors of both
+steps \cite{blanchardProductionInventoryBehavior1983,%
+murphyEstimationInferenceTwoStep1985}.
+% Murphy and Topel 1985, reprint pp. 88-89, quoting Blanchard 1983, p. 307
+For deconvolution that law must also describe how the single-cell and the bulk
+protocols bias each gene, which is rarely known.
+
+\textbf{Shrinkage moves the estimate.}
+For \(\lambda>0\) the working covariance
+\(\boldsymbol{C}=\phi\sum_{j}p_{j}\widehat{\boldsymbol{\Sigma}}_{W,j}(\lambda)\)
+differs from the true bulk covariance \(\boldsymbol{C}_{0}\), even with exact
+reference moments.
+Up to a constant, the expected negative log-likelihood is
+\(Q=\tfrac12[\log|\boldsymbol{C}|+\operatorname{tr}(\boldsymbol{W}
+\boldsymbol{C}_{0})+\boldsymbol{b}^{\top}\boldsymbol{W}\boldsymbol{b}]\), with
+\(\boldsymbol{W}=\boldsymbol{C}^{-1}\) and \(\boldsymbol{b}=\boldsymbol{m}_{0}-
+\boldsymbol{m}\) the error of the working mean.
+In a direction \(r\) of the parameters, the expected score is
+\begin{equation}
+  \mathrm{E}[s_{r}]=\boldsymbol{m}_{r}^{\top}\boldsymbol{W}\boldsymbol{b}
+  +\tfrac12\operatorname{tr}\{\boldsymbol{W}\boldsymbol{C}_{r}\boldsymbol{W}
+  (\boldsymbol{C}_{0}+\boldsymbol{b}\boldsymbol{b}^{\top}-\boldsymbol{C})\}
+  \label{eq:expected-score}
+\end{equation}
+(check V65d).
+With a correct mean, \(\boldsymbol{b}=\mathbf{0}\), the trace still differs from
+zero, because the covariance changes with the composition: moving mass from
+cell type \(k\) to \(j\) gives \(\boldsymbol{C}_{r}=\phi(\widehat{\boldsymbol{
+\Sigma}}_{W,j}-\widehat{\boldsymbol{\Sigma}}_{W,k})\).
+Profiling the scale removes one direction.
+At \(\boldsymbol{b}=\mathbf{0}\) the optimal scale is
+\(\phi^{\ast}=\operatorname{tr}(\boldsymbol{S}^{-1}\boldsymbol{C}_{0})/G\) for
+\(\boldsymbol{S}=\boldsymbol{C}/\phi\), so an error of the covariance by a
+common factor disappears, and the derivative left after profiling is
+\(\boldsymbol{C}_{r}^{\perp}=\boldsymbol{C}_{r}-\operatorname{tr}
+(\boldsymbol{W}\boldsymbol{C}_{r})\boldsymbol{C}/G\), the projection orthogonal
+to \(\boldsymbol{C}\) in the Fisher metric (check V65e).
+Only errors of shape aligned with \(\boldsymbol{C}_{r}^{\perp}\) move the
+estimate.
+If every within-type covariance is proportional to one matrix, the free scale
+absorbs the change of the covariance with the composition, and a mean-only
+estimating equation stays centred under any fixed error of the covariance; a
+wrong mean signature biases both.
+
+\textbf{Bias against the shrinkage intensity.}
+Check V65k computes the displacement on a small example: two genes,
+correlation 0.8 within cell type~1 and 0 within cell type~2, unit variances and
+true scales, the expected negative log-likelihood profiled over \(c\) and
+\(\phi\) and minimised over \(p_{1}\).
+The bias is zero at \(\lambda=0\), where the working covariance is the true
+one.
+It is zero again at \(\lambda=1\): with target~D the working covariance at the
+truth is the diagonal of the true one, \(\boldsymbol{W}\) and
+\(\boldsymbol{C}_{r}\) are diagonal, and an error confined to the off-diagonal
+entries leaves the trace of Equation~\eqref{eq:expected-score} at zero; the mean
+then identifies the composition.
+In between, the bias is positive, towards the more correlated cell type, and
+has a single maximum, at \(\lambda\) between 0.55 and 0.75 in the ten
+configurations of the check (five mean signatures, or unequal variances, and
+\(p_{1}^{\star}\in\{0.25,0.5\}\)).
+It stays below 0.07 when the mean signatures are far apart and reaches 0.45
+when they are close (Supplementary Table~\ref{tab:bias-lambda}).
+The relation between bias and \(\lambda\) is therefore not monotone, and the
+position of its maximum depends on the means.
+Shrinkage also lowers the variance of the estimated covariance, so the
+intensity that minimises the total error of the composition need not be zero
+when the reference is small; the check does not include that variance.
+
+\begin{table}[tbp]
+  \centering
+  \caption{Bias of \(\hat p_{1}\) at its maximum over \(\lambda\) (grid of
+    step 0.05), from check V65k. Two genes; cell type~1 with correlation 0.8,
+    cell type~2 with correlation 0; unit variances unless stated; true scales
+    1; expected negative log-likelihood profiled over \(c\) and \(\phi\).
+    \(M\): the \(2\times2\) matrix of mean signatures, one column per cell
+    type.}
+  \label{tab:bias-lambda}
+  \begin{tabular}{@{}lccc@{}}
+    \toprule
+    Mean signatures \(M\) & \(p_{1}^{\star}\) & \(\lambda\) at the maximum
+      & Maximum bias \\
+    \midrule
+    \(\mathbf{I}\) & 0.25 & 0.55 & 0.021 \\
+    \(\mathbf{I}\) & 0.50 & 0.55 & 0.033 \\
+    \(0.5\,\mathbf{I}\) & 0.25 & 0.60 & 0.064 \\
+    \(0.5\,\mathbf{I}\) & 0.50 & 0.60 & 0.131 \\
+    columns \((1,0.8)\), \((0.8,1)\) & 0.25 & 0.75 & 0.233 \\
+    columns \((1,0.8)\), \((0.8,1)\) & 0.50 & 0.75 & 0.450 \\
+    columns \((1,0.2)\), \((0.3,1)\) & 0.25 & 0.55 & 0.031 \\
+    columns \((1,0.2)\), \((0.3,1)\) & 0.50 & 0.55 & 0.056 \\
+    \(\mathbf{I}\), variances \((2,0.5)\) in type~2 & 0.25 & 0.55 & 0.021 \\
+    \(\mathbf{I}\), variances \((2,0.5)\) in type~2 & 0.50 & 0.55 & 0.026 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\textbf{A reference shared by all bulks.}
+Every bulk of an experiment is deconvolved with the same reference, so an error
+\(\boldsymbol{e}\) of the reference, of covariance \(\boldsymbol{\Omega}\),
+moves all of them.
+Linearising each fit gives \(\hat{\boldsymbol{\rho}}_{i}-\boldsymbol{\rho}_{i}
+\approx\boldsymbol{\varepsilon}_{i}+\boldsymbol{B}_{i}\boldsymbol{e}\), with
+\(\boldsymbol{B}_{i}\) the sensitivity of bulk \(i\) to the reference, so that
+\(\mathrm{Cov}(\hat{\boldsymbol{\rho}}_{i},\hat{\boldsymbol{\rho}}_{k})\approx
+\mathbb{1}\{i=k\}[\boldsymbol{H}_{i}^{-1}\boldsymbol{K}_{i}
+\boldsymbol{H}_{i}^{-1}]_{\rho\rho}+\boldsymbol{B}_{i}\boldsymbol{\Omega}
+\boldsymbol{B}_{k}^{\top}\), with \(\boldsymbol{H}_{i}\) the expected negative
+Hessian and \(\boldsymbol{K}_{i}\) the variance of the score.
+The difference of the mean ILR coordinates of two arms gains
+\((\bar{\boldsymbol{B}}_{1}-\bar{\boldsymbol{B}}_{0})\boldsymbol{\Omega}
+(\bar{\boldsymbol{B}}_{1}-\bar{\boldsymbol{B}}_{0})^{\top}\), with
+\(\bar{\boldsymbol{B}}_{a}\) the mean sensitivity of arm \(a\): an error that
+moves both arms alike cancels, and one that moves them differently does not.
+In one ILR coordinate with three bulks per arm, a biological standard deviation
+of 0.18, a conditional standard deviation of 0.12 and a shared error of
+standard deviation 0.20 with loading 1 in the control arm and \(a\) in the
+other, the nominal 95\% interval has width 0.692; its coverage is 95.0\%,
+91.2\%, 80.6\% and 57.1\% for \(a=1\), 0.5, 0 and \(-1\) (check V65f).
+
+% =========================================================================
+\section{Figure 2: the simple simulation}
+\label{app:fig2}
+
+\subsection{Design and plot books}
+\label{app:fig2-books}
+
+The simple simulation crosses two distances between the mean signatures,
+centroids \((20,22)\) and \((22,20)\) or ten times further apart, three
+compositions, \(p_{1}^{\star}\in\{1/2,17/20,99/100\}\), and nine correlations
+\(\varrho_{j}\in[-0.8,0.8]\) for each cell type: 486 scenarios, each with 2000
+bulks of \(n=1000\) cells and known scales (Section~\ref{M-sec:simulation}).
+Eight further scenarios at \(\boldsymbol{p}^{\star}=(1,0)\) calibrate the
+boundary test.
+The plot books are in the \repo{tree/main/output/fig05}{fig05 output
+directory}; each multi-page PDF comes with the RDS file of the data that drew
+it, so that any page can be redrawn without the benchmark
+(\vignette{R3-bivariate-single-cell.html}{vignette R3}).
+
+Density books draw the law of each cell type and of the bulk, the
+log-likelihood of one bulk and its expectation on \((p_{1},p_{2})\) and along
+the ILR coordinate, a mean-collision slice, in which the mean of cell type~1
+slides onto that of cell type~2, and a working-correlation slice, in which the
+model uses a wrong correlation for cell type~1.
+Performance books draw, on the grid of the two correlations, the RMSE and the
+Aitchison distance of every method and the ratio of each likelihood fit to
+\texttt{lsei}, with \texttt{MixSim} overlap contours
+\cite{melnykovMixSimPackageSimulating2012}.
+They add forests of interval width and coverage, with Wilson intervals, for
+every interval construction; raincloud and quantile-dot plots of the Monte
+Carlo law of \(\hat p_{1}\), including the mass at 0 and 1
+\cite{allenRaincloudPlotsMultiplatform2019}; Q--Q plots of the whitened ILR
+estimate, which test the Wald approximation only; the agreement between methods
+as Hellinger distances with Ward clustering; the projected-score residual of
+every fit; the power and size of the boundary test, with its chi-bar-square
+calibration \cite{selfAsymptoticPropertiesMaximum1987}; and run time and
+memory.
+
+\subsection{Single-cell and population laws}
+\label{app:population-law}
+
+An earlier version of \texttt{DeCovarT} used purified profiles, one per cell
+type, as reference, and mixed them with the weights \(p_{j}\).
+On the per-cell scale its bulk covariance is quadratic in the proportions,
+whereas the single-cell law of the main text is linear:
+\begin{equation}
+  \boldsymbol{V}_{\mathrm{pop}}(\boldsymbol{p})=\sum_{j}p_{j}^{2}
+  \boldsymbol{\Sigma}_{B,j},\qquad
+  \boldsymbol{V}_{\mathrm{sc}}(\boldsymbol{p})=\frac1n\sum_{j}p_{j}
+  \boldsymbol{\Sigma}_{W,j}
+  \label{eq:two-laws}
+\end{equation}
+(\vignette{02-3-population-single-cell-bridge.html}{vignette 2.3}, section
+``Population and single-cell variance: the bridge'').
+The anchor \(\boldsymbol{\Sigma}_{W,j}=np_{0j}\boldsymbol{\Sigma}_{B,j}\) makes
+the two covariances equal at one composition \(\boldsymbol{p}_{0}\), but their
+derivatives there are in the ratio \(1:2\), so the covariance-derivative term is
+four times larger under the population law (check V52a).
+With \(f^{\star}\) the share of that term under the single-cell law at the
+anchor, the share under the population law is \(4f^{\star}/(1+3f^{\star})\)
+(checks V47b and V57l).
+The two laws also read different signals.
+Under the single-cell law, the covariance informs the composition only through
+the differences between the cell-type covariances.
+Under the population law, the factor \(\sum_{j}p_{j}^{2}\) gives information
+even when every cell type has the same covariance, except at the barycentre
+(check V53f).
+With several biological replicates both layers are present,
+\(\boldsymbol{S}_{B}(\boldsymbol{p})+\boldsymbol{S}_{W}(\boldsymbol{p})/n\),
+and the population law is its limit as \(n\to\infty\) (check V52b).
+
+For the design of Figure~\ref{M-fig:bivariate}, with centroid difference
+\(\boldsymbol{d}=(-\delta,\delta)\), unit variances and the weighted
+correlation \(\bar\varrho=p_{1}\varrho_{1}+p_{2}\varrho_{2}\), the two terms of
+the single-cell information have closed forms (checks V58a and V58b):
+\begin{equation}
+  \begin{aligned}
+  I_{\mathrm{Mah}}(p_{1})&=\frac{2\delta^{2}}{1-\bar\varrho},\\
+  I_{\mathrm{cov}}(p_{1})&=\frac{(\varrho_{1}-\varrho_{2})^{2}}{2}
+  \left\{\frac{1}{(1+\bar\varrho)^{2}}+\frac{1}{(1-\bar\varrho)^{2}}
+  \right\}.
+  \end{aligned}
+  \label{eq:bivariate-fisher}
+\end{equation}
+
+\subsection{Population-level results against Figure~2}
+\label{app:population-results}
+
+\textbf{The population-level simulation.}
+The population-level bivariate simulation of the package
+(\vignette{R1-bivariate-toy.html}{vignette R1}) uses the same centroids and
+correlations with the quadratic law.
+With far-apart means, a balanced composition and uncorrelated genes, the
+trust-region Newton and Marquardt--Levenberg fits agree, with an RMSE of 0.024
+on \(p_{1}\) and a Wald coverage of 0.96.
+With close means and a balanced composition, the RMSE is 0.19 to 0.23 and the
+Wald interval over-covers (0.98 to 1).
+With \(\boldsymbol{p}^{\star}=(0.99,0.01)\) and close means, the
+log-likelihood is a plateau in the ILR coordinate: Newton is biased by
+\(-0.22\) and \(-0.18\), Marquardt--Levenberg by \(-0.40\) and \(-0.38\).
+With far-apart means the likelihood is informative, Newton reaches an RMSE of
+0.026 to 0.035 and a coverage of 0.97, but Marquardt--Levenberg stops before
+\(|\rho|\) is large enough and its coverage falls to 0.40 to 0.47; this failure
+comes from the optimiser in ILR coordinates, not from the likelihood.
+
+\textbf{A paired comparison.}
+Vignette R3 refits the bulks of Figure~\ref{M-fig:bivariate} under both laws on
+the same random numbers: each single-cell bulk
+\(\tilde{\boldsymbol{\mu}}\boldsymbol{p}^{\star}+\boldsymbol{L}_{\mathrm{sc}}
+\boldsymbol{\varepsilon}_{i}\) has a population twin
+\(\tilde{\boldsymbol{\mu}}\boldsymbol{p}^{\star}+\boldsymbol{L}_{\mathrm{pop}}
+\boldsymbol{\varepsilon}_{i}\), with \(\boldsymbol{L}\) the Cholesky factors
+of the two covariances.
+When the two cell types share their covariance, the two laws differ only by the
+factor \(p_{1}^{2}+p_{2}^{2}\), and an estimator whose error scales with the
+noise has a \(\log_{2}\) RMSE ratio of
+\(-\tfrac12\log_{2}(p_{1}^{2}+p_{2}^{2})\):
+0.50, 0.21 and 0.014 for the three compositions.
+Supplementary Table~\ref{tab:paired-laws} gives the results.
+With far-apart means, \texttt{lsei} reproduces that baseline to within 0.001,
+so the law changes the noise level and little else.
+With close means, the population bulk is estimated better in every scenario at
+the balanced and moderately unbalanced compositions, and the ratio grows with
+\(|\varrho_{1}-\varrho_{2}|\): the quadratic law extracts more from contrasted
+correlations.
+At \(p_{1}^{\star}=0.99\) the single-cell bulk is estimated better in 95\% of
+the scenarios with close means and 89\% with far-apart means, because the linear
+law then gives the covariance the larger share of the information (0.86 against
+0.45 at \(\varrho=(-0.8,0.8)\)).
+
+\begin{table*}[tbp]
+  \centering
+  \caption{Paired comparison of the single-cell and population laws on common
+    random numbers (\vignette{R3-bivariate-single-cell.html}{vignette R3},
+    table ``Paired comparison''). RMSE of the scalar maximum-likelihood
+    estimate of \(p_{1}\) under each law, median over the 81 correlation
+    pairs; median \(\log_{2}(\mathrm{RMSE}_{\mathrm{sc}}/\mathrm{RMSE}_{
+    \mathrm{pop}})\) for that estimate and for \texttt{lsei}; share of
+    scenarios in which the single-cell bulk is estimated better.}
+  \label{tab:paired-laws}
+  \begin{tabular}{@{}llccccc@{}}
+    \toprule
+    Means & Composition & RMSE sc & RMSE pop & \(\log_{2}\) ratio & sc better
+      & \(\log_{2}\) ratio, \texttt{lsei} \\
+    \midrule
+    close & balanced & 0.310 & 0.204 & 0.59 & 0\% & 0.35 \\
+    close & moderately unbalanced & 0.264 & 0.228 & 0.20 & 0\% & 0.17 \\
+    close & highly unbalanced & 0.243 & 0.251 & \(-0.05\) & 95\% & 0.014 \\
+    far & balanced & 0.035 & 0.025 & 0.50 & 0\% & 0.50 \\
+    far & moderately unbalanced & 0.035 & 0.030 & 0.22 & 0\% & 0.21 \\
+    far & highly unbalanced & 0.026 & 0.026 & \(-0.017\) & 89\% & 0.014 \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+% =========================================================================
+\section{Figure 3: the advanced simulation}
+\label{app:fig3}
+
+\subsection{Information along a contrast}
+\label{app:contrast-information}
+
+\textbf{From one proportion to a linear constraint.}
+With the scale factors profiled out, the information on the composition is the
+Schur complement \(\mathbf{I}_{\mathrm{eff}}=\mathbf{I}_{pp}-\mathbf{I}_{p\eta}
+\mathbf{I}_{\eta\eta}^{-1}\mathbf{I}_{\eta p}\) (Appendix~\ref{app:profile}).
+The constraint \(\mathbf{1}^{\top}\boldsymbol{p}=1\) leaves \(J-1\) free
+directions, the tangent space \(\{\boldsymbol{t}:\mathbf{1}^{\top}\boldsymbol{t}
+=0\}\).
+For any \(J\times(J-1)\) basis \(\mathbf{B}\) of that space, such as the
+Helmert basis \(\mathbf{V}\), the information on the coordinates
+\(\boldsymbol{u}\) of \(\boldsymbol{p}=\boldsymbol{p}_{0}+\mathbf{B}
+\boldsymbol{u}\) is the congruence
+\(\mathbf{I}_{T}=\mathbf{B}^{\top}\mathbf{I}_{\mathrm{eff}}\mathbf{B}\).
+A linear combination \(\theta=\boldsymbol{d}^{\top}\boldsymbol{p}\) then has
+Cramér--Rao variance
+\begin{equation}
+  \mathrm{Var}(\hat\theta)\ge\boldsymbol{d}^{\top}\mathbf{B}
+  (\mathbf{B}^{\top}\mathbf{I}_{\mathrm{eff}}\mathbf{B})^{-1}
+  \mathbf{B}^{\top}\boldsymbol{d},
+  \label{eq:contrast-variance}
+\end{equation}
+which does not depend on the choice of \(\mathbf{B}\) (check V65l).
+A single proportion is \(\boldsymbol{d}=\boldsymbol{e}_{j}\); a contrast between
+cell types has \(\mathbf{1}^{\top}\boldsymbol{d}=0\), such as
+\(\boldsymbol{d}=\boldsymbol{e}_{1}-\boldsymbol{e}_{2}\); and a test of
+\(\boldsymbol{K}\boldsymbol{p}=\mathbf{0}\) for \(q\) such rows has \(q\)
+degrees of freedom.
+The ILR coordinates are one such basis: \(\mathbf{I}_{\rho}=\mathbf{J}^{\top}
+\mathbf{I}_{\mathrm{eff}}\mathbf{J}\) with
+\(\mathbf{J}=(\operatorname{diag}\boldsymbol{p}-\boldsymbol{p}
+\boldsymbol{p}^{\top})\mathbf{V}\), whose columns span the tangent space.
+
+\textbf{The split along a contrast.}
+The information is a sum, so the congruence keeps its split,
+\(\mathbf{I}_{T}=\mathbf{B}^{\top}\mathbf{I}^{\mathrm{Mah}}\mathbf{B}+
+\mathbf{B}^{\top}\mathbf{I}^{\mathrm{cov}}\mathbf{B}\).
+Along a contrast \(\boldsymbol{d}\) the two terms are the scalars
+\(n(\tilde{\boldsymbol{\mu}}\boldsymbol{d})^{\top}\boldsymbol{S}_{W}
+(\boldsymbol{p})^{-1}\tilde{\boldsymbol{\mu}}\boldsymbol{d}\) and
+\(\tfrac12\operatorname{tr}[\{\boldsymbol{S}_{W}(\boldsymbol{p})^{-1}
+\boldsymbol{S}_{W}(\boldsymbol{d})\}^{2}]\) of Section~\ref{M-sec:simulation},
+and \(f_{\mathrm{cov}}(\boldsymbol{d})\) is the share of the second.
+The Mahalanobis term grows with the number of cells of the bulk, whereas the
+covariance-derivative term does not, which is why the design of
+Figure~\ref{M-fig:sc-hierarchical} sets \(f_{\mathrm{cov}}\) at 1000 cells.
+Traces and trace ratios of \(\mathbf{I}_{T}\) change with \(\mathbf{B}\) unless
+the change of basis is orthogonal up to scale (check V65l), so a covariance
+share is reported with its basis.
+
+\subsection{Plot books}
+\label{app:fig3-books}
+
+The plot books of the advanced simulation are in the
+\repo{tree/main/output/fig07}{fig07 output directory}: one page per covariance
+family, sister correlation and composition, with panels for the number of cells
+and of genes.
+The density books hold the mean signatures, the latent projections, the
+two-dimensional log-likelihood surfaces and the scenario descriptors; the
+performance books hold the RMSE heatmaps, the interval forests, the Wald
+calibration plots and the run times.
+An earlier covariance-driven simulation with 20 genes and three cell types is
+archived in \vignette{R2-covariance-driven.html}{vignette R2}.
+
+% =========================================================================
+\section{Figure 4: the gastruloid data}
+\label{app:fig4}
+
+\subsection{Controlled omission and directional spillover}
+\label{app:spillover}
+
+\textbf{Design.}
+The six bulks at 96\,h, three of the control arm and three of the early-pulse
+arm, are deconvolved with the full gastruloid reference and with four reduced
+copies of it.
+Three copies remove cell types cumulatively from the rarest: the somite
+differentiation front (0.6\% of the scored cells), then ectopic pluripotency
+(2.4\%), then gut (2.8\%); the fourth removes caudal mesoderm (21.5\%) alone.
+Each reduced reference either re-selects its gene panel or keeps the
+5,893-gene panel of the full reference, which separates the missing cell type
+from the change of panel.
+Errors are scored on the three control-arm bulks against the scored-cell
+fractions of the 96\,h reference, on five cell types
+(\repro{blob/main/docs/07-sensitivity-misspecification.qmd}{reproducibility
+book, chapter 7}).
+
+\textbf{Where the mass goes.}
+For a removal step of cell type \(k\) and one bulk,
+\(A_{kj}=(\hat q_{j}^{(-k)}-\hat q_{j})/\hat q_{k}\) is the share of the mass
+of the removed type that type \(j\) gains.
+A method that only renormalised its estimate would give
+\(A^{0}_{kj}=\hat q_{j}/(1-\hat q_{k})\); the excess
+\(E_{kj}=A_{kj}-A^{0}_{kj}\) sums to zero over \(j\) (check V60k).
+With the panel of the full reference, \texttt{DeCovarT} with shrinkage keeps
+an RMSE of 0.040, 0.044 and 0.053 over the three rare-type steps, against
+0.040 with the full reference, whereas the error of \texttt{MEAD} triples.
+Without caudal mesoderm, \texttt{DeCovarT} with shrinkage, \texttt{DeCovarT}
+diagonal and \texttt{MEAD} give gut 0.34, 0.39 and 0.52 more than the closure,
+whereas \texttt{CIBERSORT}, \texttt{lsei} and \texttt{DeMixSC} give the excess
+to pre-somitic mesoderm (Supplementary Figures~\ref{fig:omission-chords}
+and~\ref{fig:omission-closure}).
+
+\begin{figure*}[tp]
+  \centering
+  \includegraphics[width=\textwidth,height=0.5\textheight,
+    keepaspectratio]{figs/figS_omission_chords.pdf}
+  \caption{Directional spillover at 96\,h, one chord diagram per method.
+    Link width is the mean share \(A_{kj}\) over the six bulks, from the
+    removed cell type to the cell type that gains; negative shares are
+    omitted, and a step is missing when the removed type had less than 1\%
+    before it. Re-selected panels. Labels ``standard Wnt'' and ``early Wnt''
+    are the data values of the control and early-pulse arms. Figure from the
+    reproducibility repository,
+    \texttt{output/sensitivity/omission/figures}.}
+  \label{fig:omission-chords}
+\end{figure*}
+
+\begin{figure*}[tp]
+  \centering
+  \includegraphics[width=\textwidth,height=0.4\textheight,
+    keepaspectratio]{figs/figS_omission_closure.pdf}
+  \caption{Excess \(E_{kj}\) of the observed share over the proportional
+    closure, mean over the six bulks at 96\,h, per method; blank cells: the
+    removed type had less than 1\% before the step.}
+  \label{fig:omission-closure}
+\end{figure*}
+
+\subsection{Covariance-aware spillover, the atlas reference and an
+optimal-transport coupling}
+\label{app:transport}
+
+\textbf{Spillover follows the distances between cell types.}
+From caudal mesoderm, with the shrinkage covariance at \(\lambda=0.5\), the
+pooled Mahalanobis distance is 8.2 to pre-somitic mesoderm, 16.2 to gut, 21.2
+to ectopic pluripotency and 28.6 to the somite differentiation front.
+On the control-arm bulks, \texttt{DeCovarT} with shrinkage gives pre-somitic
+mesoderm 0.54 of the caudal mass and gut 0.37, and the two farthest cell types
+less than 0.09 (Supplementary Figure~\ref{fig:omission-distance}).
+On the early-pulse bulks the shares do not follow the distances.
+
+\textbf{The atlas reference.}
+With every class of the extended embryo atlas at 96\,h
+\cite{imaz-rosshandlerTrackingEarlyMammalian2024}, 15 classes,
+\texttt{DeCovarT} with shrinkage places 51.6\% of the mass of the control-arm
+bulks on classes that gastruloids lack, mainly neural ectoderm (24.9\%), and
+25.6\% on classes named after gastruloid cell types of other times, mainly
+neuromesodermal progenitors (18.3\%).
+Panel~a of Supplementary Figure~\ref{fig:gastruloid-appendix} gives the mapping
+between atlas labels and gastruloid cell types.
+
+\textbf{An optimal-transport coupling.}
+To relate the two estimates of one bulk, a discrete Kantorovich coupling
+transports the atlas estimate onto the five-type estimate of the gastruloid
+reference.
+Its cost is zero along the mapping of labels and \(1-r\) otherwise, with \(r\)
+the correlation of the mean \(\log(1+\mu)\) profiles on the shared genes.
+It is solved by a log-domain Sinkhorn iteration whose entropic weight is halved
+until the cost moves by less than \(10^{-6}\)
+(\texttt{R/07\_02\_stats\_omission.R} of the reproducibility repository).
+The coupling sends the neural-ectoderm mass to pre-somitic mesoderm and the
+neuromesodermal-progenitor mass to caudal mesoderm (Supplementary
+Figure~\ref{fig:omission-atlas}).
+It is a model of the correspondence, not a measurement.
+
+\begin{figure*}[tp]
+  \centering
+  \includegraphics[width=\textwidth,height=0.4\textheight,
+    keepaspectratio]{figs/figS_omission_distance.pdf}
+  \caption{Share of the caudal-mesoderm mass that each cell type gains,
+    against its Gaussian 2-Wasserstein or Mahalanobis distance from caudal
+    mesoderm (log scale), for \texttt{DeCovarT} with shrinkage and diagonal;
+    mean over the three bulks of an arm with 50, 90 and 95\% bootstrap
+    intervals over the bulks.}
+  \label{fig:omission-distance}
+\end{figure*}
+
+\begin{figure*}[tp]
+  \centering
+  \includegraphics[width=\textwidth,height=0.45\textheight,
+    keepaspectratio]{figs/figS_omission_atlas.pdf}
+  \caption{Atlas flows at 96\,h, \texttt{DeCovarT} with shrinkage, mean of the
+    three control-arm bulks. Left: each atlas class to the gastruloid cell type
+    of the same name, to a gastruloid cell type of another time, or to
+    ``absent from gastruloids''. Right: Kantorovich coupling with the estimate
+    of the gastruloid reference, cost 0 along the mapping and \(1-r\)
+    otherwise. Strata under 3.5\% are not labelled.}
+  \label{fig:omission-atlas}
+\end{figure*}
+
+\subsection{Three interval constructions}
+\label{app:three-intervals}
+
+Panel~b of Supplementary Figure~\ref{fig:gastruloid-appendix} compares, for the
+change of each cell type between the two arms, three 95\% intervals on the
+scale of the centred log-ratio: the Wald interval, the profile
+likelihood-ratio interval and the Welch \(t\) interval on the per-bulk centred
+log-ratios, with three bulks per arm.
+Figure~\ref{M-fig:gastruloid}k keeps the profile likelihood-ratio interval.
+
+\begin{figure*}[tp]
+  \centering
+  \includegraphics[width=\textwidth,height=0.6\textheight,
+    keepaspectratio]{figs/figS_gastruloid_appendix.pdf}
+  \caption{Gastruloid application, complements to
+    Figure~\ref{M-fig:gastruloid}.
+    (a) Mapping between the Suppinger gastruloid cell types (left) and the
+    Pijuan-Sala atlas labels of 2019 and 2024 (right) that are aggregated into
+    each of them (arrows). Bottom left: gastruloid cell types with no embryo
+    counterpart; bottom right: embryo classes kept out of the knowledge-class
+    reference and merged into spill-over classes in the all-class reference.
+    Schematic drawn in TikZ; icons are not to scale.
+    (b) Log fold change of each cell type, early pulse (Chir pulse at 24\,h)
+    against control (Chir pulse at 48\,h), on the scale of
+    \(\log(p_{j}/\text{geometric mean of the parts})\), estimated with the
+    matched gastruloid single-cell reference, with three 95\% intervals:
+    Wald, profile likelihood-ratio and Welch \(t\) on the per-bulk centred
+    log-ratios (three bulk samples per arm). Glyphs mark the cell types
+    without an interval: below 1\% in both arms (skull), or present in one arm
+    only (half disc, the filled half giving that arm).}
+  \label{fig:gastruloid-appendix}
+\end{figure*}
+
+% =========================================================================
+\section{Pitfalls and perspectives}
+\label{app:pitfalls}
+
+\subsection{Errors in variables and identifiability}
+\label{app:eiv}
+
+Deconvolution regresses the bulk profile on signatures that are themselves
+estimated, an errors-in-variables problem
+\cite{fullerMeasurementErrorModels1987}.
+In the structural model with a normal regressor and normal errors, the slope is
+not identifiable without further information
+\cite{reiersolIdentifiabilityLinearRelation1950}.
+That result concerns unknown error variances.
+In deconvolution the reference supplies replicate measurements of each
+signature, its cells, which estimate the error covariance of the mean,
+\(\boldsymbol{\Sigma}_{W,j}/C_{j}\), so normality does not prevent
+identification.
+\texttt{MEAD} uses this route: it estimates the variance of the reference means
+from several reference individuals and corrects the Gram matrix of its
+estimating equation, as in the errors-in-variables literature
+\cite{xieStatisticalInferenceCell2026}.
+% Xie et al. 2026 (arXiv v5), p. 9 (Fuller 2009 cited there)
+Both methods assume the reference and the bulk noises independent
+(\texttt{MEAD}, Assumption~1) and, for \texttt{MEAD}, gene-specific scaling
+ratios independent of the expression (Assumption~3)
+\cite{xieStatisticalInferenceCell2026}.
+% Xie et al. 2026 (arXiv v5), Assumption 1, p. 6; Assumption 3, p. 8
+
+\subsection{Count noise, mean--variance coupling and misspecification}
+\label{app:count-noise}
+
+\textbf{Capture couples the mean and the variance.}
+If a cell holds \(X\) molecules of a gene and the protocol captures each with
+probability \(a\), the count is Poisson given \(X\), and
+\(\mathrm{Var}\,Y=a\,\mathrm{E}X+a^{2}\mathrm{Var}X\) (check V65j).
+Summed over \(n\) cells, the technical part scales like \(c=an\) and the
+biological part like \(\phi=a^{2}n\).
+The bulk covariance \(\phi\boldsymbol{S}_{W}(\boldsymbol{p})\) of
+Equation~\ref{M-eq:model} multiplies the reference covariance, which holds the
+technical part of the single-cell capture, by the squared ratio of the two
+captures; it is exact only when the two protocols capture alike.
+Otherwise one covariance scale factor cannot absorb both parts, and a
+gene-specific capture breaks Assumption A3 altogether.
+Separating the technical from the biological part needs external controls:
+ERCC spike-ins, ambient RNA in species-mixing experiments, or genes whose
+intrinsic noise is Poisson \cite{fangExtrinsicBiologicalStochasticity2025}.
+% Fang and Pachter 2025, abstract p. 1; p. 8 (ERCC); p. 10 (ambient mRNA)
+Spike-ins must be dosed to the RNA content of each cell and miss the molecules
+lost at lysis \cite{kolodziejczykTechnologyBiologySingleCell2015}.
+% Kolodziejczyk et al. 2015, p. 613
+
+\textbf{Consequences of misspecification.}
+When the true law lies outside the Gaussian family of the model, the
+maximum-likelihood estimate converges to the parameter that minimises the
+Kullback--Leibler divergence from the true law, its variance is the sandwich
+\(\boldsymbol{H}^{-1}\boldsymbol{K}\boldsymbol{H}^{-1}\), with
+\(\boldsymbol{H}\)
+the expected negative Hessian and \(\boldsymbol{K}\) the variance of the score,
+and the inverse Fisher information no longer applies
+\cite{whiteMaximumLikelihoodEstimation1982}.
+The likelihood-ratio statistic then follows a weighted sum of \(\chi^{2}_{1}\)
+laws rather than a \(\chi^{2}\) law \cite{kentRobustPropertiesLikelihood1982}.
+The profile likelihood-ratio intervals of \texttt{DeCovarT} rely on the
+\(\chi^{2}\) calibration, so their coverage under misspecification must be
+checked by simulation from a count model.
+
+\subsection{Sources of variability captured by three methods}
+\label{app:sources-table}
+
+Supplementary Table~\ref{tab:variability} lists, for \texttt{DeCovarT},
+\texttt{MEAD} and \texttt{DECALS}, which sources of variability enter the
+reported intervals.
+With one biological replicate in the reference, as in the gastruloid data, no
+method can estimate the variability between biological replicates of a cell
+type.
+
+\begin{table*}[tbp]
+  \centering
+  \caption{Sources of variability that enter the reported intervals. Pages
+    refer to Xie et al.\ (2026, arXiv v5) for \texttt{MEAD} and to Cai et al.\
+    (2024, author manuscript and supplement) for \texttt{DECALS}.}
+  \label{tab:variability}
+  \footnotesize
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X
+      >{\raggedright\arraybackslash}X
+      >{\raggedright\arraybackslash}X
+      >{\raggedright\arraybackslash}X@{}}
+    \toprule
+    Source & \texttt{DeCovarT} & \texttt{MEAD}
+      \cite{xieStatisticalInferenceCell2026}
+      & \texttt{DECALS} \cite{caiStatisticalInferenceCelltype2024} \\
+    \midrule
+    Conditional deconvolution error of one sample & yes, profile likelihood
+      and Fisher information (Section~\ref{M-sec:inference}) & yes, sandwich
+      variance (Theorem~3, pp. 12--13) & yes, sandwich variance (Theorem~1,
+      supplement p. 22) \\
+    Gene--gene dependence & yes, within-type covariances in the likelihood
+      & yes, dependent gene pairs in the sandwich (pp. 13, 18) & yes,
+      sample-specific covariance (pp. 4--5) \\
+    Scale factors of each bulk & yes, profiled, Schur complement
+      (Appendix~\ref{app:profile}) & scaling constraints (Assumption~2,
+      p. 6) and gene-specific ratios as noise (Assumption~3, p. 8) & no
+      scale parameter (p. 5) \\
+    Reference cell-type means & no, held fixed & yes, from several
+      reference individuals (p. 9) & no, signature means given (p. 5) \\
+    Reference covariances & no, plug-in shrinkage & estimated on the bulks
+      and plugged in (p. 18) & estimated on the bulks and plugged in
+      (pp. 7--8) \\
+    Tuning (\(\lambda\), dependent set, threshold) & no, \(\lambda\) chosen on
+      the same bulks & no, multiple testing on the bulks (p. 18) & no, SCAD
+      threshold by cross-validation (supplement p. 1) \\
+    Reference error shared by all bulks & no
+      (Appendix~\ref{app:two-step}) & bounded through \(N=o(G)\)
+      (Theorem~4, pp. 16--17) & no \\
+    Variability of the composition between samples & yes, two-level
+      logistic-normal model & yes, regression of the proportions on
+      covariates (pp. 15--17) & passed to downstream cell-type-specific
+      analyses (p. 1) \\
+    Expression changes within a cell type between conditions & no & no,
+      homogeneous population (Assumption~1, p. 6) & no \\
+    \bottomrule
+  \end{tabularx}
+\end{table*}
+
+\subsection{Perspectives}
+\label{app:perspectives}
+
+Three extensions follow from the pitfalls.
+The reference uncertainty can enter the intervals through
+Equation~\eqref{eq:murphy-topel}, with \(\mathbf{V}_{1}\) from the sample
+moments of the reference cells, or through a bootstrap that resamples the cells
+of each type, one resample shared by all bulks of an experiment so that the
+shared error of Appendix~\ref{app:two-step} is reproduced.
+With one biological replicate, this bootstrap measures only the sampling of
+cells, not the variability between replicates.
+A partial plug-in of the scale factors, with a known number of cells and a
+free capture ratio, would use outside information without fixing both scales.
+Finally, simulation from a count model with distinct capture ratios for the
+reference and the bulk would measure the coverage of the profile
+likelihood-ratio interval under the misspecification of
+Appendix~\ref{app:count-noise}.
+
+\bibliographystyle{oup-plain}
+\bibliography{decovart_library,packages}
+
+\end{document}

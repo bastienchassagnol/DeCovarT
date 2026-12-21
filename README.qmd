@@ -50,6 +50,19 @@ cellular proportions recovered on the open simplex via an unconstrained
 The main entry point is `deconvolute_ratios()`, which runs one or more solvers
 in parallel and returns estimated proportions plus optional benchmark metrics.
 
+### Sources of variability
+
+Single-cell RNA expression varies between cells for technical reasons
+(capture, amplification, sequencing depth) and biological ones (cell types and
+states, bursty transcription, the cell cycle, cell size). DeCovarT models the
+biological part that a bulk sample inherits from its cells: the mean and the
+gene–gene covariance of each cell type.
+
+![Sources of variability of single-cell RNA expression: (a) heterogeneous
+samples, (b) the law of total variance splits the variance between cells into
+a technical and a biological part. Our schematic; concepts after Kolodziejczyk
+et al. (2015) and Fang and Pachter (2025).](man/figures/README-variability-sources.svg){fig-alt="Panel a shows three kinds of heterogeneous samples: discrete cell types, a spatial gradient of cells and a continuum of cell states. Panel b splits the variance of a measured count between cells into a technical part, drawn as a coefficient of variation falling with the mean count, and a biological part with four sources: cell types and states, transcription kinetics, the cell cycle and a cell size shared by all genes."}
+
 ### Seminar slides (iframe)
 
 Doctorants seminar overview (Quarto reveal.js). Prefer
@@ -292,7 +305,7 @@ $$
 
 ```{mermaid}
 %%| label: fig-readme-generative-model
-%%| fig-cap: "Generative model of DeCovarT with latent profiles, simplex mapping, and bulk observations."
+%%| fig-cap: "Generative model of DeCovarT with latent profiles, the inverse ILR transformation, and bulk observations."
 %%{init: {
   "theme": "sandstone",
   "flowchart": { "curve": "basis" }

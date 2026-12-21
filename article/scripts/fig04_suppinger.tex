@@ -216,20 +216,20 @@
 \begin{tikzpicture}[x=1mm, y=1mm]
 \useasboundingbox (0,0) rectangle (210,\blockHeight + 93);
 % ---------------------------------------------------------------------------
-% a. Protocol: standard Wnt (normal development) left, early Wnt (abnormal
-%    development) right, on the same time axis.
+% a. Protocol: control (Chir pulse at 48 h) left, early pulse (Chir pulse at
+%    24 h) right, on the same time axis.
 \node[letter] at (8,\blockHeight + 91) {a};
 \begin{scope}[shift={(13,\blockHeight + 58)}]
-  \protocolarm{series}{Standard Wnt, pulse at 48\,h: normal development}
+  \protocolarm{series}{Control (Chir pulse at 48\,h)}
   \wntpulse{29}{17.2}{series}
-  \node[font=\sixpt, text=series, anchor=west] at (30.4,22.6) {Wnt};
+  \node[font=\sixpt, text=series, anchor=west] at (30.4,22.6) {Chir};
   \begin{scope}[shift={(58,14)}, scale=0.37]\trunklike\end{scope}
   \node[font=\sixpt, text=series, anchor=west, align=left] at (66,14) {elongated,\\ trunk-like};
 \end{scope}
 \begin{scope}[shift={(110,\blockHeight + 58)}]
-  \protocolarm{accent}{Early Wnt, pulse at 24\,h: abnormal development}
+  \protocolarm{accent}{Early pulse (Chir pulse at 24\,h)}
   \wntpulse{17}{16.4}{accent}
-  \node[font=\sixpt, text=accent, anchor=west] at (18.4,21.8) {Wnt};
+  \node[font=\sixpt, text=accent, anchor=west] at (18.4,21.8) {Chir};
   \begin{scope}[shift={(58,14)}, scale=0.42]\ovoid\end{scope}
   \node[font=\sixpt, text=accent, anchor=west, align=left] at (65,14) {ovoid, ectopic\\ pluripotent core};
 \end{scope}
@@ -264,7 +264,7 @@
     \draw[ink!55, line width=0.5pt] (\px,22.6) -- (\px,19.4);
     \pin{\px}{19.4}{-1}{t\t}{\begin{scope}[scale=0.13]\tubeicon\end{scope}}
     \node[font=\sixpt\bfseries, text=t\t, anchor=north] at (\px,7.6) {\t\,h};
-    \node[font=\fivept, anchor=north] at (\px,4.9) {standard ×3, early ×3};
+    \node[font=\fivept, anchor=north] at (\px,4.9) {control ×3, early pulse ×3};
   }
   % icons
   \begin{scope}[shift={(11,37)}]\scicon\end{scope}
@@ -281,9 +281,9 @@
 % g. Lineage routes, standard above early, in the empty slot of row 2.
 \node[letter] at (\gslotX, \gslotY + \gslotH) {g};
 \begin{scope}[shift={(\gslotX + 34, \gslotY + \gslotH - 10)}, x=4.2mm, y=4.0mm]
-  \armschematic{s}{series}{standard Wnt (pulse at 48\,h)}{0}
+  \armschematic{s}{series}{control (Chir pulse at 48\,h)}{0}
   \begin{scope}[yshift=-27mm]
-    \armschematic{e}{accent}{early Wnt (pulse at 24\,h)}{1}
+    \armschematic{e}{accent}{early pulse (Chir pulse at 24\,h)}{1}
   \end{scope}
 \end{scope}
 \begin{scope}[shift={(\gslotX + 20, \gslotY + 5.5)}]
@@ -291,7 +291,7 @@
   \node[slabel] at (5.5,0) {route};
   \draw[reduced, draw=ink] (14,0) -- (19,0);
   \node[slabel] at (19.5,0) {reduced route};
-  \node[slabel] at (0,-3) {\mabsent\ below 1\,\% (ad hoc) in both arms\quad \mstandard\mearly\ one arm only; filled half: standard | early};
+  \node[slabel] at (0,-3) {\mabsent\ below 1\,\% (ad hoc) in both arms\quad \mstandard\mearly\ one arm only; filled half: control | early pulse};
 \end{scope}
 
 \end{tikzpicture}

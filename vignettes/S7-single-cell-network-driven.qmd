@@ -301,7 +301,7 @@ feature selection).
   DeCovarT and RNA-Sieve. RLM is the robust linear model of Monaco et al.,
   renormalised.
 - **DeCovarT.** Newton–Raphson and L-BFGS-B maximise the same profile
-  log-likelihood; L-BFGS-B works on the closure chart
+  log-likelihood; L-BFGS-B works in closure coordinates
   $\boldsymbol p=\boldsymbol w/\mathbf1^{\top}\boldsymbol w$, $\boldsymbol w\ge0$
   ([L-BFGS-B](02-1-single-cell-generative-optimisation.html#sec-profile-lbfgsb)).
   Bootstraps refit with the optimiser of the estimate.

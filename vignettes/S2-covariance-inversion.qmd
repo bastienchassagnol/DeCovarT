@@ -296,7 +296,7 @@ cost is visible beside the cubic-$G$ inversion cost.
 checks, combining DICEPro Figure S5 (unit-sum / reconstruction trade-off)
 with their Figure S2A (analytical versus finite-difference gradients).
 
-The ILR / softmax chart is a $C^{2}$ diffeomorphism onto the open simplex
+The ILR / softmax transformation is a $C^{2}$ diffeomorphism onto the open simplex
 ([constrained optimisation](01-1-population-generative-optimisation.html#sec-constrained)),
 so Marquardt, Newton, and the projected gradient keep
 $\sum_{j}\hat p_{j}=1$ by construction. L-BFGS-B only boxes
@@ -379,7 +379,7 @@ iterations than projected gradient, at a higher cost per step.
 L-BFGS-B should sit between them in wall-clock time, with a larger
 KKT / unit-sum residual before the final renormalisation. Analytic and
 Richardson gradients should agree to relative error $\ll 10^{-6}$ on
-interior points; discrepancies flag a backend or ILR-chart bug, not
+interior points; discrepancies flag a backend or ILR-transformation bug, not
 optimiser tuning.
 
 ## Out-of-scope extensions

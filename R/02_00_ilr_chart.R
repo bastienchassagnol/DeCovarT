@@ -1,4 +1,4 @@
-# ILR chart of the simplex, shared by the population convolution
+# ILR transformation of the simplex, shared by the population convolution
 # (R/02_02_population_decovart_estimate_ratios.R) and the single-cell
 # mixture (R/02_02_single_cell_decovart_estimate_ratios.R).
 
@@ -120,7 +120,7 @@ helmert_basis <- function(n_parts) {
 #' Isometric logistic transform (ILR coordinates to the simplex)
 #'
 #' @description
-#' Inverse isometric log-ratio map
+#' Inverse isometric log-ratio transformation
 #' \eqn{\boldsymbol{\psi}:\boldsymbol{z}\mapsto\boldsymbol{p}} with a
 #' Helmert basis \eqn{\mathbf{V}},
 #' \deqn{
@@ -186,7 +186,7 @@ isometric_log_ratio <- function(p, V = NULL) {
   drop(crossprod(V, log(p)))
 }
 
-#' Jacobian of the isometric logistic map
+#' Jacobian of the inverse ILR transformation
 #'
 #' \deqn{
 #'   \mathbf{J}_{\boldsymbol{\psi}}(\boldsymbol{z})
@@ -215,7 +215,7 @@ jacobian_isometric_logistic <- function(z, V = NULL) {
   s %*% V
 }
 
-#' Hessian tensor of the isometric logistic map
+#' Hessian tensor of the inverse ILR transformation
 #'
 #' Slice \eqn{i} is
 #' \deqn{

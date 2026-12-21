@@ -273,7 +273,7 @@ negative eigenvalue.
 A negative determinant at a single admissible point is a counterexample,
 so the unconstrained DeCovarT log-likelihood is **not globally concave**
 under the stated positivity and rank assumptions. The same conclusion
-transfers to the isometric log-ratio chart, because a $C^{2}$
+transfers to the isometric log-ratio transformation, because a $C^{2}$
 diffeomorphism preserves the existence of directions of positive
 curvature. Consequently:
 
@@ -287,6 +287,22 @@ curvature. Consequently:
   and the relative-distance-to-minimum criterion of
   @commengesNewtonLikeAlgorithmLikelihood2006 buy robustness against
   saddle points, not global optimality.
+:::
+
+A boundary example shows the same failure for the single-cell law, with known scales.
+
+::: {#exm-nonconcave-boundary}
+## Non-concavity at one cell: the maximum sits on the boundary
+
+Take $J=G=2$, $\tilde{\boldsymbol\mu}_{\cdot1}=(2,1)$, $\tilde{\boldsymbol\mu}_{\cdot2}=(1,2)$, $\boldsymbol\Sigma_{W,1}=\mathbf I$, $\boldsymbol\Sigma_{W,2}=4\mathbf I$ and $c_i=\phi_i=1$, so $n_i=1$. The bulk equals its mean at $\boldsymbol p_0=(1/2,1/2)$, that is $\boldsymbol y=(3/2,3/2)$. With $p=p_1$ and $v(p)=4-3p$,
+
+$$
+\ell(p)=-\log v(p)-\frac{(p-1/2)^2}{v(p)},\qquad
+\ell''(p)=\frac{9}{v^2}-\frac{2}{v}+O\bigl(p-\tfrac12\bigr),\qquad
+\ell''(1/2)=\frac{36}{25}-\frac{20}{25}=\frac{16}{25}>0 .
+$$ {#eq-nonconcave-boundary}
+
+The log-likelihood is convex in a neighbourhood of the true composition. It is not globally concave, and its maximum over $[0,1]$ is at the boundary, $\hat p=1$, although $\boldsymbol y$ is exactly the mean at $p=1/2$ (ledger V48b). <!-- chk: V48b --> With a single cell the determinant term dominates and pulls the estimate towards the less dispersed type. As above, a converged optimiser certifies only a local maximum.
 :::
 
 ## Population consistency and efficiency {#sec-population}
@@ -426,14 +442,14 @@ $\boldsymbol{p}$-coordinates that remainder is
 $-p_j\operatorname{tr}\bigl(\boldsymbol{\Omega}(\boldsymbol{p})
 \boldsymbol{\Sigma}_j\bigr)$ at each $j$, with
 $\boldsymbol{\Omega}=\boldsymbol{\Sigma}(\boldsymbol{p})^{-1}$. Mapped through
-the ILR chart it vanishes by symmetry when
+the ILR transformation it vanishes by symmetry when
 $\boldsymbol{p}_0=(1/2,1/2)$ and $\boldsymbol{\Sigma}_1=\boldsymbol{\Sigma}_2$,
 and it does **not** vanish at an unbalanced interior point. Hence the
 maximiser of $\ell(\,\cdot\,;\boldsymbol{\mu}\boldsymbol{p}_0)$ need not equal
 $\boldsymbol{p}_0$ even though that bulk sits at the centre of the
 model. The bias of the *random* MLE is a different, typically larger,
 effect: $\hat{\boldsymbol{p}}$ is a nonlinear function of $\boldsymbol{Y}$,
-and near a simplex face the ILR chart sends $p_j\to 0$ to
+and near a simplex face the ILR transformation sends $p_j\to 0$ to
 $|\rho|\to\infty$ so that a plateau in $\ell$ (see @sec-boundary)
 inflates the $O(N^{-1})$ term.
 
@@ -551,7 +567,7 @@ Point estimation alone does not report uncertainty. Under a regular
 large-sample regime the MLE is asymptotically normal with covariance
 given by the inverse Fisher information. DeCovarT builds Wald standard
 errors from the *expected* Fisher information of the multivariate-normal
-convolution, then maps that information through the ILR chart.
+convolution, then maps that information through the ILR transformation.
 
 ## Unconstrained expected Fisher information {#sec-fisher-p}
 
@@ -609,7 +625,7 @@ the factor $\tfrac{1}{2}$ on the
 ## Constrained case: ILR delta method {#sec-fisher-rho}
 
 Fisher information transforms as a covariant quadratic form under the
-ILR chart. With the
+ILR transformation. With the
 [ILR Jacobian](01-1-population-generative-optimisation.html#sec-ilr-deriv)
 $\mathbf{J}_{\boldsymbol{\psi}}=\mathbf{S}(\boldsymbol{p})\mathbf{V}$,
 
@@ -627,8 +643,8 @@ I(\boldsymbol{p})
 \mathbf{V}.
 $$ {#eq-fisher-rho}
 
-The mean/covariance split of @eq-fisher-p pulls back separately,
-$I_{\boldsymbol{\rho}}=I_{\boldsymbol{\rho},\mathrm{mean}}
+The split of @eq-fisher-p into the Mahalanobis term and the covariance-derivative term pulls back separately,
+$I_{\boldsymbol{\rho}}=I_{\boldsymbol{\rho},\mathrm{Mah}}
 +I_{\boldsymbol{\rho},\mathrm{cov}}$. Under regularity,
 $\hat{\boldsymbol{\rho}}
 \overset{a}{\sim}
@@ -654,13 +670,13 @@ $z_{q}=\Phi^{-1}(q)$, as in
 [`vcov_ilr_population()`](../reference/vcov_ilr_population.html) implements
 @eq-fisher-rho--@eq-delta-p. Orthogonal rotations of $\mathbf{V}$ leave
 @eq-delta-p unchanged. The construction is undefined on the simplex
-boundary (the log-ratio chart blows up); the helper then returns `NA`
+boundary (the log-ratio transformation blows up); the helper then returns `NA`
 with a warning.
 
 ::: {#nte-wald-limits .callout-warning}
 ## Wald is the cheapest, not the safest, interval
 
-@eq-delta-p linearises the ILR chart at $\hat{\boldsymbol{p}}$, so it is
+@eq-delta-p linearises the ILR transformation at $\hat{\boldsymbol{p}}$, so it is
 neither invariant to a non-orthogonal reparametrisation nor confined to
 $[0,1]$, and it degenerates entirely when a proportion reaches a simplex
 face. @sec-intervals and @sec-inference derive the alternatives: profile likelihood-ratio intervals, the
@@ -778,14 +794,16 @@ DeCovarT.
    @eq-small-dispersion the term
    $-\tfrac12\log\det\boldsymbol{S}_W(\boldsymbol{p})$ is not multiplied by
    $n_i$. It is $O(1)$ against the $O(n_i)$ Mahalanobis term, so the
-   information is dominated by its mean part,
+   information is dominated by its Mahalanobis term,
    $n_i\mathbf{J}_{\boldsymbol{\psi}}^{\top}\tilde{\boldsymbol{\mu}}^{\top}\boldsymbol{S}_W^{-1}\tilde{\boldsymbol{\mu}}\mathbf{J}_{\boldsymbol{\psi}}$,
    and the quasi-score of @sec-decovart-glm becomes efficient in this
-   limit. The proof still has to be written.
+   limit.
    The identifiability condition, including its failure with free $\phi$,
 equal means and proportional $\boldsymbol\Sigma_{W,j}$, is in the
 [single-cell inference vignette](02-2-single-cell-inference.html#sec-sc-identifiability).
-[TODO (reply to Elias, 2026-11-20): write the small-dispersion proof for the single-cell law (covariance linear in $\boldsymbol p$, profiled $c$ and $\phi$, estimated reference). Ledger V47a–b gives $I^{\mathrm{cov}}/I^{\mathrm{mean}}=O(1/n_i)$.]{.highlight}
+   The proof, with the covariance score entering only at order $1/n_i$, is the
+   [small-dispersion theorem](02-2-single-cell-inference.html#thm-sc-small-dispersion).
+
 2. **Every type must grow.** The Gaussian law of the bulk is itself a
    central-limit approximation over the cells of each type, so the limit
    needs every count $m_{ji}=n_ip_{ji}$ to grow, not only $n_i$. A rare
@@ -838,7 +856,7 @@ from that case in three ways.
 - **The covariance depends on the parameter.** $\boldsymbol{\Sigma}(\boldsymbol{p})$
   enters the log-determinant and the Mahalanobis weights, so $\ell$ is
   not quadratic even in $\boldsymbol{p}$, where the mean is linear.
-- **The chart is nonlinear.** The mean $\boldsymbol{\mu}\boldsymbol{\psi}(\boldsymbol{\rho})$
+- **The transformation is nonlinear.** The mean $\boldsymbol{\mu}\boldsymbol{\psi}(\boldsymbol{\rho})$
   is not linear in $\boldsymbol{\rho}$.
 - **Faces flatten the likelihood.** $p_j\to0$ sends $\rho$ to infinity,
   and $\ell$ levels off along that direction. With few replicates, an
@@ -979,7 +997,7 @@ approximation [@agrestiFoundationsLinearGeneralized2015, Sect. 4.2.5].
    and $\hat p_j\pm z_{1-\alpha/2}\mathrm{SE}_j$. This is the default of
    [`confint.decovart_fit()`](../reference/fit_population.html). It is
    symmetric, and nothing keeps its endpoints inside $[0,1]$.
-2. **Back-transformation through the ILR chart.** A smooth, monotone map
+2. **Back-transformation through the ILR transformation.** A smooth, monotone map
    preserves quantiles. For $J=2$,
    $p_1=\operatorname{logistic}(\sqrt{2}\,\rho)$ is monotone, so
    $[\psi(\hat\rho-z\,\mathrm{SE}),\psi(\hat\rho+z\,\mathrm{SE})]$ has exactly the
@@ -1001,17 +1019,17 @@ considered and are not kept.
   multinomial logit in Burakov's chapter ([PDF](burakov-logistic-regression.pdf)),
   is not identifiable: $\operatorname{softmax}(\boldsymbol{z}+t\mathbf{1})=\operatorname{softmax}(\boldsymbol{z})$,
   and its information is singular along $\mathbf{1}$.
-- *The multinomial logit with a reference type* is the ALR chart. It is
-  a linear transform of the ILR chart, so it gives the same estimate, the
+- *The multinomial logit with a reference type* is the ALR transformation. It is
+  a linear transform of the ILR transformation, so it gives the same estimate, the
   same likelihood ratio, the same delta-method covariance of
   $\hat{\boldsymbol{p}}$ and the same back-transformed regions
-  ([chart invariance](01-1-population-generative-optimisation.html#sec-chart-choice)).
-  The ILR chart is kept for its numerical invariance: gradient norms,
+  ([invariance to the transformation](01-1-population-generative-optimisation.html#sec-chart-choice)).
+  The ILR transformation is kept for its numerical invariance: gradient norms,
   damping and conditioning do not depend on a reference type.
 - *A component-wise logit interval*, the delta method applied to
   $\operatorname{logit}\hat p_j$ with
   $\mathrm{SE}(\operatorname{logit}\hat p_j)=\mathrm{SE}(\hat p_j)/\{\hat p_j(1-\hat p_j)\}$,
-  stacks a second delta method on the first and does not use the chart
+  stacks a second delta method on the first and does not use the transformation
   the model was fitted in.
 
 The transformation guarantees the **bounds**, not the **coverage**: both
@@ -1066,7 +1084,7 @@ interval_routes <- function(p, n_draws = 2000L) {
   )
 }
 
-# Both routes need an interior estimate: on a face the ILR chart
+# Both routes need an interior estimate: on a face the ILR transformation
 # diverges and the information in rho is singular.
 interior <- apply(p_hat, 2L, min) > 1e-6
 routes <- lapply(which(interior), function(i) interval_routes(p_hat[, i]))
@@ -1259,14 +1277,14 @@ transposition and cyclicity. Both summands are negative semidefinite
 contributions: information about counts **decreases** as counts grow,
 because more cells inflate $\boldsymbol{S}_W(\boldsymbol{m})$ and deflate
 $\boldsymbol{\Omega}$. Jeffreys' prior $\sqrt{\det I}$ therefore favours
-small totals, and the Firth penalty on the cell-count chart pulls
+small totals, and the Firth penalty on the cell-count parametrisation pulls
 $\hat n_i$ downward. That is a prior statement, not a proven bias
 reduction: Firth's exact removal of the $O(N^{-1})$ term holds for the
 canonical parameter of a full exponential family, whereas a Gaussian
 whose mean and covariance both depend on $\boldsymbol{\vartheta}$ is a
 curved family, where the Jeffreys penalty is one of several
 bias-reducing modified scores and does not cancel the first-order
-bias exactly. On the simplex chart of Strategy 2 the same
+bias exactly. On the simplex parametrisation of Strategy 2 the same
 derivative applies to the $\boldsymbol{p}$ block with the scales $c_i$ and $\phi_i$ fixed, and
 the collapse of $\det I$ near faces and under collinear signatures is
 the regularising effect already argued in the perspectives vignette.
@@ -1301,7 +1319,7 @@ $\hat p_{ji}^{2}$ across $N$ bulk samples, is the route to a
 between-population covariance when the reference has a single
 replicate.
 
-In the $\boldsymbol{\rho}$ chart the penalty has a further effect. The
+In the $\boldsymbol{\rho}$ parametrisation the penalty has a further effect. The
 information $I_{\boldsymbol{\rho}}=\mathbf{J}_{\boldsymbol{\psi}}^{\top}I(\boldsymbol{p})\mathbf{J}_{\boldsymbol{\psi}}$
 inherits the factor $\mathbf{S}(\boldsymbol{p})$, whose determinant tends to
 zero as any $p_j\to 0$, so $\tfrac12\log\det I_{\boldsymbol{\rho}}\to-\infty$ at
@@ -1319,7 +1337,7 @@ $\tfrac12\log\det I_{\boldsymbol{\rho}}$ with the expected information, and
 uses the observed information of the profile log-likelihood, with the
 two scales concentrated out. `confint_population(method = "firth")` and
 `confint_single_cell(method = "firth")` report a Wald interval at the
-penalised estimate, and map it through the inverse chart as well.
+penalised estimate, and map it through the inverse ILR transformation as well.
 
 ::: {.highlight}
 **TODO: curvature of the Fisher metric.**
@@ -1332,7 +1350,7 @@ only one, up to scale, that a sufficient statistic leaves unchanged.
 Distance in it counts how many standard deviations separate two
 models. On a flat space some coordinates make the posterior Gaussian,
 and a Fisher forecast is then reliable; strong curvature means no
-chart does that. A singular metric is the geometric form of a
+transformation does that. A singular metric is the geometric form of a
 degeneracy. The Firth penalty $\tfrac12\log\det I$ is the log-volume
 of this metric (the volume element itself is on
 [slide 2](https://dipakmunshi87.github.io/ML_Stat_Notes/bayesian-physics/#geometry/2)).
@@ -1450,7 +1468,7 @@ $(\hat{p}_j-c)/\mathrm{SE}_j$ with $\mathrm{SE}_j$ the delta-method
 standard error of [`vcov_ilr_population()`](../reference/vcov_ilr_population.html),
 giving the symmetric interval of
 [`confint.decovart_fit()`](../reference/fit_population.html). It costs one
-matrix inversion, but it linearises the isometric log-ratio chart at
+matrix inversion, but it linearises the isometric log-ratio transformation at
 $\hat{\boldsymbol{p}}$ [@oehlertNoteDeltaMethod1992] and is therefore
 *not* invariant to reparametrisation and can place limits outside
 $[0,1]$.
@@ -1599,7 +1617,7 @@ lrt_population(
    boundary) whose limit is not a chi-square mixture at all. Pass explicit
    `weights`, or calibrate by simulation (@sec-bootstrap).
 2. **Do not encode the null in ILR coordinates.** $p_j=0$ corresponds to
-   an infinite log-ratio, so the chart cannot represent the hypothesis. The
+   an infinite log-ratio, so the transformation cannot represent the hypothesis. The
    restricted fits substitute the constrained value directly.
 3. **Wald is unusable here.** The delta-method covariance is undefined on
    the face, and the Hauck–Donner effect
@@ -1999,7 +2017,7 @@ DeCovarT fit is not one, for either law.
   $\boldsymbol V^{-1}\boldsymbol m$ and $-\tfrac12\boldsymbol V^{-1}$, are
   functions of $\boldsymbol p$, so the model is, generically, a curved
   subfamily of the multivariate normal exponential family
-  [@efronDefiningCurvatureStatistical1975], in any chart
+  [@efronDefiningCurvatureStatistical1975], in any parametrisation
   ([2.3](02-3-population-single-cell-bridge.html#sec-bridge-curved)).
 - **What is correct.** The mean has an inverse link on the parameter,
   and the moment-based quasi-score below is a multivariate
@@ -2050,7 +2068,7 @@ Two estimators share @eq-decovart-glm.
 - **Quasi-score**, $\mathbf{J}_{\boldsymbol{\mu}_y}^{\top}\boldsymbol{\Sigma}_{y}^{-1}\{\boldsymbol{y}-\boldsymbol{\mu}_{y}(\boldsymbol{\rho})\}=\boldsymbol{0}$
   with $\mathbf{J}_{\boldsymbol{\mu}_y}=\partial\boldsymbol{\mu}_{y}/\partial\boldsymbol{\rho}^{\top}=c\tilde{\boldsymbol{\mu}}\mathbf{J}_{\boldsymbol{\psi}}$.
   It needs only the first two moments, its information is
-  $\mathbf{J}_{\boldsymbol{\mu}_y}^{\top}\boldsymbol{\Sigma}_{y}^{-1}\mathbf{J}_{\boldsymbol{\mu}_y}$ (the mean part of the
+  $\mathbf{J}_{\boldsymbol{\mu}_y}^{\top}\boldsymbol{\Sigma}_{y}^{-1}\mathbf{J}_{\boldsymbol{\mu}_y}$ (the Mahalanobis term of the
   Fisher information), and the sandwich of @sec-sandwich keeps it valid
   when $\boldsymbol{\Sigma}_{y}$ is misspecified. With $\boldsymbol{\Sigma}_{y}=\phi\boldsymbol{S}_W$, the
   dispersion cancels from the quasi-score and is estimated after the
@@ -2123,9 +2141,9 @@ Each term is a choice with a reason.
    squared Mahalanobis residual
    ([closed-form scales](02-1-single-cell-generative-optimisation.html#eq-sc-closed-scales)).
    L-BFGS-B maximises the profile log-likelihood left in
-   $\boldsymbol{p}_{\cdot i}$ on the closure chart,
+   $\boldsymbol{p}_{\cdot i}$ in closure coordinates,
    `deconvolute_single_cell(optimiser = "lbfgsb")`
-   ([L-BFGS-B on the closure chart](02-1-single-cell-generative-optimisation.html#sec-profile-lbfgsb));
+   ([L-BFGS-B in closure coordinates](02-1-single-cell-generative-optimisation.html#sec-profile-lbfgsb));
    the ILR coordinates $\boldsymbol{\rho}_i$ serve the intervals of item 6.
    With $a_i$ free per sample, $(a_i,n_i)\mapsto(c_i,\phi_i)$ is a
    bijection, so $(a_i,n_i)$ is only a reparametrisation of
@@ -2152,7 +2170,7 @@ Each term is a choice with a reason.
    chosen on the bulks that are then deconvolved. On the Welch panel,
    over eight levels in $[0.1,1]$, the chosen level is $\lambda=0.1$ at
    48 h, the smallest level of the grid, and $\lambda=0.5$ at 72 h and
-   96 h, in both conditions. In the standard-Wnt condition, which has an
+   96 h, in both conditions. In the control condition (Chir pulse at 48 h), which has an
    observed composition, the mean RMSE of the proportions at these
    levels is 0.021, 0.043 and 0.034 (`output/deconvolution/lambda_selection.csv`
    of the reproducibility repository). The other covariance arms, the
@@ -2338,7 +2356,7 @@ implementation cost.
 ## Propagating the uncertainty of the reference {#sec-propagate-reference}
 
 Every interval of this vignette conditions on the reference moments,
-including the regularised covariances and their shrinkage level
+including the regularised covariances and their shrinkage intensity
 $\lambda$. Three ideas are often merged and should be kept apart.
 *Regularisation* changes the estimator of $\boldsymbol\Sigma_j$, trading
 bias for variance and conditioning. *Plug-in inference* conditions the
@@ -2367,7 +2385,7 @@ perspectives, with the routes laid out in @fig-uncertainty-routes:
   `RNA-Sieve` does for the means
   ([review](05-1-review-distribution-aware.html#sec-eiv)); extending it
   to $\boldsymbol\Sigma_j$ is open.
-- **The shrinkage level.** A $\lambda$ chosen on the bulk under study
+- **The shrinkage intensity.** A $\lambda$ chosen on the bulk under study
   gives intervals conditional on that choice; choosing it on the
   reference alone avoids the circularity. A composition-dependent
   $\lambda(\boldsymbol p)$ would add
@@ -2389,7 +2407,7 @@ perspectives, with the routes laid out in @fig-uncertainty-routes:
 \node[box, text width=6.4cm] (freq) at (-4.3,-5.0) {\textbf{Frequentist, asymptotic}};
 \node[box, text width=6.4cm] (bayes) at (4.3,-5.0) {\textbf{Bayesian}};
 \node[note, text width=6.4cm, anchor=north] (fl) at (-4.3,-5.6) {$\bullet$ two-step sandwich (Murphy--Topel): needs the variance of the reference moments, gives a first-order variance\\ $\bullet$ reference or donor bootstrap (implemented): needs resampling units, gives percentile intervals\\ $\bullet$ joint errors-in-variables likelihood (RNA-Sieve, means only)\\ $\bullet$ bias-corrected estimating equation (MEAD)\\ $\bullet$ $\lambda$ chosen on the reference alone};
-\node[note, text width=6.4cm, anchor=north] (bl) at (4.3,-5.6) {$\bullet$ normal--inverse-Wishart, conjugate: multivariate-$t$ predictive\\ $\bullet$ hierarchical Wishart reference likelihood with a prior on $\boldsymbol\Sigma_j$: Gaussian scale-mixture predictive\\ $\bullet$ prior on $\lambda$: shrinkage level integrated out\\ $\bullet$ logistic-normal or Dirichlet prior on $\boldsymbol p$: proper posterior on a face};
+\node[note, text width=6.4cm, anchor=north] (bl) at (4.3,-5.6) {$\bullet$ normal--inverse-Wishart, conjugate: multivariate-$t$ predictive\\ $\bullet$ hierarchical Wishart reference likelihood with a prior on $\boldsymbol\Sigma_j$: Gaussian scale-mixture predictive\\ $\bullet$ prior on $\lambda$: shrinkage intensity integrated out\\ $\bullet$ logistic-normal or Dirichlet prior on $\boldsymbol p$: proper posterior on a face};
 \draw[dashededge] (root) -- (plug);
 \draw[edge] (root.south west) -- (freq.north);
 \draw[edge] (root.south east) -- (bayes.north);

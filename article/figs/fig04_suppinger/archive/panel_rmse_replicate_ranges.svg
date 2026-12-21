@@ -679,9 +679,9 @@
   </clipPath>
 </defs>
 <g clip-path='url(#cpMjc5Ljk3fDMwOS44Mnw1NC44Nnw2OC45MA==)'>
-<text x='279.97' y='57.41' style='font-size: 5.50px; font-weight: bold;fill: #0E4D3A; font-family: "Noto Sans";' textLength='25.41px' lengthAdjust='spacingAndGlyphs'>heterosc.</text>
+<text x='279.97' y='57.41' style='font-size: 5.50px; font-weight: bold;fill: #0E4D3A; font-family: "Noto Sans";' textLength='25.42px' lengthAdjust='spacingAndGlyphs'>heterosc.</text>
 <text x='279.97' y='63.35' style='font-size: 5.50px; font-weight: bold;fill: #0E4D3A; font-family: "Noto Sans";' textLength='23.64px' lengthAdjust='spacingAndGlyphs'>variance</text>
-<text x='279.97' y='69.29' style='font-size: 5.50px; font-weight: bold;fill: #0E4D3A; font-family: "Noto Sans";' textLength='28.89px' lengthAdjust='spacingAndGlyphs'>regression</text>
+<text x='279.97' y='69.29' style='font-size: 5.50px; font-weight: bold;fill: #0E4D3A; font-family: "Noto Sans";' textLength='28.92px' lengthAdjust='spacingAndGlyphs'>regression</text>
 </g>
 <g clip-path='url(#cpMC4wMHwzMTEuODF8MC4wMHwyMjYuNzc=)'>
 </g>
@@ -860,7 +860,7 @@
 <path d='M 28.858153 190.576602 L 28.858153 185.576602 L 29.405028 185.576602 L 29.405028 189.998477 L 31.280028 189.998477 L 31.280028 190.576602 L 28.858153 190.576602 ' />
 <path d='M 34.440028 189.201602 Q 34.440028 189.857852 34.018153 190.217227 Q 33.611903 190.576602 32.908778 190.576602 Q 32.549403 190.576602 32.236903 190.529727 Q 31.940028 190.467227 31.736903 190.373477 L 31.736903 189.764102 Q 31.940028 189.873477 32.252528 189.967227 Q 32.580653 190.045352 32.924403 190.045352 Q 33.408778 190.045352 33.643153 189.842227 Q 33.893153 189.623477 33.893153 189.264102 Q 33.893153 189.029727 33.799403 188.873477 Q 33.721278 188.701602 33.502528 188.560977 Q 33.283778 188.420352 32.893153 188.264102 Q 32.346278 188.029727 32.065028 187.717227 Q 31.783778 187.389102 31.783778 186.810977 Q 31.783778 186.420352 31.955653 186.154727 Q 32.127528 185.873477 32.440028 185.732852 Q 32.752528 185.576602 33.158778 185.576602 Q 33.502528 185.576602 33.799403 185.654727 Q 34.096278 185.717227 34.330653 185.842227 L 34.158778 186.404727 Q 33.940028 186.279727 33.674403 186.201602 Q 33.424403 186.107852 33.143153 186.107852 Q 32.736903 186.107852 32.533778 186.310977 Q 32.330653 186.498477 32.330653 186.810977 Q 32.330653 187.060977 32.424403 187.232852 Q 32.518153 187.389102 32.721278 187.529727 Q 32.924403 187.654727 33.268153 187.795352 Q 33.643153 187.951602 33.893153 188.139102 Q 34.158778 188.310977 34.299403 188.576602 Q 34.440028 188.826602 34.440028 189.201602 ' />
 </g>
-<text x='158.92' y='210.03' text-anchor='middle' style='font-size: 7.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='232.86px' lengthAdjust='spacingAndGlyphs'>RMSE of the proportions; mean and range of 3 standard-Wnt replicates</text>
+<text x='158.92' y='210.03' text-anchor='middle' style='font-size: 7.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='211.12px' lengthAdjust='spacingAndGlyphs'>RMSE of the proportions; mean and range of 3 control replicates</text>
 <circle cx='50.06' cy='222.23' r='1.39' style='stroke-width: 0.43; stroke: none; fill: #1D4E89; fill-opacity: 0.90;' />
 <polygon points='123.26,220.08 125.13,223.31 121.39,223.31 ' style='stroke-width: 0.43; stroke: none; fill: #E69F00; fill-opacity: 0.90;' />
 <polygon points='211.60,223.62 214.38,223.62 214.38,220.85 211.60,220.85 ' style='stroke-width: 0.43; stroke: none; fill: #CC79A7; fill-opacity: 0.90;' />

@@ -227,7 +227,7 @@
 <text transform='translate(7.84,34.71) rotate(-90)' style='font-size: 6.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='3.69px' lengthAdjust='spacingAndGlyphs'>p</text>
 <text transform='translate(5.74,34.58) rotate(-90)' style='font-size: 6.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='3.44px' lengthAdjust='spacingAndGlyphs'>^</text>
 <text transform='translate(9.50,31.01) rotate(-90)' style='font-size: 4.20px;fill: #1C2B24; font-family: "Noto Sans";' textLength='2.39px' lengthAdjust='spacingAndGlyphs'>1</text>
-<text x='1.42' y='6.06' style='font-size: 6.50px; font-weight: bold;fill: #1C2B24; font-family: "Noto Sans";' textLength='127.78px' lengthAdjust='spacingAndGlyphs'>iv  Error against the Cramér–Rao bound</text>
+<text x='1.42' y='6.06' style='font-size: 6.50px; font-weight: bold;fill: #1C2B24; font-family: "Noto Sans";' textLength='116.62px' lengthAdjust='spacingAndGlyphs'>iv  RMSE against the Cramér–Rao SD</text>
 </g>
 </g>
 </svg>

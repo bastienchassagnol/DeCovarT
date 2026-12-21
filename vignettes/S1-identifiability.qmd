@@ -288,6 +288,19 @@ $\boldsymbol{\Sigma}(\boldsymbol{p})=\sum_{j}p_{j}^{2}\boldsymbol{\Sigma}_{j}$
 Identical means with distinct covariances remain identifiable; the
 negative control is identical means *and* proportional covariances.
 
+## Identifiability is a property of the model {#sec-identifiability-definition}
+
+A parameter $\boldsymbol{\theta}$ of a model $\{P_{\boldsymbol{\theta}}\}$ is
+identifiable if $P_{\boldsymbol{\theta}}=P_{\boldsymbol{\theta}'}$ implies
+$\boldsymbol{\theta}=\boldsymbol{\theta}'$. This is a property of the model,
+not of an estimator. It differs from the uniqueness of the maximum
+likelihood estimate for one data set
+([1.2](01-2-population-inference.html#sec-mle-properties)). A
+non-identifiable model leaves the whole law unchanged under some
+transformation of the parameters, not only its maximum. The proposition
+for gene-wise platform ratios, which needs this definition, is in
+[3.1](03-1-feature-selection.html#sec-fs-cross-platform).
+
 ## Collinear mean columns {#sec-collinearity}
 
 `fit_population()` flags collinear mean columns as a numerical hazard

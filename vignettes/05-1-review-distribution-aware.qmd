@@ -148,7 +148,7 @@ dependence, and a Poisson observation layer yields integer reads
 **ZIPLN** adds a Bernoulli zero-inflation layer for dropout
 [@batardiereZeroInflationMultivariatePoisson2025]. A DeCovarT-style
 extension would replace @eq-gaussian-convolution by a PLN (or ZIPLN)
-convolution on the latent log-abundance scale, keeping the ILR chart on
+convolution on the latent log-abundance scale, keeping the ILR transformation on
 $\boldsymbol{p}$. A multinomial **logit-normal** on the *gene* simplex
 is a different discrete model: it is compositional association, not a
 cell-type convolution ([two simplices without convolution](05-3-extensions-roadmap.html#sec-logit-normal-compositional)).
@@ -733,7 +733,7 @@ technical error term. The population law differs more: one latent
 profile per type, $\sum_jp_{ji}^{2}\boldsymbol{\Sigma}_j$, quadratic in
 $\boldsymbol p$. DeCovarT already has the Fisher analogue of
 `RNA-Sieve`'s intervals, the expected information mapped through the ILR
-chart ([interior intervals](01-2-population-inference.html#sec-interior)),
+transformation ([interior intervals](01-2-population-inference.html#sec-interior)),
 undefined on a face of the simplex. A Godambe correction matters only
 if the Gaussian law is misspecified (counts, protocol shift, omitted
 types); its one-column construction is a proposal, not implemented
@@ -1143,7 +1143,7 @@ $w_{ji}=p_{ji}e^{\alpha_i}\ge0$ by sequential quadratic programming: the
 Hessian is replaced by its positive-semidefinite part and each step is a
 constrained quadratic programme with step size $0.3$. Zeros on the
 orthant boundary are native to that formulation, which suits spots with
-few types. DeCovarT instead maps $\boldsymbol{p}$ to the ILR chart and
+few types. DeCovarT instead transforms $\boldsymbol{p}$ to ILR coordinates and
 takes Newton–Raphson steps with the analytic score and Hessian of a
 Gaussian law.
 
@@ -1325,6 +1325,23 @@ reference bootstrap to measure what that costs.
 *Ladder and errors in variables (@sec-ladder, @sec-eiv):* rung 4;
 response error only, with a central-limit law over cells; the reference
 is plugged in.
+
+### Ignoring gene correlation: which way does the interval err? {#sec-univariate-direction}
+
+The direction of the error depends on the geometry of the markers. Take one coefficient $\beta$.
+
+1. The true model is $\boldsymbol y=\boldsymbol x\beta+\boldsymbol e$ with $\operatorname{Cov}(\boldsymbol e)=\boldsymbol\Sigma$.
+2. The univariate approach assumes independent genes, with $\boldsymbol D=\operatorname{diag}(\boldsymbol\Sigma)$ and $\hat\beta=(\boldsymbol x^{\top}\boldsymbol D^{-1}\boldsymbol x)^{-1}\boldsymbol x^{\top}\boldsymbol D^{-1}\boldsymbol y$.
+3. Its true variance is the sandwich $\operatorname{Var}(\hat\beta)=(\boldsymbol x^{\top}\boldsymbol D^{-1}\boldsymbol x)^{-2}\,\boldsymbol x^{\top}\boldsymbol D^{-1}\boldsymbol\Sigma\boldsymbol D^{-1}\boldsymbol x$.
+4. The variance it announces is $(\boldsymbol x^{\top}\boldsymbol D^{-1}\boldsymbol x)^{-1}$.
+5. The ratio of the true to the announced variance is
+   $R=\boldsymbol x^{\top}\boldsymbol D^{-1}\boldsymbol\Sigma\boldsymbol D^{-1}\boldsymbol x\,/\,\boldsymbol x^{\top}\boldsymbol D^{-1}\boldsymbol x$.
+6. For two genes of variance $\sigma^2$ and correlation $\rho$, $R=1+\rho$ if $\boldsymbol x=(1,1)$ and $R=1-\rho$ if $\boldsymbol x=(1,-1)$
+   (ledger V48f). <!-- chk: V48f V47g V25c -->
+
+Positively correlated markers that move together with the cell type ($R=1+\rho$) make the independent-gene interval too narrow. Markers that move in opposite directions ($R=1-\rho$) make it too wide. The same ratio holds asymptotically for $\hat{\boldsymbol p}$, because the Mahalanobis term dominates the information
+([small-dispersion theorem](02-2-single-cell-inference.html#thm-sc-small-dispersion)). The matched core of
+[R2](R2-matched-core.html#sec-mc-ladder) is the second case: on the child contrasts, whose markers move in opposite directions, the independent-gene WLS announces an SD 4.5% to 13% larger than its true spread, the $1-\rho$ direction.
 
 ## Multivariate methods: gene--gene covariance {#sec-multivariate}
 
@@ -1607,6 +1624,27 @@ Against the methods above:
 - `RCTD` is a read-level mixture with gene-wise random effects (rung 7),
   not a type-level covariance.
 
+Several of these methods do not treat the single-cell reference as a
+fixed truth: they adapt it to the bulk (@tbl-adapt-reference). The
+methods differ, but using the bulk to improve the reference is an
+established principle. `RNA-Sieve` is the closest probabilistic
+precedent of DeCovarT: both maximise a likelihood of the bulk that is
+built from reference moments. The adaptation in DeCovarT is the
+bulk-likelihood selection of the shrinkage intensity $\lambda$
+([bulk likelihood or held-out cells](03-2-covariance-network-estimation.html#sec-cov-bulk-selection)).
+
+| Method | How the reference is adapted to the bulk |
+|---|---|
+| `RNA-Sieve` [@erdmann-phamLikelihoodbasedDeconvolutionBulk2021] | alternating optimisation that refines the reference means together with the compositions |
+| `Bisque` [@jewAccurateEstimationCell2020] | gene-specific transformation of the expression, to correct the technology |
+| `deMixSC` [@guoDeMixSCDeconvolutionFramework2023] | cross-platform correction on matched data, then iterative update of the weights |
+| `DWLS` [@tsoucasAccurateEstimationCelltype2019] | iterative update of the gene weights from the estimated expression |
+| `MuSiC` [@wangBulkTissueCell2019] | gene weights by stability, updated on the mixture |
+| `ReDeconv` [@luTranscriptomeSizeMatters2025] | transcriptome size, gene length and expression variance |
+| DeCovarT | shrinkage intensity of the covariance, chosen by the bulk likelihood |
+
+: Methods that adapt the single-cell reference to the bulk. {#tbl-adapt-reference}
+
 For a single-cell reference the bulk is a physical sum of cells, and
 the variance becomes linear in $p_{ji}$, as in `RNA-Sieve`: rung 4 with
 a dense covariance. The
@@ -1772,7 +1810,7 @@ likelihood for a single column is concentrated in $\boldsymbol{p}_{\cdot i}$.
 | Law | Multivariate Gaussian convolution | Same, posterior of the latents | Moments only; Gaussian optional |
 | Second moment | Sparse **precision** $\boldsymbol{\Omega}_j$ as input | Uses $\boldsymbol{\Sigma}_j$, does not re-estimate it | Sparse **correlation** $R_j$ as output |
 | Replication | One bulk column is enough | One bulk column | $N\gg J$ bulks with varying $\boldsymbol{p}$ |
-| Estimator | Constrained MLE on the ILR chart | Posterior mean / Wiener gain | Gene-wise OLS, then pairwise LS, then SCAD |
+| Estimator | Constrained MLE on the ILR transformation | Posterior mean / Wiener gain | Gene-wise OLS, then pairwise LS, then SCAD |
 
 *Ladder and errors in variables (@sec-ladder, @sec-eiv):* the reverse
 problem, with the composition known and the latent profiles' moments as

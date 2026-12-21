@@ -1,0 +1,157 @@
+% Captions and alt text of the four main figures, shared by decovart.tex and
+% decovart-long-paper.tex so that both papers print the same text. Each
+% caption is a bold title and one sentence per panel saying how the plot was
+% made; findings belong to Results and Discussion. The detailed legends are in
+% figure_legends.tex. Each paper defines \figlegendref, the place where its
+% detailed legends are printed.
+
+\newcommand{\capOverview}{%
+\textbf{The \texttt{DeCovarT} pipeline.}
+\textbf{a},~\textbf{Cell-type signature construction.}
+Gate~1, cell-type filter: cell types (CT) with fewer than 20 cells in the
+single-cell reference are removed.
+Gate~2, gene filter: null genes (g), expressed in no cell type, and perfect
+markers, expressed in one cell type only, are removed.
+Gate~3, omnibus test: the genes whose mean expression differs between cell
+types are kept.
+\textbf{b},~\textbf{Bulk sample deconvolution.}
+At each shrinkage intensity \(\lambda\), each within-type covariance is shrunk
+towards its diagonal (1), the two scale factors are profiled out at each
+composition (2), and the composition of each bulk sample is estimated with its
+intervals (3).
+The value of \(\lambda\) kept is the one that maximises the profile
+log-likelihood summed over the bulk samples.
+\textbf{c},~\textbf{Downstream analyses.}
+Contrasts of each cell type between conditions, an omnibus test of a change of
+composition, and tests for absent cell types.
+Detailed legend in \figlegendref.}
+
+\newcommand{\altOverview}{%
+Schematic in three panels: gates that select the cell types and genes of the
+single-cell reference; shrinkage of the within-type covariances, profile
+likelihood and sample-wise deconvolution of each bulk sample; and comparison
+of the estimated compositions between conditions.}
+
+\newcommand{\capBivariate}{%
+\textbf{Two genes, two cell types: simulation design and error of the
+estimated proportion \(\hat p_{1}\).}
+\textbf{a},~Each bulk sample sums \(n=1000\) cells of two cell types, each
+cell drawn from a bivariate Gaussian distribution with the mean and the
+within-type correlation of its cell type.
+Every bulk sample is fitted by \texttt{lsei}, least squares on the simplex (a
+quadratic objective under the equality constraint \(p_{1}+p_{2}=1\) and the
+inequality constraints \(p_{j}\ge0\)), and by \texttt{DeCovarT} with the
+Newton--Raphson and L-BFGS-B solvers.
+\textbf{b},~RMSE of \(\hat p_{1}\) over the \(9\times9\) grid of within-type
+gene--gene correlations, \(\rho_{1}\) in cell type~1 and \(\rho_{2}\) in cell
+type~2, at the small centroid separation and the balanced composition
+\(\boldsymbol{p}^{\star}=(0.5,0.5)\).
+Circular insets show the per-cell densities at four correlation pairs, and
+side panels the Monte Carlo distribution of \(\hat p_{1}\) and three 95\%
+intervals at those pairs.
+\textbf{c},~RMSE of \(\hat p_{1}\) over the same correlation grid at the small
+centroid separation and the composition \(\boldsymbol{p}^{\star}=(0.85,0.15)\),
+where cell type~1 makes up 85\% of the cells, with the per-cell densities, the
+Monte Carlo distribution of \(\hat p_{1}\) and three 95\% intervals at four
+correlation pairs.
+\textbf{d},~For the L-BFGS-B solver at the small centroid separation, RMSE of
+\(\hat p_{1}\) against the \texttt{MixSim} overlap of the two cell types,
+against the correlation \(\rho_{1}\) of cell type~1 and against the
+Cram\'er--Rao standard deviation \(1/\sqrt{I(p_{1})}\), and mean width of the
+profile likelihood-ratio interval against the Fisher information \(I(p_{1})\);
+one point per correlation pair, for the compositions \((0.5,0.5)\) and
+\((0.85,0.15)\).
+Detailed legend in \figlegendref.}
+
+\newcommand{\altBivariate}{%
+Four panels: the simulation design of a bulk sample made of two cell types and
+two genes; heat maps of the error of the estimated proportion over the grid of
+within-type correlations at two compositions; and the error and interval width
+plotted against the overlap, the correlation of cell type 1 and the Fisher
+information.}
+
+\newcommand{\capMatched}{%
+\textbf{Four cell types in two lineages: simulation design, Fisher
+information and performance.}
+\textbf{a},~\textbf{Simulation design.}
+Four cell types (CT) in two lineages of two sister cell types, which differ in
+their within-type covariance.
+The design crosses 4 compositions, \(G\in\{40,80,160\}\) genes and
+\(n\in\{250,1000,4000\}\) cells, at a correlation of 0.90 between sister mean
+signatures: 36 scenarios of 1000 bulk samples, each fitted by seven methods.
+\textbf{b},~\textbf{Information along each contrast.}
+At one scenario (\(G=80\), \(n=250\), composition C3), the expected Fisher
+information along each contrast, split into its Mahalanobis term and its
+covariance-derivative term, and the expected profile log-likelihood along the
+contrast for \texttt{DeCovarT} and generalised least squares (GLS).
+\textbf{c},~\textbf{Estimates and intervals at one scenario.}
+At the same scenario, Monte Carlo distribution of the estimates of the three
+contrasts for each method, and the three 95\% intervals of \texttt{DeCovarT}.
+\textbf{d},~\textbf{Error relative to \texttt{DeCovarT}.}
+RMSE of each method divided by that of \texttt{DeCovarT} on each contrast, at
+compositions C1, C3 and C4.
+\textbf{e},~\textbf{Error against the Cram\'er--Rao bound.}
+RMSE of \texttt{DeCovarT} and of GLS against the Cram\'er--Rao standard
+deviation of their model, on the two within-lineage contrasts.
+\textbf{f},~\textbf{Calibration of the intervals.}
+Coverage of the three 95\% intervals of \texttt{DeCovarT} against their mean
+width relative to the Cram\'er--Rao width, one point per scenario.
+Detailed legend in \figlegendref.}
+
+\newcommand{\altMatched}{%
+Simulation design of four cell types in two lineages, the Mahalanobis and
+covariance-derivative terms of the Fisher information along each contrast, and
+the error and interval coverage of \texttt{DeCovarT} and of other
+deconvolution methods.}
+
+% Colours of the Figure 4 keys, as drawn in article/scripts/fig04_suppinger.R.
+\definecolor{figWelch}{HTML}{1D4E89}
+\definecolor{figPresence}{HTML}{9A9286}
+\definecolor{figControl}{HTML}{1D4E89}
+\definecolor{figEarly}{HTML}{C45C26}
+
+\newcommand{\capGastruloid}{%
+\textbf{Murine gastruloids: Chir-pulse protocols, references and estimated
+compositions.}
+\textbf{a},~Schematic of the two arms: \textcolor{figControl}{control}, with
+a pulse of the Wnt agonist Chir (CHIR99021) at 48\,h, and
+\textcolor{figEarly}{early pulse}, with the same pulse at 24\,h; morphologies
+at 96\,h as reported by Suppinger et al.
+\textbf{b},~Sampling design: 12 consecutive single-cell time points, of which
+only 48, 72 and 96\,h are paired with bulk samples (three per arm).
+\textbf{c},~Stacked alluvial plot of the annotated cell-type composition of the
+single-cell reference at each time point; each band is a cell type and its
+height is the share of that cell type.
+\textbf{d},~Dumbbell plot of the number of genes at each bulk time: the
+\textcolor{figPresence}{grey point} counts the genes left by Gate~2 (expressed,
+with a non-zero variance, in every cell type), the
+\textcolor{figWelch}{blue point} the genes kept by the omnibus test, and the bar
+between them the genes that the test removes.
+\textbf{e},~Heat map of the Pearson correlation between the mean profiles of
+the cell types at each bulk time, computed on the Pearson residuals of a
+negative-binomial model, with the hierarchical clustering of the cell types.
+\textbf{f},~Dot plot of the composition of each bulk sample estimated by
+\texttt{DeCovarT} with the matched gastruloid reference: one point per
+biological replicate, coloured by arm (\textcolor{figControl}{control},
+\textcolor{figEarly}{early pulse}), at each bulk time.
+\textbf{g},~Lineage-route graph of the two arms: nodes are cell types at 48, 72
+and 96\,h, and arrows the routes between them.
+\textbf{h},~Stacked alluvial plot of the cell-type composition of the 2024
+mouse embryo atlas of Imaz-Rosshandler et al.\ at each embryonic stage.
+\textbf{j},~Dot plot of the RMSE of the estimated proportions of the control
+bulk samples, one row per method and one symbol per reference: the matched
+gastruloid single-cell reference; the 2024 embryo atlas restricted to the
+classes that match gastruloid cell types; and the same atlas with every class
+present at the matching stages.
+\textbf{k},~Forest plot of the log-ratio change of each cell type between the
+early-pulse and the control arm, with its 95\% profile likelihood-ratio
+interval, for each of the three references of j; a cell type present in all
+three references is underlined.
+Detailed legend in \figlegendref.}
+
+\newcommand{\altGastruloid}{%
+Gastruloid morphology after a Chir pulse at 48 h (control) or at 24 h (early
+pulse), the single-cell and bulk sampling design, the composition of the
+references, the genes kept, the estimated composition of each bulk sample, and
+the change in cell-type composition between the two arms with three
+references.}

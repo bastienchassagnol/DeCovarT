@@ -377,8 +377,8 @@ rm_$cr_sd <- vapply(seq_len(nrow(rm_)), function(i) {
   rm_[[paste0(col, rm_$target[[i]])]][[i]]
 }, numeric(1)) / (2 * z)
 rm_$contrast <- factor(rm_$target, child, c("CT3−CT4", "CT1−CT2"))
-rm_$method <- factor(ifelse(rm_$algorithm == "GLS (oracle)", "GLS, means-only bound", "DeCovarT, full bound"),
-  c("DeCovarT, full bound", "GLS, means-only bound"))
+rm_$method <- factor(ifelse(rm_$algorithm == "GLS (oracle)", "GLS, Mahalanobis-term bound", "DeCovarT, full bound"),
+  c("DeCovarT, full bound", "GLS, Mahalanobis-term bound"))
 cat("e: RMSE / CR SD, range by method and contrast:\n")
 print(as.data.frame(dplyr::summarise(rm_, lo = min(rmse / cr_sd), hi = max(rmse / cr_sd), .by = c("method", "contrast"))), digits = 3)
 panel <- ggplot(rm_, aes(cr_sd, rmse, colour = factor(n_cells), shape = method)) +

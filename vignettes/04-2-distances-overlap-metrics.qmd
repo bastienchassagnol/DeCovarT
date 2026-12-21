@@ -107,6 +107,11 @@ approximate.
 Bayes error in the equal-prior two-class problem is
 $P_e=\tfrac12(1-\operatorname{TV})=\tfrac12\operatorname{OVL}$.
 
+The MixSim overlap measures the overlap of the component laws
+$\mathcal{N}(\tilde{\boldsymbol{\mu}}_{\cdot j},\boldsymbol{\Sigma}_{W,j}/n)$.
+It does not measure the overlap of two bulk laws at neighbouring
+compositions, and it mixes information from the mean and from the covariance.
+
 
 {{< pagebreak >}}
 

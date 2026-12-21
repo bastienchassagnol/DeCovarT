@@ -311,7 +311,7 @@ for (row in names(rows)) {
   ))
 }
 
-# --- d: what sets the error of L-BFGS-B, small centroid separation ------------
+# --- d: error and width against scenario descriptors, small separation ------
 
 geo_all <- rmse[rmse$algorithm == "L-BFGS-B", ] |>
   dplyr::mutate(
@@ -391,7 +391,7 @@ panel_d_i <- ggplot(geo, aes(correlation_celltype1, rmse)) +
   composition_scales +
   scale_x_continuous(breaks = seq(-0.8, 0.8, 0.4), labels = scales::label_number(drop0trailing = TRUE)) +
   rmse_y +
-  labs(title = expression(bold("i  Unbalanced: " * rho[1] * " sets the error")), x = expression(rho[1] * ", correlation in cell type 1"), y = y_rmse) +
+  labs(title = expression(bold("i  RMSE against " * rho[1])), x = expression(rho[1] * ", correlation in cell type 1"), y = y_rmse) +
   geo_theme()
 save_panel(panel_d_i, "d_i", 50, 34)
 
@@ -403,7 +403,7 @@ panel_d_ii <- ggplot(geo, aes(overlap, rmse)) +
   composition_scales +
   scale_x_log10(labels = scales::label_number(drop0trailing = TRUE)) +
   rmse_y +
-  labs(title = "ii  Balanced: overlap sets the error", x = "MixSim overlap (log scale)", y = y_rmse) +
+  labs(title = "ii  RMSE against the MixSim overlap", x = "MixSim overlap (log scale)", y = y_rmse) +
   geo_theme()
 save_panel(panel_d_ii, "d_ii", 50, 34)
 
@@ -428,7 +428,7 @@ panel_d_iii <- ggplot(geo, aes(fisher_total, mean_width)) +
   scale_x_log10(expand = expansion(mult = c(0.03, 0.1))) +
   scale_y_log10() +
   labs(
-    title = expression(bold("iii  Width falls as " * rho[2] * " rises; paths: fixed " * rho[1])),
+    title = expression(bold("iii  LR-interval width against " * I(p[1]))),
     x = expression("Fisher information " * I(p[1]) * " (log scale)"), y = "mean LR-inversion width"
   ) +
   geo_theme()
@@ -444,7 +444,7 @@ panel_d_iv <- ggplot(geo, aes(cr_sd, rmse)) +
   scale_x_log10() +
   rmse_y +
   labs(
-    title = "iv  Error against the Cramér–Rao bound",
+    title = "iv  RMSE against the Cramér–Rao SD",
     x = "Cramér–Rao SD (log scale)", y = y_rmse
   ) +
   geo_theme()

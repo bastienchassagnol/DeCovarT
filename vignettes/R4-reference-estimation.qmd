@@ -162,7 +162,7 @@ recommends the families with varying volumes and a common shape and
 orientation, VII, VEI and VEE, for parsimony and stable estimation. They
 are truths here, next to EEV (orientation only) and VVE (shape), which
 serve as contrasts. In VII, VEI and VEE the bulk covariance depends on
-$\boldsymbol p$ only through $\sum_jp_j\lambda_j$, so their covariance
+$\boldsymbol p$ only through $\sum_jp_j\nu_j$, so their covariance
 information is of rank one, as for the VII arm of the first matched
 core (version 3 of [§2.4](R2-matched-core.html); ledger V54g covers
 VII; VEI and VEE follow by the same argument, not checked separately).

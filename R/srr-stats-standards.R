@@ -235,7 +235,7 @@ NULL
 #' @srrstats {RE4.11} `summary(fit)` reports log-likelihood and AIC, not
 #'   least-squares \(R^{2}\).
 #'
-#' @srrstats {RE4.12} ILR maps: `isometric_logistic` / `isometric_log_ratio`.
+#' @srrstats {RE4.12} ILR transformations: `isometric_logistic` / `isometric_log_ratio`.
 #'
 #' @srrstats {RE4.13} Signature and `Sigma` are stored on the fit.
 #'

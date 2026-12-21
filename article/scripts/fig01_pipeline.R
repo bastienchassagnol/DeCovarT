@@ -13,7 +13,7 @@
 #   c1  bulk log-likelihood    summed profile log-likelihood against lambda
 #   c2  RMSE                   pooled over types, against lambda
 #   c3  effective rank         mean over types, exact for three toy R_j
-#   c4-c6 regularised R        correlation tiles at lambda 0, 1 and 0.5
+#   c4-c6 shrunk R             correlation tiles at lambda 0, 1 and 0.5
 #   c7  profile likelihood     pseudo-bulk ellipse before and after the
 #                              closed-form scales c_hat and phi_hat
 #   e1  omnibus test           compositions of control and treatment
@@ -87,7 +87,7 @@ save_panel <- function(plot, name, width_mm, height_mm) {
 
 # Illustrative cell types; CT4 appears only where a type is removed or absent.
 ct_colours <- c(CT1 = "#9183E6", CT2 = "#00AD9A", CT3 = "#909800", CT4 = colour_mark)
-# The three regularisation levels highlighted in panel b.
+# The three shrinkage intensities highlighted in panel b.
 lambda_colours <- c(`0` = "#0072B2", `0.5` = "#D55E00", `1` = "#CC79A7")
 
 # --- a2: omnibus test per gene (one-way ANOVA drawn), genes g3 and g4 ---------
@@ -201,7 +201,7 @@ panel_a2 <- ggplot() +
     panel.spacing = unit(1.5, "mm")
   )
 
-# --- c: the regularisation path, three toy cell types -----------------------
+# --- c: the shrinkage path, three toy cell types ---------------------------
 # R_j: correlation of G = 40 genes from k_j latent factors plus noise. The
 # effective rank (sum nu)^2 / (G sum nu^2) of (1 - lambda) R_j + lambda I is
 # exact and averaged over the types; the log-likelihood and the pooled RMSE
@@ -269,7 +269,7 @@ panel_c2 <- c_plot(c_rmse, "rmse", c(0, NA))
 panel_c3 <- c_plot(c_eff, "rank", c(0, 1))
 stopifnot(lambda_hat == 0.5)
 
-# Correlation tiles of CT1 (first 10 genes) at one regularisation level
+# Correlation tiles of CT1 (first 10 genes) at one shrinkage intensity
 c_tiles <- function(lam, genes = 10L) {
   r <- shrink(c_r$CT1, lam)[seq_len(genes), seq_len(genes)]
   d <- expand.grid(row = seq_len(genes), col = seq_len(genes))

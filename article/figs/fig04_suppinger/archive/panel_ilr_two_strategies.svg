@@ -407,7 +407,7 @@
 </defs>
 <g clip-path='url(#cpMzkzLjkyfDQyMy4yMHwyMi43NHw0OC42MQ==)'>
 <text x='393.92' y='34.17' style='font-size: 5.50px; font-weight: bold;fill: #0E4D3A; font-family: "Noto Sans";' textLength='23.58px' lengthAdjust='spacingAndGlyphs'>epiblast,</text>
-<text x='393.92' y='40.11' style='font-size: 5.50px; font-weight: bold;fill: #0E4D3A; font-family: "Noto Sans";' textLength='17.48px' lengthAdjust='spacingAndGlyphs'>streak</text>
+<text x='393.92' y='40.11' style='font-size: 5.50px; font-weight: bold;fill: #0E4D3A; font-family: "Noto Sans";' textLength='17.50px' lengthAdjust='spacingAndGlyphs'>streak</text>
 </g>
 <g clip-path='url(#cpMC4wMHw0MjUuMjB8MC4wMHwxOTguNDM=)'>
 </g>
@@ -460,7 +460,7 @@
   </clipPath>
 </defs>
 <g clip-path='url(#cpMzkzLjkyfDQyMy4yMHwxNTYuNzJ8MTgwLjEz)'>
-<text x='393.92' y='166.93' style='font-size: 5.50px; font-weight: bold;fill: #0E4D3A; font-family: "Noto Sans";' textLength='16.16px' lengthAdjust='spacingAndGlyphs'>extra-</text>
+<text x='393.92' y='166.93' style='font-size: 5.50px; font-weight: bold;fill: #0E4D3A; font-family: "Noto Sans";' textLength='16.19px' lengthAdjust='spacingAndGlyphs'>extra-</text>
 <text x='393.92' y='172.87' style='font-size: 5.50px; font-weight: bold;fill: #0E4D3A; font-family: "Noto Sans";' textLength='29.28px' lengthAdjust='spacingAndGlyphs'>embryonic</text>
 </g>
 <g clip-path='url(#cpMC4wMHw0MjUuMjB8MC4wMHwxOTguNDM=)'>
@@ -827,7 +827,7 @@
 <path d='M 111.106903 173.704763 Q 111.185028 173.704763 111.278778 173.720388 Q 111.388153 173.720388 111.450653 173.736013 L 111.388153 174.173513 Q 111.325653 174.157888 111.231903 174.157888 Q 111.153778 174.142263 111.075653 174.142263 Q 110.841278 174.142263 110.638153 174.267263 Q 110.450653 174.392263 110.325653 174.611013 Q 110.216278 174.829763 110.216278 175.126638 L 110.216278 176.704763 L 109.731903 176.704763 L 109.731903 173.704763 L 110.122528 173.704763 L 110.185028 174.298513 L 110.200653 174.298513 Q 110.341278 174.064138 110.560028 173.892263 Q 110.794403 173.704763 111.106903 173.704763 ' />
 <path d='M 115.236903 173.704763 Q 115.736903 173.704763 115.986903 173.970388 Q 116.236903 174.220388 116.236903 174.782888 L 116.236903 176.704763 L 115.752528 176.704763 L 115.752528 174.814138 Q 115.752528 174.111013 115.158778 174.111013 Q 114.721278 174.111013 114.533778 174.361013 Q 114.361903 174.611013 114.361903 175.079763 L 114.361903 176.704763 L 113.877528 176.704763 L 113.877528 174.814138 Q 113.877528 174.111013 113.268153 174.111013 Q 112.830653 174.111013 112.658778 174.392263 Q 112.486903 174.657888 112.486903 175.173513 L 112.486903 176.704763 L 112.002528 176.704763 L 112.002528 173.704763 L 112.393153 173.704763 L 112.455653 174.157888 L 112.486903 174.157888 Q 112.627528 173.923513 112.861903 173.814138 Q 113.096278 173.704763 113.361903 173.704763 Q 114.049403 173.704763 114.268153 174.189138 L 114.283778 174.189138 Q 114.440028 173.939138 114.690028 173.829763 Q 114.955653 173.704763 115.236903 173.704763 ' />
 </g>
-<text x='256.87' y='195.74' text-anchor='middle' style='font-size: 7.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='149.14px' lengthAdjust='spacingAndGlyphs'>ILR pivot, early − standard Wnt (0: no change)</text>
+<text x='256.87' y='195.74' text-anchor='middle' style='font-size: 7.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='147.42px' lengthAdjust='spacingAndGlyphs'>ILR pivot, early pulse − control (0: no change)</text>
 <line x1='198.24' y1='7.53' x2='203.91' y2='7.53' style='stroke-width: 1.09; stroke: #1D4E89; stroke-linecap: butt;' />
 <circle cx='201.08' cy='7.53' r='1.71' style='stroke-width: 1.06; stroke: none; fill: #1D4E89;' />
 <line x1='282.60' y1='7.53' x2='288.27' y2='7.53' style='stroke-width: 1.09; stroke: #C45C26; stroke-linecap: butt;' />

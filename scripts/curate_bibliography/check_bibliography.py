@@ -360,10 +360,15 @@ def check_copies_identical() -> list[str]:
     return errors
 
 
+def strip_tex_comments(text: str) -> str:
+    """Drop LaTeX comments so a % line break inside \\cite is not part of the key."""
+    return re.sub(r"(?<!\\)%.*", "", text)
+
+
 def article_tex_source() -> str:
     """Text of the article sources whose citations must resolve."""
     return "\n".join(
-        path.read_text(encoding="utf-8", errors="replace")
+        strip_tex_comments(path.read_text(encoding="utf-8", errors="replace"))
         for path in ARTICLE_TEX
         if path.is_file()
     )

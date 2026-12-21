@@ -475,7 +475,7 @@ hessian_loglik_constrained <- function(
 #'     `mean_signature_matrix` are given, the barycentre otherwise;
 #'   * `"lsei"` (aliases `"qp"`, `"deconrnaseq"`): mean-only simplex QP
 #'     from [deconvolute_ratios_deconrnaseq()], floored at `floor` and
-#'     renormalised, so the start stays off the faces where the ILR chart
+#'     renormalised, so the start stays off the faces where the ILR transformation
 #'     is flat;
 #'   * `"barycentre"`: equi-balanced \eqn{(1/J,\ldots,1/J)};
 #'   * a numeric vector of length \eqn{J}: used as-is after
@@ -566,7 +566,10 @@ starting_simplex <- function(
         call. = FALSE
       )
     }
-    p <- pmax(as.numeric(deconvolute_ratios_deconrnaseq(y, mean_signature_matrix)), floor)
+    p <- pmax(
+      as.numeric(deconvolute_ratios_deconrnaseq(y, mean_signature_matrix)),
+      floor
+    )
     p <- p / sum(p)
   }
   repair_simplex(p, open = TRUE, nms = nms)
@@ -796,7 +799,7 @@ multistart_population <- function(
 #' @param initial_p Optional start: `NULL` (default, the floored `lsei`
 #'   estimate), `"barycentre"`, a length-\eqn{J} numeric vector, or
 #'   `"dirichlet"`. See [starting_simplex()]. Starts
-#'   on a simplex face are nudged into the interior so the ILR map is
+#'   on a simplex face are nudged into the interior so the ILR transformation is
 #'   defined (ILR methods) and so L-BFGS-B does not start on a
 #'   degenerate \eqn{\boldsymbol{\Sigma}(\boldsymbol{p})}.
 #' @param dirichlet_alpha Dirichlet concentration when

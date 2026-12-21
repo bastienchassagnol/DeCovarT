@@ -1,3 +1,32 @@
+\section{Sources of variability of single-cell RNA expression}
+\label{app:variability}
+
+Figure~\ref{fig:variability-sources} summarises why RNA expression varies
+between the cells of one sample, and which part of that variation the
+measurement adds.
+
+\begin{figure*}[tp]
+  \centering
+  \includegraphics[width=\textwidth,height=0.62\textheight,keepaspectratio]{figs/figS_variability_sources.pdf}
+  \caption{Sources of variability of single-cell RNA expression.
+    (a) Three kinds of heterogeneous samples, drawn as schematic cells:
+    discrete cell types, a spatial gradient along a tissue and a continuum of
+    cell states along a trajectory.
+    (b) Law of total variance for the measured count \(Y\) of one gene in one
+    cell, with \(X\) its RNA content: a technical part, drawn as a stylised
+    squared coefficient of variation against the mean UMI count (no data),
+    and a biological part with four sources (cell types and states,
+    transcription kinetics with switching rates \(k_{\mathrm{on}}\) and
+    \(k_{\mathrm{off}}\), synthesis \(s\) and degradation \(d\), the cell
+    cycle, and a cell size shared by all genes). Read counts without UMIs
+    also carry the noise of PCR duplicates; that curve is not drawn, since
+    every dataset of this paper uses UMIs. Schematic drawn in TikZ; concepts
+    after
+    \cite{kolodziejczykTechnologyBiologySingleCell2015} and
+    \cite{fangExtrinsicBiologicalStochasticity2025}.}
+  \label{fig:variability-sources}
+\end{figure*}
+
 \section{Regularised estimation of sparse networks and covariances}
 \label{app:networks}
 
@@ -104,41 +133,6 @@ transformation]
     $Y$ has the same eigenvectors as $X$, and every eigenvalue
     $\lambda$ of $X$ becomes $a\lambda+b$: the \gls{spectrum} is scaled by $a$ and shifted by $b$.
 \end{theorem}
-
-
-
-\clearpage
-\begin{figure*}[p]
-  \centering
-  \includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{"figs/Figure 2_ the synthetic simulation framework.jpg"}
-  \caption{Synthetic simulation framework.
-    Panel~A, left to right and top to bottom:
-    Gram--Schmidt / spectral construction of the mean profiles;
-    stochastic block model and Barab\'asi--Albert precision graphs;
-    Shannon entropy of \(\boldsymbol{p}\) across six types;
-    overlap of two purified Gaussians (linear and quadratic decision boundaries).
-    Panel~B: root-mean-square error, Aitchison distance on the simplex,
-    and the split between theoretical failure of the likelihood and numerical failure of the solver.}
-  \label{fig:scenarios}
-\end{figure*}
-\clearpage
-
-\clearpage
-\begin{figure*}[p]
-  \centering
-  \includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{figs/Fig4_HD_framework.png}
-  \caption{Covariance-driven scenario.
-    Top left: unscaled mean signature \(\boldsymbol{\mu}\);
-    types 1 and 2 share the high-cosine block, type 3 carries the contrasting block.
-    Networks: scale-free and stochastic-block skeletons.
-    Two descriptor strips, both at high overlap:
-    balanced composition, then highly unbalanced composition
-    (Shannon entropy, overlap, conditioning, divergences; SF/SF and SBM/SBM rows).
-    Forests: mean confidence interval of each method and interval construction, with its coverage and width,
-    for those two regimes.}
-  \label{fig:hd}
-\end{figure*}
-\clearpage
 
 \section{Review of deconvolution algorithms leveraging cell-type-specific variances}
 \label{app:review}
@@ -350,7 +344,7 @@ Detailed review in the \vignette{05-1-review-distribution-aware.html}{review vig
     \item a line search fixes the direction and then the step length, a trust region the step length and then the
           direction \cite[Sects.~4.4--4.5, pp.~65--73]{kochenderferAlgorithmsOptimization2026}; DeCovarT uses the second (Remark~\ref{rem:step-size})
   \end{itemize}
-  \item constraint handling not used by those methods: a transformation to unconstrained coordinates, the ILR chart of
+  \item constraint handling not used by those methods: a transformation to unconstrained coordinates, the ILR transformation of
         DeCovarT \cite[Sect.~10.3, pp.~185--187]{kochenderferAlgorithmsOptimization2026}; a projection onto the feasible set after each step
         \cite[Sect.~10.5, pp.~188--189]{kochenderferAlgorithmsOptimization2026}, which is proximal gradient when the non-smooth term is the indicator
         of the simplex, since the proximal step of an indicator returns the closest feasible point
@@ -381,7 +375,7 @@ Detailed review in the \vignette{05-1-review-distribution-aware.html}{review vig
     DeconV & Poisson or negative binomial given Gamma or log-normal rates, Dirichlet proportions & stochastic gradient in Pyro, clipped Adam with learning-rate decay; only the Dirichlet concentration is fitted on the bulk & Dirichlet support \\
     imply & Gaussian linear mixed model for the subject references; none for the proportions & REML penalised least squares, then non-negative least squares by quadratic programming & non-negativity \\
     BLEND & multinomial given latent fractions and reference weights & Gibbs sampling, or EM for the posterior mode & simplex constraints in the M-step \\
-    DeCovarT & explicit Gaussian & trust-region Newton on the ILR chart, or L-BFGS-B on the closure chart & ILR chart and
+    DeCovarT & explicit Gaussian & trust-region Newton in ILR coordinates, or L-BFGS-B in closure coordinates & ILR transformation and
       restricted fits on faces, or the box \(\boldsymbol{w}\ge\mathbf{0}\) \\
     \bottomrule
   \end{tabularx}
@@ -1088,7 +1082,7 @@ Table~\ref{tab:notation}.
 \subsection{Population-level references: the Gaussian convolution}
 \label{app:conv}
 
-Model \eqref{eq:convolution} of Section~\ref{sec:convolution-model}. Its optimisation on log-ratio charts is in
+Model \eqref{eq:convolution} of Section~\ref{sec:convolution-model}. Its optimisation through log-ratio transformations is in
 Appendices~\ref{app:constrained} and~\ref{app:optim}, and its inference in Appendix~\ref{app:mle}.
 
 \subsubsection{Derivation of the unconstrained likelihood}
@@ -1528,12 +1522,12 @@ Derivations in the \vignette{02-1-single-cell-generative-optimisation.html}{sing
           \label{eq:sc-profile-hessian}
         \end{equation}
         where the two zeros hold at \(\hat c\) and \(\hat\phi\); \(\boldsymbol{H}_{pp}\) is the Hessian in \(\boldsymbol{p}\) at fixed scales, whose
-        expectation is \(-I(\boldsymbol{p})\) of Algorithm~\ref{alg:sc-two-stage}; the chart then adds its curvature
+        expectation is \(-I(\boldsymbol{p})\) of Algorithm~\ref{alg:sc-two-stage}; the inverse ILR transformation then adds its curvature
         \eqref{eq-chain-rule-second-order}; score and Hessian were checked against numerical derivatives with Richardson
         extrapolation \cite{R-numDeriv}, for three and four cell types
   \item solver: the trust-region Newton method of \texttt{stats::nlminb} \cite{R-base} on \(\ell^{\ast}\) (Remark~\ref{rem:step-size}),
         the same driver as the population-level fit; it stops on PORT's relative-function or relative-step tests, which, in
-        the isometric chart, do not depend on the Helmert basis
+        ILR coordinates, do not depend on the Helmert basis
   \item start: \((c^{(0)},\boldsymbol{p}^{(0)})=\arg\min_{c>0,\,\boldsymbol{p}\in\Delta^{J-1}}\lVert\boldsymbol{y}-c\tilde{\boldsymbol{\mu}}\boldsymbol{p}\rVert_{2}^{2}\), the
         quadratic programme of \emph{DeconRNASeq} \cite{gongDeconRNASeqStatisticalFramework2013} solved in the products
         \(w_{j}=c\,p_{j}\): non-negative least squares, solved exactly by enumerating the \(2^{J}-1\) active sets (\(J\le12\)); the
@@ -1666,12 +1660,12 @@ Derivations in the \vignette{02-1-single-cell-generative-optimisation.html}{sing
         \texttt{confint\_single\_cell()} returns the Schur-complement Wald, ILR, profile and REML intervals, with intervals
         for the two scales; their coverage is checked on the calibration design of Section~\ref{sec:sc-synthetic} and
         benchmarked in Section~\ref{sec:sc-hierarchical}
-  \item coverage on the matched core (Section~\ref{sec:sc-hierarchical}): likelihood-ratio intervals 0.944 to 0.964,
+  \item coverage on the matched core (Section~\ref{sec:sc-hierarchical}): profile likelihood-ratio intervals 0.944 to 0.964,
         Wald intervals 0.951 to 0.975 where they exist, parametric bootstrap of the contrasts 0.935 to 0.948 under EEV
         \cite{morrisUsingSimulationStudies2019}
 \end{itemize}
 
-\subsection{Derivation of the constrained likelihood on log-ratio charts}
+\subsection{Derivation of the constrained likelihood through log-ratio transformations}
 \label{app:constrained}
 
 This section and the next two apply to both models.
@@ -1679,7 +1673,7 @@ This section and the next two apply to both models.
 Full derivations, worked examples and a figure in the
 \vignette{01-1-population-generative-optimisation.html\#sec-constrained}{population generative and optimisation vignette}.
 
-\subsubsection{Four charts of the simplex}
+\subsubsection{Four transformations of the simplex}
 \label{app:charts}
 
 \begin{itemize}
@@ -1688,13 +1682,13 @@ Full derivations, worked examples and a figure in the
         \gls{kkt} methods; reparametrisation and penalties are simple but can be poorly
         conditioned, barrier and interior-point methods suit convex problems, and Lagrangian methods
         (augmented Lagrangian, sequential quadratic programming) are the most general
-  \item DeCovarT reparametrises with a \gls{chart} of the open simplex; the derivatives of
-        Appendix~\ref{app:derivation} are \gls{ambient} and are mapped to the chart by the chain rule
+  \item DeCovarT reparametrises with a transformation of the open simplex; the derivatives of
+        Appendix~\ref{app:derivation} are \gls{ambient} and are carried to the ILR coordinates by the chain rule
   \item softmax of \(J\) scores \(\boldsymbol{z}\): \(\boldsymbol{p}=\operatorname{softmax}(\boldsymbol{z})=\exp(\boldsymbol{z})/\mathbf{1}^{\top}\exp(\boldsymbol{z})\);
         it is over-parametrised, \(\operatorname{softmax}(\boldsymbol{z}+t\mathbf{1})=\operatorname{softmax}(\boldsymbol{z})\), and its Jacobian
         \(\boldsymbol{S}(\boldsymbol{p})=\operatorname{diag}(\boldsymbol{p})-\boldsymbol{p}\boldsymbol{p}^{\top}\) satisfies \(\boldsymbol{S}(\boldsymbol{p})\mathbf{1}=\boldsymbol{0}\), so a
         Newton system in \(\boldsymbol{z}\) is singular
-  \item the three log-ratio charts remove that direction
+  \item the three log-ratio transformations remove that direction
         \cite{aitchisonStatisticalAnalysisCompositional1982,CoordinateRepresentation2015}: the additive log-ratio
         \(\boldsymbol{\rho}^{\mathrm{alr}}=\boldsymbol{D}_{r}\log\boldsymbol{p}\), whose rows \(\boldsymbol{e}_{j}^{\top}-\boldsymbol{e}_{r}^{\top}\) pin a
         reference type \(r\); the centred log-ratio \(\boldsymbol{\xi}=\boldsymbol{H}_{J}\log\boldsymbol{p}\), with
@@ -1717,7 +1711,7 @@ Full derivations, worked examples and a figure in the
 \begin{table}[ht]
   \centering
   \small
-  \caption{Four charts of the open simplex. \(\kappa\) is the condition number; \(\boldsymbol{A}_{r}=\boldsymbol{D}_{r}\mathbf{V}\)
+  \caption{Four transformations of the open simplex. \(\kappa\) is the condition number; \(\boldsymbol{A}_{r}=\boldsymbol{D}_{r}\mathbf{V}\)
     maps ILR to ALR coordinates.}
   \label{tab:charts}
   \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.21\textwidth}>{\raggedright\arraybackslash}p{0.14\textwidth}>{\raggedright\arraybackslash}p{0.16\textwidth}>{\raggedright\arraybackslash}p{0.16\textwidth}>{\raggedright\arraybackslash}p{0.16\textwidth}@{}}
@@ -1792,7 +1786,7 @@ Full derivations, worked examples and a figure in the
 \label{app:kkt}
 
 \begin{itemize}
-  \item without a chart, the problem is \(\max_{\boldsymbol{p}}\ell(\boldsymbol{p})\) subject to \(\mathbf{1}^{\top}\boldsymbol{p}=1\) and
+  \item without a transformation, the problem is \(\max_{\boldsymbol{p}}\ell(\boldsymbol{p})\) subject to \(\mathbf{1}^{\top}\boldsymbol{p}=1\) and
         \(\boldsymbol{p}\ge\boldsymbol{0}\), with Lagrangian
         \(\mathcal{L}(\boldsymbol{p},\lambda,\boldsymbol{\nu})=\ell(\boldsymbol{p})-\lambda(\mathbf{1}^{\top}\boldsymbol{p}-1)+\boldsymbol{\nu}^{\top}\boldsymbol{p}\)
   \item the constraints are linear, so a constraint qualification holds and every local maximiser satisfies
@@ -1814,7 +1808,7 @@ Full derivations, worked examples and a figure in the
   \item interior point: \(\boldsymbol{\nu}=\boldsymbol{0}\) and \(\partial\ell/\partial p_{j}=\lambda\) for every \(j\), with
         \(\lambda=\hat{\boldsymbol{p}}^{\top}\nabla_{\boldsymbol{p}}\ell(\hat{\boldsymbol{p}})\); boundary point: \(\partial\ell/\partial p_{j}\le\lambda\)
         for every absent type
-  \item the chart removes the multiplier: since \(\boldsymbol{S}(\boldsymbol{p})\mathbf{1}=\boldsymbol{0}\),
+  \item the ILR transformation removes the multiplier: since \(\boldsymbol{S}(\boldsymbol{p})\mathbf{1}=\boldsymbol{0}\),
         \(\nabla_{\boldsymbol{\rho}}\ell=\mathbf{V}^{\top}\boldsymbol{S}(\boldsymbol{p})\{\nabla_{\boldsymbol{p}}\ell-\lambda(\boldsymbol{p})\mathbf{1}\}\) with
         \(\lambda(\boldsymbol{p})=\boldsymbol{p}^{\top}\nabla_{\boldsymbol{p}}\ell\), and
         \(\lVert\nabla_{\boldsymbol{\rho}}\ell\rVert=\lVert\boldsymbol{S}(\boldsymbol{p})\nabla_{\boldsymbol{p}}\ell\rVert\); hence
@@ -1830,15 +1824,15 @@ Full derivations, worked examples and a figure in the
         tests (Appendix~\ref{app:mle})
 \end{itemize}
 
-\subsubsection{Why the isometric log-ratio chart}
+\subsubsection{Why the isometric log-ratio transformation}
 \label{sec:ilr-choice}
 
 \begin{itemize}
   \item same statistics: the likelihood depends on \(\boldsymbol{p}\) only, so the maximiser, the maximised log-likelihood
-        and the delta-method covariance of \(\hat{\boldsymbol{p}}\) are the same in every chart; different numerics: gradient
-        norms, step safeguards and the \gls{condnum} of the Hessian change with the chart
+        and the delta-method covariance of \(\hat{\boldsymbol{p}}\) are the same under every transformation; different numerics: gradient
+        norms, step safeguards and the \gls{condnum} of the Hessian change with the transformation
         (Appendix~\ref{app:chart-derivatives})
-  \item ILR is the only chart of Table~\ref{tab:charts} that is minimal (\(J-1\) free coordinates), symmetric in the
+  \item ILR is the only transformation of Table~\ref{tab:charts} that is minimal (\(J-1\) free coordinates), symmetric in the
         cell types and an \gls{isometry} for the Aitchison distance, so a rare type weighs as much as an abundant
         one \cite{egozcueIsometricLogratioTransformations2003,CoordinateRepresentation2015}
   \item its stationary points are the interior KKT points, and its score norm and Hessian eigenvalues do not
@@ -1869,8 +1863,8 @@ Full derivations, worked examples and a figure in the
         the solver stopped at vertices that are not maxima (shortfalls in log-likelihood up to \(2.2\), against at
         most \(8\times10^{-4}\) for the closure, on \(180\) bulks with \(G=20\), \(J=3\)); the former implementation
         evaluated \(\ell\) at an unnormalised \(\boldsymbol{p}\), a free-scale fit renormalised afterwards;
-        projected gradient; Newton--Raphson (default, \texttt{stats::nlminb}) and Marquardt--Levenberg on the ILR
-        chart with the analytic Hessian
+        projected gradient; Newton--Raphson (default, \texttt{stats::nlminb}) and Marquardt--Levenberg in ILR
+        coordinates with the analytic Hessian
         \cite{marquardtAlgorithmLeastSquaresEstimation1963,commengesNewtonLikeAlgorithmLikelihood2006,philippsRobustEfficientOptimization2021};
         simulated annealing as a global reference
   \item the Marquardt--Levenberg algorithm \cite{marquardtAlgorithmLeastSquaresEstimation1963} moves between
@@ -1889,7 +1883,7 @@ Full derivations, worked examples and a figure in the
   \begin{itemize}
     \item no learning rate is fixed beforehand, and no line search is run: \texttt{stats::nlminb} \cite{R-base}, given the analytic
           Hessian, calls the PORT routine \texttt{DRMNH}, a model/trust-region Newton method \cite{gayAlgorithm611Subroutines1983}, here applied to
-          \(f=-\ell\) in the ILR chart; Figure~\ref{fig:trust-region-steps} traces one fit
+          \(f=-\ell\) in ILR coordinates; Figure~\ref{fig:trust-region-steps} traces one fit
     \item step: at each iterate the quadratic model \(\boldsymbol{U}^{\top}\boldsymbol{\delta}+\tfrac12\boldsymbol{\delta}^{\top}\boldsymbol{H}\boldsymbol{\delta}\) is maximised over the
           ball \(\lVert\boldsymbol{D}\boldsymbol{\delta}\rVert_{2}\le\Delta\); the solution is
           \(\boldsymbol{\delta}=(\lambda\boldsymbol{D}^{2}-\boldsymbol{H})^{-1}\boldsymbol{U}\), with \(\lambda=0\) (the full Newton step) when that step is inside
@@ -1965,7 +1959,7 @@ The argument follows maximum likelihood as iteratively reweighted least squares 
   Weighted least squares is the diagonal case \(\boldsymbol{\Sigma}=\operatorname{diag}(\sigma_{1}^{2},\ldots,\sigma_{G}^{2})\), a heteroscedastic
   error without correlation.
   For deconvolution, \(\boldsymbol{X}=\boldsymbol{\mu}\) and \(\boldsymbol{\beta}=\boldsymbol{p}_{\cdot i}\); the simplex constraint is imposed afterwards, or
-  through the chart \eqref{eq-mapping-function}.
+  through the inverse ILR transformation \eqref{eq-mapping-function}.
 \end{theorem}
 
 \begin{itemize}
@@ -1999,7 +1993,7 @@ The argument follows maximum likelihood as iteratively reweighted least squares 
   \item at convergence, \((\boldsymbol{D}^{\top}\boldsymbol{V}^{-1}\boldsymbol{D})^{-1}\) is the mean part of the Wald covariance of \(\hat{\boldsymbol{\rho}}\), and the
         generalised hat matrix \(\boldsymbol{H}=\boldsymbol{D}(\boldsymbol{D}^{\top}\boldsymbol{V}^{-1}\boldsymbol{D})^{-1}\boldsymbol{D}^{\top}\boldsymbol{V}^{-1}\), an oblique projection, supplies the
         leverages of the \gls{hccorr}
-  \item chart: an ALR chart, the multinomial logit with a reference type, has \(\boldsymbol{D}^{\mathrm{alr}}=\boldsymbol{D}\boldsymbol{A}_{r}^{-1}\) with
+  \item transformation: an ALR transformation, the multinomial logit with a reference type, has \(\boldsymbol{D}^{\mathrm{alr}}=\boldsymbol{D}\boldsymbol{A}_{r}^{-1}\) with
         \(\boldsymbol{A}_{r}=\boldsymbol{D}_{r}\mathbf{V}\) (Table~\ref{tab:charts}); a Fisher-scoring step is invariant to this linear change of
         basis, so ALR and ILR produce the same iterates in \(\boldsymbol{p}\), and the Helmert basis only fixes the
         coordinates in which \(I_{\boldsymbol{\rho}}^{-1}\) is reported
@@ -2018,13 +2012,13 @@ The argument follows maximum likelihood as iteratively reweighted least squares 
         log-likelihood is then quadratic in \(\boldsymbol{p}\), \(\mathbf{H}=-\boldsymbol{\mu}^{\top}\boldsymbol{\Omega}\boldsymbol{\mu}=-I(\boldsymbol{p})\), and both methods reach the
         unconstrained generalised least-squares estimate in one step; in the population-level model a common
         covariance is not enough, since \(\boldsymbol{\Sigma}(\boldsymbol{p})=(\sum_{j}p_{j}^{2})\boldsymbol{\Sigma}\) still depends on \(\boldsymbol{p}\)
-  \item in the ILR chart, the chart curvature adds \(\sum_{j}(\partial\ell/\partial p_{j})\nabla^{2}_{\boldsymbol{\rho}}p_{j}\) to the Hessian
+  \item in ILR coordinates, the curvature of the inverse ILR transformation adds \(\sum_{j}(\partial\ell/\partial p_{j})\nabla^{2}_{\boldsymbol{\rho}}p_{j}\) to the Hessian
         \eqref{eq-chain-rule-second-order}, which vanishes only at an interior maximum (Appendix~\ref{app:kkt}); even with a
         fixed covariance, the two methods then share their limit and their curvature at the limit, not their path
   \item choice (our assessment): Fisher scoring far from the maximum, because \(I_{\boldsymbol{\rho}}\) is \gls{posdef} under
         (R5) of Proposition~\ref{pr:mle-regularity} while the observed Hessian can be indefinite
         (Appendix~\ref{app:mle}), so each step is an ascent direction, and it needs no second derivative of the
-        chart; Newton--Raphson near the maximum, where it converges quadratically and Fisher scoring only
+        inverse ILR transformation; Newton--Raphson near the maximum, where it converges quadratically and Fisher scoring only
         linearly, at a rate set by the residual terms; the observed Hessian is needed at the end in any case, to
         certify a local maximum; under a misspecified variance function, the quasi-score of
         Section~\ref{sec:generalized-linear-model} is solved by Fisher scoring alone
@@ -2225,15 +2219,15 @@ Proofs and simulations in the \vignette{01-2-population-inference.html}{populati
   \item non-uniqueness: the model is heteroscedastic; with \(\boldsymbol{\Sigma}_{1}=\boldsymbol{\Sigma}_{2}=\mathbf{I}_{3}\),
         \(\boldsymbol{\mu}_{\cdot1}=(2,1,1)^{\top}\), \(\boldsymbol{\mu}_{\cdot2}=(1,2,6/5)^{\top}\) and \(\boldsymbol{y}=\boldsymbol{\mu}(1/2,1/2)^{\top}\), the
         Hessian \eqref{eq-hessian-log-likelihood-unconstrained} at \(\boldsymbol{p}=(1/5,3/10)\) has eigenvalues of about
-        \(-654.5\) and \(+53.9\); the log-likelihood is therefore not concave, in \(\boldsymbol{p}\) or in the ILR
-        chart, and a converged solver certifies a local maximum only
+        \(-654.5\) and \(+53.9\); the log-likelihood is therefore not concave, in \(\boldsymbol{p}\) or in ILR
+        coordinates, and a converged solver certifies a local maximum only
   \item a single bulk profile provides no replication of its own composition, so every asymptotic
         statement below is taken in the number of replicate samples sharing one composition or, for the
         single-cell model \eqref{eq:sc-model}, in the number of cells (Appendix~\ref{app:mle-regularity})
   \item population uniqueness: the expected log-likelihood is maximised only at the true composition under
         identifiability, because the gap is a Kullback--Leibler divergence \cite{vaartAsymptoticStatistics2000}
   \item ILR versus \emph{MEAD}: \emph{MEAD} truncates or softplus-transforms its estimate, which is inconsistent for a
-        finite softplus constant \cite{xieStatisticalInferenceCell2026}; the softmax chart gives exact positivity with
+        finite softplus constant \cite{xieStatisticalInferenceCell2026}; the inverse ILR transformation gives exact positivity with
         no tuning, and a true zero sits at infinity in ILR coordinates
 \end{itemize}
 
@@ -2359,13 +2353,13 @@ Intervals in this appendix follow the generalised-linear-model treatment of like
   \begin{itemize}
     \item the covariance \(\boldsymbol{\Sigma}(\boldsymbol{p})\) depends on the parameter, so \(\ell\) is not quadratic even in
           \(\boldsymbol{p}\), where the mean is linear
-    \item the chart is nonlinear: the mean \(\boldsymbol{\mu}\boldsymbol{\psi}(\boldsymbol{\rho})\) is not linear in \(\boldsymbol{\rho}\)
+    \item the inverse ILR transformation is nonlinear: the mean \(\boldsymbol{\mu}\boldsymbol{\psi}(\boldsymbol{\rho})\) is not linear in \(\boldsymbol{\rho}\)
     \item near a face, \(p_{j}\to0\) sends \(\rho\) to infinity and \(\ell\) flattens; with few replicates, an
           unbalanced composition or overlapping types, the profile is skewed and the plateau is wide; the
           ILR slices of the covariance-driven scenario show these ridges
           (\vignette{R2-covariance-driven.html\#sec-hybrid-findings}{covariance-driven vignette})
   \end{itemize}
-  \item diagnostic: compare the Wald, score and likelihood-ratio intervals for the same estimate; plot
+  \item diagnostic: compare the Wald, score and profile likelihood-ratio intervals for the same estimate; plot
         the signed root \(r(\psi)\) of Appendix~\ref{app:mle-inversion} against the Wald pivot
         \((\hat\psi-\psi)/\mathrm{SE}\): the two coincide when \(\ell\) is quadratic, and a curved \(r(\psi)\) or a
         large gap between the three intervals flags a non-Gaussian geometry; ratios of the three
@@ -2448,12 +2442,12 @@ Intervals in this appendix follow the generalised-linear-model treatment of like
         inside \((0,1)\); for \(J>2\) the bijection \(\boldsymbol{\psi}\) maps joint regions exactly,
         \(\Pr(\boldsymbol{\rho}\in R)=\Pr\{\boldsymbol{p}\in\boldsymbol{\psi}(R)\}\), and marginal intervals for \(p_{j}\) are quantiles of
         \(\boldsymbol{\psi}(\boldsymbol{\rho}^{(b)})\) with \(\boldsymbol{\rho}^{(b)}\sim\mathcal{N}(\hat{\boldsymbol{\rho}},I_{\boldsymbol{\rho}}^{-1})\)
-  \item choice of chart: the free softmax of \(J\) scores is not identifiable and its information is singular; the
-        multinomial logit with a reference type is the ALR chart, a linear transform of the ILR chart, so both
+  \item choice of transformation: the free softmax of \(J\) scores is not identifiable and its information is singular; the
+        multinomial logit with a reference type is the ALR transformation, a linear transform of the ILR transformation, so both
         give the same estimate, the same likelihood ratio and the same delta-method covariance
         (Appendix~\ref{app:chart-derivatives}); a component-wise logit interval adds a second delta method on
         top of the first; the ILR back-transformation is therefore kept, for its numerical invariance
-  \item the Wald interval remains the weakest of the three: it depends on nonlinear changes of chart
+  \item the Wald interval remains the weakest of the three: it depends on nonlinear changes of coordinates
         (\(\boldsymbol{p}\), log-ratio or logit coordinates give different intervals), it is undefined on a face, and its
         symmetry presumes a quadratic log-likelihood
   \item[] \todo[inline]{Planned: intervals from the generalised-linear-model view of DeCovarT.
@@ -2512,7 +2506,7 @@ Intervals in this appendix follow the generalised-linear-model treatment of like
         \texttt{likelihoodAsy} needs only the log-likelihood and \texttt{simulate\_bulk\_mixture()}; neither
         correction applies at a face, where the problem is not regular
   \item Firth's penalty \(\ell+\tfrac12\log\det I\) removes the first-order bias of canonical exponential families
-        \cite{firthBiasReductionMaximum1993}; in the ILR chart \(\det I\) vanishes at the faces, so the penalised
+        \cite{firthBiasReductionMaximum1993}; in ILR coordinates \(\det I\) vanishes at the faces, so the penalised
         estimate is finite and its Wald interval defined; for this curved Gaussian family the bias removal needs a
         simulation check
   \item the plug-in precision is biased, \(\mathbb{E}[\hat{\boldsymbol{\Sigma}}_{j}^{-1}]=\tfrac{\nu_{j}}{\nu_{j}-G-1}\boldsymbol{\Sigma}_{j}^{-1}\)
@@ -2741,7 +2735,7 @@ recomputed Fisher and Godambe intervals.
         their means, and how \emph{MEAD} compares
   \item rainclouds at \(H^{\star}=0.1\): boundary pile-up of the rare weight
   \item latent projections: whether a linear plane still shows three clouds
-  \item likelihood surfaces: ridges in the two-dimensional ILR chart
+  \item likelihood surfaces: ridges in the two-dimensional ILR coordinates
 \end{itemize}
 
 \subsection{Matched core plot books}
@@ -2811,6 +2805,31 @@ appendix S7 of the package site (\vignette{S7-single-cell-network-driven.html}{S
     contrast; grey segments join the same contrast, composition and \(n\) from \(G=40\) to 160; grey crosses, the
     matched EEE control, all at (1, 1); dashed, identity.}
   \label{fig:sc-hierarchical-appendix}
+\end{figure}
+
+\section{Supplementary gastruloid analyses}
+\label{app:gastruloid}
+
+The mapping of panel (a) defines the two embryo-atlas references of
+Figure~\ref{fig:gastruloid}j and k.
+Panel (b) is the comparison between arms with the matched gastruloid reference
+under three interval constructions; Figure~\ref{fig:gastruloid}k keeps the
+profile likelihood-ratio interval only.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\textwidth,height=0.62\textheight,keepaspectratio]{figs/figS_gastruloid_appendix.pdf}
+  \caption{Gastruloid application, complements to Figure~\ref{fig:gastruloid}.
+    (a) Mapping between the Suppinger gastruloid cell types (left) and the Pijuan-Sala atlas labels of 2019 and
+    2024 (right) that are aggregated into each of them (arrows). Bottom left: gastruloid cell types with no embryo
+    counterpart; bottom right: embryo classes kept out of the knowledge-class reference and merged into
+    spill-over classes in the all-class reference. Schematic drawn in TikZ; icons are not to scale.
+    (b) Log fold change of each cell type, early pulse (Chir pulse at 24\,h) against control (Chir pulse at
+    48\,h), on the scale of \(\log(p_{j}/\text{geometric mean of the parts})\), estimated with the matched
+    gastruloid single-cell reference, with three 95\% intervals: Wald, profile likelihood and Welch \(t\) on the
+    per-bulk centred log-ratios (three bulk samples per arm). Glyphs mark the cell types without an interval:
+    below 1\% in both arms (skull), or present in one arm only (half disc, the filled half giving that arm).}
+  \label{fig:gastruloid-appendix}
 \end{figure}
 
 \section{Supplementary simulations}

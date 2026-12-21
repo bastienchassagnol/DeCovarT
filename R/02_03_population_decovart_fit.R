@@ -41,7 +41,7 @@
 #'   cell-type covariances.
 #' @param method Optimiser; one of `"Newton-Raphson"` (default),
 #'   `"Marquardt-Levenberg"`, `"L-BFGS-B"` (case-insensitive). These three
-#'   maps already land on the simplex (ILR or \eqn{p/\sum p}); they do
+#'   transformations already land on the simplex (ILR or \eqn{p/\sum p}); they do
 #'   **not** call [repair_simplex()].
 #' @param epsilon,itmax Absolute convergence tolerance and iteration
 #'   budget, in the same roles as `reltol` / `maxit` in
@@ -150,7 +150,7 @@
 #'   these are convolution residuals, not OLS residuals. Goodness of fit
 #'   is the MLE log-likelihood (RE4.11), not residual sum of squares.
 #' @srrstats {RE4.11} `summary()` reports log-likelihood (and AIC).
-#' @srrstats {RE4.12} ILR maps are [isometric_logistic()] /
+#' @srrstats {RE4.12} ILR transformations are [isometric_logistic()] /
 #'   [isometric_log_ratio()] with [helmert_basis()].
 #' @srrstats {RE4.13} Signature and `Sigma` are stored on the fit.
 #' @srrstats {RE4.17} `print.decovart_fit()` shows proportions and

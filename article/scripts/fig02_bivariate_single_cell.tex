@@ -166,16 +166,16 @@
 
 % ===================== b, c. two compositions ==============================
 \begin{scope}[shift={(0,155)}]
-  \scenariorow{b}{b}{Small centroid separation, balanced $\boldsymbol p^\star=(0.5,0.5)$: RMSE lowest when both types correlate positively}
+  \scenariorow{b}{b}{Small centroid separation, balanced composition $\boldsymbol p^\star=(0.5,0.5)$}
 \end{scope}
 \begin{scope}[shift={(0,48)}]
-  \scenariorow{c}{c}{Moderately unbalanced $\boldsymbol p^\star=(0.85,0.15)$: $\rho_1$ of the dominant type sets the RMSE}
+  \scenariorow{c}{c}{Small centroid separation, cell type 1 dominant, $\boldsymbol p^\star=(0.85,0.15)$}
 \end{scope}
 
 % ===================== d. geometry, information and error ===================
 \node[letter] at (3,46.5) {d};
 \node[font=\bfseries\sevenpt, anchor=north west, inner sep=0pt] at (8,46.5)
-  {What sets the error of L-BFGS-B, small centroid separation};
+  {Error and interval width against scenario descriptors (L-BFGS-B)};
 \node[anchor=north west, inner sep=0pt] at (112,46.8) {\includegraphics{panel_d_key.pdf}};
 \node[anchor=north west, inner sep=0pt] at (150,48.2) {\includegraphics{panel_d_rho2.pdf}};
 \foreach \k/\x in {i/2, ii/54, iii/106, iv/158}

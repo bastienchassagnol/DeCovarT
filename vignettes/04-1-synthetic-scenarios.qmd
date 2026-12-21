@@ -1001,7 +1001,7 @@ I_{jk}(\boldsymbol{p})
   \boldsymbol{\mu}_{\cdot j}^{\mathsf{T}}
   \boldsymbol{\Omega}(\boldsymbol{p})
   \boldsymbol{\mu}_{\cdot k}
-}_{I^{\mathrm{mean}}_{jk}}
+}_{I^{\mathrm{Mah}}_{jk}}
 +
 \underbrace{
   2 p_j p_k
@@ -1017,7 +1017,7 @@ $\boldsymbol{\Omega}(\boldsymbol{p})=\boldsymbol{\Sigma}(\boldsymbol{p})^{-1}$.
 Along a simplex contrast $\mathbf{1}^{\mathsf{T}}\boldsymbol{d}=0$,
 
 $$
-I_{\mathrm{mean}}(\boldsymbol{d})
+I_{\mathrm{Mah}}(\boldsymbol{d})
 =
 (\boldsymbol{\mu}\boldsymbol{d})^{\mathsf{T}}
 \boldsymbol{\Omega}
@@ -1038,7 +1038,8 @@ $D_{\boldsymbol{d}}\boldsymbol{\Sigma}=2\sum_j p_j d_j\boldsymbol{\Sigma}_j$.
 The pair contrast $\boldsymbol{d}=\mathbf{e}_j-\mathbf{e}_k$ is the
 squared Mahalanobis gap of the two mean signatures plus a whitened
 Frobenius gap of $p_j\boldsymbol{\Sigma}_j-p_k\boldsymbol{\Sigma}_k$.
-`expected_fisher_population()` returns $I^{\mathrm{mean}}+I^{\mathrm{cov}}$;
+The first summand is the Mahalanobis term: the squared Mahalanobis separation of the contrast, in the metric of the bulk covariance. A GLS with a frozen covariance uses only this term. The second summand is the covariance-derivative term: the information carried by the change of the bulk covariance with the composition.
+`expected_fisher_population()` returns $I^{\mathrm{Mah}}+I^{\mathrm{cov}}$;
 the internal `.information_blocks_population()` exposes the two summands. The tangent matrix
 is $I_T=\mathbf{V}^{\mathsf{T}}I\mathbf{V}$ with Helmert basis
 $\mathbf{V}$ ([`helmert_basis()`](../reference/helmert_basis.html)).
@@ -1054,6 +1055,20 @@ Elliptical (Student) bulk would only rescale these terms
   under-informed relative to DeCovarT.
 - $f_{\mathrm{cov}}^{\max}$: the same fraction along the pairwise
   contrast $\mathbf{e}_j-\mathbf{e}_k$ that maximises it.
+
+A ratio is not an amount of information. Multiplying every
+$\boldsymbol{\Sigma}_{W,j}$ by $\kappa$ divides $I^{\mathrm{Mah}}$ by
+$\kappa$ and leaves $I^{\mathrm{cov}}$ unchanged
+<!-- chk: V57k -->(ledger V57k), so $f_{\mathrm{cov}}$ can be inflated by
+destroying the Mahalanobis term. Report $\lambda_{\min}(I_T)$ and
+$\operatorname{tr}(I_T^{-1})$ next to $f_{\mathrm{cov}}$; the ledger check
+V54e relates a rank-one term to the drop of that trace
+<!-- chk: V54e -->. Away from the barycentre, the population law carries a
+signal of its own even at equal covariances, since
+$\boldsymbol{S}_B(\boldsymbol{p})=\boldsymbol{\Sigma}\lVert\boldsymbol{p}\rVert^{2}$ is
+minimal at $\boldsymbol{p}_0$ <!-- chk: V53f, V54d -->(ledger V53f, V54d).
+The share $f^{\star}$ is therefore a calibration parameter at the anchor, not a
+covariance level comparable across the two laws away from the barycentre.
 :::
 
 [TODO (reply to Elias, 2026-11-20): make $f_{\mathrm{cov}}$ an explicit design factor at fixed `BarOmega` (vary $n_i$ and the scale of $\boldsymbol\Sigma_B$), extend `.information_blocks_population()` to the single-cell law, and compare four nested estimators: mean only, diagonal GLS, dense GLS quasi-score, DeCovarT.]{.highlight}
@@ -1644,7 +1659,7 @@ opt_other <- data.frame(
   ),
   Captures = c(
     "Unconstrained first-order residual in ILR coordinates",
-    "Local max versus saddle in the ILR chart",
+    "Local max versus saddle in ILR coordinates",
     "Throughput of the whole Monte Carlo job",
     "Naive memory sum under fork"
   ),
@@ -1679,7 +1694,7 @@ constant. Reporting $\|\nabla_p\ell\|_2$ is therefore a bad convergence
 diagnostic.
 
 **Interior ILR score.** Native DeCovarT solvers optimise in isometric
-log-ratio coordinates $z=\mathrm{ilr}(\boldsymbol{p})$ (Helmert chart).
+log-ratio coordinates $z=\mathrm{ilr}(\boldsymbol{p})$ (ILR transformation with the Helmert basis).
 The unconstrained first-order condition is
 $\nabla_z\tilde\ell(\hat z)=0$, implemented as
 `score_norm` in `boundary_diagnostics()`:
@@ -1691,7 +1706,7 @@ $J_{\psi}$ span the simplex tangent space. The **norms are not the
 same**: $\|J_{\psi}^{\top}g\|_2\neq\|P_T g\|_2$ in general. Near a
 face, $p_j\to 0$ and $\|z\|\to\infty$; entries of $J_{\psi}$ contain
 factors of $p_j$, so $\|\nabla_z\tilde\ell\|$ can look small because the
-chart is flattening rather than because the ambient KKT violation is
+transformation is flattening rather than because the ambient KKT violation is
 small. `boundary_diagnostics()` therefore **skips** `score_norm` when
 $\min_j\hat p_j$ is below `boundary_tol`.
 
@@ -1760,8 +1775,8 @@ interior composition is the ILR delta-method Wald interval from
 [`vcov_ilr_population()`](../reference/vcov_ilr_population.html) /
 [`confint.decovart_fit()`](../reference/fit_population.html): expected
 Fisher information of the Gaussian convolution, pulled back through
-the isometric log-ratio chart — not the observed Hessian of a Newton
-step, and not an ALR chart. Wald and Agresti--Coull
+the isometric log-ratio transformation — not the observed Hessian of a Newton
+step, and not an ALR transformation. Wald and Agresti--Coull
 [@agrestiApproximateBetterExact1998] are available through
 `coverage_interval` for the binomial *rate*. Bias-eliminated coverage (covering
 $\bar{\hat\theta}$ rather than $\theta$) is not implemented; report
@@ -1880,6 +1895,8 @@ then score both the reference geometry and the mixture composition:
 1. **Mean signatures.** Build $\boldsymbol{\mu}$ with `generate_mean_signature_matrix()`: hold `mean_scale` $s$ fixed and dial the Gram $K$ (`target_cosine` or `target_gram`). Report the realised pairwise cosine (it equals $K$ up to rounding), Euclidean separation, and optionally $\kappa_2(\boldsymbol{\mu})$.
 2. **Precision graphs.** Draw an undirected skeleton (`scale_free`, `stochastic_block_model`, or `small_world`), assign i.i.d. signed weights (`prop_inhibitory`), and complete $\Omega\succ 0$ by the uniform spectral shift. Report $\kappa(\Omega)$ and the partial-correlation sign mix.
 3. **Cellular compositions.** Choose $\boldsymbol{p}$ on a Shannon grid from uniform ($H^{\star}=1$) to near-pure ($H^{\star}\approx 0$), matching the `SimBu` fraction vocabulary when comparing to pseudo-bulk tools (@fig-simbu-entropy).
+
+The size of the pseudo-bulk matters as much as its composition. A pseudo-bulk of 500 cells has a relative noise about $\sqrt{10^4/500}\approx4.5$ times larger than a bulk of $10^4$ cells (<!-- chk: V47c -->ledger V47c), so deconvolution looks harder on it at the same composition. A biological explanation, that a real bulk averages part of the intrinsic variability of the cell types, is untested.
 
 See @nte-benchmark-spec for a compact factorial checklist.
 

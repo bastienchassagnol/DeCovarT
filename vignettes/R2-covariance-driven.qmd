@@ -274,9 +274,9 @@ is switched off everywhere: all $G=20$ genes enter every fit.
   $\boldsymbol p=(0.84,0.08,0.08)$, the largest coordinate difference
   between the two has median $0.03$, 95th percentile $0.11$ and maximum
   $0.19$.
-- **L-BFGS-B** runs on the closure chart $\boldsymbol p=\boldsymbol w/\mathbf
+- **L-BFGS-B** runs in closure coordinates $\boldsymbol p=\boldsymbol w/\mathbf
   1^{\top}\boldsymbol w$ with the box $\boldsymbol w\ge 0$
-  ([closure chart](01-1-population-generative-optimisation.html#sec-closure-box)):
+  ([closure coordinates](01-1-population-generative-optimisation.html#sec-closure-box)):
   it maximises the convolution likelihood itself, reaches exact zeros,
   and its box KKT points are the simplex KKT points.
   A boundary estimate (one, two or up to $J-1$ zero proportions: a face,
@@ -324,7 +324,7 @@ is switched off everywhere: all $G=20$ genes enter every fit.
 |:---------|:-------------|
 | `wald` | delta method on $\boldsymbol p$, symmetric |
 | `ilr` | Wald interval in ILR coordinates mapped back to the simplex |
-| `profile` | likelihood-ratio inversion; chart-invariant, inside $[0,1]$ |
+| `profile` | likelihood-ratio inversion; invariant to the transformation, inside $[0,1]$ |
 | `oracle` | $\hat p_j\pm$ the Wald half-width at $\boldsymbol p^{\star}$ (Fisher at the truth) |
 
 : Interval menu ([population inference](01-2-population-inference.html)). {#tbl-interval-menu}
@@ -528,7 +528,7 @@ Newton/Marquardt forests on **balanced** compositions, and a
 quantile-sampled raincloud across all $H^{\star}$) is the numerical
 reading of that geometry. As in the bivariate toy, three layers must be
 kept apart: the convolution $\ell$, the surrogate each solver
-optimises, and the chart / KKT / stopping rule.
+optimises, and the transformation / KKT / stopping rule.
 
 ### Surrogates versus the convolution
 
@@ -555,7 +555,7 @@ Marquardt damping plus RDM
 [@marquardtAlgorithmLeastSquaresEstimation1963;
 @commengesNewtonLikeAlgorithmLikelihood2006;
 @philippsRobustEfficientOptimization2021; @R-marqLevAlg]. `L-BFGS-B`
-uses a limited-memory inverse Hessian on the closure chart
+uses a limited-memory inverse Hessian in closure coordinates
 $\boldsymbol p=\boldsymbol w/\mathbf 1^{\top}\boldsymbol w$, $\boldsymbol w\ge0$
 [@byrdLimitedMemoryAlgorithm1995; @zhuAlgorithm778LBFGSB1997]. The
 same caveats as in
@@ -564,7 +564,7 @@ apply: Boyd's local-quadratic Newton rate needs a locally strongly
 concave $\ell$; RDM stops when further ILR steps are smaller than
 statistical error; the archived box-constrained BFGS, which
 renormalised a free-scale fit, could sit on a face that is not a
-stationary point of $\ell$ (the closure chart now used cannot). All of this is still $N=1$ per bulk
+stationary point of $\ell$ (the closure coordinates now used cannot). All of this is still $N=1$ per bulk
 ([finite-sample MLE](01-2-population-inference.html#sec-finite-sample)).
 
 ### Ridges in the ILR slices

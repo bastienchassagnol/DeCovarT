@@ -22,7 +22,7 @@
 #'   \eqn{\boldsymbol{y}}.
 #' @param se Optional standard errors matching `estimated_p`.
 #'   Convolution-likelihood solvers fill these from [vcov_ilr_population()]
-#'   (expected Fisher information pulled back through the ILR chart).
+#'   (expected Fisher information pulled back through the ILR transformation).
 #'   Mean-only solvers (NNLS, LSEI) leave them missing.
 #' @param elapsed,memory_bytes,kkt_residual Optional per-sample runtime
 #'   diagnostics (recycled to \eqn{N}).
@@ -346,7 +346,7 @@ compute_benchmark_metrics <- function(
 #'   `optimisation` (per-sample elapsed time, memory, KKT residual, and
 #'   \eqn{\hat{\boldsymbol{p}}}) and `intervals` (coverage and width per
 #'   interval method). First-generation solvers still call
-#'   [repair_simplex()]; the three native DeCovarT maps (ILR or
+#'   [repair_simplex()]; the three native DeCovarT transformations (ILR or
 #'   \eqn{p/\sum p}) already lie on the simplex. When `Sigma` is
 #'   supplied, Newton-Raphson, Marquardt-Levenberg, L-BFGS-B, BFGS
 #'   (gradient), simulated annealing, the Firth fits and

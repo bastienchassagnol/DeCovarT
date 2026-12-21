@@ -324,7 +324,7 @@ Five methods are evaluated on each scenario:
 | `lsei` | DeconRNASeq: least squares on the simplex by `limSolve::lsei` [@gongDeconRNASeqStatisticalFramework2013] | none |
 | `NNLS` | Lawson–Hanson non-negative least squares, renormalised [@dessoleLawsonHansonAlgorithmDeviation2023] | none |
 | `Newton-Raphson` | Second-order ascent in ILR coordinates | Wald, ILR, profile, oracle |
-| `L-BFGS-B` | Limited-memory quasi-Newton on the closure chart $\boldsymbol p=\boldsymbol w/\mathbf 1^{\top}\boldsymbol w$, $\boldsymbol w\ge0$ | Wald, ILR |
+| `L-BFGS-B` | Limited-memory quasi-Newton in closure coordinates $\boldsymbol p=\boldsymbol w/\mathbf 1^{\top}\boldsymbol w$, $\boldsymbol w\ge0$ | Wald, ILR |
 | `Firth` | Jeffreys-penalised likelihood [@firthBiasReductionMaximum1993] | Wald, ILR |
 
 : Methods of the bivariate benchmark. {#tbl-bivariate-methods}
@@ -501,7 +501,7 @@ toward $1/2$ that happens to reduce RMSE. Mean-only QPs see an even
 flatter residual and are the ones that snap to vertices.
 
 **Highly unbalanced, small CLD (`B325`, `B405`, $p^{\star}=(0.99,0.01)$).**
-The ILR chart sends the rare type to $\rho\to+\infty$. Fisher curvature
+The ILR transformation sends the rare type to $\rho\to+\infty$. Fisher curvature
 in $\rho$ collapses: $\mathrm{SE}_{\rho}$ is $24$ (both $\varrho=-0.8$) or
 $20$ ($\varrho=0$), while the profile range on a finite grid is only
 $2.4$--$4.1$ nats — a plateau, not a peak. Newton bias for $p_1$ is
@@ -518,14 +518,14 @@ ILR is not a calibrated rare-type interval.
 $\rho$ is *not* flat in the raw log-likelihood (range $218$--$392$),
 because a $1\%$ contamination still shifts a well-separated mean. The
 ILR SE remains large ($3.3$ and $2.5$) because a small $p_2$ is a long
-way out on the chart. Newton follows that peak: bias $-0.017$ and
+way out on the transformation. Newton follows that peak: bias $-0.017$ and
 $-0.010$, RMSE $0.035$ and $0.026$, coverage $0.97$. Marquardt does
 **not**: bias $-0.26$ and $-0.29$, RMSE $0.35$ and $0.37$, coverage
 $0.47$ and $0.40$. The damping / RDM pair stops in ILR before
 $|\rho|$ is large enough to represent $p_2=0.01$. A sharp peak in $p$
 can still look like a long walk in $\rho$; Marquardt's statistical
 stopping rule then under-shoots a rare type even when the convolution
-likelihood is informative. That failure is an optimiser-chart
+likelihood is informative. That failure is an optimiser-parametrisation
 interaction, not a lack of covariance signal.
 
 Moderately unbalanced rows sit between these extremes: small-CLD RMSE
@@ -562,11 +562,10 @@ companion). None of them inherits Boyd's global certificate, because
 that likelihood is not concave. They differ in **coordinates and
 damping**:
 
-- `L-BFGS-B` (`stats::optim`) runs limited-memory BFGS on the closure
-  chart $\boldsymbol p=\boldsymbol w/\mathbf 1^{\top}\boldsymbol w$ with the
+- `L-BFGS-B` (`stats::optim`) runs limited-memory BFGS in closure coordinates $\boldsymbol p=\boldsymbol w/\mathbf 1^{\top}\boldsymbol w$ with the
   box $\boldsymbol w\ge0$
   [@byrdLimitedMemoryAlgorithm1995; @zhuAlgorithm778LBFGSB1997]
-  ([closure chart](https://bastienchassagnol.github.io/DeCovarT/articles/01-1-population-generative-optimisation.html#sec-closure-box)).
+  ([closure coordinates](https://bastienchassagnol.github.io/DeCovarT/articles/01-1-population-generative-optimisation.html#sec-closure-box)).
   The objective is the convolution log-likelihood itself, the box KKT
   points are exactly the simplex KKT points, and exact zeros are
   reachable. The archived version instead fitted a box-constrained
@@ -587,7 +586,7 @@ damping**:
   barycentre than the true face.
 
 The `gradient` solver is ILR BFGS without a Hessian, so it inherits the
-chart but not Newton's local quadratic rate. Boyd's Newton analysis
+transformation but not Newton's local quadratic rate. Boyd's Newton analysis
 (quadratic convergence in a neighbourhood of a strict local maximiser
 with positive-definite Hessian) applies to `nlminb` only when the
 realised $\ell$ is locally strongly concave. The bivariate small-CLD

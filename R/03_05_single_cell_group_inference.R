@@ -201,7 +201,8 @@ mean_composition_logistic_normal <- function(
     eta <- if (zero) {
       matrix(drop(V %*% b), 1L)
     } else {
-      z <- nodes$nodes * rep(sd, each = nrow(nodes$nodes)) +
+      z <- nodes$nodes *
+        rep(sd, each = nrow(nodes$nodes)) +
         rep(b, each = nrow(nodes$nodes))
       z %*% t(V)
     }
@@ -215,7 +216,8 @@ mean_composition_logistic_normal <- function(
       p_rows <- matrix(isometric_logistic(b, V), 1L)
       w <- 1
     } else {
-      z <- nodes$nodes * rep(sd, each = nrow(nodes$nodes)) +
+      z <- nodes$nodes *
+        rep(sd, each = nrow(nodes$nodes)) +
         rep(b, each = nrow(nodes$nodes))
       p_rows <- .softmax_rows(z %*% t(V))
       w <- nodes$weights
@@ -230,7 +232,9 @@ mean_composition_logistic_normal <- function(
     step <- -solve(hess, grad)
     f0 <- potential(b)
     t <- 1
-    while (t > 1e-8 && potential(b + t * step) > f0 + 1e-4 * t * sum(grad * step)) {
+    while (
+      t > 1e-8 && potential(b + t * step) > f0 + 1e-4 * t * sum(grad * step)
+    ) {
       t <- t / 2
     }
     b <- b + t * step
@@ -301,11 +305,20 @@ mean_composition_logistic_normal <- function(
     mean_i <- par$beta0 + par$beta1 * g
     sd_i <- if (g == 1L) par$sd1 else par$sd0
     if (setup$marginal == "gaussian") {
-      ll <- ll + .ldmvnorm(setup$rho[i, ], mean_i, diag(sd_i^2, setup$d) + setup$vcov_rho[[i]])
+      ll <- ll +
+        .ldmvnorm(
+          setup$rho[i, ],
+          mean_i,
+          diag(sd_i^2, setup$d) + setup$vcov_rho[[i]]
+        )
     } else {
       nd <- setup$integration_nodes[[i]]
       z <- sweep(nd$nodes, 2L, mean_i) / rep(sd_i, each = nrow(nd$nodes))
-      log_phi <- -0.5 * setup$d * log(2 * pi) - sum(log(sd_i)) - 0.5 * rowSums(z * z)
+      log_phi <- -0.5 *
+        setup$d *
+        log(2 * pi) -
+        sum(log(sd_i)) -
+        0.5 * rowSums(z * z)
       a <- nd$log_weight + log_phi
       m <- max(a)
       ll <- ll + m + log(sum(exp(a - m)))
@@ -344,9 +357,13 @@ mean_composition_logistic_normal <- function(
     vcov_rho <- rep(list(matrix(0, d, d)), n)
   }
   if (is.array(vcov_rho) && length(dim(vcov_rho)) == 3L) {
-    vcov_rho <- lapply(seq_len(n), function(i) vcov_rho[, , i])
+    vcov_rho <- lapply(seq_len(n), function(i) vcov_rho[,, i])
   }
-  finite_u <- vapply(vcov_rho, function(u) !is.null(u) && all(is.finite(u)), logical(1))
+  finite_u <- vapply(
+    vcov_rho,
+    function(u) !is.null(u) && all(is.finite(u)),
+    logical(1)
+  )
   if (marginal == "nodes") {
     # The node marginal reads only the nodes; a bulk on a face has no U_i.
     vcov_rho[!finite_u] <- rep(list(diag(d)), sum(!finite_u))
@@ -365,8 +382,14 @@ mean_composition_logistic_normal <- function(
       stop("`marginal = \"nodes\"` needs a non-zero covariance.", call. = FALSE)
     }
   }
-  if (covariance == "none" && all(vapply(vcov_rho, function(u) all(u == 0), logical(1)))) {
-    stop("`covariance = \"none\"` needs the bulk covariances `vcov_rho`.", call. = FALSE)
+  if (
+    covariance == "none" &&
+      all(vapply(vcov_rho, function(u) all(u == 0), logical(1)))
+  ) {
+    stop(
+      "`covariance = \"none\"` needs the bulk covariances `vcov_rho`.",
+      call. = FALSE
+    )
   }
   # With a common covariance the proportion null is the ILR null.
   if (null == "proportion" && covariance != "spherical_group") {
@@ -419,9 +442,16 @@ mean_composition_logistic_normal <- function(
   upper <- c(rep(Inf, n_beta), rep(5, length(start) - n_beta))
   starts <- list(start)
   if (n_starts > 1L) {
-    jitter <- withr::with_seed(seed, lapply(seq_len(n_starts - 1L), function(k) {
-      start + c(stats::rnorm(n_beta, sd = 0.5), stats::rnorm(length(start) - n_beta, sd = 1))
-    }))
+    jitter <- withr::with_seed(
+      seed,
+      lapply(seq_len(n_starts - 1L), function(k) {
+        start +
+          c(
+            stats::rnorm(n_beta, sd = 0.5),
+            stats::rnorm(length(start) - n_beta, sd = 1)
+          )
+      })
+    )
     starts <- c(starts, jitter)
   }
   best <- NULL
@@ -438,7 +468,11 @@ mean_composition_logistic_normal <- function(
       ),
       error = function(e) NULL
     )
-    if (!is.null(fit) && is.finite(fit$value) && (is.null(best) || fit$value < best$value)) {
+    if (
+      !is.null(fit) &&
+        is.finite(fit$value) &&
+        (is.null(best) || fit$value < best$value)
+    ) {
       best <- fit
     }
   }
@@ -537,8 +571,15 @@ fit_composition_groups <- function(
     }
   }
   setup <- .groups_setup(
-    rho, vcov_rho, group, covariance, null, marginal,
-    integration_nodes, nodes, V
+    rho,
+    vcov_rho,
+    group,
+    covariance,
+    null,
+    marginal,
+    integration_nodes,
+    nodes,
+    V
   )
   nll <- function(theta) {
     par <- tryCatch(.unpack_groups(theta, setup), error = function(e) NULL)
@@ -549,7 +590,14 @@ fit_composition_groups <- function(
     if (is.finite(v)) v else 1e100
   }
   best <- .optimise_groups(nll, .groups_start(setup), setup, n_starts, seed)
-  .groups_result(best$par, -best$value, best$convergence, nll, setup, cell_types)
+  .groups_result(
+    best$par,
+    -best$value,
+    best$convergence,
+    nll,
+    setup,
+    cell_types
+  )
 }
 
 #' @noRd
@@ -595,8 +643,13 @@ fit_composition_groups <- function(
 #' @export
 print.decovart_groups <- function(x, ...) {
   cat(
-    "Two-group logistic-normal model (", x$marginal, " marginal, ",
-    x$covariance, " covariance, null = ", x$null, ")\n",
+    "Two-group logistic-normal model (",
+    x$marginal,
+    " marginal, ",
+    x$covariance,
+    " covariance, null = ",
+    x$null,
+    ")\n",
     sep = ""
   )
   cat("log-likelihood:", format(x$loglik, digits = 6), "\n")
@@ -655,17 +708,38 @@ integration_nodes_single_cell <- function(
   rho <- as.numeric(rho)
   d <- length(rho)
   V <- helmert_basis(d + 1L)
-  std <- standard_normal_nodes(d, method, order = order, n_draws = n_draws, seed = seed)
+  std <- standard_normal_nodes(
+    d,
+    method,
+    order = order,
+    n_draws = n_draws,
+    seed = seed
+  )
   lower <- t(base::chol(inflation^2 * as.matrix(vcov_rho)))
   pts <- tcrossprod(std$nodes, lower) + rep(rho, each = nrow(std$nodes))
-  ell_hat <- profile_loglik_single_cell_ilr(rho, y, mean_signature_matrix, Sigma, V)
-  ell <- apply(pts, 1L, profile_loglik_single_cell_ilr,
-    y = y, mean_signature_matrix = mean_signature_matrix, Sigma = Sigma, V = V
+  ell_hat <- profile_loglik_single_cell_ilr(
+    rho,
+    y,
+    mean_signature_matrix,
+    Sigma,
+    V
+  )
+  ell <- apply(
+    pts,
+    1L,
+    profile_loglik_single_cell_ilr,
+    y = y,
+    mean_signature_matrix = mean_signature_matrix,
+    Sigma = Sigma,
+    V = V
   )
   log_phi <- -0.5 * d * log(2 * pi) - 0.5 * rowSums(std$nodes^2)
   list(
     nodes = pts,
-    log_weight = log(std$weights) + (ell - ell_hat) - log_phi + sum(log(diag(lower))),
+    log_weight = log(std$weights) +
+      (ell - ell_hat) -
+      log_phi +
+      sum(log(diag(lower))),
     loglik_hat = ell_hat,
     method = method
   )
@@ -749,7 +823,10 @@ log_marginal_single_cell <- function(
   d <- length(rho)
   covariance <- as.matrix(covariance)
   if (length(location) != d || any(dim(covariance) != d)) {
-    stop("`location` and `covariance` must match the dimension of `rho`.", call. = FALSE)
+    stop(
+      "`location` and `covariance` must match the dimension of `rho`.",
+      call. = FALSE
+    )
   }
   if (is.null(V)) {
     V <- helmert_basis(d + 1L)
@@ -763,13 +840,22 @@ log_marginal_single_cell <- function(
       stop("`method = \"gaussian\"` needs `vcov_rho`.", call. = FALSE)
     }
     S <- covariance + vcov_rho
-    value <- 0.5 * determinant(vcov_rho)$modulus[[1L]] -
+    value <- 0.5 *
+      determinant(vcov_rho)$modulus[[1L]] -
       0.5 * determinant(S)$modulus[[1L]] -
       0.5 * drop(crossprod(rho - location, solve(S, rho - location)))
-    return(list(value = value, mode = NULL, precision = NULL, loglik_hat = NA_real_,
-      n_eval = 0L, converged = TRUE))
+    return(list(
+      value = value,
+      mode = NULL,
+      precision = NULL,
+      loglik_hat = NA_real_,
+      n_eval = 0L,
+      converged = TRUE
+    ))
   }
-  prof <- function(r) profile_loglik_single_cell_ilr(r, y, mean_signature_matrix, Sigma, V)
+  prof <- function(r) {
+    profile_loglik_single_cell_ilr(r, y, mean_signature_matrix, Sigma, V)
+  }
   ell_hat <- prof(rho)
   log_target <- function(r) prof(r) + .ldmvnorm(r, location, covariance)
   # Start from the mode of the Gaussian route when U is known.
@@ -785,9 +871,22 @@ log_marginal_single_cell <- function(
   }
   converged <- FALSE
   for (iter in seq_len(max_iter)) {
-    g <- gradient_profile_loglik_single_cell_ilr(r, y, mean_signature_matrix, Sigma, V) -
+    g <- gradient_profile_loglik_single_cell_ilr(
+      r,
+      y,
+      mean_signature_matrix,
+      Sigma,
+      V
+    ) -
       drop(xi_inv %*% (r - location))
-    A <- -hessian_profile_loglik_single_cell_ilr(r, y, mean_signature_matrix, Sigma, V) + xi_inv
+    A <- -hessian_profile_loglik_single_cell_ilr(
+      r,
+      y,
+      mean_signature_matrix,
+      Sigma,
+      V
+    ) +
+      xi_inv
     ev <- eigen(.symmetrise(A), symmetric = TRUE)
     # Far from rho_hat the profile need not be concave: floor the curvature.
     lam <- pmax(ev$values, 1e-8 * max(abs(ev$values), 1))
@@ -796,11 +895,15 @@ log_marginal_single_cell <- function(
     repeat {
       r_new <- r + t * step
       f_new <- log_target(r_new)
-      if (is.finite(f_new) && f_new >= f_r - 1e-10) break
+      if (is.finite(f_new) && f_new >= f_r - 1e-10) {
+        break
+      }
       t <- t / 2
       if (t < 1e-8) break
     }
-    if (t < 1e-8) break
+    if (t < 1e-8) {
+      break
+    }
     done <- max(abs(t * step)) < 1e-8 || abs(f_new - f_r) < 1e-10
     r <- r_new
     f_r <- f_new
@@ -809,17 +912,38 @@ log_marginal_single_cell <- function(
       break
     }
   }
-  A <- .symmetrise(-hessian_profile_loglik_single_cell_ilr(r, y, mean_signature_matrix, Sigma, V) + xi_inv)
+  A <- .symmetrise(
+    -hessian_profile_loglik_single_cell_ilr(
+      r,
+      y,
+      mean_signature_matrix,
+      Sigma,
+      V
+    ) +
+      xi_inv
+  )
   ch <- tryCatch(base::chol(A), error = function(e) NULL)
   if (is.null(ch)) {
-    return(list(value = NA_real_, mode = r, precision = A, loglik_hat = ell_hat,
-      n_eval = 0L, converged = FALSE))
+    return(list(
+      value = NA_real_,
+      mode = r,
+      precision = A,
+      loglik_hat = ell_hat,
+      n_eval = 0L,
+      converged = FALSE
+    ))
   }
   log_det_l <- -sum(log(diag(ch)))
   if (method == "laplace" || order == 1L) {
     value <- f_r - ell_hat + 0.5 * d * log(2 * pi) + log_det_l
-    return(list(value = value, mode = r, precision = A, loglik_hat = ell_hat,
-      n_eval = 1L, converged = converged))
+    return(list(
+      value = value,
+      mode = r,
+      precision = A,
+      loglik_hat = ell_hat,
+      n_eval = 1L,
+      converged = converged
+    ))
   }
   std <- standard_normal_nodes(d, "gauss_hermite", order = as.integer(order))
   lower <- t(base::chol(chol2inv(ch)))
@@ -844,14 +968,30 @@ log_marginal_single_cell <- function(
 .simulate_groups <- function(fit, n_boot, seed) {
   s <- fit$setup
   # matrix(byrow = TRUE) keeps one row per bulk also when J - 1 = 1.
-  withr::with_seed(seed, lapply(seq_len(n_boot), function(b) {
-    matrix(vapply(seq_len(s$n), function(i) {
-      g <- s$group[[i]]
-      sd_i <- if (g == 1L) fit$sd["treated", ] else fit$sd["reference", ]
-      sigma <- diag(sd_i^2, s$d) + s$vcov_rho[[i]]
-      drop(fit$beta0 + fit$beta1 * g + t(base::chol(sigma)) %*% stats::rnorm(s$d))
-    }, numeric(s$d)), nrow = s$n, ncol = s$d, byrow = TRUE)
-  }))
+  withr::with_seed(
+    seed,
+    lapply(seq_len(n_boot), function(b) {
+      matrix(
+        vapply(
+          seq_len(s$n),
+          function(i) {
+            g <- s$group[[i]]
+            sd_i <- if (g == 1L) fit$sd["treated", ] else fit$sd["reference", ]
+            sigma <- diag(sd_i^2, s$d) + s$vcov_rho[[i]]
+            drop(
+              fit$beta0 +
+                fit$beta1 * g +
+                t(base::chol(sigma)) %*% stats::rnorm(s$d)
+            )
+          },
+          numeric(s$d)
+        ),
+        nrow = s$n,
+        ncol = s$d,
+        byrow = TRUE
+      )
+    })
+  )
 }
 
 #' @noRd
@@ -922,9 +1062,15 @@ test_composition_groups <- function(
   marginal <- match.arg(marginal)
   calibration <- match.arg(calibration)
   args <- list(
-    rho = rho, vcov_rho = vcov_rho, group = group, covariance = covariance,
-    marginal = marginal, integration_nodes = integration_nodes,
-    nodes = nodes, cell_types = cell_types, seed = seed
+    rho = rho,
+    vcov_rho = vcov_rho,
+    group = group,
+    covariance = covariance,
+    marginal = marginal,
+    integration_nodes = integration_nodes,
+    nodes = nodes,
+    cell_types = cell_types,
+    seed = seed
   )
   full <- do.call(fit_composition_groups, c(args, null = "none"))
   null <- do.call(fit_composition_groups, c(args, null = estimand))
@@ -934,19 +1080,26 @@ test_composition_groups <- function(
   boot <- NULL
   if (calibration == "bootstrap") {
     if (marginal != "gaussian") {
-      stop("The summary-level bootstrap needs `marginal = \"gaussian\"`.", call. = FALSE)
+      stop(
+        "The summary-level bootstrap needs `marginal = \"gaussian\"`.",
+        call. = FALSE
+      )
     }
     sims <- .simulate_groups(null, n_boot, seed)
-    boot <- unlist(parallel::mclapply(sims, function(r) {
-      tryCatch(
-        {
-          f1 <- .refit_groups(r, full, "none")
-          f0 <- .refit_groups(r, full, null$null)
-          max(0, 2 * (f1$loglik - f0$loglik))
-        },
-        error = function(e) NA_real_
-      )
-    }, mc.cores = cores))
+    boot <- unlist(parallel::mclapply(
+      sims,
+      function(r) {
+        tryCatch(
+          {
+            f1 <- .refit_groups(r, full, "none")
+            f0 <- .refit_groups(r, full, null$null)
+            max(0, 2 * (f1$loglik - f0$loglik))
+          },
+          error = function(e) NA_real_
+        )
+      },
+      mc.cores = cores
+    ))
     ok <- is.finite(boot)
     p_boot <- (1 + sum(boot[ok] >= stat)) / (sum(ok) + 1)
   }
@@ -1001,7 +1154,13 @@ test_composition_groups <- function(
 }
 
 #' @noRd
-.profile_contrast <- function(fit, j, value, start = NULL, estimand = "proportion") {
+.profile_contrast <- function(
+  fit,
+  j,
+  value,
+  start = NULL,
+  estimand = "proportion"
+) {
   # Constrained fit with pi_{1j} - pi_{0j} = value. The group-1 location
   # b1 = Q a + t u, with u the pivot direction of type j (p_j strictly
   # increasing in t) and Q an orthonormal basis of its complement; t is
@@ -1010,17 +1169,26 @@ test_composition_groups <- function(
   s <- fit$setup
   d <- s$d
   u <- .pivot_direction(j, s$V)
-  Q <- qr.Q(qr(cbind(u, diag(d))))[, -1L, drop = FALSE][, seq_len(d - 1L), drop = FALSE]
+  Q <- qr.Q(qr(cbind(u, diag(d))))[, -1L, drop = FALSE][,
+    seq_len(d - 1L),
+    drop = FALSE
+  ]
   ncov <- .n_cov_par(s$covariance, d)
   solve_t <- function(a, sd1, target) {
     if (target <= 0 || target >= 1) {
       return(NULL)
     }
-    f <- function(t) .mean_comp_diag(drop(Q %*% a) + t * u, sd1, s$nodes, s$V)[[j]] - target
+    f <- function(t) {
+      .mean_comp_diag(drop(Q %*% a) + t * u, sd1, s$nodes, s$V)[[j]] - target
+    }
     lo <- -10
     hi <- 10
-    while (f(lo) > 0 && lo > -400) lo <- lo * 2
-    while (f(hi) < 0 && hi < 400) hi <- hi * 2
+    while (f(lo) > 0 && lo > -400) {
+      lo <- lo * 2
+    }
+    while (f(hi) < 0 && hi < 400) {
+      hi <- hi * 2
+    }
     if (f(lo) > 0 || f(hi) < 0) {
       return(NULL)
     }
@@ -1031,7 +1199,12 @@ test_composition_groups <- function(
     sd <- .cov_sd(eta[d + seq_len(ncov)], s$covariance, d)
     a <- eta[d + ncov + seq_len(d - 1L)]
     if (estimand == "ilr_pivot") {
-      return(list(beta0 = beta0, beta1 = drop(Q %*% a) + value * u, sd0 = sd[[1L]], sd1 = sd[[2L]]))
+      return(list(
+        beta0 = beta0,
+        beta1 = drop(Q %*% a) + value * u,
+        sd0 = sd[[1L]],
+        sd1 = sd[[2L]]
+      ))
     }
     pi0 <- .mean_comp_diag(beta0, sd[[1L]], s$nodes, s$V)
     t <- solve_t(a, sd[[2L]], pi0[[j]] + value)
@@ -1059,8 +1232,14 @@ test_composition_groups <- function(
   lower <- c(rep(-Inf, n_beta), rep(-12, ncov), rep(-Inf, d - 1L))
   upper <- c(rep(Inf, n_beta), rep(5, ncov), rep(Inf, d - 1L))
   opt <- tryCatch(
-    stats::optim(start, nll, method = "L-BFGS-B", lower = lower, upper = upper,
-      control = list(maxit = 1000L, factr = 1e5)),
+    stats::optim(
+      start,
+      nll,
+      method = "L-BFGS-B",
+      lower = lower,
+      upper = upper,
+      control = list(maxit = 1000L, factr = 1e5)
+    ),
     error = function(e) NULL
   )
   if (is.null(opt) || opt$value >= 1e99) {
@@ -1126,7 +1305,10 @@ contrast_composition_groups <- function(
   method <- match.arg(method)
   estimand <- match.arg(estimand)
   if (!inherits(fit, "decovart_groups") || fit$null != "none") {
-    stop("`fit` must be a full `fit_composition_groups()` model.", call. = FALSE)
+    stop(
+      "`fit` must be a full `fit_composition_groups()` model.",
+      call. = FALSE
+    )
   }
   s <- fit$setup
   est <- fit$contrast
@@ -1140,51 +1322,103 @@ contrast_composition_groups <- function(
       g <- .num_jacobian(function(th) .contrast_of_theta(th, s), fit$par)
       se <- sqrt(pmax(diag(g %*% fit$vcov %*% t(g)), 0))
       vb1 <- fit$vcov[s$d + seq_len(s$d), s$d + seq_len(s$d), drop = FALSE]
-      se_piv <- vapply(seq_along(types), function(j) {
-        u <- .pivot_direction(j, s$V)
-        sqrt(max(drop(crossprod(u, vb1 %*% u)), 0))
-      }, numeric(1))
+      se_piv <- vapply(
+        seq_along(types),
+        function(j) {
+          u <- .pivot_direction(j, s$V)
+          sqrt(max(drop(crossprod(u, vb1 %*% u)), 0))
+        },
+        numeric(1)
+      )
     }
-    piv <- vapply(seq_along(types), function(j) {
-      sum(.pivot_direction(j, s$V) * fit$beta1)
-    }, numeric(1))
+    piv <- vapply(
+      seq_along(types),
+      function(j) {
+        sum(.pivot_direction(j, s$V) * fit$beta1)
+      },
+      numeric(1)
+    )
     return(rbind(
       data.frame(
-        cell_type = types, estimand = "proportion", estimate = unname(est),
-        lower = unname(est - z * se), upper = unname(est + z * se),
-        p_value = 2 * stats::pnorm(-abs(unname(est) / se)), method = "wald",
-        lower_type = "wald", upper_type = "wald",
+        cell_type = types,
+        estimand = "proportion",
+        estimate = unname(est),
+        lower = unname(est - z * se),
+        upper = unname(est + z * se),
+        p_value = 2 * stats::pnorm(-abs(unname(est) / se)),
+        method = "wald",
+        lower_type = "wald",
+        upper_type = "wald",
         stringsAsFactors = FALSE
       ),
       data.frame(
-        cell_type = types, estimand = "ilr_pivot", estimate = piv,
-        lower = piv - z * se_piv, upper = piv + z * se_piv,
-        p_value = 2 * stats::pnorm(-abs(piv / se_piv)), method = "wald",
-        lower_type = "wald", upper_type = "wald",
+        cell_type = types,
+        estimand = "ilr_pivot",
+        estimate = piv,
+        lower = piv - z * se_piv,
+        upper = piv + z * se_piv,
+        p_value = 2 * stats::pnorm(-abs(piv / se_piv)),
+        method = "wald",
+        lower_type = "wald",
+        upper_type = "wald",
         stringsAsFactors = FALSE
       )
     ))
   }
   if (method == "bootstrap") {
     if (s$marginal != "gaussian") {
-      stop("The summary-level bootstrap needs `marginal = \"gaussian\"`.", call. = FALSE)
+      stop(
+        "The summary-level bootstrap needs `marginal = \"gaussian\"`.",
+        call. = FALSE
+      )
     }
     sims <- .simulate_groups(fit, n_boot, seed)
-    draws <- parallel::mclapply(sims, function(r) {
-      tryCatch(.refit_groups(r, fit, "none")$contrast, error = function(e) rep(NA_real_, length(est)))
-    }, mc.cores = cores)
+    draws <- parallel::mclapply(
+      sims,
+      function(r) {
+        tryCatch(.refit_groups(r, fit, "none")$contrast, error = function(e) {
+          rep(NA_real_, length(est))
+        })
+      },
+      mc.cores = cores
+    )
     draws <- do.call(rbind, draws)
     draws <- draws[stats::complete.cases(draws), , drop = FALSE]
     alpha <- 1 - level
     b <- nrow(draws)
     out <- data.frame(
-      cell_type = types, estimand = "proportion", estimate = unname(est),
-      lower = apply(draws, 2L, stats::quantile, probs = alpha / 2, names = FALSE),
-      upper = apply(draws, 2L, stats::quantile, probs = 1 - alpha / 2, names = FALSE),
-      p_value = vapply(seq_along(types), function(j) {
-        min(1, 2 * min(sum(draws[, j] <= 0) + 1, sum(draws[, j] >= 0) + 1) / (b + 1))
-      }, numeric(1)),
-      method = "bootstrap", lower_type = "percentile", upper_type = "percentile",
+      cell_type = types,
+      estimand = "proportion",
+      estimate = unname(est),
+      lower = apply(
+        draws,
+        2L,
+        stats::quantile,
+        probs = alpha / 2,
+        names = FALSE
+      ),
+      upper = apply(
+        draws,
+        2L,
+        stats::quantile,
+        probs = 1 - alpha / 2,
+        names = FALSE
+      ),
+      p_value = vapply(
+        seq_along(types),
+        function(j) {
+          min(
+            1,
+            2 *
+              min(sum(draws[, j] <= 0) + 1, sum(draws[, j] >= 0) + 1) /
+              (b + 1)
+          )
+        },
+        numeric(1)
+      ),
+      method = "bootstrap",
+      lower_type = "percentile",
+      upper_type = "percentile",
       stringsAsFactors = FALSE
     )
     attr(out, "draws") <- draws
@@ -1205,7 +1439,11 @@ contrast_composition_groups <- function(
   }
   pi0 <- fit$mean_composition["reference", ]
   rows <- lapply(seq_along(types), function(j) {
-    s0 <- if (is.finite(se_delta[[j]]) && se_delta[[j]] > 0) se_delta[[j]] else abs(est[[j]]) / 4
+    s0 <- if (is.finite(se_delta[[j]]) && se_delta[[j]] > 0) {
+      se_delta[[j]]
+    } else {
+      abs(est[[j]]) / 4
+    }
     s0 <- max(s0, 1e-6)
     dev <- function(v, start = NULL) {
       pr <- .profile_contrast(fit, j, v, start, estimand)
@@ -1220,7 +1458,13 @@ contrast_composition_groups <- function(
     # towards a face of the simplex.
     find_end <- function(direction) {
       # The ILR pivot is unbounded.
-      limit <- if (estimand == "ilr_pivot") direction * Inf else if (direction < 0) -pi0[[j]] else 1 - pi0[[j]]
+      limit <- if (estimand == "ilr_pivot") {
+        direction * Inf
+      } else if (direction < 0) {
+        -pi0[[j]]
+      } else {
+        1 - pi0[[j]]
+      }
       v_in <- est[[j]]
       step <- s0
       start <- NULL
@@ -1261,10 +1505,19 @@ contrast_composition_groups <- function(
     lo <- find_end(-1)
     hi <- find_end(1)
     data.frame(
-      cell_type = types[[j]], estimand = estimand, estimate = unname(est[[j]]),
-      lower = lo$value, upper = hi$value,
-      p_value = if (is.finite(at0$dev)) stats::pchisq(max(at0$dev, 0), 1, lower.tail = FALSE) else NA_real_,
-      method = "profile", lower_type = lo$type, upper_type = hi$type,
+      cell_type = types[[j]],
+      estimand = estimand,
+      estimate = unname(est[[j]]),
+      lower = lo$value,
+      upper = hi$value,
+      p_value = if (is.finite(at0$dev)) {
+        stats::pchisq(max(at0$dev, 0), 1, lower.tail = FALSE)
+      } else {
+        NA_real_
+      },
+      method = "profile",
+      lower_type = lo$type,
+      upper_type = hi$type,
       stringsAsFactors = FALSE
     )
   })
@@ -1290,7 +1543,7 @@ contrast_composition_groups <- function(
 #' }
 #' the scale blocks are those of `vignette("02-2-single-cell-inference")`
 #' (\eqn{I_{c\phi}=0}), and the Schur complement removing \eqn{(c,\phi)}
-#' is pushed to the ILR chart by
+#' is pushed to the ILR transformation by
 #' \eqn{\mathbf{J}_{\boldsymbol{\psi}}=\mathbf{S}(\boldsymbol{p})\mathbf{V}}.
 #' [vcov_single_cell()] returns the observed counterpart (inverse of minus
 #' the profile Hessian). The expected version needs an interior
@@ -1318,7 +1571,12 @@ expected_vcov_single_cell <- function(p, y, mean_signature_matrix, Sigma) {
   if (any(p <= 0) || abs(sum(p) - 1) > 1e-8) {
     stop("`p` must lie on the open simplex.", call. = FALSE)
   }
-  vr <- .expected_vcov_rho_single_cell(p, as.numeric(y), mean_signature_matrix, Sigma)
+  vr <- .expected_vcov_rho_single_cell(
+    p,
+    as.numeric(y),
+    mean_signature_matrix,
+    Sigma
+  )
   jac <- (diag(p) - tcrossprod(p)) %*% helmert_basis(length(p))
   list(vcov_rho = vr, vcov = jac %*% vr %*% t(jac))
 }
@@ -1326,7 +1584,7 @@ expected_vcov_single_cell <- function(p, y, mean_signature_matrix, Sigma) {
 #' @noRd
 .expected_vcov_rho_single_cell <- function(p, y, mean_signature_matrix, Sigma) {
   # Expected Fisher information of the single-cell model in (p, c, phi),
-  # Schur complement removing (c, phi), pushed to rho by the ILR chart.
+  # Schur complement removing (c, phi), pushed to rho by the ILR transformation.
   p <- as.numeric(p)
   j <- length(p)
   g <- length(y)
@@ -1337,11 +1595,13 @@ expected_vcov_single_cell <- function(p, y, mean_signature_matrix, Sigma) {
   mu <- as.matrix(mean_signature_matrix)
   m <- drop(mu %*% p)
   wmu <- W %*% mu
-  a <- lapply(seq_len(j), function(k) W %*% Sigma[, , k])
+  a <- lapply(seq_len(j), function(k) W %*% Sigma[,, k])
   i_pp <- matrix(0, j, j)
   for (k in seq_len(j)) {
     for (l in k:j) {
-      i_pp[k, l] <- i_pp[l, k] <- cc^2 / phi * sum(mu[, k] * wmu[, l]) +
+      i_pp[k, l] <- i_pp[l, k] <- cc^2 /
+        phi *
+        sum(mu[, k] * wmu[, l]) +
         0.5 * sum(a[[k]] * t(a[[l]]))
     }
   }

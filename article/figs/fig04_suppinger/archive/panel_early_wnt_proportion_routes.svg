@@ -44,9 +44,9 @@
 <line x1='178.36' y1='13.95' x2='210.43' y2='13.95' style='stroke-width: 0.64; stroke: #1C2B24; stroke-linecap: butt;' />
 <polygon points='207.49,15.65 210.43,13.95 207.49,12.25 ' style='stroke-width: 0.64; stroke: #1C2B24; stroke-linecap: butt; fill: #1C2B24;' />
 <text x='130.26' y='3.16' text-anchor='end' style='font-size: 6.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='25.33px' lengthAdjust='spacingAndGlyphs'>higher in</text>
-<text x='130.26' y='9.64' text-anchor='end' style='font-size: 6.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='25.20px' lengthAdjust='spacingAndGlyphs'>standard</text>
+<text x='130.26' y='9.64' text-anchor='end' style='font-size: 6.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='19.91px' lengthAdjust='spacingAndGlyphs'>control</text>
 <text x='210.43' y='3.16' style='font-size: 6.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='25.33px' lengthAdjust='spacingAndGlyphs'>higher in</text>
-<text x='210.43' y='9.64' style='font-size: 6.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='13.84px' lengthAdjust='spacingAndGlyphs'>early</text>
+<text x='210.43' y='9.64' style='font-size: 6.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='30.61px' lengthAdjust='spacingAndGlyphs'>early pulse</text>
 <rect x='82.15' y='47.14' width='176.39' height='32.56' style='stroke-width: 0.68; stroke: none;' />
 <polyline points='122.31,79.70 122.31,47.14 ' style='stroke-width: 0.53; stroke: #E6E1D8; stroke-linecap: butt;' />
 <polyline points='170.35,79.70 170.35,47.14 ' style='stroke-width: 0.53; stroke: #E6E1D8; stroke-linecap: butt;' />
@@ -346,22 +346,22 @@
 <path d='M 74.868778 94.884619 Q 74.446903 94.884619 74.103153 94.681494 Q 73.775028 94.462744 73.587528 94.025244 Q 73.400028 93.587744 73.400028 92.900244 Q 73.400028 92.197119 73.587528 91.759619 Q 73.790653 91.306494 74.134403 91.103369 Q 74.478153 90.884619 74.915653 90.884619 Q 75.150028 90.884619 75.368778 90.947119 Q 75.603153 90.993994 75.759403 91.072119 L 75.587528 91.603369 Q 75.446903 91.525244 75.243778 91.462744 Q 75.056278 91.400244 74.900028 91.400244 Q 73.946903 91.400244 73.946903 92.900244 Q 73.946903 93.603369 74.181278 93.993994 Q 74.415653 94.368994 74.868778 94.368994 Q 75.134403 94.368994 75.321903 94.306494 Q 75.525028 94.228369 75.696903 94.134619 L 75.696903 94.712744 Q 75.540653 94.790869 75.337528 94.837744 Q 75.150028 94.884619 74.868778 94.884619 ' />
 <path d='M 75.951903 90.884619 L 76.514403 90.884619 L 77.217528 93.290869 Q 77.311278 93.603369 77.373778 93.884619 Q 77.451903 94.165869 77.483153 94.431494 L 77.514403 94.431494 Q 77.545653 94.228369 77.623778 93.915869 Q 77.701903 93.603369 77.795653 93.275244 L 78.436278 90.884619 L 79.014403 90.884619 L 77.623778 95.603369 Q 77.451903 96.181494 77.186278 96.525244 Q 76.920653 96.884619 76.451903 96.884619 Q 76.311278 96.884619 76.201903 96.868994 Q 76.092528 96.868994 76.014403 96.853369 L 76.014403 96.337744 Q 76.076903 96.353369 76.170653 96.368994 Q 76.264403 96.384619 76.373778 96.384619 Q 76.655028 96.384619 76.811278 96.181494 Q 76.983153 95.978369 77.092528 95.650244 L 77.248778 95.103369 L 75.951903 90.884619 ' />
 </g>
-<text x='170.35' y='151.42' text-anchor='middle' style='font-size: 7.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='119.17px' lengthAdjust='spacingAndGlyphs'>early − standard (percentage points)</text>
-<line x1='113.41' y1='160.63' x2='119.08' y2='160.63' style='stroke-width: 1.11; stroke: #1D4E89; stroke-linecap: butt;' />
+<text x='170.35' y='151.42' text-anchor='middle' style='font-size: 7.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='132.56px' lengthAdjust='spacingAndGlyphs'>early pulse − control (percentage points)</text>
+<line x1='113.40' y1='160.63' x2='119.07' y2='160.63' style='stroke-width: 1.11; stroke: #1D4E89; stroke-linecap: butt;' />
 <circle cx='116.24' cy='160.63' r='1.49' style='stroke-width: 1.06; stroke: none; fill: #1D4E89;' />
-<line x1='113.41' y1='171.21' x2='119.08' y2='171.21' style='stroke-width: 1.11; stroke: #009E73; stroke-linecap: butt;' />
-<polygon points='114.75,172.70 117.74,172.70 117.74,169.72 114.75,169.72 ' style='stroke-width: 1.06; stroke: none; fill: #009E73;' />
+<line x1='113.40' y1='171.21' x2='119.07' y2='171.21' style='stroke-width: 1.11; stroke: #009E73; stroke-linecap: butt;' />
+<polygon points='114.74,172.70 117.73,172.70 117.73,169.72 114.74,169.72 ' style='stroke-width: 1.06; stroke: none; fill: #009E73;' />
 <line x1='170.77' y1='160.63' x2='176.44' y2='160.63' style='stroke-width: 1.11; stroke: #C45C26; stroke-linecap: butt;' />
-<polygon points='173.60,158.32 175.61,161.79 171.59,161.79 ' style='stroke-width: 1.06; stroke: none; fill: #C45C26;' />
+<polygon points='173.61,158.32 175.62,161.79 171.60,161.79 ' style='stroke-width: 1.06; stroke: none; fill: #C45C26;' />
 <line x1='170.77' y1='171.21' x2='176.44' y2='171.21' style='stroke-width: 1.11; stroke: #B00020; stroke-linecap: butt;' />
-<line x1='172.11' y1='172.70' x2='175.09' y2='169.72' style='stroke-width: 1.06; stroke: #B00020;' />
-<line x1='172.11' y1='169.72' x2='175.09' y2='172.70' style='stroke-width: 1.06; stroke: #B00020;' />
-<line x1='171.18' y1='173.63' x2='176.02' y2='168.79' style='stroke-width: 0.99; stroke: #B00020;' />
-<line x1='171.18' y1='168.79' x2='176.02' y2='173.63' style='stroke-width: 0.99; stroke: #B00020;' />
-<text x='123.27' y='162.60' style='font-size: 5.50px; font-family: "Noto Sans";' textLength='43.30px' lengthAdjust='spacingAndGlyphs'>profile likelihood</text>
-<text x='123.27' y='173.17' style='font-size: 5.50px; font-family: "Noto Sans";' textLength='25.23px' lengthAdjust='spacingAndGlyphs'>bootstrap</text>
-<text x='180.63' y='162.60' style='font-size: 5.50px; font-family: "Noto Sans";' textLength='18.98px' lengthAdjust='spacingAndGlyphs'>Welch t</text>
-<text x='180.63' y='173.17' style='font-size: 5.50px; font-family: "Noto Sans";' textLength='47.36px' lengthAdjust='spacingAndGlyphs'>at 0 or 1 in an arm</text>
+<line x1='172.12' y1='172.70' x2='175.10' y2='169.72' style='stroke-width: 1.06; stroke: #B00020;' />
+<line x1='172.12' y1='169.72' x2='175.10' y2='172.70' style='stroke-width: 1.06; stroke: #B00020;' />
+<line x1='171.19' y1='173.63' x2='176.03' y2='168.79' style='stroke-width: 0.99; stroke: #B00020;' />
+<line x1='171.19' y1='168.79' x2='176.03' y2='173.63' style='stroke-width: 0.99; stroke: #B00020;' />
+<text x='123.27' y='162.60' style='font-size: 5.50px; font-family: "Noto Sans";' textLength='43.31px' lengthAdjust='spacingAndGlyphs'>profile likelihood</text>
+<text x='123.27' y='173.17' style='font-size: 5.50px; font-family: "Noto Sans";' textLength='25.25px' lengthAdjust='spacingAndGlyphs'>bootstrap</text>
+<text x='180.64' y='162.60' style='font-size: 5.50px; font-family: "Noto Sans";' textLength='19.00px' lengthAdjust='spacingAndGlyphs'>Welch t</text>
+<text x='180.64' y='173.17' style='font-size: 5.50px; font-family: "Noto Sans";' textLength='47.36px' lengthAdjust='spacingAndGlyphs'>at 0 or 1 in an arm</text>
 </g>
 </g>
 </svg>

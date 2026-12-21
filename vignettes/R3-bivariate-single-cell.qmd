@@ -139,8 +139,8 @@ estimated. `deconvolute_single_cell()` accepts $G=J$ only on that path.
 Write $\boldsymbol d=\tilde{\boldsymbol\mu}_{\cdot1}-\tilde{\boldsymbol\mu}_{\cdot2}$
 and $\boldsymbol V(p_1)$ for the per-cell covariance of either law. The
 Fisher information of $p_1$ splits into a
-[mean (Mahalanobis) part]{style="color:#1D4E89"} and a
-[covariance part]{style="color:#D55E00"}
+[Mahalanobis term]{style="color:#1D4E89"} and a
+[covariance-derivative term]{style="color:#D55E00"}
 (<!-- chk: V51a -->ledger V51a):
 
 $$
@@ -155,7 +155,7 @@ $$ {#eq-scb-fisher}
 
 The single-cell derivative does not depend on $p_1$ and is zero when
 $\boldsymbol R_1=\boldsymbol R_2$. The population derivative is not:
-with $\boldsymbol R_1=\boldsymbol R_2$, the covariance part is
+with $\boldsymbol R_1=\boldsymbol R_2$, the covariance-derivative term is
 $4(2p_1-1)^2/\{p_1^2+p_2^2\}^2$, positive at every composition but the
 balanced one (<!-- chk: V51b -->ledger V51b). The population model
 learns $p_1$ from the overall bulk variance even when the two cell types
@@ -185,7 +185,7 @@ has off-diagonal entry $\bar\varrho$. Then
 (<!-- chk: V58a, V58b -->ledger V58a, V58b)
 
 $$
-I_{\mathrm{mean}}(p_1)=\frac{2\delta^2}{1-\bar\varrho},
+I_{\mathrm{Mah}}(p_1)=\frac{2\delta^2}{1-\bar\varrho},
 $$ {#eq-scb-fisher-mean}
 
 $$
@@ -193,18 +193,18 @@ I_{\mathrm{cov}}(p_1)=\frac{(\varrho_1-\varrho_2)^2}{2}
 \left[\frac{1}{(1+\bar\varrho)^2}+\frac{1}{(1-\bar\varrho)^2}\right].
 $$ {#eq-scb-fisher-cov}
 
-The contrast $|\varrho_1-\varrho_2|$ scales the covariance part and is
-absent from the mean part. The weighted correlation $\bar\varrho$ enters
+The contrast $|\varrho_1-\varrho_2|$ scales the covariance-derivative term and is
+absent from the Mahalanobis term. The weighted correlation $\bar\varrho$ enters
 both. A positive $\bar\varrho$ shrinks the per-cell variance
 $1-\bar\varrho$ along $\boldsymbol d\propto(-1,1)$ and raises the mean
-part. Any $\bar\varrho$ far from 0 raises the covariance part. At the
+part. Any $\bar\varrho$ far from 0 raises the covariance-derivative term. At the
 corner $(-0.8,0.8)$ the balanced composition gives $\bar\varrho=0$,
-$I_{\mathrm{mean}}=8$, $I_{\mathrm{cov}}=2.56$ and $f_{\mathrm{cov}}=0.24$.
+$I_{\mathrm{Mah}}=8$, $I_{\mathrm{cov}}=2.56$ and $f_{\mathrm{cov}}=0.24$.
 At $p_1=0.85$, $\bar\varrho=-0.56$ lies close to $\varrho_1=-0.8$ of the dominant type:
-$I_{\mathrm{mean}}=5.13$, $I_{\mathrm{cov}}=7.14$ and
+$I_{\mathrm{Mah}}=5.13$, $I_{\mathrm{cov}}=7.14$ and
 $f_{\mathrm{cov}}=0.58$, the values of @tbl-scb-fcov
 (<!-- chk: V58c -->ledger V58c). At this corner, an unbalanced
-composition pushes $\bar\varrho$ away from 0 and raises the covariance part.
+composition pushes $\bar\varrho$ away from 0 and raises the covariance-derivative term.
 
 With uncorrelated genes, $\boldsymbol V_{\mathrm{sc}}=\boldsymbol I$ and the
 single-cell information is $\boldsymbol d^\top\boldsymbol d=8$ (small gap)
@@ -213,7 +213,7 @@ or 800 (large gap) at every composition: a standard error of $p_1$ of
 and 12.2 for the small gap (balanced, moderately and highly unbalanced),
 because $p_1^2+p_2^2<1$ shrinks the population covariance and
 $\boldsymbol V'_{\mathrm{pop}}\neq\boldsymbol 0$ away from $\tfrac12$.
-With the large gap, the mean part dominates both laws: the covariances
+With the large gap, the Mahalanobis term dominates both laws: the covariances
 carry at most 6% of the information.
 
 ## Factorial design
@@ -275,7 +275,7 @@ Every method is scored on the same simulated bulks.
   stops on the relative distance to the maximum
   [@marquardtAlgorithmLeastSquaresEstimation1963;
   @commengesNewtonLikeAlgorithmLikelihood2006; @R-marqLevAlg]. L-BFGS-B
-  runs on the closure chart $\boldsymbol p=\boldsymbol w/\mathbf1^\top\boldsymbol w$,
+  runs in closure coordinates $\boldsymbol p=\boldsymbol w/\mathbf1^\top\boldsymbol w$,
   $\boldsymbol w\ge0$, and can return exact zeros
   [@byrdLimitedMemoryAlgorithm1995]. Firth maximises the
   Jeffreys-penalised log-likelihood [@firthBiasReductionMaximum1993].
@@ -318,7 +318,7 @@ $\{p_1:2[\ell(\hat p_1)-\ell(p_1)]\le\chi^2_{1;0.95}\}$
 [@wilksLargeSampleDistributionLikelihood1938]. The figures label it
 "LR inversion, known scales". The Wald and ILR intervals are kept as
 diagnostics: the Wald interval is symmetric and can leave $[0,1]$, the
-ILR chart sends a face to infinity, and both are undefined when the
+ILR transformation sends a face to infinity, and both are undefined when the
 estimate lies on a face. The bootstrap runs on the small gap, the three
 compositions and the four corner pairs
 $(\varrho_1,\varrho_2)\in\{(0,0),(-0.8,-0.8),(0.8,0.8),(-0.8,0.8)\}$:
@@ -512,7 +512,7 @@ happens on at most 0.1% of the bulks for L-BFGS-B, on 2.2% to 2.8%
 Newton–Raphson, and on 3.2% to 4.9% for Marquardt–Levenberg. The two
 ILR solvers start from the NNLS solution. The likely cause of the
 shortfall is the one found bulk by bulk in the boundary test below:
-when the start lies on a face, the ILR chart flattens the score and
+when the start lies on a face, the ILR transformation flattens the score and
 the iteration stops there. This was not checked on the main-run
 bulks.
 Median time per bulk: `lsei` and NNLS below 1 ms, scalar MLE 1 ms,
@@ -541,7 +541,7 @@ L-BFGS-B 2 ms, Newton–Raphson 3 ms, Marquardt–Levenberg 4 ms, Firth
   (8%, 17% and 44% of the bulks by composition) and under-covers
   (0.887 to 0.899) in the unbalanced compositions. The ILR interval
   falls to 0.60 and 0.76 in the highly unbalanced composition, where the
-  chart sends the face to infinity. L-BFGS-B, Marquardt–Levenberg and
+  transformation sends the face to infinity. L-BFGS-B, Marquardt–Levenberg and
   Firth give the same picture; Firth's ILR interval covers 0.08 and
   0.20 there, centred on its biased estimate.
 - In the 12 bootstrap scenarios, the LR inversion covers 0.956 to
@@ -592,7 +592,7 @@ is the baseline of @tbl-scb-paired.
 - On the diagonal $\boldsymbol R_1=\boldsymbol R_2$, the scalar-MLE
   ratio of the small gap is 0.18 (moderately unbalanced) and $-0.05$ (highly
   unbalanced), below the noise-scale baseline of 0.21 and 0.014,
-  although only the population law has a covariance part there
+  although only the population law has a covariance-derivative term there
   (@eq-scb-fisher).
   With a third to a half of the single-cell estimates on a face, the
   clipping at $[0,1]$ caps the error of both laws, and the local
@@ -600,9 +600,9 @@ is the baseline of @tbl-scb-paired.
 
 ### Likelihood geometry
 
-![Mean collision, small gap, moderately unbalanced composition. Top: expected $\log_{10}(L/\max L)$ over $(p_1,t)$ while the mean of type 1 slides onto that of type 2, population law (left) and single-cell law (right); white contour: expected 95% likelihood-ratio region; dashed: $p_1^\star$. Bottom: Fisher information of $p_1$ at $p_1^\star$, [mean part]{style="color:#1D4E89"}, [covariance part]{style="color:#D55E00"} and total.](figures/fig05/density_visualisations__loglik_mean_shift_slice__small_centroid_gap_moderately_unbalanced.svg){#fig-scb-collision fig-alt="Top: four heat maps of the expected relative log-likelihood over p1 and the mean shift t, maximal along p1 = 0.85 in every panel. With uncorrelated genes the population panel keeps a 95% region bounded away from p1 = 0 at every t, while the single-cell panel flattens. Bottom: Fisher information against t on a log scale; the blue mean part falls to zero as t approaches 1; the orange covariance part is flat, about 3.5 for the population law and zero for the single-cell law with uncorrelated genes, and about 3 for the population law and 6 to 7 for the single-cell law with correlations (-0.8, 0.8)."}
+![Mean collision, small gap, moderately unbalanced composition. Top: expected $\log_{10}(L/\max L)$ over $(p_1,t)$ while the mean of type 1 slides onto that of type 2, population law (left) and single-cell law (right); white contour: expected 95% likelihood-ratio region; dashed: $p_1^\star$. Bottom: Fisher information of $p_1$ at $p_1^\star$, [Mahalanobis term]{style="color:#1D4E89"}, [covariance-derivative term]{style="color:#D55E00"} and total.](figures/fig05/density_visualisations__loglik_mean_shift_slice__small_centroid_gap_moderately_unbalanced.svg){#fig-scb-collision fig-alt="Top: four heat maps of the expected relative log-likelihood over p1 and the mean shift t, maximal along p1 = 0.85 in every panel. With uncorrelated genes the population panel keeps a 95% region bounded away from p1 = 0 at every t, while the single-cell panel flattens. Bottom: Fisher information against t on a log scale; the blue Mahalanobis term falls to zero as t approaches 1; the orange covariance-derivative term is flat, about 3.5 for the population law and zero for the single-cell law with uncorrelated genes, and about 3 for the population law and 6 to 7 for the single-cell law with correlations (-0.8, 0.8)."}
 
-When the two means collide ($t\to1$), only the covariance part of
+When the two means collide ($t\to1$), only the covariance-derivative term of
 @eq-scb-fisher remains (@fig-scb-collision). With uncorrelated genes,
 it is $4(2p_1-1)^2/(p_1^2+p_2^2)^2=3.5$ at $\boldsymbol p^\star=(0.85,0.15)$
 for the population law and zero for the single-cell law, so only the

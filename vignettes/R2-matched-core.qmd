@@ -139,7 +139,7 @@ moves the parent contrast and the methods that clip or regularise.
 
 ![Mean hierarchy, $G=80$, EEV. Left: average-linkage dendrogram of the four mean profiles on $1-$Pearson correlation; right: Pearson correlation (lower triangle) and uncentred cosine (upper triangle). Top: $\varrho=0.99$; bottom: $\varrho=0.90$.](figures/fig07/fig07a_mean_hierarchy.svg){#fig-mc-hierarchy fig-alt="Two rows, one per child correlation. Each row has a dendrogram joining CT1 with CT2 and CT3 with CT4 near zero height and the two pairs at height about two, and a four-by-four heatmap whose lower triangle shows Pearson correlations of 0.99 or 0.90 within pairs and about minus 0.95 to minus 0.99 between pairs, and whose upper triangle shows uncentred cosines all between 0.997 and 1."}
 
-![Tangent information on the balances at $n=1000$, $G=80$, EEV, $\varrho=0.99$: mean part, covariance part and total. Top: $\boldsymbol p^\star=\mathbf 1/4$; bottom: $\boldsymbol p^\star=(0.55,0.05,0.30,0.10)$. Colour: sign times $\log_{10}(1+|I|)$; entries below $10^{-6}$ are printed as 0.](figures/fig07/fig07b_information_blocks.svg){#fig-mc-blocks fig-alt="Six three-by-three heatmaps. At the barycentre the matrices are diagonal: mean part 31.1, 328 and 113,783, covariance part 57.8, 57.8 and 0. At the unbalanced composition the first two balances are coupled and the third stays separate."}
+![Tangent information on the balances at $n=1000$, $G=80$, EEV, $\varrho=0.99$: Mahalanobis term, covariance-derivative term and total. Top: $\boldsymbol p^\star=\mathbf 1/4$; bottom: $\boldsymbol p^\star=(0.55,0.05,0.30,0.10)$. Colour: sign times $\log_{10}(1+|I|)$; entries below $10^{-6}$ are printed as 0.](figures/fig07/fig07b_information_blocks.svg){#fig-mc-blocks fig-alt="Six three-by-three heatmaps. At the barycentre the matrices are diagonal: Mahalanobis term 31.1, 328 and 113,783, covariance-derivative term 57.8, 57.8 and 0. At the unbalanced composition the first two balances are coupled and the third stays separate."}
 
 ![Covariance share of the information along $\boldsymbol b_1$ and $\boldsymbol b_2$ (top, $G=80$) and 95% Cramér–Rao width of $p_1-p_2$ and $p_3-p_4$ (bottom, line type: $G$), as functions of $n$, at the barycentre and at the most unbalanced composition; EEV, $\varrho=0.99$. Dashed verticals: the simulated $n$.](figures/fig07/fig07c_share_and_width.svg){#fig-mc-share fig-alt="Top: two falling sigmoid curves of the covariance share against n on a log scale, the CT1 minus CT2 curve above the CT3 minus CT4 curve. Bottom: widths falling with n on log-log axes, lower for larger G."}
 
@@ -225,13 +225,24 @@ conditions), and the population-law solvers.
 delta method), likelihood-ratio inversion
 (`confint_profile_single_cell()`), oracle (the estimate plus or minus the
 Cramér–Rao half-width, from the expected information at the true
-composition) on every bulk, and a percentile parametric bootstrap
+composition, see below) on every bulk, and a percentile parametric bootstrap
 (`bootstrap_single_cell(optimiser = "lbfgsb")`, $B=999$) on the first 200
 bulks of every scenario, so that the coverage of the bootstrap has a Monte
 Carlo standard error of about 1.5 points. Wald intervals exist only away
 from the faces of the simplex. The intervals cover the four proportions
 and the three contrasts $p_1-p_2$, $p_3-p_4$ and
 $(p_1+p_2-p_3-p_4)/2$.
+
+The oracle interval is $\hat{\boldsymbol p}\pm z_{0.975}\,\mathrm{se}$,
+with covariance $\mathbf V(\mathbf V^{\top}\mathcal I(\boldsymbol p^\star)\mathbf V)^{-1}\mathbf V^{\top}$.
+Here $\mathcal I$ is the expected information returned by
+`expected_fisher_single_cell()` with $n_{\text{cells}}=c^2/\varphi$ and
+$\mathbf V$ is the Helmert basis. We use the expected information because
+the observed information at the truth was not positive definite on most
+bulks, which left the oracle interval undefined. For contrasts the
+half-width is the Cramér–Rao one. The same oracle serves the bivariate
+figure (`R/04_00_likelihoods.R`, which calls the function defined in
+`R/03_06_fisher_information.R`).
 
 **Metrics.** Root mean squared error over the bulks of a scenario, per
 contrast and over the four proportions; Monte Carlo standard errors by the
@@ -333,7 +344,7 @@ difference lies in the variance each one reports. A WLS routine that treats
 the genes as independent reports an SD 4.5% to 13% larger than its true
 spread on the child contrasts, whereas the GLS SD is the true one. Ignoring
 the gene–gene covariance therefore makes the WLS interval conservative;
-GLS intervals are not wider.
+GLS intervals are not wider. This is the $1-\rho$ direction of the sandwich ratio of [5.1](05-1-review-distribution-aware.html#sec-univariate-direction): on the child contrasts the markers of the two children move in opposite directions, so the independent-gene interval is too wide. Co-moving markers would give the opposite direction, $1+\rho$, and intervals that are too narrow.
 - The covariance derivative carries $p_1-p_2$. Under EEV, DeCovarT
   divides the RMSE of $p_1-p_2$ by 2.3 at $n=250$, 1.7 at $n=1000$ and
   1.2 at $n=4000$. Under matched EEE it returns the oracle GLS estimate
@@ -341,12 +352,23 @@ GLS intervals are not wider.
 
 At $n=250$, the constant $\mathbf 1/4$ has a smaller RMSE on $p_1-p_2$
 (0.275) than every estimator that reads only the means (0.344 and above):
-the mean information along $\boldsymbol b_1$ is too small for any of them
+the Mahalanobis term along $\boldsymbol b_1$ is too small for any of them
 to beat the centre of the simplex. Only DeCovarT under EEV (0.148) does.
+The constant barycentre is a negative control, not a competitive method;
+this size is the regime where the covariance is the only usable source of
+information on this contrast.
 
 ![RMSE of each ladder method relative to oracle GLS, per contrast (columns) and per family and composition (rows), $G=80$, $\varrho=0.99$; colour: $n$. Log scale; 1000 bulks per point.](figures/fig07/fig07f_ladder.svg){#fig-mc-ladder fig-alt="Dot plot with eight rows of panels and four columns. In every panel WLS, GLS and the diagonal likelihood sit on the line at one. OLS with renormalisation and lsei sit slightly to the right, and far to the right in the parents column. DeCovarT sits on the line under EEE and to the left, down to about 0.3, on CT1 minus CT2 under EEV, closer to one as n grows."}
 
 ## What the covariance derivative adds {#sec-mc-gain}
+
+NNLS and `lsei` stay consistent estimators of the mean model when the
+errors are heteroscedastic or correlated. They lose efficiency and the
+validity of their naive standard errors, not consistency. Oracle GLS, with
+the covariance frozen at $\boldsymbol p^\star$, uses only
+$\mathbf I^{\mathrm{Mah}}$. The difference DeCovarT minus oracle GLS
+therefore isolates the contribution of the covariance derivative, which the
+difference DeCovarT minus `lsei` does not.
 
 The paired difference RMSE(DeCovarT) − RMSE(GLS, oracle) over the same 1000
 bulks is negative in all 36 EEV cells at $\varrho=0.99$ along $p_1-p_2$,
@@ -374,8 +396,8 @@ compressed.
 ## Covariance share, interactively {#sec-mc-interactive}
 
 Along a contrast that decouples from the others (every contrast at the
-barycentre $\boldsymbol p_0$), the information has a mean part that grows
-with $n$ and a covariance part that does not: $I_T(n)=nM+C$. The share is
+barycentre $\boldsymbol p_0$), the information has a Mahalanobis term that grows
+with $n$ and a covariance-derivative term that does not: $I_T(n)=nM+C$. The share is
 therefore $f(n)=f_0/\{f_0+(n/n_0)(1-f_0)\}$, and the Cramér–Rao gain over
 GLS is $1/\sqrt{1-f}$
 (<!-- chk: V62e -->ledger V62e). With $f_0=0.65$ at $n_0=1000$, the share
@@ -517,7 +539,10 @@ For the contrasts, the oracle interval has the Cramér–Rao width by
 construction. Under EEV it covers at 0.936 to 0.951; the Wald interval is
 up to 5% wider and covers at 0.942 to 0.958; the percentile bootstrap
 ($B=999$, 200 bulks per scenario) is up to 12% narrower and covers at 0.935
-to 0.948. Under EEE at $n=250$ and 1000 the Cramér–Rao width of $p_1$
+to 0.948. The Monte Carlo error of a coverage is about 1.5 points per
+scenario (200 bulks) and about 0.5 points once the 24 scenarios of a row
+are pooled. A deficit of 1.5 points exceeds it, so the percentile bootstrap
+under-covers slightly. Under EEE at $n=250$ and 1000 the Cramér–Rao width of $p_1$
 (0.97 and 0.49) approaches the width of the simplex. The oracle and Wald
 intervals of $p_1$ and $p_1-p_2$ then over-cover (0.97 to 0.99). The bootstrap
 interval, which cannot leave the simplex, is about half as wide at
@@ -531,7 +556,8 @@ together: ReDeconv 1.02 to 1.04, RNA-Sieve 1.06 to 1.10, MuSiC 1.11 to
 1.15, NNLS, DECALS, DWLS and DeMixSC (wNNLS) 1.12 to 1.19, RLM 1.17 to
 1.18, MEAD 1.21 to 3.09, SCDC 1.81 to 3.33 and CIBERSORT 2.14 to 5.74.
 The ratios of MEAD, SCDC and CIBERSORT grow with $n$: their error does not
-shrink as fast as the GLS error. The ratios are nearly the same under EEV
+shrink as fast as the GLS error. Because the reference is exact, this
+growth with $n$ points to a bias specific to their model. The ratios are nearly the same under EEV
 and matched EEE, because no competitor uses the covariance as a function of
 the composition. Under EEV, DeCovarT reaches 0.50, 0.65 and 0.84 times the
 global GLS RMSE at the three values of $n$ (@tbl-mc-ladder), so every

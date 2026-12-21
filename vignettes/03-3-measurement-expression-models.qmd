@@ -43,6 +43,22 @@ generators of the simulations in
 [4.3](04-3-covariance-structures.html).
 :::
 
+The variance of a count between cells has two parts, by the law of total
+variance: a technical part added by capture, amplification and sequencing, and
+a biological part that comes from cell types and states, bursty transcription,
+the cell cycle and cell size [@kolodziejczykTechnologyBiologySingleCell2015;
+@fangExtrinsicBiologicalStochasticity2025]. @fig-variability-sources draws
+both; the rest of this vignette separates them with explicit models.
+
+![Sources of variability of single-cell RNA expression. (a) Three kinds of
+heterogeneous samples: discrete cell types, a spatial gradient and a continuum
+of cell states. (b) The law of total variance splits the variance of the
+measured count $Y$ of one gene into a technical part, drawn as a stylised
+squared coefficient of variation against the mean UMI count (no data), and a
+biological part with four sources. Our schematic; concepts after
+@kolodziejczykTechnologyBiologySingleCell2015 and
+@fangExtrinsicBiologicalStochasticity2025.](figures/variability-sources.svg){#fig-variability-sources fig-alt="Panel a shows three kinds of heterogeneous samples: discrete cell types, a spatial gradient of cells and a continuum of cell states. Panel b splits the variance of a measured count between cells into a technical part, drawn as a coefficient of variation falling with the mean count, and a biological part with four sources: cell types and states, transcription kinetics, the cell cycle and a cell size shared by all genes."}
+
 ::: {.callout-note collapse="true"}
 ## Notation used in this vignette
 
@@ -220,6 +236,26 @@ $\mathcal{P}$, the size factor has the closed-form MLE
 $$
 \hat s_c=\frac{\sum_{g\in\mathcal{P}}x_{gc}}{\sum_{g\in\mathcal{P}}\tilde\mu_{gj}}.
 $$ {#eq-poisson-size-factor}
+
+The two-gene covariance shows where that term comes from. Write
+$X_g=sY_g$ and $X_h=sY_h$, with a scalar capture factor $s$
+independent of $\boldsymbol{Y}$ and $\mu_g=\mathbb{E}(Y_g)$. Then
+$\operatorname{Cov}(X_g,X_h)=\mathbb{E}(s^{2})\,\mathbb{E}(Y_gY_h)-\mathbb{E}(s)^{2}\mu_g\mu_h$.
+Replacing $\mathbb{E}(Y_gY_h)$ by $\operatorname{Cov}(Y_g,Y_h)+\mu_g\mu_h$ gives
+
+$$
+\operatorname{Cov}(X_g,X_h)=\mathbb{E}(s^{2})\operatorname{Cov}(Y_g,Y_h)
++\operatorname{Var}(s)\,\mu_g\mu_h .
+$$ {#eq-extrinsic-two-gene}
+
+<!-- chk: V49h -->
+The second term has rank one over genes. It can create a dominant
+direction of the spectrum between genes that are not co-regulated
+([what the raw covariance contains](03-2-covariance-network-estimation.html#sec-cov-raw-decomposition)).
+Bulk RNA-seq has no cell-by-cell capture step, so this term transfers
+to the bulk only if it is biological. The shrinkage covariance
+estimator cannot separate biological from technical correlation: it
+attenuates both by the same factor $1-\lambda$.
 
 Two findings matter here. Normalising each cell by its total removes
 $s^{\mathrm{bio}}_c$ together with $s^{\mathrm{tech}}_c$, and with it
