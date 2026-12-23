@@ -71,12 +71,10 @@
     <li><a class="dropdown-item" href="../articles/05-3-extensions-roadmap.html"><span class="fa fa-compass"></span> 5.3 · Extensions roadmap: lineages, covariates, modalities</a></li>
     <li><a class="dropdown-item" href="../articles/05-4-mixture-experiments.html"><span class="fa fa-flask-vial"></span> 5.4 · DeCovarT as a mixture model: designed mixture experiments</a></li>
     <li><hr class="dropdown-divider"></li>
-    <li><h6 class="dropdown-header" data-toc-skip>Simulation study (article §2)</h6></li>
-    <li><a class="dropdown-item" href="../articles/R1-bivariate-toy.html"><span class="fa fa-chart-bar"></span> §2.2 · Bivariate toy (J = 2, G = 2)</a></li>
-    <li><a class="dropdown-item" href="../articles/R2-covariance-driven.html"><span class="fa fa-network-wired"></span> §2.3 · Covariance-driven hybrid (J = 3, G = 20)</a></li>
-    <li><a class="dropdown-item" href="../articles/R3-bivariate-single-cell.html"><span class="fa fa-chart-column"></span> §2.2 (single-cell law) · Bivariate toy, single-cell model (J = 2, G = 2)</a></li>
-    <li><a class="dropdown-item" href="../articles/R2-matched-core.html"><span class="fa fa-scale-balanced"></span> §2.4 · Matched core, single-cell and population laws (J = 3, G = 20)</a></li>
-    <li><a class="dropdown-item" href="../articles/R4-reference-estimation.html"><span class="fa fa-sliders"></span> §2.4 (continued) · Reference estimation, regularised covariances (J = 3, G = 20 to 200)</a></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Simulation study</h6></li>
+    <li><a class="dropdown-item" href="../articles/R1-bivariate-toy.html"><span class="fa fa-chart-bar"></span> R1-bivariate-toy</a></li>
+    <li><a class="dropdown-item" href="../articles/R3-bivariate-single-cell.html"><span class="fa fa-chart-column"></span> R3-bivariate-single-cell</a></li>
+    <li><a class="dropdown-item" href="../articles/R2-advanced-simulation.html"><span class="fa fa-scale-balanced"></span> R2-advanced-simulation</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Supplementary appendix</h6></li>
     <li><a class="dropdown-item" href="../articles/S1-identifiability.html"><span class="fa fa-vial"></span> S1 · Identifiability (ch. 1)</a></li>
@@ -115,7 +113,7 @@
       <img src="../logo.svg" class="logo" alt=""><h1>4.1 Simulating synthetic pseudo-bulk mixtures for benchmarking</h1>
 
       <p class="author">Bastien Chassagnol</p>
-      <p class="date">13 Dec 2026</p>
+      <p class="date">23 Dec 2026</p>
 
       <small class="dont-index">Source: <a href="https://github.com/bastienchassagnol/DeCovarT/blob/main/vignettes/04-1-synthetic-scenarios.qmd" class="external-link"><code>vignettes/04-1-synthetic-scenarios.qmd</code></a></small>
       <div class="d-none name"><code></code></div>
@@ -131,8 +129,8 @@
 <blockquote>
 <p><strong>Notation used in this vignette</strong></p>
 <p>A symbol absent from these groups is defined in this vignette, with one meaning. The full table is the <a href="notation.html">notation article</a>.</p>
-<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="d2c0d806-23bc-4fa4-965f-538cc974c432">
-<div id="d2c0d806-23bc-4fa4-965f-538cc974c432" class="cell" data-tags="[&quot;notation-indices&quot;,&quot;embed&quot;]">
+<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="bb476800-5498-4803-a2e6-733e553ad505">
+<div id="bb476800-5498-4803-a2e6-733e553ad505" class="cell" data-tags="[&quot;notation-indices&quot;,&quot;embed&quot;]">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="table caption-top">
 <caption>Indices. The scalar <span class="math inline">R</span> is the number of reference donors.</caption>
@@ -177,8 +175,8 @@
 </div>
 </div>
 </div>
-<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="f985d752-d882-4f82-90b8-5ee603034316">
-<div id="f985d752-d882-4f82-90b8-5ee603034316" class="cell" data-tags="[&quot;notation-ratios&quot;,&quot;embed&quot;]">
+<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="b414c548-5551-4efa-8f30-c3d5cd305dfd">
+<div id="b414c548-5551-4efa-8f30-c3d5cd305dfd" class="cell" data-tags="[&quot;notation-ratios&quot;,&quot;embed&quot;]">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="table caption-top">
 <caption>Cell fractions and transcript fractions.</caption>
@@ -232,8 +230,8 @@
 </div>
 </div>
 </div>
-<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="5136d760-553b-4592-b63e-ee902e325af9">
-<div id="5136d760-553b-4592-b63e-ee902e325af9" class="cell" data-tags="[&quot;notation-means&quot;,&quot;embed&quot;]">
+<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="eff5a1c5-83c1-4cb3-9420-c68b58c33081">
+<div id="eff5a1c5-83c1-4cb3-9420-c68b58c33081" class="cell" data-tags="[&quot;notation-means&quot;,&quot;embed&quot;]">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="table caption-top">
 <caption>Purified profiles and per-cell means of raw counts.</caption>
@@ -284,8 +282,8 @@
 </div>
 </div>
 </div>
-<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="9cae1df9-ef71-49c1-9acf-172feb9eddec">
-<div id="9cae1df9-ef71-49c1-9acf-172feb9eddec" class="cell" data-tags="[&quot;notation-biological&quot;,&quot;embed&quot;]">
+<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="a37311f7-473b-4a9c-b80f-c443dc5c7aa7">
+<div id="a37311f7-473b-4a9c-b80f-c443dc5c7aa7" class="cell" data-tags="[&quot;notation-biological&quot;,&quot;embed&quot;]">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="table caption-top">
 <caption>Gene–gene covariance within a type, and variation across donors or types.</caption>
@@ -372,8 +370,8 @@
 </div>
 </div>
 </div>
-<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="ddc5b129-da30-4b6b-b5cc-4f641e5a4e12">
-<div id="ddc5b129-da30-4b6b-b5cc-4f641e5a4e12" class="cell" data-tags="[&quot;notation-bulk&quot;,&quot;embed&quot;]">
+<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="7e56632e-fd2c-43d4-904c-15042e6f9377">
+<div id="7e56632e-fd2c-43d4-904c-15042e6f9377" class="cell" data-tags="[&quot;notation-bulk&quot;,&quot;embed&quot;]">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="table caption-top">
 <caption>The bulk profile and the two reference paradigms. Neither is a gold-standard reference.</caption>
@@ -440,8 +438,8 @@
 </div>
 </div>
 </div>
-<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="ff86ebb9-2b98-4040-939e-b1607e536906">
-<div id="ff86ebb9-2b98-4040-939e-b1607e536906" class="cell" data-tags="[&quot;notation-overlap&quot;,&quot;embed&quot;]">
+<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="7885a8e1-a260-49d2-9d13-ab8455b859c9">
+<div id="7885a8e1-a260-49d2-9d13-ab8455b859c9" class="cell" data-tags="[&quot;notation-overlap&quot;,&quot;embed&quot;]">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="table caption-top">
 <caption>MixSim overlap between cell types.</caption>
@@ -478,7 +476,7 @@
 <div style="page-break-after: always;"></div>
 </section><section class="section level2"><h2 id="pipeline-api">Pipeline API<a class="anchor" aria-label="anchor" href="#pipeline-api"></a>
 </h2>
-<p>The exported entry point orchestrates internal helpers and returns moments that can be passed to <code><a href="../reference/simulate_bulk_mixture.html">simulate_bulk_mixture()</a></code>. For end-to-end benchmarking, see the <a href="R1-bivariate-toy.html">bivariate toy</a> and <a href="R2-covariance-driven.html">covariance-driven hybrid</a>; scenario grids live in <code>scripts/fig02_bivariate_toy.R</code>. Direct solver calls use <code><a href="../reference/deconvolute_ratios.html">deconvolute_ratios()</a></code>.</p>
+<p>The exported entry point orchestrates internal helpers and returns moments that can be passed to <code><a href="../reference/simulate_bulk_mixture.html">simulate_bulk_mixture()</a></code>. For end-to-end benchmarking, see the <a href="R1-bivariate-toy.html">bivariate toy</a> and the <a href="R2-advanced-simulation.html">advanced simulation</a>; scenario grids live in <code>scripts/B3_bivariate_population.R</code>. Direct solver calls use <code><a href="../reference/deconvolute_ratios.html">deconvolute_ratios()</a></code>.</p>
 <div id="fig-pipeline-api" class="quarto-float quarto-figure quarto-figure-center" alt="Pipeline. A graph script-G_j gives signed weights W(script-G_j), then a positive-definite precision Omega_j, then the covariance Sigma_j as its inverse. Sigma_j and the means mu = s Q K to the one half feed simulate_hierarchical_grn_moments, whose output goes to simulate_bulk_mixture and then deconvolute_ratios.">
 <figure class="quarto-float quarto-float-fig"><div aria-describedby="fig-pipeline-api-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="figures/tikz/fig-pipeline-api.svg" alt="Pipeline. A graph script-G_j gives signed weights W(script-G_j), then a positive-definite precision Omega_j, then the covariance Sigma_j as its inverse. Sigma_j and the means mu = s Q K to the one half feed simulate_hierarchical_grn_moments, whose output goes to simulate_bulk_mixture and then deconvolute_ratios.">
@@ -757,7 +755,7 @@ Table 1: Composition designs scored by normalised Shannon entropy.
 </div>
 </figure>
 </div>
-<p>The Bioconductor package <code>SimBu</code> <span class="citation" data-cites="R-SimBu">(<a href="#ref-R-SimBu" role="doc-biblioref">Dietrich 2024</a>)</span> offers a complementary pseudo-bulk toolkit with six named fraction scenarios (<code>even</code>, <code>random</code>, <code>mirror_db</code>, <code>weighted</code>, <code>pure</code>, <code>custom</code>) when aggregating single-cell profiles; see the <a href="https://bioconductor.org/packages/release/bioc/vignettes/SimBu/inst/doc/SimBu.html" class="external-link">SimBu “Simulate pseudo bulk datasets”</a> section. <a href="#fig-simbu-entropy" class="quarto-xref">Figure 4</a> shows five of those designs for <span class="math inline">J=6</span> types as stacked compositions, labelled by <span class="math inline">H^{\star}(\boldsymbol{p})</span>. High-entropy (<code>even</code>) mixtures spread mass across types; low-entropy (<code>pure</code>) mixtures collapse onto one type. DeCovarT’s Gaussian convolution uses the same idea at the <em>moment</em> layer: supply <code>p</code> (or a <span class="math inline">J\times N</span> matrix of sample-wise ratios) to <code><a href="../reference/simulate_bulk_mixture.html">simulate_bulk_mixture()</a></code>, and report <span class="math inline">H^{\star}</span> alongside overlap or condition-number diagnostics. The hybrid <span class="math inline">J=3</span> manuscript scenario uses <code><a href="../reference/composition_from_entropy.html">composition_from_entropy()</a></code> at <span class="math inline">H^{\star}\in\{1,0.5,0.1\}</span> (<a href="R2-covariance-driven.html#sec-scenario-grid">covariance-driven hybrid</a>).</p>
+<p>The Bioconductor package <code>SimBu</code> <span class="citation" data-cites="R-SimBu">(<a href="#ref-R-SimBu" role="doc-biblioref">Dietrich 2024</a>)</span> offers a complementary pseudo-bulk toolkit with six named fraction scenarios (<code>even</code>, <code>random</code>, <code>mirror_db</code>, <code>weighted</code>, <code>pure</code>, <code>custom</code>) when aggregating single-cell profiles; see the <a href="https://bioconductor.org/packages/release/bioc/vignettes/SimBu/inst/doc/SimBu.html" class="external-link">SimBu “Simulate pseudo bulk datasets”</a> section. <a href="#fig-simbu-entropy" class="quarto-xref">Figure 4</a> shows five of those designs for <span class="math inline">J=6</span> types as stacked compositions, labelled by <span class="math inline">H^{\star}(\boldsymbol{p})</span>. High-entropy (<code>even</code>) mixtures spread mass across types; low-entropy (<code>pure</code>) mixtures collapse onto one type. DeCovarT’s Gaussian convolution uses the same idea at the <em>moment</em> layer: supply <code>p</code> (or a <span class="math inline">J\times N</span> matrix of sample-wise ratios) to <code><a href="../reference/simulate_bulk_mixture.html">simulate_bulk_mixture()</a></code>, and report <span class="math inline">H^{\star}</span> alongside overlap or condition-number diagnostics. <code><a href="../reference/composition_from_entropy.html">composition_from_entropy()</a></code> returns a composition with a target <span class="math inline">H^{\star}</span>.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-simbu-entropy" class="quarto-float quarto-figure quarto-figure-center">
@@ -782,7 +780,7 @@ Table 2: Kept scenario descriptors from <code><a href="../reference/describe_si
 </figcaption><div aria-describedby="tbl-scenario-descriptors-kept-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
 <!-- tinytable mathjax start -->
-    <script id="MathJax-script" async="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script><script>
+    <script id="MathJax-script" async="" src="https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js"></script><script>
     MathJax = {
       tex: {
         inlineMath: [['$', '$'], ['\\(', '\\)']]
@@ -791,251 +789,189 @@ Table 2: Kept scenario descriptors from <code><a href="../reference/describe_si
         fontCache: 'global'
       }
     };
-    </script><!-- tinytable mathjax end --><script src="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.js"></script><script>
-      // Create table-specific functions using external factory
-      const tableFns_xl4qnzxao8djb67gs3az = TinyTable.createTableFunctions("tinytable_xl4qnzxao8djb67gs3az");
-      // tinytable span after
-      window.addEventListener('load', function () { tableFns_xl4qnzxao8djb67gs3az.spanCell(28, 1, 1, 5) })
-      window.addEventListener('load', function () { tableFns_xl4qnzxao8djb67gs3az.spanCell(24, 1, 1, 5) })
-      window.addEventListener('load', function () { tableFns_xl4qnzxao8djb67gs3az.spanCell(21, 1, 1, 5) })
-      window.addEventListener('load', function () { tableFns_xl4qnzxao8djb67gs3az.spanCell(16, 1, 1, 5) })
-      window.addEventListener('load', function () { tableFns_xl4qnzxao8djb67gs3az.spanCell(12, 1, 1, 5) })
-      window.addEventListener('load', function () { tableFns_xl4qnzxao8djb67gs3az.spanCell(6, 1, 1, 5) })
-      window.addEventListener('load', function () { tableFns_xl4qnzxao8djb67gs3az.spanCell(1, 1, 1, 5) })
-      window.addEventListener('load', function () {
-          var cellsToStyle = [
-            // tinytable style arrays after
-          { positions: [ { i: '29', j: 1 }, { i: '29', j: 2 }, { i: '29', j: 3 }, { i: '29', j: 4 }, { i: '29', j: 5 } ], css_id: 'tinytable_css_aj722s7vt3kap83mzfii',},
-          { positions: [ { i: '0', j: 1 }, { i: '0', j: 2 }, { i: '0', j: 3 }, { i: '0', j: 4 }, { i: '0', j: 5 } ], css_id: 'tinytable_css_nocindmc5n6wnxzhg4d6',},
-          ];
-
-          // Loop over the arrays to style the cells
-          cellsToStyle.forEach(function (group) {
-              group.positions.forEach(function (cell) {
-                  tableFns_xl4qnzxao8djb67gs3az.styleCell(cell.i, cell.j, group.css_id);
-              });
-          });
-      });
-    </script><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.css">
+    </script><!-- tinytable mathjax end --><script src="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@e1962c53e1a4580d52476ab6b6c5336504022eec/inst/assets/tinytable.js"></script><script>
+      // The table is complete without scripts. Only adapt rules to live theme changes.
+      if (window.TinyTableRules) {
+        window.TinyTableRules.tables.add("tinytable_7jrotey7kqyj6rzmqaky");
+        window.addEventListener("load", window.TinyTableRules.watch, { once: true });
+      }
+    </script><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@e1962c53e1a4580d52476ab6b6c5336504022eec/inst/assets/tinytable.css">
 <style>
-    /* tinytable css entries after */
-    #tinytable_xl4qnzxao8djb67gs3az td.tinytable_css_aj722s7vt3kap83mzfii, #tinytable_xl4qnzxao8djb67gs3az th.tinytable_css_aj722s7vt3kap83mzfii {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
-    #tinytable_xl4qnzxao8djb67gs3az td.tinytable_css_nocindmc5n6wnxzhg4d6, #tinytable_xl4qnzxao8djb67gs3az th.tinytable_css_nocindmc5n6wnxzhg4d6 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
+    #tinytable_7jrotey7kqyj6rzmqaky td.tinytable_css_1, #tinytable_7jrotey7kqyj6rzmqaky th.tinytable_css_1 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
+    #tinytable_7jrotey7kqyj6rzmqaky td.tinytable_css_2, #tinytable_7jrotey7kqyj6rzmqaky th.tinytable_css_2 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
     </style>
 <div class="container">
-      <table class="table tinytable" id="tinytable_xl4qnzxao8djb67gs3az" style="table-layout: fixed; width: 100% !important; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
+      <table class="table tinytable" id="tinytable_7jrotey7kqyj6rzmqaky" style="table-layout: fixed; width: 100% !important; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
 <thead><tr>
-<th scope="col" data-row="0" data-col="1">Metric</th>
-                <th scope="col" data-row="0" data-col="2">Formula</th>
-                <th scope="col" data-row="0" data-col="3">Bounds</th>
-                <th scope="col" data-row="0" data-col="4">Captures</th>
-                <th scope="col" data-row="0" data-col="5">Pros_cons</th>
+<th scope="col" data-row="0" data-col="1" class="tinytable_css_2">Metric</th>
+                <th scope="col" data-row="0" data-col="2" class="tinytable_css_2">Formula</th>
+                <th scope="col" data-row="0" data-col="3" class="tinytable_css_2">Bounds</th>
+                <th scope="col" data-row="0" data-col="4" class="tinytable_css_2">Captures</th>
+                <th scope="col" data-row="0" data-col="5" class="tinytable_css_2">Pros_cons</th>
               </tr></thead>
 <tbody>
-<tr>
-<td data-row="1" data-col="1">Composition</td>
-                  <td data-row="1" data-col="2">Composition</td>
-                  <td data-row="1" data-col="3">Composition</td>
-                  <td data-row="1" data-col="4">Composition</td>
-                  <td data-row="1" data-col="5">Composition</td>
-                </tr>
+<tr><td data-row="1" data-col="1" rowspan="1" colspan="5">Composition</td></tr>
 <tr>
 <td data-row="2" data-col="1">Normalised Shannon entropy (<code>h_star</code>)</td>
-                  <td data-row="2" data-col="2">\(H^{\star}=H(p)/\log J\)</td>
-                  <td data-row="2" data-col="3">\([0,1]\)</td>
-                  <td data-row="2" data-col="4">Evenness of \(p\) (Pielou); \(0\) is a vertex</td>
-                  <td data-row="2" data-col="5">\(J\)-normalised. Zeros use \(0\log 0=0\).</td>
-                </tr>
+<td data-row="2" data-col="2">\(H^{\star}=H(p)/\log J\)</td>
+<td data-row="2" data-col="3">\([0,1]\)</td>
+<td data-row="2" data-col="4">Evenness of \(p\) (Pielou); \(0\) is a vertex</td>
+<td data-row="2" data-col="5">\(J\)-normalised. Zeros use \(0\log 0=0\).</td>
+</tr>
 <tr>
 <td data-row="3" data-col="1">Effective number (<code>n_eff</code>)</td>
-                  <td data-row="3" data-col="2">\(n_{\mathrm{eff}}=\exp\{H(p)\}\)</td>
-                  <td data-row="3" data-col="3">\([1,J]\)</td>
-                  <td data-row="3" data-col="4">Hill number of order \(1\)</td>
-                  <td data-row="3" data-col="5">Interpretable count. Not a probability.</td>
-                </tr>
+<td data-row="3" data-col="2">\(n_{\mathrm{eff}}=\exp\{H(p)\}\)</td>
+<td data-row="3" data-col="3">\([1,J]\)</td>
+<td data-row="3" data-col="4">Hill number of order \(1\)</td>
+<td data-row="3" data-col="5">Interpretable count. Not a probability.</td>
+</tr>
 <tr>
 <td data-row="4" data-col="1">Active count (<code>n_active</code>)</td>
-                  <td data-row="4" data-col="2">\(\#\{j:p_j&gt;\varepsilon\}\)</td>
-                  <td data-row="4" data-col="3">\(\{0,\ldots,J\}\)</td>
-                  <td data-row="4" data-col="4">Simplex stratum (how many types are on)</td>
-                  <td data-row="4" data-col="5">Threshold \(\varepsilon\) is a convention.</td>
-                </tr>
+<td data-row="4" data-col="2">\(\#\{j:p_j&gt;\varepsilon\}\)</td>
+<td data-row="4" data-col="3">\(\{0,\ldots,J\}\)</td>
+<td data-row="4" data-col="4">Simplex stratum (how many types are on)</td>
+<td data-row="4" data-col="5">Threshold \(\varepsilon\) is a convention.</td>
+</tr>
 <tr>
 <td data-row="5" data-col="1">Concentration \(\lVert p\rVert_2^2\)</td>
-                  <td data-row="5" data-col="2">\(\sum_j p_j^2\)</td>
-                  <td data-row="5" data-col="3">\([1/J,1]\)</td>
-                  <td data-row="5" data-col="4">Weight in \(\Sigma(p)=\sum_j p_j^2\Sigma_j\)</td>
-                  <td data-row="5" data-col="5">Directly scales \(\Sigma(p)\). Ignores means.</td>
-                </tr>
-<tr>
-<td data-row="6" data-col="1">Mean geometry</td>
-                  <td data-row="6" data-col="2">Mean geometry</td>
-                  <td data-row="6" data-col="3">Mean geometry</td>
-                  <td data-row="6" data-col="4">Mean geometry</td>
-                  <td data-row="6" data-col="5">Mean geometry</td>
-                </tr>
+<td data-row="5" data-col="2">\(\sum_j p_j^2\)</td>
+<td data-row="5" data-col="3">\([1/J,1]\)</td>
+<td data-row="5" data-col="4">Weight in \(\Sigma(p)=\sum_j p_j^2\Sigma_j\)</td>
+<td data-row="5" data-col="5">Directly scales \(\Sigma(p)\). Ignores means.</td>
+</tr>
+<tr><td data-row="6" data-col="1" rowspan="1" colspan="5">Mean geometry</td></tr>
 <tr>
 <td data-row="7" data-col="1">Mean absolute cosine</td>
-                  <td data-row="7" data-col="2">\(J^{-1}\sum_{j&lt;k}\lvert\cos(\mu_{\cdot j},\mu_{\cdot k})\rvert\)</td>
-                  <td data-row="7" data-col="3">\([0,1]\)</td>
-                  <td data-row="7" data-col="4">Typical mean-profile confusion</td>
-                  <td data-row="7" data-col="5">Scale-free. Misses Euclidean gaps.</td>
-                </tr>
+<td data-row="7" data-col="2">\(J^{-1}\sum_{j&lt;k}\lvert\cos(\mu_{\cdot j},\mu_{\cdot k})\rvert\)</td>
+<td data-row="7" data-col="3">\([0,1]\)</td>
+<td data-row="7" data-col="4">Typical mean-profile confusion</td>
+<td data-row="7" data-col="5">Scale-free. Misses Euclidean gaps.</td>
+</tr>
 <tr>
 <td data-row="8" data-col="1">Highest pairwise cosine (<code>max_cosine</code>)</td>
-                  <td data-row="8" data-col="2">\(\max_{j&lt;k}\cos(\mu_{\cdot j},\mu_{\cdot k})\)</td>
-                  <td data-row="8" data-col="3">\([-1,1]\)</td>
-                  <td data-row="8" data-col="4">Worst pair of collinear signatures</td>
-                  <td data-row="8" data-col="5">Safety diagnostic for two-type confusion.</td>
-                </tr>
+<td data-row="8" data-col="2">\(\max_{j&lt;k}\cos(\mu_{\cdot j},\mu_{\cdot k})\)</td>
+<td data-row="8" data-col="3">\([-1,1]\)</td>
+<td data-row="8" data-col="4">Worst pair of collinear signatures</td>
+<td data-row="8" data-col="5">Safety diagnostic for two-type confusion.</td>
+</tr>
 <tr>
 <td data-row="9" data-col="1">Mean Euclidean gap (<code>mean_euclidean</code>)</td>
-                  <td data-row="9" data-col="2">mean of \(\lVert\mu_{\cdot j}-\mu_{\cdot k}\rVert_2\)</td>
-                  <td data-row="9" data-col="3">\([0,\infty)\)</td>
-                  <td data-row="9" data-col="4">Centroid (CLD) separation in \(\mathbb{R}^G\)</td>
-                  <td data-row="9" data-col="5">Matches the article CLD factor. Not Aitchison.</td>
-                </tr>
+<td data-row="9" data-col="2">mean of \(\lVert\mu_{\cdot j}-\mu_{\cdot k}\rVert_2\)</td>
+<td data-row="9" data-col="3">\([0,\infty)\)</td>
+<td data-row="9" data-col="4">Centroid (CLD) separation in \(\mathbb{R}^G\)</td>
+<td data-row="9" data-col="5">Matches the article CLD factor. Not Aitchison.</td>
+</tr>
 <tr>
 <td data-row="10" data-col="1">Condition number \(\kappa(\mu)\)</td>
-                  <td data-row="10" data-col="2">\(\sigma_{\max}(\mu)/\sigma_{\min}(\mu)\)</td>
-                  <td data-row="10" data-col="3">\([1,\infty]\)</td>
-                  <td data-row="10" data-col="4">Near-collinearity of the signature frame</td>
-                  <td data-row="10" data-col="5">Sensitive to a single tiny singular value.</td>
-                </tr>
+<td data-row="10" data-col="2">\(\sigma_{\max}(\mu)/\sigma_{\min}(\mu)\)</td>
+<td data-row="10" data-col="3">\([1,\infty]\)</td>
+<td data-row="10" data-col="4">Near-collinearity of the signature frame</td>
+<td data-row="10" data-col="5">Sensitive to a single tiny singular value.</td>
+</tr>
 <tr>
 <td data-row="11" data-col="1">Gram volume</td>
-                  <td data-row="11" data-col="2">\(\prod_\ell \sigma_\ell(\mu)\)</td>
-                  <td data-row="11" data-col="3">\([0,\infty)\)</td>
-                  <td data-row="11" data-col="4">Volume of the parallelepiped; \(0\) at rank loss</td>
-                  <td data-row="11" data-col="5">Product of singular values; units of \(\mu\).</td>
-                </tr>
-<tr>
-<td data-row="12" data-col="1">SPD / \(\Sigma(p)\)</td>
-                  <td data-row="12" data-col="2">SPD / \(\Sigma(p)\)</td>
-                  <td data-row="12" data-col="3">SPD / \(\Sigma(p)\)</td>
-                  <td data-row="12" data-col="4">SPD / \(\Sigma(p)\)</td>
-                  <td data-row="12" data-col="5">SPD / \(\Sigma(p)\)</td>
-                </tr>
+<td data-row="11" data-col="2">\(\prod_\ell \sigma_\ell(\mu)\)</td>
+<td data-row="11" data-col="3">\([0,\infty)\)</td>
+<td data-row="11" data-col="4">Volume of the parallelepiped; \(0\) at rank loss</td>
+<td data-row="11" data-col="5">Product of singular values; units of \(\mu\).</td>
+</tr>
+<tr><td data-row="12" data-col="1" rowspan="1" colspan="5">SPD / \(\Sigma(p)\)</td></tr>
 <tr>
 <td data-row="13" data-col="1">\(\lambda_{\min}\{\Sigma(p)\}\)</td>
-                  <td data-row="13" data-col="2">smallest eigenvalue of \(\Sigma(p)\)</td>
-                  <td data-row="13" data-col="3">\([0,\infty)\)</td>
-                  <td data-row="13" data-col="4">Distance of the bulk covariance to singularity</td>
-                  <td data-row="13" data-col="5">Numerical, not statistical, identifiability.</td>
-                </tr>
+<td data-row="13" data-col="2">smallest eigenvalue of \(\Sigma(p)\)</td>
+<td data-row="13" data-col="3">\([0,\infty)\)</td>
+<td data-row="13" data-col="4">Distance of the bulk covariance to singularity</td>
+<td data-row="13" data-col="5">Numerical, not statistical, identifiability.</td>
+</tr>
 <tr>
 <td data-row="14" data-col="1"><code>kappa_sigma_p</code></td>
-                  <td data-row="14" data-col="2">\(\lambda_{\max}/\lambda_{\min}\)</td>
-                  <td data-row="14" data-col="3">\([1,\infty]\)</td>
-                  <td data-row="14" data-col="4">Anisotropy of the bulk ellipsoid</td>
-                  <td data-row="14" data-col="5">Flags Cholesky / log-det instability.</td>
-                </tr>
+<td data-row="14" data-col="2">\(\lambda_{\max}/\lambda_{\min}\)</td>
+<td data-row="14" data-col="3">\([1,\infty]\)</td>
+<td data-row="14" data-col="4">Anisotropy of the bulk ellipsoid</td>
+<td data-row="14" data-col="5">Flags Cholesky / log-det instability.</td>
+</tr>
 <tr>
 <td data-row="15" data-col="1"><code>kappa_sigma_reciprocal</code></td>
-                  <td data-row="15" data-col="2">\(\lambda_{\min}/\lambda_{\max}\in(0,1]\)</td>
-                  <td data-row="15" data-col="3">\((0,1]\)</td>
-                  <td data-row="15" data-col="4">The same ratio on a bounded scale</td>
-                  <td data-row="15" data-col="5">Easier to plot than \(\kappa\).</td>
-                </tr>
-<tr>
-<td data-row="16" data-col="1">Tangent Fisher</td>
-                  <td data-row="16" data-col="2">Tangent Fisher</td>
-                  <td data-row="16" data-col="3">Tangent Fisher</td>
-                  <td data-row="16" data-col="4">Tangent Fisher</td>
-                  <td data-row="16" data-col="5">Tangent Fisher</td>
-                </tr>
+<td data-row="15" data-col="2">\(\lambda_{\min}/\lambda_{\max}\in(0,1]\)</td>
+<td data-row="15" data-col="3">\((0,1]\)</td>
+<td data-row="15" data-col="4">The same ratio on a bounded scale</td>
+<td data-row="15" data-col="5">Easier to plot than \(\kappa\).</td>
+</tr>
+<tr><td data-row="16" data-col="1" rowspan="1" colspan="5">Tangent Fisher</td></tr>
 <tr>
 <td data-row="17" data-col="1">\(\lambda_{\min}(I_T)\)</td>
-                  <td data-row="17" data-col="2">weakest Helmert contrast of \(I\)</td>
-                  <td data-row="17" data-col="3">\([0,\infty)\)</td>
-                  <td data-row="17" data-col="4">Weakest identifiable simplex contrast</td>
-                  <td data-row="17" data-col="5">Local information, not finite-sample RMSE.</td>
-                </tr>
+<td data-row="17" data-col="2">weakest Helmert contrast of \(I\)</td>
+<td data-row="17" data-col="3">\([0,\infty)\)</td>
+<td data-row="17" data-col="4">Weakest identifiable simplex contrast</td>
+<td data-row="17" data-col="5">Local information, not finite-sample RMSE.</td>
+</tr>
 <tr>
 <td data-row="18" data-col="1">\(\kappa(I_T)\)</td>
-                  <td data-row="18" data-col="2">\(\lambda_{\max}(I_T)/\lambda_{\min}(I_T)\)</td>
-                  <td data-row="18" data-col="3">\([1,\infty]\)</td>
-                  <td data-row="18" data-col="4">Ill-posed directions on the simplex</td>
-                  <td data-row="18" data-col="5">Large \(\kappa\) hides one easy contrast.</td>
-                </tr>
+<td data-row="18" data-col="2">\(\lambda_{\max}(I_T)/\lambda_{\min}(I_T)\)</td>
+<td data-row="18" data-col="3">\([1,\infty]\)</td>
+<td data-row="18" data-col="4">Ill-posed directions on the simplex</td>
+<td data-row="18" data-col="5">Large \(\kappa\) hides one easy contrast.</td>
+</tr>
 <tr>
 <td data-row="19" data-col="1">\(f_{\mathrm{cov}}\)</td>
-                  <td data-row="19" data-col="2">\(\mathrm{tr}(I^{\mathrm{cov}})/\mathrm{tr}(I)\)</td>
-                  <td data-row="19" data-col="3">\([0,1]\)</td>
-                  <td data-row="19" data-col="4">Share of Fisher information from covariance</td>
-                  <td data-row="19" data-col="5">Near \(1\), LSEI / CIBERSORT are under-informed.</td>
-                </tr>
+<td data-row="19" data-col="2">\(\mathrm{tr}(I^{\mathrm{cov}})/\mathrm{tr}(I)\)</td>
+<td data-row="19" data-col="3">\([0,1]\)</td>
+<td data-row="19" data-col="4">Share of Fisher information from covariance</td>
+<td data-row="19" data-col="5">Near \(1\), LSEI / CIBERSORT are under-informed.</td>
+</tr>
 <tr>
 <td data-row="20" data-col="1">\(f_{\mathrm{cov}}^{\max}\)</td>
-                  <td data-row="20" data-col="2">max of that fraction on \(e_j-e_k\)</td>
-                  <td data-row="20" data-col="3">\([0,1]\)</td>
-                  <td data-row="20" data-col="4">Worst pairwise contrast for mean-only solvers</td>
-                  <td data-row="20" data-col="5">Same interpretation on the hardest pair.</td>
-                </tr>
-<tr>
-<td data-row="21" data-col="1">Network sparsity</td>
-                  <td data-row="21" data-col="2">Network sparsity</td>
-                  <td data-row="21" data-col="3">Network sparsity</td>
-                  <td data-row="21" data-col="4">Network sparsity</td>
-                  <td data-row="21" data-col="5">Network sparsity</td>
-                </tr>
+<td data-row="20" data-col="2">max of that fraction on \(e_j-e_k\)</td>
+<td data-row="20" data-col="3">\([0,1]\)</td>
+<td data-row="20" data-col="4">Worst pairwise contrast for mean-only solvers</td>
+<td data-row="20" data-col="5">Same interpretation on the hardest pair.</td>
+</tr>
+<tr><td data-row="21" data-col="1" rowspan="1" colspan="5">Network sparsity</td></tr>
 <tr>
 <td data-row="22" data-col="1">Edge density / mean degree</td>
-                  <td data-row="22" data-col="2">\(2\lvert E\rvert/(G(G-1))\); \(2\lvert E\rvert/G\)</td>
-                  <td data-row="22" data-col="3">\([0,1]\); \([0,G-1]\)</td>
-                  <td data-row="22" data-col="4">Binary graph density (or precision support)</td>
-                  <td data-row="22" data-col="5">For fixed \(G\), density and mean degree match.</td>
-                </tr>
+<td data-row="22" data-col="2">\(2\lvert E\rvert/(G(G-1))\); \(2\lvert E\rvert/G\)</td>
+<td data-row="22" data-col="3">\([0,1]\); \([0,G-1]\)</td>
+<td data-row="22" data-col="4">Binary graph density (or precision support)</td>
+<td data-row="22" data-col="5">For fixed \(G\), density and mean degree match.</td>
+</tr>
 <tr>
 <td data-row="23" data-col="1">Hoyer sparsity of \(\lvert r_{gh}\rvert\)</td>
-                  <td data-row="23" data-col="2">\((\sqrt{M}-\lVert w\rVert_1/\lVert w\rVert_2)/(\sqrt{M}-1)\)</td>
-                  <td data-row="23" data-col="3">\([0,1]\)</td>
-                  <td data-row="23" data-col="4">Magnitude sparsity of bulk correlations</td>
-                  <td data-row="23" data-col="5">Scale-free; no topology assumed.</td>
-                </tr>
-<tr>
-<td data-row="24" data-col="1">Component overlap</td>
-                  <td data-row="24" data-col="2">Component overlap</td>
-                  <td data-row="24" data-col="3">Component overlap</td>
-                  <td data-row="24" data-col="4">Component overlap</td>
-                  <td data-row="24" data-col="5">Component overlap</td>
-                </tr>
+<td data-row="23" data-col="2">\((\sqrt{M}-\lVert w\rVert_1/\lVert w\rVert_2)/(\sqrt{M}-1)\)</td>
+<td data-row="23" data-col="3">\([0,1]\)</td>
+<td data-row="23" data-col="4">Magnitude sparsity of bulk correlations</td>
+<td data-row="23" data-col="5">Scale-free; no topology assumed.</td>
+</tr>
+<tr><td data-row="24" data-col="1" rowspan="1" colspan="5">Component overlap</td></tr>
 <tr>
 <td data-row="25" data-col="1">MixSim <code>BarOmega</code>
 </td>
-                  <td data-row="25" data-col="2">average pairwise misclassification</td>
-                  <td data-row="25" data-col="3">\([0,1]\)</td>
-                  <td data-row="25" data-col="4">Overlap of the \(J\) purified Gaussians</td>
-                  <td data-row="25" data-col="5">Davies for \(G&lt;4\); Sobol Monte Carlo otherwise.</td>
-                </tr>
+<td data-row="25" data-col="2">average pairwise misclassification</td>
+<td data-row="25" data-col="3">\([0,1]\)</td>
+<td data-row="25" data-col="4">Overlap of the \(J\) purified Gaussians</td>
+<td data-row="25" data-col="5">Davies for \(G&lt;4\); Sobol Monte Carlo otherwise.</td>
+</tr>
 <tr>
 <td data-row="26" data-col="1">Mean pairwise Hellinger</td>
-                  <td data-row="26" data-col="2">\(J^{-1}\sum_{j&lt;k} H_2(f_j,f_k)\) (symmetric)</td>
-                  <td data-row="26" data-col="3">\([0,1]\)</td>
-                  <td data-row="26" data-col="4">Symmetric affinity of those Gaussians</td>
-                  <td data-row="26" data-col="5">Closed form; \(H_2(f,g)=H_2(g,f)\).</td>
-                </tr>
+<td data-row="26" data-col="2">\(J^{-1}\sum_{j&lt;k} H_2(f_j,f_k)\) (symmetric)</td>
+<td data-row="26" data-col="3">\([0,1]\)</td>
+<td data-row="26" data-col="4">Symmetric affinity of those Gaussians</td>
+<td data-row="26" data-col="5">Closed form; \(H_2(f,g)=H_2(g,f)\).</td>
+</tr>
 <tr>
 <td data-row="27" data-col="1">Mean pairwise AIRM (<code>riemannian_sigma</code>)</td>
-                  <td data-row="27" data-col="2">mean of \(d_R(\Sigma_j,\Sigma_\ell)\)</td>
-                  <td data-row="27" data-col="3">\([0,\infty)\)</td>
-                  <td data-row="27" data-col="4">SPD geodesic gap of the \(\Sigma_j\) (not Frobenius)</td>
-                  <td data-row="27" data-col="5">Inversion-invariant; infinite at singularity.</td>
-                </tr>
+<td data-row="27" data-col="2">mean of \(d_R(\Sigma_j,\Sigma_\ell)\)</td>
+<td data-row="27" data-col="3">\([0,\infty)\)</td>
+<td data-row="27" data-col="4">SPD geodesic gap of the \(\Sigma_j\) (not Frobenius)</td>
+<td data-row="27" data-col="5">Inversion-invariant; infinite at singularity.</td>
+</tr>
+<tr><td data-row="28" data-col="1" rowspan="1" colspan="5">Supplementary</td></tr>
 <tr>
-<td data-row="28" data-col="1">Supplementary</td>
-                  <td data-row="28" data-col="2">Supplementary</td>
-                  <td data-row="28" data-col="3">Supplementary</td>
-                  <td data-row="28" data-col="4">Supplementary</td>
-                  <td data-row="28" data-col="5">Supplementary</td>
-                </tr>
-<tr>
-<td data-row="29" data-col="1">Jeffreys / symmetrised KL</td>
-                  <td data-row="29" data-col="2">\(\tfrac12\mathrm{KL}(f\|g)+\tfrac12\mathrm{KL}(g\|f)\)</td>
-                  <td data-row="29" data-col="3">\([0,\infty)\)</td>
-                  <td data-row="29" data-col="4">Symmetrised KL of the same pair average</td>
-                  <td data-row="29" data-col="5">Not a metric; recorded separately.</td>
-                </tr>
+<td data-row="29" data-col="1" class="tinytable_css_1">Jeffreys / symmetrised KL</td>
+<td data-row="29" data-col="2" class="tinytable_css_1">\(\tfrac12\mathrm{KL}(f\|g)+\tfrac12\mathrm{KL}(g\|f)\)</td>
+<td data-row="29" data-col="3" class="tinytable_css_1">\([0,\infty)\)</td>
+<td data-row="29" data-col="4" class="tinytable_css_1">Symmetrised KL of the same pair average</td>
+<td data-row="29" data-col="5" class="tinytable_css_1">Not a metric; recorded separately.</td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -1169,7 +1105,7 @@ I_{jk}(\boldsymbol{p})
   \boldsymbol{\mu}_{\cdot j}^{\mathsf{T}}
   \boldsymbol{\Omega}(\boldsymbol{p})
   \boldsymbol{\mu}_{\cdot k}
-}_{I^{\mathrm{mean}}_{jk}}
+}_{I^{\mathrm{Mah}}_{jk}}
 +
 \underbrace{
   2 p_j p_k
@@ -1181,7 +1117,7 @@ I_{jk}(\boldsymbol{p})
 </span></p>
 <p>with <span class="math inline">\boldsymbol{\Omega}(\boldsymbol{p})=\boldsymbol{\Sigma}(\boldsymbol{p})^{-1}</span>. Along a simplex contrast <span class="math inline">\mathbf{1}^{\mathsf{T}}\boldsymbol{d}=0</span>,</p>
 <p><span class="math display">
-I_{\mathrm{mean}}(\boldsymbol{d})
+I_{\mathrm{Mah}}(\boldsymbol{d})
 =
 (\boldsymbol{\mu}\boldsymbol{d})^{\mathsf{T}}
 \boldsymbol{\Omega}
@@ -1196,7 +1132,7 @@ I_{\mathrm{cov}}(\boldsymbol{d})
   \boldsymbol{\Omega}^{1/2}
 \bigr\|_{F}^{2},
 </span></p>
-<p>where <span class="math inline">D_{\boldsymbol{d}}\boldsymbol{\Sigma}=2\sum_j p_j d_j\boldsymbol{\Sigma}_j</span>. The pair contrast <span class="math inline">\boldsymbol{d}=\mathbf{e}_j-\mathbf{e}_k</span> is the squared Mahalanobis gap of the two mean signatures plus a whitened Frobenius gap of <span class="math inline">p_j\boldsymbol{\Sigma}_j-p_k\boldsymbol{\Sigma}_k</span>. <code><a href="../reference/expected_fisher_population.html">expected_fisher_population()</a></code> returns <span class="math inline">I^{\mathrm{mean}}+I^{\mathrm{cov}}</span>; the internal <code>.information_blocks_population()</code> exposes the two summands. The tangent matrix is <span class="math inline">I_T=\mathbf{V}^{\mathsf{T}}I\mathbf{V}</span> with Helmert basis <span class="math inline">\mathbf{V}</span> (<a href="../reference/helmert_basis.html"><code>helmert_basis()</code></a>). Elliptical (Student) bulk would only rescale these terms <span class="citation" data-cites="bessonFisherInformationMatrix2013">(<a href="#ref-bessonFisherInformationMatrix2013" role="doc-biblioref">Besson and Abramovich 2013</a>)</span>; the descriptors stay Gaussian.</p>
+<p>where <span class="math inline">D_{\boldsymbol{d}}\boldsymbol{\Sigma}=2\sum_j p_j d_j\boldsymbol{\Sigma}_j</span>. The pair contrast <span class="math inline">\boldsymbol{d}=\mathbf{e}_j-\mathbf{e}_k</span> is the squared Mahalanobis gap of the two mean signatures plus a whitened Frobenius gap of <span class="math inline">p_j\boldsymbol{\Sigma}_j-p_k\boldsymbol{\Sigma}_k</span>. The first summand is the Mahalanobis term: the squared Mahalanobis separation of the contrast, in the metric of the bulk covariance. A GLS with a frozen covariance uses only this term. The second summand is the covariance-derivative term: the information carried by the change of the bulk covariance with the composition. <code><a href="../reference/expected_fisher_population.html">expected_fisher_population()</a></code> returns <span class="math inline">I^{\mathrm{Mah}}+I^{\mathrm{cov}}</span>; the internal <code>.information_blocks_population()</code> exposes the two summands. The tangent matrix is <span class="math inline">I_T=\mathbf{V}^{\mathsf{T}}I\mathbf{V}</span> with Helmert basis <span class="math inline">\mathbf{V}</span> (<a href="../reference/helmert_basis.html"><code>helmert_basis()</code></a>). Elliptical (Student) bulk would only rescale these terms <span class="citation" data-cites="bessonFisherInformationMatrix2013">(<a href="#ref-bessonFisherInformationMatrix2013" role="doc-biblioref">Besson and Abramovich 2013</a>)</span>; the descriptors stay Gaussian.</p>
 <ul>
 <li>
 <span class="math inline">\lambda_{\min}(I_T)</span>: weakest identifiable simplex contrast.</li>
@@ -1207,6 +1143,7 @@ I_{\mathrm{cov}}(\boldsymbol{d})
 <li>
 <span class="math inline">f_{\mathrm{cov}}^{\max}</span>: the same fraction along the pairwise contrast <span class="math inline">\mathbf{e}_j-\mathbf{e}_k</span> that maximises it.</li>
 </ul>
+<p>A ratio is not an amount of information. Multiplying every <span class="math inline">\boldsymbol{\Sigma}_{W,j}</span> by <span class="math inline">\kappa</span> divides <span class="math inline">I^{\mathrm{Mah}}</span> by <span class="math inline">\kappa</span> and leaves <span class="math inline">I^{\mathrm{cov}}</span> unchanged <!-- chk: V57k -->(ledger V57k), so <span class="math inline">f_{\mathrm{cov}}</span> can be inflated by destroying the Mahalanobis term. Report <span class="math inline">\lambda_{\min}(I_T)</span> and <span class="math inline">\operatorname{tr}(I_T^{-1})</span> next to <span class="math inline">f_{\mathrm{cov}}</span>; the ledger check V54e relates a rank-one term to the drop of that trace <!-- chk: V54e -->. Away from the barycentre, the population law carries a signal of its own even at equal covariances, since <span class="math inline">\boldsymbol{S}_B(\boldsymbol{p})=\boldsymbol{\Sigma}\lVert\boldsymbol{p}\rVert^{2}</span> is minimal at <span class="math inline">\boldsymbol{p}_0</span> <!-- chk: V53f, V54d -->(ledger V53f, V54d). The share <span class="math inline">f^{\star}</span> is therefore a calibration parameter at the anchor, not a covariance level comparable across the two laws away from the barycentre.</p>
 </blockquote>
 </div>
 </div>
@@ -1301,7 +1238,7 @@ Table 3: Kept composition and regression scores from <code><a href="../referenc
 </figcaption><div aria-describedby="tbl-metrics-regression-kept-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
 <!-- tinytable mathjax start -->
-    <script id="MathJax-script" async="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script><script>
+    <script id="MathJax-script" async="" src="https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js"></script><script>
     MathJax = {
       tex: {
         inlineMath: [['$', '$'], ['\\(', '\\)']]
@@ -1310,151 +1247,96 @@ Table 3: Kept composition and regression scores from <code><a href="../referenc
         fontCache: 'global'
       }
     };
-    </script><!-- tinytable mathjax end --><script src="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.js"></script><script>
-      // Create table-specific functions using external factory
-      const tableFns_i8vpv51svclwjubzax9h = TinyTable.createTableFunctions("tinytable_i8vpv51svclwjubzax9h");
-      // tinytable span after
-      window.addEventListener('load', function () { tableFns_i8vpv51svclwjubzax9h.spanCell(14, 1, 1, 5) })
-      window.addEventListener('load', function () { tableFns_i8vpv51svclwjubzax9h.spanCell(11, 1, 1, 5) })
-      window.addEventListener('load', function () { tableFns_i8vpv51svclwjubzax9h.spanCell(9, 1, 1, 5) })
-      window.addEventListener('load', function () { tableFns_i8vpv51svclwjubzax9h.spanCell(6, 1, 1, 5) })
-      window.addEventListener('load', function () { tableFns_i8vpv51svclwjubzax9h.spanCell(4, 1, 1, 5) })
-      window.addEventListener('load', function () { tableFns_i8vpv51svclwjubzax9h.spanCell(1, 1, 1, 5) })
-      window.addEventListener('load', function () {
-          var cellsToStyle = [
-            // tinytable style arrays after
-          { positions: [ { i: '15', j: 1 }, { i: '15', j: 2 }, { i: '15', j: 3 }, { i: '15', j: 4 }, { i: '15', j: 5 } ], css_id: 'tinytable_css_nqpweosjy48fbsp3346q',},
-          { positions: [ { i: '0', j: 1 }, { i: '0', j: 2 }, { i: '0', j: 3 }, { i: '0', j: 4 }, { i: '0', j: 5 } ], css_id: 'tinytable_css_isxmd9nuxjtrdokw7n4l',},
-          ];
-
-          // Loop over the arrays to style the cells
-          cellsToStyle.forEach(function (group) {
-              group.positions.forEach(function (cell) {
-                  tableFns_i8vpv51svclwjubzax9h.styleCell(cell.i, cell.j, group.css_id);
-              });
-          });
-      });
-    </script><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.css">
+    </script><!-- tinytable mathjax end --><script src="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@e1962c53e1a4580d52476ab6b6c5336504022eec/inst/assets/tinytable.js"></script><script>
+      // The table is complete without scripts. Only adapt rules to live theme changes.
+      if (window.TinyTableRules) {
+        window.TinyTableRules.tables.add("tinytable_8974eof5z8o7owiup0aa");
+        window.addEventListener("load", window.TinyTableRules.watch, { once: true });
+      }
+    </script><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@e1962c53e1a4580d52476ab6b6c5336504022eec/inst/assets/tinytable.css">
 <style>
-    /* tinytable css entries after */
-    #tinytable_i8vpv51svclwjubzax9h td.tinytable_css_nqpweosjy48fbsp3346q, #tinytable_i8vpv51svclwjubzax9h th.tinytable_css_nqpweosjy48fbsp3346q {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
-    #tinytable_i8vpv51svclwjubzax9h td.tinytable_css_isxmd9nuxjtrdokw7n4l, #tinytable_i8vpv51svclwjubzax9h th.tinytable_css_isxmd9nuxjtrdokw7n4l {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
+    #tinytable_8974eof5z8o7owiup0aa td.tinytable_css_1, #tinytable_8974eof5z8o7owiup0aa th.tinytable_css_1 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
+    #tinytable_8974eof5z8o7owiup0aa td.tinytable_css_2, #tinytable_8974eof5z8o7owiup0aa th.tinytable_css_2 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
     </style>
 <div class="container">
-      <table class="table tinytable" id="tinytable_i8vpv51svclwjubzax9h" style="table-layout: fixed; width: 100% !important; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
+      <table class="table tinytable" id="tinytable_8974eof5z8o7owiup0aa" style="table-layout: fixed; width: 100% !important; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
 <thead><tr>
-<th scope="col" data-row="0" data-col="1">Metric</th>
-                <th scope="col" data-row="0" data-col="2">Formula</th>
-                <th scope="col" data-row="0" data-col="3">Bounds</th>
-                <th scope="col" data-row="0" data-col="4">Captures</th>
-                <th scope="col" data-row="0" data-col="5">Pros_cons</th>
+<th scope="col" data-row="0" data-col="1" class="tinytable_css_2">Metric</th>
+                <th scope="col" data-row="0" data-col="2" class="tinytable_css_2">Formula</th>
+                <th scope="col" data-row="0" data-col="3" class="tinytable_css_2">Bounds</th>
+                <th scope="col" data-row="0" data-col="4" class="tinytable_css_2">Captures</th>
+                <th scope="col" data-row="0" data-col="5" class="tinytable_css_2">Pros_cons</th>
               </tr></thead>
 <tbody>
-<tr>
-<td data-row="1" data-col="1">Absolute error</td>
-                  <td data-row="1" data-col="2">Absolute error</td>
-                  <td data-row="1" data-col="3">Absolute error</td>
-                  <td data-row="1" data-col="4">Absolute error</td>
-                  <td data-row="1" data-col="5">Absolute error</td>
-                </tr>
+<tr><td data-row="1" data-col="1" rowspan="1" colspan="5">Absolute error</td></tr>
 <tr>
 <td data-row="2" data-col="1">Total variation / nMAE (<code>tv</code>)</td>
-                  <td data-row="2" data-col="2">\(d_{\mathrm{TV}}=\tfrac12\|e\|_1\)</td>
-                  <td data-row="2" data-col="3">\([0,1]\) (equals \(\|e\|_1/2\))</td>
-                  <td data-row="2" data-col="4">Mean absolute percentage-point error, simplex-normalised</td>
-                  <td data-row="2" data-col="5">Interpretable; \(J\)-free. Underweights relative rare-type error.</td>
-                </tr>
+<td data-row="2" data-col="2">\(d_{\mathrm{TV}}=\tfrac12\|e\|_1\)</td>
+<td data-row="2" data-col="3">\([0,1]\) (equals \(\|e\|_1/2\))</td>
+<td data-row="2" data-col="4">Mean absolute percentage-point error, simplex-normalised</td>
+<td data-row="2" data-col="5">Interpretable; \(J\)-free. Underweights relative rare-type error.</td>
+</tr>
 <tr>
 <td data-row="3" data-col="1">MaxAE (<code>maxae</code>)</td>
-                  <td data-row="3" data-col="2">\(\max_j |e_j|\)</td>
-                  <td data-row="3" data-col="3">\([0,1]\)</td>
-                  <td data-row="3" data-col="4">Worst single cell-type miss</td>
-                  <td data-row="3" data-col="5">Safety diagnostic. Ignores all non-maximum errors.</td>
-                </tr>
-<tr>
-<td data-row="4" data-col="1">Quadratic error</td>
-                  <td data-row="4" data-col="2">Quadratic error</td>
-                  <td data-row="4" data-col="3">Quadratic error</td>
-                  <td data-row="4" data-col="4">Quadratic error</td>
-                  <td data-row="4" data-col="5">Quadratic error</td>
-                </tr>
+<td data-row="3" data-col="2">\(\max_j |e_j|\)</td>
+<td data-row="3" data-col="3">\([0,1]\)</td>
+<td data-row="3" data-col="4">Worst single cell-type miss</td>
+<td data-row="3" data-col="5">Safety diagnostic. Ignores all non-maximum errors.</td>
+</tr>
+<tr><td data-row="4" data-col="1" rowspan="1" colspan="5">Quadratic error</td></tr>
 <tr>
 <td data-row="5" data-col="1">RMSE (<code>rmse</code>)</td>
-                  <td data-row="5" data-col="2">\(\sqrt{J^{-1}\sum_j e_j^2}\)</td>
-                  <td data-row="5" data-col="3">\([0,\sqrt{2/J}]\); \(L_2/\sqrt{2}\) is \(J\)-free</td>
-                  <td data-row="5" data-col="4">Large absolute misses (abundant types dominate)</td>
-                  <td data-row="5" data-col="5">Familiar \(L_2\) penalty. Dominated by abundant types.</td>
-                </tr>
-<tr>
-<td data-row="6" data-col="1">Angular</td>
-                  <td data-row="6" data-col="2">Angular</td>
-                  <td data-row="6" data-col="3">Angular</td>
-                  <td data-row="6" data-col="4">Angular</td>
-                  <td data-row="6" data-col="5">Angular</td>
-                </tr>
+<td data-row="5" data-col="2">\(\sqrt{J^{-1}\sum_j e_j^2}\)</td>
+<td data-row="5" data-col="3">\([0,\sqrt{2/J}]\); \(L_2/\sqrt{2}\) is \(J\)-free</td>
+<td data-row="5" data-col="4">Large absolute misses (abundant types dominate)</td>
+<td data-row="5" data-col="5">Familiar \(L_2\) penalty. Dominated by abundant types.</td>
+</tr>
+<tr><td data-row="6" data-col="1" rowspan="1" colspan="5">Angular</td></tr>
 <tr>
 <td data-row="7" data-col="1">Normalised angular distance (<code>angular</code>)</td>
-                  <td data-row="7" data-col="2">\(d_\theta=(2/\pi)\arccos(p^{\top}\hat p/(\|p\|_2\|\hat p\|_2))\)</td>
-                  <td data-row="7" data-col="3">\([0,1]\)</td>
-                  <td data-row="7" data-col="4">Direction between the two compositions</td>
-                  <td data-row="7" data-col="5">Bounded metric. Partly redundant once \(\sum p_j=1\).</td>
-                </tr>
+<td data-row="7" data-col="2">\(d_\theta=(2/\pi)\arccos(p^{\top}\hat p/(\|p\|_2\|\hat p\|_2))\)</td>
+<td data-row="7" data-col="3">\([0,1]\)</td>
+<td data-row="7" data-col="4">Direction between the two compositions</td>
+<td data-row="7" data-col="5">Bounded metric. Partly redundant once \(\sum p_j=1\).</td>
+</tr>
 <tr>
 <td data-row="8" data-col="1">SDID (<code>sdid</code>)</td>
-                  <td data-row="8" data-col="2">\(\sqrt{\sin\theta}=(1-\cos^{2}\theta)^{1/4}\)</td>
-                  <td data-row="8" data-col="3">\([0,1]\)</td>
-                  <td data-row="8" data-col="4">HADACA angular companion of \(d_\theta\)</td>
-                  <td data-row="8" data-col="5">Continuity with HADACA3. Less standard than \(d_\theta\).</td>
-                </tr>
-<tr>
-<td data-row="9" data-col="1">Association (cell type)</td>
-                  <td data-row="9" data-col="2">Association (cell type)</td>
-                  <td data-row="9" data-col="3">Association (cell type)</td>
-                  <td data-row="9" data-col="4">Association (cell type)</td>
-                  <td data-row="9" data-col="5">Association (cell type)</td>
-                </tr>
+<td data-row="8" data-col="2">\(\sqrt{\sin\theta}=(1-\cos^{2}\theta)^{1/4}\)</td>
+<td data-row="8" data-col="3">\([0,1]\)</td>
+<td data-row="8" data-col="4">HADACA angular companion of \(d_\theta\)</td>
+<td data-row="8" data-col="5">Continuity with HADACA3. Less standard than \(d_\theta\).</td>
+</tr>
+<tr><td data-row="9" data-col="1" rowspan="1" colspan="5">Association (cell type)</td></tr>
 <tr>
 <td data-row="10" data-col="1">Pearson \(r\) (<code>pearson</code>)</td>
-                  <td data-row="10" data-col="2">\(\mathrm{cor}(\{p_{ij}\}_i,\{\hat p_{ij}\}_i)\)</td>
-                  <td data-row="10" data-col="3">\([-1,1]\); error \((1-r)/2\in[0,1]\)</td>
-                  <td data-row="10" data-col="4">Ranking of samples for one type, not calibration</td>
-                  <td data-row="10" data-col="5">Detects orderings across samples. High \(r\) can hide bias.</td>
-                </tr>
-<tr>
-<td data-row="11" data-col="1">Boundary / spillover</td>
-                  <td data-row="11" data-col="2">Boundary / spillover</td>
-                  <td data-row="11" data-col="3">Boundary / spillover</td>
-                  <td data-row="11" data-col="4">Boundary / spillover</td>
-                  <td data-row="11" data-col="5">Boundary / spillover</td>
-                </tr>
+<td data-row="10" data-col="2">\(\mathrm{cor}(\{p_{ij}\}_i,\{\hat p_{ij}\}_i)\)</td>
+<td data-row="10" data-col="3">\([-1,1]\); error \((1-r)/2\in[0,1]\)</td>
+<td data-row="10" data-col="4">Ranking of samples for one type, not calibration</td>
+<td data-row="10" data-col="5">Detects orderings across samples. High \(r\) can hide bias.</td>
+</tr>
+<tr><td data-row="11" data-col="1" rowspan="1" colspan="5">Boundary / spillover</td></tr>
 <tr>
 <td data-row="12" data-col="1">Presence F1 (<code>presence_f1</code>)</td>
-                  <td data-row="12" data-col="2">\(F_1=2PR/(P+R)\) at threshold \(\varepsilon=10^{-4}\)</td>
-                  <td data-row="12" data-col="3">\([0,1]\) (\(1\) best)</td>
-                  <td data-row="12" data-col="4">Recovery of present versus absent types</td>
-                  <td data-row="12" data-col="5">Rare/absent types visible. Threshold-sensitive.</td>
-                </tr>
+<td data-row="12" data-col="2">\(F_1=2PR/(P+R)\) at threshold \(\varepsilon=10^{-4}\)</td>
+<td data-row="12" data-col="3">\([0,1]\) (\(1\) best)</td>
+<td data-row="12" data-col="4">Recovery of present versus absent types</td>
+<td data-row="12" data-col="5">Rare/absent types visible. Threshold-sensitive.</td>
+</tr>
 <tr>
 <td data-row="13" data-col="1">False-positive mass</td>
-                  <td data-row="13" data-col="2">\(N^{-1}\sum_i\sum_{j:p_{ij}\le\varepsilon}\hat p_{ij}\)</td>
-                  <td data-row="13" data-col="3">\([0,1]\)</td>
-                  <td data-row="13" data-col="4">Mass spilled onto truly absent types</td>
-                  <td data-row="13" data-col="5">Direct spillover mass. Needs a true zero set.</td>
-                </tr>
+<td data-row="13" data-col="2">\(N^{-1}\sum_i\sum_{j:p_{ij}\le\varepsilon}\hat p_{ij}\)</td>
+<td data-row="13" data-col="3">\([0,1]\)</td>
+<td data-row="13" data-col="4">Mass spilled onto truly absent types</td>
+<td data-row="13" data-col="5">Direct spillover mass. Needs a true zero set.</td>
+</tr>
+<tr><td data-row="14" data-col="1" rowspan="1" colspan="5">Reconstitution (no \(p^{\star}\))</td></tr>
 <tr>
-<td data-row="14" data-col="1">Reconstitution (no \(p^{\star}\))</td>
-                  <td data-row="14" data-col="2">Reconstitution (no \(p^{\star}\))</td>
-                  <td data-row="14" data-col="3">Reconstitution (no \(p^{\star}\))</td>
-                  <td data-row="14" data-col="4">Reconstitution (no \(p^{\star}\))</td>
-                  <td data-row="14" data-col="5">Reconstitution (no \(p^{\star}\))</td>
-                </tr>
-<tr>
-<td data-row="15" data-col="1">Reconstitution MAE / Pearson</td>
-                  <td data-row="15" data-col="2">\(\|y-\mu\hat p\|_1/G\); \(\mathrm{cor}(y,\mu\hat p)\)</td>
-                  <td data-row="15" data-col="3">MAE on \(y\): data-scale; \(r\in[-1,1]\)</td>
-                  <td data-row="15" data-col="4">How well \(\hat p\) rebuilds the bulk when \(p^{\star}\) is unknown</td>
-                  <td data-row="15" data-col="5">Works without \(p^{\star}\). Can look good with a wrong \(\hat p\).</td>
-                </tr>
+<td data-row="15" data-col="1" class="tinytable_css_1">Reconstitution MAE / Pearson</td>
+<td data-row="15" data-col="2" class="tinytable_css_1">\(\|y-\mu\hat p\|_1/G\); \(\mathrm{cor}(y,\mu\hat p)\)</td>
+<td data-row="15" data-col="3" class="tinytable_css_1">MAE on \(y\): data-scale; \(r\in[-1,1]\)</td>
+<td data-row="15" data-col="4" class="tinytable_css_1">How well \(\hat p\) rebuilds the bulk when \(p^{\star}\) is unknown</td>
+<td data-row="15" data-col="5" class="tinytable_css_1">Works without \(p^{\star}\). Can look good with a wrong \(\hat p\).</td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -1471,7 +1353,7 @@ Table 4: Related composition scores that are not primary <code><a href="../refe
 </figcaption><div aria-describedby="tbl-metrics-regression-other-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
 <!-- tinytable mathjax start -->
-    <script id="MathJax-script" async="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script><script>
+    <script id="MathJax-script" async="" src="https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js"></script><script>
     MathJax = {
       tex: {
         inlineMath: [['$', '$'], ['\\(', '\\)']]
@@ -1480,137 +1362,82 @@ Table 4: Related composition scores that are not primary <code><a href="../refe
         fontCache: 'global'
       }
     };
-    </script><!-- tinytable mathjax end --><script src="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.js"></script><script>
-      // Create table-specific functions using external factory
-      const tableFns_uj3tjsl8d9teea6s3b1l = TinyTable.createTableFunctions("tinytable_uj3tjsl8d9teea6s3b1l");
-      // tinytable span after
-      window.addEventListener('load', function () { tableFns_uj3tjsl8d9teea6s3b1l.spanCell(12, 1, 1, 5) })
-      window.addEventListener('load', function () { tableFns_uj3tjsl8d9teea6s3b1l.spanCell(9, 1, 1, 5) })
-      window.addEventListener('load', function () { tableFns_uj3tjsl8d9teea6s3b1l.spanCell(7, 1, 1, 5) })
-      window.addEventListener('load', function () { tableFns_uj3tjsl8d9teea6s3b1l.spanCell(5, 1, 1, 5) })
-      window.addEventListener('load', function () { tableFns_uj3tjsl8d9teea6s3b1l.spanCell(3, 1, 1, 5) })
-      window.addEventListener('load', function () { tableFns_uj3tjsl8d9teea6s3b1l.spanCell(1, 1, 1, 5) })
-      window.addEventListener('load', function () {
-          var cellsToStyle = [
-            // tinytable style arrays after
-          { positions: [ { i: '13', j: 1 }, { i: '13', j: 2 }, { i: '13', j: 3 }, { i: '13', j: 4 }, { i: '13', j: 5 } ], css_id: 'tinytable_css_4m1b5p0bfir1a64pbjbb',},
-          { positions: [ { i: '0', j: 1 }, { i: '0', j: 2 }, { i: '0', j: 3 }, { i: '0', j: 4 }, { i: '0', j: 5 } ], css_id: 'tinytable_css_ioqjpaqvfe9s4qvp873d',},
-          ];
-
-          // Loop over the arrays to style the cells
-          cellsToStyle.forEach(function (group) {
-              group.positions.forEach(function (cell) {
-                  tableFns_uj3tjsl8d9teea6s3b1l.styleCell(cell.i, cell.j, group.css_id);
-              });
-          });
-      });
-    </script><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.css">
+    </script><!-- tinytable mathjax end --><script src="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@e1962c53e1a4580d52476ab6b6c5336504022eec/inst/assets/tinytable.js"></script><script>
+      // The table is complete without scripts. Only adapt rules to live theme changes.
+      if (window.TinyTableRules) {
+        window.TinyTableRules.tables.add("tinytable_bais11kv2hqobheqzvy2");
+        window.addEventListener("load", window.TinyTableRules.watch, { once: true });
+      }
+    </script><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@e1962c53e1a4580d52476ab6b6c5336504022eec/inst/assets/tinytable.css">
 <style>
-    /* tinytable css entries after */
-    #tinytable_uj3tjsl8d9teea6s3b1l td.tinytable_css_4m1b5p0bfir1a64pbjbb, #tinytable_uj3tjsl8d9teea6s3b1l th.tinytable_css_4m1b5p0bfir1a64pbjbb {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
-    #tinytable_uj3tjsl8d9teea6s3b1l td.tinytable_css_ioqjpaqvfe9s4qvp873d, #tinytable_uj3tjsl8d9teea6s3b1l th.tinytable_css_ioqjpaqvfe9s4qvp873d {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
+    #tinytable_bais11kv2hqobheqzvy2 td.tinytable_css_1, #tinytable_bais11kv2hqobheqzvy2 th.tinytable_css_1 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
+    #tinytable_bais11kv2hqobheqzvy2 td.tinytable_css_2, #tinytable_bais11kv2hqobheqzvy2 th.tinytable_css_2 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
     </style>
 <div class="container">
-      <table class="table tinytable" id="tinytable_uj3tjsl8d9teea6s3b1l" style="table-layout: fixed; width: 100% !important; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
+      <table class="table tinytable" id="tinytable_bais11kv2hqobheqzvy2" style="table-layout: fixed; width: 100% !important; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
 <thead><tr>
-<th scope="col" data-row="0" data-col="1">Metric</th>
-                <th scope="col" data-row="0" data-col="2">Formula</th>
-                <th scope="col" data-row="0" data-col="3">Bounds</th>
-                <th scope="col" data-row="0" data-col="4">Captures</th>
-                <th scope="col" data-row="0" data-col="5">Why_not</th>
+<th scope="col" data-row="0" data-col="1" class="tinytable_css_2">Metric</th>
+                <th scope="col" data-row="0" data-col="2" class="tinytable_css_2">Formula</th>
+                <th scope="col" data-row="0" data-col="3" class="tinytable_css_2">Bounds</th>
+                <th scope="col" data-row="0" data-col="4" class="tinytable_css_2">Captures</th>
+                <th scope="col" data-row="0" data-col="5" class="tinytable_css_2">Why_not</th>
               </tr></thead>
 <tbody>
-<tr>
-<td data-row="1" data-col="1">Absolute error</td>
-                  <td data-row="1" data-col="2">Absolute error</td>
-                  <td data-row="1" data-col="3">Absolute error</td>
-                  <td data-row="1" data-col="4">Absolute error</td>
-                  <td data-row="1" data-col="5">Absolute error</td>
-                </tr>
+<tr><td data-row="1" data-col="1" rowspan="1" colspan="5">Absolute error</td></tr>
 <tr>
 <td data-row="2" data-col="1">MAE (reconstitution only)</td>
-                  <td data-row="2" data-col="2">\(J^{-1}\|e\|_1=2\,d_{\mathrm{TV}}/J\)</td>
-                  <td data-row="2" data-col="3">\([0,2/J]\); \(J\)-free form is \(d_{\mathrm{TV}}\)</td>
-                  <td data-row="2" data-col="4">Same \(L_1\) information as TV at fixed \(J\)</td>
-                  <td data-row="2" data-col="5">Report <code>tv</code> instead (already \([0,1]\)).</td>
-                </tr>
-<tr>
-<td data-row="3" data-col="1">Log-ratio</td>
-                  <td data-row="3" data-col="2">Log-ratio</td>
-                  <td data-row="3" data-col="3">Log-ratio</td>
-                  <td data-row="3" data-col="4">Log-ratio</td>
-                  <td data-row="3" data-col="5">Log-ratio</td>
-                </tr>
+<td data-row="2" data-col="2">\(J^{-1}\|e\|_1=2\,d_{\mathrm{TV}}/J\)</td>
+<td data-row="2" data-col="3">\([0,2/J]\); \(J\)-free form is \(d_{\mathrm{TV}}\)</td>
+<td data-row="2" data-col="4">Same \(L_1\) information as TV at fixed \(J\)</td>
+<td data-row="2" data-col="5">Report <code>tv</code> instead (already \([0,1]\)).</td>
+</tr>
+<tr><td data-row="3" data-col="1" rowspan="1" colspan="5">Log-ratio</td></tr>
 <tr>
 <td data-row="4" data-col="1">Aitchison distance</td>
-                  <td data-row="4" data-col="2">\(\|\mathrm{clr}(p)-\mathrm{clr}(\hat p)\|_2\)</td>
-                  <td data-row="4" data-col="3">\([0,\infty)\); undefined at structural zeros</td>
-                  <td data-row="4" data-col="4">Relative (fold-change) error, rare types included</td>
-                  <td data-row="4" data-col="5">Zero replacement dominates; no canonical \([0,1]\) bound.</td>
-                </tr>
-<tr>
-<td data-row="5" data-col="1">Information</td>
-                  <td data-row="5" data-col="2">Information</td>
-                  <td data-row="5" data-col="3">Information</td>
-                  <td data-row="5" data-col="4">Information</td>
-                  <td data-row="5" data-col="5">Information</td>
-                </tr>
+<td data-row="4" data-col="2">\(\|\mathrm{clr}(p)-\mathrm{clr}(\hat p)\|_2\)</td>
+<td data-row="4" data-col="3">\([0,\infty)\); undefined at structural zeros</td>
+<td data-row="4" data-col="4">Relative (fold-change) error, rare types included</td>
+<td data-row="4" data-col="5">Zero replacement dominates; no canonical \([0,1]\) bound.</td>
+</tr>
+<tr><td data-row="5" data-col="1" rowspan="1" colspan="5">Information</td></tr>
 <tr>
 <td data-row="6" data-col="1">Jensen–Shannon divergence / distance</td>
-                  <td data-row="6" data-col="2">\(\tfrac12\mathrm{KL}(p\|m)+\tfrac12\mathrm{KL}(\hat p\|m)\), \(m=(p+\hat p)/2\)</td>
-                  <td data-row="6" data-col="3">\([0,\log 2]\) (nats); distance \(\sqrt{\mathrm{JSD}/\log 2}\in[0,1]\)</td>
-                  <td data-row="6" data-col="4">Symmetric distributional disagreement</td>
-                  <td data-row="6" data-col="5">Not implemented in <code>R/04_04_statistical_metrics.R</code>.</td>
-                </tr>
-<tr>
-<td data-row="7" data-col="1">Probability geometry</td>
-                  <td data-row="7" data-col="2">Probability geometry</td>
-                  <td data-row="7" data-col="3">Probability geometry</td>
-                  <td data-row="7" data-col="4">Probability geometry</td>
-                  <td data-row="7" data-col="5">Probability geometry</td>
-                </tr>
+<td data-row="6" data-col="2">\(\tfrac12\mathrm{KL}(p\|m)+\tfrac12\mathrm{KL}(\hat p\|m)\), \(m=(p+\hat p)/2\)</td>
+<td data-row="6" data-col="3">\([0,\log 2]\) (nats); distance \(\sqrt{\mathrm{JSD}/\log 2}\in[0,1]\)</td>
+<td data-row="6" data-col="4">Symmetric distributional disagreement</td>
+<td data-row="6" data-col="5">Not implemented in <code>R/04_04_statistical_metrics.R</code>.</td>
+</tr>
+<tr><td data-row="7" data-col="1" rowspan="1" colspan="5">Probability geometry</td></tr>
 <tr>
 <td data-row="8" data-col="1">Hellinger distance of compositions</td>
-                  <td data-row="8" data-col="2">\(2^{-1/2}\|\sqrt{p}-\sqrt{\hat p}\|_2\)</td>
-                  <td data-row="8" data-col="3">\([0,1]\)</td>
-                  <td data-row="8" data-col="4">Hellinger geometry of \(\sqrt{p}\); zeros allowed</td>
-                  <td data-row="8" data-col="5">Monotone with \(L_2\) on square-root compositions; not wired.</td>
-                </tr>
-<tr>
-<td data-row="9" data-col="1">Association</td>
-                  <td data-row="9" data-col="2">Association</td>
-                  <td data-row="9" data-col="3">Association</td>
-                  <td data-row="9" data-col="4">Association</td>
-                  <td data-row="9" data-col="5">Association</td>
-                </tr>
+<td data-row="8" data-col="2">\(2^{-1/2}\|\sqrt{p}-\sqrt{\hat p}\|_2\)</td>
+<td data-row="8" data-col="3">\([0,1]\)</td>
+<td data-row="8" data-col="4">Hellinger geometry of \(\sqrt{p}\); zeros allowed</td>
+<td data-row="8" data-col="5">Monotone with \(L_2\) on square-root compositions; not wired.</td>
+</tr>
+<tr><td data-row="9" data-col="1" rowspan="1" colspan="5">Association</td></tr>
 <tr>
 <td data-row="10" data-col="1">Sample-wise Pearson of the \(J\)-vector</td>
-                  <td data-row="10" data-col="2">\(\mathrm{cor}_j(p,\hat p)\) within one sample</td>
-                  <td data-row="10" data-col="3">\([-1,1]\)</td>
-                  <td data-row="10" data-col="4">Within-sample ranking of types</td>
-                  <td data-row="10" data-col="5">Unstable for small \(J\); high \(r\) hides calibration error.</td>
-                </tr>
+<td data-row="10" data-col="2">\(\mathrm{cor}_j(p,\hat p)\) within one sample</td>
+<td data-row="10" data-col="3">\([-1,1]\)</td>
+<td data-row="10" data-col="4">Within-sample ranking of types</td>
+<td data-row="10" data-col="5">Unstable for small \(J\); high \(r\) hides calibration error.</td>
+</tr>
 <tr>
 <td data-row="11" data-col="1">Spearman \(\rho_S\)</td>
-                  <td data-row="11" data-col="2">rank correlation across samples</td>
-                  <td data-row="11" data-col="3">\([-1,1]\)</td>
-                  <td data-row="11" data-col="4">Monotone ranking, magnitudes discarded</td>
-                  <td data-row="11" data-col="5">Ignores absolute fractions.</td>
-                </tr>
+<td data-row="11" data-col="2">rank correlation across samples</td>
+<td data-row="11" data-col="3">\([-1,1]\)</td>
+<td data-row="11" data-col="4">Monotone ranking, magnitudes discarded</td>
+<td data-row="11" data-col="5">Ignores absolute fractions.</td>
+</tr>
+<tr><td data-row="12" data-col="1" rowspan="1" colspan="5">Hierarchical</td></tr>
 <tr>
-<td data-row="12" data-col="1">Hierarchical</td>
-                  <td data-row="12" data-col="2">Hierarchical</td>
-                  <td data-row="12" data-col="3">Hierarchical</td>
-                  <td data-row="12" data-col="4">Hierarchical</td>
-                  <td data-row="12" data-col="5">Hierarchical</td>
-                </tr>
-<tr>
-<td data-row="13" data-col="1">Hierarchical relative RMSE (hrRMSE)</td>
-                  <td data-row="13" data-col="2">RMSE scaled by nested biological variance</td>
-                  <td data-row="13" data-col="3">scale depends on the ontology</td>
-                  <td data-row="13" data-col="4">Error relative to a cell-type hierarchy</td>
-                  <td data-row="13" data-col="5">Needs a cell-type ontology [@baWhenLessNot2026]; <a href="#fig-hrrmse">@fig-hrrmse</a>.</td>
-                </tr>
+<td data-row="13" data-col="1" class="tinytable_css_1">Hierarchical relative RMSE (hrRMSE)</td>
+<td data-row="13" data-col="2" class="tinytable_css_1">RMSE scaled by nested biological variance</td>
+<td data-row="13" data-col="3" class="tinytable_css_1">scale depends on the ontology</td>
+<td data-row="13" data-col="4" class="tinytable_css_1">Error relative to a cell-type hierarchy</td>
+<td data-row="13" data-col="5" class="tinytable_css_1">Needs a cell-type ontology [@baWhenLessNot2026]; <a href="#fig-hrrmse">@fig-hrrmse</a>.</td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -1654,7 +1481,7 @@ Table 5: Kept Monte Carlo / ADEMP summaries (<code>monte_carlo</code> block and
 </figcaption><div aria-describedby="tbl-metrics-mc-kept-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
 <!-- tinytable mathjax start -->
-    <script id="MathJax-script" async="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script><script>
+    <script id="MathJax-script" async="" src="https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js"></script><script>
     MathJax = {
       tex: {
         inlineMath: [['$', '$'], ['\\(', '\\)']]
@@ -1663,152 +1490,97 @@ Table 5: Kept Monte Carlo / ADEMP summaries (<code>monte_carlo</code> block and
         fontCache: 'global'
       }
     };
-    </script><!-- tinytable mathjax end --><script src="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.js"></script><script>
-      // Create table-specific functions using external factory
-      const tableFns_15hnvy9t84gk3uckxlvr = TinyTable.createTableFunctions("tinytable_15hnvy9t84gk3uckxlvr");
-      // tinytable span after
-      window.addEventListener('load', function () { tableFns_15hnvy9t84gk3uckxlvr.spanCell(12, 1, 1, 5) })
-      window.addEventListener('load', function () { tableFns_15hnvy9t84gk3uckxlvr.spanCell(10, 1, 1, 5) })
-      window.addEventListener('load', function () { tableFns_15hnvy9t84gk3uckxlvr.spanCell(8, 1, 1, 5) })
-      window.addEventListener('load', function () { tableFns_15hnvy9t84gk3uckxlvr.spanCell(6, 1, 1, 5) })
-      window.addEventListener('load', function () { tableFns_15hnvy9t84gk3uckxlvr.spanCell(4, 1, 1, 5) })
-      window.addEventListener('load', function () { tableFns_15hnvy9t84gk3uckxlvr.spanCell(1, 1, 1, 5) })
-      window.addEventListener('load', function () {
-          var cellsToStyle = [
-            // tinytable style arrays after
-          { positions: [ { i: '15', j: 1 }, { i: '15', j: 2 }, { i: '15', j: 3 }, { i: '15', j: 4 }, { i: '15', j: 5 } ], css_id: 'tinytable_css_269m4bh7a0dwr4wpmex1',},
-          { positions: [ { i: '0', j: 1 }, { i: '0', j: 2 }, { i: '0', j: 3 }, { i: '0', j: 4 }, { i: '0', j: 5 } ], css_id: 'tinytable_css_0n9qq6rbiszwjdgv6159',},
-          ];
-
-          // Loop over the arrays to style the cells
-          cellsToStyle.forEach(function (group) {
-              group.positions.forEach(function (cell) {
-                  tableFns_15hnvy9t84gk3uckxlvr.styleCell(cell.i, cell.j, group.css_id);
-              });
-          });
-      });
-    </script><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.css">
+    </script><!-- tinytable mathjax end --><script src="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@e1962c53e1a4580d52476ab6b6c5336504022eec/inst/assets/tinytable.js"></script><script>
+      // The table is complete without scripts. Only adapt rules to live theme changes.
+      if (window.TinyTableRules) {
+        window.TinyTableRules.tables.add("tinytable_7nk5fx709i9tieva8yox");
+        window.addEventListener("load", window.TinyTableRules.watch, { once: true });
+      }
+    </script><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@e1962c53e1a4580d52476ab6b6c5336504022eec/inst/assets/tinytable.css">
 <style>
-    /* tinytable css entries after */
-    #tinytable_15hnvy9t84gk3uckxlvr td.tinytable_css_269m4bh7a0dwr4wpmex1, #tinytable_15hnvy9t84gk3uckxlvr th.tinytable_css_269m4bh7a0dwr4wpmex1 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
-    #tinytable_15hnvy9t84gk3uckxlvr td.tinytable_css_0n9qq6rbiszwjdgv6159, #tinytable_15hnvy9t84gk3uckxlvr th.tinytable_css_0n9qq6rbiszwjdgv6159 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
+    #tinytable_7nk5fx709i9tieva8yox td.tinytable_css_1, #tinytable_7nk5fx709i9tieva8yox th.tinytable_css_1 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
+    #tinytable_7nk5fx709i9tieva8yox td.tinytable_css_2, #tinytable_7nk5fx709i9tieva8yox th.tinytable_css_2 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
     </style>
 <div class="container">
-      <table class="table tinytable" id="tinytable_15hnvy9t84gk3uckxlvr" style="table-layout: fixed; width: 100% !important; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
+      <table class="table tinytable" id="tinytable_7nk5fx709i9tieva8yox" style="table-layout: fixed; width: 100% !important; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
 <thead><tr>
-<th scope="col" data-row="0" data-col="1">Metric</th>
-                <th scope="col" data-row="0" data-col="2">Formula</th>
-                <th scope="col" data-row="0" data-col="3">Bounds</th>
-                <th scope="col" data-row="0" data-col="4">Captures</th>
-                <th scope="col" data-row="0" data-col="5">Pros_cons</th>
+<th scope="col" data-row="0" data-col="1" class="tinytable_css_2">Metric</th>
+                <th scope="col" data-row="0" data-col="2" class="tinytable_css_2">Formula</th>
+                <th scope="col" data-row="0" data-col="3" class="tinytable_css_2">Bounds</th>
+                <th scope="col" data-row="0" data-col="4" class="tinytable_css_2">Captures</th>
+                <th scope="col" data-row="0" data-col="5" class="tinytable_css_2">Pros_cons</th>
               </tr></thead>
 <tbody>
-<tr>
-<td data-row="1" data-col="1">Point estimation</td>
-                  <td data-row="1" data-col="2">Point estimation</td>
-                  <td data-row="1" data-col="3">Point estimation</td>
-                  <td data-row="1" data-col="4">Point estimation</td>
-                  <td data-row="1" data-col="5">Point estimation</td>
-                </tr>
+<tr><td data-row="1" data-col="1" rowspan="1" colspan="5">Point estimation</td></tr>
 <tr>
 <td data-row="2" data-col="1">Bias (<code>bias</code>)</td>
-                  <td data-row="2" data-col="2">\(B^{-1}\sum_b \hat p_{jb}-p_j\)</td>
-                  <td data-row="2" data-col="3">\([-1,1]\); \(|\mathrm{bias}|\in[0,1]\)</td>
-                  <td data-row="2" data-col="4">Signed systematic error per cell type</td>
-                  <td data-row="2" data-col="5">Direction of miscalibration. Joint biases can cancel in a global score.</td>
-                </tr>
+<td data-row="2" data-col="2">\(B^{-1}\sum_b \hat p_{jb}-p_j\)</td>
+<td data-row="2" data-col="3">\([-1,1]\); \(|\mathrm{bias}|\in[0,1]\)</td>
+<td data-row="2" data-col="4">Signed systematic error per cell type</td>
+<td data-row="2" data-col="5">Direction of miscalibration. Joint biases can cancel in a global score.</td>
+</tr>
 <tr>
 <td data-row="3" data-col="1">Monte Carlo RMSE (<code>rmse</code>)</td>
-                  <td data-row="3" data-col="2">\(\sqrt{B^{-1}\sum_b(\hat p_{jb}-p_j)^2}\)</td>
-                  <td data-row="3" data-col="3">\([0,1]\) on a \([0,1]\) coordinate</td>
-                  <td data-row="3" data-col="4">Bias and variance on the composition scale</td>
-                  <td data-row="3" data-col="5">Single accuracy number. Mixes bias and variance (report both).</td>
-                </tr>
-<tr>
-<td data-row="4" data-col="1">Sampling precision</td>
-                  <td data-row="4" data-col="2">Sampling precision</td>
-                  <td data-row="4" data-col="3">Sampling precision</td>
-                  <td data-row="4" data-col="4">Sampling precision</td>
-                  <td data-row="4" data-col="5">Sampling precision</td>
-                </tr>
+<td data-row="3" data-col="2">\(\sqrt{B^{-1}\sum_b(\hat p_{jb}-p_j)^2}\)</td>
+<td data-row="3" data-col="3">\([0,1]\) on a \([0,1]\) coordinate</td>
+<td data-row="3" data-col="4">Bias and variance on the composition scale</td>
+<td data-row="3" data-col="5">Single accuracy number. Mixes bias and variance (report both).</td>
+</tr>
+<tr><td data-row="4" data-col="1" rowspan="1" colspan="5">Sampling precision</td></tr>
 <tr>
 <td data-row="5" data-col="1">Empirical SD (<code>empirical_sd</code>)</td>
-                  <td data-row="5" data-col="2">\(\sqrt{(B-1)^{-1}\sum_b(\hat p_{jb}-\bar p_j)^2}\)</td>
-                  <td data-row="5" data-col="3">population SD \(\le 1/2\) on \([0,1]\)</td>
-                  <td data-row="5" data-col="4">Monte Carlo precision of \(\hat p_j\)</td>
-                  <td data-row="5" data-col="5">Direct sampling SD. Sample SD can slightly exceed \(1/2\).</td>
-                </tr>
-<tr>
-<td data-row="6" data-col="1">Reported uncertainty</td>
-                  <td data-row="6" data-col="2">Reported uncertainty</td>
-                  <td data-row="6" data-col="3">Reported uncertainty</td>
-                  <td data-row="6" data-col="4">Reported uncertainty</td>
-                  <td data-row="6" data-col="5">Reported uncertainty</td>
-                </tr>
+<td data-row="5" data-col="2">\(\sqrt{(B-1)^{-1}\sum_b(\hat p_{jb}-\bar p_j)^2}\)</td>
+<td data-row="5" data-col="3">population SD \(\le 1/2\) on \([0,1]\)</td>
+<td data-row="5" data-col="4">Monte Carlo precision of \(\hat p_j\)</td>
+<td data-row="5" data-col="5">Direct sampling SD. Sample SD can slightly exceed \(1/2\).</td>
+</tr>
+<tr><td data-row="6" data-col="1" rowspan="1" colspan="5">Reported uncertainty</td></tr>
 <tr>
 <td data-row="7" data-col="1">Mean model SE (<code>mean_model_se</code>)</td>
-                  <td data-row="7" data-col="2">\(B^{-1}\sum_b \widehat{\mathrm{SE}}_{jb}\)</td>
-                  <td data-row="7" data-col="3">no guaranteed finite bound (Wald SE)</td>
-                  <td data-row="7" data-col="4">Mean claimed Wald (or supplied) standard error</td>
-                  <td data-row="7" data-col="5">Tests the uncertainty estimate itself. Poor near the boundary.</td>
-                </tr>
-<tr>
-<td data-row="8" data-col="1">SE calibration</td>
-                  <td data-row="8" data-col="2">SE calibration</td>
-                  <td data-row="8" data-col="3">SE calibration</td>
-                  <td data-row="8" data-col="4">SE calibration</td>
-                  <td data-row="8" data-col="5">SE calibration</td>
-                </tr>
+<td data-row="7" data-col="2">\(B^{-1}\sum_b \widehat{\mathrm{SE}}_{jb}\)</td>
+<td data-row="7" data-col="3">no guaranteed finite bound (Wald SE)</td>
+<td data-row="7" data-col="4">Mean claimed Wald (or supplied) standard error</td>
+<td data-row="7" data-col="5">Tests the uncertainty estimate itself. Poor near the boundary.</td>
+</tr>
+<tr><td data-row="8" data-col="1" rowspan="1" colspan="5">SE calibration</td></tr>
 <tr>
 <td data-row="9" data-col="1">SE / SD ratio (<code>se_sd_ratio</code>)</td>
-                  <td data-row="9" data-col="2">\(\overline{\widehat{\mathrm{SE}}}_j / \mathrm{SD}(\hat p_j)\)</td>
-                  <td data-row="9" data-col="3">\([0,\infty)\); \(1\) is calibrated</td>
-                  <td data-row="9" data-col="4">Under- versus over-stated uncertainty</td>
-                  <td data-row="9" data-col="5">Direct diagnosis. Unstable when empirical SD is tiny.</td>
-                </tr>
-<tr>
-<td data-row="10" data-col="1">Combined accuracy</td>
-                  <td data-row="10" data-col="2">Combined accuracy</td>
-                  <td data-row="10" data-col="3">Combined accuracy</td>
-                  <td data-row="10" data-col="4">Combined accuracy</td>
-                  <td data-row="10" data-col="5">Combined accuracy</td>
-                </tr>
+<td data-row="9" data-col="2">\(\overline{\widehat{\mathrm{SE}}}_j / \mathrm{SD}(\hat p_j)\)</td>
+<td data-row="9" data-col="3">\([0,\infty)\); \(1\) is calibrated</td>
+<td data-row="9" data-col="4">Under- versus over-stated uncertainty</td>
+<td data-row="9" data-col="5">Direct diagnosis. Unstable when empirical SD is tiny.</td>
+</tr>
+<tr><td data-row="10" data-col="1" rowspan="1" colspan="5">Combined accuracy</td></tr>
 <tr>
 <td data-row="11" data-col="1">Mean model SD (<code>mean_model_sd</code>)</td>
-                  <td data-row="11" data-col="2">\(\sqrt{B^{-1}\sum_b \widehat{\mathrm{SE}}_{jb}^{2}}\)</td>
-                  <td data-row="11" data-col="3">same units as empirical SD</td>
-                  <td data-row="11" data-col="4">RMS of reported SEs (compares to empirical SD)</td>
-                  <td data-row="11" data-col="5">Companion to mean SE. Not a substitute for coverage.</td>
-                </tr>
-<tr>
-<td data-row="12" data-col="1">Interval inference</td>
-                  <td data-row="12" data-col="2">Interval inference</td>
-                  <td data-row="12" data-col="3">Interval inference</td>
-                  <td data-row="12" data-col="4">Interval inference</td>
-                  <td data-row="12" data-col="5">Interval inference</td>
-                </tr>
+<td data-row="11" data-col="2">\(\sqrt{B^{-1}\sum_b \widehat{\mathrm{SE}}_{jb}^{2}}\)</td>
+<td data-row="11" data-col="3">same units as empirical SD</td>
+<td data-row="11" data-col="4">RMS of reported SEs (compares to empirical SD)</td>
+<td data-row="11" data-col="5">Companion to mean SE. Not a substitute for coverage.</td>
+</tr>
+<tr><td data-row="12" data-col="1" rowspan="1" colspan="5">Interval inference</td></tr>
 <tr>
 <td data-row="13" data-col="1">Coverage (<code>coverage</code>)</td>
-                  <td data-row="13" data-col="2">\(B^{-1}\sum_b \mathbf{1}\{L_{jb}\le p_j\le U_{jb}\}\)</td>
-                  <td data-row="13" data-col="3">\([0,1]\); target \(1-\alpha\), not \(1\)</td>
-                  <td data-row="13" data-col="4">Frequentist calibration of the interval for \(p_j\)</td>
-                  <td data-row="13" data-col="5">Essential inferential check. Rewards overly wide intervals if used alone.</td>
-                </tr>
+<td data-row="13" data-col="2">\(B^{-1}\sum_b \mathbf{1}\{L_{jb}\le p_j\le U_{jb}\}\)</td>
+<td data-row="13" data-col="3">\([0,1]\); target \(1-\alpha\), not \(1\)</td>
+<td data-row="13" data-col="4">Frequentist calibration of the interval for \(p_j\)</td>
+<td data-row="13" data-col="5">Essential inferential check. Rewards overly wide intervals if used alone.</td>
+</tr>
 <tr>
 <td data-row="14" data-col="1">Mean interval width</td>
-                  <td data-row="14" data-col="2">\(B^{-1}\sum_b(U_{jb}-L_{jb})\)</td>
-                  <td data-row="14" data-col="3">\([0,1]\) for simplex-clipped intervals</td>
-                  <td data-row="14" data-col="4">Precision of the interval, given coverage</td>
-                  <td data-row="14" data-col="5">Separates useful from vacuous coverage. Smaller is not better unless coverage holds.</td>
-                </tr>
+<td data-row="14" data-col="2">\(B^{-1}\sum_b(U_{jb}-L_{jb})\)</td>
+<td data-row="14" data-col="3">\([0,1]\) for simplex-clipped intervals</td>
+<td data-row="14" data-col="4">Precision of the interval, given coverage</td>
+<td data-row="14" data-col="5">Separates useful from vacuous coverage. Smaller is not better unless coverage holds.</td>
+</tr>
 <tr>
-<td data-row="15" data-col="1">MCSE of coverage (<code>mcse_coverage</code>)</td>
-                  <td data-row="15" data-col="2">\(\sqrt{\hat\pi(1-\hat\pi)/B}\)</td>
-                  <td data-row="15" data-col="3">\([0,1/\sqrt{4B}]\)</td>
-                  <td data-row="15" data-col="4">Simulation error of the coverage <em>rate</em>
+<td data-row="15" data-col="1" class="tinytable_css_1">MCSE of coverage (<code>mcse_coverage</code>)</td>
+<td data-row="15" data-col="2" class="tinytable_css_1">\(\sqrt{\hat\pi(1-\hat\pi)/B}\)</td>
+<td data-row="15" data-col="3" class="tinytable_css_1">\([0,1/\sqrt{4B}]\)</td>
+<td data-row="15" data-col="4" class="tinytable_css_1">Simulation error of the coverage <em>rate</em>
 </td>
-                  <td data-row="15" data-col="5">Binomial MCSE. Wald form of the <em>rate</em>; interval for \(\hat\pi\) uses Wilson.</td>
-                </tr>
+<td data-row="15" data-col="5" class="tinytable_css_1">Binomial MCSE. Wald form of the <em>rate</em>; interval for \(\hat\pi\) uses Wilson.</td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -1825,7 +1597,7 @@ Table 6: ADEMP-adjacent diagnostics that are not default columns.
 </figcaption><div aria-describedby="tbl-metrics-mc-other-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
 <!-- tinytable mathjax start -->
-    <script id="MathJax-script" async="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script><script>
+    <script id="MathJax-script" async="" src="https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js"></script><script>
     MathJax = {
       tex: {
         inlineMath: [['$', '$'], ['\\(', '\\)']]
@@ -1834,123 +1606,75 @@ Table 6: ADEMP-adjacent diagnostics that are not default columns.
         fontCache: 'global'
       }
     };
-    </script><!-- tinytable mathjax end --><script src="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.js"></script><script>
-      // Create table-specific functions using external factory
-      const tableFns_wdtk4o6zk2awh6icwd97 = TinyTable.createTableFunctions("tinytable_wdtk4o6zk2awh6icwd97");
-      // tinytable span after
-      window.addEventListener('load', function () { tableFns_wdtk4o6zk2awh6icwd97.spanCell(10, 1, 1, 5) })
-      window.addEventListener('load', function () { tableFns_wdtk4o6zk2awh6icwd97.spanCell(8, 1, 1, 5) })
-      window.addEventListener('load', function () { tableFns_wdtk4o6zk2awh6icwd97.spanCell(6, 1, 1, 5) })
-      window.addEventListener('load', function () { tableFns_wdtk4o6zk2awh6icwd97.spanCell(3, 1, 1, 5) })
-      window.addEventListener('load', function () { tableFns_wdtk4o6zk2awh6icwd97.spanCell(1, 1, 1, 5) })
-      window.addEventListener('load', function () {
-          var cellsToStyle = [
-            // tinytable style arrays after
-          { positions: [ { i: '11', j: 1 }, { i: '11', j: 2 }, { i: '11', j: 3 }, { i: '11', j: 4 }, { i: '11', j: 5 } ], css_id: 'tinytable_css_rygllp0ebz9mq8dzp632',},
-          { positions: [ { i: '0', j: 1 }, { i: '0', j: 2 }, { i: '0', j: 3 }, { i: '0', j: 4 }, { i: '0', j: 5 } ], css_id: 'tinytable_css_1gbdcz2ulsryqwb6ze2w',},
-          ];
-
-          // Loop over the arrays to style the cells
-          cellsToStyle.forEach(function (group) {
-              group.positions.forEach(function (cell) {
-                  tableFns_wdtk4o6zk2awh6icwd97.styleCell(cell.i, cell.j, group.css_id);
-              });
-          });
-      });
-    </script><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.css">
+    </script><!-- tinytable mathjax end --><script src="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@e1962c53e1a4580d52476ab6b6c5336504022eec/inst/assets/tinytable.js"></script><script>
+      // The table is complete without scripts. Only adapt rules to live theme changes.
+      if (window.TinyTableRules) {
+        window.TinyTableRules.tables.add("tinytable_rlisxvep5vdu3ll08xdf");
+        window.addEventListener("load", window.TinyTableRules.watch, { once: true });
+      }
+    </script><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@e1962c53e1a4580d52476ab6b6c5336504022eec/inst/assets/tinytable.css">
 <style>
-    /* tinytable css entries after */
-    #tinytable_wdtk4o6zk2awh6icwd97 td.tinytable_css_rygllp0ebz9mq8dzp632, #tinytable_wdtk4o6zk2awh6icwd97 th.tinytable_css_rygllp0ebz9mq8dzp632 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
-    #tinytable_wdtk4o6zk2awh6icwd97 td.tinytable_css_1gbdcz2ulsryqwb6ze2w, #tinytable_wdtk4o6zk2awh6icwd97 th.tinytable_css_1gbdcz2ulsryqwb6ze2w {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
+    #tinytable_rlisxvep5vdu3ll08xdf td.tinytable_css_1, #tinytable_rlisxvep5vdu3ll08xdf th.tinytable_css_1 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
+    #tinytable_rlisxvep5vdu3ll08xdf td.tinytable_css_2, #tinytable_rlisxvep5vdu3ll08xdf th.tinytable_css_2 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
     </style>
 <div class="container">
-      <table class="table tinytable" id="tinytable_wdtk4o6zk2awh6icwd97" style="table-layout: fixed; width: 100% !important; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
+      <table class="table tinytable" id="tinytable_rlisxvep5vdu3ll08xdf" style="table-layout: fixed; width: 100% !important; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
 <thead><tr>
-<th scope="col" data-row="0" data-col="1">Metric</th>
-                <th scope="col" data-row="0" data-col="2">Formula</th>
-                <th scope="col" data-row="0" data-col="3">Bounds</th>
-                <th scope="col" data-row="0" data-col="4">Captures</th>
-                <th scope="col" data-row="0" data-col="5">Why_not</th>
+<th scope="col" data-row="0" data-col="1" class="tinytable_css_2">Metric</th>
+                <th scope="col" data-row="0" data-col="2" class="tinytable_css_2">Formula</th>
+                <th scope="col" data-row="0" data-col="3" class="tinytable_css_2">Bounds</th>
+                <th scope="col" data-row="0" data-col="4" class="tinytable_css_2">Captures</th>
+                <th scope="col" data-row="0" data-col="5" class="tinytable_css_2">Why_not</th>
               </tr></thead>
 <tbody>
-<tr>
-<td data-row="1" data-col="1">Boundary inference</td>
-                  <td data-row="1" data-col="2">Boundary inference</td>
-                  <td data-row="1" data-col="3">Boundary inference</td>
-                  <td data-row="1" data-col="4">Boundary inference</td>
-                  <td data-row="1" data-col="5">Boundary inference</td>
-                </tr>
+<tr><td data-row="1" data-col="1" rowspan="1" colspan="5">Boundary inference</td></tr>
 <tr>
 <td data-row="2" data-col="1">Endpoint-at-zero / active-set F1</td>
-                  <td data-row="2" data-col="2">\(B^{-1}\sum_b 1\{\min_j\hat p_{jb}\le\tau\}\)</td>
-                  <td data-row="2" data-col="3">\([0,1]\)</td>
-                  <td data-row="2" data-col="4">How often estimates sit on a face</td>
-                  <td data-row="2" data-col="5">Scenario-specific; presence F1 already summarises support.</td>
-                </tr>
-<tr>
-<td data-row="3" data-col="1">Testing</td>
-                  <td data-row="3" data-col="2">Testing</td>
-                  <td data-row="3" data-col="3">Testing</td>
-                  <td data-row="3" data-col="4">Testing</td>
-                  <td data-row="3" data-col="5">Testing</td>
-                </tr>
+<td data-row="2" data-col="2">\(B^{-1}\sum_b 1\{\min_j\hat p_{jb}\le\tau\}\)</td>
+<td data-row="2" data-col="3">\([0,1]\)</td>
+<td data-row="2" data-col="4">How often estimates sit on a face</td>
+<td data-row="2" data-col="5">Scenario-specific; presence F1 already summarises support.</td>
+</tr>
+<tr><td data-row="3" data-col="1" rowspan="1" colspan="5">Testing</td></tr>
 <tr>
 <td data-row="4" data-col="1">Type-I error</td>
-                  <td data-row="4" data-col="2">rejection rate under \(H_0\)</td>
-                  <td data-row="4" data-col="3">\([0,1]\); target \(\alpha\)</td>
-                  <td data-row="4" data-col="4">False detections of a cell type</td>
-                  <td data-row="4" data-col="5">Requires an explicit \(H_0\) grid (out of ADEMP scope here).</td>
-                </tr>
+<td data-row="4" data-col="2">rejection rate under \(H_0\)</td>
+<td data-row="4" data-col="3">\([0,1]\); target \(\alpha\)</td>
+<td data-row="4" data-col="4">False detections of a cell type</td>
+<td data-row="4" data-col="5">Requires an explicit \(H_0\) grid (out of ADEMP scope here).</td>
+</tr>
 <tr>
 <td data-row="5" data-col="1">Power</td>
-                  <td data-row="5" data-col="2">rejection rate under a designed alternative</td>
-                  <td data-row="5" data-col="3">\([0,1]\)</td>
-                  <td data-row="5" data-col="4">Ability to detect a designed shift</td>
-                  <td data-row="5" data-col="5">Requires a designed alternative (out of scope).</td>
-                </tr>
-<tr>
-<td data-row="6" data-col="1">Landscape</td>
-                  <td data-row="6" data-col="2">Landscape</td>
-                  <td data-row="6" data-col="3">Landscape</td>
-                  <td data-row="6" data-col="4">Landscape</td>
-                  <td data-row="6" data-col="5">Landscape</td>
-                </tr>
+<td data-row="5" data-col="2">rejection rate under a designed alternative</td>
+<td data-row="5" data-col="3">\([0,1]\)</td>
+<td data-row="5" data-col="4">Ability to detect a designed shift</td>
+<td data-row="5" data-col="5">Requires a designed alternative (out of scope).</td>
+</tr>
+<tr><td data-row="6" data-col="1" rowspan="1" colspan="5">Landscape</td></tr>
 <tr>
 <td data-row="7" data-col="1">Multistart likelihood spread</td>
-                  <td data-row="7" data-col="2">\(\max_s\ell_s-\min_s\ell_s\) among converged starts</td>
-                  <td data-row="7" data-col="3">\([0,\infty)\)</td>
-                  <td data-row="7" data-col="4">Distinct basins of the likelihood</td>
-                  <td data-row="7" data-col="5">Needs multi-start logging (<code><a href="../reference/multistart_population.html">multistart_population()</a></code>), not default.</td>
-                </tr>
-<tr>
-<td data-row="8" data-col="1">Constraints</td>
-                  <td data-row="8" data-col="2">Constraints</td>
-                  <td data-row="8" data-col="3">Constraints</td>
-                  <td data-row="8" data-col="4">Constraints</td>
-                  <td data-row="8" data-col="5">Constraints</td>
-                </tr>
+<td data-row="7" data-col="2">\(\max_s\ell_s-\min_s\ell_s\) among converged starts</td>
+<td data-row="7" data-col="3">\([0,\infty)\)</td>
+<td data-row="7" data-col="4">Distinct basins of the likelihood</td>
+<td data-row="7" data-col="5">Needs multi-start logging (<code><a href="../reference/multistart_population.html">multistart_population()</a></code>), not default.</td>
+</tr>
+<tr><td data-row="8" data-col="1" rowspan="1" colspan="5">Constraints</td></tr>
 <tr>
 <td data-row="9" data-col="1">Simplex violation</td>
-                  <td data-row="9" data-col="2">distance of \(\hat p\) to \(\Delta^{J-1}\) before repair</td>
-                  <td data-row="9" data-col="3">\([0,\infty)\)</td>
-                  <td data-row="9" data-col="4">Constraint fidelity of the raw solver return</td>
-                  <td data-row="9" data-col="5">Solvers already repair onto the simplex (<code><a href="../reference/repair_simplex.html">repair_simplex()</a></code>).</td>
-                </tr>
+<td data-row="9" data-col="2">distance of \(\hat p\) to \(\Delta^{J-1}\) before repair</td>
+<td data-row="9" data-col="3">\([0,\infty)\)</td>
+<td data-row="9" data-col="4">Constraint fidelity of the raw solver return</td>
+<td data-row="9" data-col="5">Solvers already repair onto the simplex (<code><a href="../reference/repair_simplex.html">repair_simplex()</a></code>).</td>
+</tr>
+<tr><td data-row="10" data-col="1" rowspan="1" colspan="5">Linear algebra</td></tr>
 <tr>
-<td data-row="10" data-col="1">Linear algebra</td>
-                  <td data-row="10" data-col="2">Linear algebra</td>
-                  <td data-row="10" data-col="3">Linear algebra</td>
-                  <td data-row="10" data-col="4">Linear algebra</td>
-                  <td data-row="10" data-col="5">Linear algebra</td>
-                </tr>
-<tr>
-<td data-row="11" data-col="1">Cholesky fill-in / sparse timings</td>
-                  <td data-row="11" data-col="2">nnz$(L)$ or seconds per factorisation</td>
-                  <td data-row="11" data-col="3">non-negative</td>
-                  <td data-row="11" data-col="4">Cost of \(\Sigma(p)^{-1}\) at the chosen structure</td>
-                  <td data-row="11" data-col="5">
+<td data-row="11" data-col="1" class="tinytable_css_1">Cholesky fill-in / sparse timings</td>
+<td data-row="11" data-col="2" class="tinytable_css_1">nnz$(L)$ or seconds per factorisation</td>
+<td data-row="11" data-col="3" class="tinytable_css_1">non-negative</td>
+<td data-row="11" data-col="4" class="tinytable_css_1">Cost of \(\Sigma(p)^{-1}\) at the chosen structure</td>
+<td data-row="11" data-col="5" class="tinytable_css_1">
 <a href="https://bastienchassagnol.github.io/DeCovarT/articles/S2-covariance-inversion.html">Appendix S2</a>; declare the covariance structure.</td>
-                </tr>
+</tr>
 </tbody>
 </table>
 </div>
@@ -1985,7 +1709,7 @@ Table 7: Kept optimisation and runtime scores (<code>optimisation</code> block)
 </figcaption><div aria-describedby="tbl-metrics-opt-kept-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
 <!-- tinytable mathjax start -->
-    <script id="MathJax-script" async="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script><script>
+    <script id="MathJax-script" async="" src="https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js"></script><script>
     MathJax = {
       tex: {
         inlineMath: [['$', '$'], ['\\(', '\\)']]
@@ -1994,107 +1718,73 @@ Table 7: Kept optimisation and runtime scores (<code>optimisation</code> block)
         fontCache: 'global'
       }
     };
-    </script><!-- tinytable mathjax end --><script src="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.js"></script><script>
-      // Create table-specific functions using external factory
-      const tableFns_twx18fffh1rst9s01505 = TinyTable.createTableFunctions("tinytable_twx18fffh1rst9s01505");
-      // tinytable span after
-      window.addEventListener('load', function () { tableFns_twx18fffh1rst9s01505.spanCell(7, 1, 1, 5) })
-      window.addEventListener('load', function () { tableFns_twx18fffh1rst9s01505.spanCell(5, 1, 1, 5) })
-      window.addEventListener('load', function () { tableFns_twx18fffh1rst9s01505.spanCell(1, 1, 1, 5) })
-      window.addEventListener('load', function () {
-          var cellsToStyle = [
-            // tinytable style arrays after
-          { positions: [ { i: '9', j: 1 }, { i: '9', j: 2 }, { i: '9', j: 3 }, { i: '9', j: 4 }, { i: '9', j: 5 } ], css_id: 'tinytable_css_t769711scwrbullzrh38',},
-          { positions: [ { i: '0', j: 1 }, { i: '0', j: 2 }, { i: '0', j: 3 }, { i: '0', j: 4 }, { i: '0', j: 5 } ], css_id: 'tinytable_css_x5dv87p4oykifhnkr03a',},
-          ];
-
-          // Loop over the arrays to style the cells
-          cellsToStyle.forEach(function (group) {
-              group.positions.forEach(function (cell) {
-                  tableFns_twx18fffh1rst9s01505.styleCell(cell.i, cell.j, group.css_id);
-              });
-          });
-      });
-    </script><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.css">
+    </script><!-- tinytable mathjax end --><script src="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@e1962c53e1a4580d52476ab6b6c5336504022eec/inst/assets/tinytable.js"></script><script>
+      // The table is complete without scripts. Only adapt rules to live theme changes.
+      if (window.TinyTableRules) {
+        window.TinyTableRules.tables.add("tinytable_wxo92p9mgfggvadee2zn");
+        window.addEventListener("load", window.TinyTableRules.watch, { once: true });
+      }
+    </script><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@e1962c53e1a4580d52476ab6b6c5336504022eec/inst/assets/tinytable.css">
 <style>
-    /* tinytable css entries after */
-    #tinytable_twx18fffh1rst9s01505 td.tinytable_css_t769711scwrbullzrh38, #tinytable_twx18fffh1rst9s01505 th.tinytable_css_t769711scwrbullzrh38 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
-    #tinytable_twx18fffh1rst9s01505 td.tinytable_css_x5dv87p4oykifhnkr03a, #tinytable_twx18fffh1rst9s01505 th.tinytable_css_x5dv87p4oykifhnkr03a {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
+    #tinytable_wxo92p9mgfggvadee2zn td.tinytable_css_1, #tinytable_wxo92p9mgfggvadee2zn th.tinytable_css_1 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
+    #tinytable_wxo92p9mgfggvadee2zn td.tinytable_css_2, #tinytable_wxo92p9mgfggvadee2zn th.tinytable_css_2 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
     </style>
 <div class="container">
-      <table class="table tinytable" id="tinytable_twx18fffh1rst9s01505" style="table-layout: fixed; width: 100% !important; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
+      <table class="table tinytable" id="tinytable_wxo92p9mgfggvadee2zn" style="table-layout: fixed; width: 100% !important; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
 <thead><tr>
-<th scope="col" data-row="0" data-col="1">Metric</th>
-                <th scope="col" data-row="0" data-col="2">Formula</th>
-                <th scope="col" data-row="0" data-col="3">Bounds</th>
-                <th scope="col" data-row="0" data-col="4">Captures</th>
-                <th scope="col" data-row="0" data-col="5">Pros_cons</th>
+<th scope="col" data-row="0" data-col="1" class="tinytable_css_2">Metric</th>
+                <th scope="col" data-row="0" data-col="2" class="tinytable_css_2">Formula</th>
+                <th scope="col" data-row="0" data-col="3" class="tinytable_css_2">Bounds</th>
+                <th scope="col" data-row="0" data-col="4" class="tinytable_css_2">Captures</th>
+                <th scope="col" data-row="0" data-col="5" class="tinytable_css_2">Pros_cons</th>
               </tr></thead>
 <tbody>
-<tr>
-<td data-row="1" data-col="1">Convergence</td>
-                  <td data-row="1" data-col="2">Convergence</td>
-                  <td data-row="1" data-col="3">Convergence</td>
-                  <td data-row="1" data-col="4">Convergence</td>
-                  <td data-row="1" data-col="5">Convergence</td>
-                </tr>
+<tr><td data-row="1" data-col="1" rowspan="1" colspan="5">Convergence</td></tr>
 <tr>
 <td data-row="2" data-col="1">Numerical convergence (<code>numerical_converged</code>)</td>
-                  <td data-row="2" data-col="2">finite simplex return; no solver error</td>
-                  <td data-row="2" data-col="3">rate in \([0,1]\) (ideal \(1\))</td>
-                  <td data-row="2" data-col="4">Operational reliability of the solver return</td>
-                  <td data-row="2" data-col="5">Mandatory runtime check. A finite \(p\) need not be stationary.</td>
-                </tr>
+<td data-row="2" data-col="2">finite simplex return; no solver error</td>
+<td data-row="2" data-col="3">rate in \([0,1]\) (ideal \(1\))</td>
+<td data-row="2" data-col="4">Operational reliability of the solver return</td>
+<td data-row="2" data-col="5">Mandatory runtime check. A finite \(p\) need not be stationary.</td>
+</tr>
 <tr>
 <td data-row="3" data-col="1">Theoretical convergence (<code>theoretical_converged</code>)</td>
-                  <td data-row="3" data-col="2">\(\ell(p^{\star})-\ell(\hat p)\le 10^{-3}\)</td>
-                  <td data-row="3" data-col="3">rate in \([0,1]\) (ideal \(1\))</td>
-                  <td data-row="3" data-col="4">Whether \(\hat p\) attains (nearly) the generating likelihood</td>
-                  <td data-row="3" data-col="5">Detects poor modes when \(p^{\star}\) is known. Proxy, not global uniqueness.</td>
-                </tr>
+<td data-row="3" data-col="2">\(\ell(p^{\star})-\ell(\hat p)\le 10^{-3}\)</td>
+<td data-row="3" data-col="3">rate in \([0,1]\) (ideal \(1\))</td>
+<td data-row="3" data-col="4">Whether \(\hat p\) attains (nearly) the generating likelihood</td>
+<td data-row="3" data-col="5">Detects poor modes when \(p^{\star}\) is known. Proxy, not global uniqueness.</td>
+</tr>
 <tr>
 <td data-row="4" data-col="1">KKT / projected-score residual (<code>kkt_residual</code>)</td>
-                  <td data-row="4" data-col="2">\(\|\Pi_\Delta(\hat p+\nabla_p\ell)-\hat p\|_2\)</td>
-                  <td data-row="4" data-col="3">\([0,\infty)\); \(0\) is first-order stationary</td>
-                  <td data-row="4" data-col="4">Simplex KKT first-order residual, including faces</td>
-                  <td data-row="4" data-col="5">Boundary-aware; solver-independent. Small residual is not global optimality.</td>
-                </tr>
-<tr>
-<td data-row="5" data-col="1">Likelihood</td>
-                  <td data-row="5" data-col="2">Likelihood</td>
-                  <td data-row="5" data-col="3">Likelihood</td>
-                  <td data-row="5" data-col="4">Likelihood</td>
-                  <td data-row="5" data-col="5">Likelihood</td>
-                </tr>
+<td data-row="4" data-col="2">\(\|\Pi_\Delta(\hat p+\nabla_p\ell)-\hat p\|_2\)</td>
+<td data-row="4" data-col="3">\([0,\infty)\); \(0\) is first-order stationary</td>
+<td data-row="4" data-col="4">Simplex KKT first-order residual, including faces</td>
+<td data-row="4" data-col="5">Boundary-aware; solver-independent. Small residual is not global optimality.</td>
+</tr>
+<tr><td data-row="5" data-col="1" rowspan="1" colspan="5">Likelihood</td></tr>
 <tr>
 <td data-row="6" data-col="1">Log-likelihood regret (<code>loglik_regret</code>)</td>
-                  <td data-row="6" data-col="2">\(\ell(p^{\star})-\ell(\hat p)\)</td>
-                  <td data-row="6" data-col="3">\((-\infty,\infty)\); \(0\) matches \(\ell(p^{\star})\)</td>
-                  <td data-row="6" data-col="4">Likelihood gap to the data-generating composition</td>
-                  <td data-row="6" data-col="5">Scale-free comparison of modes. Requires \(p^{\star}\) and \(\Sigma\).</td>
-                </tr>
-<tr>
-<td data-row="7" data-col="1">Runtime</td>
-                  <td data-row="7" data-col="2">Runtime</td>
-                  <td data-row="7" data-col="3">Runtime</td>
-                  <td data-row="7" data-col="4">Runtime</td>
-                  <td data-row="7" data-col="5">Runtime</td>
-                </tr>
+<td data-row="6" data-col="2">\(\ell(p^{\star})-\ell(\hat p)\)</td>
+<td data-row="6" data-col="3">\((-\infty,\infty)\); \(0\) matches \(\ell(p^{\star})\)</td>
+<td data-row="6" data-col="4">Likelihood gap to the data-generating composition</td>
+<td data-row="6" data-col="5">Scale-free comparison of modes. Requires \(p^{\star}\) and \(\Sigma\).</td>
+</tr>
+<tr><td data-row="7" data-col="1" rowspan="1" colspan="5">Runtime</td></tr>
 <tr>
 <td data-row="8" data-col="1">Elapsed time (<code>elapsed_sec</code>)</td>
-                  <td data-row="8" data-col="2">worker elapsed seconds for one column of \(Y\)</td>
-                  <td data-row="8" data-col="3">\([0,\infty)\)</td>
-                  <td data-row="8" data-col="4">Per-sample computational cost</td>
-                  <td data-row="8" data-col="5">Direct utility. Hardware-dependent; report median / IQR.</td>
-                </tr>
+<td data-row="8" data-col="2">worker elapsed seconds for one column of \(Y\)</td>
+<td data-row="8" data-col="3">\([0,\infty)\)</td>
+<td data-row="8" data-col="4">Per-sample computational cost</td>
+<td data-row="8" data-col="5">Direct utility. Hardware-dependent; report median / IQR.</td>
+</tr>
 <tr>
-<td data-row="9" data-col="1">Peak memory (<code>memory_bytes</code>)</td>
-                  <td data-row="9" data-col="2">
+<td data-row="9" data-col="1" class="tinytable_css_1">Peak memory (<code>memory_bytes</code>)</td>
+<td data-row="9" data-col="2" class="tinytable_css_1">
 <code>ps::ps_memory_full_info()$pss</code> in the worker</td>
-                  <td data-row="9" data-col="3">\([0,\infty)\) bytes</td>
-                  <td data-row="9" data-col="4">Per-sample memory footprint (PSS, not summed RSS)</td>
-                  <td data-row="9" data-col="5">Avoids double-counting shared pages. Still machine-dependent.</td>
-                </tr>
+<td data-row="9" data-col="3" class="tinytable_css_1">\([0,\infty)\) bytes</td>
+<td data-row="9" data-col="4" class="tinytable_css_1">Per-sample memory footprint (PSS, not summed RSS)</td>
+<td data-row="9" data-col="5" class="tinytable_css_1">Avoids double-counting shared pages. Still machine-dependent.</td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -2111,7 +1801,7 @@ Table 8: ILR score and Hessian extrema are now stored on <code>optimisation</co
 </figcaption><div aria-describedby="tbl-metrics-opt-other-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
 <!-- tinytable mathjax start -->
-    <script id="MathJax-script" async="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script><script>
+    <script id="MathJax-script" async="" src="https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js"></script><script>
     MathJax = {
       tex: {
         inlineMath: [['$', '$'], ['\\(', '\\)']]
@@ -2120,102 +1810,61 @@ Table 8: ILR score and Hessian extrema are now stored on <code>optimisation</co
         fontCache: 'global'
       }
     };
-    </script><!-- tinytable mathjax end --><script src="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.js"></script><script>
-      // Create table-specific functions using external factory
-      const tableFns_jmiak536eyegk3dzhlm3 = TinyTable.createTableFunctions("tinytable_jmiak536eyegk3dzhlm3");
-      // tinytable span after
-      window.addEventListener('load', function () { tableFns_jmiak536eyegk3dzhlm3.spanCell(7, 1, 1, 5) })
-      window.addEventListener('load', function () { tableFns_jmiak536eyegk3dzhlm3.spanCell(5, 1, 1, 5) })
-      window.addEventListener('load', function () { tableFns_jmiak536eyegk3dzhlm3.spanCell(3, 1, 1, 5) })
-      window.addEventListener('load', function () { tableFns_jmiak536eyegk3dzhlm3.spanCell(1, 1, 1, 5) })
-      window.addEventListener('load', function () {
-          var cellsToStyle = [
-            // tinytable style arrays after
-          { positions: [ { i: '8', j: 1 }, { i: '8', j: 2 }, { i: '8', j: 3 }, { i: '8', j: 4 }, { i: '8', j: 5 } ], css_id: 'tinytable_css_fviq9biiimft65yrvd71',},
-          { positions: [ { i: '0', j: 1 }, { i: '0', j: 2 }, { i: '0', j: 3 }, { i: '0', j: 4 }, { i: '0', j: 5 } ], css_id: 'tinytable_css_g3iobiqpyvr32te9o8i4',},
-          ];
-
-          // Loop over the arrays to style the cells
-          cellsToStyle.forEach(function (group) {
-              group.positions.forEach(function (cell) {
-                  tableFns_jmiak536eyegk3dzhlm3.styleCell(cell.i, cell.j, group.css_id);
-              });
-          });
-      });
-    </script><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.css">
+    </script><!-- tinytable mathjax end --><script src="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@e1962c53e1a4580d52476ab6b6c5336504022eec/inst/assets/tinytable.js"></script><script>
+      // The table is complete without scripts. Only adapt rules to live theme changes.
+      if (window.TinyTableRules) {
+        window.TinyTableRules.tables.add("tinytable_j96jgbdiap55llrh1yzr");
+        window.addEventListener("load", window.TinyTableRules.watch, { once: true });
+      }
+    </script><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@e1962c53e1a4580d52476ab6b6c5336504022eec/inst/assets/tinytable.css">
 <style>
-    /* tinytable css entries after */
-    #tinytable_jmiak536eyegk3dzhlm3 td.tinytable_css_fviq9biiimft65yrvd71, #tinytable_jmiak536eyegk3dzhlm3 th.tinytable_css_fviq9biiimft65yrvd71 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
-    #tinytable_jmiak536eyegk3dzhlm3 td.tinytable_css_g3iobiqpyvr32te9o8i4, #tinytable_jmiak536eyegk3dzhlm3 th.tinytable_css_g3iobiqpyvr32te9o8i4 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
+    #tinytable_j96jgbdiap55llrh1yzr td.tinytable_css_1, #tinytable_j96jgbdiap55llrh1yzr th.tinytable_css_1 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
+    #tinytable_j96jgbdiap55llrh1yzr td.tinytable_css_2, #tinytable_j96jgbdiap55llrh1yzr th.tinytable_css_2 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
     </style>
 <div class="container">
-      <table class="table tinytable" id="tinytable_jmiak536eyegk3dzhlm3" style="table-layout: fixed; width: 100% !important; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
+      <table class="table tinytable" id="tinytable_j96jgbdiap55llrh1yzr" style="table-layout: fixed; width: 100% !important; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
 <thead><tr>
-<th scope="col" data-row="0" data-col="1">Metric</th>
-                <th scope="col" data-row="0" data-col="2">Formula</th>
-                <th scope="col" data-row="0" data-col="3">Bounds</th>
-                <th scope="col" data-row="0" data-col="4">Captures</th>
-                <th scope="col" data-row="0" data-col="5">Why_not</th>
+<th scope="col" data-row="0" data-col="1" class="tinytable_css_2">Metric</th>
+                <th scope="col" data-row="0" data-col="2" class="tinytable_css_2">Formula</th>
+                <th scope="col" data-row="0" data-col="3" class="tinytable_css_2">Bounds</th>
+                <th scope="col" data-row="0" data-col="4" class="tinytable_css_2">Captures</th>
+                <th scope="col" data-row="0" data-col="5" class="tinytable_css_2">Why_not</th>
               </tr></thead>
 <tbody>
-<tr>
-<td data-row="1" data-col="1">ILR geometry</td>
-                  <td data-row="1" data-col="2">ILR geometry</td>
-                  <td data-row="1" data-col="3">ILR geometry</td>
-                  <td data-row="1" data-col="4">ILR geometry</td>
-                  <td data-row="1" data-col="5">ILR geometry</td>
-                </tr>
+<tr><td data-row="1" data-col="1" rowspan="1" colspan="5">ILR geometry</td></tr>
 <tr>
 <td data-row="2" data-col="1">ILR score norm (<code>score_norm</code>)</td>
-                  <td data-row="2" data-col="2">\(\|\nabla_{z}\tilde\ell(\hat z)\|_2=\|J_{\psi}^{\top}\nabla_p\ell\|_2\)</td>
-                  <td data-row="2" data-col="3">\([0,\infty)\); \(0\) is interior stationarity</td>
-                  <td data-row="2" data-col="4">Unconstrained first-order residual in ILR coordinates</td>
-                  <td data-row="2" data-col="5">Interior equivalent of KKT, but the Jacobian degenerates on faces (<a href="#nte-kkt-ilr-hessian">@nte-kkt-ilr-hessian</a>).</td>
-                </tr>
-<tr>
-<td data-row="3" data-col="1">Curvature</td>
-                  <td data-row="3" data-col="2">Curvature</td>
-                  <td data-row="3" data-col="3">Curvature</td>
-                  <td data-row="3" data-col="4">Curvature</td>
-                  <td data-row="3" data-col="5">Curvature</td>
-                </tr>
+<td data-row="2" data-col="2">\(\|\nabla_{z}\tilde\ell(\hat z)\|_2=\|J_{\psi}^{\top}\nabla_p\ell\|_2\)</td>
+<td data-row="2" data-col="3">\([0,\infty)\); \(0\) is interior stationarity</td>
+<td data-row="2" data-col="4">Unconstrained first-order residual in ILR coordinates</td>
+<td data-row="2" data-col="5">Interior equivalent of KKT, but the Jacobian degenerates on faces (<a href="#nte-kkt-ilr-hessian">@nte-kkt-ilr-hessian</a>).</td>
+</tr>
+<tr><td data-row="3" data-col="1" rowspan="1" colspan="5">Curvature</td></tr>
 <tr>
 <td data-row="4" data-col="1">Tangent / ILR \(\lambda_{\min},\lambda_{\max}(H)\) (<code>min_eigenvalue</code>, <code>max_eigenvalue</code>)</td>
-                  <td data-row="4" data-col="2">\(\lambda_{\min}(H_z),\lambda_{\max}(H_z)\) of <code><a href="../reference/hessian_loglik_constrained.html">hessian_loglik_constrained()</a></code>
+<td data-row="4" data-col="2">\(\lambda_{\min}(H_z),\lambda_{\max}(H_z)\) of <code><a href="../reference/hessian_loglik_constrained.html">hessian_loglik_constrained()</a></code>
 </td>
-                  <td data-row="4" data-col="3">unbounded; both \(&lt;0\) at a local maximum</td>
-                  <td data-row="4" data-col="4">Local max versus saddle in the ILR chart</td>
-                  <td data-row="4" data-col="5">Local only; <code>local_maximum</code> is a flag on <code><a href="../reference/boundary_diagnostics.html">boundary_diagnostics()</a></code>, not a column of <code>optimisation</code>.</td>
-                </tr>
-<tr>
-<td data-row="5" data-col="1">Speed</td>
-                  <td data-row="5" data-col="2">Speed</td>
-                  <td data-row="5" data-col="3">Speed</td>
-                  <td data-row="5" data-col="4">Speed</td>
-                  <td data-row="5" data-col="5">Speed</td>
-                </tr>
+<td data-row="4" data-col="3">unbounded; both \(&lt;0\) at a local maximum</td>
+<td data-row="4" data-col="4">Local max versus saddle in ILR coordinates</td>
+<td data-row="4" data-col="5">Local only; <code>local_maximum</code> is a flag on <code><a href="../reference/boundary_diagnostics.html">boundary_diagnostics()</a></code>, not a column of <code>optimisation</code>.</td>
+</tr>
+<tr><td data-row="5" data-col="1" rowspan="1" colspan="5">Speed</td></tr>
 <tr>
 <td data-row="6" data-col="1">End-to-end wall time of the parallel job</td>
-                  <td data-row="6" data-col="2">clock around <code><a href="../reference/deconvolute_ratios.html">deconvolute_ratios()</a></code>
+<td data-row="6" data-col="2">clock around <code><a href="../reference/deconvolute_ratios.html">deconvolute_ratios()</a></code>
 </td>
-                  <td data-row="6" data-col="3">\([0,\infty)\)</td>
-                  <td data-row="6" data-col="4">Throughput of the whole Monte Carlo job</td>
-                  <td data-row="6" data-col="5">Confounds scheduling with per-sample cost.</td>
-                </tr>
+<td data-row="6" data-col="3">\([0,\infty)\)</td>
+<td data-row="6" data-col="4">Throughput of the whole Monte Carlo job</td>
+<td data-row="6" data-col="5">Confounds scheduling with per-sample cost.</td>
+</tr>
+<tr><td data-row="7" data-col="1" rowspan="1" colspan="5">Memory</td></tr>
 <tr>
-<td data-row="7" data-col="1">Memory</td>
-                  <td data-row="7" data-col="2">Memory</td>
-                  <td data-row="7" data-col="3">Memory</td>
-                  <td data-row="7" data-col="4">Memory</td>
-                  <td data-row="7" data-col="5">Memory</td>
-                </tr>
-<tr>
-<td data-row="8" data-col="1">Sum of worker RSS</td>
-                  <td data-row="8" data-col="2">sum of per-worker RSS</td>
-                  <td data-row="8" data-col="3">\([0,\infty)\)</td>
-                  <td data-row="8" data-col="4">Naive memory sum under fork</td>
-                  <td data-row="8" data-col="5">Double-counts copy-on-write pages.</td>
-                </tr>
+<td data-row="8" data-col="1" class="tinytable_css_1">Sum of worker RSS</td>
+<td data-row="8" data-col="2" class="tinytable_css_1">sum of per-worker RSS</td>
+<td data-row="8" data-col="3" class="tinytable_css_1">\([0,\infty)\)</td>
+<td data-row="8" data-col="4" class="tinytable_css_1">Naive memory sum under fork</td>
+<td data-row="8" data-col="5" class="tinytable_css_1">Double-counts copy-on-write pages.</td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -2231,7 +1880,7 @@ Table 8: ILR score and Hessian extrema are now stored on <code>optimisation</co
 <p><strong>Note 14: Interior ILR stationarity, projected KKT residual, and Hessian curvature</strong></p>
 <p>Three numbers are easy to confuse. They answer different questions, and only the second is the default <code>kkt_residual</code> column.</p>
 <p><strong>Ambient score.</strong> DeCovarT differentiates <span class="math inline">\ell(\boldsymbol{p})</span> with <span class="math inline">\boldsymbol{p}</span> treated as free coordinates (<code><a href="../reference/gradient_loglik_unconstrained.html">gradient_loglik_unconstrained()</a></code>). On the simplex that vector need <strong>not</strong> vanish at a maximum. An interior stationary point satisfies <span class="math inline">g_1=\cdots=g_J=\lambda</span>: every feasible direction <span class="math inline">\boldsymbol{d}</span> has <span class="math inline">\mathbf{1}^{\top}\boldsymbol{d}=0</span>, so <span class="math inline">\boldsymbol{g}^{\top}\boldsymbol{d}=0</span> as soon as <span class="math inline">\boldsymbol{g}</span> is constant. Reporting <span class="math inline">\|\nabla_p\ell\|_2</span> is therefore a bad convergence diagnostic.</p>
-<p><strong>Interior ILR score.</strong> Native DeCovarT solvers optimise in isometric log-ratio coordinates <span class="math inline">z=\mathrm{ilr}(\boldsymbol{p})</span> (Helmert chart). The unconstrained first-order condition is <span class="math inline">\nabla_z\tilde\ell(\hat z)=0</span>, implemented as <code>score_norm</code> in <code><a href="../reference/boundary_diagnostics.html">boundary_diagnostics()</a></code>: <span class="math inline">\nabla_z\tilde\ell=J_{\psi}^{\top}\nabla_p\ell</span>. For <span class="math inline">p_j&gt;0</span>, <span class="math inline">J_{\psi}^{\top}g=0</span> if and only if <span class="math inline">P_T g=0</span> with <span class="math inline">P_T=I-J^{-1}\mathbf{1}\mathbf{1}^{\top}</span>, because the columns of <span class="math inline">J_{\psi}</span> span the simplex tangent space. The <strong>norms are not the same</strong>: <span class="math inline">\|J_{\psi}^{\top}g\|_2\neq\|P_T g\|_2</span> in general. Near a face, <span class="math inline">p_j\to 0</span> and <span class="math inline">\|z\|\to\infty</span>; entries of <span class="math inline">J_{\psi}</span> contain factors of <span class="math inline">p_j</span>, so <span class="math inline">\|\nabla_z\tilde\ell\|</span> can look small because the chart is flattening rather than because the ambient KKT violation is small. <code><a href="../reference/boundary_diagnostics.html">boundary_diagnostics()</a></code> therefore <strong>skips</strong> <code>score_norm</code> when <span class="math inline">\min_j\hat p_j</span> is below <code>boundary_tol</code>.</p>
+<p><strong>Interior ILR score.</strong> Native DeCovarT solvers optimise in isometric log-ratio coordinates <span class="math inline">z=\mathrm{ilr}(\boldsymbol{p})</span> (ILR transformation with the Helmert basis). The unconstrained first-order condition is <span class="math inline">\nabla_z\tilde\ell(\hat z)=0</span>, implemented as <code>score_norm</code> in <code><a href="../reference/boundary_diagnostics.html">boundary_diagnostics()</a></code>: <span class="math inline">\nabla_z\tilde\ell=J_{\psi}^{\top}\nabla_p\ell</span>. For <span class="math inline">p_j&gt;0</span>, <span class="math inline">J_{\psi}^{\top}g=0</span> if and only if <span class="math inline">P_T g=0</span> with <span class="math inline">P_T=I-J^{-1}\mathbf{1}\mathbf{1}^{\top}</span>, because the columns of <span class="math inline">J_{\psi}</span> span the simplex tangent space. The <strong>norms are not the same</strong>: <span class="math inline">\|J_{\psi}^{\top}g\|_2\neq\|P_T g\|_2</span> in general. Near a face, <span class="math inline">p_j\to 0</span> and <span class="math inline">\|z\|\to\infty</span>; entries of <span class="math inline">J_{\psi}</span> contain factors of <span class="math inline">p_j</span>, so <span class="math inline">\|\nabla_z\tilde\ell\|</span> can look small because the transformation is flattening rather than because the ambient KKT violation is small. <code><a href="../reference/boundary_diagnostics.html">boundary_diagnostics()</a></code> therefore <strong>skips</strong> <code>score_norm</code> when <span class="math inline">\min_j\hat p_j</span> is below <code>boundary_tol</code>.</p>
 <p><strong>Projected-score / KKT residual (headline).</strong> For maximisation, <span class="math display">
 R_{\alpha}(\boldsymbol{p})
 =
@@ -2260,12 +1909,12 @@ R_{\alpha}(\boldsymbol{p})
 </div>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-simulation-outcomes-venn-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure 7: Euler diagram of the three ADEMP solver outcomes. Numerical failure (solver crash or a non-finite simplex) implies theoretical failure, so the red disc sits inside the amber set. Theoretical success is the disjoint green disc. Stacked bars in <code>output/fig02/performance_visualisations/convergence_stacked.pdf</code> and the fig03 counterpart count these three categories on the same corner layout as the Wald forest.
+Figure 7: Euler diagram of the three ADEMP solver outcomes. Numerical failure (solver crash or a non-finite simplex) implies theoretical failure, so the red disc sits inside the amber set. Theoretical success is the disjoint green disc. Stacked bars in <code>output/B3_bivariate_population/performance_visualisations/convergence_stacked.pdf</code> count these three categories on the same corner layout as the Wald forest.
 </figcaption></figure>
 </div>
 </section><section class="level2"><h3 id="zoom-on-the-coverage-rate-and-derivation-of-the-intervals">Zoom on the coverage rate, and derivation of the intervals<a class="anchor" aria-label="anchor" href="#zoom-on-the-coverage-rate-and-derivation-of-the-intervals"></a>
 </h3>
-<p>Wilson is the default interval around the <em>estimated coverage rate</em> <span class="math inline">\hat\pi=X/N</span>, not the interval for <span class="math inline">\hat p_j</span> <span class="citation" data-cites="wilsonProbableInferenceLaw1927">(<a href="#ref-wilsonProbableInferenceLaw1927" role="doc-biblioref">Wilson 1927</a>)</span>. The interval <em>for</em> <span class="math inline">p_j</span> on an interior composition is the ILR delta-method Wald interval from <a href="../reference/vcov_ilr_population.html"><code>vcov_ilr_population()</code></a> / <a href="../reference/fit_population.html"><code>confint.decovart_fit()</code></a>: expected Fisher information of the Gaussian convolution, pulled back through the isometric log-ratio chart — not the observed Hessian of a Newton step, and not an ALR chart. Wald and Agresti–Coull <span class="citation" data-cites="agrestiApproximateBetterExact1998">(<a href="#ref-agrestiApproximateBetterExact1998" role="doc-biblioref">Agresti and Coull 1998</a>)</span> are available through <code>coverage_interval</code> for the binomial <em>rate</em>. Bias-eliminated coverage (covering <span class="math inline">\bar{\hat\theta}</span> rather than <span class="math inline">\theta</span>) is not implemented; report ordinary coverage and bias side by side instead. <a href="#nte-binomial-coverage-ci" class="quarto-xref">Note 16</a> summarises exact, asymptotic, and optimisation-based constructions for that binomial rate.</p>
+<p>Wilson is the default interval around the <em>estimated coverage rate</em> <span class="math inline">\hat\pi=X/N</span>, not the interval for <span class="math inline">\hat p_j</span> <span class="citation" data-cites="wilsonProbableInferenceLaw1927">(<a href="#ref-wilsonProbableInferenceLaw1927" role="doc-biblioref">Wilson 1927</a>)</span>. The interval <em>for</em> <span class="math inline">p_j</span> on an interior composition is the ILR delta-method Wald interval from <a href="../reference/vcov_ilr_population.html"><code>vcov_ilr_population()</code></a> / <a href="../reference/fit_population.html"><code>confint.decovart_fit()</code></a>: expected Fisher information of the Gaussian convolution, pulled back through the isometric log-ratio transformation — not the observed Hessian of a Newton step, and not an ALR transformation. Wald and Agresti–Coull <span class="citation" data-cites="agrestiApproximateBetterExact1998">(<a href="#ref-agrestiApproximateBetterExact1998" role="doc-biblioref">Agresti and Coull 1998</a>)</span> are available through <code>coverage_interval</code> for the binomial <em>rate</em>. Bias-eliminated coverage (covering <span class="math inline">\bar{\hat\theta}</span> rather than <span class="math inline">\theta</span>) is not implemented; report ordinary coverage and bias side by side instead. <a href="#nte-binomial-coverage-ci" class="quarto-xref">Note 16</a> summarises exact, asymptotic, and optimisation-based constructions for that binomial rate.</p>
 <div id="nte-binomial-coverage-ci">
 <div class="decovart-callout callout-note">
 <blockquote>
@@ -2287,7 +1936,7 @@ Figure 7: Euler diagram of the three ADEMP solver outcomes. Numerical failure (
 <a class="anchor" aria-label="anchor" href="#sec-mc-qq"></a>
 </h3>
 <p>Batardière, Chiquet and Mariadassou inspect studentised variational estimates against <span class="math inline">N(0,1)</span> with Q-Q plots and a one-sample Kolmogorov–Smirnov test <span class="citation" data-cites="batardiereEvaluatingParameterUncertainty2024">(<a href="#ref-batardiereEvaluatingParameterUncertainty2024" role="doc-biblioref">Batardière et al. 2024</a>)</span>. The same two displays are useful here, with one modelling caveat: DeCovarT’s <span class="math inline">\hat{\boldsymbol{p}}</span> is a constrained maximum-likelihood estimator of the Gaussian convolution, so first-order MLE theory applies on the interior of the simplex. Their sandwich correction is for a <em>variational</em> estimator of a Poisson-log-normal latent-variable model, which is not itself an MLE and does not inherit those consistency guarantees <span class="citation" data-cites="westlingPredictionFrameworkInference2019">(<a href="#ref-westlingPredictionFrameworkInference2019" role="doc-biblioref">Westling and McCormick 2019</a>)</span>. Do not treat the two studentisations as interchangeable.</p>
-<p>Q-Q plots of the <strong>whitened ILR</strong> coordinates <span class="math inline">W=I_{\boldsymbol{z}}(p^{\star})^{1/2}(\hat{\boldsymbol{z}}-\boldsymbol{z}^{\star})</span> use a single tail-sensitive <code>qqplotr</code> band <span class="citation" data-cites="aldorNoimanPowerSee2013">(<a href="#ref-aldorNoimanPowerSee2013" role="doc-biblioref">Aldor-Noiman et al. 2013</a>)</span> calibrated to the theoretical <span class="math inline">N(0,1)</span> law (<code>identity = TRUE</code>, <code>mu = 0</code>, <code>sigma = 1</code>; not detrended). Colour and fill distinguish L-BFGS, Marquardt–Levenberg and Newton–Raphson; gradient and simulated annealing are omitted. A companion PDF Q-Q-plots the joint Mahalanobis statistic <span class="math inline">D^{2}=W^{\mathsf{T}}W</span> against <span class="math inline">\chi^{2}_{J-1}</span>. The KS lollipops report one <span class="math inline">p</span>-value per scenario <span class="math inline">\times</span> solver: below <span class="math inline">0.05</span> we reject normality at the conventional 5% level. <code>qqplotr</code> needs system <code>libfftw3</code>. The books are <code>output/fig02/performance_visualisations/qq_normal.pdf</code>, <code>qq_chi2.pdf</code> and <code>ks_normal.pdf</code> (and the fig03 counterparts).</p>
+<p>Q-Q plots of the <strong>whitened ILR</strong> coordinates <span class="math inline">W=I_{\boldsymbol{z}}(p^{\star})^{1/2}(\hat{\boldsymbol{z}}-\boldsymbol{z}^{\star})</span> use a single tail-sensitive <code>qqplotr</code> band <span class="citation" data-cites="aldorNoimanPowerSee2013">(<a href="#ref-aldorNoimanPowerSee2013" role="doc-biblioref">Aldor-Noiman et al. 2013</a>)</span> calibrated to the theoretical <span class="math inline">N(0,1)</span> law (<code>identity = TRUE</code>, <code>mu = 0</code>, <code>sigma = 1</code>; not detrended). Colour and fill distinguish L-BFGS, Marquardt–Levenberg and Newton–Raphson; gradient and simulated annealing are omitted. A companion PDF Q-Q-plots the joint Mahalanobis statistic <span class="math inline">D^{2}=W^{\mathsf{T}}W</span> against <span class="math inline">\chi^{2}_{J-1}</span>. The KS lollipops report one <span class="math inline">p</span>-value per scenario <span class="math inline">\times</span> solver: below <span class="math inline">0.05</span> we reject normality at the conventional 5% level. <code>qqplotr</code> needs system <code>libfftw3</code>. The books are <code>output/B3_bivariate_population/performance_visualisations/qq_normal.pdf</code>, <code>qq_chi2.pdf</code> and <code>ks_normal.pdf</code>.</p>
 <div id="fig-qqplot-explainer" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><div aria-describedby="fig-qqplot-explainer-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <a href="https://datainterview.com" class="external-link"><img src="figures/fig-qqplot-explainer.png"></a>
@@ -2317,6 +1966,7 @@ Figure 8: Q-Q plots: points hug the diagonal when the normal assumption holds, 
 <li>
 <strong>Cellular compositions.</strong> Choose <span class="math inline">\boldsymbol{p}</span> on a Shannon grid from uniform (<span class="math inline">H^{\star}=1</span>) to near-pure (<span class="math inline">H^{\star}\approx 0</span>), matching the <code>SimBu</code> fraction vocabulary when comparing to pseudo-bulk tools (<a href="#fig-simbu-entropy" class="quarto-xref">Figure 4</a>).</li>
 </ol>
+<p>The size of the pseudo-bulk matters as much as its composition. A pseudo-bulk of 500 cells has a relative noise about <span class="math inline">\sqrt{10^4/500}\approx4.5</span> times larger than a bulk of <span class="math inline">10^4</span> cells (<!-- chk: V47c -->ledger V47c), so deconvolution looks harder on it at the same composition. A biological explanation, that a real bulk averages part of the intrinsic variability of the cell types, is untested.</p>
 <p>See <a href="#nte-benchmark-spec" class="quarto-xref">Note 18</a> for a compact factorial checklist.</p>
 <div id="nte-benchmark-spec">
 <div class="decovart-callout callout-important">
@@ -2633,34 +2283,6 @@ Wu, Qiuyu, and Xiangyu Luo. 2022. <span>‘Estimating Heterogeneous Gene Regulat
 
 
 
-  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script><script src="mermaid-init.js"></script><script>
-(function () {
-  var TOC_LEVELS = 4;
-  if (!window.Toc || !window.Toc.helpers) return;
-  var h = window.Toc.helpers;
-  h.getHeadings = function ($scope, topLevel) {
-    var sel = [];
-    for (var l = topLevel; l < topLevel + TOC_LEVELS && l <= 6; l++) sel.push("h" + l);
-    return this.findOrFilter($scope, sel.join(","));
-  };
-  h.populateNav = function ($topContext, topLevel, $headings) {
-    var helpers = this, stack = [];
-    $headings.each(function (i, el) {
-      var level = helpers.getNavLevel(el);
-      var $item = helpers.generateNavItem(el);
-      while (stack.length && stack[stack.length - 1].level >= level) stack.pop();
-      if (!stack.length) {
-        $topContext.append($item);
-      } else {
-        var $parent = stack[stack.length - 1].$item;
-        var $list = $parent.children("ul").last();
-        if (!$list.length) $list = helpers.createChildNavList($parent);
-        $list.append($item);
-      }
-      stack.push({ level: level, $item: $item });
-    });
-  };
-})();
-</script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script><script src="../mermaid-init.js"></script><script src="../toc-depth.js"></script>
 </body>
 </html>

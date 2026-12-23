@@ -4,7 +4,8 @@ Second stage of the group comparison. Bulk \\i\\ contributes its ILR
 estimate \\\hat{\boldsymbol{\rho}}\_i\\ and covariance
 \\\boldsymbol{U}\_i\\ (`vcov_rho` of
 [`deconvolute_single_cell()`](https://bastienchassagnol.github.io/DeCovarT/reference/deconvolute_single_cell.md),
-which already carries the estimation of the two scales). With
+which already carries the estimation of the two scales). Fit the bulks
+with `optimiser = "newton"`: an exact zero has no ILR coordinates. With
 \\D_i=\mathbb{I}(\text{bulk } i\text{ is treated})\\, \$\$
 \boldsymbol{\rho}\_i\sim\mathcal{N}\_{J-1}(\boldsymbol{\beta}\_0+
 \boldsymbol{\beta}\_1D_i,\boldsymbol{\Xi}\_{D_i}),\qquad
@@ -20,9 +21,11 @@ nodes of
 `vcov_rho = NULL` treats \\\hat{\boldsymbol{\rho}}\_i\\ as exact
 (plug-in).
 
-Covariances: `"none"` (\\\boldsymbol{\Xi}\_d=\mathbf{0}\\),
-`"spherical"` (\\\tau^2\mathbf{I}\\), `"spherical_group"`
-(\\\tau_d^2\mathbf{I}\\), `"diagonal"` (common diagonal). Nulls: `"ilr"`
+Covariances: `"spherical_group"` (default, \\\tau_d^2\mathbf{I}\\, one
+variance per group), `"spherical"` (\\\tau^2\mathbf{I}\\, one variance
+for both), `"diagonal"` (common diagonal) and `"none"`
+(\\\boldsymbol{\Xi}\_d=\mathbf{0}\\). The default does not assume that
+the two groups vary equally between samples. Nulls: `"ilr"`
 (\\\boldsymbol{\beta}\_1=\mathbf{0}\\) and `"proportion"`
 (\\\boldsymbol{\pi}\_1=\boldsymbol{\pi}\_0\\, mean compositions). With a
 common covariance the two nulls coincide.
@@ -34,7 +37,7 @@ fit_composition_groups(
   rho,
   vcov_rho = NULL,
   group,
-  covariance = c("spherical", "spherical_group", "diagonal", "none"),
+  covariance = c("spherical_group", "spherical", "diagonal", "none"),
   null = c("none", "ilr", "proportion"),
   marginal = c("gaussian", "nodes"),
   integration_nodes = NULL,
@@ -132,5 +135,5 @@ U <- rep(list(diag(0.01, 2)), 6)
 fit <- fit_composition_groups(rho, U, group = rep(0:1, each = 3))
 fit$contrast
 #>      type1      type2      type3 
-#>  0.2256165 -0.1220614 -0.1035550 
+#>  0.2256165 -0.1220615 -0.1035551 
 ```

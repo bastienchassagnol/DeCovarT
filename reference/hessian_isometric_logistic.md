@@ -1,4 +1,4 @@
-# Hessian tensor of the isometric logistic map
+# Hessian tensor of the inverse ILR transformation
 
 Slice \\i\\ is \$\$ \mathbf{H}\_{\psi_i} =
 p_i\bigl(\boldsymbol{q}\_i\boldsymbol{q}\_i^{\mathsf{T}}

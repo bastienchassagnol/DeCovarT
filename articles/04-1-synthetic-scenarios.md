@@ -128,10 +128,10 @@ moments that can be passed to
 [`simulate_bulk_mixture()`](https://bastienchassagnol.github.io/DeCovarT/reference/simulate_bulk_mixture.md).
 For end-to-end benchmarking, see the [bivariate
 toy](https://bastienchassagnol.github.io/DeCovarT/articles/R1-bivariate-toy.md)
-and [covariance-driven
-hybrid](https://bastienchassagnol.github.io/DeCovarT/articles/R2-covariance-driven.md);
-scenario grids live in `scripts/fig02_bivariate_toy.R`. Direct solver
-calls use
+and the [advanced
+simulation](https://bastienchassagnol.github.io/DeCovarT/articles/R2-advanced-simulation.md);
+scenario grids live in `scripts/B3_bivariate_population.R`. Direct
+solver calls use
 [`deconvolute_ratios()`](https://bastienchassagnol.github.io/DeCovarT/reference/deconvolute_ratios.md).
 
 ![Pipeline. A graph script-G_j gives signed weights W(script-G_j), then
@@ -463,10 +463,8 @@ DeCovarT’s Gaussian convolution uses the same idea at the *moment*
 layer: supply `p` (or a J\times N matrix of sample-wise ratios) to
 [`simulate_bulk_mixture()`](https://bastienchassagnol.github.io/DeCovarT/reference/simulate_bulk_mixture.md),
 and report H^{\star} alongside overlap or condition-number diagnostics.
-The hybrid J=3 manuscript scenario uses
 [`composition_from_entropy()`](https://bastienchassagnol.github.io/DeCovarT/reference/composition_from_entropy.md)
-at H^{\star}\in\\1,0.5,0.1\\ ([covariance-driven
-hybrid](https://bastienchassagnol.github.io/DeCovarT/articles/R2-covariance-driven.html#sec-scenario-grid)).
+returns a composition with a target H^{\star}.
 
 ![](04-1-synthetic-scenarios_files/figure-html/fig-simbu-entropy-1.png)
 
@@ -500,34 +498,34 @@ Compositions on a Shannon grid can be built with
 
 | Metric | Formula | Bounds | Captures | Pros_cons |
 |----|----|----|----|----|
-| Composition | Composition | Composition | Composition | Composition |
+| Composition |  |  |  |  |
 | Normalised Shannon entropy (`h_star`) | \\H^{\star}=H(p)/\log J\\ | \\\[0,1\]\\ | Evenness of \\p\\ (Pielou); \\0\\ is a vertex | \\J\\-normalised. Zeros use \\0\log 0=0\\. |
 | Effective number (`n_eff`) | \\n\_{\mathrm{eff}}=\exp\\H(p)\\\\ | \\\[1,J\]\\ | Hill number of order \\1\\ | Interpretable count. Not a probability. |
 | Active count (`n_active`) | \\\\\\j:p_j\>\varepsilon\\\\ | \\\\0,\ldots,J\\\\ | Simplex stratum (how many types are on) | Threshold \\\varepsilon\\ is a convention. |
 | Concentration \\\lVert p\rVert_2^2\\ | \\\sum_j p_j^2\\ | \\\[1/J,1\]\\ | Weight in \\\Sigma(p)=\sum_j p_j^2\Sigma_j\\ | Directly scales \\\Sigma(p)\\. Ignores means. |
-| Mean geometry | Mean geometry | Mean geometry | Mean geometry | Mean geometry |
+| Mean geometry |  |  |  |  |
 | Mean absolute cosine | \\J^{-1}\sum\_{j\<k}\lvert\cos(\mu\_{\cdot j},\mu\_{\cdot k})\rvert\\ | \\\[0,1\]\\ | Typical mean-profile confusion | Scale-free. Misses Euclidean gaps. |
 | Highest pairwise cosine (`max_cosine`) | \\\max\_{j\<k}\cos(\mu\_{\cdot j},\mu\_{\cdot k})\\ | \\\[-1,1\]\\ | Worst pair of collinear signatures | Safety diagnostic for two-type confusion. |
 | Mean Euclidean gap (`mean_euclidean`) | mean of \\\lVert\mu\_{\cdot j}-\mu\_{\cdot k}\rVert_2\\ | \\\[0,\infty)\\ | Centroid (CLD) separation in \\\mathbb{R}^G\\ | Matches the article CLD factor. Not Aitchison. |
 | Condition number \\\kappa(\mu)\\ | \\\sigma\_{\max}(\mu)/\sigma\_{\min}(\mu)\\ | \\\[1,\infty\]\\ | Near-collinearity of the signature frame | Sensitive to a single tiny singular value. |
 | Gram volume | \\\prod\_\ell \sigma\_\ell(\mu)\\ | \\\[0,\infty)\\ | Volume of the parallelepiped; \\0\\ at rank loss | Product of singular values; units of \\\mu\\. |
-| SPD / \\\Sigma(p)\\ | SPD / \\\Sigma(p)\\ | SPD / \\\Sigma(p)\\ | SPD / \\\Sigma(p)\\ | SPD / \\\Sigma(p)\\ |
+| SPD / \\\Sigma(p)\\ |  |  |  |  |
 | \\\lambda\_{\min}\\\Sigma(p)\\\\ | smallest eigenvalue of \\\Sigma(p)\\ | \\\[0,\infty)\\ | Distance of the bulk covariance to singularity | Numerical, not statistical, identifiability. |
 | `kappa_sigma_p` | \\\lambda\_{\max}/\lambda\_{\min}\\ | \\\[1,\infty\]\\ | Anisotropy of the bulk ellipsoid | Flags Cholesky / log-det instability. |
 | `kappa_sigma_reciprocal` | \\\lambda\_{\min}/\lambda\_{\max}\in(0,1\]\\ | \\(0,1\]\\ | The same ratio on a bounded scale | Easier to plot than \\\kappa\\. |
-| Tangent Fisher | Tangent Fisher | Tangent Fisher | Tangent Fisher | Tangent Fisher |
+| Tangent Fisher |  |  |  |  |
 | \\\lambda\_{\min}(I_T)\\ | weakest Helmert contrast of \\I\\ | \\\[0,\infty)\\ | Weakest identifiable simplex contrast | Local information, not finite-sample RMSE. |
 | \\\kappa(I_T)\\ | \\\lambda\_{\max}(I_T)/\lambda\_{\min}(I_T)\\ | \\\[1,\infty\]\\ | Ill-posed directions on the simplex | Large \\\kappa\\ hides one easy contrast. |
 | \\f\_{\mathrm{cov}}\\ | \\\mathrm{tr}(I^{\mathrm{cov}})/\mathrm{tr}(I)\\ | \\\[0,1\]\\ | Share of Fisher information from covariance | Near \\1\\, LSEI / CIBERSORT are under-informed. |
 | \\f\_{\mathrm{cov}}^{\max}\\ | max of that fraction on \\e_j-e_k\\ | \\\[0,1\]\\ | Worst pairwise contrast for mean-only solvers | Same interpretation on the hardest pair. |
-| Network sparsity | Network sparsity | Network sparsity | Network sparsity | Network sparsity |
+| Network sparsity |  |  |  |  |
 | Edge density / mean degree | \\2\lvert E\rvert/(G(G-1))\\; \\2\lvert E\rvert/G\\ | \\\[0,1\]\\; \\\[0,G-1\]\\ | Binary graph density (or precision support) | For fixed \\G\\, density and mean degree match. |
 | Hoyer sparsity of \\\lvert r\_{gh}\rvert\\ | \\(\sqrt{M}-\lVert w\rVert_1/\lVert w\rVert_2)/(\sqrt{M}-1)\\ | \\\[0,1\]\\ | Magnitude sparsity of bulk correlations | Scale-free; no topology assumed. |
-| Component overlap | Component overlap | Component overlap | Component overlap | Component overlap |
+| Component overlap |  |  |  |  |
 | MixSim `BarOmega` | average pairwise misclassification | \\\[0,1\]\\ | Overlap of the \\J\\ purified Gaussians | Davies for \\G\<4\\; Sobol Monte Carlo otherwise. |
 | Mean pairwise Hellinger | \\J^{-1}\sum\_{j\<k} H_2(f_j,f_k)\\ (symmetric) | \\\[0,1\]\\ | Symmetric affinity of those Gaussians | Closed form; \\H_2(f,g)=H_2(g,f)\\. |
 | Mean pairwise AIRM (`riemannian_sigma`) | mean of \\d_R(\Sigma_j,\Sigma\_\ell)\\ | \\\[0,\infty)\\ | SPD geodesic gap of the \\\Sigma_j\\ (not Frobenius) | Inversion-invariant; infinite at singularity. |
-| Supplementary | Supplementary | Supplementary | Supplementary | Supplementary |
+| Supplementary |  |  |  |  |
 | Jeffreys / symmetrised KL | \\\tfrac12\mathrm{KL}(f\\g)+\tfrac12\mathrm{KL}(g\\f)\\ | \\\[0,\infty)\\ | Symmetrised KL of the same pair average | Not a metric; recorded separately. |
 
 Table 2: Kept scenario descriptors from
@@ -662,8 +660,8 @@ in `supplementary` / the descriptors RDS.
 >
 > I\_{jk}(\boldsymbol{p}) = \underbrace{ \boldsymbol{\mu}\_{\cdot
 > j}^{\mathsf{T}} \boldsymbol{\Omega}(\boldsymbol{p})
-> \boldsymbol{\mu}\_{\cdot k} }\_{I^{\mathrm{mean}}\_{jk}} +
-> \underbrace{ 2 p_j p_k \operatorname{tr}\bigl(
+> \boldsymbol{\mu}\_{\cdot k} }\_{I^{\mathrm{Mah}}\_{jk}} + \underbrace{
+> 2 p_j p_k \operatorname{tr}\bigl(
 > \boldsymbol{\Omega}\boldsymbol{\Sigma}\_j
 > \boldsymbol{\Omega}\boldsymbol{\Sigma}\_k \bigr)
 > }\_{I^{\mathrm{cov}}\_{jk}},
@@ -672,7 +670,7 @@ in `supplementary` / the descriptors RDS.
 > \boldsymbol{\Omega}(\boldsymbol{p})=\boldsymbol{\Sigma}(\boldsymbol{p})^{-1}.
 > Along a simplex contrast \mathbf{1}^{\mathsf{T}}\boldsymbol{d}=0,
 >
-> I\_{\mathrm{mean}}(\boldsymbol{d}) =
+> I\_{\mathrm{Mah}}(\boldsymbol{d}) =
 > (\boldsymbol{\mu}\boldsymbol{d})^{\mathsf{T}} \boldsymbol{\Omega}
 > (\boldsymbol{\mu}\boldsymbol{d}), \qquad
 > I\_{\mathrm{cov}}(\boldsymbol{d}) = \tfrac12 \bigl\\
@@ -683,9 +681,14 @@ in `supplementary` / the descriptors RDS.
 > d_j\boldsymbol{\Sigma}\_j. The pair contrast
 > \boldsymbol{d}=\mathbf{e}\_j-\mathbf{e}\_k is the squared Mahalanobis
 > gap of the two mean signatures plus a whitened Frobenius gap of
-> p_j\boldsymbol{\Sigma}\_j-p_k\boldsymbol{\Sigma}\_k.
+> p_j\boldsymbol{\Sigma}\_j-p_k\boldsymbol{\Sigma}\_k. The first summand
+> is the Mahalanobis term: the squared Mahalanobis separation of the
+> contrast, in the metric of the bulk covariance. A GLS with a frozen
+> covariance uses only this term. The second summand is the
+> covariance-derivative term: the information carried by the change of
+> the bulk covariance with the composition.
 > [`expected_fisher_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/expected_fisher_population.md)
-> returns I^{\mathrm{mean}}+I^{\mathrm{cov}}; the internal
+> returns I^{\mathrm{Mah}}+I^{\mathrm{cov}}; the internal
 > `.information_blocks_population()` exposes the two summands. The
 > tangent matrix is I_T=\mathbf{V}^{\mathsf{T}}I\mathbf{V} with Helmert
 > basis \mathbf{V}
@@ -703,6 +706,20 @@ in `supplementary` / the descriptors RDS.
 >   under-informed relative to DeCovarT.
 > - f\_{\mathrm{cov}}^{\max}: the same fraction along the pairwise
 >   contrast \mathbf{e}\_j-\mathbf{e}\_k that maximises it.
+>
+> A ratio is not an amount of information. Multiplying every
+> \boldsymbol{\Sigma}\_{W,j} by \kappa divides I^{\mathrm{Mah}} by
+> \kappa and leaves I^{\mathrm{cov}} unchanged (ledger V57k), so
+> f\_{\mathrm{cov}} can be inflated by destroying the Mahalanobis term.
+> Report \lambda\_{\min}(I_T) and \operatorname{tr}(I_T^{-1}) next to
+> f\_{\mathrm{cov}}; the ledger check V54e relates a rank-one term to
+> the drop of that trace . Away from the barycentre, the population law
+> carries a signal of its own even at equal covariances, since
+> \boldsymbol{S}\_B(\boldsymbol{p})=\boldsymbol{\Sigma}\lVert\boldsymbol{p}\rVert^{2}
+> is minimal at \boldsymbol{p}\_0 (ledger V53f, V54d). The share
+> f^{\star} is therefore a calibration parameter at the anchor, not a
+> covariance level comparable across the two laws away from the
+> barycentre.
 
 TODO (reply to Elias, 2026-11-20): make f\_{\mathrm{cov}} an explicit
 design factor at fixed `BarOmega` (vary n_i and the scale of
@@ -830,20 +847,20 @@ which is unstable for small J.
 
 | Metric | Formula | Bounds | Captures | Pros_cons |
 |----|----|----|----|----|
-| Absolute error | Absolute error | Absolute error | Absolute error | Absolute error |
+| Absolute error |  |  |  |  |
 | Total variation / nMAE (`tv`) | \\d\_{\mathrm{TV}}=\tfrac12\\e\\\_1\\ | \\\[0,1\]\\ (equals \\\\e\\\_1/2\\) | Mean absolute percentage-point error, simplex-normalised | Interpretable; \\J\\-free. Underweights relative rare-type error. |
 | MaxAE (`maxae`) | \\\max_j \|e_j\|\\ | \\\[0,1\]\\ | Worst single cell-type miss | Safety diagnostic. Ignores all non-maximum errors. |
-| Quadratic error | Quadratic error | Quadratic error | Quadratic error | Quadratic error |
+| Quadratic error |  |  |  |  |
 | RMSE (`rmse`) | \\\sqrt{J^{-1}\sum_j e_j^2}\\ | \\\[0,\sqrt{2/J}\]\\; \\L_2/\sqrt{2}\\ is \\J\\-free | Large absolute misses (abundant types dominate) | Familiar \\L_2\\ penalty. Dominated by abundant types. |
-| Angular | Angular | Angular | Angular | Angular |
+| Angular |  |  |  |  |
 | Normalised angular distance (`angular`) | \\d\_\theta=(2/\pi)\arccos(p^{\top}\hat p/(\\p\\\_2\\\hat p\\\_2))\\ | \\\[0,1\]\\ | Direction between the two compositions | Bounded metric. Partly redundant once \\\sum p_j=1\\. |
 | SDID (`sdid`) | \\\sqrt{\sin\theta}=(1-\cos^{2}\theta)^{1/4}\\ | \\\[0,1\]\\ | HADACA angular companion of \\d\_\theta\\ | Continuity with HADACA3. Less standard than \\d\_\theta\\. |
-| Association (cell type) | Association (cell type) | Association (cell type) | Association (cell type) | Association (cell type) |
+| Association (cell type) |  |  |  |  |
 | Pearson \\r\\ (`pearson`) | \\\mathrm{cor}(\\p\_{ij}\\\_i,\\\hat p\_{ij}\\\_i)\\ | \\\[-1,1\]\\; error \\(1-r)/2\in\[0,1\]\\ | Ranking of samples for one type, not calibration | Detects orderings across samples. High \\r\\ can hide bias. |
-| Boundary / spillover | Boundary / spillover | Boundary / spillover | Boundary / spillover | Boundary / spillover |
+| Boundary / spillover |  |  |  |  |
 | Presence F1 (`presence_f1`) | \\F_1=2PR/(P+R)\\ at threshold \\\varepsilon=10^{-4}\\ | \\\[0,1\]\\ (\\1\\ best) | Recovery of present versus absent types | Rare/absent types visible. Threshold-sensitive. |
 | False-positive mass | \\N^{-1}\sum_i\sum\_{j:p\_{ij}\le\varepsilon}\hat p\_{ij}\\ | \\\[0,1\]\\ | Mass spilled onto truly absent types | Direct spillover mass. Needs a true zero set. |
-| Reconstitution (no \\p^{\star}\\) | Reconstitution (no \\p^{\star}\\) | Reconstitution (no \\p^{\star}\\) | Reconstitution (no \\p^{\star}\\) | Reconstitution (no \\p^{\star}\\) |
+| Reconstitution (no \\p^{\star}\\) |  |  |  |  |
 | Reconstitution MAE / Pearson | \\\\y-\mu\hat p\\\_1/G\\; \\\mathrm{cor}(y,\mu\hat p)\\ | MAE on \\y\\: data-scale; \\r\in\[-1,1\]\\ | How well \\\hat p\\ rebuilds the bulk when \\p^{\star}\\ is unknown | Works without \\p^{\star}\\. Can look good with a wrong \\\hat p\\. |
 
 Table 3: Kept composition and regression scores from
@@ -852,18 +869,18 @@ Table 3: Kept composition and regression scores from
 
 | Metric | Formula | Bounds | Captures | Why_not |
 |----|----|----|----|----|
-| Absolute error | Absolute error | Absolute error | Absolute error | Absolute error |
+| Absolute error |  |  |  |  |
 | MAE (reconstitution only) | \\J^{-1}\\e\\\_1=2\\d\_{\mathrm{TV}}/J\\ | \\\[0,2/J\]\\; \\J\\-free form is \\d\_{\mathrm{TV}}\\ | Same \\L_1\\ information as TV at fixed \\J\\ | Report `tv` instead (already \\\[0,1\]\\). |
-| Log-ratio | Log-ratio | Log-ratio | Log-ratio | Log-ratio |
+| Log-ratio |  |  |  |  |
 | Aitchison distance | \\\\\mathrm{clr}(p)-\mathrm{clr}(\hat p)\\\_2\\ | \\\[0,\infty)\\; undefined at structural zeros | Relative (fold-change) error, rare types included | Zero replacement dominates; no canonical \\\[0,1\]\\ bound. |
-| Information | Information | Information | Information | Information |
+| Information |  |  |  |  |
 | Jensen–Shannon divergence / distance | \\\tfrac12\mathrm{KL}(p\\m)+\tfrac12\mathrm{KL}(\hat p\\m)\\, \\m=(p+\hat p)/2\\ | \\\[0,\log 2\]\\ (nats); distance \\\sqrt{\mathrm{JSD}/\log 2}\in\[0,1\]\\ | Symmetric distributional disagreement | Not implemented in `R/04_04_statistical_metrics.R`. |
-| Probability geometry | Probability geometry | Probability geometry | Probability geometry | Probability geometry |
+| Probability geometry |  |  |  |  |
 | Hellinger distance of compositions | \\2^{-1/2}\\\sqrt{p}-\sqrt{\hat p}\\\_2\\ | \\\[0,1\]\\ | Hellinger geometry of \\\sqrt{p}\\; zeros allowed | Monotone with \\L_2\\ on square-root compositions; not wired. |
-| Association | Association | Association | Association | Association |
+| Association |  |  |  |  |
 | Sample-wise Pearson of the \\J\\-vector | \\\mathrm{cor}\_j(p,\hat p)\\ within one sample | \\\[-1,1\]\\ | Within-sample ranking of types | Unstable for small \\J\\; high \\r\\ hides calibration error. |
 | Spearman \\\rho_S\\ | rank correlation across samples | \\\[-1,1\]\\ | Monotone ranking, magnitudes discarded | Ignores absolute fractions. |
-| Hierarchical | Hierarchical | Hierarchical | Hierarchical | Hierarchical |
+| Hierarchical |  |  |  |  |
 | Hierarchical relative RMSE (hrRMSE) | RMSE scaled by nested biological variance | scale depends on the ontology | Error relative to a cell-type hierarchy | Needs a cell-type ontology \[@baWhenLessNot2026\]; [@fig-hrrmse](#fig-hrrmse). |
 
 Table 4: Related composition scores that are not primary
@@ -913,18 +930,18 @@ Coverage intervals around the *rate* \hat\pi are derived in
 
 | Metric | Formula | Bounds | Captures | Pros_cons |
 |----|----|----|----|----|
-| Point estimation | Point estimation | Point estimation | Point estimation | Point estimation |
+| Point estimation |  |  |  |  |
 | Bias (`bias`) | \\B^{-1}\sum_b \hat p\_{jb}-p_j\\ | \\\[-1,1\]\\; \\\|\mathrm{bias}\|\in\[0,1\]\\ | Signed systematic error per cell type | Direction of miscalibration. Joint biases can cancel in a global score. |
 | Monte Carlo RMSE (`rmse`) | \\\sqrt{B^{-1}\sum_b(\hat p\_{jb}-p_j)^2}\\ | \\\[0,1\]\\ on a \\\[0,1\]\\ coordinate | Bias and variance on the composition scale | Single accuracy number. Mixes bias and variance (report both). |
-| Sampling precision | Sampling precision | Sampling precision | Sampling precision | Sampling precision |
+| Sampling precision |  |  |  |  |
 | Empirical SD (`empirical_sd`) | \\\sqrt{(B-1)^{-1}\sum_b(\hat p\_{jb}-\bar p_j)^2}\\ | population SD \\\le 1/2\\ on \\\[0,1\]\\ | Monte Carlo precision of \\\hat p_j\\ | Direct sampling SD. Sample SD can slightly exceed \\1/2\\. |
-| Reported uncertainty | Reported uncertainty | Reported uncertainty | Reported uncertainty | Reported uncertainty |
+| Reported uncertainty |  |  |  |  |
 | Mean model SE (`mean_model_se`) | \\B^{-1}\sum_b \widehat{\mathrm{SE}}\_{jb}\\ | no guaranteed finite bound (Wald SE) | Mean claimed Wald (or supplied) standard error | Tests the uncertainty estimate itself. Poor near the boundary. |
-| SE calibration | SE calibration | SE calibration | SE calibration | SE calibration |
+| SE calibration |  |  |  |  |
 | SE / SD ratio (`se_sd_ratio`) | \\\overline{\widehat{\mathrm{SE}}}\_j / \mathrm{SD}(\hat p_j)\\ | \\\[0,\infty)\\; \\1\\ is calibrated | Under- versus over-stated uncertainty | Direct diagnosis. Unstable when empirical SD is tiny. |
-| Combined accuracy | Combined accuracy | Combined accuracy | Combined accuracy | Combined accuracy |
+| Combined accuracy |  |  |  |  |
 | Mean model SD (`mean_model_sd`) | \\\sqrt{B^{-1}\sum_b \widehat{\mathrm{SE}}\_{jb}^{2}}\\ | same units as empirical SD | RMS of reported SEs (compares to empirical SD) | Companion to mean SE. Not a substitute for coverage. |
-| Interval inference | Interval inference | Interval inference | Interval inference | Interval inference |
+| Interval inference |  |  |  |  |
 | Coverage (`coverage`) | \\B^{-1}\sum_b \mathbf{1}\\L\_{jb}\le p_j\le U\_{jb}\\\\ | \\\[0,1\]\\; target \\1-\alpha\\, not \\1\\ | Frequentist calibration of the interval for \\p_j\\ | Essential inferential check. Rewards overly wide intervals if used alone. |
 | Mean interval width | \\B^{-1}\sum_b(U\_{jb}-L\_{jb})\\ | \\\[0,1\]\\ for simplex-clipped intervals | Precision of the interval, given coverage | Separates useful from vacuous coverage. Smaller is not better unless coverage holds. |
 | MCSE of coverage (`mcse_coverage`) | \\\sqrt{\hat\pi(1-\hat\pi)/B}\\ | \\\[0,1/\sqrt{4B}\]\\ | Simulation error of the coverage *rate* | Binomial MCSE. Wald form of the *rate*; interval for \\\hat\pi\\ uses Wilson. |
@@ -934,16 +951,16 @@ Table 5: Kept Monte Carlo / ADEMP summaries (`monte_carlo` block and
 
 | Metric | Formula | Bounds | Captures | Why_not |
 |----|----|----|----|----|
-| Boundary inference | Boundary inference | Boundary inference | Boundary inference | Boundary inference |
+| Boundary inference |  |  |  |  |
 | Endpoint-at-zero / active-set F1 | \\B^{-1}\sum_b 1\\\min_j\hat p\_{jb}\le\tau\\\\ | \\\[0,1\]\\ | How often estimates sit on a face | Scenario-specific; presence F1 already summarises support. |
-| Testing | Testing | Testing | Testing | Testing |
+| Testing |  |  |  |  |
 | Type-I error | rejection rate under \\H_0\\ | \\\[0,1\]\\; target \\\alpha\\ | False detections of a cell type | Requires an explicit \\H_0\\ grid (out of ADEMP scope here). |
 | Power | rejection rate under a designed alternative | \\\[0,1\]\\ | Ability to detect a designed shift | Requires a designed alternative (out of scope). |
-| Landscape | Landscape | Landscape | Landscape | Landscape |
+| Landscape |  |  |  |  |
 | Multistart likelihood spread | \\\max_s\ell_s-\min_s\ell_s\\ among converged starts | \\\[0,\infty)\\ | Distinct basins of the likelihood | Needs multi-start logging ([`multistart_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/multistart_population.md)), not default. |
-| Constraints | Constraints | Constraints | Constraints | Constraints |
+| Constraints |  |  |  |  |
 | Simplex violation | distance of \\\hat p\\ to \\\Delta^{J-1}\\ before repair | \\\[0,\infty)\\ | Constraint fidelity of the raw solver return | Solvers already repair onto the simplex ([`repair_simplex()`](https://bastienchassagnol.github.io/DeCovarT/reference/repair_simplex.md)). |
-| Linear algebra | Linear algebra | Linear algebra | Linear algebra | Linear algebra |
+| Linear algebra |  |  |  |  |
 | Cholesky fill-in / sparse timings | nnz\$(L)\$ or seconds per factorisation | non-negative | Cost of \\\Sigma(p)^{-1}\\ at the chosen structure | [Appendix S2](https://bastienchassagnol.github.io/DeCovarT/articles/S2-covariance-inversion.html); declare the covariance structure. |
 
 Table 6: ADEMP-adjacent diagnostics that are not default columns.
@@ -984,13 +1001,13 @@ unavailable). Both are stored as **full per-sample vectors** in
 
 | Metric | Formula | Bounds | Captures | Pros_cons |
 |----|----|----|----|----|
-| Convergence | Convergence | Convergence | Convergence | Convergence |
+| Convergence |  |  |  |  |
 | Numerical convergence (`numerical_converged`) | finite simplex return; no solver error | rate in \\\[0,1\]\\ (ideal \\1\\) | Operational reliability of the solver return | Mandatory runtime check. A finite \\p\\ need not be stationary. |
 | Theoretical convergence (`theoretical_converged`) | \\\ell(p^{\star})-\ell(\hat p)\le 10^{-3}\\ | rate in \\\[0,1\]\\ (ideal \\1\\) | Whether \\\hat p\\ attains (nearly) the generating likelihood | Detects poor modes when \\p^{\star}\\ is known. Proxy, not global uniqueness. |
 | KKT / projected-score residual (`kkt_residual`) | \\\\\Pi\_\Delta(\hat p+\nabla_p\ell)-\hat p\\\_2\\ | \\\[0,\infty)\\; \\0\\ is first-order stationary | Simplex KKT first-order residual, including faces | Boundary-aware; solver-independent. Small residual is not global optimality. |
-| Likelihood | Likelihood | Likelihood | Likelihood | Likelihood |
+| Likelihood |  |  |  |  |
 | Log-likelihood regret (`loglik_regret`) | \\\ell(p^{\star})-\ell(\hat p)\\ | \\(-\infty,\infty)\\; \\0\\ matches \\\ell(p^{\star})\\ | Likelihood gap to the data-generating composition | Scale-free comparison of modes. Requires \\p^{\star}\\ and \\\Sigma\\. |
-| Runtime | Runtime | Runtime | Runtime | Runtime |
+| Runtime |  |  |  |  |
 | Elapsed time (`elapsed_sec`) | worker elapsed seconds for one column of \\Y\\ | \\\[0,\infty)\\ | Per-sample computational cost | Direct utility. Hardware-dependent; report median / IQR. |
 | Peak memory (`memory_bytes`) | `ps::ps_memory_full_info()$pss` in the worker | \\\[0,\infty)\\ bytes | Per-sample memory footprint (PSS, not summed RSS) | Avoids double-counting shared pages. Still machine-dependent. |
 
@@ -998,13 +1015,13 @@ Table 7: Kept optimisation and runtime scores (`optimisation` block).
 
 | Metric | Formula | Bounds | Captures | Why_not |
 |----|----|----|----|----|
-| ILR geometry | ILR geometry | ILR geometry | ILR geometry | ILR geometry |
+| ILR geometry |  |  |  |  |
 | ILR score norm (`score_norm`) | \\\\\nabla\_{z}\tilde\ell(\hat z)\\\_2=\\J\_{\psi}^{\top}\nabla_p\ell\\\_2\\ | \\\[0,\infty)\\; \\0\\ is interior stationarity | Unconstrained first-order residual in ILR coordinates | Interior equivalent of KKT, but the Jacobian degenerates on faces ([@nte-kkt-ilr-hessian](#nte-kkt-ilr-hessian)). |
-| Curvature | Curvature | Curvature | Curvature | Curvature |
-| Tangent / ILR \\\lambda\_{\min},\lambda\_{\max}(H)\\ (`min_eigenvalue`, `max_eigenvalue`) | \\\lambda\_{\min}(H_z),\lambda\_{\max}(H_z)\\ of [`hessian_loglik_constrained()`](https://bastienchassagnol.github.io/DeCovarT/reference/hessian_loglik_constrained.md) | unbounded; both \\\<0\\ at a local maximum | Local max versus saddle in the ILR chart | Local only; `local_maximum` is a flag on [`boundary_diagnostics()`](https://bastienchassagnol.github.io/DeCovarT/reference/boundary_diagnostics.md), not a column of `optimisation`. |
-| Speed | Speed | Speed | Speed | Speed |
+| Curvature |  |  |  |  |
+| Tangent / ILR \\\lambda\_{\min},\lambda\_{\max}(H)\\ (`min_eigenvalue`, `max_eigenvalue`) | \\\lambda\_{\min}(H_z),\lambda\_{\max}(H_z)\\ of [`hessian_loglik_constrained()`](https://bastienchassagnol.github.io/DeCovarT/reference/hessian_loglik_constrained.md) | unbounded; both \\\<0\\ at a local maximum | Local max versus saddle in ILR coordinates | Local only; `local_maximum` is a flag on [`boundary_diagnostics()`](https://bastienchassagnol.github.io/DeCovarT/reference/boundary_diagnostics.md), not a column of `optimisation`. |
+| Speed |  |  |  |  |
 | End-to-end wall time of the parallel job | clock around [`deconvolute_ratios()`](https://bastienchassagnol.github.io/DeCovarT/reference/deconvolute_ratios.md) | \\\[0,\infty)\\ | Throughput of the whole Monte Carlo job | Confounds scheduling with per-sample cost. |
-| Memory | Memory | Memory | Memory | Memory |
+| Memory |  |  |  |  |
 | Sum of worker RSS | sum of per-worker RSS | \\\[0,\infty)\\ | Naive memory sum under fork | Double-counts copy-on-write pages. |
 
 Table 8: ILR score and Hessian extrema are now stored on `optimisation`;
@@ -1028,9 +1045,10 @@ wall time of the whole job is not.
 > diagnostic.
 >
 > **Interior ILR score.** Native DeCovarT solvers optimise in isometric
-> log-ratio coordinates z=\mathrm{ilr}(\boldsymbol{p}) (Helmert chart).
-> The unconstrained first-order condition is \nabla_z\tilde\ell(\hat
-> z)=0, implemented as `score_norm` in
+> log-ratio coordinates z=\mathrm{ilr}(\boldsymbol{p}) (ILR
+> transformation with the Helmert basis). The unconstrained first-order
+> condition is \nabla_z\tilde\ell(\hat z)=0, implemented as `score_norm`
+> in
 > [`boundary_diagnostics()`](https://bastienchassagnol.github.io/DeCovarT/reference/boundary_diagnostics.md):
 > \nabla_z\tilde\ell=J\_{\psi}^{\top}\nabla_p\ell. For p_j\>0,
 > J\_{\psi}^{\top}g=0 if and only if P_T g=0 with
@@ -1039,8 +1057,8 @@ wall time of the whole job is not.
 > same**: \\J\_{\psi}^{\top}g\\\_2\neq\\P_T g\\\_2 in general. Near a
 > face, p_j\to 0 and \\z\\\to\infty; entries of J\_{\psi} contain
 > factors of p_j, so \\\nabla_z\tilde\ell\\ can look small because the
-> chart is flattening rather than because the ambient KKT violation is
-> small.
+> transformation is flattening rather than because the ambient KKT
+> violation is small.
 > [`boundary_diagnostics()`](https://bastienchassagnol.github.io/DeCovarT/reference/boundary_diagnostics.md)
 > therefore **skips** `score_norm` when \min_j\hat p_j is below
 > `boundary_tol`.
@@ -1099,9 +1117,9 @@ Figure 7: Euler diagram of the three ADEMP solver outcomes. Numerical
 failure (solver crash or a non-finite simplex) implies theoretical
 failure, so the red disc sits inside the amber set. Theoretical success
 is the disjoint green disc. Stacked bars in
-`output/fig02/performance_visualisations/convergence_stacked.pdf` and
-the fig03 counterpart count these three categories on the same corner
-layout as the Wald forest.
+`output/B3_bivariate_population/performance_visualisations/convergence_stacked.pdf`
+count these three categories on the same corner layout as the Wald
+forest.
 
 ### Zoom on the coverage rate, and derivation of the intervals
 
@@ -1113,12 +1131,13 @@ an interior composition is the ILR delta-method Wald interval from
 /
 [`confint.decovart_fit()`](https://bastienchassagnol.github.io/DeCovarT/reference/fit_population.md):
 expected Fisher information of the Gaussian convolution, pulled back
-through the isometric log-ratio chart — not the observed Hessian of a
-Newton step, and not an ALR chart. Wald and Agresti–Coull ([Agresti and
-Coull 1998](#ref-agrestiApproximateBetterExact1998)) are available
-through `coverage_interval` for the binomial *rate*. Bias-eliminated
-coverage (covering \bar{\hat\theta} rather than \theta) is not
-implemented; report ordinary coverage and bias side by side instead.
+through the isometric log-ratio transformation — not the observed
+Hessian of a Newton step, and not an ALR transformation. Wald and
+Agresti–Coull ([Agresti and Coull
+1998](#ref-agrestiApproximateBetterExact1998)) are available through
+`coverage_interval` for the binomial *rate*. Bias-eliminated coverage
+(covering \bar{\hat\theta} rather than \theta) is not implemented;
+report ordinary coverage and bias side by side instead.
 [Note 16](#nte-binomial-coverage-ci) summarises exact, asymptotic, and
 optimisation-based constructions for that binomial rate.
 
@@ -1192,8 +1211,9 @@ companion PDF Q-Q-plots the joint Mahalanobis statistic
 D^{2}=W^{\mathsf{T}}W against \chi^{2}\_{J-1}. The KS lollipops report
 one p-value per scenario \times solver: below 0.05 we reject normality
 at the conventional 5% level. `qqplotr` needs system `libfftw3`. The
-books are `output/fig02/performance_visualisations/qq_normal.pdf`,
-`qq_chi2.pdf` and `ks_normal.pdf` (and the fig03 counterparts).
+books are
+`output/B3_bivariate_population/performance_visualisations/qq_normal.pdf`,
+`qq_chi2.pdf` and `ks_normal.pdf`.
 
 [![](figures/fig-qqplot-explainer.png)](https://datainterview.com)
 
@@ -1239,6 +1259,13 @@ then score both the reference geometry and the mixture composition:
     from uniform (H^{\star}=1) to near-pure (H^{\star}\approx 0),
     matching the `SimBu` fraction vocabulary when comparing to
     pseudo-bulk tools ([Figure 4](#fig-simbu-entropy)).
+
+The size of the pseudo-bulk matters as much as its composition. A
+pseudo-bulk of 500 cells has a relative noise about
+\sqrt{10^4/500}\approx4.5 times larger than a bulk of 10^4 cells (ledger
+V47c), so deconvolution looks harder on it at the same composition. A
+biological explanation, that a real bulk averages part of the intrinsic
+variability of the cell types, is untested.
 
 See [Note 18](#nte-benchmark-spec) for a compact factorial checklist.
 

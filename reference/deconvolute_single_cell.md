@@ -13,11 +13,9 @@ that composition.
 With `profile = TRUE` (default) the two scales are profiled out: for
 every trial composition they are recomputed in closed form, so the
 weight matrix \\\boldsymbol{S}\_W(\boldsymbol{p})^{-1}\\ is rebuilt at
-every iterate, and Newton-Raphson runs on the profile log-likelihood of
-the \\J-1\\ ILR coordinates
-([`profile_loglik_single_cell_ilr()`](https://bastienchassagnol.github.io/DeCovarT/reference/profile_loglik_single_cell_ilr.md)).
-Its limit is the joint maximum-likelihood estimate of
-\\(\boldsymbol{p},c,\phi)\\, reached in one loop.
+every iterate. The maximum of that profile log-likelihood is the joint
+maximum-likelihood estimate of \\(\boldsymbol{p},c,\phi)\\, reached in
+one loop.
 
 With `profile = FALSE` the scales stay at their start values (a
 two-stage plug-in fit), which is not the joint maximum. Supplying both
@@ -25,20 +23,30 @@ two-stage plug-in fit), which is not the joint maximum. Supplying both
 \\J-1\\ composition coordinates are then estimated, so \\G=J\\ genes
 suffice (with profiled scales the fit needs \\G\>J\\).
 
-With `optimiser = "newton"` (default) every fit uses the analytic score
-and observed Hessian with the PORT trust region of
-[`stats::nlminb()`](https://rdrr.io/r/stats/nlminb.html): the step
+With `optimiser = "lbfgsb"` (default) the profile log-likelihood is
+maximised by L-BFGS-B
+([`stats::optim()`](https://rdrr.io/r/stats/optim.html)) on the closure
+\\\boldsymbol{p}=\boldsymbol{w}/\mathbf{1}^{\top}\boldsymbol{w}\\,
+\\\boldsymbol{w}\ge0\\, as in
+[`deconvolute_ratios_L_BFGS_B()`](https://bastienchassagnol.github.io/DeCovarT/reference/deconvolute_ratios_Marquardt_Levenberg.md).
+It needs the score only, and it can return exact zeros. A fit with an
+exact zero lies on a face of the simplex, where the ILR transformation
+diverges: `rho`, `vcov_rho`, `vcov` and `vcov_nuisance` are then `NA`.
+
+With `optimiser = "newton"` the maximisation runs in the \\J-1\\ ILR
+coordinates
+([`profile_loglik_single_cell_ilr()`](https://bastienchassagnol.github.io/DeCovarT/reference/profile_loglik_single_cell_ilr.md))
+with the analytic score and observed Hessian, and the PORT trust region
+of [`stats::nlminb()`](https://rdrr.io/r/stats/nlminb.html): the step
 maximises the quadratic model inside a ball whose radius grows or
 shrinks with the ratio of actual to predicted increase; there is no line
-search and no fixed step length. With `optimiser = "lbfgsb"` the same
-objective is maximised by L-BFGS-B on the closure
-\\\boldsymbol{p}=\boldsymbol{w}/\mathbf{1}^{\top} \boldsymbol{w}\\,
-\\\boldsymbol{w}\ge0\\, as in
-[`deconvolute_ratios_L_BFGS_B()`](https://bastienchassagnol.github.io/DeCovarT/reference/deconvolute_ratios_Marquardt_Levenberg.md);
-it can return exact zeros, where `rho` and the covariances are `NA`.
-With `optimiser = "marquardt"` it is maximised by
-[`marqLevAlg::marqLevAlg()`](https://rdrr.io/pkg/marqLevAlg/man/marqLevAlg.html)
-in ILR coordinates, as in
+search and no fixed step length. The estimate stays inside the simplex,
+so use it when the ILR coordinates and their covariance are needed, as
+in
+[`fit_composition_groups()`](https://bastienchassagnol.github.io/DeCovarT/reference/fit_composition_groups.md).
+With `optimiser = "marquardt"` the same objective is maximised by
+[`marqLevAlg::marqLevAlg()`](https://rdrr.io/pkg/marqLevAlg/man/marqLevAlg.html),
+as in
 [`deconvolute_ratios_Marquardt_Levenberg()`](https://bastienchassagnol.github.io/DeCovarT/reference/deconvolute_ratios_Marquardt_Levenberg.md):
 Levenberg damping and the relative-distance-to-maximum stopping rule.
 The returned `vcov` is the delta-method image of the inverse negative
@@ -60,7 +68,7 @@ deconvolute_single_cell(
   variance_scale = NULL,
   estimand = c("cellular", "transcript"),
   cell_size = NULL,
-  optimiser = c("newton", "lbfgsb", "marquardt")
+  optimiser = c("lbfgsb", "newton", "marquardt")
 )
 ```
 
@@ -80,8 +88,8 @@ deconvolute_single_cell(
 
 - epsilon:
 
-  Relative function and step tolerances passed to
-  [`stats::nlminb()`](https://rdrr.io/r/stats/nlminb.html).
+  Relative tolerance on the log-likelihood (L-BFGS-B), or on the
+  log-likelihood and the step (Newton, Marquardt-Levenberg).
 
 - itmax:
 
@@ -101,11 +109,12 @@ deconvolute_single_cell(
   `1e-3` off the faces; a length-\\J\\ numeric vector is moved into the
   open simplex with
   [`repair_simplex()`](https://bastienchassagnol.github.io/DeCovarT/reference/repair_simplex.md);
-  `"lbfgsb"` first fits the model with `optimiser = "lbfgsb"` (same
-  scales and tolerances) and starts from that fit. Newton is sensitive
-  to its start: from the least-squares start it can stop early at a
-  lower likelihood, while a warm start from L-BFGS-B polishes that
-  optimum with second-order steps.
+  `"lbfgsb"`, for the two solvers in ILR coordinates, first fits the
+  model with `optimiser = "lbfgsb"` (same scales and tolerances) and
+  starts from that fit. Newton is sensitive to its start: from the
+  least-squares start it can stop early at a lower likelihood, while a
+  warm start from L-BFGS-B polishes that optimum with second-order
+  steps.
   [`multistart_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/multistart_population.md)
   with `solver = deconvolute_single_cell` refits from several starts.
 
@@ -127,22 +136,21 @@ deconvolute_single_cell(
 
 - optimiser:
 
-  `"newton"` (trust-region Newton in ILR coordinates), `"lbfgsb"`
-  (L-BFGS-B on the closed simplex) or `"marquardt"` (Marquardt-Levenberg
-  in ILR coordinates).
+  `"lbfgsb"` (default; L-BFGS-B on the closed simplex), `"newton"`
+  (trust-region Newton in ILR coordinates) or `"marquardt"`
+  (Marquardt-Levenberg in ILR coordinates).
 
 ## Value
 
 A list with `composition` (the fitted simplex coordinate), `p`, `q`,
 `rho`, `estimand`, `fit_type` (`"profile"`, `"two_stage"` or
 `"fixed_scales"`), `mean_scale`, `variance_scale`, `platform_scale`,
-`n_cells`, `cell_size`, `ols_scale`, `loglik`, `convergence` (0 from
-[`stats::nlminb()`](https://rdrr.io/r/stats/nlminb.html) means success),
-`iterations`, `p_start`, `message`, `vcov_rho`, `vcov` and
-`vcov_nuisance` (see
+`n_cells`, `cell_size`, `ols_scale`, `loglik`, `convergence` (0 means
+success), `iterations` (function evaluations for L-BFGS-B), `p_start`,
+`message`, `vcov_rho`, `vcov` and `vcov_nuisance` (see
 [`vcov_single_cell()`](https://bastienchassagnol.github.io/DeCovarT/reference/vcov_single_cell.md)).
-A singular information matrix is returned as `NA` without failing the
-fit.
+The covariances are `NA` when the information matrix is singular or the
+estimate has an exact zero; `rho` is `NA` with an exact zero.
 
 ## See also
 

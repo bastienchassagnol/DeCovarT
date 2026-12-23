@@ -119,9 +119,9 @@ deconvolute_ratios_gradient_descent(
   Optional start: `NULL` (default, the floored `lsei` estimate),
   `"barycentre"`, a length-\\J\\ numeric vector, or `"dirichlet"`. See
   [`starting_simplex()`](https://bastienchassagnol.github.io/DeCovarT/reference/starting_simplex.md).
-  Starts on a simplex face are nudged into the interior so the ILR map
-  is defined (ILR methods) and so L-BFGS-B does not start on a
-  degenerate \\\boldsymbol{\Sigma}(\boldsymbol{p})\\.
+  Starts on a simplex face are nudged into the interior so the ILR
+  transformation is defined (ILR methods) and so L-BFGS-B does not start
+  on a degenerate \\\boldsymbol{\Sigma}(\boldsymbol{p})\\.
 
 - dirichlet_alpha:
 

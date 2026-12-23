@@ -34,7 +34,7 @@
 | Three covariance layers | within-donor, between-donor, measurement noise | **?@sec-tracks** |
 | Gene-wise platform scale | \tilde b_g fitted off the sample being deconvolved | **?@sec-platform-scale** |
 | Weights and robust losses | GLS, gene weights, robust regression | [Sec. 10](#sec-robust-gls) |
-| Gene compositions | a second simplex for genes | [Sec. 11](#sec-logit-normal-compositional) |
+| Gene compositions | a second simplex for genes | [Sec. 12](#sec-logit-normal-compositional) |
 
 Table 1: Extensions and the part of the model each one changes.
 
@@ -225,7 +225,7 @@ through the existing ALR coordinates \boldsymbol{\rho}\_{i},
 \boldsymbol{p}\_{\cdot i}=\psi(\boldsymbol{\rho}\_{i}), \tag{8}
 
 with \psi the [additive logistic
-map](https://bastienchassagnol.github.io/DeCovarT/articles/01-1-population-generative-optimisation.html#eq-alr-maps).
+transformation](https://bastienchassagnol.github.io/DeCovarT/articles/01-1-population-generative-optimisation.html#eq-alr-maps).
 This is the setting in which a future
 [`predict()`](https://rdrr.io/r/stats/predict.html) method on new
 \boldsymbol{z} would be meaningful. The two-arm comparison of the
@@ -464,10 +464,14 @@ assessment found that a mean-rank ensemble beat every individual method
 
 ## Robust regression, GLS, and gene weights
 
-TODO (reply to Elias, 2026-11-20): implement the dense GLS quasi-score
-with \boldsymbol S(\boldsymbol p) re-evaluated at each step
-(full-covariance MuSiC) as a benchmark comparator; it differs from
-DeCovarT only by the covariance score (ledger V47a).
+A full-covariance GLS quasi-score, with \boldsymbol S_W(\boldsymbol p)
+re-evaluated at each iteration (a full-covariance `MuSiC`), is not in
+the package. It would be the natural comparator for DeCovarT, because it
+differs from the likelihood only by the covariance score (ledger V47a).
+Its asymptotic variance is (I^{\mathrm{Mah}})^{-1}, against
+(I^{\mathrm{Mah}}+I^{\mathrm{cov}})^{-1} for the maximum likelihood
+estimate, so the two agree to first order when the number of cells grows
+([2.3](https://bastienchassagnol.github.io/DeCovarT/articles/02-3-population-single-cell-bridge.html#sec-bridge-mahalanobis)).
 
 Let W=\mathrm{diag}(w\_{1},\ldots,w\_{G}) be gene-specific precision
 weights (DWLS dampening, voom mean–variance weights, or inverse
@@ -522,6 +526,50 @@ are the Scheffé / general-linear-model route; `DecOT` instead changes
 the discrepancy to an optimal-transport loss ([Liu et al.
 2022](#ref-liuDecotBulkDeconvolutionOptimal2022)).
 
+## Perspectives for the simulations
+
+The synthetic scenarios do not yet cover several sources of error. In
+order of priority:
+
+1.  a per-gene multiplicative bias \tilde b_g on the bulk, which also
+    tests the presence gate of `MEAD`;
+2.  a between-donor layer \boldsymbol\Sigma\_{B,j} with a reference that
+    does not see it, and pseudo-bulks built from disjoint donors;
+3.  a count layer, to test the central-limit approximation and the
+    extrinsic-noise correction of Fang and Pachter
+    ([2025](#ref-fangExtrinsicBiologicalStochasticity2025));
+4.  an estimated reference instead of the true moments.
+
+The nested estimators of
+[2.3](https://bastienchassagnol.github.io/DeCovarT/articles/02-3-population-single-cell-bridge.html#sec-bridge-baselines),
+from the mean-only fit to the likelihood, isolate the weighting from the
+covariance score. The share f\_{\mathrm{cov}} of the
+covariance-derivative term, rather than the overlap, is the design
+variable
+([4.3](https://bastienchassagnol.github.io/DeCovarT/articles/04-3-covariance-structures.html#sec-cs-fcov)).
+
+### Between-sample variability
+
+Composition varies between gastruloids and organoids for reasons that a
+bulk model should not absorb into n_i. Part of the variability is
+inherited from the founding cell, as fluctuation tests on monoclonal
+gastruloids suggest TODO-cite: Regalado et al. 2026, fluctuation test of
+gastruloid variability (key regaladoFluctuationTestGastruloid2026); not
+in inst/REFERENCES.bib. Part comes from culture conditions, such as the
+batch and quality of the starting cells and the undefined matrices
+TODO-cite: Zhao et al. 2022, Organoids (key zhaoOrganoids2022); not in
+inst/REFERENCES.bib, and part from developmental timing, which can be
+reduced by adapting the protocol to each gastruloid TODO-cite: Farag et
+al. 2024, Developmental Cell, doi:10.1016/j.devcel.2024.05.017; not in
+inst/REFERENCES.bib. Reporting guidance for organoids asks for
+independent experiments, biological replicates reported per replicate,
+and a comparison with the tissue of origin. The model implication is our
+reading, not the authors’: a model that separates within- and
+between-sample variability (\boldsymbol\Sigma\_{W,j} and
+\boldsymbol\Sigma\_{B,j}, **?@eq-av-four-layer** of
+[2.1](https://bastienchassagnol.github.io/DeCovarT/articles/02-1-single-cell-generative-optimisation.html#sec-av-replicates)),
+with the library depth treated as a technical factor.
+
 ## Two simplices without convolution
 
 McGregor et al. model a count vector of D features as **compositional**,
@@ -536,18 +584,18 @@ observation is multinomial,
 n_i\sim\mathrm{LogNormal}(\mu_n,\sigma_n^2), \tag{11}
 
 with n_i\perp\boldsymbol{\pi}\_i (read depth is treated as a technical
-scale). The composition is logit-normal on the ALR chart that uses gene
-G as the reference,
+scale). The composition is logit-normal on the ALR transformation that
+uses gene G as the reference,
 
 \boldsymbol{w}\_i =\mathrm{alr}(\boldsymbol{\pi}\_i)
 =\log(\pi\_{1,i}/\pi\_{G,i},\ldots,\pi\_{G-1,i}/\pi\_{G,i}), \qquad
 \boldsymbol{w}\_i\sim\mathcal{N}\_{G-1}(\boldsymbol{\mu}\_w,\boldsymbol{\Sigma}\_w),
 \qquad \boldsymbol{\pi}\_i=\psi(\boldsymbol{w}\_i), \tag{12}
 
-where \psi is the additive logistic map of the ALR chart. When G is
-large relative to the number of bulk samples, McGregor et al. penalise
-the Gaussian log-likelihood of the \boldsymbol{w}\_i with a graphical
-lasso on the ALR precision
+where \psi is the additive logistic transformation (the inverse ALR
+transformation). When G is large relative to the number of bulk samples,
+McGregor et al. penalise the Gaussian log-likelihood of the
+\boldsymbol{w}\_i with a graphical lasso on the ALR precision
 \boldsymbol{\Omega}\_w=\boldsymbol{\Sigma}\_w^{-1} ([Friedman et al.
 2008](#ref-friedmanSparseInverseCovariance2008)), or the same \ell_1
 penalty on the CLR precision
@@ -566,10 +614,10 @@ p_j^2\boldsymbol{\Sigma}\_j. Current DeCovarT treats
 size is omitted: the counts are not constrained to sum to n_i.
 
 A fully compositional deconvolution would keep **two** simplices. Cell
-ratios \boldsymbol{p}\_i\in\Delta^{J-1} stay on the existing ALR chart
-\boldsymbol{\rho}\_i=\mathrm{alr}(\boldsymbol{p}\_i). Gene composition
-stays on [Eq. 12](#eq-mln-alr). The two can be coupled by a regression
-of the gene-ALR mean on \boldsymbol{p}\_i, for example
+ratios \boldsymbol{p}\_i\in\Delta^{J-1} stay on the existing ALR
+transformation \boldsymbol{\rho}\_i=\mathrm{alr}(\boldsymbol{p}\_i).
+Gene composition stays on [Eq. 12](#eq-mln-alr). The two can be coupled
+by a regression of the gene-ALR mean on \boldsymbol{p}\_i, for example
 \boldsymbol{\mu}\_w(\boldsymbol{p}\_i)=\mathbf{B}\boldsymbol{p}\_i,
 still without forming a Gaussian convolution of cell-type covariances.
 [Figure 2](#fig-mln-dag) is that joint directed graph, drawn with the
@@ -658,6 +706,11 @@ Fan, Jiaxin, Yafei Lyu, Qihuang Zhang, Xuran Wang, Mingyao Li, and Rui
 Xiao. 2022. ‘MuSiC2: Cell-Type Deconvolution for Multi-Condition Bulk
 RNA-seq Data’. *Briefings in Bioinformatics* 23 (6).
 <https://doi.org/10.1093/bib/bbac430>.
+
+Fang, Meichen, and Lior Pachter. 2025. *Extrinsic Biological
+Stochasticity and Technical Noise Normalization of Single-Cell RNA
+Sequencing Data*. bioRxiv preprint; bioRxiv.
+<https://doi.org/10.1101/2025.05.11.653373>.
 
 Friedman, Jerome, Trevor Hastie, Rob Tibshirani, et al. 2026. *Glmnet:
 Lasso and Elastic-Net Regularized Generalized Linear Models*.

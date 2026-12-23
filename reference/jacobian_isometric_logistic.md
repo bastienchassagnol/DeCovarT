@@ -1,4 +1,4 @@
-# Jacobian of the isometric logistic map
+# Jacobian of the inverse ILR transformation
 
 \$\$ \mathbf{J}\_{\boldsymbol{\psi}}(\boldsymbol{z}) =
 \frac{\partial\boldsymbol{p}}{\partial\boldsymbol{z}^{\mathsf{T}}} =

@@ -67,12 +67,10 @@ is provided, DeCovarT methods maximise
     <li><a class="dropdown-item" href="../articles/05-3-extensions-roadmap.html"><span class="fa fa-compass"></span> 5.3 · Extensions roadmap: lineages, covariates, modalities</a></li>
     <li><a class="dropdown-item" href="../articles/05-4-mixture-experiments.html"><span class="fa fa-flask-vial"></span> 5.4 · DeCovarT as a mixture model: designed mixture experiments</a></li>
     <li><hr class="dropdown-divider"></li>
-    <li><h6 class="dropdown-header" data-toc-skip>Simulation study (article §2)</h6></li>
-    <li><a class="dropdown-item" href="../articles/R1-bivariate-toy.html"><span class="fa fa-chart-bar"></span> §2.2 · Bivariate toy (J = 2, G = 2)</a></li>
-    <li><a class="dropdown-item" href="../articles/R2-covariance-driven.html"><span class="fa fa-network-wired"></span> §2.3 · Covariance-driven hybrid (J = 3, G = 20)</a></li>
-    <li><a class="dropdown-item" href="../articles/R3-bivariate-single-cell.html"><span class="fa fa-chart-column"></span> §2.2 (single-cell law) · Bivariate toy, single-cell model (J = 2, G = 2)</a></li>
-    <li><a class="dropdown-item" href="../articles/R2-matched-core.html"><span class="fa fa-scale-balanced"></span> §2.4 · Matched core, single-cell and population laws (J = 3, G = 20)</a></li>
-    <li><a class="dropdown-item" href="../articles/R4-reference-estimation.html"><span class="fa fa-sliders"></span> §2.4 (continued) · Reference estimation, regularised covariances (J = 3, G = 20 to 200)</a></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Simulation study</h6></li>
+    <li><a class="dropdown-item" href="../articles/R1-bivariate-toy.html"><span class="fa fa-chart-bar"></span> R1-bivariate-toy</a></li>
+    <li><a class="dropdown-item" href="../articles/R3-bivariate-single-cell.html"><span class="fa fa-chart-column"></span> R3-bivariate-single-cell</a></li>
+    <li><a class="dropdown-item" href="../articles/R2-advanced-simulation.html"><span class="fa fa-scale-balanced"></span> R2-advanced-simulation</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Supplementary appendix</h6></li>
     <li><a class="dropdown-item" href="../articles/S1-identifiability.html"><span class="fa fa-vial"></span> S1 · Identifiability (ch. 1)</a></li>
@@ -258,7 +256,7 @@ and the number of fits with no finite estimate.</p></dd>
 <code>optimisation</code> (per-sample elapsed time, memory, KKT residual, and
 \(\hat{\boldsymbol{p}}\)) and <code>intervals</code> (coverage and width per
 interval method). First-generation solvers still call
-<code><a href="repair_simplex.html">repair_simplex()</a></code>; the three native DeCovarT maps (ILR or
+<code><a href="repair_simplex.html">repair_simplex()</a></code>; the three native DeCovarT transformations (ILR or
 \(p/\sum p\)) already lie on the simplex. When <code>Sigma</code> is
 supplied, Newton-Raphson, Marquardt-Levenberg, L-BFGS-B, BFGS
 (gradient), simulated annealing, the Firth fits and
@@ -379,8 +377,8 @@ Newman A, Liu C, Green M, Gentles A, Feng W, Xu Y, Hoang C, Diehn M, Alizadeh A 
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 2 × 15</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   sample_id algorithm elapsed_sec memory_bytes kkt_residual numerical_converged</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>           <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>        <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>        <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span>              </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span> sample_1  nnls                0   <span style="text-decoration: underline;">1</span>431<span style="text-decoration: underline;">035</span>904      0.247   TRUE               </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">2</span> sample_2  nnls                0   <span style="text-decoration: underline;">1</span>431<span style="text-decoration: underline;">035</span>904      0.008<span style="text-decoration: underline;">66</span> TRUE               </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span> sample_1  nnls                0   <span style="text-decoration: underline;">1</span>570<span style="text-decoration: underline;">722</span>816      0.247   TRUE               </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">2</span> sample_2  nnls                0   <span style="text-decoration: underline;">1</span>570<span style="text-decoration: underline;">722</span>816      0.008<span style="text-decoration: underline;">66</span> TRUE               </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 9 more variables: theoretical_converged &lt;lgl&gt;, n_zero &lt;int&gt;,</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   loglik_regret &lt;dbl&gt;, local_maximum &lt;lgl&gt;, min_eigenvalue &lt;dbl&gt;,</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   max_eigenvalue &lt;dbl&gt;, converged &lt;list&gt;, ct1 &lt;dbl&gt;, ct2 &lt;dbl&gt;</span></span>
@@ -406,33 +404,5 @@ Newman A, Liu C, Green M, Gentles A, Feng W, Xu Y, Hoang C, Diehn M, Alizadeh A 
 
 
 
-  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script><script src="mermaid-init.js"></script><script>
-(function () {
-  var TOC_LEVELS = 4;
-  if (!window.Toc || !window.Toc.helpers) return;
-  var h = window.Toc.helpers;
-  h.getHeadings = function ($scope, topLevel) {
-    var sel = [];
-    for (var l = topLevel; l < topLevel + TOC_LEVELS && l <= 6; l++) sel.push("h" + l);
-    return this.findOrFilter($scope, sel.join(","));
-  };
-  h.populateNav = function ($topContext, topLevel, $headings) {
-    var helpers = this, stack = [];
-    $headings.each(function (i, el) {
-      var level = helpers.getNavLevel(el);
-      var $item = helpers.generateNavItem(el);
-      while (stack.length && stack[stack.length - 1].level >= level) stack.pop();
-      if (!stack.length) {
-        $topContext.append($item);
-      } else {
-        var $parent = stack[stack.length - 1].$item;
-        var $list = $parent.children("ul").last();
-        if (!$list.length) $list = helpers.createChildNavList($parent);
-        $list.append($item);
-      }
-      stack.push({ level: level, $item: $item });
-    });
-  };
-})();
-</script></body></html>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script><script src="../mermaid-init.js"></script><script src="../toc-depth.js"></script></body></html>
 

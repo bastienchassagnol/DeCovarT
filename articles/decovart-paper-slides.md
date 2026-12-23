@@ -20,8 +20,7 @@ transcriptomes as a multivariate Gaussian convolution. Cell-type
 proportions lie on the simplex; they are recovered by constrained
 maximum likelihood with analytic gradients and Hessians. The PDF below
 is the working build of `article/decovart.pdf` (Bioinformatics Original
-Paper, Oxford class). The long outline is
-`article/decovart-long-paper.tex`.
+Paper, Oxford class).
 
 Open [full
 screen](https://bastienchassagnol.github.io/DeCovarT/article/main.pdf)
@@ -53,7 +52,7 @@ Etienne Becht
 
 Anaïs Baudot
 
-2026-12-12
+2026-12-13
 
 ## 
 

@@ -1,9 +1,9 @@
-# §2.2 Bivariate toy model (G = 2 genes, J = 2 cell types)
+# R1-bivariate-toy
 
 This article is the bivariate Gaussian-convolution toy of the methods
 paper (G=2, J=2). It isolates gene–gene correlation from mean
 separation. The factorial grid and ADEMP pipeline live in a **single**
-script, `scripts/fig02_bivariate_toy.R`. Scenario builders
+script, `scripts/B3_bivariate_population.R`. Scenario builders
 (`build_bivariate_scenario_config()`,
 `bivariate_toy_deconvolution_functions()`) sit at the top of that file.
 Sourcing the script from a vignette or from a temp copy in tests defines
@@ -157,8 +157,9 @@ first row, homoscedastic, balanced proportions, small CLD.
 | `Ba` / `Mo` / `Hi` | Balanced / moderately unbalanced / highly unbalanced \boldsymbol{p} |
 | `Sm` / `Lg` | Small / large CLD (Euclidean centroid gap) |
 
-Every result of the run is in `output/fig02/fig02_benchmark.rds`, a list
-keyed by the scenario `ID`: `meta` (seed, N, B, date, git commit,
+Every result of the run is in
+`output/B3_bivariate_population/B3_bivariate_population_benchmark.rds`,
+a list keyed by the scenario `ID`: `meta` (seed, N, B, date, git commit,
 session), `config` (the design grid without the true moments),
 `theta_true` (convolution parameters per `ID`), `descriptors` (geometry,
 MixSim `BarOmega`, Hellinger, Jeffreys), `regression` and `monte_carlo`
@@ -177,7 +178,7 @@ Show the code
 ``` r
 
 library(DeCovarT)
-source("scripts/fig02_bivariate_toy.R")
+source("scripts/B3_bivariate_population.R")
 
 bivariate_config <- build_bivariate_scenario_config()
 nrow(bivariate_config)
@@ -243,7 +244,7 @@ Five methods are evaluated on each scenario:
 | `lsei` | DeconRNASeq: least squares on the simplex by [`limSolve::lsei`](https://rdrr.io/pkg/limSolve/man/lsei.html) ([Gong and Szustakowski 2013](#ref-gongDeconRNASeqStatisticalFramework2013)) | none |
 | `NNLS` | Lawson–Hanson non-negative least squares, renormalised ([Dessole et al. 2023](#ref-dessoleLawsonHansonAlgorithmDeviation2023)) | none |
 | `Newton-Raphson` | Second-order ascent in ILR coordinates | Wald, ILR, profile, oracle |
-| `L-BFGS-B` | Limited-memory quasi-Newton on the closure chart \boldsymbol p=\boldsymbol w/\mathbf 1^{\top}\boldsymbol w, \boldsymbol w\ge0 | Wald, ILR |
+| `L-BFGS-B` | Limited-memory quasi-Newton in closure coordinates \boldsymbol p=\boldsymbol w/\mathbf 1^{\top}\boldsymbol w, \boldsymbol w\ge0 | Wald, ILR |
 | `Firth` | Jeffreys-penalised likelihood ([Firth 1993](#ref-firthBiasReductionMaximum1993)) | Wald, ILR |
 
 Table 1: Methods of the bivariate benchmark.
@@ -253,9 +254,9 @@ Table 1: Methods of the bivariate benchmark.
   CIBERSORT is not run at G=2: its \nu-SVR regresses the G bulk values
   on the J signatures, so two genes give two observations for two
   coefficients and an intercept. The second-generation methods (MEAD,
-  RNA-Sieve, ReDeconv, DECALS) are left to the covariance-driven
-  scenario, since a two-gene reference cannot carry their reference
-  estimation.
+  RNA-Sieve, ReDeconv, DECALS) are left to the [advanced
+  simulation](https://bastienchassagnol.github.io/DeCovarT/articles/R2-advanced-simulation.html),
+  since a two-gene reference cannot carry their reference estimation.
 - **NNLS** followed by renormalisation is least squares on the simplex
   with a **free** scale (\boldsymbol\beta=c\boldsymbol p, c=\mathbf
   1^{\top}\boldsymbol\beta); `lsei` fixes c=1. The two agree only when
@@ -311,17 +312,18 @@ bivariate <- run_simulation_benchmark(
 
 ### Results description
 
-Figures are drawn from `output/fig02/fig02_plot_data.rds`, a list keyed
-by figure file stem that holds the data handed to each plot function, so
-any figure can be redrawn without the benchmark:
+Figures are drawn from
+`output/B3_bivariate_population/B3_bivariate_population_plot_data.rds`,
+a list keyed by figure file stem that holds the data handed to each plot
+function, so any figure can be redrawn without the benchmark:
 
 Show the code
 
 ``` r
 
 source("scripts/visualisation/load_visualisation.R")
-plot_data <- readRDS("output/fig02/fig02_plot_data.rds")
-render_figure_from_data("heatmap_rmse", plot_data, "output/fig02")
+plot_data <- readRDS("output/B3_bivariate_population/B3_bivariate_population_plot_data.rds")
+render_figure_from_data("heatmap_rmse", plot_data, "output/B3_bivariate_population")
 ```
 
 Density and performance books share the four correlation corners
@@ -377,8 +379,8 @@ Table 2: Plot books of the bivariate scenario.
 > are drawn separately as `loglik_expected_surface_p.pdf` and
 > `loglik_expected_ilr_profile.pdf` (not overlaid on the one-draw
 > books). Three alternatives; the first two are drawn for the
-> single-cell model in [§2.2, single-cell
-> law](https://bastienchassagnol.github.io/DeCovarT/articles/R3-bivariate-single-cell.html#sec-scb-results)
+> single-cell model in
+> [R3-bivariate-single-cell](https://bastienchassagnol.github.io/DeCovarT/articles/R3-bivariate-single-cell.html#sec-scb-results)
 > (`loglik_mean_shift_slice`, `loglik_correlation_slice`):
 >
 > - Hold \boldsymbol{p}^{\star} fixed and vary one column of
@@ -420,7 +422,7 @@ RMSE. Mean-only QPs see an even flatter residual and are the ones that
 snap to vertices.
 
 **Highly unbalanced, small CLD (`B325`, `B405`,
-p^{\star}=(0.99,0.01)).** The ILR chart sends the rare type to
+p^{\star}=(0.99,0.01)).** The ILR transformation sends the rare type to
 \rho\to+\infty. Fisher curvature in \rho collapses: \mathrm{SE}\_{\rho}
 is 24 (both \varrho=-0.8) or 20 (\varrho=0), while the profile range on
 a finite grid is only 2.4–4.1 nats — a plateau, not a peak. Newton bias
@@ -436,15 +438,15 @@ ILR is not a calibrated rare-type interval.
 **Highly unbalanced, large CLD (`B811`, `B891`).** The profile in \rho
 is *not* flat in the raw log-likelihood (range 218–392), because a 1\\
 contamination still shifts a well-separated mean. The ILR SE remains
-large (3.3 and 2.5) because a small p_2 is a long way out on the chart.
-Newton follows that peak: bias -0.017 and -0.010, RMSE 0.035 and 0.026,
-coverage 0.97. Marquardt does **not**: bias -0.26 and -0.29, RMSE 0.35
-and 0.37, coverage 0.47 and 0.40. The damping / RDM pair stops in ILR
-before \|\rho\| is large enough to represent p_2=0.01. A sharp peak in p
-can still look like a long walk in \rho; Marquardt’s statistical
-stopping rule then under-shoots a rare type even when the convolution
-likelihood is informative. That failure is an optimiser-chart
-interaction, not a lack of covariance signal.
+large (3.3 and 2.5) because a small p_2 is a long way out on the
+transformation. Newton follows that peak: bias -0.017 and -0.010, RMSE
+0.035 and 0.026, coverage 0.97. Marquardt does **not**: bias -0.26 and
+-0.29, RMSE 0.35 and 0.37, coverage 0.47 and 0.40. The damping / RDM
+pair stops in ILR before \|\rho\| is large enough to represent p_2=0.01.
+A sharp peak in p can still look like a long walk in \rho; Marquardt’s
+statistical stopping rule then under-shoots a rare type even when the
+convolution likelihood is informative. That failure is an
+optimiser-parametrisation interaction, not a lack of covariance signal.
 
 Moderately unbalanced rows sit between these extremes: small-CLD RMSE
 0.23–0.31 with Marquardt again more barycentric; large-CLD RMSE about
@@ -482,11 +484,11 @@ that likelihood is not concave. They differ in **coordinates and
 damping**:
 
 - `L-BFGS-B` ([`stats::optim`](https://rdrr.io/r/stats/optim.html)) runs
-  limited-memory BFGS on the closure chart \boldsymbol p=\boldsymbol
+  limited-memory BFGS in closure coordinates \boldsymbol p=\boldsymbol
   w/\mathbf 1^{\top}\boldsymbol w with the box \boldsymbol w\ge0 ([Byrd
   et al. 1995](#ref-byrdLimitedMemoryAlgorithm1995); [Zhu et al.
   1997](#ref-zhuAlgorithm778LBFGSB1997)) ([closure
-  chart](https://bastienchassagnol.github.io/DeCovarT/articles/01-1-population-generative-optimisation.html#sec-closure-box)).
+  coordinates](https://bastienchassagnol.github.io/DeCovarT/articles/01-1-population-generative-optimisation.html#sec-closure-box)).
   The objective is the convolution log-likelihood itself, the box KKT
   points are exactly the simplex KKT points, and exact zeros are
   reachable. The archived version instead fitted a box-constrained
@@ -511,10 +513,10 @@ damping**:
   barycentre than the true face.
 
 The `gradient` solver is ILR BFGS without a Hessian, so it inherits the
-chart but not Newton’s local quadratic rate. Boyd’s Newton analysis
-(quadratic convergence in a neighbourhood of a strict local maximiser
-with positive-definite Hessian) applies to `nlminb` only when the
-realised \ell is locally strongly concave. The bivariate small-CLD
+transformation but not Newton’s local quadratic rate. Boyd’s Newton
+analysis (quadratic convergence in a neighbourhood of a strict local
+maximiser with positive-definite Hessian) applies to `nlminb` only when
+the realised \ell is locally strongly concave. The bivariate small-CLD
 profiles are not.
 
 #### One bulk, N=1
@@ -533,11 +535,10 @@ the log-determinant remainder; the forests average over random
 
 ### See also
 
-- Variance-driven hybrid (G=20, J=3):
-  [§2.3](https://bastienchassagnol.github.io/DeCovarT/articles/R2-covariance-driven.md)
-- The same toy on the single-cell model, known scales: [§2.2,
-  single-cell
-  law](https://bastienchassagnol.github.io/DeCovarT/articles/R3-bivariate-single-cell.html)
+- Advanced simulation, four cell types and 40 to 160 genes:
+  [R2-advanced-simulation](https://bastienchassagnol.github.io/DeCovarT/articles/R2-advanced-simulation.html)
+- The same toy on the single-cell model, known scales:
+  [R3-bivariate-single-cell](https://bastienchassagnol.github.io/DeCovarT/articles/R3-bivariate-single-cell.html)
 - Moment generator and ADEMP reporting: [How to build synthetic
   scenarios](https://bastienchassagnol.github.io/DeCovarT/articles/04-1-synthetic-scenarios.md)
 - Regular-case MLE checks: [Appendix

@@ -91,3 +91,17 @@ Other decovart_group_inference:
 [`mean_composition_logistic_normal()`](https://bastienchassagnol.github.io/DeCovarT/reference/mean_composition_logistic_normal.md),
 [`standard_normal_nodes()`](https://bastienchassagnol.github.io/DeCovarT/reference/standard_normal_nodes.md),
 [`test_composition_groups()`](https://bastienchassagnol.github.io/DeCovarT/reference/test_composition_groups.md)
+
+## Examples
+
+``` r
+mu <- matrix(c(20, 40, 15, 2, 40, 20, 25, 5, 10, 30, 5, 30), nrow = 4)
+sigma <- array(rep(diag(4), 3), dim = c(4, 4, 3))
+y <- 50 * drop(mu %*% c(0.5, 0.3, 0.2)) + c(3, -2, 1, -1)
+fit <- deconvolute_single_cell(y, mu, sigma, optimiser = "newton")
+nd <- integration_nodes_single_cell(
+  y, mu, sigma, fit$rho, fit$vcov_rho, order = 5L
+)
+nrow(nd$nodes)
+#> [1] 25
+```

@@ -1,8 +1,8 @@
 # Cramer–Rao / ILR delta-method covariance of \\\hat{\boldsymbol{p}}\\
 
 Maps the expected Fisher information of unconstrained proportions
-through the isometric log-ratio (ILR) chart and back to the simplex via
-the delta method.
+through the isometric log-ratio (ILR) transformation and back to the
+simplex via the delta method.
 
 Let \\\boldsymbol{p}=\operatorname{softmax}(\mathbf{V}\boldsymbol{z})\\
 with Jacobian
@@ -18,15 +18,15 @@ Fisher information transforms as \$\$ I\_{\boldsymbol{z}} =
 \mathbf{J}\_{\boldsymbol{\psi}} I\_{\boldsymbol{z}}^{-1}
 \mathbf{J}\_{\boldsymbol{\psi}}^{\mathsf{T}}. \$\$ This simplex
 covariance is invariant to orthogonal rotations of \\\mathbf{V}\\. The
-construction is undefined on the simplex boundary (the log-ratio chart
-blows up); the function then returns `NA` with a warning.
+construction is undefined on the simplex boundary (the log-ratio
+transformation blows up); the function then returns `NA` with a warning.
 
 Wald intervals in
 [`vcov.decovart_fit()`](https://bastienchassagnol.github.io/DeCovarT/reference/fit_population.md),
 [`confint.decovart_fit()`](https://bastienchassagnol.github.io/DeCovarT/reference/fit_population.md)
 and
 [`deconvolute_ratios()`](https://bastienchassagnol.github.io/DeCovarT/reference/deconvolute_ratios.md)
-all use this expected-Fisher ILR map. The observed Hessian
+all use this expected-Fisher ILR transformation. The observed Hessian
 [`hessian_loglik_constrained()`](https://bastienchassagnol.github.io/DeCovarT/reference/hessian_loglik_constrained.md)
 is for Newton steps only; it is not the Wald covariance.
 

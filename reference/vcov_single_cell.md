@@ -33,7 +33,7 @@ vcov_single_cell(
 
 - p:
 
-  Fitted composition. A boundary coordinate makes the ILR chart
+  Fitted composition. A boundary coordinate makes the ILR transformation
   undefined.
 
 - y:

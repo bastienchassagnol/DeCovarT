@@ -70,12 +70,10 @@
     <li><a class="dropdown-item" href="articles/05-3-extensions-roadmap.html"><span class="fa fa-compass"></span> 5.3 · Extensions roadmap: lineages, covariates, modalities</a></li>
     <li><a class="dropdown-item" href="articles/05-4-mixture-experiments.html"><span class="fa fa-flask-vial"></span> 5.4 · DeCovarT as a mixture model: designed mixture experiments</a></li>
     <li><hr class="dropdown-divider"></li>
-    <li><h6 class="dropdown-header" data-toc-skip>Simulation study (article §2)</h6></li>
-    <li><a class="dropdown-item" href="articles/R1-bivariate-toy.html"><span class="fa fa-chart-bar"></span> §2.2 · Bivariate toy (J = 2, G = 2)</a></li>
-    <li><a class="dropdown-item" href="articles/R2-covariance-driven.html"><span class="fa fa-network-wired"></span> §2.3 · Covariance-driven hybrid (J = 3, G = 20)</a></li>
-    <li><a class="dropdown-item" href="articles/R3-bivariate-single-cell.html"><span class="fa fa-chart-column"></span> §2.2 (single-cell law) · Bivariate toy, single-cell model (J = 2, G = 2)</a></li>
-    <li><a class="dropdown-item" href="articles/R2-matched-core.html"><span class="fa fa-scale-balanced"></span> §2.4 · Matched core, single-cell and population laws (J = 3, G = 20)</a></li>
-    <li><a class="dropdown-item" href="articles/R4-reference-estimation.html"><span class="fa fa-sliders"></span> §2.4 (continued) · Reference estimation, regularised covariances (J = 3, G = 20 to 200)</a></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Simulation study</h6></li>
+    <li><a class="dropdown-item" href="articles/R1-bivariate-toy.html"><span class="fa fa-chart-bar"></span> R1-bivariate-toy</a></li>
+    <li><a class="dropdown-item" href="articles/R3-bivariate-single-cell.html"><span class="fa fa-chart-column"></span> R3-bivariate-single-cell</a></li>
+    <li><a class="dropdown-item" href="articles/R2-advanced-simulation.html"><span class="fa fa-scale-balanced"></span> R2-advanced-simulation</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Supplementary appendix</h6></li>
     <li><a class="dropdown-item" href="articles/S1-identifiability.html"><span class="fa fa-vial"></span> S1 · Identifiability (ch. 1)</a></li>
@@ -117,6 +115,7 @@
 <li>
 <a href="#overview">Overview</a>
 <ul>
+<li><a href="#sources-of-variability">Sources of variability</a></li>
 <li><a href="#seminar-slides-iframe">Seminar slides (iframe)</a></li>
 </ul>
 </li>
@@ -156,6 +155,12 @@
 </h2>
 <p><strong>DeCovarT</strong> is an R package for bulk transcriptomic deconvolution that accounts for gene–gene covariance in purified reference populations. Bulk observations are modelled as Gaussian convolutions of cell-type means and covariances, with cellular proportions recovered on the open simplex via an unconstrained (additive logistic) parametrisation.</p>
 <p>The main entry point is <code><a href="reference/deconvolute_ratios.html">deconvolute_ratios()</a></code>, which runs one or more solvers in parallel and returns estimated proportions plus optional benchmark metrics.</p>
+<div class="section level3">
+<h3 id="sources-of-variability">Sources of variability<a class="anchor" aria-label="anchor" href="#sources-of-variability"></a>
+</h3>
+<p>Single-cell RNA expression varies between cells for technical reasons (capture, amplification, sequencing depth) and biological ones (cell types and states, bursty transcription, the cell cycle, cell size). DeCovarT models the biological part that a bulk sample inherits from its cells: the mean and the gene–gene covariance of each cell type.</p>
+<p><img src="reference/figures/README-variability-sources.svg" data-fig-alt="Panel a shows three kinds of heterogeneous samples: discrete cell types, a spatial gradient of cells and a continuum of cell states. Panel b splits the variance of a measured count between cells into a technical part, drawn as a coefficient of variation falling with the mean count, and a biological part with four sources: cell types and states, transcription kinetics, the cell cycle and a cell size shared by all genes." alt="Sources of variability of single-cell RNA expression: (a) heterogeneous samples, (b) the law of total variance splits the variance between cells into a technical and a biological part. Our schematic; concepts after Kolodziejczyk et al. (2015) and Fang and Pachter (2025)."></p>
+</div>
 <div class="section level3">
 <h3 id="seminar-slides-iframe">Seminar slides (iframe)<a class="anchor" aria-label="anchor" href="#seminar-slides-iframe"></a>
 </h3>
@@ -340,8 +345,8 @@ flowchart TD
 <p><strong>Vignettes</strong></p>
 <ul>
 <li><a href="https://bastienchassagnol.github.io/DeCovarT/articles/04-1-synthetic-scenarios.html">How to build synthetic scenarios</a></li>
-<li><a href="https://bastienchassagnol.github.io/DeCovarT/articles/R1-bivariate-toy.html">§2.2 Bivariate toy</a></li>
-<li><a href="https://bastienchassagnol.github.io/DeCovarT/articles/R2-covariance-driven.html">§2.3 Covariance-driven hybrid</a></li>
+<li><a href="https://bastienchassagnol.github.io/DeCovarT/articles/R1-bivariate-toy.html">R1-bivariate-toy</a></li>
+<li><a href="https://bastienchassagnol.github.io/DeCovarT/articles/R2-advanced-simulation.html">R2-advanced-simulation</a></li>
 <li><a href="https://bastienchassagnol.github.io/DeCovarT/articles/01-1-population-generative-optimisation.html">Population references: generative model and optimisation</a></li>
 <li><a href="https://bastienchassagnol.github.io/DeCovarT/articles/01-2-population-inference.html">Population references: MLE properties and confidence intervals</a></li>
 <li><a href="https://bastienchassagnol.github.io/DeCovarT/articles/02-1-single-cell-generative-optimisation.html">Single-cell references: reference moments and the profile fit</a></li>
@@ -413,7 +418,7 @@ p_{J}=\frac{1}{\sum_{k&lt;J}e^{\rho_{k}}+1},\qquad
 <div class="section level2">
 <h2 id="compiling-the-latex-article">Compiling the LaTeX article<a class="anchor" aria-label="anchor" href="#compiling-the-latex-article"></a>
 </h2>
-<p>Source files: <code>article/decovart.tex</code> (Bioinformatics draft) and <code>article/decovart-long-paper.tex</code> (preserved outline). The appendix is <code>article/appendix_layout.tex</code>. Bibliography: <code>article/decovart_library.bib</code> and <code>article/packages.bib</code>. DAG panels in Fig.~DAG-model are drawn with <a href="https://ctan.org/pkg/tikz-bayesnet" class="external-link"><code>tikz-bayesnet</code></a>.</p>
+<p>Source files: <code>article/decovart.tex</code> (Bioinformatics draft) and <code>article/decovart-appendix.tex</code> (supplementary information). Bibliography: <code>article/decovart_library.bib</code> and <code>article/packages.bib</code>. DAG panels in Fig.~DAG-model are drawn with <a href="https://ctan.org/pkg/tikz-bayesnet" class="external-link"><code>tikz-bayesnet</code></a>.</p>
 <p><strong>Published PDF:</strong> the peer-reviewed / preprint PDF is on <a href="https://arxiv.org/pdf/2309.09557" class="external-link">arXiv:2309.09557</a>. When a <code>main</code> commit message contains <code>article generation</code>, CI also builds <code>article/decovart.tex</code> and may publish <code>docs/article/main.pdf</code> on the pkgdown site.</p>
 <p>From the repository root, generate <code>article/decovart.pdf</code> locally with:</p>
 <div class="sourceCode" id="cb9"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a><span class="bu">cd</span> article</span>
@@ -492,34 +497,6 @@ autozyme::inspect("seurat")
 
 
 
-  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script><script src="mermaid-init.js"></script><script>
-(function () {
-  var TOC_LEVELS = 4;
-  if (!window.Toc || !window.Toc.helpers) return;
-  var h = window.Toc.helpers;
-  h.getHeadings = function ($scope, topLevel) {
-    var sel = [];
-    for (var l = topLevel; l < topLevel + TOC_LEVELS && l <= 6; l++) sel.push("h" + l);
-    return this.findOrFilter($scope, sel.join(","));
-  };
-  h.populateNav = function ($topContext, topLevel, $headings) {
-    var helpers = this, stack = [];
-    $headings.each(function (i, el) {
-      var level = helpers.getNavLevel(el);
-      var $item = helpers.generateNavItem(el);
-      while (stack.length && stack[stack.length - 1].level >= level) stack.pop();
-      if (!stack.length) {
-        $topContext.append($item);
-      } else {
-        var $parent = stack[stack.length - 1].$item;
-        var $list = $parent.children("ul").last();
-        if (!$list.length) $list = helpers.createChildNavList($parent);
-        $list.append($item);
-      }
-      stack.push({ level: level, $item: $item });
-    });
-  };
-})();
-</script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script><script src="mermaid-init.js"></script><script src="toc-depth.js"></script>
 </body>
 </html>

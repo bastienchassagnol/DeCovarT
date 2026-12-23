@@ -14,9 +14,9 @@ its first and second derivatives.
   [`isometric_log_ratio()`](https://bastienchassagnol.github.io/DeCovarT/reference/isometric_logistic.md)
   : Isometric logistic transform (ILR coordinates to the simplex)
 - [`jacobian_isometric_logistic()`](https://bastienchassagnol.github.io/DeCovarT/reference/jacobian_isometric_logistic.md)
-  : Jacobian of the isometric logistic map
+  : Jacobian of the inverse ILR transformation
 - [`hessian_isometric_logistic()`](https://bastienchassagnol.github.io/DeCovarT/reference/hessian_isometric_logistic.md)
-  : Hessian tensor of the isometric logistic map
+  : Hessian tensor of the inverse ILR transformation
 
 ## Population references: Gaussian convolution
 
@@ -81,7 +81,8 @@ simplex faces and chi-bar-square tests.
 - [`confint_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/confint_population.md)
   : Choose a confidence interval for a pooled DeCovarT composition
 - [`confint_ilr_backtransform()`](https://bastienchassagnol.github.io/DeCovarT/reference/confint_ilr_backtransform.md)
-  : Confidence intervals by mapping a Wald region through the ILR chart
+  : Confidence intervals by mapping a Wald region through the ILR
+  transformation
 - [`expected_fisher_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/expected_fisher_population.md)
   : Expected Fisher information of unconstrained \\\boldsymbol{p}\\
 - [`vcov_ilr_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/vcov_ilr_population.md)
@@ -151,6 +152,8 @@ menu, with intervals for the composition and for the two scales
   : Parametric bootstrap for one single-cell bulk sample
 - [`reference_bootstrap_single_cell()`](https://bastienchassagnol.github.io/DeCovarT/reference/reference_bootstrap_single_cell.md)
   : Reference bootstrap for the single-cell mixture
+- [`propagate_reference_single_cell()`](https://bastienchassagnol.github.io/DeCovarT/reference/propagate_reference_single_cell.md)
+  : Propagate the error of the reference into single-cell intervals
 
 ### Group comparisons
 

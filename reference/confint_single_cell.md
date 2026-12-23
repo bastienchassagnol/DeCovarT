@@ -2,9 +2,9 @@
 
 The composition and the two technical scales are separated by the Schur
 complement of the observed Hessian. `method` chooses the interval for
-the composition. The default is the inverse ILR chart applied to a Wald
-interval for \\\boldsymbol{\rho}\\, using the profile information
-\\\\-\nabla^{2}\_{\boldsymbol{\rho}}\ell^{\ast}\\^{-1}\\.
+the composition. The default is the inverse ILR transformation applied
+to a Wald interval for \\\boldsymbol{\rho}\\, using the profile
+information \\\\-\nabla^{2}\_{\boldsymbol{\rho}}\ell^{\ast}\\^{-1}\\.
 
 Intervals for \\(c,\phi)\\ in `nuisance$interval` are Wald intervals on
 the log scale, mapped back by the exponential, from the Schur complement
@@ -18,7 +18,7 @@ replace both with percentile intervals.
 
 - `ilr`:
 
-  Default. Inverse ILR chart.
+  Default. Inverse ILR transformation.
 
 - `wald`:
 
@@ -27,7 +27,7 @@ replace both with percentile intervals.
 - `firth`:
 
   Wald interval at the penalised profile estimate. `interval_ilr` maps
-  that estimate through the inverse chart.
+  that estimate through the inverse ILR transformation.
 
 - `profile`:
 
@@ -44,14 +44,19 @@ replace both with percentile intervals.
   bulk. See
   [`reference_bootstrap_single_cell()`](https://bastienchassagnol.github.io/DeCovarT/reference/reference_bootstrap_single_cell.md).
 
+The Wald, ILR, Firth and profile intervals need an estimate inside the
+simplex, so they start from a fit with `optimiser = "newton"`. The two
+bootstraps refit with the default solver of
+[`deconvolute_single_cell()`](https://bastienchassagnol.github.io/DeCovarT/reference/deconvolute_single_cell.md).
+
 These intervals treat the reference covariance as known. They do not add
 a sandwich or higher-order correction for that plug-in.
 
 `variance = "reml"` corrects for the \\\nu=G-J\\ residual degrees of
 freedom of the variance scale: covariances are inflated by \\G/\nu\\,
 Wald and ILR quantiles come from \\t\_{\nu}\\ (a multivariate \\t\\ for
-the ILR map when \\J\>2\\), \\\phi\\ gets the chi-square interval
-\\\[G\hat\phi/\chi^2\_{\nu;1-\alpha/2},
+the inverse ILR transformation when \\J\>2\\), \\\phi\\ gets the
+chi-square interval \\\[G\hat\phi/\chi^2\_{\nu;1-\alpha/2},
 G\hat\phi/\chi^2\_{\nu;\alpha/2}\]\\, and the profile interval uses the
 cut-off of
 [`confint_profile_single_cell()`](https://bastienchassagnol.github.io/DeCovarT/reference/confint_profile_single_cell.md).
@@ -109,7 +114,7 @@ confint_single_cell(
 
 - n_draws:
 
-  Monte Carlo size for the ILR map when \\J\>2\\.
+  Monte Carlo size for the inverse ILR transformation when \\J\>2\\.
 
 - n_boot:
 
@@ -157,6 +162,7 @@ Other decovart_inference:
 [`lrt_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/lrt_population.md),
 [`lrt_single_cell()`](https://bastienchassagnol.github.io/DeCovarT/reference/lrt_single_cell.md),
 [`multistart_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/multistart_population.md),
+[`propagate_reference_single_cell()`](https://bastienchassagnol.github.io/DeCovarT/reference/propagate_reference_single_cell.md),
 [`reference_bootstrap_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/reference_bootstrap_population.md),
 [`reference_bootstrap_single_cell()`](https://bastienchassagnol.github.io/DeCovarT/reference/reference_bootstrap_single_cell.md),
 [`restricted_mle_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/restricted_mle_population.md),

@@ -289,6 +289,19 @@ law also depends on
 Identical means with distinct covariances remain identifiable; the
 negative control is identical means *and* proportional covariances.
 
+### Identifiability is a property of the model
+
+A parameter \boldsymbol{\theta} of a model \\P\_{\boldsymbol{\theta}}\\
+is identifiable if P\_{\boldsymbol{\theta}}=P\_{\boldsymbol{\theta}'}
+implies \boldsymbol{\theta}=\boldsymbol{\theta}'. This is a property of
+the model, not of an estimator. It differs from the uniqueness of the
+maximum likelihood estimate for one data set
+([1.2](https://bastienchassagnol.github.io/DeCovarT/articles/01-2-population-inference.html#sec-mle-properties)).
+A non-identifiable model leaves the whole law unchanged under some
+transformation of the parameters, not only its maximum. The proposition
+for gene-wise platform ratios, which needs this definition, is in
+[3.1](https://bastienchassagnol.github.io/DeCovarT/articles/03-1-feature-selection.html#sec-fs-cross-platform).
+
 ### Collinear mean columns
 
 [`fit_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/fit_population.md)

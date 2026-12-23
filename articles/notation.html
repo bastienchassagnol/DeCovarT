@@ -71,12 +71,10 @@
     <li><a class="dropdown-item" href="../articles/05-3-extensions-roadmap.html"><span class="fa fa-compass"></span> 5.3 · Extensions roadmap: lineages, covariates, modalities</a></li>
     <li><a class="dropdown-item" href="../articles/05-4-mixture-experiments.html"><span class="fa fa-flask-vial"></span> 5.4 · DeCovarT as a mixture model: designed mixture experiments</a></li>
     <li><hr class="dropdown-divider"></li>
-    <li><h6 class="dropdown-header" data-toc-skip>Simulation study (article §2)</h6></li>
-    <li><a class="dropdown-item" href="../articles/R1-bivariate-toy.html"><span class="fa fa-chart-bar"></span> §2.2 · Bivariate toy (J = 2, G = 2)</a></li>
-    <li><a class="dropdown-item" href="../articles/R2-covariance-driven.html"><span class="fa fa-network-wired"></span> §2.3 · Covariance-driven hybrid (J = 3, G = 20)</a></li>
-    <li><a class="dropdown-item" href="../articles/R3-bivariate-single-cell.html"><span class="fa fa-chart-column"></span> §2.2 (single-cell law) · Bivariate toy, single-cell model (J = 2, G = 2)</a></li>
-    <li><a class="dropdown-item" href="../articles/R2-matched-core.html"><span class="fa fa-scale-balanced"></span> §2.4 · Matched core, single-cell and population laws (J = 3, G = 20)</a></li>
-    <li><a class="dropdown-item" href="../articles/R4-reference-estimation.html"><span class="fa fa-sliders"></span> §2.4 (continued) · Reference estimation, regularised covariances (J = 3, G = 20 to 200)</a></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Simulation study</h6></li>
+    <li><a class="dropdown-item" href="../articles/R1-bivariate-toy.html"><span class="fa fa-chart-bar"></span> R1-bivariate-toy</a></li>
+    <li><a class="dropdown-item" href="../articles/R3-bivariate-single-cell.html"><span class="fa fa-chart-column"></span> R3-bivariate-single-cell</a></li>
+    <li><a class="dropdown-item" href="../articles/R2-advanced-simulation.html"><span class="fa fa-scale-balanced"></span> R2-advanced-simulation</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Supplementary appendix</h6></li>
     <li><a class="dropdown-item" href="../articles/S1-identifiability.html"><span class="fa fa-vial"></span> S1 · Identifiability (ch. 1)</a></li>
@@ -115,7 +113,7 @@
       <img src="../logo.svg" class="logo" alt=""><h1>Notation</h1>
 
 
-      <p class="date">13 Dec 2026</p>
+      <p class="date">23 Dec 2026</p>
 
       <small class="dont-index">Source: <a href="https://github.com/bastienchassagnol/DeCovarT/blob/main/vignettes/notation.qmd" class="external-link"><code>vignettes/notation.qmd</code></a></small>
       <div class="d-none name"><code></code></div>
@@ -132,7 +130,7 @@
 <div class="cell" data-tags="[&quot;notation-indices&quot;,&quot;embed&quot;]">
 <div class="cell-output-display">
 <!-- tinytable mathjax start -->
-    <script id="MathJax-script" async="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script><script>
+    <script id="MathJax-script" async="" src="https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js"></script><script>
     MathJax = {
       tex: {
         inlineMath: [['$', '$'], ['\\(', '\\)']]
@@ -141,67 +139,48 @@
         fontCache: 'global'
       }
     };
-    </script><!-- tinytable mathjax end --><script src="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.js"></script><script>
-      // Create table-specific functions using external factory
-      const tableFns_4emcsrn8mmhea0v6xhsk = TinyTable.createTableFunctions("tinytable_4emcsrn8mmhea0v6xhsk");
-      // tinytable span after
-      window.addEventListener('load', function () { tableFns_4emcsrn8mmhea0v6xhsk.spanCell(1, 1, 1, 2) })
-      window.addEventListener('load', function () {
-          var cellsToStyle = [
-            // tinytable style arrays after
-          { positions: [ { i: '6', j: 1 }, { i: '6', j: 2 } ], css_id: 'tinytable_css_mch0uw8j521ag7fltdf1',},
-          { positions: [ { i: '2', j: 1 }, { i: '3', j: 1 }, { i: '4', j: 1 }, { i: '5', j: 1 }, { i: '2', j: 2 }, { i: '3', j: 2 }, { i: '4', j: 2 }, { i: '5', j: 2 } ], css_id: 'tinytable_css_xqhw64thblw2zi2f2qh8',},
-          { positions: [ { i: '1', j: 1 }, { i: '1', j: 2 } ], css_id: 'tinytable_css_kdxoaw602304afqsvhkb',},
-          { positions: [ { i: '0', j: 1 }, { i: '0', j: 2 } ], css_id: 'tinytable_css_plupa5r2qkf7mhdp834a',},
-          ];
-
-          // Loop over the arrays to style the cells
-          cellsToStyle.forEach(function (group) {
-              group.positions.forEach(function (cell) {
-                  tableFns_4emcsrn8mmhea0v6xhsk.styleCell(cell.i, cell.j, group.css_id);
-              });
-          });
-      });
-    </script><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.css">
+    </script><!-- tinytable mathjax end --><script src="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@e1962c53e1a4580d52476ab6b6c5336504022eec/inst/assets/tinytable.js"></script><script>
+      // The table is complete without scripts. Only adapt rules to live theme changes.
+      if (window.TinyTableRules) {
+        window.TinyTableRules.tables.add("tinytable_igk6zkxtd7jo7w97481f");
+        window.addEventListener("load", window.TinyTableRules.watch, { once: true });
+      }
+    </script><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@e1962c53e1a4580d52476ab6b6c5336504022eec/inst/assets/tinytable.css">
 <style>
-    /* tinytable css entries after */
-    #tinytable_4emcsrn8mmhea0v6xhsk td.tinytable_css_mch0uw8j521ag7fltdf1, #tinytable_4emcsrn8mmhea0v6xhsk th.tinytable_css_mch0uw8j521ag7fltdf1 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; background-color: #eef2f5 }
-    #tinytable_4emcsrn8mmhea0v6xhsk td.tinytable_css_xqhw64thblw2zi2f2qh8, #tinytable_4emcsrn8mmhea0v6xhsk th.tinytable_css_xqhw64thblw2zi2f2qh8 { background-color: #eef2f5 }
-    #tinytable_4emcsrn8mmhea0v6xhsk td.tinytable_css_kdxoaw602304afqsvhkb, #tinytable_4emcsrn8mmhea0v6xhsk th.tinytable_css_kdxoaw602304afqsvhkb { font-weight: bold; background-color: #d5dee6 }
-    #tinytable_4emcsrn8mmhea0v6xhsk td.tinytable_css_plupa5r2qkf7mhdp834a, #tinytable_4emcsrn8mmhea0v6xhsk th.tinytable_css_plupa5r2qkf7mhdp834a {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
+    #tinytable_igk6zkxtd7jo7w97481f td.tinytable_css_1, #tinytable_igk6zkxtd7jo7w97481f th.tinytable_css_1 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; background-color: #eef2f5; --tt-line-color: var(--tt-print-line, black) }
+    #tinytable_igk6zkxtd7jo7w97481f td.tt-s2, #tinytable_igk6zkxtd7jo7w97481f th.tt-s2 { position: relative; background-color: #eef2f5; --tt-line-color: var(--tt-print-line, black) }
+    #tinytable_igk6zkxtd7jo7w97481f td.tt-s3, #tinytable_igk6zkxtd7jo7w97481f th.tt-s3 { position: relative; font-weight: bold; background-color: #d5dee6; --tt-line-color: var(--tt-print-line, black) }
+    #tinytable_igk6zkxtd7jo7w97481f td.tinytable_css_4, #tinytable_igk6zkxtd7jo7w97481f th.tinytable_css_4 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
     </style>
 <div class="container">
-      <table class="table tinytable" id="tinytable_4emcsrn8mmhea0v6xhsk" style="table-layout: fixed; width: 100% !important; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
+      <table class="table tinytable" id="tinytable_igk6zkxtd7jo7w97481f" style="table-layout: fixed; width: 100% !important; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
 <caption>Indices. The scalar $R$ is the number of reference donors.</caption>
         <thead><tr>
-<th scope="col" data-row="0" data-col="1">Symbol</th>
-                <th scope="col" data-row="0" data-col="2">Meaning</th>
+<th scope="col" data-row="0" data-col="1" class="tinytable_css_4">Symbol</th>
+                <th scope="col" data-row="0" data-col="2" class="tinytable_css_4">Meaning</th>
               </tr></thead>
 <tbody>
+<tr><td data-row="1" data-col="1" class="tt-s3" rowspan="1" colspan="2">Indices</td></tr>
 <tr>
-<td data-row="1" data-col="1">Indices</td>
-                  <td data-row="1" data-col="2">Indices</td>
-                </tr>
+<td data-row="2" data-col="1" class="tt-s2">$g = 1, \ldots, G$</td>
+<td data-row="2" data-col="2" class="tt-s2">Gene.</td>
+</tr>
 <tr>
-<td data-row="2" data-col="1">$g = 1, \ldots, G$</td>
-                  <td data-row="2" data-col="2">Gene.</td>
-                </tr>
+<td data-row="3" data-col="1" class="tt-s2">$j = 1, \ldots, J$; $\ell$</td>
+<td data-row="3" data-col="2" class="tt-s2">Cell type, and a second cell type.</td>
+</tr>
 <tr>
-<td data-row="3" data-col="1">$j = 1, \ldots, J$; $\ell$</td>
-                  <td data-row="3" data-col="2">Cell type, and a second cell type.</td>
-                </tr>
+<td data-row="4" data-col="1" class="tt-s2">$i = 1, \ldots, N$</td>
+<td data-row="4" data-col="2" class="tt-s2">Bulk sample. The index is dropped inside a derivation and restored in the model statements.</td>
+</tr>
 <tr>
-<td data-row="4" data-col="1">$i = 1, \ldots, N$</td>
-                  <td data-row="4" data-col="2">Bulk sample. The index is dropped inside a derivation and restored in the model statements.</td>
-                </tr>
+<td data-row="5" data-col="1" class="tt-s2">$r = 1, \ldots, R$</td>
+<td data-row="5" data-col="2" class="tt-s2">Reference donor (replicate).</td>
+</tr>
 <tr>
-<td data-row="5" data-col="1">$r = 1, \ldots, R$</td>
-                  <td data-row="5" data-col="2">Reference donor (replicate).</td>
-                </tr>
-<tr>
-<td data-row="6" data-col="1">$c$; $C_j$</td>
-                  <td data-row="6" data-col="2">Cell, and the number of reference cells of type $j$.</td>
-                </tr>
+<td data-row="6" data-col="1" class="tinytable_css_1">$c$; $C_j$</td>
+<td data-row="6" data-col="2" class="tinytable_css_1">Cell, and the number of reference cells of type $j$.</td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -213,7 +192,7 @@
 <div class="cell" data-tags="[&quot;notation-ratios&quot;,&quot;embed&quot;]">
 <div class="cell-output-display">
 <!-- tinytable mathjax start -->
-    <script id="MathJax-script" async="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script><script>
+    <script id="MathJax-script" async="" src="https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js"></script><script>
     MathJax = {
       tex: {
         inlineMath: [['$', '$'], ['\\(', '\\)']]
@@ -222,42 +201,25 @@
         fontCache: 'global'
       }
     };
-    </script><!-- tinytable mathjax end --><script src="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.js"></script><script>
-      // Create table-specific functions using external factory
-      const tableFns_c1wtr02q9ttvuhrfrkay = TinyTable.createTableFunctions("tinytable_c1wtr02q9ttvuhrfrkay");
-      // tinytable span after
-      window.addEventListener('load', function () { tableFns_c1wtr02q9ttvuhrfrkay.spanCell(5, 1, 1, 2) })
-      window.addEventListener('load', function () { tableFns_c1wtr02q9ttvuhrfrkay.spanCell(1, 1, 1, 2) })
-      window.addEventListener('load', function () {
-          var cellsToStyle = [
-            // tinytable style arrays after
-          { positions: [ { i: '6', j: 1 }, { i: '6', j: 2 } ], css_id: 'tinytable_css_n4ij4krdtwhq0v69mkya',},
-          { positions: [ { i: '2', j: 1 }, { i: '3', j: 1 }, { i: '4', j: 1 }, { i: '2', j: 2 }, { i: '3', j: 2 }, { i: '4', j: 2 } ], css_id: 'tinytable_css_cy9bnkdtvj4k276imboc',},
-          { positions: [ { i: '1', j: 1 }, { i: '5', j: 1 }, { i: '1', j: 2 }, { i: '5', j: 2 } ], css_id: 'tinytable_css_v3ypn92dj5pb9bbvpm7r',},
-          { positions: [ { i: '0', j: 1 }, { i: '0', j: 2 } ], css_id: 'tinytable_css_4dy9njt7ronr891hcmsk',},
-          ];
-
-          // Loop over the arrays to style the cells
-          cellsToStyle.forEach(function (group) {
-              group.positions.forEach(function (cell) {
-                  tableFns_c1wtr02q9ttvuhrfrkay.styleCell(cell.i, cell.j, group.css_id);
-              });
-          });
-      });
-    </script><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.css">
+    </script><!-- tinytable mathjax end --><script src="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@e1962c53e1a4580d52476ab6b6c5336504022eec/inst/assets/tinytable.js"></script><script>
+      // The table is complete without scripts. Only adapt rules to live theme changes.
+      if (window.TinyTableRules) {
+        window.TinyTableRules.tables.add("tinytable_jd6en1kyeecga2yczplq");
+        window.addEventListener("load", window.TinyTableRules.watch, { once: true });
+      }
+    </script><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@e1962c53e1a4580d52476ab6b6c5336504022eec/inst/assets/tinytable.css">
 <style>
-    /* tinytable css entries after */
-    #tinytable_c1wtr02q9ttvuhrfrkay td.tinytable_css_n4ij4krdtwhq0v69mkya, #tinytable_c1wtr02q9ttvuhrfrkay th.tinytable_css_n4ij4krdtwhq0v69mkya {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; background-color: #e7f0ea }
-    #tinytable_c1wtr02q9ttvuhrfrkay td.tinytable_css_cy9bnkdtvj4k276imboc, #tinytable_c1wtr02q9ttvuhrfrkay th.tinytable_css_cy9bnkdtvj4k276imboc { background-color: #e7f0ea }
-    #tinytable_c1wtr02q9ttvuhrfrkay td.tinytable_css_v3ypn92dj5pb9bbvpm7r, #tinytable_c1wtr02q9ttvuhrfrkay th.tinytable_css_v3ypn92dj5pb9bbvpm7r { font-weight: bold; background-color: #d3e4d8 }
-    #tinytable_c1wtr02q9ttvuhrfrkay td.tinytable_css_4dy9njt7ronr891hcmsk, #tinytable_c1wtr02q9ttvuhrfrkay th.tinytable_css_4dy9njt7ronr891hcmsk {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
+    #tinytable_jd6en1kyeecga2yczplq td.tinytable_css_1, #tinytable_jd6en1kyeecga2yczplq th.tinytable_css_1 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; background-color: #e7f0ea; --tt-line-color: var(--tt-print-line, black) }
+    #tinytable_jd6en1kyeecga2yczplq td.tt-s2, #tinytable_jd6en1kyeecga2yczplq th.tt-s2 { position: relative; background-color: #e7f0ea; --tt-line-color: var(--tt-print-line, black) }
+    #tinytable_jd6en1kyeecga2yczplq td.tt-s3, #tinytable_jd6en1kyeecga2yczplq th.tt-s3 { position: relative; font-weight: bold; background-color: #d3e4d8; --tt-line-color: var(--tt-print-line, black) }
+    #tinytable_jd6en1kyeecga2yczplq td.tinytable_css_4, #tinytable_jd6en1kyeecga2yczplq th.tinytable_css_4 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
     </style>
 <div class="container">
-      <table class="table tinytable" id="tinytable_c1wtr02q9ttvuhrfrkay" style="table-layout: fixed; width: 100% !important; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
+      <table class="table tinytable" id="tinytable_jd6en1kyeecga2yczplq" style="table-layout: fixed; width: 100% !important; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
 <caption>Cell fractions and transcript fractions.</caption>
         <thead><tr>
-<th scope="col" data-row="0" data-col="1">Symbol</th>
-                <th scope="col" data-row="0" data-col="2">Meaning</th>
+<th scope="col" data-row="0" data-col="1" class="tinytable_css_4">Symbol</th>
+                <th scope="col" data-row="0" data-col="2" class="tinytable_css_4">Meaning</th>
               </tr></thead>
 <tfoot>
 <tr><td colspan="2">
@@ -266,32 +228,26 @@
 <sup>b</sup> Content weight used when a method normalises by transcriptome size. Not the cell-fraction estimand, which remains $\boldsymbol{p}$. Dividing counts by library size is not an observation model: genes that share a divisor become correlated.</td></tr>
 </tfoot>
 <tbody>
+<tr><td data-row="1" data-col="1" class="tt-s3" rowspan="1" colspan="2">Cell fractions</td></tr>
 <tr>
-<td data-row="1" data-col="1">Cell fractions</td>
-                  <td data-row="1" data-col="2">Cell fractions</td>
-                </tr>
+<td data-row="2" data-col="1" class="tt-s2">$m_{ji}$, $n_i = \sum_j m_{ji}$</td>
+<td data-row="2" data-col="2" class="tt-s2">Cells of type $j$ in bulk sample $i$, and their total.</td>
+</tr>
 <tr>
-<td data-row="2" data-col="1">$m_{ji}$, $n_i = \sum_j m_{ji}$</td>
-                  <td data-row="2" data-col="2">Cells of type $j$ in bulk sample $i$, and their total.</td>
-                </tr>
+<td data-row="3" data-col="1" class="tt-s2">$\boldsymbol{p}_{\cdot i} \in \Delta^{J-1}$</td>
+<td data-row="3" data-col="2" class="tt-s2">Cell fractions, $p_{ji} = m_{ji} / n_i$.</td>
+</tr>
 <tr>
-<td data-row="3" data-col="1">$\boldsymbol{p}_{\cdot i} \in \Delta^{J-1}$</td>
-                  <td data-row="3" data-col="2">Cell fractions, $p_{ji} = m_{ji} / n_i$.</td>
-                </tr>
-<tr>
-<td data-row="4" data-col="1">$\boldsymbol{\rho}_i \in \mathbb{R}^{J-1}$<sup>a</sup>
+<td data-row="4" data-col="1" class="tt-s2">$\boldsymbol{\rho}_i \in \mathbb{R}^{J-1}$<sup>a</sup>
 </td>
-                  <td data-row="4" data-col="2">Isometric log-ratio coordinates of $\boldsymbol{p}_{\cdot i}$, $\boldsymbol{p}_{\cdot i} = \operatorname{softmax}(\mathbf{V}\boldsymbol{\rho}_i)$ with a Helmert basis $\mathbf{V}$.</td>
-                </tr>
+<td data-row="4" data-col="2" class="tt-s2">Isometric log-ratio coordinates of $\boldsymbol{p}_{\cdot i}$, $\boldsymbol{p}_{\cdot i} = \operatorname{softmax}(\mathbf{V}\boldsymbol{\rho}_i)$ with a Helmert basis $\mathbf{V}$.</td>
+</tr>
+<tr><td data-row="5" data-col="1" class="tt-s3" rowspan="1" colspan="2">Transcript content</td></tr>
 <tr>
-<td data-row="5" data-col="1">Transcript content</td>
-                  <td data-row="5" data-col="2">Transcript content</td>
-                </tr>
-<tr>
-<td data-row="6" data-col="1">$\boldsymbol{q}_{\cdot i}$<sup>b</sup>
+<td data-row="6" data-col="1" class="tinytable_css_1">$\boldsymbol{q}_{\cdot i}$<sup>b</sup>
 </td>
-                  <td data-row="6" data-col="2">Transcript fractions, $q_{ji} = p_{ji} S_j / \sum_\ell p_{\ell i} S_\ell$.</td>
-                </tr>
+<td data-row="6" data-col="2" class="tinytable_css_1">Transcript fractions, $q_{ji} = p_{ji} S_j / \sum_\ell p_{\ell i} S_\ell$.</td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -303,7 +259,7 @@
 <div class="cell" data-tags="[&quot;notation-means&quot;,&quot;embed&quot;]">
 <div class="cell-output-display">
 <!-- tinytable mathjax start -->
-    <script id="MathJax-script" async="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script><script>
+    <script id="MathJax-script" async="" src="https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js"></script><script>
     MathJax = {
       tex: {
         inlineMath: [['$', '$'], ['\\(', '\\)']]
@@ -312,41 +268,25 @@
         fontCache: 'global'
       }
     };
-    </script><!-- tinytable mathjax end --><script src="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.js"></script><script>
-      // Create table-specific functions using external factory
-      const tableFns_edjfxfizjf9qm1i5fy73 = TinyTable.createTableFunctions("tinytable_edjfxfizjf9qm1i5fy73");
-      // tinytable span after
-      window.addEventListener('load', function () { tableFns_edjfxfizjf9qm1i5fy73.spanCell(1, 1, 1, 2) })
-      window.addEventListener('load', function () {
-          var cellsToStyle = [
-            // tinytable style arrays after
-          { positions: [ { i: '5', j: 1 }, { i: '5', j: 2 } ], css_id: 'tinytable_css_xwfht6chlzd3bluql6ul',},
-          { positions: [ { i: '2', j: 1 }, { i: '3', j: 1 }, { i: '4', j: 1 }, { i: '2', j: 2 }, { i: '3', j: 2 }, { i: '4', j: 2 } ], css_id: 'tinytable_css_rkc1njxwkmuer1xtdk52',},
-          { positions: [ { i: '1', j: 1 }, { i: '1', j: 2 } ], css_id: 'tinytable_css_dh33zy8o2j0wljy2o1pw',},
-          { positions: [ { i: '0', j: 1 }, { i: '0', j: 2 } ], css_id: 'tinytable_css_ilntirysolfo486wckd5',},
-          ];
-
-          // Loop over the arrays to style the cells
-          cellsToStyle.forEach(function (group) {
-              group.positions.forEach(function (cell) {
-                  tableFns_edjfxfizjf9qm1i5fy73.styleCell(cell.i, cell.j, group.css_id);
-              });
-          });
-      });
-    </script><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.css">
+    </script><!-- tinytable mathjax end --><script src="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@e1962c53e1a4580d52476ab6b6c5336504022eec/inst/assets/tinytable.js"></script><script>
+      // The table is complete without scripts. Only adapt rules to live theme changes.
+      if (window.TinyTableRules) {
+        window.TinyTableRules.tables.add("tinytable_2l2rc21h7285sea6nwi1");
+        window.addEventListener("load", window.TinyTableRules.watch, { once: true });
+      }
+    </script><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@e1962c53e1a4580d52476ab6b6c5336504022eec/inst/assets/tinytable.css">
 <style>
-    /* tinytable css entries after */
-    #tinytable_edjfxfizjf9qm1i5fy73 td.tinytable_css_xwfht6chlzd3bluql6ul, #tinytable_edjfxfizjf9qm1i5fy73 th.tinytable_css_xwfht6chlzd3bluql6ul {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; background-color: #e8eef6 }
-    #tinytable_edjfxfizjf9qm1i5fy73 td.tinytable_css_rkc1njxwkmuer1xtdk52, #tinytable_edjfxfizjf9qm1i5fy73 th.tinytable_css_rkc1njxwkmuer1xtdk52 { background-color: #e8eef6 }
-    #tinytable_edjfxfizjf9qm1i5fy73 td.tinytable_css_dh33zy8o2j0wljy2o1pw, #tinytable_edjfxfizjf9qm1i5fy73 th.tinytable_css_dh33zy8o2j0wljy2o1pw { font-weight: bold; background-color: #d4e0f0 }
-    #tinytable_edjfxfizjf9qm1i5fy73 td.tinytable_css_ilntirysolfo486wckd5, #tinytable_edjfxfizjf9qm1i5fy73 th.tinytable_css_ilntirysolfo486wckd5 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
+    #tinytable_2l2rc21h7285sea6nwi1 td.tinytable_css_1, #tinytable_2l2rc21h7285sea6nwi1 th.tinytable_css_1 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; background-color: #e8eef6; --tt-line-color: var(--tt-print-line, black) }
+    #tinytable_2l2rc21h7285sea6nwi1 td.tt-s2, #tinytable_2l2rc21h7285sea6nwi1 th.tt-s2 { position: relative; background-color: #e8eef6; --tt-line-color: var(--tt-print-line, black) }
+    #tinytable_2l2rc21h7285sea6nwi1 td.tt-s3, #tinytable_2l2rc21h7285sea6nwi1 th.tt-s3 { position: relative; font-weight: bold; background-color: #d4e0f0; --tt-line-color: var(--tt-print-line, black) }
+    #tinytable_2l2rc21h7285sea6nwi1 td.tinytable_css_4, #tinytable_2l2rc21h7285sea6nwi1 th.tinytable_css_4 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
     </style>
 <div class="container">
-      <table class="table tinytable" id="tinytable_edjfxfizjf9qm1i5fy73" style="table-layout: fixed; width: 100% !important; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
+      <table class="table tinytable" id="tinytable_2l2rc21h7285sea6nwi1" style="table-layout: fixed; width: 100% !important; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
 <caption>Purified profiles and per-cell means of raw counts.</caption>
         <thead><tr>
-<th scope="col" data-row="0" data-col="1">Symbol</th>
-                <th scope="col" data-row="0" data-col="2">Meaning</th>
+<th scope="col" data-row="0" data-col="1" class="tinytable_css_4">Symbol</th>
+                <th scope="col" data-row="0" data-col="2" class="tinytable_css_4">Meaning</th>
               </tr></thead>
 <tfoot>
 <tr><td colspan="2">
@@ -355,28 +295,25 @@
 <sup>b</sup> $S_j$ summarises the raw-count mean. It is not a divisor applied to the counts. $\boldsymbol{\theta}$ is not used for this split.</td></tr>
 </tfoot>
 <tbody>
+<tr><td data-row="1" data-col="1" class="tt-s3" rowspan="1" colspan="2">Reference means</td></tr>
 <tr>
-<td data-row="1" data-col="1">Reference means</td>
-                  <td data-row="1" data-col="2">Reference means</td>
-                </tr>
+<td data-row="2" data-col="1" class="tt-s2">$\boldsymbol{x}_{\cdot j,i}$</td>
+<td data-row="2" data-col="2" class="tt-s2">Purified profile of type $j$ in sample $i$.</td>
+</tr>
 <tr>
-<td data-row="2" data-col="1">$\boldsymbol{x}_{\cdot j,i}$</td>
-                  <td data-row="2" data-col="2">Purified profile of type $j$ in sample $i$.</td>
-                </tr>
+<td data-row="3" data-col="1" class="tt-s2">$x_{gc}$, $\boldsymbol{x}_{\cdot c}$</td>
+<td data-row="3" data-col="2" class="tt-s2">Raw UMI count of gene $g$ in reference cell $c$, and that cell's count vector.</td>
+</tr>
 <tr>
-<td data-row="3" data-col="1">$x_{gc}$, $\boldsymbol{x}_{\cdot c}$</td>
-                  <td data-row="3" data-col="2">Raw UMI count of gene $g$ in reference cell $c$, and that cell's count vector.</td>
-                </tr>
-<tr>
-<td data-row="4" data-col="1">$\tilde{\boldsymbol{\mu}}_{\cdot j} = C_j^{-1} \sum_{c \in j} \boldsymbol{x}_{\cdot c}$<sup>a</sup>
+<td data-row="4" data-col="1" class="tt-s2">$\tilde{\boldsymbol{\mu}}_{\cdot j} = C_j^{-1} \sum_{c \in j} \boldsymbol{x}_{\cdot c}$<sup>a</sup>
 </td>
-                  <td data-row="4" data-col="2">Per-cell mean of the raw UMI counts of the $C_j$ reference cells of type $j$.</td>
-                </tr>
+<td data-row="4" data-col="2" class="tt-s2">Per-cell mean of the raw UMI counts of the $C_j$ reference cells of type $j$.</td>
+</tr>
 <tr>
-<td data-row="5" data-col="1">$S_j = \mathbf{1}^{\top} \tilde{\boldsymbol{\mu}}_{\cdot j}$<sup>b</sup>
+<td data-row="5" data-col="1" class="tinytable_css_1">$S_j = \mathbf{1}^{\top} \tilde{\boldsymbol{\mu}}_{\cdot j}$<sup>b</sup>
 </td>
-                  <td data-row="5" data-col="2">Mean transcriptome size of a type-$j$ cell.</td>
-                </tr>
+<td data-row="5" data-col="2" class="tinytable_css_1">Mean transcriptome size of a type-$j$ cell.</td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -388,7 +325,7 @@
 <div class="cell" data-tags="[&quot;notation-biological&quot;,&quot;embed&quot;]">
 <div class="cell-output-display">
 <!-- tinytable mathjax start -->
-    <script id="MathJax-script" async="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script><script>
+    <script id="MathJax-script" async="" src="https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js"></script><script>
     MathJax = {
       tex: {
         inlineMath: [['$', '$'], ['\\(', '\\)']]
@@ -397,42 +334,25 @@
         fontCache: 'global'
       }
     };
-    </script><!-- tinytable mathjax end --><script src="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.js"></script><script>
-      // Create table-specific functions using external factory
-      const tableFns_vp0b6ayqsj5dkosnoav6 = TinyTable.createTableFunctions("tinytable_vp0b6ayqsj5dkosnoav6");
-      // tinytable span after
-      window.addEventListener('load', function () { tableFns_vp0b6ayqsj5dkosnoav6.spanCell(9, 1, 1, 2) })
-      window.addEventListener('load', function () { tableFns_vp0b6ayqsj5dkosnoav6.spanCell(1, 1, 1, 2) })
-      window.addEventListener('load', function () {
-          var cellsToStyle = [
-            // tinytable style arrays after
-          { positions: [ { i: '13', j: 1 }, { i: '13', j: 2 } ], css_id: 'tinytable_css_bcu5uph1r3521w5e69yi',},
-          { positions: [ { i: '2', j: 1 }, { i: '3', j: 1 }, { i: '4', j: 1 }, { i: '5', j: 1 }, { i: '6', j: 1 }, { i: '7', j: 1 }, { i: '8', j: 1 }, { i: '10', j: 1 }, { i: '11', j: 1 }, { i: '12', j: 1 }, { i: '2', j: 2 }, { i: '3', j: 2 }, { i: '4', j: 2 }, { i: '5', j: 2 }, { i: '6', j: 2 }, { i: '7', j: 2 }, { i: '8', j: 2 }, { i: '10', j: 2 }, { i: '11', j: 2 }, { i: '12', j: 2 } ], css_id: 'tinytable_css_pnz2wrteacmrefmjpooo',},
-          { positions: [ { i: '1', j: 1 }, { i: '9', j: 1 }, { i: '1', j: 2 }, { i: '9', j: 2 } ], css_id: 'tinytable_css_8ey5yq7byud9wf0q4x11',},
-          { positions: [ { i: '0', j: 1 }, { i: '0', j: 2 } ], css_id: 'tinytable_css_vt1yuotycfu9zj0e5i65',},
-          ];
-
-          // Loop over the arrays to style the cells
-          cellsToStyle.forEach(function (group) {
-              group.positions.forEach(function (cell) {
-                  tableFns_vp0b6ayqsj5dkosnoav6.styleCell(cell.i, cell.j, group.css_id);
-              });
-          });
-      });
-    </script><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.css">
+    </script><!-- tinytable mathjax end --><script src="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@e1962c53e1a4580d52476ab6b6c5336504022eec/inst/assets/tinytable.js"></script><script>
+      // The table is complete without scripts. Only adapt rules to live theme changes.
+      if (window.TinyTableRules) {
+        window.TinyTableRules.tables.add("tinytable_t5unuldge2b6u932d73w");
+        window.addEventListener("load", window.TinyTableRules.watch, { once: true });
+      }
+    </script><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@e1962c53e1a4580d52476ab6b6c5336504022eec/inst/assets/tinytable.css">
 <style>
-    /* tinytable css entries after */
-    #tinytable_vp0b6ayqsj5dkosnoav6 td.tinytable_css_bcu5uph1r3521w5e69yi, #tinytable_vp0b6ayqsj5dkosnoav6 th.tinytable_css_bcu5uph1r3521w5e69yi {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; background-color: #f3eee6 }
-    #tinytable_vp0b6ayqsj5dkosnoav6 td.tinytable_css_pnz2wrteacmrefmjpooo, #tinytable_vp0b6ayqsj5dkosnoav6 th.tinytable_css_pnz2wrteacmrefmjpooo { background-color: #f3eee6 }
-    #tinytable_vp0b6ayqsj5dkosnoav6 td.tinytable_css_8ey5yq7byud9wf0q4x11, #tinytable_vp0b6ayqsj5dkosnoav6 th.tinytable_css_8ey5yq7byud9wf0q4x11 { font-weight: bold; background-color: #e6ddd0 }
-    #tinytable_vp0b6ayqsj5dkosnoav6 td.tinytable_css_vt1yuotycfu9zj0e5i65, #tinytable_vp0b6ayqsj5dkosnoav6 th.tinytable_css_vt1yuotycfu9zj0e5i65 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
+    #tinytable_t5unuldge2b6u932d73w td.tinytable_css_1, #tinytable_t5unuldge2b6u932d73w th.tinytable_css_1 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; background-color: #f3eee6; --tt-line-color: var(--tt-print-line, black) }
+    #tinytable_t5unuldge2b6u932d73w td.tt-s2, #tinytable_t5unuldge2b6u932d73w th.tt-s2 { position: relative; background-color: #f3eee6; --tt-line-color: var(--tt-print-line, black) }
+    #tinytable_t5unuldge2b6u932d73w td.tt-s3, #tinytable_t5unuldge2b6u932d73w th.tt-s3 { position: relative; font-weight: bold; background-color: #e6ddd0; --tt-line-color: var(--tt-print-line, black) }
+    #tinytable_t5unuldge2b6u932d73w td.tinytable_css_4, #tinytable_t5unuldge2b6u932d73w th.tinytable_css_4 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
     </style>
 <div class="container">
-      <table class="table tinytable" id="tinytable_vp0b6ayqsj5dkosnoav6" style="table-layout: fixed; width: 100% !important; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
+      <table class="table tinytable" id="tinytable_t5unuldge2b6u932d73w" style="table-layout: fixed; width: 100% !important; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
 <caption>Gene–gene covariance within a type, and variation across donors or types.</caption>
         <thead><tr>
-<th scope="col" data-row="0" data-col="1">Symbol</th>
-                <th scope="col" data-row="0" data-col="2">Meaning</th>
+<th scope="col" data-row="0" data-col="1" class="tinytable_css_4">Symbol</th>
+                <th scope="col" data-row="0" data-col="2" class="tinytable_css_4">Meaning</th>
               </tr></thead>
 <tfoot>
 <tr><td colspan="2">
@@ -443,61 +363,55 @@
 <sup>c</sup> $\boldsymbol{\Gamma}_g$ couples cell types within one gene. The opposite orientation from $\boldsymbol{\Sigma}_j$.</td></tr>
 </tfoot>
 <tbody>
+<tr><td data-row="1" data-col="1" class="tt-s3" rowspan="1" colspan="2">Within one reference</td></tr>
 <tr>
-<td data-row="1" data-col="1">Within one reference</td>
-                  <td data-row="1" data-col="2">Within one reference</td>
-                </tr>
-<tr>
-<td data-row="2" data-col="1">$\boldsymbol{\mu}_{\cdot j}$, $\boldsymbol{\Sigma}_j$<sup>a</sup>
+<td data-row="2" data-col="1" class="tt-s2">$\boldsymbol{\mu}_{\cdot j}$, $\boldsymbol{\Sigma}_j$<sup>a</sup>
 </td>
-                  <td data-row="2" data-col="2">Mean and $G \times G$ gene–gene covariance of a type-$j$ profile.</td>
-                </tr>
+<td data-row="2" data-col="2" class="tt-s2">Mean and $G \times G$ gene–gene covariance of a type-$j$ profile.</td>
+</tr>
 <tr>
-<td data-row="3" data-col="1">$\boldsymbol{\Omega}_j = \boldsymbol{\Sigma}_j^{-1}$</td>
-                  <td data-row="3" data-col="2">Precision matrix of type $j$.</td>
-                </tr>
+<td data-row="3" data-col="1" class="tt-s2">$\boldsymbol{\Omega}_j = \boldsymbol{\Sigma}_j^{-1}$</td>
+<td data-row="3" data-col="2" class="tt-s2">Precision matrix of type $j$.</td>
+</tr>
 <tr>
-<td data-row="4" data-col="1">$\boldsymbol{\Sigma}_{W,j}$</td>
-                  <td data-row="4" data-col="2">Within-donor cell-to-cell covariance of type $j$ (one single-cell sample).</td>
-                </tr>
+<td data-row="4" data-col="1" class="tt-s2">$\boldsymbol{\Sigma}_{W,j}$</td>
+<td data-row="4" data-col="2" class="tt-s2">Within-donor cell-to-cell covariance of type $j$ (one single-cell sample).</td>
+</tr>
 <tr>
-<td data-row="5" data-col="1">$\boldsymbol{V}_j$</td>
-                  <td data-row="5" data-col="2">Empirical covariance of type $j$, from its reference profiles or cells.</td>
-                </tr>
+<td data-row="5" data-col="1" class="tt-s2">$\boldsymbol{V}_j$</td>
+<td data-row="5" data-col="2" class="tt-s2">Empirical covariance of type $j$, from its reference profiles or cells.</td>
+</tr>
 <tr>
-<td data-row="6" data-col="1">$\boldsymbol{R}_j$</td>
-                  <td data-row="6" data-col="2">Empirical correlation matrix of type $j$. Bold: the scalar $R$ is the number of donors.</td>
-                </tr>
+<td data-row="6" data-col="1" class="tt-s2">$\boldsymbol{R}_j$</td>
+<td data-row="6" data-col="2" class="tt-s2">Empirical correlation matrix of type $j$. Bold: the scalar $R$ is the number of donors.</td>
+</tr>
 <tr>
-<td data-row="7" data-col="1">$\boldsymbol{\Delta}_j = \operatorname{diag}(\boldsymbol{V}_j)$</td>
-                  <td data-row="7" data-col="2">Diagonal matrix of the empirical variances of type $j$.</td>
-                </tr>
+<td data-row="7" data-col="1" class="tt-s2">$\boldsymbol{\Delta}_j = \operatorname{diag}(\boldsymbol{V}_j)$</td>
+<td data-row="7" data-col="2" class="tt-s2">Diagonal matrix of the empirical variances of type $j$.</td>
+</tr>
 <tr>
-<td data-row="8" data-col="1">$\lambda$<sup>b</sup>
+<td data-row="8" data-col="1" class="tt-s2">$\lambda$<sup>b</sup>
 </td>
-                  <td data-row="8" data-col="2">Penalty of a regularised covariance or precision estimator.</td>
-                </tr>
+<td data-row="8" data-col="2" class="tt-s2">Penalty of a regularised covariance or precision estimator.</td>
+</tr>
+<tr><td data-row="9" data-col="1" class="tt-s3" rowspan="1" colspan="2">Across donors or types</td></tr>
 <tr>
-<td data-row="9" data-col="1">Across donors or types</td>
-                  <td data-row="9" data-col="2">Across donors or types</td>
-                </tr>
+<td data-row="10" data-col="1" class="tt-s2">$\boldsymbol{\Sigma}_{B,j}$</td>
+<td data-row="10" data-col="2" class="tt-s2">Between-donor covariance of type $j$ (needs $R \ge 2$ donors).</td>
+</tr>
 <tr>
-<td data-row="10" data-col="1">$\boldsymbol{\Sigma}_{B,j}$</td>
-                  <td data-row="10" data-col="2">Between-donor covariance of type $j$ (needs $R \ge 2$ donors).</td>
-                </tr>
-<tr>
-<td data-row="11" data-col="1">$\boldsymbol{\Gamma}_g$<sup>c</sup>
+<td data-row="11" data-col="1" class="tt-s2">$\boldsymbol{\Gamma}_g$<sup>c</sup>
 </td>
-                  <td data-row="11" data-col="2">$J \times J$ covariance across cell types for gene $g$.</td>
-                </tr>
+<td data-row="11" data-col="2" class="tt-s2">$J \times J$ covariance across cell types for gene $g$.</td>
+</tr>
 <tr>
-<td data-row="12" data-col="1">$\boldsymbol{S}_W(\boldsymbol{v}) = \sum_j v_j \boldsymbol{\Sigma}_{W,j}$</td>
-                  <td data-row="12" data-col="2">Linear covariance mixture with weights $\boldsymbol{v}$.</td>
-                </tr>
+<td data-row="12" data-col="1" class="tt-s2">$\boldsymbol{S}_W(\boldsymbol{v}) = \sum_j v_j \boldsymbol{\Sigma}_{W,j}$</td>
+<td data-row="12" data-col="2" class="tt-s2">Linear covariance mixture with weights $\boldsymbol{v}$.</td>
+</tr>
 <tr>
-<td data-row="13" data-col="1">$\boldsymbol{S}_B(\boldsymbol{v}) = \sum_j v_j^2 \boldsymbol{\Sigma}_{B,j}$</td>
-                  <td data-row="13" data-col="2">Quadratic covariance mixture with weights $\boldsymbol{v}$.</td>
-                </tr>
+<td data-row="13" data-col="1" class="tinytable_css_1">$\boldsymbol{S}_B(\boldsymbol{v}) = \sum_j v_j^2 \boldsymbol{\Sigma}_{B,j}$</td>
+<td data-row="13" data-col="2" class="tinytable_css_1">Quadratic covariance mixture with weights $\boldsymbol{v}$.</td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -509,7 +423,7 @@
 <div class="cell" data-tags="[&quot;notation-technical&quot;,&quot;embed&quot;]">
 <div class="cell-output-display">
 <!-- tinytable mathjax start -->
-    <script id="MathJax-script" async="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script><script>
+    <script id="MathJax-script" async="" src="https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js"></script><script>
     MathJax = {
       tex: {
         inlineMath: [['$', '$'], ['\\(', '\\)']]
@@ -518,41 +432,25 @@
         fontCache: 'global'
       }
     };
-    </script><!-- tinytable mathjax end --><script src="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.js"></script><script>
-      // Create table-specific functions using external factory
-      const tableFns_830b3022kwns7kui6yz4 = TinyTable.createTableFunctions("tinytable_830b3022kwns7kui6yz4");
-      // tinytable span after
-      window.addEventListener('load', function () { tableFns_830b3022kwns7kui6yz4.spanCell(1, 1, 1, 2) })
-      window.addEventListener('load', function () {
-          var cellsToStyle = [
-            // tinytable style arrays after
-          { positions: [ { i: '9', j: 1 }, { i: '9', j: 2 } ], css_id: 'tinytable_css_pi2hb5tclwho5m1z3ch3',},
-          { positions: [ { i: '2', j: 1 }, { i: '3', j: 1 }, { i: '4', j: 1 }, { i: '5', j: 1 }, { i: '6', j: 1 }, { i: '7', j: 1 }, { i: '8', j: 1 }, { i: '2', j: 2 }, { i: '3', j: 2 }, { i: '4', j: 2 }, { i: '5', j: 2 }, { i: '6', j: 2 }, { i: '7', j: 2 }, { i: '8', j: 2 } ], css_id: 'tinytable_css_bvmg64a7jr07glrlhvk7',},
-          { positions: [ { i: '1', j: 1 }, { i: '1', j: 2 } ], css_id: 'tinytable_css_pm5d5qti9l4jlr0pco85',},
-          { positions: [ { i: '0', j: 1 }, { i: '0', j: 2 } ], css_id: 'tinytable_css_ims911f09csq8fdqqki9',},
-          ];
-
-          // Loop over the arrays to style the cells
-          cellsToStyle.forEach(function (group) {
-              group.positions.forEach(function (cell) {
-                  tableFns_830b3022kwns7kui6yz4.styleCell(cell.i, cell.j, group.css_id);
-              });
-          });
-      });
-    </script><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.css">
+    </script><!-- tinytable mathjax end --><script src="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@e1962c53e1a4580d52476ab6b6c5336504022eec/inst/assets/tinytable.js"></script><script>
+      // The table is complete without scripts. Only adapt rules to live theme changes.
+      if (window.TinyTableRules) {
+        window.TinyTableRules.tables.add("tinytable_mjf8yjnsvqfzvfzcfn79");
+        window.addEventListener("load", window.TinyTableRules.watch, { once: true });
+      }
+    </script><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@e1962c53e1a4580d52476ab6b6c5336504022eec/inst/assets/tinytable.css">
 <style>
-    /* tinytable css entries after */
-    #tinytable_830b3022kwns7kui6yz4 td.tinytable_css_pi2hb5tclwho5m1z3ch3, #tinytable_830b3022kwns7kui6yz4 th.tinytable_css_pi2hb5tclwho5m1z3ch3 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; background-color: #f6eee8 }
-    #tinytable_830b3022kwns7kui6yz4 td.tinytable_css_bvmg64a7jr07glrlhvk7, #tinytable_830b3022kwns7kui6yz4 th.tinytable_css_bvmg64a7jr07glrlhvk7 { background-color: #f6eee8 }
-    #tinytable_830b3022kwns7kui6yz4 td.tinytable_css_pm5d5qti9l4jlr0pco85, #tinytable_830b3022kwns7kui6yz4 th.tinytable_css_pm5d5qti9l4jlr0pco85 { font-weight: bold; background-color: #eadfd4 }
-    #tinytable_830b3022kwns7kui6yz4 td.tinytable_css_ims911f09csq8fdqqki9, #tinytable_830b3022kwns7kui6yz4 th.tinytable_css_ims911f09csq8fdqqki9 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
+    #tinytable_mjf8yjnsvqfzvfzcfn79 td.tinytable_css_1, #tinytable_mjf8yjnsvqfzvfzcfn79 th.tinytable_css_1 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; background-color: #f6eee8; --tt-line-color: var(--tt-print-line, black) }
+    #tinytable_mjf8yjnsvqfzvfzcfn79 td.tt-s2, #tinytable_mjf8yjnsvqfzvfzcfn79 th.tt-s2 { position: relative; background-color: #f6eee8; --tt-line-color: var(--tt-print-line, black) }
+    #tinytable_mjf8yjnsvqfzvfzcfn79 td.tt-s3, #tinytable_mjf8yjnsvqfzvfzcfn79 th.tt-s3 { position: relative; font-weight: bold; background-color: #eadfd4; --tt-line-color: var(--tt-print-line, black) }
+    #tinytable_mjf8yjnsvqfzvfzcfn79 td.tinytable_css_4, #tinytable_mjf8yjnsvqfzvfzcfn79 th.tinytable_css_4 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
     </style>
 <div class="container">
-      <table class="table tinytable" id="tinytable_830b3022kwns7kui6yz4" style="table-layout: fixed; width: 100% !important; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
+      <table class="table tinytable" id="tinytable_mjf8yjnsvqfzvfzcfn79" style="table-layout: fixed; width: 100% !important; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
 <caption>Size factors, capture efficiencies, and measurement noise.</caption>
         <thead><tr>
-<th scope="col" data-row="0" data-col="1">Symbol</th>
-                <th scope="col" data-row="0" data-col="2">Meaning</th>
+<th scope="col" data-row="0" data-col="1" class="tinytable_css_4">Symbol</th>
+                <th scope="col" data-row="0" data-col="2" class="tinytable_css_4">Meaning</th>
               </tr></thead>
 <tfoot>
 <tr><td colspan="2">
@@ -561,44 +459,41 @@
 <sup>b</sup> Measurement noise. Not the deviance $\mathcal{D}_g$ of a count model.</td></tr>
 </tfoot>
 <tbody>
+<tr><td data-row="1" data-col="1" class="tt-s3" rowspan="1" colspan="2">Technical scales</td></tr>
 <tr>
-<td data-row="1" data-col="1">Technical scales</td>
-                  <td data-row="1" data-col="2">Technical scales</td>
-                </tr>
+<td data-row="2" data-col="1" class="tt-s2">$s_c$</td>
+<td data-row="2" data-col="2" class="tt-s2">Size factor of reference cell $c$.</td>
+</tr>
 <tr>
-<td data-row="2" data-col="1">$s_c$</td>
-                  <td data-row="2" data-col="2">Size factor of reference cell $c$.</td>
-                </tr>
+<td data-row="3" data-col="1" class="tt-s2">$\boldsymbol{\lambda}_{\cdot c}$</td>
+<td data-row="3" data-col="2" class="tt-s2">Size-free expression of cell $c$.</td>
+</tr>
 <tr>
-<td data-row="3" data-col="1">$\boldsymbol{\lambda}_{\cdot c}$</td>
-                  <td data-row="3" data-col="2">Size-free expression of cell $c$.</td>
-                </tr>
+<td data-row="4" data-col="1" class="tt-s2">$\boldsymbol{z}_{\cdot c}$</td>
+<td data-row="4" data-col="2" class="tt-s2">Latent log-expression of cell $c$ in the Poisson log-normal model.</td>
+</tr>
 <tr>
-<td data-row="4" data-col="1">$\boldsymbol{z}_{\cdot c}$</td>
-                  <td data-row="4" data-col="2">Latent log-expression of cell $c$ in the Poisson log-normal model.</td>
-                </tr>
+<td data-row="5" data-col="1" class="tt-s2">$a_i$</td>
+<td data-row="5" data-col="2" class="tt-s2">Sample-wide scale between the reference and the bulk library.</td>
+</tr>
 <tr>
-<td data-row="5" data-col="1">$a_i$</td>
-                  <td data-row="5" data-col="2">Sample-wide scale between the reference and the bulk library.</td>
-                </tr>
+<td data-row="6" data-col="1" class="tt-s2">$c_i = a_i n_i$, $\phi_i = a_i^2 n_i$</td>
+<td data-row="6" data-col="2" class="tt-s2">Mean scale and variance scale of the single-cell model.</td>
+</tr>
 <tr>
-<td data-row="6" data-col="1">$c_i = a_i n_i$, $\phi_i = a_i^2 n_i$</td>
-                  <td data-row="6" data-col="2">Mean scale and variance scale of the single-cell model.</td>
-                </tr>
+<td data-row="7" data-col="1" class="tt-s2">$b_g$</td>
+<td data-row="7" data-col="2" class="tt-s2">Capture efficiency of gene $g$ in one protocol.</td>
+</tr>
 <tr>
-<td data-row="7" data-col="1">$b_g$</td>
-                  <td data-row="7" data-col="2">Capture efficiency of gene $g$ in one protocol.</td>
-                </tr>
-<tr>
-<td data-row="8" data-col="1">$\tilde{b}_g = b_g^{\mathrm{bulk}} / b_g^{\mathrm{ref}}$<sup>a</sup>
+<td data-row="8" data-col="1" class="tt-s2">$\tilde{b}_g = b_g^{\mathrm{bulk}} / b_g^{\mathrm{ref}}$<sup>a</sup>
 </td>
-                  <td data-row="8" data-col="2">Gene-wise platform ratio. $\tilde{\boldsymbol{B}} = \operatorname{diag}(\tilde{\boldsymbol{b}})$.</td>
-                </tr>
+<td data-row="8" data-col="2" class="tt-s2">Gene-wise platform ratio. $\tilde{\boldsymbol{B}} = \operatorname{diag}(\tilde{\boldsymbol{b}})$.</td>
+</tr>
 <tr>
-<td data-row="9" data-col="1">$\boldsymbol{D}_i$<sup>b</sup>
+<td data-row="9" data-col="1" class="tinytable_css_1">$\boldsymbol{D}_i$<sup>b</sup>
 </td>
-                  <td data-row="9" data-col="2">Diagonal, heteroscedastic bulk measurement noise.</td>
-                </tr>
+<td data-row="9" data-col="2" class="tinytable_css_1">Diagonal, heteroscedastic bulk measurement noise.</td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -610,7 +505,7 @@
 <div class="cell" data-tags="[&quot;notation-bulk&quot;,&quot;embed&quot;]">
 <div class="cell-output-display">
 <!-- tinytable mathjax start -->
-    <script id="MathJax-script" async="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script><script>
+    <script id="MathJax-script" async="" src="https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js"></script><script>
     MathJax = {
       tex: {
         inlineMath: [['$', '$'], ['\\(', '\\)']]
@@ -619,43 +514,25 @@
         fontCache: 'global'
       }
     };
-    </script><!-- tinytable mathjax end --><script src="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.js"></script><script>
-      // Create table-specific functions using external factory
-      const tableFns_o24av8tftv0rmsyunwak = TinyTable.createTableFunctions("tinytable_o24av8tftv0rmsyunwak");
-      // tinytable span after
-      window.addEventListener('load', function () { tableFns_o24av8tftv0rmsyunwak.spanCell(7, 1, 1, 2) })
-      window.addEventListener('load', function () { tableFns_o24av8tftv0rmsyunwak.spanCell(5, 1, 1, 2) })
-      window.addEventListener('load', function () { tableFns_o24av8tftv0rmsyunwak.spanCell(1, 1, 1, 2) })
-      window.addEventListener('load', function () {
-          var cellsToStyle = [
-            // tinytable style arrays after
-          { positions: [ { i: '8', j: 1 }, { i: '8', j: 2 } ], css_id: 'tinytable_css_6f713hdv7cr3g79fbmbj',},
-          { positions: [ { i: '2', j: 1 }, { i: '3', j: 1 }, { i: '4', j: 1 }, { i: '6', j: 1 }, { i: '2', j: 2 }, { i: '3', j: 2 }, { i: '4', j: 2 }, { i: '6', j: 2 } ], css_id: 'tinytable_css_61mkdna8ne50pndk9exg',},
-          { positions: [ { i: '1', j: 1 }, { i: '5', j: 1 }, { i: '7', j: 1 }, { i: '1', j: 2 }, { i: '5', j: 2 }, { i: '7', j: 2 } ], css_id: 'tinytable_css_y0o8q3yaf0q2l2wz3xqw',},
-          { positions: [ { i: '0', j: 1 }, { i: '0', j: 2 } ], css_id: 'tinytable_css_fvjhqx80o6ey8qunjyll',},
-          ];
-
-          // Loop over the arrays to style the cells
-          cellsToStyle.forEach(function (group) {
-              group.positions.forEach(function (cell) {
-                  tableFns_o24av8tftv0rmsyunwak.styleCell(cell.i, cell.j, group.css_id);
-              });
-          });
-      });
-    </script><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.css">
+    </script><!-- tinytable mathjax end --><script src="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@e1962c53e1a4580d52476ab6b6c5336504022eec/inst/assets/tinytable.js"></script><script>
+      // The table is complete without scripts. Only adapt rules to live theme changes.
+      if (window.TinyTableRules) {
+        window.TinyTableRules.tables.add("tinytable_u5aie67t8rg3kz11ph1l");
+        window.addEventListener("load", window.TinyTableRules.watch, { once: true });
+      }
+    </script><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@e1962c53e1a4580d52476ab6b6c5336504022eec/inst/assets/tinytable.css">
 <style>
-    /* tinytable css entries after */
-    #tinytable_o24av8tftv0rmsyunwak td.tinytable_css_6f713hdv7cr3g79fbmbj, #tinytable_o24av8tftv0rmsyunwak th.tinytable_css_6f713hdv7cr3g79fbmbj {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; background-color: #eceaf4 }
-    #tinytable_o24av8tftv0rmsyunwak td.tinytable_css_61mkdna8ne50pndk9exg, #tinytable_o24av8tftv0rmsyunwak th.tinytable_css_61mkdna8ne50pndk9exg { background-color: #eceaf4 }
-    #tinytable_o24av8tftv0rmsyunwak td.tinytable_css_y0o8q3yaf0q2l2wz3xqw, #tinytable_o24av8tftv0rmsyunwak th.tinytable_css_y0o8q3yaf0q2l2wz3xqw { font-weight: bold; background-color: #dddbea }
-    #tinytable_o24av8tftv0rmsyunwak td.tinytable_css_fvjhqx80o6ey8qunjyll, #tinytable_o24av8tftv0rmsyunwak th.tinytable_css_fvjhqx80o6ey8qunjyll {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
+    #tinytable_u5aie67t8rg3kz11ph1l td.tinytable_css_1, #tinytable_u5aie67t8rg3kz11ph1l th.tinytable_css_1 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; background-color: #eceaf4; --tt-line-color: var(--tt-print-line, black) }
+    #tinytable_u5aie67t8rg3kz11ph1l td.tt-s2, #tinytable_u5aie67t8rg3kz11ph1l th.tt-s2 { position: relative; background-color: #eceaf4; --tt-line-color: var(--tt-print-line, black) }
+    #tinytable_u5aie67t8rg3kz11ph1l td.tt-s3, #tinytable_u5aie67t8rg3kz11ph1l th.tt-s3 { position: relative; font-weight: bold; background-color: #dddbea; --tt-line-color: var(--tt-print-line, black) }
+    #tinytable_u5aie67t8rg3kz11ph1l td.tinytable_css_4, #tinytable_u5aie67t8rg3kz11ph1l th.tinytable_css_4 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
     </style>
 <div class="container">
-      <table class="table tinytable" id="tinytable_o24av8tftv0rmsyunwak" style="table-layout: fixed; width: 100% !important; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
+      <table class="table tinytable" id="tinytable_u5aie67t8rg3kz11ph1l" style="table-layout: fixed; width: 100% !important; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
 <caption>The bulk profile and the two reference paradigms. Neither is a gold-standard reference.</caption>
         <thead><tr>
-<th scope="col" data-row="0" data-col="1">Symbol</th>
-                <th scope="col" data-row="0" data-col="2">Meaning</th>
+<th scope="col" data-row="0" data-col="1" class="tinytable_css_4">Symbol</th>
+                <th scope="col" data-row="0" data-col="2" class="tinytable_css_4">Meaning</th>
               </tr></thead>
 <tfoot>
 <tr><td colspan="2">
@@ -666,41 +543,32 @@
 <sup>c</sup> Purified-profile paradigm: one profile per type. The likelihood in the package fits this covariance. It is not a preferred reference over the single-cell signatures.</td></tr>
 </tfoot>
 <tbody>
+<tr><td data-row="1" data-col="1" class="tt-s3" rowspan="1" colspan="2">Observation</td></tr>
 <tr>
-<td data-row="1" data-col="1">Observation</td>
-                  <td data-row="1" data-col="2">Observation</td>
-                </tr>
+<td data-row="2" data-col="1" class="tt-s2">$y_{gi}$, $\boldsymbol{y}_{\cdot i}$</td>
+<td data-row="2" data-col="2" class="tt-s2">Bulk expression on a linear scale.</td>
+</tr>
 <tr>
-<td data-row="2" data-col="1">$y_{gi}$, $\boldsymbol{y}_{\cdot i}$</td>
-                  <td data-row="2" data-col="2">Bulk expression on a linear scale.</td>
-                </tr>
-<tr>
-<td data-row="3" data-col="1">$\tilde{\boldsymbol{y}}_{\cdot i} = \boldsymbol{y}_{\cdot i} / n_i$<sup>a</sup>
+<td data-row="3" data-col="1" class="tt-s2">$\tilde{\boldsymbol{y}}_{\cdot i} = \boldsymbol{y}_{\cdot i} / n_i$<sup>a</sup>
 </td>
-                  <td data-row="3" data-col="2">Bulk expression per cell.</td>
-                </tr>
+<td data-row="3" data-col="2" class="tt-s2">Bulk expression per cell.</td>
+</tr>
 <tr>
-<td data-row="4" data-col="1">$\boldsymbol{T}_{ji} = \sum_{c=1}^{m_{ji}} \boldsymbol{X}_{jic}$</td>
-                  <td data-row="4" data-col="2">Total expression contributed by type $j$ to sample $i$.</td>
-                </tr>
+<td data-row="4" data-col="1" class="tt-s2">$\boldsymbol{T}_{ji} = \sum_{c=1}^{m_{ji}} \boldsymbol{X}_{jic}$</td>
+<td data-row="4" data-col="2" class="tt-s2">Total expression contributed by type $j$ to sample $i$.</td>
+</tr>
+<tr><td data-row="5" data-col="1" class="tt-s3" rowspan="1" colspan="2">Single-cell signatures</td></tr>
 <tr>
-<td data-row="5" data-col="1">Single-cell signatures</td>
-                  <td data-row="5" data-col="2">Single-cell signatures</td>
-                </tr>
-<tr>
-<td data-row="6" data-col="1">$\sum_j m_j \boldsymbol{\Sigma}_j$<sup>b</sup>
+<td data-row="6" data-col="1" class="tt-s2">$\sum_j m_j \boldsymbol{\Sigma}_j$<sup>b</sup>
 </td>
-                  <td data-row="6" data-col="2">Covariance when counts are fixed and cells of a type are independent.</td>
-                </tr>
+<td data-row="6" data-col="2" class="tt-s2">Covariance when counts are fixed and cells of a type are independent.</td>
+</tr>
+<tr><td data-row="7" data-col="1" class="tt-s3" rowspan="1" colspan="2">Purified profiles</td></tr>
 <tr>
-<td data-row="7" data-col="1">Purified profiles</td>
-                  <td data-row="7" data-col="2">Purified profiles</td>
-                </tr>
-<tr>
-<td data-row="8" data-col="1">$\sum_j p_j^2 \boldsymbol{\Sigma}_j$<sup>c</sup>
+<td data-row="8" data-col="1" class="tinytable_css_1">$\sum_j p_j^2 \boldsymbol{\Sigma}_j$<sup>c</sup>
 </td>
-                  <td data-row="8" data-col="2">Covariance when each type contributes one population profile, as in a FACS or cytometry reference.</td>
-                </tr>
+<td data-row="8" data-col="2" class="tinytable_css_1">Covariance when each type contributes one population profile, as in a FACS or cytometry reference.</td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -712,7 +580,7 @@
 <div class="cell" data-tags="[&quot;notation-feature&quot;,&quot;embed&quot;]">
 <div class="cell-output-display">
 <!-- tinytable mathjax start -->
-    <script id="MathJax-script" async="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script><script>
+    <script id="MathJax-script" async="" src="https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js"></script><script>
     MathJax = {
       tex: {
         inlineMath: [['$', '$'], ['\\(', '\\)']]
@@ -721,59 +589,40 @@
         fontCache: 'global'
       }
     };
-    </script><!-- tinytable mathjax end --><script src="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.js"></script><script>
-      // Create table-specific functions using external factory
-      const tableFns_sowz3ybwfcinocokm2yx = TinyTable.createTableFunctions("tinytable_sowz3ybwfcinocokm2yx");
-      // tinytable span after
-      window.addEventListener('load', function () { tableFns_sowz3ybwfcinocokm2yx.spanCell(1, 1, 1, 2) })
-      window.addEventListener('load', function () {
-          var cellsToStyle = [
-            // tinytable style arrays after
-          { positions: [ { i: '4', j: 1 }, { i: '4', j: 2 } ], css_id: 'tinytable_css_6jkuk9mlra0m49vtz5yh',},
-          { positions: [ { i: '2', j: 1 }, { i: '3', j: 1 }, { i: '2', j: 2 }, { i: '3', j: 2 } ], css_id: 'tinytable_css_0goun7458974j9oq4q6e',},
-          { positions: [ { i: '1', j: 1 }, { i: '1', j: 2 } ], css_id: 'tinytable_css_ml7zsqm965t4rrdvrbn7',},
-          { positions: [ { i: '0', j: 1 }, { i: '0', j: 2 } ], css_id: 'tinytable_css_7m6fngc70p0n1yre4xqc',},
-          ];
-
-          // Loop over the arrays to style the cells
-          cellsToStyle.forEach(function (group) {
-              group.positions.forEach(function (cell) {
-                  tableFns_sowz3ybwfcinocokm2yx.styleCell(cell.i, cell.j, group.css_id);
-              });
-          });
-      });
-    </script><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.css">
+    </script><!-- tinytable mathjax end --><script src="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@e1962c53e1a4580d52476ab6b6c5336504022eec/inst/assets/tinytable.js"></script><script>
+      // The table is complete without scripts. Only adapt rules to live theme changes.
+      if (window.TinyTableRules) {
+        window.TinyTableRules.tables.add("tinytable_992nlv7qpe1pq3pz3quy");
+        window.addEventListener("load", window.TinyTableRules.watch, { once: true });
+      }
+    </script><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@e1962c53e1a4580d52476ab6b6c5336504022eec/inst/assets/tinytable.css">
 <style>
-    /* tinytable css entries after */
-    #tinytable_sowz3ybwfcinocokm2yx td.tinytable_css_6jkuk9mlra0m49vtz5yh, #tinytable_sowz3ybwfcinocokm2yx th.tinytable_css_6jkuk9mlra0m49vtz5yh {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; background-color: #f7f1e8 }
-    #tinytable_sowz3ybwfcinocokm2yx td.tinytable_css_0goun7458974j9oq4q6e, #tinytable_sowz3ybwfcinocokm2yx th.tinytable_css_0goun7458974j9oq4q6e { background-color: #f7f1e8 }
-    #tinytable_sowz3ybwfcinocokm2yx td.tinytable_css_ml7zsqm965t4rrdvrbn7, #tinytable_sowz3ybwfcinocokm2yx th.tinytable_css_ml7zsqm965t4rrdvrbn7 { font-weight: bold; background-color: #eadfce }
-    #tinytable_sowz3ybwfcinocokm2yx td.tinytable_css_7m6fngc70p0n1yre4xqc, #tinytable_sowz3ybwfcinocokm2yx th.tinytable_css_7m6fngc70p0n1yre4xqc {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
+    #tinytable_992nlv7qpe1pq3pz3quy td.tinytable_css_1, #tinytable_992nlv7qpe1pq3pz3quy th.tinytable_css_1 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; background-color: #f7f1e8; --tt-line-color: var(--tt-print-line, black) }
+    #tinytable_992nlv7qpe1pq3pz3quy td.tt-s2, #tinytable_992nlv7qpe1pq3pz3quy th.tt-s2 { position: relative; background-color: #f7f1e8; --tt-line-color: var(--tt-print-line, black) }
+    #tinytable_992nlv7qpe1pq3pz3quy td.tt-s3, #tinytable_992nlv7qpe1pq3pz3quy th.tt-s3 { position: relative; font-weight: bold; background-color: #eadfce; --tt-line-color: var(--tt-print-line, black) }
+    #tinytable_992nlv7qpe1pq3pz3quy td.tinytable_css_4, #tinytable_992nlv7qpe1pq3pz3quy th.tinytable_css_4 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
     </style>
 <div class="container">
-      <table class="table tinytable" id="tinytable_sowz3ybwfcinocokm2yx" style="table-layout: fixed; width: 100% !important; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
+      <table class="table tinytable" id="tinytable_992nlv7qpe1pq3pz3quy" style="table-layout: fixed; width: 100% !important; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
 <caption>Dispersion, deviance, and detection rate.</caption>
         <thead><tr>
-<th scope="col" data-row="0" data-col="1">Symbol</th>
-                <th scope="col" data-row="0" data-col="2">Meaning</th>
+<th scope="col" data-row="0" data-col="1" class="tinytable_css_4">Symbol</th>
+                <th scope="col" data-row="0" data-col="2" class="tinytable_css_4">Meaning</th>
               </tr></thead>
 <tbody>
+<tr><td data-row="1" data-col="1" class="tt-s3" rowspan="1" colspan="2">Gene screens</td></tr>
 <tr>
-<td data-row="1" data-col="1">Gene screens</td>
-                  <td data-row="1" data-col="2">Gene screens</td>
-                </tr>
+<td data-row="2" data-col="1" class="tt-s2">$\psi_g$</td>
+<td data-row="2" data-col="2" class="tt-s2">Negative binomial dispersion of gene $g$.</td>
+</tr>
 <tr>
-<td data-row="2" data-col="1">$\psi_g$</td>
-                  <td data-row="2" data-col="2">Negative binomial dispersion of gene $g$.</td>
-                </tr>
+<td data-row="3" data-col="1" class="tt-s2">$\mathcal{D}_g$</td>
+<td data-row="3" data-col="2" class="tt-s2">Deviance of gene $g$ in a count model.</td>
+</tr>
 <tr>
-<td data-row="3" data-col="1">$\mathcal{D}_g$</td>
-                  <td data-row="3" data-col="2">Deviance of gene $g$ in a count model.</td>
-                </tr>
-<tr>
-<td data-row="4" data-col="1">$\delta_{gj}$</td>
-                  <td data-row="4" data-col="2">Detection rate of gene $g$ in type $j$: the fraction of cells with a non-zero count.</td>
-                </tr>
+<td data-row="4" data-col="1" class="tinytable_css_1">$\delta_{gj}$</td>
+<td data-row="4" data-col="2" class="tinytable_css_1">Detection rate of gene $g$ in type $j$: the fraction of cells with a non-zero count.</td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -785,7 +634,7 @@
 <div class="cell" data-tags="[&quot;notation-overlap&quot;,&quot;embed&quot;]">
 <div class="cell-output-display">
 <!-- tinytable mathjax start -->
-    <script id="MathJax-script" async="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script><script>
+    <script id="MathJax-script" async="" src="https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js"></script><script>
     MathJax = {
       tex: {
         inlineMath: [['$', '$'], ['\\(', '\\)']]
@@ -794,49 +643,31 @@
         fontCache: 'global'
       }
     };
-    </script><!-- tinytable mathjax end --><script src="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.js"></script><script>
-      // Create table-specific functions using external factory
-      const tableFns_35w8ba1u0bg7dqapz6md = TinyTable.createTableFunctions("tinytable_35w8ba1u0bg7dqapz6md");
-      // tinytable span after
-      window.addEventListener('load', function () { tableFns_35w8ba1u0bg7dqapz6md.spanCell(1, 1, 1, 2) })
-      window.addEventListener('load', function () {
-          var cellsToStyle = [
-            // tinytable style arrays after
-          { positions: [ { i: '2', j: 1 }, { i: '2', j: 2 } ], css_id: 'tinytable_css_rt3necm4iyc8iv3vt7g7',},
-          { positions: [ { i: '1', j: 1 }, { i: '1', j: 2 } ], css_id: 'tinytable_css_ee55yud6ipkaq9b1f6ro',},
-          { positions: [ { i: '0', j: 1 }, { i: '0', j: 2 } ], css_id: 'tinytable_css_hitigh4p8nasenxsdwg3',},
-          ];
-
-          // Loop over the arrays to style the cells
-          cellsToStyle.forEach(function (group) {
-              group.positions.forEach(function (cell) {
-                  tableFns_35w8ba1u0bg7dqapz6md.styleCell(cell.i, cell.j, group.css_id);
-              });
-          });
-      });
-    </script><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.css">
+    </script><!-- tinytable mathjax end --><script src="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@e1962c53e1a4580d52476ab6b6c5336504022eec/inst/assets/tinytable.js"></script><script>
+      // The table is complete without scripts. Only adapt rules to live theme changes.
+      if (window.TinyTableRules) {
+        window.TinyTableRules.tables.add("tinytable_gqurwwqo69u3s72nsgso");
+        window.addEventListener("load", window.TinyTableRules.watch, { once: true });
+      }
+    </script><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@e1962c53e1a4580d52476ab6b6c5336504022eec/inst/assets/tinytable.css">
 <style>
-    /* tinytable css entries after */
-    #tinytable_35w8ba1u0bg7dqapz6md td.tinytable_css_rt3necm4iyc8iv3vt7g7, #tinytable_35w8ba1u0bg7dqapz6md th.tinytable_css_rt3necm4iyc8iv3vt7g7 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; background-color: #f0ece6 }
-    #tinytable_35w8ba1u0bg7dqapz6md td.tinytable_css_ee55yud6ipkaq9b1f6ro, #tinytable_35w8ba1u0bg7dqapz6md th.tinytable_css_ee55yud6ipkaq9b1f6ro { font-weight: bold; background-color: #ddd8d0 }
-    #tinytable_35w8ba1u0bg7dqapz6md td.tinytable_css_hitigh4p8nasenxsdwg3, #tinytable_35w8ba1u0bg7dqapz6md th.tinytable_css_hitigh4p8nasenxsdwg3 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
+    #tinytable_gqurwwqo69u3s72nsgso td.tinytable_css_1, #tinytable_gqurwwqo69u3s72nsgso th.tinytable_css_1 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; background-color: #f0ece6; --tt-line-color: var(--tt-print-line, black) }
+    #tinytable_gqurwwqo69u3s72nsgso td.tt-s2, #tinytable_gqurwwqo69u3s72nsgso th.tt-s2 { position: relative; font-weight: bold; background-color: #ddd8d0; --tt-line-color: var(--tt-print-line, black) }
+    #tinytable_gqurwwqo69u3s72nsgso td.tinytable_css_3, #tinytable_gqurwwqo69u3s72nsgso th.tinytable_css_3 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
     </style>
 <div class="container">
-      <table class="table tinytable" id="tinytable_35w8ba1u0bg7dqapz6md" style="table-layout: fixed; width: 100% !important; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
+      <table class="table tinytable" id="tinytable_gqurwwqo69u3s72nsgso" style="table-layout: fixed; width: 100% !important; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
 <caption>MixSim overlap between cell types.</caption>
         <thead><tr>
-<th scope="col" data-row="0" data-col="1">Symbol</th>
-                <th scope="col" data-row="0" data-col="2">Meaning</th>
+<th scope="col" data-row="0" data-col="1" class="tinytable_css_3">Symbol</th>
+                <th scope="col" data-row="0" data-col="2" class="tinytable_css_3">Meaning</th>
               </tr></thead>
 <tbody>
+<tr><td data-row="1" data-col="1" class="tt-s2" rowspan="1" colspan="2">Overlap</td></tr>
 <tr>
-<td data-row="1" data-col="1">Overlap</td>
-                  <td data-row="1" data-col="2">Overlap</td>
-                </tr>
-<tr>
-<td data-row="2" data-col="1">$\varpi_{\ell \mid j}$, $\varpi_{j\ell}$, $\bar{\varpi}$</td>
-                  <td data-row="2" data-col="2">Probability of misclassifying a draw of type $j$ into type $\ell$; pairwise overlap $\varpi_{j\ell} = \varpi_{\ell \mid j} + \varpi_{j \mid \ell}$; and its average over pairs.</td>
-                </tr>
+<td data-row="2" data-col="1" class="tinytable_css_1">$\varpi_{\ell \mid j}$, $\varpi_{j\ell}$, $\bar{\varpi}$</td>
+<td data-row="2" data-col="2" class="tinytable_css_1">Probability of misclassifying a draw of type $j$ into type $\ell$; pairwise overlap $\varpi_{j\ell} = \varpi_{\ell \mid j} + \varpi_{j \mid \ell}$; and its average over pairs.</td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -1007,34 +838,6 @@
 
 
 
-  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script><script src="mermaid-init.js"></script><script>
-(function () {
-  var TOC_LEVELS = 4;
-  if (!window.Toc || !window.Toc.helpers) return;
-  var h = window.Toc.helpers;
-  h.getHeadings = function ($scope, topLevel) {
-    var sel = [];
-    for (var l = topLevel; l < topLevel + TOC_LEVELS && l <= 6; l++) sel.push("h" + l);
-    return this.findOrFilter($scope, sel.join(","));
-  };
-  h.populateNav = function ($topContext, topLevel, $headings) {
-    var helpers = this, stack = [];
-    $headings.each(function (i, el) {
-      var level = helpers.getNavLevel(el);
-      var $item = helpers.generateNavItem(el);
-      while (stack.length && stack[stack.length - 1].level >= level) stack.pop();
-      if (!stack.length) {
-        $topContext.append($item);
-      } else {
-        var $parent = stack[stack.length - 1].$item;
-        var $list = $parent.children("ul").last();
-        if (!$list.length) $list = helpers.createChildNavList($parent);
-        $list.append($item);
-      }
-      stack.push({ level: level, $item: $item });
-    });
-  };
-})();
-</script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script><script src="../mermaid-init.js"></script><script src="../toc-depth.js"></script>
 </body>
 </html>

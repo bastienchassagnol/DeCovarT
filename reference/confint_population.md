@@ -8,7 +8,7 @@ One entry point for the interior intervals of the population convolution
 - `ilr`:
 
   Wald interval for \\\boldsymbol{\rho}\\, mapped by the inverse ILR
-  chart.
+  transformation.
 
 - `wald`:
 
@@ -18,7 +18,8 @@ One entry point for the interior intervals of the population convolution
 
   Wald interval at the Jeffreys-penalised estimate
   ([`fit_firth_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/fit_firth_population.md)).
-  `interval_ilr` is the same estimate mapped through the inverse chart.
+  `interval_ilr` is the same estimate mapped through the inverse ILR
+  transformation.
 
 - `profile`:
 
@@ -163,6 +164,7 @@ Other decovart_inference:
 [`lrt_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/lrt_population.md),
 [`lrt_single_cell()`](https://bastienchassagnol.github.io/DeCovarT/reference/lrt_single_cell.md),
 [`multistart_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/multistart_population.md),
+[`propagate_reference_single_cell()`](https://bastienchassagnol.github.io/DeCovarT/reference/propagate_reference_single_cell.md),
 [`reference_bootstrap_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/reference_bootstrap_population.md),
 [`reference_bootstrap_single_cell()`](https://bastienchassagnol.github.io/DeCovarT/reference/reference_bootstrap_single_cell.md),
 [`restricted_mle_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/restricted_mle_population.md),

@@ -263,8 +263,8 @@ networks, to be checked against the exact EM on a subset of genes.
 
 ## Priors on the composition
 
-The prior can be written on the simplex or on the ILR chart used by the
-solvers ([population generative
+The prior can be written on the simplex or on the ILR transformation
+used by the solvers ([population generative
 vignette](https://bastienchassagnol.github.io/DeCovarT/articles/01-1-population-generative-optimisation.html#sec-ilr)),
 and the two give different maximum a posteriori estimates.
 

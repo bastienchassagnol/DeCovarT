@@ -10,11 +10,11 @@ library(DeCovarT)
 This note collects the **component-separation** scores used in
 [synthetic scenario
 descriptors](https://bastienchassagnol.github.io/DeCovarT/articles/04-1-synthetic-scenarios.html#sec-scenario-descriptors)
-and the **covariance-driven** factorial
-([§2.3](https://bastienchassagnol.github.io/DeCovarT/articles/R2-covariance-driven.md)).
-The scores describe the J purified Gaussians
-\mathcal{N}(\boldsymbol{\mu}\_{\cdot j},\boldsymbol{\Sigma}\_j) that
-enter the convolution, not the deconvolution estimator.
+and in the calibration of a covariance scale to a target overlap
+([Sec. 5](#sec-fig03-scale)). The scores describe the J purified
+Gaussians \mathcal{N}(\boldsymbol{\mu}\_{\cdot
+j},\boldsymbol{\Sigma}\_j) that enter the convolution, not the
+deconvolution estimator.
 
 > **Notation used in this vignette**
 >
@@ -100,6 +100,12 @@ identity is then approximate.
 Bayes error in the equal-prior two-class problem is
 P_e=\tfrac12(1-\operatorname{TV})=\tfrac12\operatorname{OVL}.
 
+The MixSim overlap measures the overlap of the component laws
+\mathcal{N}(\tilde{\boldsymbol{\mu}}\_{\cdot
+j},\boldsymbol{\Sigma}\_{W,j}/n). It does not measure the overlap of two
+bulk laws at neighbouring compositions, and it mixes information from
+the mean and from the covariance.
+
 ## Hellinger, Bhattacharyya, and Fisher–Rao
 
 Hellinger distance H_2(f,g)=H_2(g,f) is a **metric** on densities. For
@@ -153,8 +159,10 @@ midpoints larger than both endpoints).
 [`compute_average_riemannian()`](https://bastienchassagnol.github.io/DeCovarT/reference/compute_average_riemannian.md)
 implements only AIRM. The descriptor column `riemannian_sigma` is the
 unweighted mean of d_R(\Sigma_j,\Sigma\_\ell) over j\<\ell. The distance
-is *scale-invariant*: d_R(sA,sB)=d_R(A,B). In fig03 it therefore tracks
-the **shape** of the completed graphs, not the overlap knob s.
+is *scale-invariant*: d_R(sA,sB)=d_R(A,B). When every covariance is
+multiplied by one factor s to reach a target overlap
+([Sec. 5](#sec-fig03-scale)), it therefore tracks the **shape** of the
+completed graphs, not s.
 
 ## Computing overlap in moderate dimension
 
@@ -176,9 +184,9 @@ overlaps \varpi\_{j\ell}). The MixSim **generator** `MixSim()` can
 simulate mixtures with a prescribed *average* overlap ([CRAN
 MixSim](https://cran.r-project.org/web/packages/MixSim/refman/MixSim.html#MixSim))
 but it draws unconstrained means and covariances. It cannot keep the
-structural zeros of a graph-constrained precision. Fig03 therefore does
-**not** call `MixSim()` as a generator; it only matches `BarOmega` after
-the graph is fixed ([Sec. 5](#sec-fig03-scale)).
+structural zeros of a graph-constrained precision. DeCovarT therefore
+does **not** call `MixSim()` as a generator; it only matches `BarOmega`
+after the graph is fixed ([Sec. 5](#sec-fig03-scale)).
 
 ### Stratified Sobol Monte Carlo (G\ge 4)
 
@@ -212,18 +220,16 @@ Figure 1: Routes to MixSim-style average overlap. Exact Davies
 quadrature is used only for G \< 4; otherwise stratified Sobol Monte
 Carlo.
 
-## Fig03: topology fixed, overlap as the knob
+## Topology fixed, overlap as the design factor
 
-The covariance-driven script
-`scripts/fig03_variance_covariance_driven.R` still draws one sparse
-graph per cell type (scale-free or cluster SBM on the mean-collinear
-types; type 3 held at scale-free). After SPD completion, each \Sigma_j
-is replaced by s\Sigma_j. Then \Omega_j(s)=\Omega_j/s: **every
-structural zero is preserved**. Larger s inflates the Gaussians, raises
-MixSim `BarOmega`, and raises the covariance-information fraction
-f\_{\mathrm{cov}} (mean Fisher scales as 1/s; the whitened Frobenius
-covariance block is scale-invariant). See the tangent-Fisher callout in
-[scenario
+A graph-constrained scenario draws one sparse graph per cell type
+([4.4](https://bastienchassagnol.github.io/DeCovarT/articles/04-4-network-overlap.md)).
+After SPD completion, each \Sigma_j is replaced by s\Sigma_j. Then
+\Omega_j(s)=\Omega_j/s: **every structural zero is preserved**. Larger s
+inflates the Gaussians, raises MixSim `BarOmega`, and raises the
+covariance-information fraction f\_{\mathrm{cov}} (mean Fisher scales as
+1/s; the whitened Frobenius covariance block is scale-invariant). See
+the tangent-Fisher callout in [scenario
 descriptors](https://bastienchassagnol.github.io/DeCovarT/articles/04-1-synthetic-scenarios.html#nte-desc-fisher).
 
 [`scale_covariances_to_overlap()`](https://bastienchassagnol.github.io/DeCovarT/reference/scale_covariances_to_overlap.md)
@@ -237,8 +243,8 @@ predictor of deconvolution error when means are collinear.
 
 - Scenario descriptors: [How to build synthetic
   scenarios](https://bastienchassagnol.github.io/DeCovarT/articles/04-1-synthetic-scenarios.html#sec-scenario-descriptors)
-- Covariance-driven factorial:
-  [§2.3](https://bastienchassagnol.github.io/DeCovarT/articles/R2-covariance-driven.md)
+- Covariances built from sparse gene networks:
+  [4.4](https://bastienchassagnol.github.io/DeCovarT/articles/04-4-network-overlap.md)
 - Feature-selection overlap monitors: [Appendix
   S6](https://bastienchassagnol.github.io/DeCovarT/articles/03-1-feature-selection.md)
 

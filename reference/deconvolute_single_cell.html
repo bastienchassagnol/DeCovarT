@@ -8,26 +8,30 @@ equality), then the closed-form scales at that composition.
 With profile = TRUE (default) the two scales are profiled out: for
 every trial composition they are recomputed in closed form, so the
 weight matrix \(\boldsymbol{S}_W(\boldsymbol{p})^{-1}\) is rebuilt at
-every iterate, and Newton-Raphson runs on the profile log-likelihood of
-the \(J-1\) ILR coordinates (profile_loglik_single_cell_ilr()). Its
-limit is the joint maximum-likelihood estimate of
-\((\boldsymbol{p},c,\phi)\), reached in one loop.
+every iterate. The maximum of that profile log-likelihood is the joint
+maximum-likelihood estimate of \((\boldsymbol{p},c,\phi)\), reached in
+one loop.
 With profile = FALSE the scales stay at their start values (a
 two-stage plug-in fit), which is not the joint maximum. Supplying both
 mean_scale and variance_scale fixes them at those values; only the
 \(J-1\) composition coordinates are then estimated, so \(G=J\)
 genes suffice (with profiled scales the fit needs \(G&amp;gt;J\)).
-With optimiser = &quot;newton&quot; (default) every fit uses the analytic
-score and observed Hessian with the PORT trust region of
-stats::nlminb(): the step maximises the quadratic model inside a ball
-whose radius grows or shrinks with the ratio of actual to predicted
-increase; there is no line search and no fixed step length. With
-optimiser = &quot;lbfgsb&quot; the same objective is maximised by L-BFGS-B on
-the closure \(\boldsymbol{p}=\boldsymbol{w}/\mathbf{1}^{\top}
-\boldsymbol{w}\), \(\boldsymbol{w}\ge0\), as in
-deconvolute_ratios_L_BFGS_B(); it can return exact zeros, where rho
-and the covariances are NA. With optimiser = &quot;marquardt&quot; it is
-maximised by marqLevAlg::marqLevAlg() in ILR coordinates, as in
+With optimiser = &quot;lbfgsb&quot; (default) the profile log-likelihood is
+maximised by L-BFGS-B (stats::optim()) on the closure
+\(\boldsymbol{p}=\boldsymbol{w}/\mathbf{1}^{\top}\boldsymbol{w}\),
+\(\boldsymbol{w}\ge0\), as in deconvolute_ratios_L_BFGS_B(). It needs
+the score only, and it can return exact zeros. A fit with an exact zero
+lies on a face of the simplex, where the ILR transformation diverges:
+rho, vcov_rho, vcov and vcov_nuisance are then NA.
+With optimiser = &quot;newton&quot; the maximisation runs in the \(J-1\) ILR
+coordinates (profile_loglik_single_cell_ilr()) with the analytic score
+and observed Hessian, and the PORT trust region of stats::nlminb(): the
+step maximises the quadratic model inside a ball whose radius grows or
+shrinks with the ratio of actual to predicted increase; there is no line
+search and no fixed step length. The estimate stays inside the simplex, so
+use it when the ILR coordinates and their covariance are needed, as in
+fit_composition_groups(). With optimiser = &quot;marquardt&quot; the same
+objective is maximised by marqLevAlg::marqLevAlg(), as in
 deconvolute_ratios_Marquardt_Levenberg(): Levenberg damping and the
 relative-distance-to-maximum stopping rule. The returned vcov is the
 delta-method image of the inverse negative profile Hessian; intervals are
@@ -40,26 +44,30 @@ equality), then the closed-form scales at that composition.
 With profile = TRUE (default) the two scales are profiled out: for
 every trial composition they are recomputed in closed form, so the
 weight matrix \(\boldsymbol{S}_W(\boldsymbol{p})^{-1}\) is rebuilt at
-every iterate, and Newton-Raphson runs on the profile log-likelihood of
-the \(J-1\) ILR coordinates (profile_loglik_single_cell_ilr()). Its
-limit is the joint maximum-likelihood estimate of
-\((\boldsymbol{p},c,\phi)\), reached in one loop.
+every iterate. The maximum of that profile log-likelihood is the joint
+maximum-likelihood estimate of \((\boldsymbol{p},c,\phi)\), reached in
+one loop.
 With profile = FALSE the scales stay at their start values (a
 two-stage plug-in fit), which is not the joint maximum. Supplying both
 mean_scale and variance_scale fixes them at those values; only the
 \(J-1\) composition coordinates are then estimated, so \(G=J\)
 genes suffice (with profiled scales the fit needs \(G&amp;gt;J\)).
-With optimiser = &quot;newton&quot; (default) every fit uses the analytic
-score and observed Hessian with the PORT trust region of
-stats::nlminb(): the step maximises the quadratic model inside a ball
-whose radius grows or shrinks with the ratio of actual to predicted
-increase; there is no line search and no fixed step length. With
-optimiser = &quot;lbfgsb&quot; the same objective is maximised by L-BFGS-B on
-the closure \(\boldsymbol{p}=\boldsymbol{w}/\mathbf{1}^{\top}
-\boldsymbol{w}\), \(\boldsymbol{w}\ge0\), as in
-deconvolute_ratios_L_BFGS_B(); it can return exact zeros, where rho
-and the covariances are NA. With optimiser = &quot;marquardt&quot; it is
-maximised by marqLevAlg::marqLevAlg() in ILR coordinates, as in
+With optimiser = &quot;lbfgsb&quot; (default) the profile log-likelihood is
+maximised by L-BFGS-B (stats::optim()) on the closure
+\(\boldsymbol{p}=\boldsymbol{w}/\mathbf{1}^{\top}\boldsymbol{w}\),
+\(\boldsymbol{w}\ge0\), as in deconvolute_ratios_L_BFGS_B(). It needs
+the score only, and it can return exact zeros. A fit with an exact zero
+lies on a face of the simplex, where the ILR transformation diverges:
+rho, vcov_rho, vcov and vcov_nuisance are then NA.
+With optimiser = &quot;newton&quot; the maximisation runs in the \(J-1\) ILR
+coordinates (profile_loglik_single_cell_ilr()) with the analytic score
+and observed Hessian, and the PORT trust region of stats::nlminb(): the
+step maximises the quadratic model inside a ball whose radius grows or
+shrinks with the ratio of actual to predicted increase; there is no line
+search and no fixed step length. The estimate stays inside the simplex, so
+use it when the ILR coordinates and their covariance are needed, as in
+fit_composition_groups(). With optimiser = &quot;marquardt&quot; the same
+objective is maximised by marqLevAlg::marqLevAlg(), as in
 deconvolute_ratios_Marquardt_Levenberg(): Levenberg damping and the
 relative-distance-to-maximum stopping rule. The returned vcov is the
 delta-method image of the inverse negative profile Hessian; intervals are
@@ -109,12 +117,10 @@ confint_single_cell()."><meta property="og:image" content="https://bastienchassa
     <li><a class="dropdown-item" href="../articles/05-3-extensions-roadmap.html"><span class="fa fa-compass"></span> 5.3 · Extensions roadmap: lineages, covariates, modalities</a></li>
     <li><a class="dropdown-item" href="../articles/05-4-mixture-experiments.html"><span class="fa fa-flask-vial"></span> 5.4 · DeCovarT as a mixture model: designed mixture experiments</a></li>
     <li><hr class="dropdown-divider"></li>
-    <li><h6 class="dropdown-header" data-toc-skip>Simulation study (article §2)</h6></li>
-    <li><a class="dropdown-item" href="../articles/R1-bivariate-toy.html"><span class="fa fa-chart-bar"></span> §2.2 · Bivariate toy (J = 2, G = 2)</a></li>
-    <li><a class="dropdown-item" href="../articles/R2-covariance-driven.html"><span class="fa fa-network-wired"></span> §2.3 · Covariance-driven hybrid (J = 3, G = 20)</a></li>
-    <li><a class="dropdown-item" href="../articles/R3-bivariate-single-cell.html"><span class="fa fa-chart-column"></span> §2.2 (single-cell law) · Bivariate toy, single-cell model (J = 2, G = 2)</a></li>
-    <li><a class="dropdown-item" href="../articles/R2-matched-core.html"><span class="fa fa-scale-balanced"></span> §2.4 · Matched core, single-cell and population laws (J = 3, G = 20)</a></li>
-    <li><a class="dropdown-item" href="../articles/R4-reference-estimation.html"><span class="fa fa-sliders"></span> §2.4 (continued) · Reference estimation, regularised covariances (J = 3, G = 20 to 200)</a></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Simulation study</h6></li>
+    <li><a class="dropdown-item" href="../articles/R1-bivariate-toy.html"><span class="fa fa-chart-bar"></span> R1-bivariate-toy</a></li>
+    <li><a class="dropdown-item" href="../articles/R3-bivariate-single-cell.html"><span class="fa fa-chart-column"></span> R3-bivariate-single-cell</a></li>
+    <li><a class="dropdown-item" href="../articles/R2-advanced-simulation.html"><span class="fa fa-scale-balanced"></span> R2-advanced-simulation</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Supplementary appendix</h6></li>
     <li><a class="dropdown-item" href="../articles/S1-identifiability.html"><span class="fa fa-vial"></span> S1 · Identifiability (ch. 1)</a></li>
@@ -158,26 +164,30 @@ equality), then the closed-form scales at that composition.</p>
 <p>With <code>profile = TRUE</code> (default) the two scales are profiled out: for
 every trial composition they are recomputed in closed form, so the
 weight matrix \(\boldsymbol{S}_W(\boldsymbol{p})^{-1}\) is rebuilt at
-every iterate, and Newton-Raphson runs on the profile log-likelihood of
-the \(J-1\) ILR coordinates (<code><a href="profile_loglik_single_cell_ilr.html">profile_loglik_single_cell_ilr()</a></code>). Its
-limit is the joint maximum-likelihood estimate of
-\((\boldsymbol{p},c,\phi)\), reached in one loop.</p>
+every iterate. The maximum of that profile log-likelihood is the joint
+maximum-likelihood estimate of \((\boldsymbol{p},c,\phi)\), reached in
+one loop.</p>
 <p>With <code>profile = FALSE</code> the scales stay at their start values (a
 two-stage plug-in fit), which is not the joint maximum. Supplying both
 <code>mean_scale</code> and <code>variance_scale</code> fixes them at those values; only the
 \(J-1\) composition coordinates are then estimated, so \(G=J\)
 genes suffice (with profiled scales the fit needs \(G&gt;J\)).</p>
-<p>With <code>optimiser = "newton"</code> (default) every fit uses the analytic
-score and observed Hessian with the PORT trust region of
-<code><a href="https://rdrr.io/r/stats/nlminb.html" class="external-link">stats::nlminb()</a></code>: the step maximises the quadratic model inside a ball
-whose radius grows or shrinks with the ratio of actual to predicted
-increase; there is no line search and no fixed step length. With
-<code>optimiser = "lbfgsb"</code> the same objective is maximised by L-BFGS-B on
-the closure \(\boldsymbol{p}=\boldsymbol{w}/\mathbf{1}^{\top}
-\boldsymbol{w}\), \(\boldsymbol{w}\ge0\), as in
-<code><a href="deconvolute_ratios_Marquardt_Levenberg.html">deconvolute_ratios_L_BFGS_B()</a></code>; it can return exact zeros, where <code>rho</code>
-and the covariances are <code>NA</code>. With <code>optimiser = "marquardt"</code> it is
-maximised by <code><a href="https://rdrr.io/pkg/marqLevAlg/man/marqLevAlg.html" class="external-link">marqLevAlg::marqLevAlg()</a></code> in ILR coordinates, as in
+<p>With <code>optimiser = "lbfgsb"</code> (default) the profile log-likelihood is
+maximised by L-BFGS-B (<code><a href="https://rdrr.io/r/stats/optim.html" class="external-link">stats::optim()</a></code>) on the closure
+\(\boldsymbol{p}=\boldsymbol{w}/\mathbf{1}^{\top}\boldsymbol{w}\),
+\(\boldsymbol{w}\ge0\), as in <code><a href="deconvolute_ratios_Marquardt_Levenberg.html">deconvolute_ratios_L_BFGS_B()</a></code>. It needs
+the score only, and it can return exact zeros. A fit with an exact zero
+lies on a face of the simplex, where the ILR transformation diverges:
+<code>rho</code>, <code>vcov_rho</code>, <code>vcov</code> and <code>vcov_nuisance</code> are then <code>NA</code>.</p>
+<p>With <code>optimiser = "newton"</code> the maximisation runs in the \(J-1\) ILR
+coordinates (<code><a href="profile_loglik_single_cell_ilr.html">profile_loglik_single_cell_ilr()</a></code>) with the analytic score
+and observed Hessian, and the PORT trust region of <code><a href="https://rdrr.io/r/stats/nlminb.html" class="external-link">stats::nlminb()</a></code>: the
+step maximises the quadratic model inside a ball whose radius grows or
+shrinks with the ratio of actual to predicted increase; there is no line
+search and no fixed step length. The estimate stays inside the simplex, so
+use it when the ILR coordinates and their covariance are needed, as in
+<code><a href="fit_composition_groups.html">fit_composition_groups()</a></code>. With <code>optimiser = "marquardt"</code> the same
+objective is maximised by <code><a href="https://rdrr.io/pkg/marqLevAlg/man/marqLevAlg.html" class="external-link">marqLevAlg::marqLevAlg()</a></code>, as in
 <code><a href="deconvolute_ratios_Marquardt_Levenberg.html">deconvolute_ratios_Marquardt_Levenberg()</a></code>: Levenberg damping and the
 relative-distance-to-maximum stopping rule. The returned <code>vcov</code> is the
 delta-method image of the inverse negative profile Hessian; intervals are
@@ -198,7 +208,7 @@ delta-method image of the inverse negative profile Hessian; intervals are
 <span>  variance_scale <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  estimand <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"cellular"</span>, <span class="st">"transcript"</span><span class="op">)</span>,</span>
 <span>  cell_size <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  optimiser <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"newton"</span>, <span class="st">"lbfgsb"</span>, <span class="st">"marquardt"</span><span class="op">)</span></span>
+<span>  optimiser <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"lbfgsb"</span>, <span class="st">"newton"</span>, <span class="st">"marquardt"</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -219,8 +229,8 @@ delta-method image of the inverse negative profile Hessian; intervals are
 
 
 <dt id="arg-epsilon">epsilon<a class="anchor" aria-label="anchor" href="#arg-epsilon"></a></dt>
-<dd><p>Relative function and step tolerances passed to
-<code><a href="https://rdrr.io/r/stats/nlminb.html" class="external-link">stats::nlminb()</a></code>.</p></dd>
+<dd><p>Relative tolerance on the log-likelihood (L-BFGS-B), or on
+the log-likelihood and the step (Newton, Marquardt-Levenberg).</p></dd>
 
 
 <dt id="arg-itmax">itmax<a class="anchor" aria-label="anchor" href="#arg-itmax"></a></dt>
@@ -238,7 +248,8 @@ them at their start values.</p></dd>
 population solvers, <code><a href="starting_simplex.html">starting_simplex()</a></code>) and otherwise the free-scale
 least-squares start, both floored at <code>1e-3</code> off the faces; a
 length-\(J\) numeric vector is moved into
-the open simplex with <code><a href="repair_simplex.html">repair_simplex()</a></code>; <code>"lbfgsb"</code> first fits the
+the open simplex with <code><a href="repair_simplex.html">repair_simplex()</a></code>; <code>"lbfgsb"</code>, for the two
+solvers in ILR coordinates, first fits the
 model with <code>optimiser = "lbfgsb"</code> (same scales and tolerances) and
 starts from that fit. Newton is sensitive to its start: from the
 least-squares start it can stop early at a lower likelihood, while a
@@ -267,8 +278,8 @@ reference.</p></dd>
 
 
 <dt id="arg-optimiser">optimiser<a class="anchor" aria-label="anchor" href="#arg-optimiser"></a></dt>
-<dd><p><code>"newton"</code> (trust-region Newton in ILR coordinates),
-<code>"lbfgsb"</code> (L-BFGS-B on the closed simplex) or <code>"marquardt"</code>
+<dd><p><code>"lbfgsb"</code> (default; L-BFGS-B on the closed simplex),
+<code>"newton"</code> (trust-region Newton in ILR coordinates) or <code>"marquardt"</code>
 (Marquardt-Levenberg in ILR coordinates).</p></dd>
 
 </dl></div>
@@ -278,10 +289,11 @@ reference.</p></dd>
 <code>p</code>, <code>q</code>, <code>rho</code>, <code>estimand</code>, <code>fit_type</code> (<code>"profile"</code>, <code>"two_stage"</code>
 or <code>"fixed_scales"</code>), <code>mean_scale</code>, <code>variance_scale</code>,
 <code>platform_scale</code>, <code>n_cells</code>, <code>cell_size</code>, <code>ols_scale</code>, <code>loglik</code>,
-<code>convergence</code> (0 from <code><a href="https://rdrr.io/r/stats/nlminb.html" class="external-link">stats::nlminb()</a></code> means success), <code>iterations</code>,
-<code>p_start</code>, <code>message</code>, <code>vcov_rho</code>, <code>vcov</code> and <code>vcov_nuisance</code>
-(see <code><a href="vcov_single_cell.html">vcov_single_cell()</a></code>). A singular information matrix is
-returned as <code>NA</code> without failing the fit.</p>
+<code>convergence</code> (0 means success), <code>iterations</code> (function evaluations
+for L-BFGS-B), <code>p_start</code>, <code>message</code>, <code>vcov_rho</code>, <code>vcov</code> and
+<code>vcov_nuisance</code> (see <code><a href="vcov_single_cell.html">vcov_single_cell()</a></code>). The covariances are <code>NA</code>
+when the information matrix is singular or the estimate has an exact
+zero; <code>rho</code> is <code>NA</code> with an exact zero.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
@@ -333,33 +345,5 @@ returned as <code>NA</code> without failing the fit.</p>
 
 
 
-  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script><script src="mermaid-init.js"></script><script>
-(function () {
-  var TOC_LEVELS = 4;
-  if (!window.Toc || !window.Toc.helpers) return;
-  var h = window.Toc.helpers;
-  h.getHeadings = function ($scope, topLevel) {
-    var sel = [];
-    for (var l = topLevel; l < topLevel + TOC_LEVELS && l <= 6; l++) sel.push("h" + l);
-    return this.findOrFilter($scope, sel.join(","));
-  };
-  h.populateNav = function ($topContext, topLevel, $headings) {
-    var helpers = this, stack = [];
-    $headings.each(function (i, el) {
-      var level = helpers.getNavLevel(el);
-      var $item = helpers.generateNavItem(el);
-      while (stack.length && stack[stack.length - 1].level >= level) stack.pop();
-      if (!stack.length) {
-        $topContext.append($item);
-      } else {
-        var $parent = stack[stack.length - 1].$item;
-        var $list = $parent.children("ul").last();
-        if (!$list.length) $list = helpers.createChildNavList($parent);
-        $list.append($item);
-      }
-      stack.push({ level: level, $item: $item });
-    });
-  };
-})();
-</script></body></html>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script><script src="../mermaid-init.js"></script><script src="../toc-depth.js"></script></body></html>
 

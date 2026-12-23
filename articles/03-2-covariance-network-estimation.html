@@ -71,12 +71,10 @@
     <li><a class="dropdown-item" href="../articles/05-3-extensions-roadmap.html"><span class="fa fa-compass"></span> 5.3 · Extensions roadmap: lineages, covariates, modalities</a></li>
     <li><a class="dropdown-item" href="../articles/05-4-mixture-experiments.html"><span class="fa fa-flask-vial"></span> 5.4 · DeCovarT as a mixture model: designed mixture experiments</a></li>
     <li><hr class="dropdown-divider"></li>
-    <li><h6 class="dropdown-header" data-toc-skip>Simulation study (article §2)</h6></li>
-    <li><a class="dropdown-item" href="../articles/R1-bivariate-toy.html"><span class="fa fa-chart-bar"></span> §2.2 · Bivariate toy (J = 2, G = 2)</a></li>
-    <li><a class="dropdown-item" href="../articles/R2-covariance-driven.html"><span class="fa fa-network-wired"></span> §2.3 · Covariance-driven hybrid (J = 3, G = 20)</a></li>
-    <li><a class="dropdown-item" href="../articles/R3-bivariate-single-cell.html"><span class="fa fa-chart-column"></span> §2.2 (single-cell law) · Bivariate toy, single-cell model (J = 2, G = 2)</a></li>
-    <li><a class="dropdown-item" href="../articles/R2-matched-core.html"><span class="fa fa-scale-balanced"></span> §2.4 · Matched core, single-cell and population laws (J = 3, G = 20)</a></li>
-    <li><a class="dropdown-item" href="../articles/R4-reference-estimation.html"><span class="fa fa-sliders"></span> §2.4 (continued) · Reference estimation, regularised covariances (J = 3, G = 20 to 200)</a></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Simulation study</h6></li>
+    <li><a class="dropdown-item" href="../articles/R1-bivariate-toy.html"><span class="fa fa-chart-bar"></span> R1-bivariate-toy</a></li>
+    <li><a class="dropdown-item" href="../articles/R3-bivariate-single-cell.html"><span class="fa fa-chart-column"></span> R3-bivariate-single-cell</a></li>
+    <li><a class="dropdown-item" href="../articles/R2-advanced-simulation.html"><span class="fa fa-scale-balanced"></span> R2-advanced-simulation</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Supplementary appendix</h6></li>
     <li><a class="dropdown-item" href="../articles/S1-identifiability.html"><span class="fa fa-vial"></span> S1 · Identifiability (ch. 1)</a></li>
@@ -115,7 +113,7 @@
       <img src="../logo.svg" class="logo" alt=""><h1>3.2 Cell-type covariance for the DeCovarT plug-in</h1>
 
       <p class="author">Bastien Chassagnol</p>
-      <p class="date">13 Dec 2026</p>
+      <p class="date">23 Dec 2026</p>
 
       <small class="dont-index">Source: <a href="https://github.com/bastienchassagnol/DeCovarT/blob/main/vignettes/03-2-covariance-network-estimation.qmd" class="external-link"><code>vignettes/03-2-covariance-network-estimation.qmd</code></a></small>
       <div class="d-none name"><code></code></div>
@@ -131,8 +129,8 @@
 <blockquote>
 <p><strong>Notation used in this vignette</strong></p>
 <p>A symbol absent from these groups is defined in this vignette, with one meaning. The full table is the <a href="notation.html">notation article</a>.</p>
-<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="d2c0d806-23bc-4fa4-965f-538cc974c432">
-<div id="d2c0d806-23bc-4fa4-965f-538cc974c432" class="cell" data-tags="[&quot;notation-indices&quot;,&quot;embed&quot;]">
+<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="bb476800-5498-4803-a2e6-733e553ad505">
+<div id="bb476800-5498-4803-a2e6-733e553ad505" class="cell" data-tags="[&quot;notation-indices&quot;,&quot;embed&quot;]">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="table caption-top">
 <caption>Indices. The scalar <span class="math inline">R</span> is the number of reference donors.</caption>
@@ -177,8 +175,8 @@
 </div>
 </div>
 </div>
-<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="5136d760-553b-4592-b63e-ee902e325af9">
-<div id="5136d760-553b-4592-b63e-ee902e325af9" class="cell" data-tags="[&quot;notation-means&quot;,&quot;embed&quot;]">
+<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="eff5a1c5-83c1-4cb3-9420-c68b58c33081">
+<div id="eff5a1c5-83c1-4cb3-9420-c68b58c33081" class="cell" data-tags="[&quot;notation-means&quot;,&quot;embed&quot;]">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="table caption-top">
 <caption>Purified profiles and per-cell means of raw counts.</caption>
@@ -229,8 +227,8 @@
 </div>
 </div>
 </div>
-<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="9cae1df9-ef71-49c1-9acf-172feb9eddec">
-<div id="9cae1df9-ef71-49c1-9acf-172feb9eddec" class="cell" data-tags="[&quot;notation-biological&quot;,&quot;embed&quot;]">
+<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="a37311f7-473b-4a9c-b80f-c443dc5c7aa7">
+<div id="a37311f7-473b-4a9c-b80f-c443dc5c7aa7" class="cell" data-tags="[&quot;notation-biological&quot;,&quot;embed&quot;]">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="table caption-top">
 <caption>Gene–gene covariance within a type, and variation across donors or types.</caption>
@@ -317,8 +315,8 @@
 </div>
 </div>
 </div>
-<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="1782cd7c-3d28-4d8e-a699-9a8dbc22d0cf">
-<div id="1782cd7c-3d28-4d8e-a699-9a8dbc22d0cf" class="cell" data-tags="[&quot;notation-technical&quot;,&quot;embed&quot;]">
+<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="cd5529e6-55df-4c17-b5c4-05a8b3eaaedf">
+<div id="cd5529e6-55df-4c17-b5c4-05a8b3eaaedf" class="cell" data-tags="[&quot;notation-technical&quot;,&quot;embed&quot;]">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="table caption-top">
 <caption>Size factors, capture efficiencies, and measurement noise.</caption>
@@ -385,8 +383,8 @@
 </div>
 </div>
 </div>
-<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="ddc5b129-da30-4b6b-b5cc-4f641e5a4e12">
-<div id="ddc5b129-da30-4b6b-b5cc-4f641e5a4e12" class="cell" data-tags="[&quot;notation-bulk&quot;,&quot;embed&quot;]">
+<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="7e56632e-fd2c-43d4-904c-15042e6f9377">
+<div id="7e56632e-fd2c-43d4-904c-15042e6f9377" class="cell" data-tags="[&quot;notation-bulk&quot;,&quot;embed&quot;]">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="table caption-top">
 <caption>The bulk profile and the two reference paradigms. Neither is a gold-standard reference.</caption>
@@ -480,6 +478,7 @@
 <li><p><strong>Variance against bias (depends on the truth).</strong> A sparse <span class="math inline">\boldsymbol{\Omega}_j</span> has <span class="math inline">|E_j|+G</span> free parameters instead of <span class="math inline">G(G+1)/2</span>. That lowers the variance when the truth is sparse in <span class="math inline">\boldsymbol{\Omega}_j</span> and adds bias when it is not. The inverse matters for DeCovarT: Stein’s loss (<a href="#prp-gaussian-logscore" class="quarto-xref">Proposition 1</a>) weighs <span class="math inline">\boldsymbol{\Sigma}^{-1}</span> as well as <span class="math inline">\boldsymbol{\Sigma}</span>. The question is which object carries the structural assumption, not whether the inverse is used.</p></li>
 </ul>
 <p>The same choice is standard for Gaussian plug-in classifiers, whose discriminant is a likelihood with an estimated covariance. Regularised discriminant analysis shrinks each class covariance towards a pooled or diagonal target <span class="light-content" style="color: #7a1f1f;border-radius: 0.2rem; padding: 0 0.2rem 0 0.2rem;background-color: #f4c7c3;">TODO-cite: Friedman 1989, J. Am. Stat. Assoc. 84(405):165–175, doi:10.1080/01621459.1989.10478752; not in Zotero</span>. In high dimension, the diagonal plug-in (“naive Bayes”) can beat the sample-covariance plug-in of Fisher’s linear discriminant <span class="light-content" style="color: #7a1f1f;border-radius: 0.2rem; padding: 0 0.2rem 0 0.2rem;background-color: #f4c7c3;">TODO-cite: Bickel &amp; Levina 2004, Bernoulli 10(6):989–1010, doi:10.3150/bj/1106314847; not in Zotero</span>. Warton tunes a ridge-regularised correlation matrix by cross-validated normal likelihood, the criterion of <a href="#sec-cov-cv" class="quarto-xref">Sec. 4.1</a> <span class="light-content" style="color: #7a1f1f;border-radius: 0.2rem; padding: 0 0.2rem 0 0.2rem;background-color: #f4c7c3;">TODO-cite: Warton 2008, J. Am. Stat. Assoc. 103(481):340–349, doi:10.1198/016214508000000021; not in Zotero</span>. These results support a regularised covariance for prediction. None shows that it beats a sparse precision when the truth is sparse in <span class="math inline">\boldsymbol{\Omega}_j</span>; that is why a sparse-precision estimator stays as a sensitivity analysis. The zeros of <span class="math inline">\boldsymbol{\Omega}_j</span> and their recovery (<a href="#sec-cov-regimes" class="quarto-xref">Sec. 1.2</a>, layer 3) matter for a network, not for the deconvolution. When the proportions are known, <code>CSNet</code> estimates type-level co-expression from the same convolution (<a href="05-1-review-distribution-aware.html#sec-csnet">CSNet</a>) <span class="citation" data-cites="suEstimatingCellTypeSpecificGene2024">(<a href="#ref-suEstimatingCellTypeSpecificGene2024" role="doc-biblioref">Su et al. 2024</a>)</span>.</p>
+<p>A diagonal precision matrix from the standard graphical lasso is a detection threshold, not an absence of dependence. On the correlation scale, the graphical lasso returns a diagonal precision as soon as every correlation lies below the penalty. The largest correlation among truly null pairs is about <span class="math inline">\sqrt{4\log G/C_j}</span>, which is 0.35 for <span class="math inline">G=500</span> and <span class="math inline">C_j=200</span>. A precision estimated with fewer cells than this threshold requires is therefore diagonal by construction.</p>
 </blockquote>
 </div>
 </div>
@@ -509,8 +508,7 @@ Table 1: Six estimators of the within-type covariance. The sparse estimator (<c
 <td>Linear shrinkage, diagonal or isotropic target (<a href="#sec-cov-shrinkage" class="quarto-xref">Sec. 2.1</a>)</td>
 <td>plug-in</td>
 <td>raw per-cell counts</td>
-<td>
-<span class="math inline">\lambda\in[0,1]</span>, grid, held-out log-score</td>
+<td>shrinkage intensity <span class="math inline">\lambda\in[0,1]</span>, grid, bulk likelihood (default) or held-out log-score</td>
 <td>dense <span class="math inline">\widehat{\boldsymbol{\Sigma}}_j</span>; variances kept with the diagonal target</td>
 <td>none</td>
 </tr>
@@ -528,7 +526,7 @@ Table 1: Six estimators of the within-type covariance. The sparse estimator (<c
 <td>Two-parameter shrinkage (<a href="#sec-cov-bulk-selection" class="quarto-xref">Sec. 4.1.1</a>)</td>
 <td>sensitivity</td>
 <td>correlation <span class="math inline">\boldsymbol{R}_j</span> of the raw counts and the pooled within-type correlation <span class="math inline">\bar{\boldsymbol{R}}</span> of the time</td>
-<td>pooling weight <span class="math inline">\beta</span> and level <span class="math inline">\lambda</span>
+<td>pooling weight <span class="math inline">\beta</span> and shrinkage intensity <span class="math inline">\lambda</span>
 </td>
 <td>dense <span class="math inline">\boldsymbol{\Delta}_j^{1/2}\bigl[(1-\lambda)\{(1-\beta)\boldsymbol{R}_j+\beta\bar{\boldsymbol{R}}\}+\lambda\mathbf{I}\bigr]\boldsymbol{\Delta}_j^{1/2}</span>
 </td>
@@ -560,7 +558,7 @@ Table 1: Six estimators of the within-type covariance. The sparse estimator (<c
 </td>
 <td>
 <span class="math inline">\lambda</span>, grid</td>
-<td>linear moments of the latent <span class="math inline">(\boldsymbol{\mu}_z,\boldsymbol{\Sigma}_z)</span> (<a href="#eq-pln-linear" class="quarto-xref">Eq. 20</a>)</td>
+<td>linear moments of the latent <span class="math inline">(\boldsymbol{\mu}_z,\boldsymbol{\Sigma}_z)</span> (<a href="#eq-pln-linear" class="quarto-xref">Eq. 22</a>)</td>
 <td>support of the latent precision</td>
 </tr>
 </tbody>
@@ -640,7 +638,7 @@ x_{gc}\mid s^{\mathrm{tech}}_c,\boldsymbol{m}_{\cdot c}
 +\underbrace{\nu^{\mathrm{tech}}\,\tilde{\boldsymbol{\mu}}_{\cdot j}\tilde{\boldsymbol{\mu}}_{\cdot j}^{\top}}_{\text{technical size}} .
 \tag{6}</span></span></p>
 <!-- chk: V38a -->
-<p>It is the matrix form of <a href="03-3-measurement-expression-models.html#eq-count-covariance">the count covariance</a>, grouped by what the bulk inherits. Solving for <span class="math inline">\boldsymbol{\Sigma}^{\mathrm{bio}}_j</span> with <span class="math inline">\kappa=\nu^{\mathrm{tech}}/(1+\nu^{\mathrm{tech}})</span> gives <span class="math inline">\boldsymbol{\Sigma}^{\mathrm{bio}}_j=\boldsymbol{\Sigma}^{\mathrm{raw}}_j-\operatorname{diag}(\tilde{\boldsymbol{\mu}}_{\cdot j})-\kappa\{\boldsymbol{\Sigma}^{\mathrm{raw}}_j-\operatorname{diag}(\tilde{\boldsymbol{\mu}}_{\cdot j})+\tilde{\boldsymbol{\mu}}_{\cdot j}\tilde{\boldsymbol{\mu}}_{\cdot j}^{\top}\}</span>, whose sample version, with a finite-sample correction, is <a href="03-3-measurement-expression-models.html#eq-denoised-within">the denoised within-type covariance</a>. <!-- chk: V38b, V14a, V14b, V14c, V14e --> The Poisson diagonal also attenuates every correlation of the raw counts, most for lowly expressed genes (<a href="#sec-grn-attenuation" class="quarto-xref">Sec. 5.1</a>).</p>
+<p>It is the matrix form of <a href="03-3-measurement-expression-models.html#eq-count-covariance">the count covariance</a>, grouped by what the bulk inherits. Solving for <span class="math inline">\boldsymbol{\Sigma}^{\mathrm{bio}}_j</span> with <span class="math inline">\kappa=\nu^{\mathrm{tech}}/(1+\nu^{\mathrm{tech}})</span> gives <span class="math inline">\boldsymbol{\Sigma}^{\mathrm{bio}}_j=\boldsymbol{\Sigma}^{\mathrm{raw}}_j-\operatorname{diag}(\tilde{\boldsymbol{\mu}}_{\cdot j})-\kappa\{\boldsymbol{\Sigma}^{\mathrm{raw}}_j-\operatorname{diag}(\tilde{\boldsymbol{\mu}}_{\cdot j})+\tilde{\boldsymbol{\mu}}_{\cdot j}\tilde{\boldsymbol{\mu}}_{\cdot j}^{\top}\}</span>, whose sample version, with a finite-sample correction, is <a href="03-3-measurement-expression-models.html#eq-denoised-within">the denoised within-type covariance</a>. <!-- chk: V38b, V14a, V14b, V14c, V14e --> The Poisson diagonal also attenuates every correlation of the raw counts, most for lowly expressed genes (<a href="#sec-grn-attenuation" class="quarto-xref">Sec. 5.1</a>). The rank-one technical size term is the extrinsic variance of a capture factor (<a href="03-3-measurement-expression-models.html#eq-extrinsic-two-gene">two-gene derivation</a>). It transfers to the bulk only if it is biological, because bulk RNA-seq has no cell-by-cell capture step, and the shrinkage covariance estimator attenuates the biological and the technical parts alike.</p>
 </section><section class="level3"><h4 id="sec-cov-bulk-inherits">Which matrix enters the bulk<a class="anchor" aria-label="anchor" href="#sec-cov-bulk-inherits"></a>
 </h4>
 <p>The bulk is counted once, at its own depth, from the pooled molecules. On the reference capture scale, with <span class="math inline">n_i</span> cells drawn with proportions <span class="math inline">\boldsymbol{p}_{\cdot i}</span>,</p>
@@ -740,7 +738,7 @@ Table 2: Raw counts against per-cell library normalisation, without spike-ins.
 </li>
 </ol>
 <p>A gene whose denoised variance is zero contributes only through the bulk sampling term. <span class="math inline">\boldsymbol{\Sigma}^{\mathrm{bio}}_j</span> needs to be positive semi-definite, not definite, once that term is in the bulk covariance; until it is implemented, a small eigenvalue floor keeps the plug-in invertible. The held-out score of <a href="#sec-cov-cv" class="quarto-xref">Sec. 4.1</a> compares a denoised fit with the others only after the measurement terms of <a href="#eq-raw-decomposition" class="quarto-xref">Eq. 6</a> are added back, because the held-out cells are raw counts.</p>
-<p><strong><code>PLNnetwork</code> needs no moment correction, but needs a choice at export.</strong> Its latent covariance <span class="math inline">\boldsymbol{\Sigma}_z</span> excludes the Poisson noise by construction. Its offset, the full library <span class="math inline">s_c</span>, removes all cell-level size variation, biological size included, as scVI’s library factor does (<a href="03-3-measurement-expression-models.html#sec-batch-methods">scVI</a>). The linear-moment map decides what is put back. <a href="#eq-pln-linear-avg" class="quarto-xref">Eq. 21</a> without its Poisson term <span class="math inline">\bar s\operatorname{diag}(\boldsymbol{m})</span> is the <span class="math inline">\kappa=0</span> end; holding <span class="math inline">s_c</span> at <span class="math inline">\bar s</span> is the other end. <!-- chk: V43 --> The correspondence is approximate, because the offset is the observed library, which carries Poisson noise and the variation of <span class="math inline">\mathbf{1}^{\top}\boldsymbol{\lambda}_{\cdot c}</span>.</p>
+<p><strong><code>PLNnetwork</code> needs no moment correction, but needs a choice at export.</strong> Its latent covariance <span class="math inline">\boldsymbol{\Sigma}_z</span> excludes the Poisson noise by construction. Its offset, the full library <span class="math inline">s_c</span>, removes all cell-level size variation, biological size included, as scVI’s library factor does (<a href="03-3-measurement-expression-models.html#sec-batch-methods">scVI</a>). The linear-moment map decides what is put back. <a href="#eq-pln-linear-avg" class="quarto-xref">Eq. 23</a> without its Poisson term <span class="math inline">\bar s\operatorname{diag}(\boldsymbol{m})</span> is the <span class="math inline">\kappa=0</span> end; holding <span class="math inline">s_c</span> at <span class="math inline">\bar s</span> is the other end. <!-- chk: V43 --> The correspondence is approximate, because the offset is the observed library, which carries Poisson noise and the variation of <span class="math inline">\mathbf{1}^{\top}\boldsymbol{\lambda}_{\cdot c}</span>.</p>
 <div style="page-break-after: always;"></div>
 </section></section><section class="level2"><h3 id="sec-cov-regimes">Sample-size regimes<a class="anchor" aria-label="anchor" href="#sec-cov-regimes"></a>
 </h3>
@@ -842,6 +840,7 @@ Table 3: When each covariance estimator of type <span class="math inline">j</sp
 </h4>
 <p>Support recovery by an <span class="math inline">\ell_1</span>-penalised Gaussian likelihood (the graphical lasso, the closest reference for the penalty of <code>PLNnetwork</code>; the results are stated for Gaussian data, not for a latent layer) needs <span class="math inline">C_j\gtrsim d^{2}\log G</span>, an irrepresentability condition, bounded eigenvalues and a minimum <span class="math inline">|\omega_{gg'}|</span> <span class="light-content" style="color: #7a1f1f;border-radius: 0.2rem; padding: 0 0.2rem 0 0.2rem;background-color: #f4c7c3;">TODO-cite: Ravikumar, Wainwright, Raskutti &amp; Yu 2011, Electron. J. Stat. 5:935–980, doi:10.1214/11-EJS631</span>. Neighbourhood selection needs <span class="math inline">d\log G</span> <span class="citation" data-cites="chiquetContributionsSparseMethods2015">(<a href="#ref-chiquetContributionsSparseMethods2015" role="doc-biblioref">Chiquet 2015, 41</a>)</span>, under its own neighbourhood stability condition <span class="light-content" style="color: #7a1f1f;border-radius: 0.2rem; padding: 0 0.2rem 0 0.2rem;background-color: #f4c7c3;">TODO-cite: Meinshausen &amp; Bühlmann 2006, Ann. Stat. 34(3):1436–1462, doi:10.1214/009053606000000281</span>. These are orders without constants. With <span class="math inline">G=1{,}417</span> and <span class="math inline">d=10</span>, <span class="math inline">d^{2}\log G\approx726</span> and <span class="math inline">d\log G\approx73</span> (natural logarithm); hubs raise <span class="math inline">d</span>. <!-- chk: V42 --> For a sparse graph, <span class="math inline">d^{2}\log G&lt;G</span> and the threshold lies between layers 1 and 2: far above two cells, below the <span class="math inline">G+1</span> that the unconstrained estimate needs. For a dense graph, <span class="math inline">d</span> is of order <span class="math inline">G</span> and the threshold exceeds layer 2. On models derived from gene expression the irrepresentability conditions never held <span class="citation" data-cites="heinävaaraInconsistencyℓ1penalisedSparse2016">(<a href="#ref-hein%C3%A4vaaraInconsistency%E2%84%931penalisedSparse2016" role="doc-biblioref">Heinävaara et al. 2016</a>)</span>, and they involve the unknown <span class="math inline">\boldsymbol{\Sigma}_j</span>: “we can never verify them on real data” <span class="citation" data-cites="chiquetContributionsSparseMethods2015">(<a href="#ref-chiquetContributionsSparseMethods2015" role="doc-biblioref">Chiquet 2015, 77</a>)</span>.</p>
 <p><strong>Consequence for DeCovarT.</strong> The plug-in needs layer 1 only. A refit under a selected support needs the intermediate threshold of layer 2. Any biological reading of the zeros needs layer 3, which is out of scope here; it can be probed by simulating precisions at the observed <span class="math inline">C_j</span> with <code><a href="../reference/simulate_hierarchical_grn_moments.html">simulate_hierarchical_grn_moments()</a></code> and measuring recovery. The reproducibility book tabulates the three thresholds for the eleven Suppinger units.</p>
+<p><strong>Recall is the wrong measure for a shrinkage estimator.</strong> The shrinkage covariance estimator sets no correlation to zero, so the estimate has no edge to count as present or absent (<a href="https://github.com/bastienchassagnol/DeCovarT_reproducibility/blob/main/docs/03-covariance-estimation.qmd" class="external-link">reproducibility book</a>). A covariance entry also aggregates every dependency, direct or relayed by other genes, so it does not read as an edge. The support threshold <span class="math inline">d^{2}\log G</span> is unverifiable in practice, since the maximum degree <span class="math inline">d</span> is unknown and the irrepresentability condition cannot be tested on real data. The shrinkage intensity grows as the number of cells falls; the book reports it by cell type and cell number.</p>
 <div style="page-break-after: always;"></div>
 </section></section></section><section class="section level2"><h2 id="sec-cov-estimators">Covariance estimators<a class="anchor" aria-label="anchor" href="#sec-cov-estimators"></a>
 </h2>
@@ -858,8 +857,8 @@ Table 3: When each covariance estimator of type <span class="math inline">j</sp
 \end{aligned}
 \tag{12}</span></span></p>
 <p>Probabilistic PCA is the special case <span class="math inline">\boldsymbol{\Psi}_j=\sigma^{2}\mathbf{I}</span> of the factor model, not a separate estimator. The unregularised empirical covariance <span class="math inline">\boldsymbol{V}_j</span> is not used: it is singular when <span class="math inline">C_j\le G</span> (<a href="#sec-cov-regimes" class="quarto-xref">Sec. 1.2</a>, layer 2).</p>
-<p>The penalty <span class="math inline">\lambda</span> is chosen on a grid by <span class="math inline">K</span>-fold held-out Gaussian log-score over the reference cells of the type (<a href="#sec-cov-cv" class="quarto-xref">Sec. 4.1</a>), never by the test compositions. <a href="#sec-cov-bulk-selection" class="quarto-xref">Sec. 4.1.1</a> compares that selector with the bulk likelihood, which reads the bulk counts but not their observed compositions. The Schäfer–Strimmer closed-form <span class="math inline">\hat\lambda^{\ast}</span> is not used. It minimises a Frobenius risk, not the Gaussian likelihood that DeCovarT evaluates, and in the first pass of the reproducibility book it ranged from 0.006 to 0.031 for the six units with at least 3,000 cells and from 0.47 to 0.74 for the six units with fewer than 100 cells (<a href="https://github.com/bastienchassagnol/DeCovarT_reproducibility/blob/main/docs/03-covariance-estimation.qmd" class="external-link">reproducibility book, estimators</a>).</p>
-<p>The package functions are <code>estimate_covariance_shrinkage(x, target = c("diagonal", "isotropic"), lambda_grid, n_folds, seed)</code>, <code>estimate_covariance_factor(x, n_factors, structure = c("unrestricted", "isotropic", "fixed_loadings"))</code> and <code><a href="../reference/heldout_gaussian_logscore.html">heldout_gaussian_logscore()</a></code>, the score of <a href="#eq-heldout-loglik" class="quarto-xref">Eq. 22</a>. <code><a href="../reference/covariance_error.html">covariance_error()</a></code> compares an estimate with a known truth <span class="math inline">\boldsymbol{\Sigma}</span> by the relative Frobenius error, the log-determinant error, the condition number and the principal-angle error of the leading <span class="math inline">d</span>-dimensional subspace. It does not report Stein’s loss, which needs a non-singular <span class="math inline">\widehat{\boldsymbol{\Sigma}}</span>: estimates from fewer cells than genes are singular, and the Frobenius error stays defined for them. <code><a href="../reference/max_latent_dimension.html">max_latent_dimension()</a></code> gives the largest identifiable number of factors (the Ledermann bound <span class="math inline">(G-d)^2\ge G+d</span> for a diagonal residual, <span class="math inline">d\le G-1</span> for an isotropic one; <!-- chk: V54a -->ledger V54a), and <code><a href="../reference/family_minimum_cells.html">family_minimum_cells()</a></code> the free parameters and the minimum number of cells of each Celeux–Govaert family fitted with known labels (<!-- chk: V54b -->V54b, <!-- chk: V54c -->V54c).</p>
+<p>The shrinkage intensity <span class="math inline">\lambda</span> is chosen on a grid. The default is the bulk-likelihood selection of <a href="#sec-cov-bulk-selection" class="quarto-xref">Sec. 4.1.1</a>, which reads the bulk counts of one condition but never their true compositions. The alternative is the <span class="math inline">K</span>-fold held-out Gaussian log-score over the reference cells of the type (<a href="#sec-cov-cv" class="quarto-xref">Sec. 4.1</a>). The Schäfer–Strimmer closed-form <span class="math inline">\hat\lambda^{\ast}</span> is not used. It minimises a Frobenius risk, not the Gaussian likelihood that DeCovarT evaluates, and in the first pass of the reproducibility book it ranged from 0.006 to 0.031 for the six units with at least 3,000 cells and from 0.47 to 0.74 for the six units with fewer than 100 cells (<a href="https://github.com/bastienchassagnol/DeCovarT_reproducibility/blob/main/docs/03-covariance-estimation.qmd" class="external-link">reproducibility book, estimators</a>).</p>
+<p>The package functions are <code>estimate_covariance_shrinkage(x, target = c("diagonal", "isotropic"), lambda_grid, n_folds, seed)</code>, <code>estimate_covariance_factor(x, n_factors, structure = c("unrestricted", "isotropic", "fixed_loadings"))</code> and <code><a href="../reference/heldout_gaussian_logscore.html">heldout_gaussian_logscore()</a></code>, the score of <a href="#eq-heldout-loglik" class="quarto-xref">Eq. 24</a>. <code><a href="../reference/covariance_error.html">covariance_error()</a></code> compares an estimate with a known truth <span class="math inline">\boldsymbol{\Sigma}</span> by the relative Frobenius error, the log-determinant error, the condition number and the principal-angle error of the leading <span class="math inline">d</span>-dimensional subspace. It does not report Stein’s loss, which needs a non-singular <span class="math inline">\widehat{\boldsymbol{\Sigma}}</span>: estimates from fewer cells than genes are singular, and the Frobenius error stays defined for them. <code><a href="../reference/max_latent_dimension.html">max_latent_dimension()</a></code> gives the largest identifiable number of factors (the Ledermann bound <span class="math inline">(G-d)^2\ge G+d</span> for a diagonal residual, <span class="math inline">d\le G-1</span> for an isotropic one; <!-- chk: V54a -->ledger V54a), and <code><a href="../reference/family_minimum_cells.html">family_minimum_cells()</a></code> the free parameters and the minimum number of cells of each Celeux–Govaert family fitted with known labels (<!-- chk: V54b -->V54b, <!-- chk: V54c -->V54c).</p>
 <section class="level2"><h3 id="sec-cov-shrinkage">Linear shrinkage towards a scaled identity or the sample variances<a class="anchor" aria-label="anchor" href="#sec-cov-shrinkage"></a>
 </h3>
 <p>Schäfer and Strimmer shrink the sample covariance towards a target <span class="math inline">\boldsymbol{T}</span>, <span class="math inline">\widehat{\boldsymbol{\Sigma}}=\lambda\boldsymbol{T}+(1-\lambda)\boldsymbol{V}_j</span> <span class="citation" data-cites="schäferShrinkageApproachLargescale2005">(<a href="#ref-sch%C3%A4ferShrinkageApproachLargescale2005" role="doc-biblioref">Schäfer and Strimmer 2005</a>, eq. 3)</span>. Their target D (“diagonal, unequal variance”) keeps the variances and shrinks the correlations towards zero (Table 1, eq. 10); it is the diagonal target of <a href="#eq-cov-estimators" class="quarto-xref">Eq. 12</a>. The isotropic ridge uses <span class="math inline">\boldsymbol{T}=(\operatorname{tr}\boldsymbol{V}_j/G)\mathbf{I}</span>. Target D reads</p>
@@ -919,10 +918,70 @@ Table 3: When each covariance estimator of type <span class="math inline">j</sp
 +\boldsymbol{e}_c^{\top}\boldsymbol{\Psi}_j^{-1}\boldsymbol{e}_c
 -\hat{\boldsymbol{f}}_c^{\top}\boldsymbol{M}_j\hat{\boldsymbol{f}}_c\Bigr],
 \tag{17}</span></span></p>
-<p>the term of <a href="#eq-heldout-loglik" class="quarto-xref">Eq. 22</a>. A fit costs <span class="math inline">O(GH_j^2+H_j^3)</span> operations and each held-out cell <span class="math inline">O(GH_j)</span>.</p>
+<p>the term of <a href="#eq-heldout-loglik" class="quarto-xref">Eq. 24</a>. A fit costs <span class="math inline">O(GH_j^2+H_j^3)</span> operations and each held-out cell <span class="math inline">O(GH_j)</span>.</p>
 </section><section class="level3"><h4 id="number-of-parameters">Number of parameters<a class="anchor" aria-label="anchor" href="#number-of-parameters"></a>
 </h4>
 <p>A factor model on <span class="math inline">G</span> genes has <span class="math inline">G+H_jG-H_j(H_j-1)/2</span> free covariance parameters: the <span class="math inline">G</span> uniquenesses, equivalently the variances, and the loadings up to rotation, since <span class="math inline">\boldsymbol{B}_j\boldsymbol{O}</span> gives the same covariance for every orthogonal <span class="math inline">\boldsymbol{O}</span> <span class="light-content" style="color: #7a1f1f;border-radius: 0.2rem; padding: 0 0.2rem 0 0.2rem;background-color: #f4c7c3;">TODO-cite: Murphy 2012, Machine Learning: A Probabilistic Perspective, MIT Press; ch. 12, sec. 12.1.3, eqs. 12.10–12.12, pp. 383–384</span>. The count must not exceed the <span class="math inline">G(G+1)/2</span> entries of a covariance. In the runs a rank is fitted only if it meets that bound, <span class="math inline">H_j\le C_j-2</span>, and <span class="math inline">H_j</span> is at most the rank of the training correlation. The grid is <span class="math inline">H_j\in\{0,1,2,3,5,8,12,20,30\}</span>.</p>
+</section><section class="level3"><h4 id="sec-cov-qut">Choosing the rank by the quantile universal threshold<a class="anchor" aria-label="anchor" href="#sec-cov-qut"></a>
+</h4>
+<p>The runs take <span class="math inline">H_j</span> from a grid and keep, per time, panel and condition, the rank that maximises the profile log-likelihood summed over the bulk replicates, as for <span class="math inline">\lambda</span>. The quantile universal threshold (QUT) is another rule, calibrated under a null hypothesis rather than on the prediction of the bulk <span class="light-content" style="color: #7a1f1f;border-radius: 0.2rem; padding: 0 0.2rem 0 0.2rem;background-color: #f4c7c3;">TODO-cite: Giacobino et al. 2017, quantile universal threshold, Electronic Journal of Statistics; page to check</span>. It is not implemented.</p>
+<p><em>Principle.</em> A thresholding estimator sets everything to zero beyond a penalty level. Under a null model without signal that level is random, and QUT takes its <span class="math inline">1-\alpha</span> quantile. For the rank:</p>
+<ol type="1">
+<li>simulate standardised residuals <span class="math inline">\boldsymbol{Z}_j^{(0)}</span> under independent negative binomial margins, with the fitted means and dispersions of each type;</li>
+<li>compute <span class="math inline">\Lambda_{\mathrm{spec}}=\max_j s_1\bigl(\boldsymbol{Z}_j^{(0)}\bigr)</span>, the largest first singular value over the types;</li>
+<li>keep a factor while the largest observed singular value exceeds the <span class="math inline">1-\alpha</span> quantile of <span class="math inline">\Lambda_{\mathrm{spec}}</span>, then remove that factor (deflation) and repeat.</li>
+</ol>
+<p>Under the global null the probability of keeping at least one factor is <span class="math inline">\alpha</span>. This is a family-wise error rate control, but under the global null only. After a deflation the next test must be recalibrated by simulation. The null model must keep the cell size factor, otherwise the first factor is always retained.</p>
+<p><em>What QUT does not do.</em> It cannot choose the continuous <span class="math inline">\lambda</span>. The matrix <span class="math inline">(1-\lambda)\boldsymbol{R}_j+\lambda\mathbf{I}</span> sets no correlation to zero before <span class="math inline">\lambda=1</span>, so there is no threshold level to calibrate. QUT answers a detection question, how many factors exceed the noise. The bulk likelihood answers a prediction question, which setting deconvolves best. The two may prefer different values.</p>
+<p><em>Comparison with CardamomOT.</em> According to its documentation, CardamomOT uses QUT to calibrate an <span class="math inline">\ell_1</span> penalty on the interaction coefficients of a mechanistic regulatory network. Under the null the target is permuted and the model is fitted without interaction. The retained penalty is a high quantile of the maximal score, that is, by the KKT conditions, the level at which no regulator enters. After the support is selected, a relaxed refit removes the penalty and keeps the support, which reduces the shrinkage bias <span class="light-content" style="color: #7a1f1f;border-radius: 0.2rem; padding: 0 0.2rem 0 0.2rem;background-color: #f4c7c3;">TODO-cite: CardamomOT documentation, version and page to check</span>. DeCovarT does not search for a support. Its covariance is a dense plug-in that only has to be invertible and well conditioned. The parallel with CardamomOT therefore concerns the rank of the factors, not the entries of the covariance.</p>
+<div id="tbl-qut" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-qut-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table 4: Quantile universal threshold for the factor rank: advantages and limits.
+</figcaption><div aria-describedby="tbl-qut-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="table caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead><tr class="header">
+<th>Aspect</th>
+<th>Advantages</th>
+<th>Limits</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>Calibration</td>
+<td>family-wise error control: under the global null, a false factor with probability <span class="math inline">\alpha</span>
+</td>
+<td>no guarantee under partial alternatives or after a deflation</td>
+</tr>
+<tr class="even">
+<td>Choice of the level</td>
+<td>statistical: a quantile of a simulated null law, with its Monte Carlo error</td>
+<td>depends on the null model (negative binomial margins, size factor)</td>
+</tr>
+<tr class="odd">
+<td>Theory</td>
+<td>established for the lasso and low-rank matrices</td>
+<td>to be developed for count covariances and sequential deflation</td>
+</tr>
+<tr class="even">
+<td>Implementation</td>
+<td>simple, parallelisable simulation</td>
+<td>the CRAN package <code>qut</code> covers only the lasso of generalised linear models, not covariances: code to write</td>
+</tr>
+<tr class="odd">
+<td>Scope</td>
+<td>rank of the factors, per type or shared</td>
+<td>does not choose the continuous <span class="math inline">\lambda</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
 </section><section class="level3"><h4 id="per-type-or-shared-loadings">Per-type or shared loadings<a class="anchor" aria-label="anchor" href="#per-type-or-shared-loadings"></a>
 </h4>
 <p>The per-type model fits <a href="#eq-cov-fa-model" class="quarto-xref">Eq. 14</a> to each type. The shared model fits <span class="math inline">\boldsymbol{R}_j\approx\boldsymbol{B}\boldsymbol{B}^{\top}+\boldsymbol{\Psi}_j</span>: the <span class="math inline">J</span> types of one time share the loadings and keep their own uniquenesses, with <span class="math inline">JG+HG-H(H-1)/2</span> free parameters. Its M step is solved gene by gene: row <span class="math inline">g</span> of <span class="math inline">\boldsymbol{B}</span> is a least-squares fit pooled over the types, each weighted by <span class="math inline">1/(\boldsymbol{\Psi}_j)_{gg}</span>; the runs stop after 100 steps. The loadings are shared on the correlation scale only. On counts they are <span class="math inline">\boldsymbol{\Delta}_j^{1/2}\boldsymbol{B}</span>, so the types still differ through their variances. Shared loadings lend the axes of abundant types to rare ones, as the pooled correlation <span class="math inline">\bar{\boldsymbol{R}}</span> does for the two-parameter shrinkage (<a href="#sec-cov-bulk-selection" class="quarto-xref">Sec. 4.1.1</a>). Their rank is one per time, <span class="math inline">H\in\{0,1,2,3,5,8,12,20\}</span>.</p>
@@ -944,6 +1003,23 @@ Table 3: When each covariance estimator of type <span class="math inline">j</sp
 \tag{18}</span></span></p>
 <p>At a fixed composition, the generalised least-squares scale <span class="math inline">\hat c_i</span> of the <a href="02-1-single-cell-generative-optimisation.html#eq-sc-closed-scales">closed-form scales</a> has variance <span class="math inline">\phi_i(1+\nu\zeta)/\zeta=\phi_i(\nu+1/\zeta)</span> under the model. More genes raise <span class="math inline">\zeta</span>, but the variance never falls below <span class="math inline">\phi_i\nu</span>. The covariance declares the overall amplitude of expression a direction of large variance, so the likelihood almost ignores the bulk along it. The sign of <span class="math inline">\hat c_i</span> is then set by the part of the bulk residual orthogonal to that direction. In the slot examined in the reproducibility run, the squared whitened norm of the mixture mean falls from 1,735 with the variances alone to 36 with the factor covariance. A per-type rank-5 model gives the lowest error of any method at 48 h (RMSE 0.014) and 72 h (0.010) on the Welch panel, but 0.15 to 0.18 at every rank at 96 h, and 29 of 1,044 fits stop with a negative mean scale, all in the factor arm (same link). These figures diagnose one slot; the other failed slots were not examined.</p>
 <p>Shrinkage multiplies the off-diagonal part of the size term by <span class="math inline">1-\lambda</span>; a factor model of rank one or more keeps it whole. Its technical part does not reach the bulk, which has no droplets (<a href="#sec-cov-bulk-inherits" class="quarto-xref">Sec. 1.1.4</a>).</p>
+</section><section class="level3"><h4 id="sec-cov-three-term">A three-term covariance<a class="anchor" aria-label="anchor" href="#sec-cov-three-term"></a>
+</h4>
+<p>Instead of a uniform shrinkage, one could separate the size axis, the biological programmes and a residual:</p>
+<p><span id="eq-cov-three-term"><span class="math display">
+\boldsymbol{\Sigma}_{W,j}=\nu_j\,\tilde{\boldsymbol{\mu}}_{\cdot j}\tilde{\boldsymbol{\mu}}_{\cdot j}^{\top}
++\boldsymbol{B}_j\boldsymbol{B}_j^{\top}+\boldsymbol{\Psi}_j,
+\qquad
+\boldsymbol{B}_j^{\top}\boldsymbol{\Delta}_j^{-1/2}\tilde{\boldsymbol{\mu}}_{\cdot j}=\mathbf{0},
+\tag{19}</span></span></p>
+<p>where the first term is the size term (rank one, its direction fixed by the mean profile), <span class="math inline">\boldsymbol{B}_j</span> carries <span class="math inline">H_j</span> biological factors and <span class="math inline">\boldsymbol{\Psi}_j</span> is a positive diagonal residual. The orthogonality constraint makes the decomposition identifiable. Without it, the part of <span class="math inline">\tilde{\boldsymbol{\mu}}_{\cdot j}</span> contained in the factors would be confounded with <span class="math inline">\nu_j</span>.</p>
+<p>The estimation can be sequential with the existing code. We first estimate a size per cell, <span class="math inline">\hat s_c=\tilde{\boldsymbol{\mu}}^{\top}\boldsymbol{W}\boldsymbol{x}_c/\tilde{\boldsymbol{\mu}}^{\top}\boldsymbol{W}\tilde{\boldsymbol{\mu}}</span>, with <span class="math inline">\boldsymbol{W}</span> a diagonal weight matrix, and take <span class="math inline">\hat\nu_j</span> as its variance. We then fit the factor model of <a href="#sec-cov-factor" class="quarto-xref">Sec. 2.2</a> by EM to <span class="math inline">\boldsymbol{x}_c-\hat s_c\tilde{\boldsymbol{\mu}}_{\cdot j}</span>, and choose <span class="math inline">H_j</span> by cross-validation.</p>
+<p>On the bulk side, one scalar <span class="math inline">\theta\in[0,1]</span> doses the size term:</p>
+<p><span id="eq-cov-bulk-theta"><span class="math display">
+\boldsymbol{S}_W(\boldsymbol{p})=\sum_jp_j\bigl(\theta\,\nu_j\tilde{\boldsymbol{\mu}}_{\cdot j}\tilde{\boldsymbol{\mu}}_{\cdot j}^{\top}
++\boldsymbol{B}_j\boldsymbol{B}_j^{\top}+\boldsymbol{\Psi}_j\bigr).
+\tag{20}</span></span></p>
+<p>We would choose <span class="math inline">\theta</span> by the bulk likelihood, as for <span class="math inline">\lambda</span>. The value <span class="math inline">\theta=1</span> gives the raw covariance and <span class="math inline">\theta=0</span> the size-normalised one, so the two variants already tested are special cases. Two limits apply. The single-cell data alone do not separate technical from biological size, so <span class="math inline">\theta</span>, estimated on the bulk, decides. The choice of the rank also failed in the current benchmark. This estimator is not implemented.</p>
 <div style="page-break-after: always;"></div>
 </section></section></section><section class="section level2"><h2 id="sec-cov-sparse">Sparse precision sensitivity analysis: Poisson–lognormal network<a class="anchor" aria-label="anchor" href="#sec-cov-sparse"></a>
 </h2>
@@ -955,7 +1031,7 @@ Table 3: When each covariance estimator of type <span class="math inline">j</sp
 \boldsymbol{z}_{\cdot c}\sim\mathcal{N}_G(\boldsymbol{\mu}_z,\boldsymbol{\Sigma}_z),
 \qquad
 x_{gc}\mid\boldsymbol{z}_{\cdot c}\sim\mathcal{P}\bigl(s_c\,e^{z_{gc}}\bigr),
-\tag{19}</span></span></p>
+\tag{21}</span></span></p>
 <p>with an <span class="math inline">\ell_1</span> penalty on the off-diagonal entries of <span class="math inline">\boldsymbol{\Omega}_z=\boldsymbol{\Sigma}_z^{-1}</span> (diagonal unpenalised). The offset <span class="math inline">\log s_c</span> is the library size of cell <span class="math inline">c</span> over all genes. A sum over the panel would depend on the panel genes and absorb part of the type signal. The offset fixes the coefficient of <span class="math inline">\log s_c</span> at one, so <span class="math inline">\boldsymbol{z}_{\cdot c}</span> describes expression per unit of sequencing exposure. One model is fitted per type (and time); a single model with type dummies would share one <span class="math inline">\boldsymbol{\Sigma}_z</span> across types.</p>
 <p>The likelihood integrates <span class="math inline">\boldsymbol{z}_{\cdot c}</span> and has no closed form. Variational EM maximises the evidence lower bound, <span class="math inline">\log p(\boldsymbol{x})-\operatorname{KL}\{q\,\|\,p(\boldsymbol{z}\mid\boldsymbol{x})\}</span>, over a Gaussian family <span class="math inline">q</span>; the KL gap is zero only if <span class="math inline">q</span> is the true posterior. The closed-form updates of <span class="math inline">q</span> replace a Monte Carlo E-step, which is what makes the fit practical at single-cell sizes <span class="citation" data-cites="chiquetVariationalInferenceSparse2018">(<a href="#ref-chiquetVariationalInferenceSparse2018" role="doc-biblioref">Chiquet et al. 2018</a>)</span>.</p>
 <p><strong>Comparison on the linear scale.</strong> The latent covariance is not <span class="math inline">\boldsymbol{\Sigma}_{W,j}</span>. With <span class="math inline">\boldsymbol{m}=\exp\{\boldsymbol{\mu}_z+\tfrac12\operatorname{diag}(\boldsymbol{\Sigma}_z)\}</span> (elementwise), the log-normal and Poisson moments give, for one cell,</p>
@@ -965,7 +1041,7 @@ x_{gc}\mid\boldsymbol{z}_{\cdot c}\sim\mathcal{P}\bigl(s_c\,e^{z_{gc}}\bigr),
 \operatorname{Cov}(\boldsymbol{x}_{\cdot c}\mid s_c)
 =s_c\operatorname{diag}(\boldsymbol{m})
 +s_c^{2}\,(\boldsymbol{m}\boldsymbol{m}^{\top})\circ\bigl(e^{\boldsymbol{\Sigma}_z}-\mathbf{1}\mathbf{1}^{\top}\bigr),
-\tag{20}</span></span></p>
+\tag{22}</span></span></p>
 <!-- chk: V3 -->
 <p>and, averaged over the size factors of the scored cells, with <span class="math inline">\bar s</span> and <span class="math inline">\overline{s^{2}}</span> their first two moments,</p>
 <p><span id="eq-pln-linear-avg"><span class="math display">
@@ -974,7 +1050,7 @@ x_{gc}\mid\boldsymbol{z}_{\cdot c}\sim\mathcal{P}\bigl(s_c\,e^{z_{gc}}\bigr),
 \operatorname{Cov}\boldsymbol{x}
 =\bar s\operatorname{diag}(\boldsymbol{m})
 +(\boldsymbol{m}\boldsymbol{m}^{\top})\circ\bigl(\overline{s^{2}}\,e^{\boldsymbol{\Sigma}_z}-\bar s^{2}\,\mathbf{1}\mathbf{1}^{\top}\bigr).
-\tag{21}</span></span></p>
+\tag{23}</span></span></p>
 <!-- chk: V3 -->
 <p>The variance of <span class="math inline">s_c</span> adds the rank-one term <span class="math inline">\operatorname{Var}(s)\,\boldsymbol{m}\boldsymbol{m}^{\top}</span>: depth variation correlates every pair of genes. Which part of it, and whether the Poisson term, is exported is the bracket of <a href="#sec-cov-preprocessing" class="quarto-xref">Sec. 1.1.6</a>. These moments are what the PLN arm exports and what <a href="#sec-cov-cv" class="quarto-xref">Sec. 4.1</a> scores; the scale must match the one used for the mean signature.</p>
 <div id="fig-grn-pln" class="quarto-float quarto-figure quarto-figure-center" alt="Directed acyclic graph. Fixed parameters mu z and Sigma z point to the latent log-expression z c, which points to the observed counts x c. A fixed size factor s c also points to x c. Notes give z c as Gaussian with mean mu z and covariance Sigma z, and x g c as Poisson with mean s c times exp z g c. Cells c sit in an inner plate inside an outer plate over cell types j.">
@@ -996,7 +1072,7 @@ Figure 1: Poisson–lognormal model for one cell type. The latent log-expressio
 =-\frac12\Bigl[\log\det\widehat{\boldsymbol{\Sigma}}^{(-k)}
 +\operatorname{tr}\bigl\{(\widehat{\boldsymbol{\Sigma}}^{(-k)})^{-1}\boldsymbol{V}_{j,k}\bigr\}
 +G\log2\pi\Bigr],
-\tag{22}</span></span></p>
+\tag{24}</span></span></p>
 <p>with <span class="math inline">\boldsymbol{V}_{j,k}=C_{j,k}^{-1}\sum_{c\in k}(\boldsymbol{x}_{\cdot c}-\widehat{\boldsymbol{\mu}}^{(-k)})(\boldsymbol{x}_{\cdot c}-\widehat{\boldsymbol{\mu}}^{(-k)})^{\top}</span>. The tuning value maximises <span class="math inline">K^{-1}\sum_k\ell^{(k)}</span> (or the one standard-error rule). Minus the cross-validated score estimates the Kullback–Leibler risk of the fitted law up to a constant <span class="citation" data-cites="commengesDynamicalBiostatisticalModels2015">(<a href="#ref-commengesDynamicalBiostatisticalModels2015" role="doc-biblioref">Commenges and Jacqmin-Gadda 2015, sect. 2.4.2</a>)</span>. It applies to maximum-likelihood, penalised and shrinkage fits alike, whereas AIC and BIC are justified for the maximum-likelihood estimate. The folds split cells of one specimen. The score therefore measures prediction of new cells of that specimen, which is the population of <span class="math inline">\boldsymbol{\Sigma}_{W,j}</span>, and says nothing about new specimens <span class="citation" data-cites="zimmermanPracticalSolutionPseudoreplication2021">(<a href="#ref-zimmermanPracticalSolutionPseudoreplication2021" role="doc-biblioref">Zimmerman et al. 2021</a>)</span>.</p>
 <p><strong>Scoring a denoised fit.</strong> The held-out cells are raw counts, so a denoised fit is scored after the measurement terms of <a href="#eq-raw-decomposition" class="quarto-xref">Eq. 6</a> are added back: <span class="math inline">\widehat{\boldsymbol{\Sigma}}^{\mathrm{bio}}_j+\operatorname{diag}(\widehat{\boldsymbol{\mu}}_{\cdot j})+\frac{\kappa}{1-\kappa}\bigl(\widehat{\boldsymbol{\Sigma}}^{\mathrm{bio}}_j+\widehat{\boldsymbol{\mu}}_{\cdot j}\widehat{\boldsymbol{\mu}}_{\cdot j}^{\top}\bigr)</span>. <!-- chk: V38c --> The comparison then measures only how the biological part is regularised. Cross-validation cannot choose <span class="math inline">\kappa</span>, because every <span class="math inline">\kappa</span> reconstructs the same raw moments up to regularisation; <span class="math inline">\kappa</span> stays a bracket.</p>
 <div>
@@ -1011,7 +1087,7 @@ Figure 1: Poisson–lognormal model for one cell type. The latent log-expressio
 +\operatorname{tr}(\boldsymbol{\Sigma}^{-1}\boldsymbol{\Sigma}^{\ast})
 +(\boldsymbol{\mu}-\boldsymbol{\mu}^{\ast})^{\top}\boldsymbol{\Sigma}^{-1}(\boldsymbol{\mu}-\boldsymbol{\mu}^{\ast})
 +G\log2\pi\bigr\}.
-\tag{23}</span></span></p>
+\tag{25}</span></span></p>
 <p>It is minimised over <span class="math inline">(\boldsymbol{\mu},\boldsymbol{\Sigma})</span>, uniquely, at <span class="math inline">(\boldsymbol{\mu}^{\ast},\boldsymbol{\Sigma}^{\ast})</span>.</p>
 </div>
 </blockquote>
@@ -1027,21 +1103,21 @@ Figure 1: Poisson–lognormal model for one cell type. The latent log-expressio
 <blockquote>
 <p><strong>Theorem 1 (Universal approximate cross-validation)</strong></p>
 <div id="thm-uacv" class="theorem">
-<p>Let <span class="math inline">\hat{\boldsymbol{\theta}}</span> solve an estimating equation with mean estimating function <span class="math inline">\Phi</span>, and let <span class="math inline">\Psi</span> be a mean assessment loss (here minus the log-score of <a href="#eq-heldout-loglik" class="quarto-xref">Eq. 22</a>). Then the leave-one-out loss is approximated from the single fit by</p>
+<p>Let <span class="math inline">\hat{\boldsymbol{\theta}}</span> solve an estimating equation with mean estimating function <span class="math inline">\Phi</span>, and let <span class="math inline">\Psi</span> be a mean assessment loss (here minus the log-score of <a href="#eq-heldout-loglik" class="quarto-xref">Eq. 24</a>). Then the leave-one-out loss is approximated from the single fit by</p>
 <p><span id="eq-uacv"><span class="math display">
 \mathrm{UACV}=\Psi(\hat{\boldsymbol{\theta}})+\operatorname{tr}\bigl(\boldsymbol{H}_{\Phi}^{-1}\boldsymbol{U}\bigr),
-\tag{24}</span></span></p>
+\tag{26}</span></span></p>
 <p>where <span class="math inline">\boldsymbol{H}_{\Phi}</span> is the Hessian of the estimating function and <span class="math inline">\boldsymbol{U}</span> (their <span class="math inline">\boldsymbol{K}</span>) the mean cross-product of the per-cell assessment and estimating scores; the error is <span class="math inline">O_p(C_j^{-2})</span>. For a maximum-likelihood fit assessed by its own log-likelihood, UACV is the Takeuchi information criterion divided by <span class="math inline">2C_j</span>, and a smooth penalty enters <span class="math inline">\boldsymbol{H}_{\Phi}</span> and lowers the correction (Commenges et al. 2012, eqs. 6–7, pp. 7–8). <span class="light-content" style="color: #7a1f1f;border-radius: 0.2rem; padding: 0 0.2rem 0 0.2rem;background-color: #f4c7c3;">TODO-cite: Commenges, Proust-Lima, Samieri &amp; Liquet 2012, arXiv:1206.1753</span></p>
 </div>
 </blockquote>
 </div>
 </div>
-<p>An <span class="math inline">\ell_1</span> penalty is not differentiable at zero. For <code>PLNnetwork</code> we apply <a href="#eq-uacv" class="quarto-xref">Eq. 24</a> on the active set, with the support held fixed; that restriction is our reading, not the paper’s.</p>
+<p>An <span class="math inline">\ell_1</span> penalty is not differentiable at zero. For <code>PLNnetwork</code> we apply <a href="#eq-uacv" class="quarto-xref">Eq. 26</a> on the active set, with the support held fixed; that restriction is our reading, not the paper’s.</p>
 <section class="level3"><h4 id="sec-cov-bulk-selection">Bulk likelihood or held-out cells<a class="anchor" aria-label="anchor" href="#sec-cov-bulk-selection"></a>
 </h4>
-<p>The reproducibility runs compare two selectors of the level. Neither reads the observed composition. Below, <span class="math inline">\lambda</span> stands for the level of any arm: <span class="math inline">\lambda</span>, the pair <span class="math inline">(\beta,\lambda)</span> or the rank <span class="math inline">H_j</span>.</p>
-<p><strong>Held-out cells.</strong> The score of <a href="#eq-heldout-loglik" class="quarto-xref">Eq. 22</a> on the cells of one type, with leave-one-out under 100 cells and 5 folds otherwise; nested cross-validation compares the arms. The bulks are never read.</p>
-<p><strong>Bulk likelihood.</strong> For one time, one condition and one gene panel, the level that maximises DeCovarT’s profile log-likelihood summed over the three bulk replicates <span class="math inline">\mathcal{I}</span> of that time × condition,</p>
+<p>The reproducibility runs compare two selectors of the tuning parameter. Neither reads the true composition. Below, <span class="math inline">\lambda</span> stands for the shrinkage intensity, and for the tuning parameter of any other arm: the pair <span class="math inline">(\beta,\lambda)</span> or the rank <span class="math inline">H_j</span>.</p>
+<p><strong>Held-out cells.</strong> The score of <a href="#eq-heldout-loglik" class="quarto-xref">Eq. 24</a> on the cells of one type, with leave-one-out under 100 cells and 5 folds otherwise; nested cross-validation compares the arms. The bulks are never read.</p>
+<p><strong>Bulk likelihood.</strong> For one time, one condition and one gene panel, the value of <span class="math inline">\lambda</span> that maximises DeCovarT’s profile log-likelihood summed over the three bulk replicates <span class="math inline">\mathcal{I}</span> of that time × condition,</p>
 <p><span id="eq-cov-bulk-selection"><span class="math display">
 \hat\lambda=\arg\max_{\lambda}\sum_{i\in\mathcal{I}}\max_{\boldsymbol{p}_{\cdot i}}
 \ell^{\mathrm{bulk}}_i(\boldsymbol{p}_{\cdot i};\lambda),
@@ -1049,16 +1125,86 @@ Figure 1: Poisson–lognormal model for one cell type. The latent log-expressio
 \ell^{\mathrm{bulk}}_i
 =-\frac{G}{2}\log\hat\phi_i(\boldsymbol{p}_{\cdot i})
 -\frac12\log\det\boldsymbol{S}_W(\boldsymbol{p}_{\cdot i}),
-\tag{25}</span></span></p>
-<p>up to a constant, with <span class="math inline">\boldsymbol{S}_W</span> built from the level-<span class="math inline">\lambda</span> estimates and <span class="math inline">\hat c_i</span>, <span class="math inline">\hat\phi_i</span> profiled in closed form (<a href="02-1-single-cell-generative-optimisation.html#eq-sc-closed-scales">closed-form scales</a>). This selector is the default for the deconvolution. The bulks never enter the cell moments <span class="math inline">\tilde{\boldsymbol{\mu}}_{\cdot j}</span>, <span class="math inline">\boldsymbol{\Delta}_j</span> and <span class="math inline">\boldsymbol{R}_j</span>, so <a href="#eq-cov-bulk-selection" class="quarto-xref">Eq. 25</a> scores each <span class="math inline">\widehat{\boldsymbol{\Sigma}}_j</span> out of sample: on other specimens, another library preparation, and through the convolution that DeCovarT evaluates. It is not out of sample for the level itself: one or two scalars per time × condition × panel are chosen on the three bulks that are then deconvolved, and that selection is not corrected for.</p>
-<p><strong>Why the two disagree.</strong> Held-out cells measure the prediction of new cells of the reference specimen (<a href="#sec-cov-cv" class="quarto-xref">Sec. 4.1</a>). The bulk likelihood measures the convolution at the bulk’s own depth, which inherits neither the reference sampling noise nor the technical size term (<a href="#sec-cov-bulk-inherits" class="quarto-xref">Sec. 1.1.4</a>). In the gastruloid run, held-out cells choose shrinkage levels of 0.84 to 0.97 for every type but the 48 h epiblast (0.47). The bulk likelihood chooses 0.5 at 72 h and 96 h on the Welch panel; at 96 h the RMSE of the proportions is 0.034 there, against 0.098 with the per-type held-out levels (<a href="https://github.com/bastienchassagnol/DeCovarT_reproducibility/blob/main/docs/04-deconvolution-pipeline.qmd" class="external-link">reproducibility book, selection</a>). The bulk likelihood ranks the levels of one arm, not the arms: at 96 h the two-parameter arm has a higher bulk likelihood than the best shrinkage level, and four times its error.</p>
-<p><strong>A grid search.</strong> Each selector evaluates a grid: one-dimensional for <span class="math inline">\lambda</span> or <span class="math inline">H_j</span>, two-dimensional for the two-parameter arm <span class="math inline">(1-\lambda)\{(1-\beta)\boldsymbol{R}_j+\beta\bar{\boldsymbol{R}}\}+\lambda\mathbf{I}</span>. That arm first moves <span class="math inline">\boldsymbol{R}_j</span> towards the pooled within-type correlation <span class="math inline">\bar{\boldsymbol{R}}</span> of the time, then towards <span class="math inline">\mathbf{I}</span>: the regularised discriminant analysis family on the correlation scale <span class="light-content" style="color: #7a1f1f;border-radius: 0.2rem; padding: 0 0.2rem 0 0.2rem;background-color: #f4c7c3;">TODO-cite: Hastie, Tibshirani &amp; Friedman 2009, The Elements of Statistical Learning, 2nd ed., Springer; ch. 4, sec. 4.3.1, eqs. 4.13–4.14, p. 112</span> <span class="light-content" style="color: #7a1f1f;border-radius: 0.2rem; padding: 0 0.2rem 0 0.2rem;background-color: #f4c7c3;">TODO-cite: Friedman 1989, Regularized discriminant analysis, J. Am. Stat. Assoc. 84:165–175; page to check</span>. Grid search is reliable in spaces of one or two dimensions <span class="light-content" style="color: #7a1f1f;border-radius: 0.2rem; padding: 0 0.2rem 0 0.2rem;background-color: #f4c7c3;">TODO-cite: Bergstra &amp; Bengio 2012, Random search for hyper-parameter optimization, J. Mach. Learn. Res. 13:281–305; p. 283</span>. Held-out cells use 43 shrinkage levels in <span class="math inline">[10^{-3},1]</span>, <span class="math inline">\beta\in\{0.25,0.5,0.75\}</span> and the ranks of <a href="#sec-cov-factor" class="quarto-xref">Sec. 2.2</a>. The bulk sweep uses eight shrinkage levels, a <span class="math inline">3\times3</span> grid in <span class="math inline">(\beta,\lambda)</span> and six ranks. For shrinkage, the eigenvectors of <span class="math inline">(1-\lambda)\boldsymbol{R}_j+\lambda\mathbf{I}</span> do not depend on <span class="math inline">\lambda</span>, so one eigendecomposition of the training correlation scores every held-out level.</p>
-<p><span class="light-content" style="color: #7a1f1f;border-radius: 0.2rem; padding: 0 0.2rem 0 0.2rem;background-color: #f4c7c3;">TODO (reply to Elias, 2026-11-20): the bulk likelihood is in-sample for <span class="math inline">\lambda</span>. Add a leave-one-bulk-out selection, or a Takeuchi correction <span class="math inline">\operatorname{tr}(\boldsymbol J^{-1}\boldsymbol K)</span>, and compare arms (full vs diagonal plug-in) with a Vuong-type paired test over bulk samples; nested covariance layers fitted on the bulk need a boundary likelihood-ratio test.</span></p>
+\tag{27}</span></span></p>
+<p>up to a constant, with <span class="math inline">\boldsymbol{S}_W</span> built from the shrinkage estimates at intensity <span class="math inline">\lambda</span> and <span class="math inline">\hat c_i</span>, <span class="math inline">\hat\phi_i</span> profiled in closed form (<a href="02-1-single-cell-generative-optimisation.html#eq-sc-closed-scales">closed-form scales</a>). We call this selector the bulk-likelihood selection of <span class="math inline">\lambda</span>. It is the default for the deconvolution. The bulks never enter the cell moments <span class="math inline">\tilde{\boldsymbol{\mu}}_{\cdot j}</span>, <span class="math inline">\boldsymbol{\Delta}_j</span> and <span class="math inline">\boldsymbol{R}_j</span>, so <a href="#eq-cov-bulk-selection" class="quarto-xref">Eq. 27</a> scores each <span class="math inline">\widehat{\boldsymbol{\Sigma}}_j</span> out of sample: on other specimens, another library preparation, and through the convolution that DeCovarT evaluates. It is not out of sample for <span class="math inline">\lambda</span> itself: one or two scalars per time × condition × panel are chosen on the three bulks that are then deconvolved, and that selection is not corrected for (<a href="#sec-cov-leakage" class="quarto-xref">Sec. 4.1.2</a>).</p>
+<p><a href="#tbl-cov-selectors" class="quarto-xref">Table 5</a> compares the two selectors.</p>
+<div id="tbl-cov-selectors" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-cov-selectors-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table 5: Two selectors of the shrinkage intensity <span class="math inline">\lambda</span>.
+</figcaption><div aria-describedby="tbl-cov-selectors-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="table caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead><tr class="header">
+<th></th>
+<th>Single-cell cross-validation</th>
+<th>Bulk likelihood</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>Object optimised</td>
+<td>distribution of new cells</td>
+<td>distribution of the bulk profiles</td>
+</tr>
+<tr class="even">
+<td>Uses the bulk</td>
+<td>no</td>
+<td>yes</td>
+</tr>
+<tr class="odd">
+<td>Uses the true compositions</td>
+<td>no</td>
+<td>no</td>
+</tr>
+<tr class="even">
+<td>Adaptation to the change of platform</td>
+<td>indirect</td>
+<td>direct</td>
+</tr>
+<tr class="odd">
+<td>Objective</td>
+<td>single-cell moments</td>
+<td>deconvolution model</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>A covariance that describes isolated cells well is not necessarily the best one for an aggregate of thousands of cells measured on another platform.</p>
+<p><strong>Why the two disagree.</strong> Held-out cells measure the prediction of new cells of the reference specimen (<a href="#sec-cov-cv" class="quarto-xref">Sec. 4.1</a>). The bulk likelihood measures the convolution at the bulk’s own depth, which inherits neither the reference sampling noise nor the technical size term (<a href="#sec-cov-bulk-inherits" class="quarto-xref">Sec. 1.1.4</a>). In the gastruloid run, held-out cells choose shrinkage intensities of 0.84 to 0.97 for every type but the 48 h epiblast (0.47). The bulk likelihood chooses 0.5 at 72 h and 96 h on the Welch panel; at 96 h the RMSE of the proportions is 0.034 there, against 0.098 with the per-type held-out levels (<a href="https://github.com/bastienchassagnol/DeCovarT_reproducibility/blob/main/docs/04-deconvolution-pipeline.qmd" class="external-link">reproducibility book, selection</a>). The bulk likelihood ranks the levels of one arm, not the arms: at 96 h the two-parameter arm has a higher bulk likelihood than the best shrinkage intensity, and four times its error.</p>
+<p><strong>A grid search.</strong> Each selector evaluates a grid: one-dimensional for <span class="math inline">\lambda</span> or <span class="math inline">H_j</span>, two-dimensional for the two-parameter arm <span class="math inline">(1-\lambda)\{(1-\beta)\boldsymbol{R}_j+\beta\bar{\boldsymbol{R}}\}+\lambda\mathbf{I}</span>. That arm first moves <span class="math inline">\boldsymbol{R}_j</span> towards the pooled within-type correlation <span class="math inline">\bar{\boldsymbol{R}}</span> of the time, then towards <span class="math inline">\mathbf{I}</span>: the regularised discriminant analysis family on the correlation scale <span class="light-content" style="color: #7a1f1f;border-radius: 0.2rem; padding: 0 0.2rem 0 0.2rem;background-color: #f4c7c3;">TODO-cite: Hastie, Tibshirani &amp; Friedman 2009, The Elements of Statistical Learning, 2nd ed., Springer; ch. 4, sec. 4.3.1, eqs. 4.13–4.14, p. 112</span> <span class="light-content" style="color: #7a1f1f;border-radius: 0.2rem; padding: 0 0.2rem 0 0.2rem;background-color: #f4c7c3;">TODO-cite: Friedman 1989, Regularized discriminant analysis, J. Am. Stat. Assoc. 84:165–175; page to check</span>. Grid search is reliable in spaces of one or two dimensions <span class="light-content" style="color: #7a1f1f;border-radius: 0.2rem; padding: 0 0.2rem 0 0.2rem;background-color: #f4c7c3;">TODO-cite: Bergstra &amp; Bengio 2012, Random search for hyper-parameter optimization, J. Mach. Learn. Res. 13:281–305; p. 283</span>. Held-out cells use 43 values of <span class="math inline">\lambda</span> in <span class="math inline">[10^{-3},1]</span>, <span class="math inline">\beta\in\{0.25,0.5,0.75\}</span> and the ranks of <a href="#sec-cov-factor" class="quarto-xref">Sec. 2.2</a>. The bulk sweep uses eight values of <span class="math inline">\lambda</span>, a <span class="math inline">3\times3</span> grid in <span class="math inline">(\beta,\lambda)</span> and six ranks. For shrinkage, the eigenvectors of <span class="math inline">(1-\lambda)\boldsymbol{R}_j+\lambda\mathbf{I}</span> do not depend on <span class="math inline">\lambda</span>, so one eigendecomposition of the training correlation scores every held-out value of <span class="math inline">\lambda</span>.</p>
+<p>RNA-Sieve is the closest probabilistic precedent of this selection (<a href="05-1-review-distribution-aware.html#tbl-adapt-reference">methods that adapt the reference to the bulk</a>).</p>
+</section><section class="level3"><h4 id="sec-cov-leakage">Is bulk-likelihood selection a form of leakage?<a class="anchor" aria-label="anchor" href="#sec-cov-leakage"></a>
+</h4>
+<p>The true compositions never enter the choice of <span class="math inline">\lambda</span>. They appear only afterwards, to measure the error. There is therefore no target leakage. The bulks that are deconvolved do tune <span class="math inline">\lambda</span>, though. Bulk-likelihood selection of <span class="math inline">\lambda</span> is a form of unsupervised domain adaptation: defensible in a maximum-likelihood framework, but not an independent validation, because a higher likelihood on these bulks does not prove generalisation. One <span class="math inline">\lambda</span> per time, shared by the cell types, limits the degrees of freedom and the risk of overfitting without removing it.</p>
+</section><section class="level3"><h4 id="sec-cov-selection-criteria">Choosing <span class="math inline">\lambda</span> without overfitting, and comparing models<a class="anchor" aria-label="anchor" href="#sec-cov-selection-criteria"></a>
+</h4>
+<p>Two questions are separate.</p>
+<p><strong>Choosing <span class="math inline">\lambda</span> at a fixed model.</strong> The model is the same for every <span class="math inline">\lambda</span> and only the plug-in covariance changes. On a bulk sample, the fit has <span class="math inline">J-1</span> proportions and <span class="math inline">(c_i,\phi_i)</span> whatever the value of <span class="math inline">\lambda</span>. The AIC and BIC penalties are therefore identical for every <span class="math inline">\lambda</span> and cancel. The densities of the same <span class="math inline">\boldsymbol{y}_{\cdot i}</span> under different plug-ins are comparable, provided the <span class="math inline">\log\det</span> term of <a href="#eq-cov-bulk-selection" class="quarto-xref">Eq. 27</a> is kept. The remaining problem is the optimism described above. The standard remedy is a nested cross-validation, where inner folds choose <span class="math inline">\lambda</span> and outer folds assess it. A leave-one-bulk-out scheme is infeasible with three replicates per arm. Pseudo-bulks resampled from the cells are an alternative, limited by the rare types and by the unverified independence of cells. The universal approximate cross-validation of <a href="#thm-uacv" class="quarto-xref">Theorem 1</a> approximates leave-one-out without refitting. A nested cross-validation on cells never selects <span class="math inline">\lambda=1</span>, even for a type of 66 cells.</p>
+<p><strong>Comparing models at fixed parameters.</strong> The methods are compared on the RMSE of known compositions. An information criterion would need three things. First, a correct model: AIC and BIC assume the maximum likelihood of a well-specified model, whereas the covariance is replaced by its plug-in, and TIC and UACV correct for this. Second, a likelihood that includes the intensity <span class="math inline">\lambda</span> learned per type, which is tuned upstream for computational simplicity. Third, enough replicates: with three biological replicates the paired test of Vuong <span class="light-content" style="color: #7a1f1f;border-radius: 0.2rem; padding: 0 0.2rem 0 0.2rem;background-color: #f4c7c3;">TODO-cite: Vuong 1989, Econometrica 57(2):307-333, doi:10.2307/1912557; not in inst/REFERENCES.bib</span> and the TIC are underpowered or unstable. UACV is the most realistic option, with an interval <span class="math inline">\Delta_{\mathrm{UACV}}\pm1.96\,\hat\omega/\sqrt{N}</span> that is valid only asymptotically.</p>
+<p>A likelihood compares models of one family only. <code>RNA-Sieve</code> maximises a composite likelihood gene by gene and <code>MEAD</code> solves an estimating equation, so neither is nested in DeCovarT or comparable by its likelihood. Across families, a predictive score on held-out data is needed. When a covariance parameter is fitted on the bulk, such as a free layer <span class="math inline">\boldsymbol{\Sigma}_{B,j}</span> or a diagonal measurement noise <span class="math inline">\boldsymbol{D}_i</span>, the models are nested and the likelihood-ratio test applies, with the <span class="math inline">\bar\chi^2</span> boundary calibration for variance components [<span class="citation" data-cites="selfAsymptoticPropertiesMaximum1987">Self and Liang (<a href="#ref-selfAsymptoticPropertiesMaximum1987" role="doc-biblioref">1987</a>)</span>; <a href="02-2-single-cell-inference.html#sec-sc-tests">2.2</a>]. Whether such a layer is relevant is open: a free <span class="math inline">\boldsymbol{D}_i</span> can absorb <span class="math inline">\phi_i</span> when the reference covariance is weak.</p>
+<p>The reproducibility book reports a pseudo-bulk selector specific to the Suppinger data (500-cell pseudo-bulks, 80/20 split of the cells). It is distinct from the bulk-likelihood selection of <a href="#sec-cov-bulk-selection" class="quarto-xref">Sec. 4.1.1</a>; it chooses <span class="math inline">\lambda=0.9</span> at 72 h and 96 h, against 0.5 for the bulk likelihood.</p>
+<p><span class="light-content" style="color: #7a1f1f;border-radius: 0.2rem; padding: 0 0.2rem 0 0.2rem;background-color: #f4c7c3;">TODO (reply to the review note): (i) transfer <span class="math inline">\lambda</span> from the control (Chir pulse at 48 h) to the early pulse (Chir pulse at 24 h) arm, and compare with a re-optimisation on that arm; (ii) add a diagonal-covariance baseline, to quantify what the gene–gene covariances add over methods that weight gene by gene.</span></p>
 </section><section class="level3"><h4 id="sec-cov-ridge-rank">Why <span class="math inline">\lambda\mathbf{I}</span> restores positive definiteness<a class="anchor" aria-label="anchor" href="#sec-cov-ridge-rank"></a>
 </h4>
 <p><strong>A counting argument.</strong> The <span class="math inline">C_j</span> centred cells of type <span class="math inline">j</span> sum to zero, so they span at most <span class="math inline">C_j-1</span> directions of the <span class="math inline">G</span>-dimensional gene space: <span class="math inline">\operatorname{rank}\boldsymbol{V}_j\le C_j-1</span>. With <span class="math inline">G&gt;C_j-1</span> genes, at least <span class="math inline">G-C_j+1</span> directions carry no variance, <span class="math inline">\boldsymbol{V}_j</span> has a zero eigenvalue, and it has no inverse. <a href="#fig-cov-ridge-rank" class="quarto-xref">Figure 2</a> shows the smallest case: two cells in three genes span one line, and <span class="math inline">C_j\boldsymbol{V}_j=\boldsymbol{X}_c^{\top}\boldsymbol{X}_c</span> has rank 1. <!-- chk: V60g --></p>
 <p><strong>The shift.</strong> Adding <span class="math inline">\varepsilon\mathbf{I}</span> adds <span class="math inline">\varepsilon</span> to every eigenvalue and keeps the eigenvectors, so the smallest eigenvalue becomes <span class="math inline">\varepsilon&gt;0</span> and the condition number <span class="math inline">(\rho_{\max}+\varepsilon)/\varepsilon</span> is finite. Linear shrinkage towards the identity is this shift up to a scale: <span class="math inline">(1-\lambda)\boldsymbol{V}_j+\lambda\mathbf{I}=(1-\lambda)\{\boldsymbol{V}_j+\varepsilon\mathbf{I}\}</span> with <span class="math inline">\varepsilon=\lambda/(1-\lambda)</span>. <!-- chk: V60g, V60h --></p>
 <p><strong>The same as adding noise.</strong> If every cell receives independent noise of covariance <span class="math inline">\varepsilon\mathbf{I}</span>, the expected cross-product of a cell <span class="math inline">\boldsymbol{x}</span> becomes <span class="math inline">\boldsymbol{x}\boldsymbol{x}^{\top}+\varepsilon\mathbf{I}</span>. The ridge is therefore the covariance of cells measured with extra isotropic noise of variance <span class="math inline">\varepsilon</span> in every gene: it gives the empty directions a little variance and no correlation. <!-- chk: V60g --></p>
+<p><strong>The spectrum on the correlation scale.</strong> Let <span class="math inline">\omega_r</span> be the eigenvalues of the within-type correlation matrix <span class="math inline">\boldsymbol{R}_j</span>. Shrinkage gives <span class="math inline">\boldsymbol{R}_j(\lambda)=(1-\lambda)\boldsymbol{R}_j+\lambda\mathbf{I}</span>, and its eigenvalues are</p>
+<p><span id="eq-cov-spectrum-shrink"><span class="math display">
+\omega_r(\lambda)=(1-\lambda)\,\omega_r+\lambda .
+\tag{28}</span></span></p>
+<!-- chk: V49e -->
+<p>Every eigenvalue is strictly positive once <span class="math inline">\lambda&gt;0</span>, so the matrix is invertible. At <span class="math inline">\lambda=0</span> the whole empirical structure is kept, noise included. At <span class="math inline">\lambda=1</span> every correlation vanishes.</p>
+<p><strong>The condition number.</strong> For a positive-definite matrix, the condition number is</p>
+<p><span id="eq-kappa"><span class="math display">
+\kappa=\frac{\omega_{\max}}{\omega_{\min}} .
+\tag{29}</span></span></p>
+<p>In this subsection only, <span class="math inline">\kappa</span> denotes that ratio, not the denoising weight of <a href="#sec-cov-raw-decomposition" class="quarto-xref">Sec. 1.1.3</a>. A large <span class="math inline">\kappa</span> means that some directions vary a great deal and others hardly at all. Inverting the covariance then gives huge weights to the directions of very low variance, and the likelihood becomes sensitive to estimation error. The equicorrelation case below (hypothesis 2) gives the closed form of <span class="math inline">\kappa</span> after shrinkage.</p>
 <div id="fig-cov-ridge-rank" class="quarto-float quarto-figure quarto-figure-center" alt="Left: three gene axes and two cells, at (3, 1, 4) and (1, 5, 8), with their mean between them. A dashed line through the two cells is labelled span of the centred cells, rank 1; a thin filled ellipse around it is labelled V plus epsilon I, an ellipsoid of rank 3. Right: the 3 by 2 matrix of centred cells, with rows (1, -1), (-2, 2), (-2, 2), times its 2 by 3 transpose gives the rank-1 matrix S with rows (2, -4, -4), (-4, 8, 8), (-4, 8, 8) and eigenvalues 18, 0, 0. Below, S plus epsilon I adds epsilon on the diagonal and has eigenvalues 18 plus epsilon, epsilon and epsilon.">
 <figure class="quarto-float quarto-float-fig"><div aria-describedby="fig-cov-ridge-rank-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="figures/tikz/fig-cov-ridge-rank.svg" alt="Left: three gene axes and two cells, at (3, 1, 4) and (1, 5, 8), with their mean between them. A dashed line through the two cells is labelled span of the centred cells, rank 1; a thin filled ellipse around it is labelled V plus epsilon I, an ellipsoid of rank 3. Right: the 3 by 2 matrix of centred cells, with rows (1, -1), (-2, 2), (-2, 2), times its 2 by 3 transpose gives the rank-1 matrix S with rows (2, -4, -4), (-4, 8, 8), (-4, 8, 8) and eigenvalues 18, 0, 0. Below, S plus epsilon I adds epsilon on the diagonal and has eigenvalues 18 plus epsilon, epsilon and epsilon.">
@@ -1067,7 +1213,7 @@ Figure 1: Poisson–lognormal model for one cell type. The latent log-expressio
 Figure 2: Two cells in a three-gene space. Left: once centred on their mean <span class="math inline">\bar{\boldsymbol x}</span>, the cells span one line (dashed), so their covariance has rank 1; adding <span class="math inline">\varepsilon\mathbf I</span> inflates the line into an ellipsoid of radius <span class="math inline">\sqrt\varepsilon</span> across it, drawn by its outline, which has rank 3. Right: the same matrices written out, the centred cells as the columns of <span class="math inline">\boldsymbol X_c^{\top}</span> and the scatter matrix <span class="math inline">\boldsymbol S=\boldsymbol X_c^{\top}\boldsymbol X_c</span> before and after the shift.
 </figcaption></figure>
 </div>
-<p><strong>Two readings of the regularisation.</strong> In the gastruloid data, the correlation between the mean profiles of two types across genes is strongly positive on raw counts and strongly negative on negative binomial Pearson residuals (Figure 4e of the article and its supplementary figure). Two hypotheses could link that observation to <span class="math inline">\lambda</span>. The figure shows a <em>between-type</em> correlation of mean profiles; <span class="math inline">\lambda</span> acts on the <em>within-type</em> gene-by-gene correlation <span class="math inline">\boldsymbol{R}_j</span>. The symbolic checks separate the two.</p>
+<p><strong>Two readings of the shrinkage.</strong> In the gastruloid data, the correlation between the mean profiles of two types across genes is strongly positive on raw counts and strongly negative on negative binomial Pearson residuals (Figure 4e of the article and its supplementary figure). Two hypotheses could link that observation to <span class="math inline">\lambda</span>. The figure shows a <em>between-type</em> correlation of mean profiles; <span class="math inline">\lambda</span> acts on the <em>within-type</em> gene-by-gene correlation <span class="math inline">\boldsymbol{R}_j</span>. The symbolic checks separate the two.</p>
 <ul>
 <li>
 <em>Hypothesis 1, size offsets.</em> A size factor per type does not change the Pearson correlation or Kendall’s <span class="math inline">\tau</span> of mean profiles <!-- chk: V60a -->, so type-level offsets cannot create the positive raw correlation; a gene abundance shared by every type does <!-- chk: V60b -->. The negative residual correlations are partly forced: centring every gene across types gives <span class="math inline">-1/(J-1)</span> with equal weights <!-- chk: V60c -->. Within a type, the size factor <span class="math inline">s_c</span> of <a href="#sec-cov-unknowns" class="quarto-xref">Sec. 1.1.1</a> correlates genes that are independent in <span class="math inline">\boldsymbol{\lambda}_{\cdot c}</span>, through the rank-one technical size term of <a href="#eq-raw-decomposition" class="quarto-xref">Eq. 6</a> <!-- chk: V60e -->. Shrinkage multiplies that size-induced term and the biological correlations by the same <span class="math inline">1-\lambda</span>, so it lowers the size bias in absolute value only, never relative to biology <!-- chk: V60d -->. Size normalisation or a size axis in the factor model removes it; <span class="math inline">\lambda</span> does not.</li>
@@ -1079,6 +1225,20 @@ Figure 2: Two cells in a three-gene space. Left: once centred on their mean <sp
 </section></section><section class="level2"><h3 id="sec-cov-other-criteria">Other criteria and diagnostics<a class="anchor" aria-label="anchor" href="#sec-cov-other-criteria"></a>
 </h3>
 <p>The cross-validated score selects. The diagnostics below describe a selected fit; they need no true graph.</p>
+<p><strong>Effective rank.</strong> The effective rank counts how many directions carry the variance. With <span class="math inline">\omega_r</span> the eigenvalues of <span class="math inline">\boldsymbol{R}_j</span> and <span class="math inline">\pi_r=\omega_r/\sum_s\omega_s</span>, two definitions are in use: the participation ratio <span class="math inline">r_{\mathrm{PR}}</span> and the entropic rank <span class="math inline">r_{\mathrm{H}}</span>,</p>
+<p><span id="eq-eff-rank"><span class="math display">
+r_{\mathrm{PR}}=\frac{\left(\sum_r\omega_r\right)^{2}}{\sum_r\omega_r^{2}},
+\qquad
+r_{\mathrm{H}}=\exp\Bigl(-\sum_r\pi_r\log\pi_r\Bigr).
+\tag{30}</span></span></p>
+<!-- chk: V49f -->
+<p>Both equal <span class="math inline">G</span> when all eigenvalues are equal, and 1 when one eigenvalue dominates. The participation ratio is dominated by the largest eigenvalues. The entropic rank also counts the mass of the small ones (see the <a href="03-1-feature-selection.html#sec-fs-vn-entropy">spectral entropy</a>).</p>
+<p>The reference value is not <span class="math inline">G</span>. With <span class="math inline">C_j</span> cells, <span class="math inline">\boldsymbol{R}_j</span> has at most <span class="math inline">C_j-1</span> non-zero eigenvalues. For independent genes, <span class="math inline">\sum_r\omega_r=G</span> and <span class="math inline">\mathbb{E}\lVert\boldsymbol{R}_j\rVert_F^{2}\approx G+G(G-1)/(C_j-1)</span>, so the null participation ratio is</p>
+<p><span id="eq-pr-null"><span class="math display">
+r_{\mathrm{PR}}^{0}\approx\frac{G}{1+(G-1)/(C_j-1)} .
+\tag{31}</span></span></p>
+<!-- chk: V49g -->
+<p>We compare an observed effective rank with this null rank, or with the rank obtained by permuting each gene within its type, never with <span class="math inline">G</span>. On raw counts the first axis is the cell-size axis (<a href="#sec-cov-raw-decomposition" class="quarto-xref">Sec. 1.1.3</a>). A low participation ratio then mostly reflects that one direction, not a small number of biological programmes. The observed-to-null ratios of the gastruloid atlas are in the <a href="https://github.com/bastienchassagnol/DeCovarT_reproducibility/blob/main/docs/03-covariance-estimation.qmd" class="external-link">reproducibility book</a>.</p>
 <div id="nte-cov-criteria">
 <div class="decovart-callout callout-note">
 <blockquote>
@@ -1086,7 +1246,7 @@ Figure 2: Two cells in a three-gene space. Left: once centred on their mean <sp
 <p>Each diagnostic in the table is computed on the exported <span class="math inline">(\widehat{\boldsymbol{\mu}}_{\cdot j},\widehat{\boldsymbol{\Sigma}}_j)</span> on the linear scale. It needs neither an edge set nor a count of degrees of freedom, so it applies to the shrinkage plug-in and to the sparse arm alike.</p>
 <div id="tbl-cov-diagnostics" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-cov-diagnostics-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table 4: Diagnostics that apply to every estimator of <a href="#tbl-cov-estimators" class="quarto-xref">Table 1</a>.
+Table 6: Diagnostics that apply to every estimator of <a href="#tbl-cov-estimators" class="quarto-xref">Table 1</a>.
 </figcaption><div aria-describedby="tbl-cov-diagnostics-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="table caption-top">
 <thead><tr class="header">
@@ -1099,7 +1259,7 @@ Table 4: Diagnostics that apply to every estimator of <a href="#tbl-cov-estimat
 <td>Held-out log-score; TIC and UACV (<a href="#thm-uacv" class="quarto-xref">Theorem 1</a>)</td>
 <td>Does the fit predict new cells of the specimen?</td>
 <td>
-<a href="#eq-heldout-loglik" class="quarto-xref">Eq. 22</a> on outer folds; <a href="#eq-uacv" class="quarto-xref">Eq. 24</a> from one fit</td>
+<a href="#eq-heldout-loglik" class="quarto-xref">Eq. 24</a> on outer folds; <a href="#eq-uacv" class="quarto-xref">Eq. 26</a> from one fit</td>
 </tr>
 <tr class="even">
 <td>Condition number and spectrum</td>
@@ -1132,7 +1292,7 @@ D_{\mathrm{KL}}(P_{j}\parallel P_{\ell})
 -G
 +\ln\frac{\det\boldsymbol{\Sigma}_{\ell}}{\det\boldsymbol{\Sigma}_{j}}
 \Bigr],
-\tag{26}</span></span></p>
+\tag{32}</span></span></p>
 <p>and Jeffreys’ divergence is its symmetrisation. The bootstrap interval is conditional on this atlas: a biological (multi-organoid) bootstrap is unavailable, and reporting a cell bootstrap as between-specimen uncertainty is pseudoreplication (<a href="https://github.com/bastienchassagnol/DeCovarT_reproducibility/blob/main/docs/02-feature-selection.qmd" class="external-link">reproducibility book, pseudoreplication</a>).</p>
 <p><strong>Criteria that need a sparse support.</strong> EBIC and BIC count <span class="math inline">|E|+G</span> parameters, so they rank sparse maximum-likelihood fits but not shrinkage intensities <span class="citation" data-cites="foygelExtendedBayesianInformation2010">(<a href="#ref-foygelExtendedBayesianInformation2010" role="doc-biblioref">Foygel and Drton 2010</a>)</span>. StARS chooses the least regularised graph whose edge instability across subsamples stays below a threshold <span class="citation" data-cites="liuStabilityApproachRegularization2010">(<a href="#ref-liuStabilityApproachRegularization2010" role="doc-biblioref">Liu et al. 2010</a>)</span>. Stability selection reports edge-inclusion frequencies under subsampling <span class="citation" data-cites="meinshausenStabilitySelection2010">(<a href="#ref-meinshausenStabilitySelection2010" role="doc-biblioref">Meinshausen and Bühlmann 2010</a>)</span>. Thresholded adaptive validation targets the support as well <span class="citation" data-cites="laszkiewiczThresholdedAdaptiveValidation2021">(<a href="#ref-laszkiewiczThresholdedAdaptiveValidation2021" role="doc-biblioref">Laszkiewicz et al. 2021</a>)</span>. These are reported for the sparse arm only, beside the cross-validated choice.</p>
 </blockquote>
@@ -1144,7 +1304,7 @@ D_{\mathrm{KL}}(P_{j}\parallel P_{\ell})
 <p><span class="light-content" style="color: #7a1f1f;border-radius: 0.2rem; padding: 0 0.2rem 0 0.2rem;background-color: #f4c7c3;">TODO (reply to Elias, 2026-11-20): compare the shrinkage plug-in with a <code>PLNnetwork</code> plug-in on the same panels.</span></p>
 <section class="level2"><h3 id="sec-grn-attenuation">Measurement attenuation on counts<a class="anchor" aria-label="anchor" href="#sec-grn-attenuation"></a>
 </h3>
-<p>On UMI counts the observed covariance is the latent covariance plus a diagonal sampling term (<a href="#eq-raw-decomposition" class="quarto-xref">Eq. 6</a>, <a href="#eq-pln-linear" class="quarto-xref">Eq. 20</a>). Every correlation is attenuated, most for lowly expressed genes <span class="citation" data-cites="sarkarSeparatingMeasurementExpression2021 chiquetPoissonLognormalModelVersatile2021">(<a href="#ref-sarkarSeparatingMeasurementExpression2021" role="doc-biblioref">Sarkar and Stephens 2021</a>; <a href="#ref-chiquetPoissonLognormalModelVersatile2021" role="doc-biblioref">Chiquet et al. 2021</a>)</span>. For two genes with latent log-scale correlation <span class="math inline">0.6</span>, latent variances <span class="math inline">1</span> and <span class="math inline">e^{\mu_z}=0.5</span> at <span class="math inline">s_c=1</span>, <a href="#eq-pln-linear" class="quarto-xref">Eq. 20</a> gives a mean count of <span class="math inline">0.82</span> and a raw linear-scale correlation of about <span class="math inline">0.28</span>. Removing the Poisson diagonal (<a href="#sec-cov-preprocessing" class="quarto-xref">Sec. 1.1.6</a>, <span class="math inline">\kappa=0</span>) raises it to <span class="math inline">(e^{0.6}-1)/(e-1)\approx0.48</span>, the correlation of the log-normal expression itself; the remaining gap to <span class="math inline">0.6</span> is the log-to-linear map, not noise. <!-- chk: V3, V41 --> The chunk below checks these values by simulation.</p>
+<p>On UMI counts the observed covariance is the latent covariance plus a diagonal sampling term (<a href="#eq-raw-decomposition" class="quarto-xref">Eq. 6</a>, <a href="#eq-pln-linear" class="quarto-xref">Eq. 22</a>). Every correlation is attenuated, most for lowly expressed genes <span class="citation" data-cites="sarkarSeparatingMeasurementExpression2021 chiquetPoissonLognormalModelVersatile2021">(<a href="#ref-sarkarSeparatingMeasurementExpression2021" role="doc-biblioref">Sarkar and Stephens 2021</a>; <a href="#ref-chiquetPoissonLognormalModelVersatile2021" role="doc-biblioref">Chiquet et al. 2021</a>)</span>. For two genes with latent log-scale correlation <span class="math inline">0.6</span>, latent variances <span class="math inline">1</span> and <span class="math inline">e^{\mu_z}=0.5</span> at <span class="math inline">s_c=1</span>, <a href="#eq-pln-linear" class="quarto-xref">Eq. 22</a> gives a mean count of <span class="math inline">0.82</span> and a raw linear-scale correlation of about <span class="math inline">0.28</span>. Removing the Poisson diagonal (<a href="#sec-cov-preprocessing" class="quarto-xref">Sec. 1.1.6</a>, <span class="math inline">\kappa=0</span>) raises it to <span class="math inline">(e^{0.6}-1)/(e-1)\approx0.48</span>, the correlation of the log-normal expression itself; the remaining gap to <span class="math inline">0.6</span> is the log-to-linear map, not noise. <!-- chk: V3, V41 --> The chunk below checks these values by simulation.</p>
 <div class="cell">
 <details class="code-fold"><summary>Show the code</summary><div class="sourceCode cell-code" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">20261015</span><span class="op">)</span></span>
@@ -1184,7 +1344,7 @@ D_{\mathrm{KL}}(P_{j}\parallel P_{\ell})
 \omega_{22}=\frac{2\tau_2(\tau_1+\tau_2)^{2}}{\chi},
 \qquad
 \omega_{12}=-\frac{2\tau_2(\tau_1+\tau_2)k}{\chi}.
-\tag{27}</span></span></p>
+\tag{33}</span></span></p>
 <!-- chk: V5 -->
 <p>Each diagonal entry depends on both self-loops, the edge and both noise levels; only for <span class="math inline">k=0</span> does it reduce to <span class="math inline">2\tau_g/q_g</span>, which still mixes the self-loop with the noise. For a three-gene chain <span class="math inline">1\to2\to3</span> the stationary <span class="math inline">\omega_{13}</span> is non-zero for generic parameters although genes 1 and 3 share no edge. <!-- chk: V5 (three-gene chain) --> A GGM diagonal is therefore neither a self-loop nor its sign. Strong positive self-loops also produce bistable, hence bimodal, within-type laws, which a Gaussian <span class="math inline">\boldsymbol{\Sigma}_{W,j}</span> cannot represent; the DeCovarT counterpart is to split the type into subtypes.</p>
 </blockquote>
@@ -1199,9 +1359,9 @@ D_{\mathrm{KL}}(P_{j}\parallel P_{\ell})
 </h3>
 <ul>
 <li>
-<strong>Copulas with GAMLSS margins.</strong> <code>scDesign3</code> fits each gene by a generalised additive model for location, scale and shape (GAMLSS), for example a negative binomial whose mean and dispersion depend on the type with the library size as offset, and joins the genes by a copula <span class="citation" data-cites="songScDesign3GeneratesRealistic2024">(<a href="#ref-songScDesign3GeneratesRealistic2024" role="doc-biblioref">Song et al. 2024</a>)</span>. A GAMLSS relaxes the exponential family and models every distribution parameter, but assumes independent observations (Stasinopoulos &amp; Rigby 2007, p. 2), so dependence needs the copula. <span class="light-content" style="color: #7a1f1f;border-radius: 0.2rem; padding: 0 0.2rem 0 0.2rem;background-color: #f4c7c3;">TODO-cite: Stasinopoulos &amp; Rigby 2007, J. Stat. Softw. 23(7); DOI not printed in the PDF, take it from JSS/Zotero</span> By Sklar’s theorem <span class="math inline">F(\boldsymbol{x})=C\{F_1(x_1),\ldots,F_G(x_G)\}</span>, with <span class="math inline">C</span> unique when the margins are continuous; for counts it is unique only on the ranges of the margins, so <code>scDesign2</code>/<code>scDesign3</code> randomise the quantile, <span class="math inline">u_{gc}=(1-v_{gc})F_{gc}(x_{gc}-1)+v_{gc}F_{gc}(x_{gc})</span> with <span class="math inline">v_{gc}\sim\mathcal{U}(0,1)</span> (Sun et al. 2021). <span class="light-content" style="color: #7a1f1f;border-radius: 0.2rem; padding: 0 0.2rem 0 0.2rem;background-color: #f4c7c3;">TODO-cite: Sun et al. 2021, scDesign2, doi:10.1186/s13059-021-02367-2</span> The likelihood splits into a marginal and a copula part, so the two can be selected separately. The copula correlation is not <span class="math inline">\boldsymbol{\Sigma}_{W,j}</span>: linear-scale moments of a copula model need Monte Carlo or a moment map like <a href="#eq-pln-linear" class="quarto-xref">Eq. 20</a>. The empirical Gaussian copula is singular when <span class="math inline">C_j&lt;G</span>; a sparse precision or a vine copula is then needed. Appendix S5 uses this model as a calibration simulator (<a href="S5-misspecification.html#sec-s5-simulator">S5, simulator</a>).</li>
+<strong>Copulas with GAMLSS margins.</strong> <code>scDesign3</code> fits each gene by a generalised additive model for location, scale and shape (GAMLSS), for example a negative binomial whose mean and dispersion depend on the type with the library size as offset, and joins the genes by a copula <span class="citation" data-cites="songScDesign3GeneratesRealistic2024">(<a href="#ref-songScDesign3GeneratesRealistic2024" role="doc-biblioref">Song et al. 2024</a>)</span>. A GAMLSS relaxes the exponential family and models every distribution parameter, but assumes independent observations (Stasinopoulos &amp; Rigby 2007, p. 2), so dependence needs the copula. <span class="light-content" style="color: #7a1f1f;border-radius: 0.2rem; padding: 0 0.2rem 0 0.2rem;background-color: #f4c7c3;">TODO-cite: Stasinopoulos &amp; Rigby 2007, J. Stat. Softw. 23(7); DOI not printed in the PDF, take it from JSS/Zotero</span> By Sklar’s theorem <span class="math inline">F(\boldsymbol{x})=C\{F_1(x_1),\ldots,F_G(x_G)\}</span>, with <span class="math inline">C</span> unique when the margins are continuous; for counts it is unique only on the ranges of the margins, so <code>scDesign2</code>/<code>scDesign3</code> randomise the quantile, <span class="math inline">u_{gc}=(1-v_{gc})F_{gc}(x_{gc}-1)+v_{gc}F_{gc}(x_{gc})</span> with <span class="math inline">v_{gc}\sim\mathcal{U}(0,1)</span> (Sun et al. 2021). <span class="light-content" style="color: #7a1f1f;border-radius: 0.2rem; padding: 0 0.2rem 0 0.2rem;background-color: #f4c7c3;">TODO-cite: Sun et al. 2021, scDesign2, doi:10.1186/s13059-021-02367-2</span> The likelihood splits into a marginal and a copula part, so the two can be selected separately. The copula correlation is not <span class="math inline">\boldsymbol{\Sigma}_{W,j}</span>: linear-scale moments of a copula model need Monte Carlo or a moment map like <a href="#eq-pln-linear" class="quarto-xref">Eq. 22</a>. The empirical Gaussian copula is singular when <span class="math inline">C_j&lt;G</span>; a sparse precision or a vine copula is then needed. Appendix S5 uses this model as a calibration simulator (<a href="S5-misspecification.html#sec-s5-simulator">S5, simulator</a>).</li>
 <li>
-<strong>Factor and sparse-plus-low-rank models.</strong> A few unmeasured programmes make the marginal precision dense. Writing <span class="math inline">\boldsymbol{\Omega}_{\mathrm{marg}}=\boldsymbol{\Omega}_{\mathrm{sparse}}-\boldsymbol{L}</span>, <span class="math inline">\boldsymbol{L}\succeq0</span> of low rank (Chandrasekaran et al. 2012), <span class="light-content" style="color: #7a1f1f;border-radius: 0.2rem; padding: 0 0.2rem 0 0.2rem;background-color: #f4c7c3;">TODO-cite: Chandrasekaran, Parrilo &amp; Willsky 2012, doi:10.1214/11-AOS949</span> or a factor-plus-diagonal covariance, gives a dense plug-in with few parameters. Depth variation is one such rank-one factor (<a href="#eq-pln-linear-avg" class="quarto-xref">Eq. 21</a>).</li>
+<strong>Factor and sparse-plus-low-rank models.</strong> A few unmeasured programmes make the marginal precision dense. Writing <span class="math inline">\boldsymbol{\Omega}_{\mathrm{marg}}=\boldsymbol{\Omega}_{\mathrm{sparse}}-\boldsymbol{L}</span>, <span class="math inline">\boldsymbol{L}\succeq0</span> of low rank (Chandrasekaran et al. 2012), <span class="light-content" style="color: #7a1f1f;border-radius: 0.2rem; padding: 0 0.2rem 0 0.2rem;background-color: #f4c7c3;">TODO-cite: Chandrasekaran, Parrilo &amp; Willsky 2012, doi:10.1214/11-AOS949</span> or a factor-plus-diagonal covariance, gives a dense plug-in with few parameters. Depth variation is one such rank-one factor (<a href="#eq-pln-linear-avg" class="quarto-xref">Eq. 23</a>).</li>
 <li>
 <strong>Other estimators of the same Gaussian graph.</strong> Neighbourhood selection regresses each gene on the others, <span class="math inline">\theta^{g}_{g'}=-\omega_{gg'}/\omega_{gg}</span>, and combines neighbourhoods by an AND or an OR rule; it is parallel, needs <span class="math inline">d\log G</span> cells, but gives a support, not a precision. SPACE makes the regressions joint and recovers hubs better <span class="citation" data-cites="pengPartialCorrelationEstimation2009">(<a href="#ref-pengPartialCorrelationEstimation2009" role="doc-biblioref">Peng et al. 2009</a>)</span>. CLIME needs no irrepresentability condition <span class="citation" data-cites="chiquetContributionsSparseMethods2015">(<a href="#ref-chiquetContributionsSparseMethods2015" role="doc-biblioref">Chiquet 2015, 42</a>)</span>. The D-trace loss <span class="math inline">\tfrac12\langle\boldsymbol{\Omega}^{2},\boldsymbol{V}_j\rangle-\operatorname{tr}\boldsymbol{\Omega}</span> has a weaker irrepresentability condition than the graphical lasso in Zhang and Zou’s AR examples <span class="citation" data-cites="zhangSparsePrecisionMatrix2014">(<a href="#ref-zhangSparsePrecisionMatrix2014" role="doc-biblioref">Zhang and Zou 2014</a>)</span>. A graphical horseshoe replaces the penalty path by global–local shrinkage <span class="citation" data-cites="liGraphicalHorseshoeEstimator2019">(<a href="#ref-liGraphicalHorseshoeEstimator2019" role="doc-biblioref">Li et al. 2019</a>)</span>. These change the bias and the assumptions of the sparse estimator.</li>
 <li>
@@ -1253,13 +1413,13 @@ D_{\mathrm{KL}}(P_{j}\parallel P_{\ell})
 x_g=\mu_g+\sum_{g'\in\mathrm{Pa}(g)}\Lambda_{gg'}x_{g'}+\varepsilon_g,
 \qquad
 \varepsilon_g\sim\mathcal{N}(0,q_g),
-\tag{28}</span></span></p>
+\tag{34}</span></span></p>
 <p>with <span class="math inline">\Lambda_{gg'}=0</span> unless <span class="math inline">g'</span> is a parent of <span class="math inline">g</span>. In matrix form <span class="math inline">(\mathbf{I}_G-\boldsymbol{\Lambda})\boldsymbol{x}=\boldsymbol{\mu}+\boldsymbol{\varepsilon}</span> with <span class="math inline">\boldsymbol{\Lambda}</span> strictly triangular and <span class="math inline">\boldsymbol{Q}=\operatorname{diag}(q_1,\ldots,q_G)</span>, so</p>
 <p><span id="eq-gbn-joint-cov"><span class="math display">
 \boldsymbol{\Sigma}=(\mathbf{I}_G-\boldsymbol{\Lambda})^{-1}\boldsymbol{Q}(\mathbf{I}_G-\boldsymbol{\Lambda})^{-\top},
 \qquad
 \boldsymbol{\Omega}=(\mathbf{I}_G-\boldsymbol{\Lambda})^{\top}\boldsymbol{Q}^{-1}(\mathbf{I}_G-\boldsymbol{\Lambda}).
-\tag{29}</span></span></p>
+\tag{35}</span></span></p>
 <p>The precision has an edge between two parents of a common child (moralisation), so a sparse DAG can give a denser <span class="math inline">\boldsymbol{\Omega}</span>. <code>bnlearn::gbn2mvnorm()</code> returns <span class="math inline">(\boldsymbol{\mu},\boldsymbol{\Sigma})</span> from a fitted network <span class="citation" data-cites="R-bnlearn">(<a href="#ref-R-bnlearn" role="doc-biblioref">Scutari 2026</a>)</span>. A DAG ground truth can therefore populate type-specific <span class="math inline">\boldsymbol{\Sigma}_j</span> in simulations before the bulk convolution. The dynamic counterpart is the Lyapunov covariance of <a href="#nte-cov-lyapunov" class="quarto-xref">Note 3</a>, whose precision need not follow the edges of <span class="math inline">\boldsymbol{A}</span>.</p>
 </blockquote>
 </div>
@@ -1367,7 +1527,7 @@ $\boldsymbol{\Omega}_{j}$ would abandon the Gaussian convolution.
 <p>Stack the <span class="math inline">N</span> bulks in the <span class="math inline">G\times N</span> matrix <span class="math inline">\boldsymbol{Y}</span> and their compositions in the <span class="math inline">J\times N</span> matrix <span class="math inline">\boldsymbol{P}</span>. The mean of DeCovarT is</p>
 <p><span id="eq-cov-mean-factorisation"><span class="math display">
 \mathbb{E}\,\boldsymbol{Y}=\tilde{\boldsymbol{\mu}}\,\boldsymbol{P}\operatorname{diag}(c_1,\ldots,c_N),
-\tag{30}</span></span></p>
+\tag{36}</span></span></p>
 <p>a rank-<span class="math inline">J</span> product of two non-negative factors: the signature matrix of per-cell mean counts and the scaled compositions. The covariance is a second factorisation, signed and within one type (<a href="#eq-cov-fa-model" class="quarto-xref">Eq. 14</a>). The first runs across bulk samples, the second across the cells of one type.</p>
 </section><section class="level3"><h4 id="the-factor-covariance-is-the-marginal-of-a-linear-latent-model">The factor covariance is the marginal of a linear latent model<a class="anchor" aria-label="anchor" href="#the-factor-covariance-is-the-marginal-of-a-linear-latent-model"></a>
 </h4>
@@ -1379,16 +1539,16 @@ $\boldsymbol{\Omega}_{j}$ would abandon the Gaussian convolution.
 \qquad
 \boldsymbol{B}(\boldsymbol{p})
 =\bigl[\sqrt{p_1}\,\boldsymbol{\Delta}_1^{1/2}\boldsymbol{B}_1,\ldots,\sqrt{p_J}\,\boldsymbol{\Delta}_J^{1/2}\boldsymbol{B}_J\bigr].
-\tag{31}</span></span></p>
+\tag{37}</span></span></p>
 <p><span class="math inline">\boldsymbol{B}(\boldsymbol{p})</span> has <span class="math inline">\sum_jH_j</span> columns, so <a href="#eq-cov-woodbury" class="quarto-xref">Eq. 16</a> evaluates the bulk likelihood with a <span class="math inline">(\sum_jH_j)\times(\sum_jH_j)</span> matrix in place of a <span class="math inline">G\times G</span> one. Shared loadings do not lower that count in general: the blocks <span class="math inline">\boldsymbol{\Delta}_j^{1/2}\boldsymbol{B}</span> differ through the variances of each type.</p>
 </section><section class="level3"><h4 id="probabilistic-and-non-negative-matrix-factorisation">Probabilistic and non-negative matrix factorisation<a class="anchor" aria-label="anchor" href="#probabilistic-and-non-negative-matrix-factorisation"></a>
 </h4>
 <p>PMF writes a data matrix as the product of a row-factor matrix and a column-factor matrix, both signed, with zero-mean Gaussian priors and Gaussian noise <span class="light-content" style="color: #7a1f1f;border-radius: 0.2rem; padding: 0 0.2rem 0 0.2rem;background-color: #f4c7c3;">TODO-cite: Salakhutdinov &amp; Mnih 2008, Probabilistic matrix factorization, Advances in Neural Information Processing Systems 20:1257–1264; page to check</span>. Integrating the column factors out gives every column the covariance of probabilistic PCA, low rank plus isotropic noise. Factor analysis replaces the isotropic noise by the diagonal <span class="math inline">\boldsymbol{\Psi}_j</span> <span class="light-content" style="color: #7a1f1f;border-radius: 0.2rem; padding: 0 0.2rem 0 0.2rem;background-color: #f4c7c3;">TODO-cite: Murphy 2012, Machine Learning: A Probabilistic Perspective, MIT Press; ch. 12, sec. 12.1, p. 381</span>. <a href="#eq-cov-fa-model" class="quarto-xref">Eq. 14</a> is that marginal, fitted to the cells of one type.</p>
-<p>NMF writes a non-negative matrix as the product of two non-negative matrices, a basis and its coefficients <span class="citation" data-cites="hoyerNonnegativeMatrixFactorization2004">(<a href="#ref-hoyerNonnegativeMatrixFactorization2004" role="doc-biblioref">Hoyer 2004, 1458</a>)</span> <span class="light-content" style="color: #7a1f1f;border-radius: 0.2rem; padding: 0 0.2rem 0 0.2rem;background-color: #f4c7c3;">TODO-cite: Lee &amp; Seung 1999, Learning the parts of objects by non-negative matrix factorization, Nature 401:788–791; page to check</span>. The squared error, the most common objective <span class="citation" data-cites="hoyerNonnegativeMatrixFactorization2004">(<a href="#ref-hoyerNonnegativeMatrixFactorization2004" role="doc-biblioref">Hoyer 2004, 1458–59</a>)</span>, is the Gaussian likelihood with equal variances. The generalised Kullback–Leibler divergence is the Poisson likelihood. Applied to <a href="#eq-cov-mean-factorisation" class="quarto-xref">Eq. 30</a>,</p>
+<p>NMF writes a non-negative matrix as the product of two non-negative matrices, a basis and its coefficients <span class="citation" data-cites="hoyerNonnegativeMatrixFactorization2004">(<a href="#ref-hoyerNonnegativeMatrixFactorization2004" role="doc-biblioref">Hoyer 2004, 1458</a>)</span> <span class="light-content" style="color: #7a1f1f;border-radius: 0.2rem; padding: 0 0.2rem 0 0.2rem;background-color: #f4c7c3;">TODO-cite: Lee &amp; Seung 1999, Learning the parts of objects by non-negative matrix factorization, Nature 401:788–791; page to check</span>. The squared error, the most common objective <span class="citation" data-cites="hoyerNonnegativeMatrixFactorization2004">(<a href="#ref-hoyerNonnegativeMatrixFactorization2004" role="doc-biblioref">Hoyer 2004, 1458–59</a>)</span>, is the Gaussian likelihood with equal variances. The generalised Kullback–Leibler divergence is the Poisson likelihood. Applied to <a href="#eq-cov-mean-factorisation" class="quarto-xref">Eq. 36</a>,</p>
 <p><span id="eq-cov-nmf-poisson"><span class="math display">
 \sum_{g,i}\Bigl\{y_{gi}\log\frac{y_{gi}}{c_i(\tilde{\boldsymbol{\mu}}\boldsymbol{p}_{\cdot i})_g}-y_{gi}+c_i(\tilde{\boldsymbol{\mu}}\boldsymbol{p}_{\cdot i})_g\Bigr\}
 =-\sum_{g,i}\log\mathcal{P}\bigl\{y_{gi};\,c_i(\tilde{\boldsymbol{\mu}}\boldsymbol{p}_{\cdot i})_g\bigr\}+\text{const},
-\tag{32}</span></span></p>
+\tag{38}</span></span></p>
 <p>with <span class="math inline">0\log0=0</span> and a constant free of <span class="math inline">c_i</span> and <span class="math inline">\boldsymbol{p}_{\cdot i}</span>. NMF with its basis fixed at <span class="math inline">\tilde{\boldsymbol{\mu}}</span> is therefore a Poisson deconvolution with independent genes. NMF learns the basis from the bulks; DeCovarT takes it from the cells and adds the gene–gene covariance.</p>
 <p><strong>Where non-negativity belongs.</strong> In DeCovarT it acts on the mean factorisation: <span class="math inline">\tilde{\boldsymbol{\mu}}</span> is a matrix of counts and <span class="math inline">\boldsymbol{p}_{\cdot i}</span> lies on the simplex, so <span class="math inline">\tilde{\boldsymbol{\mu}}\boldsymbol{p}_{\cdot i}\ge0</span> without a link. The covariance loadings stay signed. If <span class="math inline">\boldsymbol{B}_j\ge0</span> entrywise, every <span class="math inline">(\boldsymbol{B}_j\boldsymbol{B}_j^{\top})_{gg'}\ge0</span> and the common part cannot carry a negative correlation. Because <span class="math inline">\boldsymbol{B}_j\boldsymbol{O}</span> gives the same covariance for every orthogonal <span class="math inline">\boldsymbol{O}</span> <span class="light-content" style="color: #7a1f1f;border-radius: 0.2rem; padding: 0 0.2rem 0 0.2rem;background-color: #f4c7c3;">TODO-cite: Murphy 2012, Machine Learning: A Probabilistic Perspective, MIT Press; ch. 12, sec. 12.1.3, eq. 12.11, p. 384</span>, a sign constraint restricts the model; it does not pick one of several equivalent loadings. Nor does it fix the sign of <span class="math inline">\hat c_i</span>. Its numerator <span class="math inline">(\tilde{\boldsymbol{\mu}}\boldsymbol{p}_{\cdot i})^{\top}\boldsymbol{S}_W^{-1}\boldsymbol{y}_{\cdot i}</span> is an inner product in the metric <span class="math inline">\boldsymbol{S}_W^{-1}</span>, and a positive-definite metric does not make the inner product of two non-negative vectors positive. The only parameter that needs a positivity constraint is <span class="math inline">c_i</span>.</p>
 </section><section class="level3"><h4 id="mofa-without-the-multi-view-layer">MOFA without the multi-view layer<a class="anchor" aria-label="anchor" href="#mofa-without-the-multi-view-layer"></a>
@@ -1402,7 +1562,7 @@ $\boldsymbol{\Omega}_{j}$ would abandon the Gaussian convolution.
 <li>
 <strong>Likelihood-specific observation maps.</strong> The identity for Gaussian data; for counts, a Poisson likelihood whose mean is the softplus of the linear predictor, the logarithm of one plus its exponential; a logistic map for binary data <span class="light-content" style="color: #7a1f1f;border-radius: 0.2rem; padding: 0 0.2rem 0 0.2rem;background-color: #f4c7c3;">TODO-cite: Argelaguet et al. 2018, Mol. Syst. Biol. 14:e8124; Materials and Methods, “Noise model”; page to check</span>. MOFA+ advises size-factor normalisation, a variance-stabilising transformation and the Gaussian likelihood where possible, and regressing technical factors such as the number of expressed genes out beforehand <span class="light-content" style="color: #7a1f1f;border-radius: 0.2rem; padding: 0 0.2rem 0 0.2rem;background-color: #f4c7c3;">TODO-cite: Argelaguet et al. 2020, Genome Biol. 21:111; Methods, “Non-Gaussian likelihoods” and “Guidelines for data processing”; page to check</span>.</li>
 </ul>
-<p><strong>Where MOFA’s positive link departs from DeCovarT.</strong> A bulk is the sum of its cells, so DeCovarT’s mean and covariance are linear in the cell moments on the count scale (<a href="#eq-bulk-sampling" class="quarto-xref">Eq. 7</a>). A positive link applied to each cell does not commute with that sum: the bulk mean is the sum of the cells’ softplus means, not the softplus of their summed predictors. Once the factors are integrated out, a Poisson factor model of the cells gives no closed-form law for the bulk; its linear-scale moments would have to be computed and convolved, as for the Poisson–lognormal model (<a href="#eq-pln-linear" class="quarto-xref">Eq. 20</a>). A positive link applied after mixing, to <span class="math inline">\tilde{\boldsymbol{\mu}}\boldsymbol{p}_{\cdot i}</span>, would break the additivity that the mixture encodes; positivity belongs on <span class="math inline">c_i</span> alone. Last, MOFA+ advises removing the size axis before fitting, whereas DeCovarT keeps raw per-cell counts (<a href="#sec-cov-normalisation" class="quarto-xref">Sec. 1.1.5</a>). DeCovarT’s covariance therefore keeps that axis, and the warning at the end of <a href="#sec-cov-factor" class="quarto-xref">Sec. 2.2</a> applies.</p>
+<p><strong>Where MOFA’s positive link departs from DeCovarT.</strong> A bulk is the sum of its cells, so DeCovarT’s mean and covariance are linear in the cell moments on the count scale (<a href="#eq-bulk-sampling" class="quarto-xref">Eq. 7</a>). A positive link applied to each cell does not commute with that sum: the bulk mean is the sum of the cells’ softplus means, not the softplus of their summed predictors. Once the factors are integrated out, a Poisson factor model of the cells gives no closed-form law for the bulk; its linear-scale moments would have to be computed and convolved, as for the Poisson–lognormal model (<a href="#eq-pln-linear" class="quarto-xref">Eq. 22</a>). A positive link applied after mixing, to <span class="math inline">\tilde{\boldsymbol{\mu}}\boldsymbol{p}_{\cdot i}</span>, would break the additivity that the mixture encodes; positivity belongs on <span class="math inline">c_i</span> alone. Last, MOFA+ advises removing the size axis before fitting, whereas DeCovarT keeps raw per-cell counts (<a href="#sec-cov-normalisation" class="quarto-xref">Sec. 1.1.5</a>). DeCovarT’s covariance therefore keeps that axis, and the warning at the end of <a href="#sec-cov-factor" class="quarto-xref">Sec. 2.2</a> applies.</p>
 <div id="refs" class="references csl-bib-body hanging-indent" role="list">
 <div id="ref-badia-i-mompelComparisonEvaluationMethods2025" class="csl-entry" role="listitem">
 Badia-i-Mompel, Pau, Roger Casals-Franch, Lorna Wessels, et al. 2025. <em>Comparison and Evaluation of Methods to Infer Gene Regulatory Networks from Multimodal Single-Cell Data</em>. bioRxiv. <a href="https://doi.org/10.1101/2024.12.20.629764" class="external-link">https://doi.org/10.1101/2024.12.20.629764</a>.
@@ -1493,6 +1653,9 @@ Schäfer, Juliane, and Korbinian Strimmer. 2005. <span>‘A Shrinkage Approach t
 </div>
 <div id="ref-R-bnlearn" class="csl-entry" role="listitem">
 Scutari, Marco. 2026. <em>Bnlearn: Bayesian Network Structure Learning, Parameter Learning and Inference</em>. <a href="https://www.bnlearn.com/" class="external-link">https://www.bnlearn.com/</a>.
+</div>
+<div id="ref-selfAsymptoticPropertiesMaximum1987" class="csl-entry" role="listitem">
+Self, Steven G., and Kung-Yee Liang. 1987. <span>‘Asymptotic Properties of Maximum Likelihood Estimators and Likelihood Ratio Tests Under Nonstandard Conditions’</span>. <em>Journal of the American Statistical Association</em> 82 (398): 605–10. <a href="https://doi.org/10.1080/01621459.1987.10478472" class="external-link">https://doi.org/10.1080/01621459.1987.10478472</a>.
 </div>
 <div id="ref-songScDesign3GeneratesRealistic2024" class="csl-entry" role="listitem">
 Song, Dongyuan, Qingyang Wang, Guanao Yan, Tianyang Liu, Tianyi Sun, and Jingyi Jessica Li. 2024. <span>‘<span class="nocase">scDesign3</span> Generates Realistic in Silico Data for Multimodal Single-Cell and Spatial Omics’</span>. <em>Nature Biotechnology</em> 42 (2): 247–52. <a href="https://doi.org/10.1038/s41587-023-01772-1" class="external-link">https://doi.org/10.1038/s41587-023-01772-1</a>.
@@ -1683,34 +1846,6 @@ Zimmerman, Kip D., Mark A. Espeland, and Carl D. Langefeld. 2021. <span>‘A Pra
 
 
 
-  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script><script src="mermaid-init.js"></script><script>
-(function () {
-  var TOC_LEVELS = 4;
-  if (!window.Toc || !window.Toc.helpers) return;
-  var h = window.Toc.helpers;
-  h.getHeadings = function ($scope, topLevel) {
-    var sel = [];
-    for (var l = topLevel; l < topLevel + TOC_LEVELS && l <= 6; l++) sel.push("h" + l);
-    return this.findOrFilter($scope, sel.join(","));
-  };
-  h.populateNav = function ($topContext, topLevel, $headings) {
-    var helpers = this, stack = [];
-    $headings.each(function (i, el) {
-      var level = helpers.getNavLevel(el);
-      var $item = helpers.generateNavItem(el);
-      while (stack.length && stack[stack.length - 1].level >= level) stack.pop();
-      if (!stack.length) {
-        $topContext.append($item);
-      } else {
-        var $parent = stack[stack.length - 1].$item;
-        var $list = $parent.children("ul").last();
-        if (!$list.length) $list = helpers.createChildNavList($parent);
-        $list.append($item);
-      }
-      stack.push({ level: level, $item: $item });
-    });
-  };
-})();
-</script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script><script src="../mermaid-init.js"></script><script src="../toc-depth.js"></script>
 </body>
 </html>

@@ -11,9 +11,8 @@
 > [4.1](https://bastienchassagnol.github.io/DeCovarT/articles/04-1-synthetic-scenarios.md).
 > The network-driven scenario of the single-cell perspective
 > ([S7](https://bastienchassagnol.github.io/DeCovarT/articles/S7-single-cell-network-driven.md))
-> and the population scenario of §2.3 use it. The matched core
-> experiment controls the covariance share of the Fisher information
-> instead
+> uses it. The advanced simulation experiment controls the covariance
+> share of the Fisher information instead
 > ([4.3](https://bastienchassagnol.github.io/DeCovarT/articles/04-3-covariance-structures.html#sec-cs-fcov)):
 > the overlap mixes the information of the means and of the covariances,
 > so the core does not use it. No sparse-precision estimator (graphical

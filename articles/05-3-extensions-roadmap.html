@@ -72,12 +72,10 @@
     <li><a class="dropdown-item" href="../articles/05-3-extensions-roadmap.html"><span class="fa fa-compass"></span> 5.3 · Extensions roadmap: lineages, covariates, modalities</a></li>
     <li><a class="dropdown-item" href="../articles/05-4-mixture-experiments.html"><span class="fa fa-flask-vial"></span> 5.4 · DeCovarT as a mixture model: designed mixture experiments</a></li>
     <li><hr class="dropdown-divider"></li>
-    <li><h6 class="dropdown-header" data-toc-skip>Simulation study (article §2)</h6></li>
-    <li><a class="dropdown-item" href="../articles/R1-bivariate-toy.html"><span class="fa fa-chart-bar"></span> §2.2 · Bivariate toy (J = 2, G = 2)</a></li>
-    <li><a class="dropdown-item" href="../articles/R2-covariance-driven.html"><span class="fa fa-network-wired"></span> §2.3 · Covariance-driven hybrid (J = 3, G = 20)</a></li>
-    <li><a class="dropdown-item" href="../articles/R3-bivariate-single-cell.html"><span class="fa fa-chart-column"></span> §2.2 (single-cell law) · Bivariate toy, single-cell model (J = 2, G = 2)</a></li>
-    <li><a class="dropdown-item" href="../articles/R2-matched-core.html"><span class="fa fa-scale-balanced"></span> §2.4 · Matched core, single-cell and population laws (J = 3, G = 20)</a></li>
-    <li><a class="dropdown-item" href="../articles/R4-reference-estimation.html"><span class="fa fa-sliders"></span> §2.4 (continued) · Reference estimation, regularised covariances (J = 3, G = 20 to 200)</a></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Simulation study</h6></li>
+    <li><a class="dropdown-item" href="../articles/R1-bivariate-toy.html"><span class="fa fa-chart-bar"></span> R1-bivariate-toy</a></li>
+    <li><a class="dropdown-item" href="../articles/R3-bivariate-single-cell.html"><span class="fa fa-chart-column"></span> R3-bivariate-single-cell</a></li>
+    <li><a class="dropdown-item" href="../articles/R2-advanced-simulation.html"><span class="fa fa-scale-balanced"></span> R2-advanced-simulation</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Supplementary appendix</h6></li>
     <li><a class="dropdown-item" href="../articles/S1-identifiability.html"><span class="fa fa-vial"></span> S1 · Identifiability (ch. 1)</a></li>
@@ -116,7 +114,7 @@
       <img src="../logo.svg" class="logo" alt=""><h1>5.3 DeCovarT extensions roadmap: lineages, covariates, modalities and beyond</h1>
 
       <p class="author">Bastien Chassagnol</p>
-      <p class="date">13 Dec 2026</p>
+      <p class="date">23 Dec 2026</p>
 
       <small class="dont-index">Source: <a href="https://github.com/bastienchassagnol/DeCovarT/blob/main/vignettes/05-3-extensions-roadmap.qmd" class="external-link"><code>vignettes/05-3-extensions-roadmap.qmd</code></a></small>
       <div class="d-none name"><code></code></div>
@@ -217,7 +215,7 @@ Table 1: Extensions and the part of the model each one changes.
 <tr class="even">
 <td>Gene compositions</td>
 <td>a second simplex for genes</td>
-<td><a href="#sec-logit-normal-compositional" class="quarto-xref">Sec. 11</a></td>
+<td><a href="#sec-logit-normal-compositional" class="quarto-xref">Sec. 12</a></td>
 </tr>
 </tbody>
 </table>
@@ -318,87 +316,71 @@ Figure 1: Taxonomy of lineage-aware bulk mRNA deconvolution: parent–child con
 Table 2: Lineage-aware bulk mRNA deconvolution: constraint regime, enforcing equation, and gene strategy (2019–2026 census).
 </figcaption><div aria-describedby="tbl-hierarchical-methods-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<script src="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.js"></script><script>
-      // Create table-specific functions using external factory
-      const tableFns_0g4g9jz0h1gfznr6xbnv = TinyTable.createTableFunctions("tinytable_0g4g9jz0h1gfznr6xbnv");
-      // tinytable span after
-      window.addEventListener('load', function () {
-          var cellsToStyle = [
-            // tinytable style arrays after
-          { positions: [ { i: '7', j: 2 }, { i: '7', j: 3 }, { i: '7', j: 4 } ], css_id: 'tinytable_css_2zzvokz5ur3vnk2r253s',},
-          { positions: [ { i: '1', j: 2 }, { i: '2', j: 2 }, { i: '3', j: 2 }, { i: '4', j: 2 }, { i: '5', j: 2 }, { i: '6', j: 2 }, { i: '1', j: 3 }, { i: '2', j: 3 }, { i: '3', j: 3 }, { i: '4', j: 3 }, { i: '5', j: 3 }, { i: '6', j: 3 }, { i: '1', j: 4 }, { i: '2', j: 4 }, { i: '3', j: 4 }, { i: '4', j: 4 }, { i: '5', j: 4 }, { i: '6', j: 4 } ], css_id: 'tinytable_css_t1ospi07igmgclpjpdcd',},
-          { positions: [ { i: '0', j: 2 }, { i: '0', j: 3 }, { i: '0', j: 4 } ], css_id: 'tinytable_css_269m4bh7a0dwr4wpmex1',},
-          { positions: [ { i: '7', j: 1 } ], css_id: 'tinytable_css_0n9qq6rbiszwjdgv6159',},
-          { positions: [ { i: '0', j: 1 } ], css_id: 'tinytable_css_15hnvy9t84gk3uckxlvr',},
-          ];
-
-          // Loop over the arrays to style the cells
-          cellsToStyle.forEach(function (group) {
-              group.positions.forEach(function (cell) {
-                  tableFns_0g4g9jz0h1gfznr6xbnv.styleCell(cell.i, cell.j, group.css_id);
-              });
-          });
-      });
-    </script><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.css">
+<script src="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@e1962c53e1a4580d52476ab6b6c5336504022eec/inst/assets/tinytable.js"></script><script>
+      // The table is complete without scripts. Only adapt rules to live theme changes.
+      if (window.TinyTableRules) {
+        window.TinyTableRules.tables.add("tinytable_l589hrkfdg0p6aqppglh");
+        window.addEventListener("load", window.TinyTableRules.watch, { once: true });
+      }
+    </script><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@e1962c53e1a4580d52476ab6b6c5336504022eec/inst/assets/tinytable.css">
 <style>
-    /* tinytable css entries after */
-    #tinytable_0g4g9jz0h1gfznr6xbnv td.tinytable_css_2zzvokz5ur3vnk2r253s, #tinytable_0g4g9jz0h1gfznr6xbnv th.tinytable_css_2zzvokz5ur3vnk2r253s {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
-    #tinytable_0g4g9jz0h1gfznr6xbnv td.tinytable_css_t1ospi07igmgclpjpdcd, #tinytable_0g4g9jz0h1gfznr6xbnv th.tinytable_css_t1ospi07igmgclpjpdcd { text-align: left }
-    #tinytable_0g4g9jz0h1gfznr6xbnv td.tinytable_css_269m4bh7a0dwr4wpmex1, #tinytable_0g4g9jz0h1gfznr6xbnv th.tinytable_css_269m4bh7a0dwr4wpmex1 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
-    #tinytable_0g4g9jz0h1gfznr6xbnv td.tinytable_css_0n9qq6rbiszwjdgv6159, #tinytable_0g4g9jz0h1gfznr6xbnv th.tinytable_css_0n9qq6rbiszwjdgv6159 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
-    #tinytable_0g4g9jz0h1gfznr6xbnv td.tinytable_css_15hnvy9t84gk3uckxlvr, #tinytable_0g4g9jz0h1gfznr6xbnv th.tinytable_css_15hnvy9t84gk3uckxlvr {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
+    #tinytable_l589hrkfdg0p6aqppglh td.tinytable_css_1, #tinytable_l589hrkfdg0p6aqppglh th.tinytable_css_1 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
+    #tinytable_l589hrkfdg0p6aqppglh td.tt-s2, #tinytable_l589hrkfdg0p6aqppglh th.tt-s2 { position: relative; text-align: left }
+    #tinytable_l589hrkfdg0p6aqppglh td.tinytable_css_3, #tinytable_l589hrkfdg0p6aqppglh th.tinytable_css_3 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
+    #tinytable_l589hrkfdg0p6aqppglh td.tinytable_css_4, #tinytable_l589hrkfdg0p6aqppglh th.tinytable_css_4 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
+    #tinytable_l589hrkfdg0p6aqppglh td.tinytable_css_5, #tinytable_l589hrkfdg0p6aqppglh th.tinytable_css_5 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
     </style>
 <div class="container">
-      <table class="table tinytable" id="tinytable_0g4g9jz0h1gfznr6xbnv" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
+      <table class="table tinytable" id="tinytable_l589hrkfdg0p6aqppglh" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
 <thead><tr>
-<th scope="col" data-row="0" data-col="1">method</th>
-                <th scope="col" data-row="0" data-col="2">constraint</th>
-                <th scope="col" data-row="0" data-col="3">lineage constraint</th>
-                <th scope="col" data-row="0" data-col="4">gene strategy</th>
+<th scope="col" data-row="0" data-col="1" class="tinytable_css_5">method</th>
+                <th scope="col" data-row="0" data-col="2" class="tinytable_css_3">constraint</th>
+                <th scope="col" data-row="0" data-col="3" class="tinytable_css_3">lineage constraint</th>
+                <th scope="col" data-row="0" data-col="4" class="tinytable_css_3">gene strategy</th>
               </tr></thead>
 <tbody>
 <tr>
 <td data-row="1" data-col="1">MuSiC</td>
-                  <td data-row="1" data-col="2">Hard</td>
-                  <td data-row="1" data-col="3">Fix \(\hat{p}_{j,i}\); \(\hat{p}_{c,i}=q_{c,i}\hat{p}_{j,i}\), \(\sum_c q_{c,i}=1\)</td>
-                  <td data-row="1" data-col="4">Node-local consistent genes</td>
-                </tr>
+<td data-row="1" data-col="2" class="tt-s2">Hard</td>
+<td data-row="1" data-col="3" class="tt-s2">Fix \(\hat{p}_{j,i}\); \(\hat{p}_{c,i}=q_{c,i}\hat{p}_{j,i}\), \(\sum_c q_{c,i}=1\)</td>
+<td data-row="1" data-col="4" class="tt-s2">Node-local consistent genes</td>
+</tr>
 <tr>
 <td data-row="2" data-col="1">SCDC</td>
-                  <td data-row="2" data-col="2">Hard (tree-guided)</td>
-                  <td data-row="2" data-col="3">MuSiC step; \(\hat{p}_{c,i}=q_{c,i}\hat{p}_{j,i}\)</td>
-                  <td data-row="2" data-col="4">Full reference; optional node split</td>
-                </tr>
+<td data-row="2" data-col="2" class="tt-s2">Hard (tree-guided)</td>
+<td data-row="2" data-col="3" class="tt-s2">MuSiC step; \(\hat{p}_{c,i}=q_{c,i}\hat{p}_{j,i}\)</td>
+<td data-row="2" data-col="4" class="tt-s2">Full reference; optional node split</td>
+</tr>
 <tr>
 <td data-row="3" data-col="1">HIDE</td>
-                  <td data-row="3" data-col="2">Hard</td>
-                  <td data-row="3" data-col="3">Fit then renormalise: \(\hat{p}_{c,i}\leftarrow\hat{p}_{c,i}\hat{p}_{j,i}/\sum_{c'}\hat{p}_{c',i}\)</td>
-                  <td data-row="3" data-col="4">Parent-specific learned weights</td>
-                </tr>
+<td data-row="3" data-col="2" class="tt-s2">Hard</td>
+<td data-row="3" data-col="3" class="tt-s2">Fit then renormalise: \(\hat{p}_{c,i}\leftarrow\hat{p}_{c,i}\hat{p}_{j,i}/\sum_{c'}\hat{p}_{c',i}\)</td>
+<td data-row="3" data-col="4" class="tt-s2">Parent-specific learned weights</td>
+</tr>
 <tr>
 <td data-row="4" data-col="1">Rectangle</td>
-                  <td data-row="4" data-col="2">Hard (multiscale)</td>
-                  <td data-row="4" data-col="3">Coarse \(\boldsymbol{p}^{(\mathrm{coarse})}\) bounds fine estimates</td>
-                  <td data-row="4" data-col="4">Clustered + direct signatures</td>
-                </tr>
+<td data-row="4" data-col="2" class="tt-s2">Hard (multiscale)</td>
+<td data-row="4" data-col="3" class="tt-s2">Coarse \(\boldsymbol{p}^{(\mathrm{coarse})}\) bounds fine estimates</td>
+<td data-row="4" data-col="4" class="tt-s2">Clustered + direct signatures</td>
+</tr>
 <tr>
 <td data-row="5" data-col="1">HiDecon</td>
-                  <td data-row="5" data-col="2">Soft</td>
-                  <td data-row="5" data-col="3">\(\mathcal{L}_{\mathrm{tot}}=\mathcal{L}_{\mathrm{deconv}}+\lambda\sum_{j,i}(p_{j,i}-\sum_c p_{c,i})^2\)</td>
-                  <td data-row="5" data-col="4">Shared $\boldsymbol{\mu}$; joint penalised fit</td>
-                </tr>
+<td data-row="5" data-col="2" class="tt-s2">Soft</td>
+<td data-row="5" data-col="3" class="tt-s2">\(\mathcal{L}_{\mathrm{tot}}=\mathcal{L}_{\mathrm{deconv}}+\lambda\sum_{j,i}(p_{j,i}-\sum_c p_{c,i})^2\)</td>
+<td data-row="5" data-col="4" class="tt-s2">Shared $\boldsymbol{\mu}$; joint penalised fit</td>
+</tr>
 <tr>
 <td data-row="6" data-col="1">Kassandra</td>
-                  <td data-row="6" data-col="2">Soft / uncoupled</td>
-                  <td data-row="6" data-col="3">Separate models; no parent–child equality</td>
-                  <td data-row="6" data-col="4">Level-specific trained signatures</td>
-                </tr>
+<td data-row="6" data-col="2" class="tt-s2">Soft / uncoupled</td>
+<td data-row="6" data-col="3" class="tt-s2">Separate models; no parent–child equality</td>
+<td data-row="6" data-col="4" class="tt-s2">Level-specific trained signatures</td>
+</tr>
 <tr>
-<td data-row="7" data-col="1">xCell 2.0</td>
-                  <td data-row="7" data-col="2">None (scores)</td>
-                  <td data-row="7" data-col="3">Ontology spillover control only</td>
-                  <td data-row="7" data-col="4">Ontology-aware signature generation</td>
-                </tr>
+<td data-row="7" data-col="1" class="tinytable_css_4">xCell 2.0</td>
+<td data-row="7" data-col="2" class="tinytable_css_1">None (scores)</td>
+<td data-row="7" data-col="3" class="tinytable_css_1">Ontology spillover control only</td>
+<td data-row="7" data-col="4" class="tinytable_css_1">Ontology-aware signature generation</td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -427,7 +409,7 @@ Table 2: Lineage-aware bulk mRNA deconvolution: constraint regime, enforcing eq
 \qquad
 \boldsymbol{p}_{\cdot i}=\psi(\boldsymbol{\rho}_{i}),
 \tag{8}</span></span></p>
-<p>with <span class="math inline">\psi</span> the <a href="01-1-population-generative-optimisation.html#eq-alr-maps">additive logistic map</a>. This is the setting in which a future <code><a href="https://rdrr.io/r/stats/predict.html" class="external-link">predict()</a></code> method on new <span class="math inline">\boldsymbol{z}</span> would be meaningful. The two-arm comparison of the single-cell inference vignette is its simplest case: <span class="math inline">\boldsymbol z_i=(1,D_i)^{\top}</span>, a random effect <span class="math inline">\boldsymbol u_i\sim\mathcal N(\boldsymbol 0,\boldsymbol\Xi_{D_i})</span> with arm-specific covariance, and a measurement layer <span class="math inline">\boldsymbol U_i</span> for the deconvolution error (<a href="02-2-single-cell-inference.html#sec-sc-groups-strategies">two-level model</a>). Its omnibus test and per-type contrasts are a general linear hypothesis <span class="math inline">\mathbf L\operatorname{vec}(B)=\boldsymbol 0</span> (<a href="02-2-single-cell-inference.html#sec-sc-groups-glh">contrasts</a>); a longer <span class="math inline">\boldsymbol z_i</span> (time, batch, sex) adds rows to <span class="math inline">B</span> and columns to <span class="math inline">\mathbf L</span> without changing the machinery. ALR coordinates, as here, or ILR coordinates, as in 2.2, differ by a change of basis; the real choice is between a regression of the mean coordinates and a regression of the mean proportions, two different estimands (<a href="02-2-single-cell-inference.html#sec-sc-groups-estimands">two estimands</a>).</p>
+<p>with <span class="math inline">\psi</span> the <a href="01-1-population-generative-optimisation.html#eq-alr-maps">additive logistic transformation</a>. This is the setting in which a future <code><a href="https://rdrr.io/r/stats/predict.html" class="external-link">predict()</a></code> method on new <span class="math inline">\boldsymbol{z}</span> would be meaningful. The two-arm comparison of the single-cell inference vignette is its simplest case: <span class="math inline">\boldsymbol z_i=(1,D_i)^{\top}</span>, a random effect <span class="math inline">\boldsymbol u_i\sim\mathcal N(\boldsymbol 0,\boldsymbol\Xi_{D_i})</span> with arm-specific covariance, and a measurement layer <span class="math inline">\boldsymbol U_i</span> for the deconvolution error (<a href="02-2-single-cell-inference.html#sec-sc-groups-strategies">two-level model</a>). Its omnibus test and per-type contrasts are a general linear hypothesis <span class="math inline">\mathbf L\operatorname{vec}(B)=\boldsymbol 0</span> (<a href="02-2-single-cell-inference.html#sec-sc-groups-glh">contrasts</a>); a longer <span class="math inline">\boldsymbol z_i</span> (time, batch, sex) adds rows to <span class="math inline">B</span> and columns to <span class="math inline">\mathbf L</span> without changing the machinery. ALR coordinates, as here, or ILR coordinates, as in 2.2, differ by a change of basis; the real choice is between a regression of the mean coordinates and a regression of the mean proportions, two different estimands (<a href="02-2-single-cell-inference.html#sec-sc-groups-estimands">two estimands</a>).</p>
 <div id="nte-imply-longitudinal">
 <div class="decovart-callout callout-note">
 <blockquote>
@@ -479,7 +461,7 @@ Table 2: Lineage-aware bulk mRNA deconvolution: constraint regime, enforcing eq
 <div style="page-break-after: always;"></div>
 </section><section class="section level2"><h2 id="sec-robust-gls">Robust regression, GLS, and gene weights<a class="anchor" aria-label="anchor" href="#sec-robust-gls"></a>
 </h2>
-<p><span class="light-content" style="color: #7a1f1f;border-radius: 0.2rem; padding: 0 0.2rem 0 0.2rem;background-color: #f4c7c3;">TODO (reply to Elias, 2026-11-20): implement the dense GLS quasi-score with <span class="math inline">\boldsymbol S(\boldsymbol p)</span> re-evaluated at each step (full-covariance MuSiC) as a benchmark comparator; it differs from DeCovarT only by the covariance score (ledger V47a).</span></p>
+<p>A full-covariance GLS quasi-score, with <span class="math inline">\boldsymbol S_W(\boldsymbol p)</span> re-evaluated at each iteration (a full-covariance <code>MuSiC</code>), is not in the package. It would be the natural comparator for DeCovarT, because it differs from the likelihood only by the covariance score (ledger V47a). <!-- chk: V47a --> Its asymptotic variance is <span class="math inline">(I^{\mathrm{Mah}})^{-1}</span>, against <span class="math inline">(I^{\mathrm{Mah}}+I^{\mathrm{cov}})^{-1}</span> for the maximum likelihood estimate, so the two agree to first order when the number of cells grows (<a href="02-3-population-single-cell-bridge.html#sec-bridge-mahalanobis">2.3</a>).</p>
 <p>Let <span class="math inline">W=\mathrm{diag}(w_{1},\ldots,w_{G})</span> be gene-specific precision weights (DWLS dampening, voom mean–variance weights, or inverse leverage). Weighted least squares minimises <span class="math inline">(\boldsymbol{y}_{\cdot i}-\boldsymbol{\mu}\boldsymbol{p}_{\cdot i})^{\top}
 W(\boldsymbol{y}_{\cdot i}-\boldsymbol{\mu}\boldsymbol{p}_{\cdot i})</span> <span class="citation" data-cites="tsoucasAccurateEstimationCelltype2019 lawVoomPrecisionWeights2014">(<a href="#ref-tsoucasAccurateEstimationCelltype2019" role="doc-biblioref">Tsoucas et al. 2019</a>; <a href="#ref-lawVoomPrecisionWeights2014" role="doc-biblioref">Law et al. 2014</a>)</span>. CIBERSORT’s <span class="math inline">\nu</span>-SVR replaces squared error by a robust hinge <span class="citation" data-cites="newmanRobustEnumerationCell2015">(<a href="#ref-newmanRobustEnumerationCell2015" role="doc-biblioref">Newman et al. 2015</a>)</span>.</p>
 <p><strong>Generalised least squares</strong> uses a single residual covariance <span class="math inline">W</span> that does <strong>not</strong> depend on <span class="math inline">\boldsymbol{p}</span>. With <span class="math inline">\boldsymbol{\Sigma}_j</span> known, the gold-standard competitor is mean-only GLS with a <span class="math inline">G\times G</span> covariance <span class="math inline">W</span> held fixed (the local helper of <code>scripts/supp_S4_covariance_modeling.R</code>), typically <span class="math inline">\operatorname{diag}\{\sum_j \bar p_j^2\boldsymbol{\Sigma}_j\}</span> at <span class="math inline">\bar p_j=1/J</span> (or at a known design <span class="math inline">p^{\star}</span>). Then</p>
@@ -491,7 +473,20 @@ W(\boldsymbol{y}_{\cdot i}-\boldsymbol{\mu}\boldsymbol{p}_{\cdot i})</span> <spa
 <p>A direct extension, following the BayesPrism–DWLS construction <span class="citation" data-cites="zhangIntegratedInferenceCellularCompositions2026">(<a href="#ref-zhangIntegratedInferenceCellularCompositions2026" role="doc-biblioref">Zhang et al. 2026</a>)</span>, is to ingest <span class="math inline">W</span> into the convolution: transform <span class="math inline">\boldsymbol{y}^{\star}=W^{1/2}\boldsymbol{y}_{\cdot i}</span>, <span class="math inline">\boldsymbol{\mu}^{\star}=W^{1/2}\boldsymbol{\mu}</span>, <span class="math inline">\boldsymbol{\Sigma}_{j}^{\star}=W^{1/2}\boldsymbol{\Sigma}_{j}W^{1/2}</span> and run the existing solver — weighted GLS with cell-type-specific networks retained.</p>
 <p><code>cellGeometry</code> estimates uncertainty from gene-wise heteroscedasticity and the cross-sample variance of each gene, i.e. a <strong>global</strong> gene/sample covariance rather than <span class="math inline">\boldsymbol{\Sigma}_{j}</span> <span class="citation" data-cites="lauCellGeometryUltrafastSinglecell2026">(<a href="#ref-lauCellGeometryUltrafastSinglecell2026" role="doc-biblioref">Lau et al. 2026</a>)</span>. <code>Unico</code> deconvolves a 2-D bulk matrix into a 3-D sample <span class="math inline">\times</span> feature <span class="math inline">\times</span> cell-type tensor and explicitly models cell-type-level covariances, including on methylation <span class="citation" data-cites="chenUnicoUnifiedModelCell2025">(<a href="#ref-chenUnicoUnifiedModelCell2025" role="doc-biblioref">Chen et al. 2025</a>)</span>. Interaction monomials <span class="math inline">p_{j}p_{k}</span> in the mean (<a href="05-4-mixture-experiments.html#eq-interaction-mean">the interaction mean</a>) are the Scheffé / general-linear-model route; <code>DecOT</code> instead changes the discrepancy to an optimal-transport loss <span class="citation" data-cites="liuDecotBulkDeconvolutionOptimal2022">(<a href="#ref-liuDecotBulkDeconvolutionOptimal2022" role="doc-biblioref">Liu et al. 2022</a>)</span>.</p>
 <div style="page-break-after: always;"></div>
-</section><section class="section level2"><h2 id="sec-logit-normal-compositional">Two simplices without convolution<a class="anchor" aria-label="anchor" href="#sec-logit-normal-compositional"></a>
+</section><section class="section level2"><h2 id="sec-sim-perspectives">Perspectives for the simulations<a class="anchor" aria-label="anchor" href="#sec-sim-perspectives"></a>
+</h2>
+<p>The synthetic scenarios do not yet cover several sources of error. In order of priority:</p>
+<ol type="1">
+<li>a per-gene multiplicative bias <span class="math inline">\tilde b_g</span> on the bulk, which also tests the presence gate of <code>MEAD</code>;</li>
+<li>a between-donor layer <span class="math inline">\boldsymbol\Sigma_{B,j}</span> with a reference that does not see it, and pseudo-bulks built from disjoint donors;</li>
+<li>a count layer, to test the central-limit approximation and the extrinsic-noise correction of <span class="citation" data-cites="fangExtrinsicBiologicalStochasticity2025">Fang and Pachter (<a href="#ref-fangExtrinsicBiologicalStochasticity2025" role="doc-biblioref">2025</a>)</span>;</li>
+<li>an estimated reference instead of the true moments.</li>
+</ol>
+<p>The nested estimators of <a href="02-3-population-single-cell-bridge.html#sec-bridge-baselines">2.3</a>, from the mean-only fit to the likelihood, isolate the weighting from the covariance score. The share <span class="math inline">f_{\mathrm{cov}}</span> of the covariance-derivative term, rather than the overlap, is the design variable (<a href="04-3-covariance-structures.html#sec-cs-fcov">4.3</a>).</p>
+<section class="level2"><h3 id="sec-between-sample-variability">Between-sample variability<a class="anchor" aria-label="anchor" href="#sec-between-sample-variability"></a>
+</h3>
+<p>Composition varies between gastruloids and organoids for reasons that a bulk model should not absorb into <span class="math inline">n_i</span>. Part of the variability is inherited from the founding cell, as fluctuation tests on monoclonal gastruloids suggest <span class="light-content" style="color: #7a1f1f;border-radius: 0.2rem; padding: 0 0.2rem 0 0.2rem;background-color: #f4c7c3;">TODO-cite: Regalado et al. 2026, fluctuation test of gastruloid variability (key regaladoFluctuationTestGastruloid2026); not in inst/REFERENCES.bib</span>. Part comes from culture conditions, such as the batch and quality of the starting cells and the undefined matrices <span class="light-content" style="color: #7a1f1f;border-radius: 0.2rem; padding: 0 0.2rem 0 0.2rem;background-color: #f4c7c3;">TODO-cite: Zhao et al. 2022, Organoids (key zhaoOrganoids2022); not in inst/REFERENCES.bib</span>, and part from developmental timing, which can be reduced by adapting the protocol to each gastruloid <span class="light-content" style="color: #7a1f1f;border-radius: 0.2rem; padding: 0 0.2rem 0 0.2rem;background-color: #f4c7c3;">TODO-cite: Farag et al. 2024, Developmental Cell, doi:10.1016/j.devcel.2024.05.017; not in inst/REFERENCES.bib</span>. Reporting guidance for organoids asks for independent experiments, biological replicates reported per replicate, and a comparison with the tissue of origin. The model implication is our reading, not the authors’: a model that separates within- and between-sample variability (<span class="math inline">\boldsymbol\Sigma_{W,j}</span> and <span class="math inline">\boldsymbol\Sigma_{B,j}</span>, <strong>?@eq-av-four-layer</strong> of <a href="02-1-single-cell-generative-optimisation.html#sec-av-replicates">2.1</a>), with the library depth treated as a technical factor.</p>
+</section></section><section class="section level2"><h2 id="sec-logit-normal-compositional">Two simplices without convolution<a class="anchor" aria-label="anchor" href="#sec-logit-normal-compositional"></a>
 </h2>
 <p>McGregor et al. model a count vector of <span class="math inline">D</span> features as <strong>compositional</strong>, not as a mixture of cell-type Gaussians <span class="citation" data-cites="mcgregorProportionalitybasedAssociationMetrics2026">(<a href="#ref-mcgregorProportionalitybasedAssociationMetrics2026" role="doc-biblioref">McGregor et al. 2026</a>)</span>. In DeCovarT notation the features are the <span class="math inline">G</span> genes. Sample <span class="math inline">i</span> has library size <span class="math inline">n_i</span> and gene composition <span class="math inline">\boldsymbol{\pi}_i\in\Delta^{G-1}</span>. The observation is multinomial,</p>
 <p><span id="eq-mln-multinomial"><span class="math display">
@@ -500,7 +495,7 @@ W(\boldsymbol{y}_{\cdot i}-\boldsymbol{\mu}\boldsymbol{p}_{\cdot i})</span> <spa
 \qquad
 n_i\sim\mathrm{LogNormal}(\mu_n,\sigma_n^2),
 \tag{11}</span></span></p>
-<p>with <span class="math inline">n_i\perp\boldsymbol{\pi}_i</span> (read depth is treated as a technical scale). The composition is logit-normal on the ALR chart that uses gene <span class="math inline">G</span> as the reference,</p>
+<p>with <span class="math inline">n_i\perp\boldsymbol{\pi}_i</span> (read depth is treated as a technical scale). The composition is logit-normal on the ALR transformation that uses gene <span class="math inline">G</span> as the reference,</p>
 <p><span id="eq-mln-alr"><span class="math display">
 \boldsymbol{w}_i
 =\mathrm{alr}(\boldsymbol{\pi}_i)
@@ -510,9 +505,9 @@ n_i\sim\mathrm{LogNormal}(\mu_n,\sigma_n^2),
 \qquad
 \boldsymbol{\pi}_i=\psi(\boldsymbol{w}_i),
 \tag{12}</span></span></p>
-<p>where <span class="math inline">\psi</span> is the additive logistic map of the ALR chart. When <span class="math inline">G</span> is large relative to the number of bulk samples, McGregor et al. penalise the Gaussian log-likelihood of the <span class="math inline">\boldsymbol{w}_i</span> with a graphical lasso on the ALR precision <span class="math inline">\boldsymbol{\Omega}_w=\boldsymbol{\Sigma}_w^{-1}</span> <span class="citation" data-cites="friedmanSparseInverseCovariance2008">(<a href="#ref-friedmanSparseInverseCovariance2008" role="doc-biblioref">Friedman et al. 2008</a>)</span>, or the same <span class="math inline">\ell_1</span> penalty on the CLR precision <span class="math inline">(\mathbf{G}^{\mathsf{T}}\boldsymbol{\Sigma}_w\mathbf{G})^{-1}</span>. That shrinks spurious gene–gene partial correlations. Their target is proportionality (<span class="math inline">\phi</span>, <span class="math inline">\rho</span>, log-ratio variances) on the latent <span class="math inline">\boldsymbol{\pi}_i</span>, because empirical log-ratios of raw counts are biased by variation in <span class="math inline">n_i</span>.</p>
+<p>where <span class="math inline">\psi</span> is the additive logistic transformation (the inverse ALR transformation). When <span class="math inline">G</span> is large relative to the number of bulk samples, McGregor et al. penalise the Gaussian log-likelihood of the <span class="math inline">\boldsymbol{w}_i</span> with a graphical lasso on the ALR precision <span class="math inline">\boldsymbol{\Omega}_w=\boldsymbol{\Sigma}_w^{-1}</span> <span class="citation" data-cites="friedmanSparseInverseCovariance2008">(<a href="#ref-friedmanSparseInverseCovariance2008" role="doc-biblioref">Friedman et al. 2008</a>)</span>, or the same <span class="math inline">\ell_1</span> penalty on the CLR precision <span class="math inline">(\mathbf{G}^{\mathsf{T}}\boldsymbol{\Sigma}_w\mathbf{G})^{-1}</span>. That shrinks spurious gene–gene partial correlations. Their target is proportionality (<span class="math inline">\phi</span>, <span class="math inline">\rho</span>, log-ratio variances) on the latent <span class="math inline">\boldsymbol{\pi}_i</span>, because empirical log-ratios of raw counts are biased by variation in <span class="math inline">n_i</span>.</p>
 <p>This is <strong>not</strong> DeCovarT’s convolution (<a href="05-4-mixture-experiments.html#eq-gaussian-convolution">the Gaussian convolution</a>). There is no mixing <span class="math inline">\sum_j p_j\boldsymbol{\mu}_j</span> of purified profiles, and no <span class="math inline">\boldsymbol{\Sigma}(\boldsymbol{p})=\sum_j p_j^2\boldsymbol{\Sigma}_j</span>. Current DeCovarT treats <span class="math inline">\boldsymbol{y}_{\cdot i}</span> as an unbounded continuous intensity. Library size is omitted: the counts are not constrained to sum to <span class="math inline">n_i</span>.</p>
-<p>A fully compositional deconvolution would keep <strong>two</strong> simplices. Cell ratios <span class="math inline">\boldsymbol{p}_i\in\Delta^{J-1}</span> stay on the existing ALR chart <span class="math inline">\boldsymbol{\rho}_i=\mathrm{alr}(\boldsymbol{p}_i)</span>. Gene composition stays on <a href="#eq-mln-alr" class="quarto-xref">Eq. 12</a>. The two can be coupled by a regression of the gene-ALR mean on <span class="math inline">\boldsymbol{p}_i</span>, for example <span class="math inline">\boldsymbol{\mu}_w(\boldsymbol{p}_i)=\mathbf{B}\boldsymbol{p}_i</span>, still without forming a Gaussian convolution of cell-type covariances. <a href="#fig-mln-dag" class="quarto-xref">Figure 2</a> is that joint directed graph, drawn with the symbol key of the other plate diagrams: grey circles observed, blue circles latent, dotted circles deterministic, squares fixed.</p>
+<p>A fully compositional deconvolution would keep <strong>two</strong> simplices. Cell ratios <span class="math inline">\boldsymbol{p}_i\in\Delta^{J-1}</span> stay on the existing ALR transformation <span class="math inline">\boldsymbol{\rho}_i=\mathrm{alr}(\boldsymbol{p}_i)</span>. Gene composition stays on <a href="#eq-mln-alr" class="quarto-xref">Eq. 12</a>. The two can be coupled by a regression of the gene-ALR mean on <span class="math inline">\boldsymbol{p}_i</span>, for example <span class="math inline">\boldsymbol{\mu}_w(\boldsymbol{p}_i)=\mathbf{B}\boldsymbol{p}_i</span>, still without forming a Gaussian convolution of cell-type covariances. <a href="#fig-mln-dag" class="quarto-xref">Figure 2</a> is that joint directed graph, drawn with the symbol key of the other plate diagrams: grey circles observed, blue circles latent, dotted circles deterministic, squares fixed.</p>
 <div id="fig-mln-dag" class="quarto-float quarto-figure quarto-figure-center" alt="Graphical model inside a plate over bulk samples i. Fixed mu_rho and Omega_rho generate the latent ALR coordinate rho_i; p_i is computed from rho_i; a dashed arrow from p_i to the deterministic mean mu_w = B p_i marks the optional deconvolution link. mu_w and the fixed precision Omega_w generate the latent gene log-ratios w_i; the gene composition pi_i is computed from w_i; the observed library size n_i, drawn from fixed mu_n and sigma_n squared, and pi_i generate the observed counts y_i through a multinomial.">
 <figure class="quarto-float quarto-float-fig"><div aria-describedby="fig-mln-dag-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="figures/tikz/fig-mln-dag.svg" alt="Graphical model inside a plate over bulk samples i. Fixed mu_rho and Omega_rho generate the latent ALR coordinate rho_i; p_i is computed from rho_i; a dashed arrow from p_i to the deterministic mean mu_w = B p_i marks the optional deconvolution link. mu_w and the fixed precision Omega_w generate the latent gene log-ratios w_i; the gene composition pi_i is computed from w_i; the observed library size n_i, drawn from fixed mu_n and sigma_n squared, and pi_i generate the observed counts y_i through a multinomial.">
@@ -563,6 +558,9 @@ Eder, Bernhard, Irene Rigato, Alexander Dietrich, et al. 2026. <em>Rectangle: Ro
 </div>
 <div id="ref-fanMusic2CellTypeDeconvolution2022" class="csl-entry" role="listitem">
 Fan, Jiaxin, Yafei Lyu, Qihuang Zhang, Xuran Wang, Mingyao Li, and Rui Xiao. 2022. <span>‘<span>MuSiC2</span>: Cell-Type Deconvolution for Multi-Condition Bulk <span class="nocase">RNA-seq</span> Data’</span>. <em>Briefings in Bioinformatics</em> 23 (6). <a href="https://doi.org/10.1093/bib/bbac430" class="external-link">https://doi.org/10.1093/bib/bbac430</a>.
+</div>
+<div id="ref-fangExtrinsicBiologicalStochasticity2025" class="csl-entry" role="listitem">
+Fang, Meichen, and Lior Pachter. 2025. <em>Extrinsic Biological Stochasticity and Technical Noise Normalization of Single-Cell <span>RNA</span> Sequencing Data</em>. bioRxiv preprint; bioRxiv. <a href="https://doi.org/10.1101/2025.05.11.653373" class="external-link">https://doi.org/10.1101/2025.05.11.653373</a>.
 </div>
 <div id="ref-R-glmnet" class="csl-entry" role="listitem">
 Friedman, Jerome, Trevor Hastie, Rob Tibshirani, et al. 2026. <em>Glmnet: Lasso and Elastic-Net Regularized Generalized Linear Models</em>. <a href="https://glmnet.stanford.edu" class="external-link">https://glmnet.stanford.edu</a>.
@@ -840,7 +838,8 @@ Zou, Zhiyi, Yuting Bai, Bo Wang, Wanwan Shi, Xiao Liang, and Jiawei Luo. 2026. <
       }
     }
   });
-  </script></main>
+  </script></main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
+    </nav></aside>
 </div>
 
 
@@ -857,34 +856,6 @@ Zou, Zhiyi, Yuting Bai, Bo Wang, Wanwan Shi, Xiao Liang, and Jiawei Luo. 2026. <
 
 
 
-  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script><script src="mermaid-init.js"></script><script>
-(function () {
-  var TOC_LEVELS = 4;
-  if (!window.Toc || !window.Toc.helpers) return;
-  var h = window.Toc.helpers;
-  h.getHeadings = function ($scope, topLevel) {
-    var sel = [];
-    for (var l = topLevel; l < topLevel + TOC_LEVELS && l <= 6; l++) sel.push("h" + l);
-    return this.findOrFilter($scope, sel.join(","));
-  };
-  h.populateNav = function ($topContext, topLevel, $headings) {
-    var helpers = this, stack = [];
-    $headings.each(function (i, el) {
-      var level = helpers.getNavLevel(el);
-      var $item = helpers.generateNavItem(el);
-      while (stack.length && stack[stack.length - 1].level >= level) stack.pop();
-      if (!stack.length) {
-        $topContext.append($item);
-      } else {
-        var $parent = stack[stack.length - 1].$item;
-        var $list = $parent.children("ul").last();
-        if (!$list.length) $list = helpers.createChildNavList($parent);
-        $list.append($item);
-      }
-      stack.push({ level: level, $item: $item });
-    });
-  };
-})();
-</script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script><script src="../mermaid-init.js"></script><script src="../toc-depth.js"></script>
 </body>
 </html>

@@ -11,7 +11,9 @@ reference law is \\\chi^2_d\\ (Wilks) and, with
 `calibration = "bootstrap"`, a parametric bootstrap under the fitted
 null that keeps each \\\boldsymbol{U}\_i\\ fixed (summary level,
 Gaussian marginal only), with Monte Carlo p-value \\(1+\\\\T_b\ge
-T\\)/(B+1)\\.
+T\\)/(B+1)\\. With one variance per group, the `"proportion"` null has
+no closed form: it is solved at every evaluation, so the bootstrap is
+slower than with `covariance = "spherical"`; use `cores`.
 
 ## Usage
 
@@ -20,7 +22,7 @@ test_composition_groups(
   rho,
   vcov_rho = NULL,
   group,
-  covariance = c("spherical", "spherical_group", "diagonal", "none"),
+  covariance = c("spherical_group", "spherical", "diagonal", "none"),
   estimand = c("proportion", "ilr"),
   marginal = c("gaussian", "nodes"),
   integration_nodes = NULL,
@@ -116,6 +118,6 @@ rho <- rbind(c(0.1, 0.0), c(0.2, -0.1), c(0.0, 0.1),
              c(0.8, 0.3), c(0.7, 0.2), c(0.9, 0.4))
 U <- rep(list(diag(0.01, 2)), 6)
 test_composition_groups(rho, U, group = rep(0:1, each = 3))$table
-#>     estimand covariance marginal statistic df      p_chisq p_boot n_boot
-#> 1 proportion  spherical gaussian  28.82764  2 5.497394e-07     NA      0
+#>     estimand      covariance marginal statistic df      p_chisq p_boot n_boot
+#> 1 proportion spherical_group gaussian   21.9737  2 1.692279e-05     NA      0
 ```

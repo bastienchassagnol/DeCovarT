@@ -137,54 +137,33 @@ a target overlap.
 
   Links between the convolution and designed mixture experiments.
 
-### Simulation study (article §2)
+### Simulation study
 
-The simulation scenarios of the DeCovarT article. **§2.2** Bivariate toy
+The simulation scenarios of the DeCovarT article. **R1-bivariate-toy**
 (J = 2, G = 2): factorial sweep of gene–gene correlation, mean distance,
-and composition. **§2.3** Covariance-driven hybrid (J = 3, G = 20):
-fixed Gram (cosines 0.9 / 0.1), 2^2 scale-free / cluster-SBM assignments
-on the mean-collinear types \times three target MixSim average overlaps
-(precision zeros kept), Shannon H^{\star} compositions. **§2.2
-(single-cell law)** Bivariate toy on the single-cell model (J = 2, G =
-2): known technical scales (oracle or nominal cell count), three cell
-counts per bulk, the same correlation sweep, three optimisers. **§2.4**
-Matched core (J = 3, G = 20): population and single-cell laws on the
-same means, compositions and covariances; **§2.4 (continued)** reference
-estimation: how much of that covariance survives a regularised estimate.
-The numbers are those of the article’s Results subsections.
+and composition. **R3-bivariate-single-cell** (J = 2, G = 2): known
+technical scales (oracle or nominal cell count), three cell counts per
+bulk, the same correlation sweep, three optimisers.
+**R2-advanced-simulation** (J = 4, G = 40 to 160): population and
+single-cell laws on the same means, compositions and covariances. The
+numbers are those of the article’s Results subsections.
 
-- [§2.2 Bivariate toy model (G = 2 genes, J = 2 cell
-  types)](https://bastienchassagnol.github.io/DeCovarT/articles/R1-bivariate-toy.md):
+- [R1-bivariate-toy](https://bastienchassagnol.github.io/DeCovarT/articles/R1-bivariate-toy.md):
 
   A two-gene, two-type simulation used as a toy benchmark.
 
-- [§2.3 Covariance-driven scenario (G = 20, J =
-  3)](https://bastienchassagnol.github.io/DeCovarT/articles/R2-covariance-driven.md):
+- [R3-bivariate-single-cell](https://bastienchassagnol.github.io/DeCovarT/articles/R3-bivariate-single-cell.md):
 
-  A twenty-gene simulation driven by covariance, not only the mean.
+  The two-gene, two-type toy of R1-bivariate-toy rebuilt on the
+  single-cell model: same means, compositions and correlations, fixed
+  cell counts, known technical scales.
 
-- [§2.2 (single-cell law) Bivariate toy, single-cell model (G = 2, J =
-  2)](https://bastienchassagnol.github.io/DeCovarT/articles/R3-bivariate-single-cell.md):
-
-  The two-gene, two-type toy of §2.2 rebuilt on the single-cell model:
-  same means, compositions and correlations, fixed cell counts, known
-  technical scales.
-
-- [§2.4 Matched core: where the covariance adds information (G = 40 to
-  160, J =
-  4)](https://bastienchassagnol.github.io/DeCovarT/articles/R2-matched-core.md):
+- [R2-advanced-simulation](https://bastienchassagnol.github.io/DeCovarT/articles/R2-advanced-simulation.md):
 
   Four cell types in two pairs, one contrast informed mostly by the
   covariance, one mostly by the means, one by the means alone: a ladder
   of estimators from least squares to the full single-cell likelihood,
   fitted on the same bulks.
-
-- [§2.4 (continued) Reference estimation: how much covariance survives
-  regularisation](https://bastienchassagnol.github.io/DeCovarT/articles/R4-reference-estimation.md):
-
-  Covariances estimated from a finite reference panel, under twelve
-  covariance truths, four gene counts and four panel sizes, for the
-  single-cell and the population laws.
 
 ### Supplementary appendix
 
@@ -229,7 +208,8 @@ hierarchical bridge), not run.
   (perspective)](https://bastienchassagnol.github.io/DeCovarT/articles/S7-single-cell-network-driven.md):
 
   An archived four-type simulation with two lineages of single cells,
-  and the technical stress test planned on top of the matched core.
+  and the technical stress test planned on top of the advanced
+  simulation.
 
 - [Appendix S9: hierarchical bridge between the population and
   single-cell laws

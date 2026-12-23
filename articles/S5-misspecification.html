@@ -71,12 +71,10 @@
     <li><a class="dropdown-item" href="../articles/05-3-extensions-roadmap.html"><span class="fa fa-compass"></span> 5.3 · Extensions roadmap: lineages, covariates, modalities</a></li>
     <li><a class="dropdown-item" href="../articles/05-4-mixture-experiments.html"><span class="fa fa-flask-vial"></span> 5.4 · DeCovarT as a mixture model: designed mixture experiments</a></li>
     <li><hr class="dropdown-divider"></li>
-    <li><h6 class="dropdown-header" data-toc-skip>Simulation study (article §2)</h6></li>
-    <li><a class="dropdown-item" href="../articles/R1-bivariate-toy.html"><span class="fa fa-chart-bar"></span> §2.2 · Bivariate toy (J = 2, G = 2)</a></li>
-    <li><a class="dropdown-item" href="../articles/R2-covariance-driven.html"><span class="fa fa-network-wired"></span> §2.3 · Covariance-driven hybrid (J = 3, G = 20)</a></li>
-    <li><a class="dropdown-item" href="../articles/R3-bivariate-single-cell.html"><span class="fa fa-chart-column"></span> §2.2 (single-cell law) · Bivariate toy, single-cell model (J = 2, G = 2)</a></li>
-    <li><a class="dropdown-item" href="../articles/R2-matched-core.html"><span class="fa fa-scale-balanced"></span> §2.4 · Matched core, single-cell and population laws (J = 3, G = 20)</a></li>
-    <li><a class="dropdown-item" href="../articles/R4-reference-estimation.html"><span class="fa fa-sliders"></span> §2.4 (continued) · Reference estimation, regularised covariances (J = 3, G = 20 to 200)</a></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Simulation study</h6></li>
+    <li><a class="dropdown-item" href="../articles/R1-bivariate-toy.html"><span class="fa fa-chart-bar"></span> R1-bivariate-toy</a></li>
+    <li><a class="dropdown-item" href="../articles/R3-bivariate-single-cell.html"><span class="fa fa-chart-column"></span> R3-bivariate-single-cell</a></li>
+    <li><a class="dropdown-item" href="../articles/R2-advanced-simulation.html"><span class="fa fa-scale-balanced"></span> R2-advanced-simulation</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Supplementary appendix</h6></li>
     <li><a class="dropdown-item" href="../articles/S1-identifiability.html"><span class="fa fa-vial"></span> S1 · Identifiability (ch. 1)</a></li>
@@ -115,7 +113,7 @@
       <img src="../logo.svg" class="logo" alt=""><h1>Appendix S5 — Model Mis-specification (Description Only)</h1>
       <p class="subtitle">Planned experiments — not yet implemented</p>
 
-      <p class="date">13 Dec 2026</p>
+      <p class="date">23 Dec 2026</p>
 
       <small class="dont-index">Source: <a href="https://github.com/bastienchassagnol/DeCovarT/blob/main/vignettes/S5-misspecification.qmd" class="external-link"><code>vignettes/S5-misspecification.qmd</code></a></small>
       <div class="d-none name"><code></code></div>
@@ -533,13 +531,13 @@ Table 2: How five methods stress-test deconvolution, two simulation designs (<c
 </h2>
 <section class="level3"><h3 id="sec-s5-fixed-profiles">Repeated profiles at a fixed composition<a class="anchor" aria-label="anchor" href="#sec-s5-fixed-profiles"></a>
 </h3>
-<p>Every planned experiment below is run on the frame of the first matched core (<span class="math inline">G=20</span> genes, <span class="math inline">J=3</span> types; replaced in <a href="R2-matched-core.html">§2.4</a> by a four-type design): the same mean profiles and covariances, and <span class="math inline">B=500</span> to <span class="math inline">1000</span> independent bulks at exactly the same composition <span class="math inline">\boldsymbol p</span>. Repeated bulks at one <span class="math inline">\boldsymbol p</span> estimate the conditional bias, root mean square error and interval coverage,</p>
+<p>Every planned experiment below is run on the frame of the first matched core (<span class="math inline">G=20</span> genes, <span class="math inline">J=3</span> types; replaced in <a href="R2-advanced-simulation.html">R2-advanced-simulation</a> by a four-type design): the same mean profiles and covariances, and <span class="math inline">B=500</span> to <span class="math inline">1000</span> independent bulks at exactly the same composition <span class="math inline">\boldsymbol p</span>. Repeated bulks at one <span class="math inline">\boldsymbol p</span> estimate the conditional bias, root mean square error and interval coverage,</p>
 <p><span class="math display">
 \mathbb E(\hat{\boldsymbol p}-\boldsymbol p\mid\boldsymbol p,\boldsymbol\theta),
 \qquad
 \mathbb E\{(\hat{\boldsymbol p}-\boldsymbol p)^2\mid\boldsymbol p,\boldsymbol\theta\},
 </span></p>
-<p>the sampling uncertainty of one design point. Only then are the conditional summaries averaged across covariance realisations, which is design heterogeneity. Mixing the two, by drawing a new covariance or a new composition for every bulk, hides a method that fails at some design points behind one that is mediocre everywhere. The misspecification factors are switched on one at a time on that frame: the observation law (S5a), a missing type (S5b), copula and count dependence (S5c), a gene-wise platform ratio <span class="math inline">\tilde b_g</span> applied to the bulk only, a count layer drawn from the fitted simulator of <a href="#sec-s5-simulator" class="quarto-xref">Section 4</a>, and semi-synthetic pseudo-bulks whose donors never appear in the reference. The reference moments are known in this frame; their estimation is the subject of <a href="R4-reference-estimation.html">§2.4, reference estimation</a>.</p>
+<p>the sampling uncertainty of one design point. Only then are the conditional summaries averaged across covariance realisations, which is design heterogeneity. Mixing the two, by drawing a new covariance or a new composition for every bulk, hides a method that fails at some design points behind one that is mediocre everywhere. The misspecification factors are switched on one at a time on that frame: the observation law (S5a), a missing type (S5b), copula and count dependence (S5c), a gene-wise platform ratio <span class="math inline">\tilde b_g</span> applied to the bulk only, a count layer drawn from the fitted simulator of <a href="#sec-s5-simulator" class="quarto-xref">Section 4</a>, and semi-synthetic pseudo-bulks whose donors never appear in the reference. The reference moments are known in this frame.</p>
 </section><section class="level3"><h3 id="s5a-observation-noise-model">S5a — Observation noise model<a class="anchor" aria-label="anchor" href="#s5a-observation-noise-model"></a>
 </h3>
 <table class="table caption-top">
@@ -1263,34 +1261,6 @@ Zappia, Luke, Belinda Phipson, and Alicia Oshlack. 2017. <span>‘Splatter: Simu
 
 
 
-  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script><script src="mermaid-init.js"></script><script>
-(function () {
-  var TOC_LEVELS = 4;
-  if (!window.Toc || !window.Toc.helpers) return;
-  var h = window.Toc.helpers;
-  h.getHeadings = function ($scope, topLevel) {
-    var sel = [];
-    for (var l = topLevel; l < topLevel + TOC_LEVELS && l <= 6; l++) sel.push("h" + l);
-    return this.findOrFilter($scope, sel.join(","));
-  };
-  h.populateNav = function ($topContext, topLevel, $headings) {
-    var helpers = this, stack = [];
-    $headings.each(function (i, el) {
-      var level = helpers.getNavLevel(el);
-      var $item = helpers.generateNavItem(el);
-      while (stack.length && stack[stack.length - 1].level >= level) stack.pop();
-      if (!stack.length) {
-        $topContext.append($item);
-      } else {
-        var $parent = stack[stack.length - 1].$item;
-        var $list = $parent.children("ul").last();
-        if (!$list.length) $list = helpers.createChildNavList($parent);
-        $list.append($item);
-      }
-      stack.push({ level: level, $item: $item });
-    });
-  };
-})();
-</script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script><script src="../mermaid-init.js"></script><script src="../toc-depth.js"></script>
 </body>
 </html>

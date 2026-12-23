@@ -149,9 +149,10 @@ with `regression` (global and cell-type subtables), `monte_carlo`,
 \\\hat{\boldsymbol{p}}\\) and `intervals` (coverage and width per
 interval method). First-generation solvers still call
 [`repair_simplex()`](https://bastienchassagnol.github.io/DeCovarT/reference/repair_simplex.md);
-the three native DeCovarT maps (ILR or \\p/\sum p\\) already lie on the
-simplex. When `Sigma` is supplied, Newton-Raphson, Marquardt-Levenberg,
-L-BFGS-B, BFGS (gradient), simulated annealing, the Firth fits and
+the three native DeCovarT transformations (ILR or \\p/\sum p\\) already
+lie on the simplex. When `Sigma` is supplied, Newton-Raphson,
+Marquardt-Levenberg, L-BFGS-B, BFGS (gradient), simulated annealing, the
+Firth fits and
 [`deconvolute_single_cell()`](https://bastienchassagnol.github.io/DeCovarT/reference/deconvolute_single_cell.md)
 attach Wald standard errors (ILR expected Fisher for the population
 model, the profile Hessian for the single-cell model) so `monte_carlo`
@@ -255,8 +256,8 @@ deconvolute_ratios(
 #> # A tibble: 2 × 15
 #>   sample_id algorithm elapsed_sec memory_bytes kkt_residual numerical_converged
 #>   <chr>     <chr>           <dbl>        <dbl>        <dbl> <lgl>              
-#> 1 sample_1  nnls                0   1431035904      0.247   TRUE               
-#> 2 sample_2  nnls                0   1431035904      0.00866 TRUE               
+#> 1 sample_1  nnls                0   1570722816      0.247   TRUE               
+#> 2 sample_2  nnls                0   1570722816      0.00866 TRUE               
 #> # ℹ 9 more variables: theoretical_converged <lgl>, n_zero <int>,
 #> #   loglik_regret <dbl>, local_maximum <lgl>, min_eigenvalue <dbl>,
 #> #   max_eigenvalue <dbl>, converged <list>, ct1 <dbl>, ct2 <dbl>

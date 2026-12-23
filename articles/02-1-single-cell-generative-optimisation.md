@@ -40,18 +40,19 @@
 > 6.  [Sec. 7](#sec-summary) compares the strategies, and
 >     [Sec. 8](#sec-profile-newton) describes the fit that is
 >     implemented: the linear layer of Strategy 2, with both scales
->     profiled out, maximised by trust-region Newton or by L-BFGS-B.
+>     profiled out, maximised by L-BFGS-B (the default) or by
+>     trust-region Newton.
 >
-> The intervals for that fit, with the technical scales concentrated
-> out, are derived in the [single-cell inference
+> The intervals for that fit, with the two scale factors profiled out,
+> are derived in the [single-cell inference
 > vignette](https://bastienchassagnol.github.io/DeCovarT/articles/02-2-single-cell-inference.md).
 > The final model for real data, and how far it is from a generalised
 > linear model, is in the [population inference
 > vignette](https://bastienchassagnol.github.io/DeCovarT/articles/01-2-population-inference.html#sec-final-choice).
 > The comparison with the population law is in
 > [2.3](https://bastienchassagnol.github.io/DeCovarT/articles/02-3-population-single-cell-bridge.md).
-> The simplex charts of the population vignette apply unchanged to the
-> proportion block of every formulation.
+> The simplex parametrisations of the population vignette apply
+> unchanged to the proportion block of every formulation.
 > [`deconvolute_single_cell()`](https://bastienchassagnol.github.io/DeCovarT/reference/deconvolute_single_cell.md)
 > implements the linear layer of Strategy 2; the other strategies and
 > layers are specifications.
@@ -172,7 +173,7 @@
 > | \boldsymbol{M}\_{jr}, \boldsymbol{B}\_{jr} | Replicate population mean and its deviation \boldsymbol{M}\_{jr}-\tilde{\boldsymbol{\mu}}\_{\cdot j} |
 > | \boldsymbol{D}\_i=\boldsymbol{\Sigma}\_{\mathrm{obs},i} | Diagonal bulk measurement noise, \operatorname{diag}(\tau\_{1i}^{2},\ldots,\tau\_{Gi}^{2}) |
 > | \varrho_j | Cell-to-cell correlation inside type j; \boldsymbol{\rho} stays the ILR coordinate |
-> | \boldsymbol{\vartheta}, \boldsymbol{\eta} | Generic parameter vector; nuisance scales of [Sec. 4.4](#sec-strategy-plugin) |
+> | \boldsymbol{\vartheta}, \boldsymbol{\eta} | Generic parameter vector; nuisance scale factors of [Sec. 4.4](#sec-strategy-plugin) |
 > | \boldsymbol{\mu}\_k,\boldsymbol{\Sigma}\_k,\boldsymbol{\mu}\_{kl},\boldsymbol{\Sigma}\_{kl} | First and second partial derivatives of the mean and covariance in \vartheta_k,\vartheta_l |
 >
 > `MuSiC` writes m_j^{k} for m\_{ji} and `RNA-Sieve` writes n for n_i.
@@ -842,11 +843,11 @@ When a parameter block lives on the simplex, the ILR chain rule
 Hessian](https://bastienchassagnol.github.io/DeCovarT/articles/01-1-population-generative-optimisation.html#thm-chain-rule))
 is applied to that block only; the Jacobian of the full map is block
 diagonal with identity blocks for the scalar parameters (c_i, \phi_i,
-\tau\_{gi}^{2}). Positivity of a scalar s\>0 is handled by the log chart
-s=e^{t}, which multiplies the corresponding row of the score by s and
-adds the score itself to the diagonal of the Hessian.
+\tau\_{gi}^{2}). Positivity of a scalar s\>0 is handled by the log
+parametrisation s=e^{t}, which multiplies the corresponding row of the
+score by s and adds the score itself to the diagonal of the Hessian.
 
-### Compound parametrisations and nuisance scales
+### Compound parametrisations and nuisance scale factors
 
 [Theorem 1](#thm-score-general) is the general form of the Fisher
 information of a multivariate normal whose mean and covariance depend on
@@ -873,7 +874,7 @@ The second Hessian term is the score contraction of the map Hessian; it
 vanishes in expectation, which is why the information transforms without
 it.
 
-Most strategies below carry nuisance scales
+Most strategies below carry nuisance scale factors
 \boldsymbol{\eta}=(c_i,\phi_i,\boldsymbol{\tau}^{2},\ldots) next to the
 composition. Partition the information into a \boldsymbol{p} block and
 an \boldsymbol{\eta} block, with cross block
@@ -1005,9 +1006,9 @@ I(\boldsymbol{m})^{-1}
 \tag{32}
 
 That covariance is singular along \mathbf{1}, as it must be for a
-composition, without any log-ratio chart. A type with \hat m\_{ji}=0 is
-an ordinary point of the parameter space, not a boundary of a logarithm;
-the structural-zero machinery of the [population generative
+composition, without any log-ratio transformation. A type with \hat
+m\_{ji}=0 is an ordinary point of the parameter space, not a boundary of
+a logarithm; the structural-zero machinery of the [population generative
 vignette](https://bastienchassagnol.github.io/DeCovarT/articles/01-1-population-generative-optimisation.html#sec-structural-zeros)
 is not needed here.
 
@@ -1057,7 +1058,7 @@ there, a_i is identified only if \boldsymbol{\Sigma}\_{W,j} is on the
 molecule scale of the reference cells, and m\_{ji} is a number of cells
 only within one protocol.
 
-In the (\boldsymbol{w},a) chart the tuple is
+In the (\boldsymbol{w},a) parametrisation the tuple is
 
 \boldsymbol{\mu}\_{w_j}=\tilde{\boldsymbol{\mu}}\_{\cdot j},\quad
 \boldsymbol{\mu}\_{a}=\boldsymbol{0},\quad
@@ -1151,7 +1152,7 @@ i})+\boldsymbol{S}\_B(\boldsymbol{m}\_{\cdot i})\bigr\]
 +\boldsymbol{D}\_i \Bigr). \tag{40}
 
 The quadratic term is DeCovarT’s original covariance written in cell
-counts. In the \boldsymbol{m} chart the new derivatives are
+counts. In the \boldsymbol{m} parametrisation the new derivatives are
 
 \boldsymbol{\Sigma}\_{m_j}
 =a^{2}\bigl(\boldsymbol{\Sigma}\_{W,j}+2m_j\boldsymbol{\Sigma}\_{B,j}\bigr),
@@ -1225,7 +1226,7 @@ n_i is unobserved. Three ways to supply it:
 - **Pairing route (`Bisque`).** A gene-wise affine map from observed
   bulk to a pseudo-bulk of paired individuals is learned once ([Jew et
   al. 2020](#ref-jewAccurateEstimationCell2020)); its multivariate
-  version is [Eq. 56](#eq-persp-affine), and its reading as Gaussian
+  version is [Eq. 57](#eq-persp-affine), and its reading as Gaussian
   transport is in the
   [review](https://bastienchassagnol.github.io/DeCovarT/articles/05-1-review-distribution-aware.html#sec-bisque-ot).
 - **External counts.** Nuclei counts, DNA content or tissue mass give
@@ -1243,7 +1244,7 @@ n}=n^{-1}\boldsymbol{S}\_W(\boldsymbol{p}), \tag{43}
 
 with \boldsymbol{\Sigma}\_{p_jp\_\ell}=\boldsymbol{0} and all second
 mean derivatives zero. The simplex is imposed on the \boldsymbol{p}
-block by the ILR chart,
+block by the ILR transformation,
 \boldsymbol{p}=\operatorname{softmax}(\mathbf{V}\boldsymbol{\rho}), with
 Jacobian \mathbf{J}\_\psi=\mathbf{S}(\boldsymbol{p})\mathbf{V} and the
 score contraction of the map Hessian exactly as in the [chain
@@ -1275,8 +1276,8 @@ a_i=\phi_i/c_i and n_i=c_i^{2}/\phi_i. Here the simplex constraint buys
 identifiability: because \mathbf{1}^{\top}\boldsymbol{p}\_{\cdot i}=1,
 the mean pins c_i from first moments alone, and \phi_i is read from the
 covariance magnitude. In Strategy 1 the mean fixes only the product
-a_i\boldsymbol{m}\_{\cdot i}. In the (\boldsymbol{p},c,\phi) chart the
-tuple is
+a_i\boldsymbol{m}\_{\cdot i}. In the (\boldsymbol{p},c,\phi)
+parametrisation the tuple is
 
 \boldsymbol{\mu}\_{p_j}=c\tilde{\boldsymbol{\mu}}\_{\cdot j},\quad
 \boldsymbol{\mu}\_{c}=\tilde{\boldsymbol{\mu}}\boldsymbol{p},\quad
@@ -1381,12 +1382,47 @@ be a between-replicate covariance to carry a sampling interpretation.
 The diagonal-\boldsymbol{\Sigma}\_{B,j} remark of
 [Sec. 4.1.4](#sec-cc-replicates) applies.
 
+> **Theorem 3 (Effective number of cells)**
+>
+> Let \operatorname{Cov}(\boldsymbol{y}\_{\cdot
+> i})=c_i^2\boldsymbol{S}\_B(\boldsymbol{p})+\phi_i\boldsymbol{S}\_W(\boldsymbol{p})
+> with the composition \boldsymbol{p} known, and fit the single-cell
+> law, which ignores \boldsymbol{S}\_B. Then \hat\phi_i=Q/G with
+> Q=\boldsymbol{r}\_i^{\top}\boldsymbol{S}\_W(\boldsymbol{p})^{-1}\boldsymbol{r}\_i,
+> and \hat n_i=c_i^2/\hat\phi_i satisfies
+>
+> \mathbb{E}\Bigl(\frac{1}{\hat
+> n_i}\Bigr)=\frac{\mathbb{E}(\hat\phi_i)}{c_i^2}
+> =\frac{\operatorname{tr}\\\boldsymbol{S}\_W(\boldsymbol{p})^{-1}\boldsymbol{S}\_B(\boldsymbol{p})\\}{G}+\frac{1}{n_i}.
+> \tag{49}
+>
+> When n_i\to\infty, 1/\hat n_i converges in law to
+> \boldsymbol{z}^{\top}\boldsymbol{S}\_W^{-1}\boldsymbol{z}/G with
+> \boldsymbol{z}\sim\mathcal{N}(\boldsymbol{0},\boldsymbol{S}\_B), whose
+> mean is \operatorname{tr}(\boldsymbol{S}\_W^{-1}\boldsymbol{S}\_B)/G.
+> Hence \hat n_i stays of the order of
+> G/\operatorname{tr}(\boldsymbol{S}\_W^{-1}\boldsymbol{S}\_B).
+
+*Proof.* The residual \boldsymbol{r}\_i is centred with covariance
+c_i^2\boldsymbol{S}\_B+\phi_i\boldsymbol{S}\_W. Therefore
+\mathbb{E}(Q)=\operatorname{tr}\\\boldsymbol{S}\_W^{-1}(c_i^2\boldsymbol{S}\_B+\phi_i\boldsymbol{S}\_W)\\=c_i^2\operatorname{tr}(\boldsymbol{S}\_W^{-1}\boldsymbol{S}\_B)+G\phi_i,
+and \phi_i/c_i^2=1/n_i. When n_i\to\infty,
+\boldsymbol{r}\_i/c_i\rightsquigarrow\boldsymbol{z}, which gives the
+limit law. For G=1 the mean reduces to S_B/S_W+1/n_i, so \hat n_i\approx
+S_W/S_B. \square
+
+The estimate \hat n_i is therefore an inverse variance ratio: the
+between-sample variance over the within-sample variance, averaged in the
+metric of \boldsymbol{S}\_W at the given composition. It can no longer
+be read as an integer number of cells. Estimating
+\boldsymbol{\Sigma}\_{B,j} from replicates needs at least G+1 replicates
+for an invertible empirical between-replicate covariance, so shrinkage
+is required.
+
 TODO (reply to Elias, 2026-11-20): estimate \boldsymbol\Sigma\_{B,j}
 from per-structure pseudo-bulks of a design with true biological
 replicates (Villaronga-Luque et al. 2025, Cell Stem Cell,
 doi:10.1016/j.stem.2025.03.012, MULTI-seq per structure; not in Zotero).
-With \boldsymbol\Sigma_B\neq0, \hat n_i=c_i^2/\hat\phi_i tends to a
-bounded effective number (ledger V47c).
 
 #### Strategy 2, DECALS and MEAD
 
@@ -1416,7 +1452,7 @@ equation ([Xie et al. 2026](#ref-xieStatisticalInferenceCell2026)).
 > i})+\boldsymbol{S}\_B(\boldsymbol{m}\_{\cdot i})\bigr\]
 > &=\phi_i\boldsymbol{S}\_W(\boldsymbol{p}\_{\cdot
 > i})+c_i^{2}\boldsymbol{S}\_B(\boldsymbol{p}\_{\cdot i}), \end{aligned}
-> \tag{49}
+> \tag{50}
 >
 > with c_i=a_in_i and \phi_i=a_i^{2}n_i, which is
 > [Eq. 47](#eq-av-four-layer) exactly. The map (\boldsymbol{m}\_{\cdot
@@ -1448,7 +1484,7 @@ cell count, as CPM, TPM, RPKM and FPKM do. Let
 vector and
 
 \boldsymbol{Z}\_i=\frac{\boldsymbol{T}\_i}{\mathbf{1}^{\top}\boldsymbol{T}\_i},
-\qquad \mathbf{1}^{\top}\boldsymbol{Z}\_i=1 . \tag{50}
+\qquad \mathbf{1}^{\top}\boldsymbol{Z}\_i=1 . \tag{51}
 
 \boldsymbol{Z}\_i is a random ratio. Even when \boldsymbol{T}\_i is
 exactly Gaussian, \boldsymbol{Z}\_i is not; its support is the
@@ -1462,7 +1498,7 @@ L_i=\mathbf{1}^{\top}\boldsymbol{t}\_i and
 \boldsymbol{J}\_i=\frac{1}{L_i}\bigl(\mathbf{I}\_G-\boldsymbol{z}\_i\mathbf{1}^{\top}\bigr),
 \qquad
 \boldsymbol{Z}\_i\approx\mathcal{N}\bigl(\boldsymbol{z}\_i,\boldsymbol{J}\_i\boldsymbol{V}\_i\boldsymbol{J}\_i^{\top}\bigr),
-\qquad \mathbf{1}^{\top}\boldsymbol{J}\_i=\boldsymbol{0}. \tag{51}
+\qquad \mathbf{1}^{\top}\boldsymbol{J}\_i=\boldsymbol{0}. \tag{52}
 
 The covariance is singular in \mathbb{R}^{G}. Closure also **creates**
 correlation. For a diagonal
@@ -1471,7 +1507,7 @@ correlation. For a diagonal
 \bigl(\boldsymbol{J}\_i\boldsymbol{V}\_i\boldsymbol{J}\_i^{\top}\bigr)\_{gg'}
 =\frac{1}{L_i^{2}}\Bigl(
 v_g\delta\_{gg'}-z_gv\_{g'}-z\_{g'}v_g+z_gz\_{g'}\sum_hv_h \Bigr),
-\tag{52}
+\tag{53}
 
 so independent genes become negatively correlated after normalisation,
 and the gene network estimated on raw counts is no longer the network of
@@ -1501,7 +1537,7 @@ the deterministic estimate eta hat in stage 1; inside the bulk plate,
 fixed p_i, the type moments and eta hat, through a dashed plug-in arrow,
 generate y_i in stage 2.](figures/tikz/fig-dag-plugin.svg)
 
-Figure 6: Joint versus plug-in estimation of nuisance scales
+Figure 6: Joint versus plug-in estimation of nuisance scale factors
 \boldsymbol{\eta} (size factors, cell sizes, platform, sample scale).
 (a) Strategies 1–3 maximise the bulk likelihood in
 \boldsymbol{p}\_{\cdot i} and \boldsymbol{\eta}\_i together. (b)
@@ -1531,7 +1567,7 @@ S_j\hat{\boldsymbol{\theta}}\_{\cdot j},\\
 \hat{\tilde{\mathbf{B}}}\bigl\[\hat
 c_i^{2}\boldsymbol{S}\_B(\boldsymbol{p}\_{\cdot
 i})+\hat\phi_i\boldsymbol{S}\_W(\boldsymbol{p}\_{\cdot
-i})\bigr\]\hat{\tilde{\mathbf{B}}} +\boldsymbol{D}\_i\Bigr), \tag{53}
+i})\bigr\]\hat{\tilde{\mathbf{B}}} +\boldsymbol{D}\_i\Bigr), \tag{54}
 
 with
 \hat{\tilde{\mathbf{B}}}=\operatorname{diag}(\hat{\tilde{\boldsymbol{b}}}),
@@ -1579,7 +1615,7 @@ arguments (the standard two-step M-estimation argument) gives
 
 \operatorname{Var}(\hat{\boldsymbol{p}}) \approx
 I\_{pp}^{-1}+I\_{pp}^{-1}I\_{p\eta}\\\boldsymbol{V}\_{\eta}\\I\_{\eta
-p}I\_{pp}^{-1}, \tag{54}
+p}I\_{pp}^{-1}, \tag{55}
 
 with the blocks of [Eq. 24](#eq-schur-information). The naive plug-in
 variance I\_{pp}^{-1} omits the second term and under-covers whenever
@@ -1590,9 +1626,9 @@ Woodbury identity,
 
 I\_{p\mid\eta}^{-1}
 =I\_{pp}^{-1}+I\_{pp}^{-1}I\_{p\eta}\bigl(I\_{\eta\eta}-I\_{\eta
-p}I\_{pp}^{-1}I\_{p\eta}\bigr)^{-1}I\_{\eta p}I\_{pp}^{-1}, \tag{55}
+p}I\_{pp}^{-1}I\_{p\eta}\bigr)^{-1}I\_{\eta p}I\_{pp}^{-1}, \tag{56}
 
-so joint estimation is [Eq. 54](#eq-plugin-variance) with
+so joint estimation is [Eq. 55](#eq-plugin-variance) with
 \boldsymbol{V}\_{\eta} equal to the variance of \hat{\boldsymbol{\eta}}
 estimated from the bulk itself. The comparison is therefore explicit: a
 plug-in is more precise than joint estimation exactly when the auxiliary
@@ -1616,7 +1652,7 @@ Affine invariance of the Gaussian family gives exactly
 \boldsymbol{o}+\sum_jm\_{ji}\tilde{\mathbf{B}}\_j\tilde{\boldsymbol{\mu}}\_{\cdot
 j},\\
 \sum_jm\_{ji}\tilde{\mathbf{B}}\_j\boldsymbol{\Sigma}\_{W,j}\tilde{\mathbf{B}}\_j+\boldsymbol{D}\_i
-\Bigr), \tag{56}
+\Bigr), \tag{57}
 
 and the tuple of [Theorem 1](#thm-score-general) follows by replacing
 \tilde{\boldsymbol{\mu}}\_{\cdot j} with
@@ -1653,7 +1689,7 @@ returns \boldsymbol{p}\_{\cdot i} directly, provided their UMI totals
 S_j reflect RNA content. With \hat q\_{j} an RNA-scale estimate,
 
 \hat p\_{j} =\frac{\hat q\_{j}/S\_{j}}{\sum\_{\ell=1}^{J}\hat
-q\_{\ell}/S\_{\ell}}. \tag{57}
+q\_{\ell}/S\_{\ell}}. \tag{58}
 
 **Post-correction** treats S_j as measured (or proxied). `EPIC` and
 `quanTIseq` rescale \hat{\boldsymbol{q}} using kit-based mRNA content or
@@ -1687,7 +1723,7 @@ by empirical Bayes ([Tang et al.
 negative binomial for that original count. Summing the posterior means
 over genes is that cell’s inferred transcript total. S_j is the mean of
 those totals inside type j. A single mean capture efficiency scales
-every cell, so it cancels in the ratios of [Eq. 57](#eq-rna-to-cell);
+every cell, so it cancels in the ratios of [Eq. 58](#eq-rna-to-cell);
 the absolute molecule number still needs an external anchor (the paper
 uses smFISH for that check). `Sanity` is the expression-model
 counterpart of the split in [measurement and expression
@@ -1713,7 +1749,7 @@ enters the mean linearly and the covariance quadratically:
 
 \tilde{\boldsymbol{\mu}}\_{\cdot j}=S_j\boldsymbol{\theta}\_{\cdot j},
 \qquad \boldsymbol{\Sigma}\_{W,j}=S_j^{2}\boldsymbol{\Sigma}^{\theta}\_j
-. \tag{58}
+. \tag{59}
 
 These are the moments of the cellular fit (`reference = "cellular_raw"`
 in
@@ -1730,7 +1766,7 @@ q\_{ji}=m\_{ji}S_j/T_i,
 \mathbb{E}\[\boldsymbol{y}\_{\cdot i}\] =a_iT_i\sum_j
 q\_{ji}\boldsymbol{\theta}\_{\cdot j}, \qquad
 \operatorname{Var}(\boldsymbol{y}\_{\cdot i}) =a_i^{2}T_i\sum_j
-q\_{ji}S_j\boldsymbol{\Sigma}^{\theta}\_j . \tag{59}
+q\_{ji}S_j\boldsymbol{\Sigma}^{\theta}\_j . \tag{60}
 
 This is the linear mixture of [Eq. 44](#eq-av-scale-law) again, with
 composition \boldsymbol{q}\_{\cdot i}, scales c_i=a_iT_i and
@@ -1738,7 +1774,7 @@ composition \boldsymbol{q}\_{\cdot i}, scales c_i=a_iT_i and
 j},S_j\boldsymbol{\Sigma}^{\theta}\_j) (`reference = "transcript_raw"`).
 The cell size leaves the mean but stays in the covariance with one power
 fewer; the fitted transcript fractions become cell fractions through
-[Eq. 57](#eq-rna-to-cell).
+[Eq. 58](#eq-rna-to-cell).
 
 Two consequences follow.
 
@@ -1759,7 +1795,7 @@ Two consequences follow.
   cell relatively less noisy, with a coefficient of variation that falls
   as 1/S_j.
   [`rescale_single_cell_moments()`](https://bastienchassagnol.github.io/DeCovarT/reference/rescale_single_cell_moments.md)
-  scales both moments as in [Eq. 58](#eq-cell-size-moments), so a
+  scales both moments as in [Eq. 59](#eq-cell-size-moments), so a
   simulated cell keeps its relative noise when its size changes.
 
 ## Summary and critical comparison
@@ -1772,18 +1808,18 @@ Two consequences follow.
 | Scale identification | mean fixes a\boldsymbol{m}; covariance fixes a | mean fixes c; covariance fixes \phi | scale removed | from auxiliary data | c_i=1 |
 | Reviewed methods | `RNA-Sieve`, `DWLS`, `MuSiC` eq. (2) | `DECALS`, `MEAD`, DeCovarT | `MuSiC`, `Bisque`, `DECALS` | `MuSiC` (S_j), `RCTD`, `Bisque`, `MEAD` (\hat\gamma) | – |
 | Advantages | counts are the physical quantity; zeros are ordinary points; linear covariance, one Cholesky per iteration | the purified-profile convolution is its noise-free limit; simplex identifies a; direct comparison with `DECALS`, `MEAD` | matches CPM/TPM pipelines; no scale to estimate | breaks non-identifiability of S_j and \tilde{\boldsymbol{b}}; uses external information | implemented; exact Gaussian; sparse \boldsymbol{\Omega}\_j as declared input |
-| Drawbacks | a needs \boldsymbol{\Sigma}\_{W,j} on the reference molecule scale; integer search for rare types | \phi and \boldsymbol{D} separated only through off-diagonal structure | induced correlations; \boldsymbol{q}\neq\boldsymbol{p} unless S_j constant | biased if the auxiliary scale differs; variance needs [Eq. 54](#eq-plugin-variance) | \boldsymbol{\Sigma}\_j must be a between-replicate covariance; silences \boldsymbol{\Sigma}\_{W,j} for rare types |
+| Drawbacks | a needs \boldsymbol{\Sigma}\_{W,j} on the reference molecule scale; integer search for rare types | \phi and \boldsymbol{D} separated only through off-diagonal structure | induced correlations; \boldsymbol{q}\neq\boldsymbol{p} unless S_j constant | biased if the auxiliary scale differs; variance needs [Eq. 55](#eq-plugin-variance) | \boldsymbol{\Sigma}\_j must be a between-replicate covariance; silences \boldsymbol{\Sigma}\_{W,j} for rare types |
 
 Table 4: The four formulations and the purified-profile convolution.
 
 [Table 4](#tbl-strategies) points to Strategy 2, with Strategy 1 as its
-count-scale chart. For one UMI donor, one bulk sample and no covariates,
-the model kept is its linear layer, [Eq. 44](#eq-av-scale-law), on raw
-per-cell means, with both scales c_i,\phi_i estimated or profiled and no
-\boldsymbol{S}\_B or \boldsymbol{D}\_i layer: \boldsymbol{S}\_B needs
-R\ge 2 donors, and a bulk residual cannot be separated from the scales
-without further assumptions. Its quasi-likelihood form and inference are
-the [final
+count-scale parametrisation. For one UMI donor, one bulk sample and no
+covariates, the model kept is its linear layer,
+[Eq. 44](#eq-av-scale-law), on raw per-cell means, with both scales
+c_i,\phi_i estimated or profiled and no \boldsymbol{S}\_B or
+\boldsymbol{D}\_i layer: \boldsymbol{S}\_B needs R\ge 2 donors, and a
+bulk residual cannot be separated from the scales without further
+assumptions. Its quasi-likelihood form and inference are the [final
 choice](https://bastienchassagnol.github.io/DeCovarT/articles/01-2-population-inference.html#sec-final-choice)
 of the inference vignette. With R\ge 2 donors the four layers of
 [Sec. 4.2.5](#sec-av-replicates) apply, with S_j and
@@ -1837,10 +1873,10 @@ fitted with plug-in scales. The rule that follows from
 [Sec. 4.4](#sec-strategy-plugin) is to plug in what the bulk cannot
 identify (S_j, \tilde{\boldsymbol{b}}, s^{\mathrm{tech}}\_c), to
 estimate jointly what it identifies well (c_i and \phi_i on the simplex
-chart), and in both cases to report [Eq. 54](#eq-plugin-variance) rather
-than the naive I\_{pp}^{-1}.
+parametrisation), and in both cases to report
+[Eq. 55](#eq-plugin-variance) rather than the naive I\_{pp}^{-1}.
 
-## The implemented fit: profile Newton
+## The implemented fit: profile likelihood
 
 [`deconvolute_single_cell()`](https://bastienchassagnol.github.io/DeCovarT/reference/deconvolute_single_cell.md)
 fits the linear layer of Strategy 2, [Eq. 44](#eq-av-scale-law), to one
@@ -1859,7 +1895,7 @@ For one bulk sample, with
 \ell(\boldsymbol{p},c,\phi) =-\frac{G}{2}\log\phi
 -\frac12\log\det\boldsymbol{S}\_W(\boldsymbol{p})
 -\frac{1}{2\phi}\\\boldsymbol{r}^{\top}\boldsymbol{W}\boldsymbol{r}.
-\tag{60}
+\tag{61}
 
 For a fixed composition both scales have closed forms, the generalised
 least-squares coefficient of \boldsymbol{y} on \boldsymbol{m} and the
@@ -1869,14 +1905,14 @@ mean Mahalanobis residual:
 =\frac{\boldsymbol{m}^{\top}\boldsymbol{W}\boldsymbol{y}}{\boldsymbol{m}^{\top}\boldsymbol{W}\boldsymbol{m}},
 \qquad \hat\phi(\boldsymbol{p})=\frac{Q(\boldsymbol{p})}{G}, \qquad
 Q(\boldsymbol{p})=\hat{\boldsymbol{r}}^{\top}\boldsymbol{W}\hat{\boldsymbol{r}}
-. \tag{61}
+. \tag{62}
 
 Substituting them leaves a function of the J-1 ILR coordinates,
 
 \ell^{\ast}(\boldsymbol{\rho}) =-\frac{G}{2}\log
 Q\bigl(\boldsymbol{\psi}(\boldsymbol{\rho})\bigr)
 -\frac12\log\det\boldsymbol{S}\_W\bigl(\boldsymbol{\psi}(\boldsymbol{\rho})\bigr)
-+\text{const}, \tag{62}
++\text{const}, \tag{63}
 
 [`profile_loglik_single_cell_ilr()`](https://bastienchassagnol.github.io/DeCovarT/reference/profile_loglik_single_cell_ilr.md).
 The weight matrix \boldsymbol{W} depends on the unknown composition. The
@@ -1888,6 +1924,29 @@ with a Newton fit in \boldsymbol{p} reaches the same fixed point, but
 the composition and the mean scale are coupled
 (I\_{pc}\neq\boldsymbol{0}), so that scheme converges only linearly.
 
+With the constant kept, and writing
+\boldsymbol{S}\_W=\boldsymbol{S}\_W(\boldsymbol{p}), the profile
+log-likelihood is
+
+\ell^{\ast}(\boldsymbol{p}) =-\frac{G}{2}\log
+Q(\boldsymbol{p})-\frac12\log\det\boldsymbol{S}\_W
++\frac{G}{2}\bigl(\log G-1-\log 2\pi\bigr). \tag{64}
+
+The package drops the term -(G/2)\log 2\pi of the Gaussian density (see
+the documentation of
+[`loglik_single_cell()`](https://bastienchassagnol.github.io/DeCovarT/reference/loglik_single_cell.md)),
+so its profile value differs from [Eq. 64](#eq-sc-profile-const) by that
+constant only. The constant (G/2)(\log G-1) comes from substituting
+\hat\phi=Q/G into [Eq. 61](#eq-sc-loglik). The ledger check V57b
+confirms both first-order conditions and this constant. The internal
+helper `.single_cell_scales_at_p()` recomputes \hat c and \hat\phi in
+closed form at every trial composition, and `profile = TRUE` is the
+default of
+[`deconvolute_single_cell()`](https://bastienchassagnol.github.io/DeCovarT/reference/deconvolute_single_cell.md).
+The scale factors c_i and \phi_i are nuisance parameters profiled out in
+this way; the optimiser calls an objective that already contains the
+profile, so there is no inner loop.
+
 ### Profile score and Hessian
 
 By the envelope theorem the profile score needs no derivative of the
@@ -1898,12 +1957,16 @@ c\\\tilde{\boldsymbol{\mu}}\_{\cdot
 j}^{\top}\boldsymbol{W}\hat{\boldsymbol{r}}
 +\tfrac12\hat{\boldsymbol{r}}^{\top}\boldsymbol{W}\boldsymbol{\Sigma}\_{W,j}\boldsymbol{W}\hat{\boldsymbol{r}}\Bigr)
 -\tfrac12\operatorname{tr}(\boldsymbol{W}\boldsymbol{\Sigma}\_{W,j}).
-\tag{63}
+\tag{65}
+
+The ledger check V57c compares the exact derivative of
+[Eq. 64](#eq-sc-profile-const) with [Eq. 65](#eq-sc-profile-score) at
+three rational points (G=3, J=2) and finds exact equality.
 
 Differentiating once more, with \boldsymbol{\eta}=(c,\phi) and
 \partial\hat{\boldsymbol{\eta}}/\partial\boldsymbol{p}^{\top}
 =-\boldsymbol{H}\_{\eta\eta}^{-1}\boldsymbol{H}\_{\eta p}, gives the
-Schur complement of the observed Hessian of [Eq. 60](#eq-sc-loglik) at
+Schur complement of the observed Hessian of [Eq. 61](#eq-sc-loglik) at
 the closed-form scales. With
 \boldsymbol{w}=\boldsymbol{W}\hat{\boldsymbol{r}},
 
@@ -1920,14 +1983,15 @@ j}^{\top}\boldsymbol{w}
 +\tfrac12\boldsymbol{w}^{\top}\boldsymbol{\Sigma}\_{W,j}\boldsymbol{w}\bigr),\\
 H\_{cc}&=-\boldsymbol{m}^{\top}\boldsymbol{W}\boldsymbol{m}/\phi, \qquad
 H\_{c\phi}=0, \qquad H\_{\phi\phi}=-\frac{G}{2\phi^{2}} . \end{aligned}
-\tag{64}
+\tag{66}
 
 H\_{c\phi}=-\boldsymbol{m}^{\top}\boldsymbol{w}/\phi^{2} and
 H\_{\phi\phi}=G/(2\phi^{2})-\hat{\boldsymbol{r}}^{\top}\boldsymbol{w}/\phi^{3}
 take these values only at \hat c and \hat\phi. \boldsymbol{H}\_{pp} is
 the Hessian in \boldsymbol{p} at fixed scales. The ILR [chain
 rule](https://bastienchassagnol.github.io/DeCovarT/articles/01-1-population-generative-optimisation.html#sec-chain-rule)
-then adds the curvature of the chart. Score and Hessian
+then adds the curvature of the inverse ILR transformation. Score and
+Hessian
 ([`gradient_profile_loglik_single_cell_ilr()`](https://bastienchassagnol.github.io/DeCovarT/reference/profile_loglik_single_cell_ilr.md),
 [`hessian_profile_loglik_single_cell_ilr()`](https://bastienchassagnol.github.io/DeCovarT/reference/profile_loglik_single_cell_ilr.md))
 were checked against Richardson-extrapolated numerical derivatives
@@ -1936,7 +2000,7 @@ types.
 
 ### Trust-region Newton
 
-Newton–Raphson maximises [Eq. 62](#eq-sc-profile) with that score and
+Newton–Raphson maximises [Eq. 63](#eq-sc-profile) with that score and
 Hessian, safeguarded by the PORT trust region of
 [`stats::nlminb()`](https://rdrr.io/r/stats/nlminb.html) ([R Core Team
 2026](#ref-R-base); [Gay 1983](#ref-gayAlgorithm611Subroutines1983)),
@@ -1957,12 +2021,13 @@ exactly by enumerating the active sets (J\le12). Dividing by
 c^{(0)}=\mathbf{1}^{\top}\boldsymbol{w} restores the sum-to-one
 constraint, and \boldsymbol{p}^{(0)} is floored at 10^{-3} and
 renormalised: a start with an exact zero has an infinite ILR coordinate,
-where the chart is flat and Newton–Raphson stalls. With known scales the
-start is the `lsei` estimate of \boldsymbol y/c, floored the same way,
-which is also the default of the population solvers. The equality
-\mathbf{1}^{\top}\boldsymbol{p}=1 can be imposed with c fixed only when
-c is known: with an unknown bulk scale, simplex least squares at c=1 is
-misspecified, and the free-scale form is the matching baseline.
+where the transformation is flat and Newton–Raphson stalls. With known
+scales the start is the `lsei` estimate of \boldsymbol y/c, floored the
+same way, which is also the default of the population solvers. The
+equality \mathbf{1}^{\top}\boldsymbol{p}=1 can be imposed with c fixed
+only when c is known: with an unknown bulk scale, simplex least squares
+at c=1 is misspecified, and the free-scale form is the matching
+baseline.
 
 \hat\phi\>0 needs residual degrees of freedom, so the fit requires G\>J.
 The maximum-likelihood divisor G biases \hat\phi downwards by about
@@ -1975,22 +2040,77 @@ fit is not the joint maximum; it is kept for comparison, and its
 variance needs the plug-in correction of
 [Sec. 4.4.3](#sec-plugin-uncertainty).
 
-### L-BFGS-B on the closure chart
+### L-BFGS-B in closure coordinates
 
-`deconvolute_single_cell(optimiser = "lbfgsb")` maximises the same
-profile log-likelihood on the closure chart
+[`deconvolute_single_cell()`](https://bastienchassagnol.github.io/DeCovarT/reference/deconvolute_single_cell.md)
+maximises the profile log-likelihood by L-BFGS-B by default, in closure
+coordinates
 \boldsymbol{p}=\boldsymbol{w}/\mathbf{1}^{\top}\boldsymbol{w},
 \boldsymbol{w}\ge\boldsymbol{0}, of the [population
 vignette](https://bastienchassagnol.github.io/DeCovarT/articles/01-1-population-generative-optimisation.html#sec-closure-box).
-The profile score [Eq. 63](#eq-sc-profile-score) is mapped to
+The profile score [Eq. 65](#eq-sc-profile-score) is mapped to
 \boldsymbol{w} by the closure gradient, and the scales stay concentrated
 out at every iterate. Every KKT point of the box in \boldsymbol{w} is a
 KKT point of the simplex problem, so a type absent from the bulk is
 estimated at an exact zero instead of being approached. At such an
 estimate the ILR coordinates and the Wald covariances are undefined and
 returned as `NA`; the profile interval and the boundary likelihood-ratio
-test remain available. Newton–Raphson on ILR stays the default; both
-solvers return the same estimate when the maximum is interior.
+test remain available. Both solvers return the same estimate when the
+maximum is interior, and L-BFGS-B is faster. `optimiser = "newton"`
+works in ILR coordinates and keeps the estimate inside the simplex: the
+Wald interval and the comparison of two groups need it. The population
+vignette gives the score transported to the closure coordinates,
+(\mathbf 1^{\top}\boldsymbol w)^{-1}(\mathbf I-\mathbf 1\boldsymbol
+p^{\top})\\\partial\ell/\partial\boldsymbol p ([closure
+coordinates](https://bastienchassagnol.github.io/DeCovarT/articles/01-1-population-generative-optimisation.html#eq-closure-gradient));
+here \partial\ell/\partial\boldsymbol p is the profile score
+[Eq. 65](#eq-sc-profile-score) (ledger V57d).
+
+### Pseudo-code of the fit and of the profile interval
+
+The sketch below follows the code. It is not executed. Both solvers
+maximise the same profile log-likelihood, but only Newton–Raphson uses
+its Hessian, and \lambda is chosen before the fit, so it is not an
+input.
+
+``` text
+# deconvolute_single_cell()
+#   inputs:  y (length G), mu_tilde (G x J), Sigma_W (J PD matrices),
+#            optimiser in {"lbfgsb" (default), "newton"}; requires G > J
+#   output:  p, c, phi, a = phi / c, n = c^2 / phi
+
+profile(p):
+  scales <- closed_form_scales(p)       # c_hat, phi_hat; no inner loop
+  if c_hat <= 0 or phi_hat <= 0: return -Inf   # excluded, not projected
+  return loglik(p, c_hat, phi_hat)      # score by the envelope theorem
+
+fit_bulk():
+  p0 <- NNLS start with a free scale, floored at 1e-3 and renormalised
+  for each start in (p0, extra starts):
+    lbfgsb:  w >= 0, p = w / sum(w), L-BFGS-B on profile(p)
+    newton:  p = softmax(V rho), trust-region Newton on profile(p)
+  keep the start with the best log-likelihood
+
+# profile_interval(j, level = 0.95)
+  l_max <- profile(p_hat)
+  for u in grid:
+    l_u <- max profile(p) subject to p[j] = u, sum(p) = 1
+    D(u) <- 2 * (l_max - l_u)
+  return {u : D(u) <= qchisq(level, 1)}
+```
+
+The profile log-likelihood is -\infty where \hat c\le0 or \hat\phi\le0.
+The L-BFGS-B objective also returns -\infty when evaluating the
+log-likelihood raises an error. Such points are excluded from the
+search, not projected back. The multi-start fit
+(`multistart_population(solver = deconvolute_single_cell)`) keeps the
+start with the best log-likelihood. The simplex has dimension J-1, and
+fixing p_j=u adds one constraint, so the restricted fit has J-2 free
+proportions plus the two scale factors. That J-2 is the dimension of the
+restricted problem; the test has one degree of freedom, and the interior
+cutoff is the \chi^{2}\_{1} quantile. For J=3 one proportion stays free.
+For J=2 fixing p_j=u fixes the other proportion, and only the scale
+factors are re-estimated.
 
 ## Population and single-cell variance
 
@@ -1998,8 +2118,9 @@ The single-cell law of this vignette and the purified-profile
 (population) law are two members of one model class with two generative
 mechanisms: fixed numbers of independent cells added, and random
 population profiles weighted by p_j. Their covariances, the anchor that
-equates them at one composition, the hierarchical limit, and the mean
-and covariance parts of their information are compared in
+equates them at one composition, the hierarchical limit, and the
+Mahalanobis and covariance-derivative terms of their information are
+compared in
 [2.3](https://bastienchassagnol.github.io/DeCovarT/articles/02-3-population-single-cell-bridge.html#sec-fisher-bridge).
 
 ## References

@@ -8,11 +8,11 @@ optimisation. [Sec. 1](#sec-naive-model) states the model and its
 parametrisation. [Sec. 3](#sec-unconstrained) derives the analytic
 first- and second-order derivatives with respect to the ambient
 proportions \boldsymbol{p}, and [Sec. 4](#sec-constrained) maps them to
-the isometric log-ratio (ILR) chart that the Newton–Raphson solver uses.
-That section also compares the softmax, additive, centred and isometric
-log-ratio charts and explains why the solver uses ILR.
-[Sec. 5](#sec-closure-box) describes the second solver, L-BFGS-B on the
-closure of the non-negative orthant, which reaches the faces of the
+the isometric log-ratio (ILR) transformation that the Newton–Raphson
+solver uses. That section also compares the softmax, additive, centred
+and isometric log-ratio transformations and explains why the solver uses
+ILR. [Sec. 5](#sec-closure-box) describes the second solver, L-BFGS-B on
+the closure of the non-negative orthant, which reaches the faces of the
 simplex exactly. Package entry points are
 [`gradient_loglik_unconstrained()`](https://bastienchassagnol.github.io/DeCovarT/reference/gradient_loglik_unconstrained.md),
 [`hessian_loglik_unconstrained()`](https://bastienchassagnol.github.io/DeCovarT/reference/hessian_loglik_unconstrained.md),
@@ -126,12 +126,12 @@ and
 >   \boldsymbol{\Omega}(\boldsymbol{p})=\boldsymbol{\Sigma}(\boldsymbol{p})^{-1}.
 > - \boldsymbol{p}: proportions on the open simplex (ambient score
 >   equations treat them as free coordinates in (0,1)^{J}).
-> - \boldsymbol{\rho}\in\mathbb{R}^{J-1}: ILR coordinates (Helmert chart
->   \mathbf{V}),
+> - \boldsymbol{\rho}\in\mathbb{R}^{J-1}: ILR coordinates (Helmert
+>   transformation \mathbf{V}),
 >   \boldsymbol{p}=\operatorname{softmax}(\mathbf{V}\boldsymbol{\rho}).
->   The manuscript DAG uses the same letter for the ALR chart; here
->   \boldsymbol{\rho} denotes the ILR coordinates used by the solvers,
->   and \boldsymbol{\rho}^{\mathrm{alr}} the ALR coordinates
+>   The manuscript DAG uses the same letter for the ALR transformation;
+>   here \boldsymbol{\rho} denotes the ILR coordinates used by the
+>   solvers, and \boldsymbol{\rho}^{\mathrm{alr}} the ALR coordinates
 >   ([Sec. 4.1](#sec-simplex-notation)).
 
 ## The naive model and its parametrisation
@@ -141,7 +141,8 @@ The released model treats the reference moments
 known and ignores every technical scale of single-cell data (the
 [single-cell generative and optimisation
 vignette](https://bastienchassagnol.github.io/DeCovarT/articles/02-1-single-cell-generative-optimisation.md)
-adds them). The simplex is handled by a chart, not by constraints:
+adds them). The simplex is handled by a transformation, not by
+constraints:
 
 \boldsymbol{p}=\boldsymbol{\psi}(\boldsymbol{\rho})=\operatorname{softmax}(\mathbf{V}\boldsymbol{\rho}),
 \qquad
@@ -375,22 +376,23 @@ with penalties or barriers, or enforce it exactly with projections and
 Karush–Kuhn–Tucker (KKT) conditions. DeCovarT uses the first route: a
 C^{2} diffeomorphism from free Euclidean coordinates onto the open
 simplex, so every Newton step stays feasible by construction. Four such
-charts are common: the softmax, the additive log-ratio (ALR), the
-centred log-ratio (CLR) and the isometric log-ratio (ILR). This section
-defines the notation they share ([Sec. 4.1](#sec-simplex-notation)),
-presents each chart ([Sec. 4.2](#sec-lse)–[Sec. 4.5](#sec-ilr)),
-explains why DeCovarT uses ILR ([Sec. 4.6](#sec-chart-choice)) and
-compares the four side by side ([Sec. 4.7](#sec-chart-comparison)). The
-derivatives of the ILR chart ([Sec. 4.8](#sec-ilr-deriv),
+transformations are common: the softmax, the additive log-ratio (ALR),
+the centred log-ratio (CLR) and the isometric log-ratio (ILR). This
+section defines the notation they share
+([Sec. 4.1](#sec-simplex-notation)), presents each transformation
+([Sec. 4.2](#sec-lse)–[Sec. 4.5](#sec-ilr)), explains why DeCovarT uses
+ILR ([Sec. 4.6](#sec-chart-choice)) and compares the four side by side
+([Sec. 4.7](#sec-chart-comparison)). The derivatives of the ILR
+transformation ([Sec. 4.8](#sec-ilr-deriv),
 [Sec. 4.9](#sec-chain-rule)), their link to the Lagrangian
-([Sec. 4.10](#sec-kkt)) and perspectives on Bayesian charts and exact
-zeros ([Sec. 4.11](#sec-structural-zeros)) follow.
+([Sec. 4.10](#sec-kkt)) and perspectives on Bayesian transformations and
+exact zeros ([Sec. 4.11](#sec-structural-zeros)) follow.
 
 The compositional background is chapter 4 of *Modelling and Analysis of
 Compositional Data* ([Pawlowsky-Glahn et al.
 2015](#ref-CoordinateRepresentation2015)), cited below by page.
 
-**TODO: the local quadratic, before the charts.**
+**TODO: the local quadratic, before the transformations.**
 
 [Munshi, *The optimisation
 problem*](https://dipakmunshi87.github.io/ML_Stat_Notes/optimisation.html#p1),
@@ -403,10 +405,10 @@ point is global. The condition number of the Hessian is how stretched
 that bowl is, and it sets the speed of gradient descent. The score and
 Hessian of this section are that local picture on the simplex. Equality
 and inequality constraints are deferred there to the Lagrange and KKT
-chapter; the ILR chart removes them, so the stationary equation is
-solved in \boldsymbol{\rho} with no multiplier.
+chapter; the ILR transformation removes them, so the stationary equation
+is solved in \boldsymbol{\rho} with no multiplier.
 
-### Notation for compositions and charts
+### Notation for compositions and transformations
 
 | Symbol | Meaning |
 |:---|:---|
@@ -417,13 +419,13 @@ solved in \boldsymbol{\rho} with no multiplier.
 | \log\boldsymbol{p}, \exp\boldsymbol{z} | applied component by component |
 | g(\boldsymbol{p})=\bigl(\prod\_{j}p\_{j}\bigr)^{1/J} | geometric mean |
 | \operatorname{softmax}(\boldsymbol{z})=\mathcal{C}(\exp\boldsymbol{z}) | closure of exponentiated scores \boldsymbol{z}\in\mathbb{R}^{J} |
-| \boldsymbol{\psi} | a chart: a smooth bijection from free coordinates onto \mathring{\Delta}^{J-1} |
+| \boldsymbol{\psi} | a transformation: a smooth bijection from free coordinates onto \mathring{\Delta}^{J-1} |
 | \boldsymbol{z}\in\mathbb{R}^{J}, \boldsymbol{\rho}^{\mathrm{alr}}\in\mathbb{R}^{J-1}, \boldsymbol{\xi}\in\mathbf{1}\_{J}^{\perp}, \boldsymbol{\rho}\in\mathbb{R}^{J-1} | softmax scores, ALR coordinates (reference J unless a superscript names it), CLR and ILR coordinates |
-| \mathbf{V}\in\mathbb{R}^{J\times(J-1)} | Helmert basis of the ILR chart ([Sec. 4.5.1](#sec-helmert)) |
+| \mathbf{V}\in\mathbb{R}^{J\times(J-1)} | Helmert basis of the ILR transformation ([Sec. 4.5.1](#sec-helmert)) |
 | \mathbf{D}\_{r}\in\mathbb{R}^{(J-1)\times J} | ALR contrast with reference r: rows \boldsymbol{e}\_{j}^{\mathsf{T}}-\boldsymbol{e}\_{r}^{\mathsf{T}}, j\neq r |
 | \mathbf{S}(\boldsymbol{p})=\operatorname{diag}(\boldsymbol{p})-\boldsymbol{p}\boldsymbol{p}^{\mathsf{T}} | Jacobian of the softmax at \boldsymbol{p} |
 
-Table 1: Notation for compositions and their charts.
+Table 1: Notation for compositions and their transformations.
 
 **The closure operator.** \mathcal{C} rescales any positive vector to
 unit sum. It discards the total and keeps the relative sizes:
@@ -437,7 +439,7 @@ here.
 - Only scale-free functions of \boldsymbol{p} are meaningful, and the
   log-ratios \log(p\_{j}/p\_{\ell}) are the simplest. A constant added
   to \log\boldsymbol{p} does not change the composition, so every
-  log-ratio chart must cancel the direction \mathbf{1}\_{J}.
+  log-ratio transformation must cancel the direction \mathbf{1}\_{J}.
 - Closure creates dependence. Library-size normalisation of counts is a
   closure, and it induces negative covariances between parts that need
   not exist in the absolute abundances.
@@ -451,9 +453,9 @@ of scalar multiplication, and the inner product is
 \langle\boldsymbol{x},\boldsymbol{y}\rangle\_{a}
 =\operatorname{clr}(\boldsymbol{x})^{\mathsf{T}}\operatorname{clr}(\boldsymbol{y})
 ([Pawlowsky-Glahn et al. 2015](#ref-CoordinateRepresentation2015),
-Property 4.2, p. 35). The log-ratio charts below are linear maps for
-this structure; they differ in whether they also preserve its inner
-product.
+Property 4.2, p. 35). The log-ratio transformations below are linear
+maps for this structure; they differ in whether they also preserve its
+inner product.
 
 ### Softmax and log-sum-exp
 
@@ -484,7 +486,7 @@ common factor e^{c}. Accordingly
 has rank J-1, and the Hessian of
 \ell(\operatorname{softmax}(\boldsymbol{z})) has a zero eigenvalue along
 \mathbf{1}\_{J}: a Newton system in \boldsymbol{z} is singular. The
-three log-ratio charts are three ways to remove this redundant
+three log-ratio transformations are three ways to remove this redundant
 direction. Each writes
 \boldsymbol{p}=\operatorname{softmax}(\mathbf{B}\boldsymbol{\theta})
 with \boldsymbol{\theta}\in\mathbb{R}^{J-1} and a matrix
@@ -493,7 +495,7 @@ with \boldsymbol{\theta}\in\mathbb{R}^{J-1} and a matrix
 constrains the scores to sum to zero, and ILR spans
 \mathbf{1}\_{J}^{\perp} with an orthonormal basis.
 
-### Additive log-ratio chart
+### Additive log-ratio transformation
 
 Pin a reference cell type r, by default the last one (r=J). The ALR
 coordinates and their inverse, the *additive logistic* transform, are
@@ -512,7 +514,7 @@ The “1” in the denominator is the reference part; the word *additive*
 refers to the sum of exponentials in that denominator, not to the
 Aitchison perturbation ([Pawlowsky-Glahn et al. 2015,
 47](#ref-CoordinateRepresentation2015)). The package solvers use the
-isometric chart below, not this additive one. The Jacobian of
+isometric transformation below, not this additive one. The Jacobian of
 [Eq. 13](#eq-alr-maps) is the softmax Jacobian with the reference column
 dropped, \partial
 p\_{j}/\partial\rho^{\mathrm{alr}}\_{a}=p\_{j}(\delta\_{ja}-p\_{a}) for
@@ -559,21 +561,21 @@ a=1,\ldots,J-1.
 > that is
 > \rho^{\mathrm{alr},1}\_{1}=\rho^{\mathrm{alr}}\_{2}-\rho^{\mathrm{alr}}\_{1}
 > and \rho^{\mathrm{alr},1}\_{2}=-\rho^{\mathrm{alr}}\_{1}. The two
-> charts are related by the matrix
+> transformations are related by the matrix
 > \bigl(\begin{smallmatrix}-1&1\\-1&0\end{smallmatrix}\bigr), which is
 > invertible but not orthogonal: its singular values are 1.618 and
 > 0.618, so it stretches some directions 2.6 times more than others.
 
-**What the reference changes, and what it does not.** All ALR charts
-describe the same family of compositions; only the coordinates differ.
-[Sec. 4.6](#sec-chart-choice) shows that the estimate
-\hat{\boldsymbol{p}}, the maximised log-likelihood and the delta-method
-covariance of \hat{\boldsymbol{p}} do not depend on the reference. The
-numerical geometry does: ALR coordinates refer to an oblique,
-non-orthogonal basis of the simplex ([Pawlowsky-Glahn et al. 2015,
-47](#ref-CoordinateRepresentation2015)), so Euclidean lengths, angles
-and Hessian condition numbers in \boldsymbol{\rho}^{\mathrm{alr}} change
-with the reference.
+**What the reference changes, and what it does not.** All ALR
+transformations describe the same family of compositions; only the
+coordinates differ. [Sec. 4.6](#sec-chart-choice) shows that the
+estimate \hat{\boldsymbol{p}}, the maximised log-likelihood and the
+delta-method covariance of \hat{\boldsymbol{p}} do not depend on the
+reference. The numerical geometry does: ALR coordinates refer to an
+oblique, non-orthogonal basis of the simplex ([Pawlowsky-Glahn et al.
+2015, 47](#ref-CoordinateRepresentation2015)), so Euclidean lengths,
+angles and Hessian condition numbers in \boldsymbol{\rho}^{\mathrm{alr}}
+change with the reference.
 
 ### Centred log-ratio coefficients
 
@@ -600,14 +602,14 @@ change when a subcomposition is analysed ([Pawlowsky-Glahn et al. 2015,
 \boldsymbol{\xi}\in\mathbb{R}^{J} is the over-parametrised softmax of
 [Sec. 4.2](#sec-lse) again.
 
-CLR is nevertheless the hub between the other charts. Since
+CLR is nevertheless the hub between the other transformations. Since
 \mathbf{D}\_{r}\mathbf{1}\_{J}=\boldsymbol{0} and
 \mathbf{V}^{\mathsf{T}}\mathbf{1}\_{J}=\boldsymbol{0}, both ALR and ILR
 are linear images of CLR:
 \boldsymbol{\rho}^{\mathrm{alr}}=\mathbf{D}\_{r}\boldsymbol{\xi} and
 \boldsymbol{\rho}=\mathbf{V}^{\mathsf{T}}\boldsymbol{\xi}.
 
-### Isometric log-ratio chart
+### Isometric log-ratio transformation
 
 ILR expresses \boldsymbol{\xi} in an orthonormal basis of the hyperplane
 \mathbf{1}\_{J}^{\perp} ([Egozcue et al.
@@ -631,8 +633,8 @@ In the book’s notation the contrast matrix is
 its Eq. (4.5); [Eq. 16](#eq-ilr-maps) is Eqs. (4.7)–(4.8)
 ([Pawlowsky-Glahn et al. 2015,
 36–37](#ref-CoordinateRepresentation2015)). ILR keeps the strengths of
-both previous charts: like ALR it gives J-1 unconstrained coordinates,
-and like CLR it preserves the Aitchison geometry, now with
+both previous transformations: like ALR it gives J-1 unconstrained
+coordinates, and like CLR it preserves the Aitchison geometry, now with
 d\_{a}(\boldsymbol{x},\boldsymbol{y})
 =\lVert\operatorname{ilr}(\boldsymbol{x})-\operatorname{ilr}(\boldsymbol{y})\rVert
 (Property 4.5, p. 37). No cell type is a reference. Package helpers
@@ -648,7 +650,7 @@ log-sum-exp softmax, matching the
 
 #### The Helmert basis: definition, role and use
 
-**Definition.** The ILR chart needs one orthonormal basis of
+**Definition.** The ILR transformation needs one orthonormal basis of
 \mathbf{1}\_{J}^{\perp}; there are infinitely many. The Helmert basis is
 the one with a closed form. Column k=1,\ldots,J-1 of
 [`helmert_basis()`](https://bastienchassagnol.github.io/DeCovarT/reference/helmert_basis.md)
@@ -732,16 +734,16 @@ gives coordinates with a biological reading. Any such basis is
 
 ![](figures/ilr_isometry_gram_schmidt.png)
 
-Figure 1: The ILR chart is an isometry from the simplex to Euclidean
-space. **A** (J=2): the simplex is a segment and the ILR chart a line;
-equally spaced values of \rho (colour) map to compositions that crowd
-towards the vertices. **B** (J=3): lines of constant \rho\_{1} (solid)
-and \rho\_{2} (dotted) on the ternary triangle, the composition
-(0.5,0.3,0.2) and two segments of Aitchison length 1, one near the
-barycentre (green) and one near the vertex p\_{3}=1 (gold). **C**: the
-same objects in ILR coordinates, where the grid is orthonormal and both
-segments have Euclidean length 1. **D**: in the plane orthogonal to
-\mathbf{1}\_{3}, Gram–Schmidt applied to
+Figure 1: The ILR transformation is an isometry from the simplex to
+Euclidean space. **A** (J=2): the simplex is a segment and the ILR
+transformation a line; equally spaced values of \rho (colour) map to
+compositions that crowd towards the vertices. **B** (J=3): lines of
+constant \rho\_{1} (solid) and \rho\_{2} (dotted) on the ternary
+triangle, the composition (0.5,0.3,0.2) and two segments of Aitchison
+length 1, one near the barycentre (green) and one near the vertex
+p\_{3}=1 (gold). **C**: the same objects in ILR coordinates, where the
+grid is orthonormal and both segments have Euclidean length 1. **D**: in
+the plane orthogonal to \mathbf{1}\_{3}, Gram–Schmidt applied to
 \boldsymbol{a}\_{1}=\boldsymbol{e}\_{1}-\boldsymbol{e}\_{2} and
 \boldsymbol{a}\_{2}=\boldsymbol{e}\_{2}-\boldsymbol{e}\_{3} normalises
 \boldsymbol{a}\_{1} into \boldsymbol{v}\_{1}, removes from
@@ -755,9 +757,9 @@ images of the canonical vectors. Script:
 applied to the successive differences
 \boldsymbol{e}\_{k}-\boldsymbol{e}\_{k+1}, which span
 \mathbf{1}\_{J}^{\perp}, returns exactly the columns of
-[Eq. 17](#eq-helmert-columns) for every J (panel D); the resulting chart
-is isometric, so equal Aitchison lengths become equal Euclidean lengths
-(panels B–C).
+[Eq. 17](#eq-helmert-columns) for every J (panel D); the resulting
+transformation is isometric, so equal Aitchison lengths become equal
+Euclidean lengths (panels B–C).
 
 > **Example 2 (ILR in both directions for
 > \boldsymbol{p}=(0.5,0.3,0.2))**
@@ -840,22 +842,22 @@ is isometric, so equal Aitchison lengths become equal Euclidean lengths
 > \boldsymbol{\rho}-space maps to a unique composition in the open
 > simplex, and conversely.
 
-### Why DeCovarT uses the ILR chart
+### Why DeCovarT uses the ILR transformation
 
-The question is which chart to optimise in, given that all of them
-describe the same model. Two kinds of invariance answer it: statistical
-invariance, which every chart has, and numerical invariance, which only
-ILR has under a change of convention.
+The question is which transformation to optimise in, given that all of
+them describe the same model. Two kinds of invariance answer it:
+statistical invariance, which every transformation has, and numerical
+invariance, which only ILR has under a change of convention.
 
-**Statistical invariance holds for every chart.** Let
+**Statistical invariance holds for every transformation.** Let
 \boldsymbol{\theta}'=\mathbf{A}\boldsymbol{\theta} be any invertible
 linear change of coordinates, for instance between ILR and ALR
 (\boldsymbol{\rho}^{\mathrm{alr}}=\mathbf{A}\_{r}\boldsymbol{\rho} with
 \mathbf{A}\_{r}=\mathbf{D}\_{r}\mathbf{V}) or between two ALR
 references. The likelihood is a function of \boldsymbol{p} alone, so the
 maximiser is equivariant and \hat{\boldsymbol{p}} and
-\ell(\hat{\boldsymbol{p}}) are the same in every chart. The delta method
-is invariant too: the Jacobian becomes
+\ell(\hat{\boldsymbol{p}}) are the same in every transformation. The
+delta method is invariant too: the Jacobian becomes
 \mathbf{J}\_{\boldsymbol{\psi}}\mathbf{A}^{-1} and the information
 \mathbf{A}^{-\mathsf{T}}\mathcal{I}\mathbf{A}^{-1}, so
 
@@ -876,12 +878,13 @@ invariance, because the Newton step is invariant under affine changes of
 coordinates ([Boyd et al. 2004](#ref-boydConvexOptimization2004),
 sec. 9.5).
 
-**Numerical invariance differs.** What changes with the chart is the
-Euclidean geometry the solver sees: gradient norms, damping, stopping
-rules and the condition number of the Hessian, which controls the
-floating-point accuracy of every linear solve and of \mathcal{I}^{-1}.
+**Numerical invariance differs.** What changes with the transformation
+is the Euclidean geometry the solver sees: gradient norms, damping,
+stopping rules and the condition number of the Hessian, which controls
+the floating-point accuracy of every linear solve and of
+\mathcal{I}^{-1}.
 
-> **Proposition 2 (Conditioning under a change of chart)**
+> **Proposition 2 (Conditioning under a change of transformation)**
 >
 > 1.  *ILR.* Any two orthonormal bases of \mathbf{1}\_{J}^{\perp}
 >     satisfy \mathbf{V}^{\star}=\mathbf{V}Q with
@@ -945,20 +948,21 @@ These differences affect the solver, not the target:
 | Spherical trust region, isotropic damping \mathbf{H}-\mu\mathbf{I} | invariant | changed |
 | Hessian condition number, accuracy of \mathcal{I}^{-1} | invariant | changed by a factor up to J |
 
-Table 3: Which parts of the optimisation depend on the chart convention.
+Table 3: Which parts of the optimisation depend on the transformation
+convention.
 
 The default solver is Newton–Raphson on \boldsymbol{\rho}
 ([`deconvolute_ratios_Newton_Raphson()`](https://bastienchassagnol.github.io/DeCovarT/reference/deconvolute_ratios_Marquardt_Levenberg.md)),
 a second-order ascent that uses the analytic ILR score and Hessian of
 [Theorem 3](#thm-chain-rule). Its pure Newton direction is the same in
-every chart; its safeguards, a spherical trust region and Euclidean
-step-length tolerances in
+every transformation; its safeguards, a spherical trust region and
+Euclidean step-length tolerances in
 [`stats::nlminb()`](https://rdrr.io/r/stats/nlminb.html), are unchanged
 by a rotation of the ILR basis but not by a change of ALR reference.
 
 > **Note 5: Decision: DeCovarT optimises in ILR coordinates**
 >
-> ILR is the only chart of the four that is minimal (J-1 free
+> ILR is the only transformation of the four that is minimal (J-1 free
 > coordinates), free of a privileged cell type and isometric for the
 > Aitchison geometry. A change of its convention, the order of cell
 > types or a different balance basis, is an orthogonal rotation, which
@@ -970,15 +974,15 @@ by a rotation of the ILR basis but not by a change of ALR reference.
 > kept for comparison with multinomial-logit models, which use a
 > reference category.
 
-### Side-by-side comparison of the four charts
+### Side-by-side comparison of the four transformations
 
 | Property | Softmax | ALR | CLR | ILR |
 |:---|:---|:---|:---|:---|
 | Coordinates | \boldsymbol{z}\in\mathbb{R}^{J} | \boldsymbol{\rho}^{\mathrm{alr}}=\mathbf{D}\_{r}\log\boldsymbol{p}\in\mathbb{R}^{J-1} | \boldsymbol{\xi}=\mathbf{H}\_{J}\log\boldsymbol{p}, with \mathbf{1}^{\mathsf{T}}\boldsymbol{\xi}=0 | \boldsymbol{\rho}=\mathbf{V}^{\mathsf{T}}\log\boldsymbol{p}\in\mathbb{R}^{J-1} |
 | Inverse map | \operatorname{softmax}(\boldsymbol{z}) | \operatorname{softmax}(\boldsymbol{\rho}^{\mathrm{alr}},0) | \operatorname{softmax}(\boldsymbol{\xi}) | \operatorname{softmax}(\mathbf{V}\boldsymbol{\rho}) |
-| Feasible after inverse map | yes | yes | yes | yes |
+| Feasible after inverse transformation | yes | yes | yes | yes |
 | Free and minimal (J-1 coordinates) | no: one redundant direction | yes | no: J coordinates on a hyperplane | yes |
-| Jacobian of the inverse map | rank J-1 out of J | full rank | full rank on \mathbf{1}^{\perp} only | full rank |
+| Jacobian of the inverse transformation | rank J-1 out of J | full rank | full rank on \mathbf{1}^{\perp} only | full rank |
 | Privileged cell type | none | the reference r | none | none (order fixes the balances) |
 | Isometry with Aitchison geometry | no | no (oblique basis) | yes | yes |
 | Change of convention | not applicable | oblique, \kappa(\mathbf{A}\_{r})=\sqrt{J} | not applicable | orthogonal rotation |
@@ -987,13 +991,14 @@ by a rotation of the ILR basis but not by a change of ALR reference.
 | Reading of a coordinate | none (shift-invariant) | log-ratio to the reference | log-ratio to the geometric mean | balance between groups |
 | Typical use | neural networks, mixture weights | reference-category regression | exploration, visualisation | likelihood inference, optimisation |
 
-Table 4: Four charts for the unit-simplex constraint.
+Table 4: Four transformations for the unit-simplex constraint.
 
-All four charts guarantee feasibility, and none reaches a face of the
-simplex at finite coordinates. For likelihood inference ILR is usually
-the best suited: it is the only chart that is at once minimal, symmetric
-in the cell types and isometric, which is why Egozcue et al. introduced
-it to avoid the drawbacks of both ALR and CLR ([Egozcue et al.
+All four transformations guarantee feasibility, and none reaches a face
+of the simplex at finite coordinates. For likelihood inference ILR is
+usually the best suited: it is the only transformation that is at once
+minimal, symmetric in the cell types and isometric, which is why Egozcue
+et al. introduced it to avoid the drawbacks of both ALR and CLR
+([Egozcue et al.
 2003](#ref-egozcueIsometricLogratioTransformations2003);
 [Pawlowsky-Glahn et al. 2015, 33](#ref-CoordinateRepresentation2015)).
 Its cost is interpretation: a balance is less direct than a ratio to one
@@ -1058,9 +1063,9 @@ Euclidean coordinates.
 > Hessian. Omitting the second summand is a common bug when porting
 > first-order code to Newton methods.
 
-### Lagrangian, KKT conditions and what the ILR chart removes
+### Lagrangian, KKT conditions and what the ILR transformation removes
 
-Without a chart, the estimation problem is
+Without a transformation, the estimation problem is
 
 \max\_{\boldsymbol{p}\in\mathbb{R}^{J}}\\ \ell(\boldsymbol{p})
 \quad\text{subject to}\quad
@@ -1095,7 +1100,7 @@ every local maximiser satisfies the KKT conditions ([Boyd et al.
   =\lambda-\nu\_{j}\le\lambda. Adding some of type j would not increase
   the likelihood.
 
-**The chart removes the multiplier.** Because
+**The transformation removes the multiplier.** Because
 \mathbf{S}(\boldsymbol{p})\mathbf{1}\_{J}=\boldsymbol{p}-\boldsymbol{p}(\mathbf{1}\_{J}^{\mathsf{T}}\boldsymbol{p})=\boldsymbol{0},
 the ILR score of [Eq. 23](#eq-chain-first) ignores any multiple of
 \mathbf{1}\_{J} added to the ambient score:
@@ -1162,12 +1167,12 @@ sufficient condition
 \boldsymbol{d}^{\mathsf{T}}\mathbf{H}\_{\boldsymbol{p}}\boldsymbol{d}\<0
 for all \boldsymbol{d}\neq\boldsymbol{0} with
 \mathbf{1}\_{J}^{\mathsf{T}}\boldsymbol{d}=0. Away from stationarity the
-curvature term must be kept: it is the price of a curved chart.
+curvature term must be kept: it is the price of a curved transformation.
 
-**What the chart cannot do.** For finite \boldsymbol{\rho} every p\_{j}
-is strictly positive, so the inequality multipliers \boldsymbol{\nu}
-never become active. A maximiser on a face of the simplex lies at
-infinity in \boldsymbol{\rho}: the iterates drift,
+**What the transformation cannot do.** For finite \boldsymbol{\rho}
+every p\_{j} is strictly positive, so the inequality multipliers
+\boldsymbol{\nu} never become active. A maximiser on a face of the
+simplex lies at infinity in \boldsymbol{\rho}: the iterates drift,
 \lVert\nabla\_{\boldsymbol{\rho}}\ell\rVert decays only through the
 factor \operatorname{diag}(\boldsymbol{p}) in
 [Eq. 27](#eq-ilr-score-kkt), and the Hessian becomes singular. The
@@ -1176,26 +1181,26 @@ benchmark reports the projected-gradient residual
 \lVert\Pi\_{\Delta}(\hat{\boldsymbol{p}}+\nabla\_{\boldsymbol{p}}\ell)-\hat{\boldsymbol{p}}\rVert,
 which is zero exactly at a KKT point, interior or not.
 
-### Perspectives: Bayesian charts and the simplex boundary
+### Perspectives: Bayesian transformations and the simplex boundary
 
 > **Note 7: Going further: priors on log-ratio coordinates and estimates
 > on a face**
 >
-> **What DeCovarT does today.** No chart above represents an exact zero
-> at finite coordinates, because each contains a logarithm. For a true
-> simplex face the package does **not** send \log 0 through the chart:
-> it fixes the inactive set, optimises ILR coordinates on the remaining
-> active face
+> **What DeCovarT does today.** No transformation above represents an
+> exact zero at finite coordinates, because each contains a logarithm.
+> For a true simplex face the package does **not** send \log 0 through
+> the transformation: it fixes the inactive set, optimises ILR
+> coordinates on the remaining active face
 > ([`restricted_mle_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/restricted_mle_population.md)),
 > and checks the KKT inequalities \partial\ell/\partial p\_{j}\le\lambda
 > of [Sec. 4.10](#sec-kkt) for the zero coordinates
 > ([`boundary_diagnostics()`](https://bastienchassagnol.github.io/DeCovarT/reference/boundary_diagnostics.md);
 > see also the MLE-properties vignette).
 >
-> **Bayesian versions of the same charts.** A log-ratio chart turns a
-> prior on the simplex into a prior on Euclidean coordinates, and the
-> Gaussian bulk likelihood then combines with standard tools
-> ([Pawlowsky-Glahn and Buccianti
+> **Bayesian versions of the same transformations.** A log-ratio
+> transformation turns a prior on the simplex into a prior on Euclidean
+> coordinates, and the Gaussian bulk likelihood then combines with
+> standard tools ([Pawlowsky-Glahn and Buccianti
 > 2011](#ref-pawlowsky-glahnCompositionalDataAnalysis2011)).
 >
 > - *Logistic-normal prior.* A Gaussian prior
@@ -1211,8 +1216,8 @@ which is zero exactly at a KKT point, interior or not.
 >   \boldsymbol{\rho}, a concave function that pushes the mode away from
 >   the boundary. Even the uniform prior
 >   (\boldsymbol{\alpha}=\mathbf{1}) is not flat in \boldsymbol{\rho},
->   so a posterior mode depends on the chart in which it is computed;
->   posterior means and intervals for \boldsymbol{p} do not.
+>   so a posterior mode depends on the transformation in which it is
+>   computed; posterior means and intervals for \boldsymbol{p} do not.
 > - *CLR or ILR regression.* Covariates enter linearly on the log-ratio
 >   scale,
 >   \boldsymbol{\rho}\_{i}=\mathbf{B}\boldsymbol{z}\_{i}+\boldsymbol{u}\_{i},
@@ -1234,7 +1239,7 @@ which is zero exactly at a KKT point, interior or not.
 >   the posterior probability that a cell type is absent becomes an
 >   output, alongside the boundary likelihood-ratio tests of the
 >   MLE-properties vignette.
-> - *Charts without a logarithm* reach the boundary at finite
+> - *Transformations without a logarithm* reach the boundary at finite
 >   coordinates, for instance the folded \alpha-transformation ([Tsagris
 >   and Stewart 2020](#ref-tsagrisFoldedModelCompositional2020)) or
 >   nonparametric regressions that admit exact zeros ([Tsagris et al.
@@ -1248,18 +1253,18 @@ which is zero exactly at a KKT point, interior or not.
 
 ## L-BFGS-B on the closure of the non-negative orthant
 
-The ILR chart maps the open simplex onto \mathbb{R}^{J-1}, so a
+The ILR transformation maps the open simplex onto \mathbb{R}^{J-1}, so a
 proportion that is exactly zero sits at infinity: a Newton step in
 \boldsymbol{\rho} can approach a face but never reach it
 ([Sec. 4.11](#sec-structural-zeros)). The second solver,
 [`deconvolute_ratios_L_BFGS_B()`](https://bastienchassagnol.github.io/DeCovarT/reference/deconvolute_ratios_Marquardt_Levenberg.md),
-uses a chart in which the faces are ordinary points of a box, so the
-bound handling of L-BFGS-B ([Byrd et al.
+uses a transformation in which the faces are ordinary points of a box,
+so the bound handling of L-BFGS-B ([Byrd et al.
 1995](#ref-byrdLimitedMemoryAlgorithm1995); [Zhu et al.
 1997](#ref-zhuAlgorithm778LBFGSB1997)) can place a proportion exactly at
 zero.
 
-### The closure chart
+### The closure coordinates
 
 Aitchison’s closure sends a non-negative weight vector to the simplex,
 
@@ -1274,11 +1279,11 @@ starting from \boldsymbol{w}^{(0)}=\boldsymbol{p}^{(0)}. Every feasible
 exactly, with no floor and no penalty.
 
 The objective \ell(\mathcal{C}(\boldsymbol{w})) does not change when
-\boldsymbol{w} is multiplied by a positive constant. The chart therefore
-has one flat direction, the ray through \boldsymbol{w}. That direction
-is harmless for a quasi-Newton method: the gradient is orthogonal to it
-(below), so no step moves along it and the curvature pairs of L-BFGS-B
-never see it.
+\boldsymbol{w} is multiplied by a positive constant. The closure
+therefore has one flat direction, the ray through \boldsymbol{w}. That
+direction is harmless for a quasi-Newton method: the gradient is
+orthogonal to it (below), so no step moves along it and the curvature
+pairs of L-BFGS-B never see it.
 
 ### Gradient
 
@@ -1320,19 +1325,20 @@ reported first-order residual ([Sec. 4.10](#sec-kkt)) is computed on
 
 ### Why not a stick-breaking box
 
-A stick-breaking chart, p_1=v_1, p_k=v_k\prod\_{l\<k}(1-v_l) and
-p_J=\prod\_{l\<J}(1-v_l) with \boldsymbol{v}\in\[0,1\]^{J-1}, also maps
-a box onto the closed simplex. It was tried and rejected. Once a stick
-is exhausted, the later coordinates no longer move \boldsymbol{p}: v_1=1
-gives \partial\boldsymbol{p}/\partial v_k=\boldsymbol{0} for every k\>1.
-These dead directions create box-KKT points in \boldsymbol{v} that are
-not KKT points in \boldsymbol{p}, and L-BFGS-B stopped at such spurious
-vertices. On a covariance-driven design (G=20, J=3, 60 bulk samples per
-composition), stick-breaking fell short of the best attainable
-log-likelihood by up to 2.19, with at least one unbalanced run in ten
-stuck at a vertex. Newton–Raphson on the ILR chart fell short by up to
-7.4 when the maximum lay on a face, because it can only approach that
-face. The closure chart fell short by at most 8\times10^{-4}.
+A stick-breaking transformation, p_1=v_1, p_k=v_k\prod\_{l\<k}(1-v_l)
+and p_J=\prod\_{l\<J}(1-v_l) with \boldsymbol{v}\in\[0,1\]^{J-1}, also
+maps a box onto the closed simplex. It was tried and rejected. Once a
+stick is exhausted, the later coordinates no longer move \boldsymbol{p}:
+v_1=1 gives \partial\boldsymbol{p}/\partial v_k=\boldsymbol{0} for every
+k\>1. These dead directions create box-KKT points in \boldsymbol{v} that
+are not KKT points in \boldsymbol{p}, and L-BFGS-B stopped at such
+spurious vertices. On a covariance-driven design (G=20, J=3, 60 bulk
+samples per composition), stick-breaking fell short of the best
+attainable log-likelihood by up to 2.19, with at least one unbalanced
+run in ten stuck at a vertex. Newton–Raphson on the ILR transformation
+fell short by up to 7.4 when the maximum lay on a face, because it can
+only approach that face. L-BFGS-B in closure coordinates fell short by
+at most 8\times10^{-4}.
 
 ### What it replaces
 
@@ -1344,17 +1350,15 @@ covariance \boldsymbol{\Sigma}(\boldsymbol{p}) both carry a free scale
 c, so that solver fitted a different model, a free-scale fit
 renormalised afterwards, much as non-negative least squares followed by
 renormalisation is a free-scale least-squares fit. Its estimate was not
-a stationary point of the simplex problem. The closure chart evaluates
-\ell at \mathcal{C}(\boldsymbol{w}) only, so the likelihood is the
-stated one at every iterate.
+a stationary point of the simplex problem. L-BFGS-B in closure
+coordinates evaluates \ell at \mathcal{C}(\boldsymbol{w}) only, so the
+likelihood is the stated one at every iterate.
 
 > **Numerical speed-ups and solver safeguards**
 >
-> The analytic maps above are only half of a usable optimiser. Practical
-> bottlenecks that showed up on the hybrid scenario in
-> [Covariance-driven hybrid
-> scenario](https://bastienchassagnol.github.io/DeCovarT/articles/R2-covariance-driven.html#sec-hybrid-deconvolution)
-> live in `R/02_02_population_decovart_estimate_ratios.R`.
+> The analytic maps above are only half of a usable optimiser. The
+> practical bottlenecks met with G=20 genes and J=3 cell types are
+> handled in `R/02_02_population_decovart_estimate_ratios.R`.
 >
 > ------------------------------------------------------------------------
 >
@@ -1399,7 +1403,7 @@ stated one at every iterate.
 > #### Keep L-BFGS-B on the simplex
 >
 > [`deconvolute_ratios_L_BFGS_B()`](https://bastienchassagnol.github.io/DeCovarT/reference/deconvolute_ratios_Marquardt_Levenberg.md)
-> optimises the weights \boldsymbol{w} of the closure chart, not
+> optimises the weights \boldsymbol{w} of the closure coordinates, not
 > \boldsymbol{p} itself ([Sec. 5](#sec-closure-box)). The likelihood is
 > only ever evaluated at \mathcal{C}(\boldsymbol{w})\in\Delta^{J-1}, so
 > the mixture covariance \boldsymbol{\Sigma}(\boldsymbol{p}) is that of

@@ -4,10 +4,8 @@
 >
 > The simulations of this package need cell-type covariances whose
 > geometry is set by design, not inherited from a random graph. This
-> vignette gives the generators of the matched core experiment
-> ([§2.4](https://bastienchassagnol.github.io/DeCovarT/articles/R2-matched-core.md))
-> and of the reference-estimation experiment ([§2.4, reference
-> estimation](https://bastienchassagnol.github.io/DeCovarT/articles/R4-reference-estimation.md)):
+> vignette gives the generators of the advanced simulation experiment
+> ([R2-advanced-simulation](https://bastienchassagnol.github.io/DeCovarT/articles/R2-advanced-simulation.md)):
 >
 > 1.  [Sec. 1](#sec-cs-laws) states the two bulk laws the covariances
 >     enter;
@@ -19,7 +17,7 @@
 >     types;
 > 5.  [Sec. 5](#sec-cs-fcov) perturbs the covariances so that the share
 >     of the Fisher information carried by the covariance reaches a
->     target, with the mean information held fixed.
+>     target, with the Mahalanobis term held fixed.
 >
 > Mean profiles are in
 > [4.1](https://bastienchassagnol.github.io/DeCovarT/articles/04-1-synthetic-scenarios.html#sec-lr-block-mu),
@@ -134,11 +132,11 @@ bulks on common random numbers, with the correct marginal law for each.
 ## Volume, shape and orientation
 
 Every covariance has the eigendecomposition
-\boldsymbol\Sigma_j=\lambda_j\mathbf D_j\mathbf A_j\mathbf D_j^{\top},
-with volume \lambda_j=\|\boldsymbol\Sigma_j\|^{1/G} (the geometric mean
-of the eigenvalues), shape \mathbf A_j (diagonal, determinant one, the
-relative eigenvalues) and orientation \mathbf D_j (orthogonal, the
-eigenvectors). Celeux and Govaert
+\boldsymbol\Sigma_j=\nu_j\mathbf D_j\mathbf A_j\mathbf D_j^{\top}, with
+volume \nu_j=\|\boldsymbol\Sigma_j\|^{1/G} (the geometric mean of the
+eigenvalues), shape \mathbf A_j (diagonal, determinant one, the relative
+eigenvalues) and orientation \mathbf D_j (orthogonal, the eigenvectors).
+Celeux and Govaert
 ([1995](#ref-celeuxGaussianParsimoniousClustering1995)) built the
 parsimonious families of Gaussian model-based clustering on that
 decomposition: each of the three parts is equal across groups (E),
@@ -173,11 +171,11 @@ Table 2: Families drawn by
 The conclusion of Celeux and Govaert ([1995,
 792](#ref-celeuxGaussianParsimoniousClustering1995)) recommends the
 families with varying volumes and a common shape and orientation,
-\[\lambda_k\mathbf I\], \[\lambda_k\mathbf B\] and \[\lambda_k\mathbf
-C\], that is VII, VEI and VEE; EEV and VVE stay as the orientation and
-shape contrasts. Fitted with known labels, the ellipsoidal families
-whose `mclust` M-step inverts each type’s scatter matrix (VEE, EVE, VVE,
-EEV, VEV, EVV, VVV) need C_j\ge G+1 cells of each type, EEE needs
+\[\nu_k\mathbf I\], \[\nu_k\mathbf B\] and \[\nu_k\mathbf C\], that is
+VII, VEI and VEE; EEV and VVE stay as the orientation and shape
+contrasts. Fitted with known labels, the ellipsoidal families whose
+`mclust` M-step inverts each type’s scatter matrix (VEE, EVE, VVE, EEV,
+VEV, EVV, VVV) need C_j\ge G+1 cells of each type, EEE needs
 \sum_j(C_j-1)\ge G, and the diagonal and spherical families need
 C_j\ge2.
 [`family_minimum_cells()`](https://bastienchassagnol.github.io/DeCovarT/reference/family_minimum_cells.md)
@@ -187,13 +185,19 @@ returns these conditions and the free-parameter counts of their Table 1
 EEE has a special status. With
 \boldsymbol\Sigma\_{W,j}=\boldsymbol\Sigma for every type, the
 single-cell covariance \boldsymbol S_W(\boldsymbol p)=\boldsymbol\Sigma
-does not depend on the composition, and the covariance part of the
-single-cell information is zero; the population law still carries
+does not depend on the composition, and the covariance-derivative term
+of the single-cell information is zero; the population law still carries
 covariance information away from the barycentre
 ([2.3](https://bastienchassagnol.github.io/DeCovarT/articles/02-3-population-single-cell-bridge.html#sec-fisher-bridge)).
 EEV isolates the hypothesis that cell types differ by the orientation of
 their gene programmes while volume and shape stay comparable. That
 hypothesis is plausible; the simulations test it, they do not assume it.
+
+In unconstrained coordinates p_j, \partial\boldsymbol S_W/\partial
+p_j=\boldsymbol\Sigma\neq\mathbf 0 under EEE. Along any tangent
+direction \boldsymbol d with \mathbf 1^{\top}\boldsymbol d=0, the
+derivative is \sum_jd_j\boldsymbol\Sigma=\mathbf 0. It is therefore the
+tangent covariance information that vanishes.
 
 Show the code
 
@@ -222,10 +226,11 @@ apply a lower penalty when the covariance is estimated
 A cell of type j is the mean plus a size-like factor, a low-rank
 biological factor and an isotropic residual:
 
-\boldsymbol x_c=\tilde{\boldsymbol\mu}\_{\cdot j}+\tau\boldsymbol u_jt_c
-+\mathbf U_j\boldsymbol\Lambda^{1/2}\boldsymbol
-z_c+\boldsymbol\varepsilon_c, \qquad t_c\sim\mathcal N(0,1),\\
-\boldsymbol z_c\sim\mathcal N_d(\boldsymbol 0,\mathbf I),\\
+\boldsymbol x_c=\tilde{\boldsymbol\mu}\_{\cdot j}+\tau\boldsymbol
+u_j\zeta_c +\mathbf
+U_j\boldsymbol\Lambda^{1/2}\boldsymbol\xi_c+\boldsymbol\varepsilon_c,
+\qquad \zeta_c\sim\mathcal N(0,1),\\ \boldsymbol\xi_c\sim\mathcal
+N\_{d\_{\mathrm{lat}}}(\boldsymbol 0,\mathbf I),\\
 \boldsymbol\varepsilon_c\sim\mathcal N_G(\boldsymbol 0,\sigma^2\mathbf
 I), \tag{2}
 
@@ -242,10 +247,11 @@ j}/\lVert\tilde{\boldsymbol\mu}\_{\cdot j}\rVert . \tag{3}
   ([3.3](https://bastienchassagnol.github.io/DeCovarT/articles/03-3-measurement-expression-models.html#eq-count-covariance)).
   Adding a technical rank-one factor and, separately, a multiplicative
   size process would count that variation twice.
-- The biological subspace \mathbf U_j (G\times d, d=2 by default) is
-  orthogonal to every size direction. That is a convention that makes
-  the three parts of [Eq. 3](#eq-cs-factor) identifiable in the
-  simulation; it is not a statement about biology.
+- The biological subspace \mathbf U_j (G\times d\_{\mathrm{lat}},
+  d\_{\mathrm{lat}}=2 by default) is orthogonal to every size direction.
+  That is a convention that makes the three parts of
+  [Eq. 3](#eq-cs-factor) identifiable in the simulation; it is not a
+  statement about biology.
 - [`generate_factor_covariances()`](https://bastienchassagnol.github.io/DeCovarT/reference/generate_factor_covariances.md)
   returns the three parts separately, so their contribution to the
   Fisher information and to the estimation error can be read one by one.
@@ -254,21 +260,23 @@ Probabilistic principal component analysis is the special case \tau=0,
 \mathbf U_j\boldsymbol\Lambda\mathbf U_j^{\top}=\mathbf W\mathbf
 W^{\top} with a spherical residual; factor analysis replaces
 \sigma^2\mathbf I by a diagonal of uniquenesses (Murphy 2022, sect.
-20.2.1–20.2.2; Tipping and Bishop 1999). TODO-cite: Murphy 2022,
-Probabilistic Machine Learning: An Introduction, MIT Press, ISBN
-9780262046824; Tipping & Bishop 1999, JRSS-B 61(3):611–622,
-doi:10.1111/1467-9868.00196. Neither is in inst/REFERENCES.bib.
+20.2.1–20.2.2; Tipping and Bishop
+([1999](#ref-tippingProbabilisticPrincipalComponent1999))). TODO-cite:
+Murphy 2022, Probabilistic Machine Learning: An Introduction, MIT Press,
+ISBN 9780262046824; not in inst/REFERENCES.bib.
 
 ### Identifiability of the factors
 
 The loadings of a factor model are not identified: for any orthogonal
 \mathbf R, \mathbf W\mathbf R gives the same covariance \mathbf W\mathbf
-W^{\top}+\boldsymbol\Psi. A G\times d factor model therefore has
-G+Gd-d(d-1)/2 identifiable parameters, not G+Gd; the usual remedies are
-orthonormal loadings ordered by eigenvalue, a lower triangular loading
-matrix with a positive diagonal, sparsity priors, rotation criteria such
-as varimax, or non-Gaussian latent factors (Murphy 2022, sect. 20.2.4
-and its footnote 3).
+W^{\top}+\boldsymbol\Psi. A G\times d\_{\mathrm{lat}} factor model
+therefore has
+G+Gd\_{\mathrm{lat}}-d\_{\mathrm{lat}}(d\_{\mathrm{lat}}-1)/2
+identifiable parameters, not G+Gd\_{\mathrm{lat}}; the usual remedies
+are orthonormal loadings ordered by eigenvalue, a lower triangular
+loading matrix with a positive diagonal, sparsity priors, rotation
+criteria such as varimax, or non-Gaussian latent factors (Murphy 2022,
+sect. 20.2.4 and its footnote 3).
 
 Two consequences for this package:
 
@@ -284,6 +292,29 @@ Two consequences for this package:
   are estimated. This distinction is ours; the textbook chapter above
   does not use the terms exploratory and confirmatory.
 
+### Two modes are not two factors
+
+The flat modes of [Eq. 10](#eq-cs-eev-flat) and the latent factors of
+[Eq. 2](#eq-cs-factor-cell) are different objects. The family of
+[Eq. 10](#eq-cs-eev-flat) has n\_{\mathrm{mod}}=J-1=2 modes \mathbf H_k.
+They are symmetric and traceless, with spectrum \pm1/\sqrt G and full
+rank (ledger V53a). The two modes span the J-1 tangent directions of the
+composition. They do not make the covariance of rank 2.
+
+The factor generator has a latent rank
+d\_{\mathrm{lat}}=\dim\boldsymbol\xi_c, with \zeta_c and
+\boldsymbol\xi_c independent of unit variance (ledger V57j). We use
+d\_{\mathrm{lat}}\in\\1,2,4\\, that is 5, 10 and 20% of G=20 (ledger
+V57l). With a free diagonal, a factor model stays identifiable up to
+d\_{\mathrm{lat}}=14 for G=20 (ledger V54a). The direction \boldsymbol
+u_j is fixed by construction, so it is a size direction by definition,
+not by identification. n\_{\mathrm{mod}} and d\_{\mathrm{lat}} are both
+2 by coincidence, and we name them differently for that reason.
+Probabilistic principal component analysis is the model of Tipping and
+Bishop ([1999](#ref-tippingProbabilisticPrincipalComponent1999)) and the
+mixture of extrinsic variations that of Fang and Pachter
+([2025](#ref-fangExtrinsicBiologicalStochasticity2025)).
+
 ## A target covariance share of the information
 
 ### Why not the overlap
@@ -292,21 +323,36 @@ The MixSim average overlap \bar\varpi measures how hard it is to tell
 the cell types apart from one cell, and predicts the error of every
 method
 ([4.2](https://bastienchassagnol.github.io/DeCovarT/articles/04-2-distances-overlap-metrics.md)).
-It mixes the information of the means and of the covariances, so it
+It mixes the Mahalanobis term and the covariance-derivative term, so it
 cannot say why a covariance-aware fit would beat a mean-only fit. The
-tangent Fisher information separates them
+overlap predicts the error of every method, so it cannot separate them,
+whereas f\_{\mathrm{cov}} does. The tangent Fisher information separates
+the two terms
 ([4.1](https://bastienchassagnol.github.io/DeCovarT/articles/04-1-synthetic-scenarios.html#nte-desc-fisher)):
 
-\mathbf I_T=\mathbf I_T^{\mathrm{mean}}+\mathbf I_T^{\mathrm{cov}},
+\mathbf I_T=\mathbf I_T^{\mathrm{Mah}}+\mathbf I_T^{\mathrm{cov}},
 \qquad f\_{\mathrm{cov}}=\frac{\operatorname{tr}\mathbf
 I_T^{\mathrm{cov}}}{\operatorname{tr}\mathbf I_T}, \tag{4}
 
 with \mathbf I_T=\mathbf B^{\top}\mathbf I\mathbf B for an orthonormal
 basis \mathbf B of the contrasts (\mathbf B^{\top}\mathbf 1=\boldsymbol
-0). The matched core experiment sets f\_{\mathrm{cov}} by design along
-each contrast.
+0). The advanced simulation experiment sets f\_{\mathrm{cov}} by design
+along each contrast.
 [`fisher_split()`](https://bastienchassagnol.github.io/DeCovarT/reference/fisher_split.md)
-returns both parts under either law.
+returns both terms under either law; its field `$mean` holds the
+Mahalanobis term \mathbf I^{\mathrm{Mah}}, and `$cov` the
+covariance-derivative term. The Mahalanobis term is the squared
+Mahalanobis separation of the contrast in the metric of the bulk
+covariance; a GLS with a frozen covariance uses only this term. The
+covariance-derivative term is the information carried by the change of
+the bulk covariance with the composition.
+
+In the single-cell law, inflating the covariances lowers the Mahalanobis
+separation without touching the covariance-derivative term, and raising
+n raises only the Mahalanobis term. Firth’s penalty
+([1.2](https://bastienchassagnol.github.io/DeCovarT/articles/01-2-population-inference.html#sec-firth))
+acts on \tfrac12\log\det\mathbf I, so at large n it sees only the
+Mahalanobis term.
 
 ### Where the two parts come from
 
@@ -332,15 +378,15 @@ The split starts in the score. With \boldsymbol r=\boldsymbol
 y-\boldsymbol m and \boldsymbol K=\boldsymbol V^{-1},
 
 s_a=\underbrace{\boldsymbol m_a^{\top}\boldsymbol K\boldsymbol
-r}\_{\text{mean}} +\underbrace{\tfrac12\bigl\\\boldsymbol
+r}\_{\text{GLS quasi-score}} +\underbrace{\tfrac12\bigl\\\boldsymbol
 r^{\top}\boldsymbol K\boldsymbol V_a\boldsymbol K\boldsymbol
 r-\operatorname{tr}(\boldsymbol K\boldsymbol
-V_a)\bigr\\}\_{\text{covariance}} . \tag{5}
+V_a)\bigr\\}\_{\text{covariance score}} . \tag{5}
 
 A weighted or generalised least-squares fit with a frozen working
 covariance solves the quasi-score \boldsymbol m_a^{\top}\boldsymbol
 K\boldsymbol r=0 and drops the second bracket, which has mean zero. It
-keeps \mathbf I_T^{\mathrm{mean}} and loses \mathbf I_T^{\mathrm{cov}}.
+keeps \mathbf I_T^{\mathrm{Mah}} and loses \mathbf I_T^{\mathrm{cov}}.
 The second derivative of the log-likelihood holds terms linear in
 \boldsymbol r and a \boldsymbol V\_{ab} term; the expectation removes
 both, which is why the expected information has only the two terms above
@@ -350,7 +396,7 @@ estimators of
 separate the two parts on one bulk: GLS at a frozen covariance against
 the full likelihood.
 
-### Construction at fixed mean information
+### Construction at fixed Mahalanobis term
 
 Fix an anchor composition \boldsymbol p_0 in the interior of the
 simplex, a base covariance \boldsymbol S, symmetric modes \mathbf E_q
@@ -362,8 +408,8 @@ E_q . \tag{6}
 
 Then \boldsymbol S_W(\boldsymbol p_0)=\boldsymbol S+t\sum_q(\boldsymbol
 p_0^{\top}\boldsymbol a_q)\mathbf E_q=\boldsymbol S for every t (ledger
-V48h), so the whole tangent mean information \mathbf
-I_T^{\mathrm{mean}}=n\mathbf
+V48h), so the whole tangent Mahalanobis term \mathbf
+I_T^{\mathrm{Mah}}=n\mathbf
 B^{\top}\tilde{\boldsymbol\mu}^{\top}\boldsymbol
 S^{-1}\tilde{\boldsymbol\mu}\mathbf B is fixed at \boldsymbol p_0,
 while, with whitened modes \mathbf H_q=\boldsymbol S^{-1/2}\mathbf
@@ -377,9 +423,9 @@ A)\\\mathbf G_E\\(\mathbf B^{\top}\mathbf A)^{\top} \tag{7}
 grows as t^2 (ledger V48j). With Q\ge J-1, \mathbf B^{\top}\mathbf A of
 full rank and linearly independent \mathbf H_q, every contrast receives
 covariance information. Writing M=\operatorname{tr}\mathbf
-I_T^{\mathrm{mean}} and K=\operatorname{tr}\mathbf
-I_T^{\mathrm{cov}}(1), f\_{\mathrm{cov}}(t)=t^2K/(M+t^2K) and a target
-f^\star\in\[0,1) is reached at
+I_T^{\mathrm{Mah}} and K=\operatorname{tr}\mathbf I_T^{\mathrm{cov}}(1),
+f\_{\mathrm{cov}}(t)=t^2K/(M+t^2K) and a target f^\star\in\[0,1) is
+reached at
 
 t^\star=\sqrt{\frac{f^\star M}{(1-f^\star)K}} \tag{8}
 
@@ -390,6 +436,25 @@ t\<t\_{\max}=\min_j\\-1/\lambda\_{\min}(\mathbf B_j)\\ over the types
 with a negative eigenvalue. A target is used only when
 t^\star\le0.85\\t\_{\max}, because the conditioning of the covariances
 degrades near the boundary.
+
+A non-singular \mathbf I_T is the classical criterion of local
+identifiability TODO-cite: Rothenberg 1971, Identification in parametric
+models, Econometrica; not in inst/REFERENCES.bib. Anderson and Bahadur
+treat the discrimination between normal laws with different covariances
+TODO-cite: Anderson and Bahadur 1962, Classification into two
+multivariate normal distributions with different covariance matrices,
+Annals of Mathematical Statistics; not in inst/REFERENCES.bib.
+Generators with a prescribed separation or overlap fix one global
+difficulty index and do not distinguish the mean from the covariance
+TODO-cite: Qiu and Joe 2006, Generation of random clusters with
+specified degree of separation, Journal of Classification; not in
+inst/REFERENCES.bib ([Maitra and Melnykov
+2010](#ref-maitraSimulatingDataStudy2010)): they are methodological
+analogues of this construction, not precedents. The term
+n_i(\tilde{\boldsymbol\mu}\boldsymbol d)^{\top}\boldsymbol
+S_W^{-1}(\tilde{\boldsymbol\mu}\boldsymbol d) is an infinitesimal
+Mahalanobis displacement of the bulk. It is not the Mahalanobis distance
+between two purified mean profiles, which is a different quantity.
 
 [`fcov_modes()`](https://bastienchassagnol.github.io/DeCovarT/reference/fcov_modes.md)
 draws modes with \operatorname{tr}\mathbf H_q=0 and \lVert\mathbf
@@ -421,7 +486,7 @@ fisher_split(p0, mu, out$sigma, law = "single_cell", n_cells = 100)$f_cov
 
 ### The number of cells caps the reachable share
 
-\mathbf I_T^{\mathrm{mean}} is proportional to the number of cells n
+\mathbf I_T^{\mathrm{Mah}} is proportional to the number of cells n
 while \mathbf I_T^{\mathrm{cov}} does not depend on it
 ([2.3](https://bastienchassagnol.github.io/DeCovarT/articles/02-3-population-single-cell-bridge.html#sec-fisher-bridge)).
 The admissible range does not depend on n or on the scale of \boldsymbol
@@ -496,8 +561,8 @@ shows the trade-off.
 
 ### Two pairs of cell types: a hierarchical EEV design
 
-The matched core
-([§2.4](https://bastienchassagnol.github.io/DeCovarT/articles/R2-matched-core.md))
+The advanced simulation
+([R2-advanced-simulation](https://bastienchassagnol.github.io/DeCovarT/articles/R2-advanced-simulation.md))
 asks a narrower question than [Eq. 4](#eq-cs-fcov): along which contrast
 does the covariance add information, and which estimator uses it? It
 needs one contrast whose information comes mostly from the covariance,
@@ -568,7 +633,7 @@ m_B\pm\boldsymbol d_2/\sqrt2, with
 v_q, \qquad I_q=G\delta^2\\\frac{1-f_q}{f_q}, \tag{15}
 
 where \boldsymbol v_q alternates in sign over the pairs of one half of
-the genes. At n_0 cells and \boldsymbol p_0 the mean information along
+the genes. At n_0 cells and \boldsymbol p_0 the Mahalanobis term along
 \boldsymbol b_q is I_q, the cross terms vanish, and the The covariance
 share of the information along one contrast d: f_cov(d) = d’ I_cov d /
 d’ I d, a Rayleigh quotient of the tangent information. It answers how
@@ -597,7 +662,7 @@ then has a closed form at every composition (ledger V55e):
 
 I^{\mathrm{cov}}\_{qr}=\frac{G\delta^2}{4}\sum\_{\varepsilon}\frac{\varepsilon_q\varepsilon_r}{\lambda\_\varepsilon^2},
 \qquad
-I^{\mathrm{mean}}\_{qr}=\frac{n\sqrt{I_qI_r}}{2n_0}\Bigl(\frac1{\lambda\_{+-}}\pm\frac1{\lambda\_{--}}\Bigr),
+I^{\mathrm{Mah}}\_{qr}=\frac{n\sqrt{I_qI_r}}{2n_0}\Bigl(\frac1{\lambda\_{+-}}\pm\frac1{\lambda\_{--}}\Bigr),
 \qquad q,r\in\\1,2\\, \tag{16}
 
 with the sign + on the diagonal and - off it. The parent balance
@@ -655,14 +720,30 @@ diag(info$tangent$cov) / diag(info$tangent$total) # 0.65, 0.15, 0
 
 All expected informations above are the How the expected Fisher
 information changes under a smooth reparametrisation p = h(rho), such as
-the isometric log-ratio map: the information in rho is J’ I J, with J
-the Jacobian of h. The mean part and the covariance part are carried
-over separately, so their split survives the change of coordinates. The
-maximum-likelihood estimate is invariant (the estimate of h(rho) is h of
-the estimate of rho), and so are likelihood-ratio intervals; Wald
-intervals are not.congruence of the information in \boldsymbol p by the
-basis, \mathbf B^{\top}\mathbf I\mathbf B; the mean and covariance parts
-are carried over separately.
+the inverse isometric log-ratio (ILR) transformation: the information in
+rho is J’ I J, with J the Jacobian of h. The mean part and the
+covariance part are carried over separately, so their split survives the
+change of coordinates. The maximum-likelihood estimate is invariant (the
+estimate of h(rho) is h of the estimate of rho), and so are
+likelihood-ratio intervals; Wald intervals are not.congruence of the
+information in \boldsymbol p by the basis, \mathbf B^{\top}\mathbf
+I\mathbf B; the Mahalanobis and covariance-derivative terms are carried
+over separately.
+
+The trace ratio \operatorname{tr}\mathbf
+I^{\mathrm{cov}}/\operatorname{tr}\mathbf I changes under a
+non-orthogonal Jacobian and not under a rotation (ledger V57f). The
+counterexample of V57f gives 4/9, then 7/15 after a non-orthogonal
+Jacobian, then 4/9 after a rotation; the directional share
+f\_{\mathrm{cov}}(\boldsymbol d) is 13/17 in both systems. The package
+convention is \mathbf I_T=\mathbf V^{\top}\mathbf I_p\mathbf V in an
+orthonormal tangent basis \mathbf V. At the barycentre \boldsymbol
+p_0=\mathbf 1/J, \mathbf 1^{\top}\mathbf V=\mathbf 0 gives \mathbf
+J_h=\mathbf V/J, an isometry up to scale, so the trace ratios of the two
+parametrisations coincide (ledger V57m). The caveat therefore matters
+only for unbalanced compositions. The generalised eigenvalues of
+(\mathbf I_T^{\mathrm{cov}},\mathbf I_T) are Rayleigh quotients and lie
+in \[0,1\] (ledger V57g); for J\>2 their spectrum summarises the share.
 
 ## Which family for which question
 
@@ -688,6 +769,11 @@ on Lie Groups’. *2024 58th Asilomar Conference on Signals, Systems, and
 Computers*, 1306–10.
 <https://doi.org/10.1109/ieeeconf60004.2024.10943026>.
 
+Fang, Meichen, and Lior Pachter. 2025. *Extrinsic Biological
+Stochasticity and Technical Noise Normalization of Single-Cell RNA
+Sequencing Data*. bioRxiv preprint; bioRxiv.
+<https://doi.org/10.1101/2025.05.11.653373>.
+
 Fraley, Chris, and Adrian E. Raftery. 2002. ‘Model-Based Clustering,
 Discriminant Analysis, and Density Estimation’. *Journal of the American
 Statistical Association* 97 (458): 611–31.
@@ -696,3 +782,13 @@ Statistical Association* 97 (458): 611–31.
 Fraley, Chris, Adrian E. Raftery, and Luca Scrucca. 2026. *Mclust:
 Gaussian Mixture Modelling for Model-Based Clustering, Classification,
 and Density Estimation*. <https://mclust-org.github.io/mclust/>.
+
+Maitra, Ranjan, and Volodymyr Melnykov. 2010. ‘Simulating Data to Study
+Performance of Finite Mixture Modeling and Clustering Algorithms’.
+*Journal of Computational and Graphical Statistics* 19 (2): 354–76.
+<https://doi.org/10.1198/jcgs.2009.08054>.
+
+Tipping, Michael E., and Christopher M. Bishop. 1999. ‘Probabilistic
+Principal Component Analysis’. *Journal of the Royal Statistical Society
+Series B: Statistical Methodology* 61 (3): 611–22.
+<https://doi.org/10.1111/1467-9868.00196>.

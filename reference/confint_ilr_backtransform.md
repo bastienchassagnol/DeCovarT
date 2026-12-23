@@ -1,14 +1,14 @@
-# Confidence intervals by mapping a Wald region through the ILR chart
+# Confidence intervals by mapping a Wald region through the ILR transformation
 
 Forms a Wald interval for the unconstrained ILR coordinate
 \\\boldsymbol{\rho}\\ from the expected Fisher information, then maps it
-to the simplex by the inverse chart \\\boldsymbol{\psi}\\. For two cell
-types the map is monotone, so the endpoints of the interval for \\\rho\\
-are transformed. For more than two cell types the joint normal draw
-\\\boldsymbol{\rho}^{(b)}\\ is transformed and the interval is the
-marginal quantile of \\\boldsymbol{\psi}(\boldsymbol{\rho}^{(b)})\\.
-Every transformed draw is a composition, so the interval lies in
-\\(0,1)\\.
+to the simplex by the inverse ILR transformation \\\boldsymbol{\psi}\\.
+For two cell types the map is monotone, so the endpoints of the interval
+for \\\rho\\ are transformed. For more than two cell types the joint
+normal draw \\\boldsymbol{\rho}^{(b)}\\ is transformed and the interval
+is the marginal quantile of
+\\\boldsymbol{\psi}(\boldsymbol{\rho}^{(b)})\\. Every transformed draw
+is a composition, so the interval lies in \\(0,1)\\.
 
 This is the default of
 [`confint_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/confint_population.md).
@@ -105,6 +105,7 @@ Other decovart_inference:
 [`lrt_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/lrt_population.md),
 [`lrt_single_cell()`](https://bastienchassagnol.github.io/DeCovarT/reference/lrt_single_cell.md),
 [`multistart_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/multistart_population.md),
+[`propagate_reference_single_cell()`](https://bastienchassagnol.github.io/DeCovarT/reference/propagate_reference_single_cell.md),
 [`reference_bootstrap_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/reference_bootstrap_population.md),
 [`reference_bootstrap_single_cell()`](https://bastienchassagnol.github.io/DeCovarT/reference/reference_bootstrap_single_cell.md),
 [`restricted_mle_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/restricted_mle_population.md),

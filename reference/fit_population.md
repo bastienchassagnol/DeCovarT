@@ -102,8 +102,8 @@ plot(x, ...)
 
   Optimiser; one of `"Newton-Raphson"` (default),
   `"Marquardt-Levenberg"`, `"L-BFGS-B"` (case-insensitive). These three
-  maps already land on the simplex (ILR or \\p/\sum p\\); they do
-  **not** call
+  transformations already land on the simplex (ILR or \\p/\sum p\\);
+  they do **not** call
   [`repair_simplex()`](https://bastienchassagnol.github.io/DeCovarT/reference/repair_simplex.md).
 
 - epsilon, itmax:

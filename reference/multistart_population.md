@@ -52,8 +52,9 @@ multistart_population(
   [`deconvolute_single_cell()`](https://bastienchassagnol.github.io/DeCovarT/reference/deconvolute_single_cell.md))
   together with `loglik`. Defaults to
   [`deconvolute_ratios_Newton_Raphson()`](https://bastienchassagnol.github.io/DeCovarT/reference/deconvolute_ratios_Marquardt_Levenberg.md).
-  With `solver = deconvolute_single_cell` the single-cell Newton fit is
-  restarted; pass `optimiser` through `...` to change it.
+  With `solver = deconvolute_single_cell` the single-cell fit is
+  restarted with its default solver; pass `optimiser` through `...` to
+  change it.
 
 - loglik_tol:
 
@@ -104,6 +105,7 @@ Other decovart_inference:
 [`fit_firth_single_cell()`](https://bastienchassagnol.github.io/DeCovarT/reference/fit_firth_single_cell.md),
 [`lrt_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/lrt_population.md),
 [`lrt_single_cell()`](https://bastienchassagnol.github.io/DeCovarT/reference/lrt_single_cell.md),
+[`propagate_reference_single_cell()`](https://bastienchassagnol.github.io/DeCovarT/reference/propagate_reference_single_cell.md),
 [`reference_bootstrap_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/reference_bootstrap_population.md),
 [`reference_bootstrap_single_cell()`](https://bastienchassagnol.github.io/DeCovarT/reference/reference_bootstrap_single_cell.md),
 [`restricted_mle_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/restricted_mle_population.md),

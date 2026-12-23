@@ -37,7 +37,7 @@ starting_simplex(
     from
     [`deconvolute_ratios_deconrnaseq()`](https://bastienchassagnol.github.io/DeCovarT/reference/deconvolute_ratios_Marquardt_Levenberg.md),
     floored at `floor` and renormalised, so the start stays off the
-    faces where the ILR chart is flat;
+    faces where the ILR transformation is flat;
 
   - `"barycentre"`: equi-balanced \\(1/J,\ldots,1/J)\\;
 
@@ -87,5 +87,5 @@ starting_simplex(2L, y = drop(mu %*% c(1, 0)), mean_signature_matrix = mu)
 #> [1] 0.999000999 0.000999001
 withr::local_seed(1)
 starting_simplex(3L, "dirichlet")
-#> [1] 0.3229683 0.1593014 0.5177302
+#> [1] 0.4362097 0.2441529 0.3196374
 ```

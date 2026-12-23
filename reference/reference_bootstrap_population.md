@@ -160,6 +160,7 @@ Other decovart_inference:
 [`lrt_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/lrt_population.md),
 [`lrt_single_cell()`](https://bastienchassagnol.github.io/DeCovarT/reference/lrt_single_cell.md),
 [`multistart_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/multistart_population.md),
+[`propagate_reference_single_cell()`](https://bastienchassagnol.github.io/DeCovarT/reference/propagate_reference_single_cell.md),
 [`reference_bootstrap_single_cell()`](https://bastienchassagnol.github.io/DeCovarT/reference/reference_bootstrap_single_cell.md),
 [`restricted_mle_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/restricted_mle_population.md),
 [`restricted_mle_single_cell()`](https://bastienchassagnol.github.io/DeCovarT/reference/restricted_mle_single_cell.md)
@@ -186,6 +187,6 @@ reference_bootstrap_population(
   n_boot = 15
 )$interval
 #>          2.5%     97.5%
-#> ct1 0.6006923 0.6305376
-#> ct2 0.3694624 0.3993077
+#> ct1 0.5967628 0.6196153
+#> ct2 0.3803847 0.4032372
 ```

@@ -1,4 +1,4 @@
-# §2.2 (single-cell law) Bivariate toy, single-cell model (G = 2, J = 2)
+# R3-bivariate-single-cell
 
 Show the code
 
@@ -17,11 +17,12 @@ model](https://bastienchassagnol.github.io/DeCovarT/articles/02-1-single-cell-ge
 This scenario rebuilds the toy on that model and changes nothing else:
 the two mean configurations, the three compositions, the 9\times9 grid
 of gene–gene correlations and the unit-variance correlation matrices
-\boldsymbol R_j are those of §2.2. The cell counts are fixed, the
-technical scales are known, and only the composition is estimated. A gap
-between the two scenarios is therefore a consequence of the covariance
-law, p_j^2 against p_j. Construction, benchmark and figures live in one
-script, `scripts/fig05_bivariate_single_cell.R` (seed `20261125`).
+\boldsymbol R_j are those of R1-bivariate-toy. The cell counts are
+fixed, the technical scales are known, and only the composition is
+estimated. A gap between the two scenarios is therefore a consequence of
+the covariance law, p_j^2 against p_j. Construction, benchmark and
+figures live in one script, `scripts/fig02_bivariate_single_cell.R`
+(seed `20261125`).
 
 ![Three design factors, two centroid gaps, three compositions and a 9 by
 9 grid of gene-gene correlations, combine into 486 scenarios; a dashed
@@ -52,23 +53,23 @@ p^\star,\\ p_1^\star\boldsymbol R_1+p_2^\star\boldsymbol R_2\bigr),
 \qquad \boldsymbol\Sigma\_{W,j}=n\boldsymbol R_j , \tag{1}
 
 with \boldsymbol S_W(\boldsymbol p)=\sum_jp_j\boldsymbol\Sigma\_{W,j}
-(ledger V49a). The population toy of §2.2 draws \boldsymbol
+(ledger V49a). The population toy of R1-bivariate-toy draws \boldsymbol
 z_i\sim\mathcal N_2(\tilde{\boldsymbol\mu}\boldsymbol p^\star,\\
 p_1^{\star2}\boldsymbol R_1+p_2^{\star2}\boldsymbol R_2): the means are
 the same, and only the weights of the covariance mixture differ. The
 target is the design composition \boldsymbol p^\star, the same in every
 bulk of a scenario.
 
-- The per-cell means are those of §2.2: (20,22) and (22,20) for the
-  small centroid gap, (20,40) and (40,20) for the large one.
+- The per-cell means are those of R1-bivariate-toy: (20,22) and (22,20)
+  for the small centroid gap, (20,40) and (40,20) for the large one.
 - \boldsymbol R_j is the exchangeable correlation matrix of \varrho_j,
-  with unit variances (the homoscedastic level of §2.2).
+  with unit variances (the homoscedastic level of R1-bivariate-toy).
 - n=1000 gives whole cell counts for every composition: (500,500),
   (850,150) and (990,10).
 
 **Why \boldsymbol\Sigma\_{W,j}=n\boldsymbol R_j.** With this choice a
 bulk of one type has per-cell covariance \boldsymbol R_j, the covariance
-of the purified type in §2.2. The component laws \mathcal
+of the purified type in R1-bivariate-toy. The component laws \mathcal
 N_2(\tilde{\boldsymbol\mu}\_{\cdot j},\boldsymbol R_j), and with them
 the Gaussian overlap computed by `MixSim`, are identical in both
 scenarios. The cell count then cancels from the law of \boldsymbol z_i,
@@ -101,8 +102,8 @@ accepts G=J only on that path.
 Write \boldsymbol
 d=\tilde{\boldsymbol\mu}\_{\cdot1}-\tilde{\boldsymbol\mu}\_{\cdot2} and
 \boldsymbol V(p_1) for the per-cell covariance of either law. The Fisher
-information of p_1 splits into a mean (Mahalanobis) part and a
-covariance part (ledger V51a):
+information of p_1 splits into a Mahalanobis term and a
+covariance-derivative term (ledger V51a):
 
 I(p_1)= \color{#1D4E89}{\boldsymbol d^\top\boldsymbol V^{-1}\boldsymbol
 d} +\color{#D55E00}{\tfrac12\operatorname{tr}\bigl\[(\boldsymbol
@@ -112,14 +113,14 @@ V'\_{\mathrm{pop}}=2p_1\boldsymbol R_1-2p_2\boldsymbol R_2 . \tag{2}
 
 The single-cell derivative does not depend on p_1 and is zero when
 \boldsymbol R_1=\boldsymbol R_2. The population derivative is not: with
-\boldsymbol R_1=\boldsymbol R_2, the covariance part is
+\boldsymbol R_1=\boldsymbol R_2, the covariance-derivative term is
 4(2p_1-1)^2/\\p_1^2+p_2^2\\^2, positive at every composition but the
 balanced one (ledger V51b). The population model learns p_1 from the
 overall bulk variance even when the two cell types have the same
-covariance; the single-cell model cannot. Some gains of §2.2 away from
-the balanced composition are therefore out of reach here, whatever the
-simulation settings. The config records both parts for both laws
-(`fisher_mean_sc`, `fisher_cov_sc`, `fisher_mean_pop`,
+covariance; the single-cell model cannot. Some gains of R1-bivariate-toy
+away from the balanced composition are therefore out of reach here,
+whatever the simulation settings. The config records both parts for both
+laws (`fisher_mean_sc`, `fisher_cov_sc`, `fisher_mean_pop`,
 `fisher_cov_pop`).
 
 | Centroid gap | Composition | median f\_{\mathrm{cov}}, single cell | median f\_{\mathrm{cov}}, population | f\_{\mathrm{cov}} at (-0.8,0.8), single cell | f\_{\mathrm{cov}} at (-0.8,0.8), population |
@@ -142,24 +143,25 @@ Write \bar\varrho=p_1\varrho_1+p_2\varrho_2 for the composition-weighted
 correlation, so that \boldsymbol V\_{\mathrm{sc}} has off-diagonal entry
 \bar\varrho. Then (ledger V58a, V58b)
 
-I\_{\mathrm{mean}}(p_1)=\frac{2\delta^2}{1-\bar\varrho}, \tag{3}
+I\_{\mathrm{Mah}}(p_1)=\frac{2\delta^2}{1-\bar\varrho}, \tag{3}
 
 I\_{\mathrm{cov}}(p_1)=\frac{(\varrho_1-\varrho_2)^2}{2}
 \left\[\frac{1}{(1+\bar\varrho)^2}+\frac{1}{(1-\bar\varrho)^2}\right\].
 \tag{4}
 
-The contrast \|\varrho_1-\varrho_2\| scales the covariance part and is
-absent from the mean part. The weighted correlation \bar\varrho enters
-both. A positive \bar\varrho shrinks the per-cell variance 1-\bar\varrho
-along \boldsymbol d\propto(-1,1) and raises the mean part. Any
-\bar\varrho far from 0 raises the covariance part. At the corner
-(-0.8,0.8) the balanced composition gives \bar\varrho=0,
-I\_{\mathrm{mean}}=8, I\_{\mathrm{cov}}=2.56 and f\_{\mathrm{cov}}=0.24.
-At p_1=0.85, \bar\varrho=-0.56 lies close to \varrho_1=-0.8 of the
-dominant type: I\_{\mathrm{mean}}=5.13, I\_{\mathrm{cov}}=7.14 and
-f\_{\mathrm{cov}}=0.58, the values of [Table 1](#tbl-scb-fcov) (ledger
-V58c). At this corner, an unbalanced composition pushes \bar\varrho away
-from 0 and raises the covariance part.
+The contrast \|\varrho_1-\varrho_2\| scales the covariance-derivative
+term and is absent from the Mahalanobis term. The weighted correlation
+\bar\varrho enters both. A positive \bar\varrho shrinks the per-cell
+variance 1-\bar\varrho along \boldsymbol d\propto(-1,1) and raises the
+mean part. Any \bar\varrho far from 0 raises the covariance-derivative
+term. At the corner (-0.8,0.8) the balanced composition gives
+\bar\varrho=0, I\_{\mathrm{Mah}}=8, I\_{\mathrm{cov}}=2.56 and
+f\_{\mathrm{cov}}=0.24. At p_1=0.85, \bar\varrho=-0.56 lies close to
+\varrho_1=-0.8 of the dominant type: I\_{\mathrm{Mah}}=5.13,
+I\_{\mathrm{cov}}=7.14 and f\_{\mathrm{cov}}=0.58, the values of
+[Table 1](#tbl-scb-fcov) (ledger V58c). At this corner, an unbalanced
+composition pushes \bar\varrho away from 0 and raises the
+covariance-derivative term.
 
 With uncorrelated genes, \boldsymbol V\_{\mathrm{sc}}=\boldsymbol I and
 the single-cell information is \boldsymbol d^\top\boldsymbol d=8 (small
@@ -168,8 +170,8 @@ gap) or 800 (large gap) at every composition: a standard error of p_1 of
 and 12.2 for the small gap (balanced, moderately and highly unbalanced),
 because p_1^2+p_2^2\<1 shrinks the population covariance and \boldsymbol
 V'\_{\mathrm{pop}}\neq\boldsymbol 0 away from \tfrac12. With the large
-gap, the mean part dominates both laws: the covariances carry at most 6%
-of the information.
+gap, the Mahalanobis term dominates both laws: the covariances carry at
+most 6% of the information.
 
 ### Factorial design
 
@@ -195,13 +197,13 @@ contrast, \boldsymbol d^\top\boldsymbol R_j\boldsymbol d/\boldsymbol
 d^\top\boldsymbol d. For both gaps \boldsymbol d\propto(-1,1), so that
 variance is 1-\varrho_j: a negative correlation stretches a type along
 the direction that separates the two means and increases the overlap.
-The heteroscedastic level of §2.2 is not crossed.
+The heteroscedastic level of R1-bivariate-toy is not crossed.
 
 Show the code
 
 ``` r
 
-source("scripts/fig05_bivariate_single_cell.R")
+source("scripts/fig02_bivariate_single_cell.R")
 config <- build_bivariate_single_cell_config()
 nrow(config)
 dplyr::count(config, centroids, proportions)
@@ -231,8 +233,8 @@ Table 3: Methods of the bivariate single-cell benchmark.
   distance to the maximum ([Marquardt
   1963](#ref-marquardtAlgorithmLeastSquaresEstimation1963); [Commenges
   et al. 2006](#ref-commengesNewtonLikeAlgorithmLikelihood2006);
-  [Philipps et al. 2023](#ref-R-marqLevAlg)). L-BFGS-B runs on the
-  closure chart \boldsymbol p=\boldsymbol w/\mathbf1^\top\boldsymbol w,
+  [Philipps et al. 2023](#ref-R-marqLevAlg)). L-BFGS-B runs in closure
+  coordinates \boldsymbol p=\boldsymbol w/\mathbf1^\top\boldsymbol w,
   \boldsymbol w\ge0, and can return exact zeros ([Byrd et al.
   1995](#ref-byrdLimitedMemoryAlgorithm1995)). Firth maximises the
   Jeffreys-penalised log-likelihood ([Firth
@@ -257,10 +259,10 @@ Table 3: Methods of the bivariate single-cell benchmark.
   DECALS rely on asymptotics in the number of genes, and DECALS’ point
   estimate is `lsei`. BayesPrism, SCDC and DeMixSC need count data or
   many genes. RNA-Sieve and ReDeconv estimate or read the reference from
-  a cell panel; they are compared in the [matched
-  core](https://bastienchassagnol.github.io/DeCovarT/articles/R2-matched-core.md),
+  a cell panel; they are compared in the [advanced
+  simulation](https://bastienchassagnol.github.io/DeCovarT/articles/R2-advanced-simulation.md),
   where the reference is part of the problem. None of these runs here,
-  as in §2.2.
+  as in R1-bivariate-toy.
 
 ### Interval constructions
 
@@ -283,9 +285,9 @@ is here the ordinary inversion of the likelihood-ratio test,
 1938](#ref-wilksLargeSampleDistributionLikelihood1938)). The figures
 label it “LR inversion, known scales”. The Wald and ILR intervals are
 kept as diagnostics: the Wald interval is symmetric and can leave
-\[0,1\], the ILR chart sends a face to infinity, and both are undefined
-when the estimate lies on a face. The bootstrap runs on the small gap,
-the three compositions and the four corner pairs
+\[0,1\], the ILR transformation sends a face to infinity, and both are
+undefined when the estimate lies on a face. The bootstrap runs on the
+small gap, the three compositions and the four corner pairs
 (\varrho_1,\varrho_2)\in\\(0,0),(-0.8,-0.8),(0.8,0.8),(-0.8,0.8)\\: 12
 scenarios, the same bulks as the main run. Coverage is reported with a
 Wilson Monte Carlo interval ([Morris et al.
@@ -339,19 +341,19 @@ than two independent runs would.
 | `CORES` | workers for the N bulks of a scenario | half the cores (44 of 88) |
 
 Table 5: Run-size constants at the top of
-`scripts/fig05_bivariate_single_cell.R`; `FIG05_POSTPROCESS_ONLY=1`
+`scripts/fig02_bivariate_single_cell.R`; `FIG02_POSTPROCESS_ONLY=1`
 redraws the figures.
 
 With N=2000, the Monte Carlo standard error of a 95% coverage is
 \sqrt{0.95\times0.05/2000}=0.005. The RMSE carries the delta-method
 standard error \operatorname{sd}(e^2)/(2\\\mathrm{RMSE}\sqrt N), printed
-next to it by `scripts/fig05_summary_numbers.R`.
+next to it by `scripts/fig02_bivariate_single_cell_summary_numbers.R`.
 
 Show the code
 
 ``` r
 
-benchmark <- readRDS("output/fig05/fig05_benchmark.rds")
+benchmark <- readRDS("output/fig02_bivariate_single_cell/fig02_bivariate_single_cell_benchmark.rds")
 dplyr::filter(benchmark$intervals, parameter == "celltype_1") |>
   dplyr::select(ID, algorithm, ci_method, coverage, mean_width)
 ```
@@ -359,10 +361,10 @@ dplyr::filter(benchmark$intervals, parameter == "celltype_1") |>
 ## Results
 
 Each figure stem is one multi-page PDF,
-`output/fig05/{density,performance}_visualisations/<stem>.pdf`, with the
-RDS of the data that drew it next to it (`<stem>.rds`). The RDS holds
-the tables in long format and a `pages` table that names each page. One
-page is redrawn from that RDS alone, as an SVG under
+`output/fig02_bivariate_single_cell/{density,performance}_visualisations/<stem>.pdf`,
+with the RDS of the data that drew it next to it (`<stem>.rds`). The RDS
+holds the tables in long format and a `pages` table that names each
+page. One page is redrawn from that RDS alone, as an SVG under
 `<stem>/<page_id>.svg`:
 
 Show the code
@@ -370,9 +372,9 @@ Show the code
 ``` r
 
 source("scripts/visualisation/load_visualisation.R")
-book <- readRDS("output/fig05/performance_visualisations/heatmap_rmse.rds")
+book <- readRDS("output/fig02_bivariate_single_cell/performance_visualisations/heatmap_rmse.rds")
 book$pages
-render_figure_from_data("heatmap_rmse", book, "output/fig05", page = "small_centroid_gap_balanced")
+render_figure_from_data("heatmap_rmse", book, "output/fig02_bivariate_single_cell", page = "small_centroid_gap_balanced")
 ```
 
 | Stem | Description |
@@ -399,10 +401,11 @@ Table 6: Figure books of the bivariate single-cell scenario.
 
 ### Results description
 
-Every number below is printed by `scripts/fig05_summary_numbers.R` from
-`output/fig05/fig05_benchmark.rds` (N=2000 bulks per scenario). An RMSE
-is followed by its Monte Carlo standard error in brackets, a rate by its
-Wilson 95% interval.
+Every number below is printed by
+`scripts/fig02_bivariate_single_cell_summary_numbers.R` from
+`output/fig02_bivariate_single_cell/fig02_bivariate_single_cell_benchmark.rds`
+(N=2000 bulks per scenario). An RMSE is followed by its Monte Carlo
+standard error in brackets, a rate by its Wilson 95% interval.
 
 #### Point estimates
 
@@ -412,7 +415,7 @@ ellipses are stretched along the line joining the centroids and overlap
 strongly; with (0, 0) both are circles that overlap; with (-0.8, 0.8)
 the red ellipse is stretched along the joining line and the green one
 across it; with (0.8, 0.8) both are stretched across it and barely
-overlap.](figures/fig05/density_visualisations__purified_density__small_centroid_gap_balanced.svg)
+overlap.](figures/fig02_bivariate_single_cell/density_visualisations__purified_density__small_centroid_gap_balanced.svg)
 
 Figure 2: Per-cell laws of the two cell types, small gap, balanced
 composition, at the four correlation corners. Fill: density of
@@ -461,7 +464,7 @@ Marquardt-Levenberg and the scalar MLE look alike: dark blue (ratio near
 0.66) in the bottom-right corner where type 1 has correlation 0.8 and
 type 2 has -0.8, light red near the top-left corner, white along the
 diagonal. Firth is red everywhere, darkest at the top
-right.](figures/fig05/performance_visualisations__heatmap_rmse_ratio_lsei__small_centroid_gap_highly_unbalanced.svg)
+right.](figures/fig02_bivariate_single_cell/performance_visualisations__heatmap_rmse_ratio_lsei__small_centroid_gap_highly_unbalanced.svg)
 
 Figure 3: \log_2 of each likelihood method’s RMSE over the `lsei` RMSE
 on the same bulks, small gap, highly unbalanced composition, on the
@@ -502,7 +505,7 @@ unbalanced rows the points of lsei and NNLS form a band, while the
 likelihood methods spread vertically at equal overlap: some
 high-contrast yellow points reach RMSE 0.04 to 0.05 at low overlap in
 the highly unbalanced row, below any lsei point, and others stay near
-0.2.](figures/fig05/performance_visualisations__rmse_overlap_scatter__small_centroid_gap.svg)
+0.2.](figures/fig02_bivariate_single_cell/performance_visualisations__rmse_overlap_scatter__small_centroid_gap.svg)
 
 Figure 4: RMSE of \hat p_1 (log scale) against the `MixSim` overlap of
 the component laws, small gap, one point per correlation pair, coloured
@@ -519,10 +522,11 @@ happens on at most 0.1% of the bulks for L-BFGS-B, on 2.2% to 2.8%
 Newton–Raphson, and on 3.2% to 4.9% for Marquardt–Levenberg. The two ILR
 solvers start from the NNLS solution. The likely cause of the shortfall
 is the one found bulk by bulk in the boundary test below: when the start
-lies on a face, the ILR chart flattens the score and the iteration stops
-there. This was not checked on the main-run bulks. Median time per bulk:
-`lsei` and NNLS below 1 ms, scalar MLE 1 ms, L-BFGS-B 2 ms,
-Newton–Raphson 3 ms, Marquardt–Levenberg 4 ms, Firth 11 ms.
+lies on a face, the ILR transformation flattens the score and the
+iteration stops there. This was not checked on the main-run bulks.
+Median time per bulk: `lsei` and NNLS below 1 ms, scalar MLE 1 ms,
+L-BFGS-B 2 ms, Newton–Raphson 3 ms, Marquardt–Levenberg 4 ms, Firth 11
+ms.
 
 #### Intervals
 
@@ -546,10 +550,10 @@ error of one scenario’s coverage: 0.005.
 - The Wald interval is undefined whenever the estimate lies on a face
   (8%, 17% and 44% of the bulks by composition) and under-covers (0.887
   to 0.899) in the unbalanced compositions. The ILR interval falls to
-  0.60 and 0.76 in the highly unbalanced composition, where the chart
-  sends the face to infinity. L-BFGS-B, Marquardt–Levenberg and Firth
-  give the same picture; Firth’s ILR interval covers 0.08 and 0.20
-  there, centred on its biased estimate.
+  0.60 and 0.76 in the highly unbalanced composition, where the
+  transformation sends the face to infinity. L-BFGS-B,
+  Marquardt–Levenberg and Firth give the same picture; Firth’s ILR
+  interval covers 0.08 and 0.20 there, centred on its biased estimate.
 - In the 12 bootstrap scenarios, the LR inversion covers 0.956 to 0.982.
   The percentile bootstrap covers 0.92 to 1.00 except at the
   opposite-sign corner (-0.8,0.8): 0.79 \[0.77, 0.81\] balanced and 0.89
@@ -562,7 +566,7 @@ error of one scenario’s coverage: 0.005.
 cell types, all red. Scalar MLE: about 0.18 along the diagonal, darkest
 (about 0.6) in the bottom-right corner where type 1 has correlation 0.8
 and type 2 -0.8. lsei: lighter, from about 0.1 to 0.45, with the same
-orientation.](figures/fig05/performance_visualisations__heatmap_rmse_ratio_population__small_centroid_gap_moderately_unbalanced.svg)
+orientation.](figures/fig02_bivariate_single_cell/performance_visualisations__heatmap_rmse_ratio_population__small_centroid_gap_moderately_unbalanced.svg)
 
 Figure 5: \log_2 of the RMSE under the single-cell law over the RMSE
 under the population law on the same random draws, small gap, moderately
@@ -608,11 +612,11 @@ share of scenarios in which the single-cell bulk is estimated better.
 - On the diagonal \boldsymbol R_1=\boldsymbol R_2, the scalar-MLE ratio
   of the small gap is 0.18 (moderately unbalanced) and -0.05 (highly
   unbalanced), below the noise-scale baseline of 0.21 and 0.014,
-  although only the population law has a covariance part there
-  ([Eq. 2](#eq-scb-fisher)). With a third to a half of the single-cell
-  estimates on a face, the clipping at \[0,1\] caps the error of both
-  laws, and the local information does not predict the finite-sample
-  RMSE.
+  although only the population law has a covariance-derivative term
+  there ([Eq. 2](#eq-scb-fisher)). With a third to a half of the
+  single-cell estimates on a face, the clipping at \[0,1\] caps the
+  error of both laws, and the local information does not predict the
+  finite-sample RMSE.
 
 #### Likelihood geometry
 
@@ -620,22 +624,22 @@ share of scenarios in which the single-cell bulk is estimated better.
 and the mean shift t, maximal along p1 = 0.85 in every panel. With
 uncorrelated genes the population panel keeps a 95% region bounded away
 from p1 = 0 at every t, while the single-cell panel flattens. Bottom:
-Fisher information against t on a log scale; the blue mean part falls to
-zero as t approaches 1; the orange covariance part is flat, about 3.5
-for the population law and zero for the single-cell law with
-uncorrelated genes, and about 3 for the population law and 6 to 7 for
-the single-cell law with correlations (-0.8,
-0.8).](figures/fig05/density_visualisations__loglik_mean_shift_slice__small_centroid_gap_moderately_unbalanced.svg)
+Fisher information against t on a log scale; the blue Mahalanobis term
+falls to zero as t approaches 1; the orange covariance-derivative term
+is flat, about 3.5 for the population law and zero for the single-cell
+law with uncorrelated genes, and about 3 for the population law and 6 to
+7 for the single-cell law with correlations (-0.8,
+0.8).](figures/fig02_bivariate_single_cell/density_visualisations__loglik_mean_shift_slice__small_centroid_gap_moderately_unbalanced.svg)
 
 Figure 6: Mean collision, small gap, moderately unbalanced composition.
 Top: expected \log\_{10}(L/\max L) over (p_1,t) while the mean of type 1
 slides onto that of type 2, population law (left) and single-cell law
 (right); white contour: expected 95% likelihood-ratio region; dashed:
-p_1^\star. Bottom: Fisher information of p_1 at p_1^\star, mean part,
-covariance part and total.
+p_1^\star. Bottom: Fisher information of p_1 at p_1^\star, Mahalanobis
+term, covariance-derivative term and total.
 
-When the two means collide (t\to1), only the covariance part of
-[Eq. 2](#eq-scb-fisher) remains ([Fig. 6](#fig-scb-collision)). With
+When the two means collide (t\to1), only the covariance-derivative term
+of [Eq. 2](#eq-scb-fisher) remains ([Fig. 6](#fig-scb-collision)). With
 uncorrelated genes, it is 4(2p_1-1)^2/(p_1^2+p_2^2)^2=3.5 at \boldsymbol
 p^\star=(0.85,0.15) for the population law and zero for the single-cell
 law, so only the population model still locates p_1 when the means
@@ -646,7 +650,7 @@ the working correlation of type 1, for the two laws and two correlation
 settings; the row maximiser stays near p1 = 0.5. Bottom: maximiser
 against the working correlation for both laws, overlapping curves
 between about 0.41 and
-0.54.](figures/fig05/density_visualisations__loglik_correlation_slice__small_centroid_gap_balanced.svg)
+0.54.](figures/fig02_bivariate_single_cell/density_visualisations__loglik_correlation_slice__small_centroid_gap_balanced.svg)
 
 Figure 7: Working-covariance sensitivity, small gap, balanced
 composition. Data from the true (\boldsymbol
@@ -668,8 +672,8 @@ large gap it never moves by more than 0.07 under either law.
 
 ### Discussion
 
-The benchmark differs from §2.2 only in the covariance law, so the gaps
-between the two scenarios are properties of the laws.
+The benchmark differs from R1-bivariate-toy only in the covariance law,
+so the gaps between the two scenarios are properties of the laws.
 
 When the cell types share their covariance, the single-cell covariance
 carries no information about p_1: \boldsymbol
@@ -712,14 +716,11 @@ scalar MLE.
   needed to test the central-limit step itself.
 - \boldsymbol\Sigma\_{W,j}=n\boldsymbol R_j makes the per-cell
   covariance grow with the bulk size. It holds the component laws of
-  §2.2 fixed; it is not a model of cells.
+  R1-bivariate-toy fixed; it is not a model of cells.
 - Every fit reads the true moments and the true scales. The cost of an
   unknown cell count and of a platform scale is a perspective of
   [Appendix
-  S7](https://bastienchassagnol.github.io/DeCovarT/articles/S7-single-cell-network-driven.html#sec-s7-stress);
-  the cost of an estimated reference is the subject of the reference
-  estimation experiment ([§2.4, reference
-  estimation](https://bastienchassagnol.github.io/DeCovarT/articles/R4-reference-estimation.md)).
+  S7](https://bastienchassagnol.github.io/DeCovarT/articles/S7-single-cell-network-driven.html#sec-s7-stress).
 - Each estimate uses one bulk of two genes. The Wald and
   likelihood-ratio intervals are then one-observation approximations,
   whose calibration is what the coverage measures.
@@ -727,13 +728,13 @@ scalar MLE.
 ### See also
 
 - Population toy:
-  [§2.2](https://bastienchassagnol.github.io/DeCovarT/articles/R1-bivariate-toy.md)
+  [R1-bivariate-toy](https://bastienchassagnol.github.io/DeCovarT/articles/R1-bivariate-toy.md)
 - Single-cell model and its fit: [generative model and
   optimisation](https://bastienchassagnol.github.io/DeCovarT/articles/02-1-single-cell-generative-optimisation.md)
 - Single-cell intervals and tests:
   [inference](https://bastienchassagnol.github.io/DeCovarT/articles/02-2-single-cell-inference.md)
-- Four types in two pairs, 40 to 160 genes: [matched
-  core](https://bastienchassagnol.github.io/DeCovarT/articles/R2-matched-core.md)
+- Four types in two pairs, 40 to 160 genes: [advanced
+  simulation](https://bastienchassagnol.github.io/DeCovarT/articles/R2-advanced-simulation.md)
 
 ### References
 

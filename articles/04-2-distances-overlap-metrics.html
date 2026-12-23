@@ -71,12 +71,10 @@
     <li><a class="dropdown-item" href="../articles/05-3-extensions-roadmap.html"><span class="fa fa-compass"></span> 5.3 · Extensions roadmap: lineages, covariates, modalities</a></li>
     <li><a class="dropdown-item" href="../articles/05-4-mixture-experiments.html"><span class="fa fa-flask-vial"></span> 5.4 · DeCovarT as a mixture model: designed mixture experiments</a></li>
     <li><hr class="dropdown-divider"></li>
-    <li><h6 class="dropdown-header" data-toc-skip>Simulation study (article §2)</h6></li>
-    <li><a class="dropdown-item" href="../articles/R1-bivariate-toy.html"><span class="fa fa-chart-bar"></span> §2.2 · Bivariate toy (J = 2, G = 2)</a></li>
-    <li><a class="dropdown-item" href="../articles/R2-covariance-driven.html"><span class="fa fa-network-wired"></span> §2.3 · Covariance-driven hybrid (J = 3, G = 20)</a></li>
-    <li><a class="dropdown-item" href="../articles/R3-bivariate-single-cell.html"><span class="fa fa-chart-column"></span> §2.2 (single-cell law) · Bivariate toy, single-cell model (J = 2, G = 2)</a></li>
-    <li><a class="dropdown-item" href="../articles/R2-matched-core.html"><span class="fa fa-scale-balanced"></span> §2.4 · Matched core, single-cell and population laws (J = 3, G = 20)</a></li>
-    <li><a class="dropdown-item" href="../articles/R4-reference-estimation.html"><span class="fa fa-sliders"></span> §2.4 (continued) · Reference estimation, regularised covariances (J = 3, G = 20 to 200)</a></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Simulation study</h6></li>
+    <li><a class="dropdown-item" href="../articles/R1-bivariate-toy.html"><span class="fa fa-chart-bar"></span> R1-bivariate-toy</a></li>
+    <li><a class="dropdown-item" href="../articles/R3-bivariate-single-cell.html"><span class="fa fa-chart-column"></span> R3-bivariate-single-cell</a></li>
+    <li><a class="dropdown-item" href="../articles/R2-advanced-simulation.html"><span class="fa fa-scale-balanced"></span> R2-advanced-simulation</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Supplementary appendix</h6></li>
     <li><a class="dropdown-item" href="../articles/S1-identifiability.html"><span class="fa fa-vial"></span> S1 · Identifiability (ch. 1)</a></li>
@@ -115,7 +113,7 @@
       <img src="../logo.svg" class="logo" alt=""><h1>4.2 Distances, overlap, and covariance information</h1>
 
       <p class="author">Bastien Chassagnol</p>
-      <p class="date">13 Dec 2026</p>
+      <p class="date">23 Dec 2026</p>
 
       <small class="dont-index">Source: <a href="https://github.com/bastienchassagnol/DeCovarT/blob/main/vignettes/04-2-distances-overlap-metrics.qmd" class="external-link"><code>vignettes/04-2-distances-overlap-metrics.qmd</code></a></small>
       <div class="d-none name"><code></code></div>
@@ -131,14 +129,14 @@
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/bastienchassagnol/DeCovarT" class="external-link">DeCovarT</a></span><span class="op">)</span></span></code></pre></div>
 </details>
 </div>
-<p>This note collects the <strong>component-separation</strong> scores used in <a href="04-1-synthetic-scenarios.html#sec-scenario-descriptors">synthetic scenario descriptors</a> and the <strong>covariance-driven</strong> factorial (<a href="R2-covariance-driven.html">§2.3</a>). The scores describe the <span class="math inline">J</span> purified Gaussians <span class="math inline">\mathcal{N}(\boldsymbol{\mu}_{\cdot j},\boldsymbol{\Sigma}_j)</span> that enter the convolution, not the deconvolution estimator.</p>
+<p>This note collects the <strong>component-separation</strong> scores used in <a href="04-1-synthetic-scenarios.html#sec-scenario-descriptors">synthetic scenario descriptors</a> and in the calibration of a covariance scale to a target overlap (<a href="#sec-fig03-scale" class="quarto-xref">Sec. 5</a>). The scores describe the <span class="math inline">J</span> purified Gaussians <span class="math inline">\mathcal{N}(\boldsymbol{\mu}_{\cdot j},\boldsymbol{\Sigma}_j)</span> that enter the convolution, not the deconvolution estimator.</p>
 <div>
 <div class="decovart-callout callout-note">
 <blockquote>
 <p><strong>Notation used in this vignette</strong></p>
 <p>A symbol absent from these groups is defined in this vignette, with one meaning. The full table is the <a href="notation.html">notation article</a>.</p>
-<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="d2c0d806-23bc-4fa4-965f-538cc974c432">
-<div id="d2c0d806-23bc-4fa4-965f-538cc974c432" class="cell" data-tags="[&quot;notation-indices&quot;,&quot;embed&quot;]">
+<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="bb476800-5498-4803-a2e6-733e553ad505">
+<div id="bb476800-5498-4803-a2e6-733e553ad505" class="cell" data-tags="[&quot;notation-indices&quot;,&quot;embed&quot;]">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="table caption-top">
 <caption>Indices. The scalar <span class="math inline">R</span> is the number of reference donors.</caption>
@@ -183,8 +181,8 @@
 </div>
 </div>
 </div>
-<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="9cae1df9-ef71-49c1-9acf-172feb9eddec">
-<div id="9cae1df9-ef71-49c1-9acf-172feb9eddec" class="cell" data-tags="[&quot;notation-biological&quot;,&quot;embed&quot;]">
+<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="a37311f7-473b-4a9c-b80f-c443dc5c7aa7">
+<div id="a37311f7-473b-4a9c-b80f-c443dc5c7aa7" class="cell" data-tags="[&quot;notation-biological&quot;,&quot;embed&quot;]">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="table caption-top">
 <caption>Gene–gene covariance within a type, and variation across donors or types.</caption>
@@ -271,8 +269,8 @@
 </div>
 </div>
 </div>
-<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="ff86ebb9-2b98-4040-939e-b1607e536906">
-<div id="ff86ebb9-2b98-4040-939e-b1607e536906" class="cell" data-tags="[&quot;notation-overlap&quot;,&quot;embed&quot;]">
+<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="7885a8e1-a260-49d2-9d13-ab8455b859c9">
+<div id="7885a8e1-a260-49d2-9d13-ab8455b859c9" class="cell" data-tags="[&quot;notation-overlap&quot;,&quot;embed&quot;]">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="table caption-top">
 <caption>MixSim overlap between cell types.</caption>
@@ -325,6 +323,7 @@
 \tag{2}</span></span></p>
 <p>with total variation <span class="math inline">\operatorname{TV}=\tfrac12\int\lvert f_P-f_Q\rvert\,\mathrm{d}\nu</span> <span class="citation" data-cites="nielsenGuaranteedDeterministicBounds2018">(<a href="#ref-nielsenGuaranteedDeterministicBounds2018" role="doc-biblioref">Nielsen and Sun 2018</a>)</span>. For <strong>two equal-weight</strong> Gaussians the MixSim pairwise overlap <span class="math inline">\varpi_{j\ell}</span> equals <span class="math inline">\operatorname{OVL}</span> and therefore <span class="math inline">1-\operatorname{TV}</span>. Unequal <span class="math inline">\boldsymbol{\pi}</span> replace <span class="math inline">f_j</span> by <span class="math inline">\pi_j f_j</span> in the MAP rule, so the identity is then approximate.</p>
 <p>Bayes error in the equal-prior two-class problem is <span class="math inline">P_e=\tfrac12(1-\operatorname{TV})=\tfrac12\operatorname{OVL}</span>.</p>
+<p>The MixSim overlap measures the overlap of the component laws <span class="math inline">\mathcal{N}(\tilde{\boldsymbol{\mu}}_{\cdot j},\boldsymbol{\Sigma}_{W,j}/n)</span>. It does not measure the overlap of two bulk laws at neighbouring compositions, and it mixes information from the mean and from the covariance.</p>
 <div style="page-break-after: always;"></div>
 </section><section class="section level2"><h2 id="sec-hellinger">Hellinger, Bhattacharyya, and Fisher–Rao<a class="anchor" aria-label="anchor" href="#sec-hellinger"></a>
 </h2>
@@ -353,14 +352,14 @@ d_R(A,B)
 \Bigl(\sum_g \log^2\lambda_g(A^{-1}B)\Bigr)^{1/2}
 \tag{4}</span></span></p>
 <p>is congruence-invariant (<span class="math inline">d_R(XAX^{\mathsf{T}},XBX^{\mathsf{T}})=d_R(A,B)</span>) and inversion-invariant (<span class="math inline">d_R(A^{-1},B^{-1})=d_R(A,B)</span>). The geodesic stays inside the SPD cone; the distance to a singular matrix is infinite.</p>
-<p>We <strong>do not</strong> use the Frobenius chord <span class="math inline">\lVert A-B\rVert_F</span>. That Euclidean metric treats SPD matrices as a flat vector space, is not inversion-invariant, can interpolate off the cone (negative eigenvalues), and produces the swelling effect (determinants of midpoints larger than both endpoints). <code><a href="../reference/compute_average_riemannian.html">compute_average_riemannian()</a></code> implements only AIRM. The descriptor column <code>riemannian_sigma</code> is the unweighted mean of <span class="math inline">d_R(\Sigma_j,\Sigma_\ell)</span> over <span class="math inline">j&lt;\ell</span>. The distance is <em>scale-invariant</em>: <span class="math inline">d_R(sA,sB)=d_R(A,B)</span>. In fig03 it therefore tracks the <strong>shape</strong> of the completed graphs, not the overlap knob <span class="math inline">s</span>.</p>
+<p>We <strong>do not</strong> use the Frobenius chord <span class="math inline">\lVert A-B\rVert_F</span>. That Euclidean metric treats SPD matrices as a flat vector space, is not inversion-invariant, can interpolate off the cone (negative eigenvalues), and produces the swelling effect (determinants of midpoints larger than both endpoints). <code><a href="../reference/compute_average_riemannian.html">compute_average_riemannian()</a></code> implements only AIRM. The descriptor column <code>riemannian_sigma</code> is the unweighted mean of <span class="math inline">d_R(\Sigma_j,\Sigma_\ell)</span> over <span class="math inline">j&lt;\ell</span>. The distance is <em>scale-invariant</em>: <span class="math inline">d_R(sA,sB)=d_R(A,B)</span>. When every covariance is multiplied by one factor <span class="math inline">s</span> to reach a target overlap (<a href="#sec-fig03-scale" class="quarto-xref">Sec. 5</a>), it therefore tracks the <strong>shape</strong> of the completed graphs, not <span class="math inline">s</span>.</p>
 <div style="page-break-after: always;"></div>
 </section><section class="section level2"><h2 id="sec-compute-overlap">Computing overlap in moderate dimension<a class="anchor" aria-label="anchor" href="#sec-compute-overlap"></a>
 </h2>
 <p><code><a href="https://rdrr.io/pkg/MixSim/man/overlap.html" class="external-link">MixSim::overlap()</a></code> evaluates the exact pairwise misclassification integrals by Davies’ algorithm for linear combinations of chi-squares <span class="citation" data-cites="maitraSimulatingDataStudy2010">(<a href="#ref-maitraSimulatingDataStudy2010" role="doc-biblioref">Maitra and Melnykov 2010</a>)</span>. That quadrature scales poorly with the gene dimension <span class="math inline">G</span>. <code><a href="../reference/compute_average_overlap.html">compute_average_overlap()</a></code> therefore uses Davies for <span class="math inline">G&lt;4</span> and stratified Sobol Monte Carlo otherwise.</p>
 <section class="level2"><h3 id="mixsim-fsda-exact-g4">MixSim / FSDA (exact, <span class="math inline">G&lt;4</span>)<a class="anchor" aria-label="anchor" href="#mixsim-fsda-exact-g4"></a>
 </h3>
-<p>For <span class="math inline">G\in\{1,2,3\}</span> DeCovarT calls <code><a href="https://rdrr.io/pkg/MixSim/man/overlap.html" class="external-link">MixSim::overlap()</a></code> and returns <code>BarOmega</code> (the unweighted mean of the <span class="math inline">J(J-1)/2</span> pairwise overlaps <span class="math inline">\varpi_{j\ell}</span>). The MixSim <strong>generator</strong> <code>MixSim()</code> can simulate mixtures with a prescribed <em>average</em> overlap (<a href="https://cran.r-project.org/web/packages/MixSim/refman/MixSim.html#MixSim" class="external-link">CRAN MixSim</a>) but it draws unconstrained means and covariances. It cannot keep the structural zeros of a graph-constrained precision. Fig03 therefore does <strong>not</strong> call <code>MixSim()</code> as a generator; it only matches <code>BarOmega</code> after the graph is fixed (<a href="#sec-fig03-scale" class="quarto-xref">Sec. 5</a>).</p>
+<p>For <span class="math inline">G\in\{1,2,3\}</span> DeCovarT calls <code><a href="https://rdrr.io/pkg/MixSim/man/overlap.html" class="external-link">MixSim::overlap()</a></code> and returns <code>BarOmega</code> (the unweighted mean of the <span class="math inline">J(J-1)/2</span> pairwise overlaps <span class="math inline">\varpi_{j\ell}</span>). The MixSim <strong>generator</strong> <code>MixSim()</code> can simulate mixtures with a prescribed <em>average</em> overlap (<a href="https://cran.r-project.org/web/packages/MixSim/refman/MixSim.html#MixSim" class="external-link">CRAN MixSim</a>) but it draws unconstrained means and covariances. It cannot keep the structural zeros of a graph-constrained precision. DeCovarT therefore does <strong>not</strong> call <code>MixSim()</code> as a generator; it only matches <code>BarOmega</code> after the graph is fixed (<a href="#sec-fig03-scale" class="quarto-xref">Sec. 5</a>).</p>
 </section><section class="level2"><h3 id="stratified-sobol-monte-carlo-gge-4">Stratified Sobol Monte Carlo (<span class="math inline">G\ge 4</span>)<a class="anchor" aria-label="anchor" href="#stratified-sobol-monte-carlo-gge-4"></a>
 </h3>
 <p><code><a href="../reference/overlap_gaussian_mc.html">overlap_gaussian_mc()</a></code> estimates <span class="math inline">\varpi_{\ell\mid j}</span> by drawing <span class="math inline">B</span> points <strong>from each component</strong> (default <span class="math inline">B=10\,000</span>), then comparing log-densities under the two-class MAP rule. Two devices are stacked, and they do different jobs:</p>
@@ -380,16 +379,16 @@ Figure 1: Routes to MixSim-style average overlap. Exact Davies quadrature is us
 </figcaption></figure>
 </div>
 <div style="page-break-after: always;"></div>
-</section></section><section class="section level2"><h2 id="sec-fig03-scale">Fig03: topology fixed, overlap as the knob<a class="anchor" aria-label="anchor" href="#sec-fig03-scale"></a>
+</section></section><section class="section level2"><h2 id="sec-fig03-scale">Topology fixed, overlap as the design factor<a class="anchor" aria-label="anchor" href="#sec-fig03-scale"></a>
 </h2>
-<p>The covariance-driven script <code>scripts/fig03_variance_covariance_driven.R</code> still draws one sparse graph per cell type (scale-free or cluster SBM on the mean-collinear types; type 3 held at scale-free). After SPD completion, each <span class="math inline">\Sigma_j</span> is replaced by <span class="math inline">s\Sigma_j</span>. Then <span class="math inline">\Omega_j(s)=\Omega_j/s</span>: <strong>every structural zero is preserved</strong>. Larger <span class="math inline">s</span> inflates the Gaussians, raises MixSim <code>BarOmega</code>, and raises the covariance-information fraction <span class="math inline">f_{\mathrm{cov}}</span> (mean Fisher scales as <span class="math inline">1/s</span>; the whitened Frobenius covariance block is scale-invariant). See the tangent-Fisher callout in <a href="04-1-synthetic-scenarios.html#nte-desc-fisher">scenario descriptors</a>.</p>
+<p>A graph-constrained scenario draws one sparse graph per cell type (<a href="04-4-network-overlap.html">4.4</a>). After SPD completion, each <span class="math inline">\Sigma_j</span> is replaced by <span class="math inline">s\Sigma_j</span>. Then <span class="math inline">\Omega_j(s)=\Omega_j/s</span>: <strong>every structural zero is preserved</strong>. Larger <span class="math inline">s</span> inflates the Gaussians, raises MixSim <code>BarOmega</code>, and raises the covariance-information fraction <span class="math inline">f_{\mathrm{cov}}</span> (mean Fisher scales as <span class="math inline">1/s</span>; the whitened Frobenius covariance block is scale-invariant). See the tangent-Fisher callout in <a href="04-1-synthetic-scenarios.html#nte-desc-fisher">scenario descriptors</a>.</p>
 <p><code><a href="../reference/scale_covariances_to_overlap.html">scale_covariances_to_overlap()</a></code> binary-searches <span class="math inline">s</span> so that <code>BarOmega</code> at the balanced composition matches a target in <span class="math inline">\{\text{low},\text{moderate},\text{high}\}</span>. That is the graph-constrained analogue of MixSim / FSDA average-overlap simulation: topology is an experimental factor; overlap is a second, stronger predictor of deconvolution error when means are collinear.</p>
 <section class="level2"><h3 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a>
 </h3>
 <ul>
 <li>Scenario descriptors: <a href="04-1-synthetic-scenarios.html#sec-scenario-descriptors">How to build synthetic scenarios</a>
 </li>
-<li>Covariance-driven factorial: <a href="R2-covariance-driven.html">§2.3</a>
+<li>Covariances built from sparse gene networks: <a href="04-4-network-overlap.html">4.4</a>
 </li>
 <li>Feature-selection overlap monitors: <a href="03-1-feature-selection.html">Appendix S6</a>
 </li>
@@ -573,34 +572,6 @@ Riani, Marco, Andrea Cerioli, Domenico Perrotta, and Francesca Torti. 2015. <spa
 
 
 
-  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script><script src="mermaid-init.js"></script><script>
-(function () {
-  var TOC_LEVELS = 4;
-  if (!window.Toc || !window.Toc.helpers) return;
-  var h = window.Toc.helpers;
-  h.getHeadings = function ($scope, topLevel) {
-    var sel = [];
-    for (var l = topLevel; l < topLevel + TOC_LEVELS && l <= 6; l++) sel.push("h" + l);
-    return this.findOrFilter($scope, sel.join(","));
-  };
-  h.populateNav = function ($topContext, topLevel, $headings) {
-    var helpers = this, stack = [];
-    $headings.each(function (i, el) {
-      var level = helpers.getNavLevel(el);
-      var $item = helpers.generateNavItem(el);
-      while (stack.length && stack[stack.length - 1].level >= level) stack.pop();
-      if (!stack.length) {
-        $topContext.append($item);
-      } else {
-        var $parent = stack[stack.length - 1].$item;
-        var $list = $parent.children("ul").last();
-        if (!$list.length) $list = helpers.createChildNavList($parent);
-        $list.append($item);
-      }
-      stack.push({ level: level, $item: $item });
-    });
-  };
-})();
-</script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script><script src="../mermaid-init.js"></script><script src="../toc-depth.js"></script>
 </body>
 </html>

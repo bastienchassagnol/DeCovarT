@@ -253,7 +253,7 @@ Deconvolution methods choose genes in three ways:
 
 This section reviews them, states where they depart from the count model
 used here ([Section 1.3](#sec-fs-critiques)), and compares
-second-generation methods in [Table 1](#tbl-fs-review). Each method’s
+second-generation methods in [Table 2](#tbl-fs-review). Each method’s
 likelihood is reviewed in
 [5.1](https://bastienchassagnol.github.io/DeCovarT/articles/05-1-review-distribution-aware.html#sec-methods).
 
@@ -445,21 +445,19 @@ share](https://bastienchassagnol.github.io/DeCovarT/articles/04-3-covariance-str
 
 ### 1.3 Critiques of current marker rules
 
-The reviewed marker rules ([Table 1](#tbl-fs-review)) depart from the
+The reviewed marker rules ([Table 2](#tbl-fs-review)) depart from the
 count model of tier (ii) in five ways.
 
 - **Hurdle models on droplet counts.** DWLS defines markers with the
   `MAST` hurdle model ([Tsoucas et al. 2019,
   7](#ref-tsoucasAccurateEstimationCelltype2019)). Droplet UMI counts
-  show no zero inflation beyond what the NB predicts (Svensson 2020)
-  TODO-cite: Svensson 2020, Droplet scRNA-seq is not zero-inflated, Nat.
-  Biotechnol., doi:10.1038/s41587-019-0379-5, and current data do not
+  show no zero inflation beyond what the NB predicts ([Svensson
+  2020](#ref-svenssonDropletScRNAseqNot2020)), and current data do not
   support zero-inflated *measurement* models ([Sarkar and Stephens 2021,
   5](#ref-sarkarSeparatingMeasurementExpression2021)). The hurdle splits
-  one count into a detection and a magnitude test (Finak et al. 2015)
-  TODO-cite: Finak et al. 2015, MAST, Genome Biol.,
-  doi:10.1186/s13059-015-0844-5 where one NB test of
-  [Equation 6](#eq-fs-nb-main) suffices.
+  one count into a detection and a magnitude test ([Finak et al.
+  2015](#ref-finakMASTFlexibleStatistical2015)) where one NB test of
+  [Equation 9](#eq-fs-nb-main) suffices.
 - **Gaussian t-tests on counts.** ReDeconv uses a two-sample t-test
   between cells ([Lu et al. 2025,
   14](#ref-luTranscriptomeSizeMatters2025)); deMixSC uses a paired
@@ -479,9 +477,33 @@ count model of tier (ii) in five ways.
   growth of marker seeds need fitted graphs; here they are post hoc
   ([Section 7.4.6](#sec-markov-seeds)).
 
+A perfect marker is also fragile across platforms. It is sensitive to
+the capture efficiency of each technology, to depth and non-detections,
+to ambient RNA, to doublets and to annotation errors. A single-cell zero
+does not imply that the transcript is absent. Without a gene-wise
+calibration factor, a very specific and weakly variable marker weighs
+heavily in the estimate, and a measurement bias on that gene passes
+directly into the composition. DeMixSC ([Guo et al.
+2023](#ref-guoDeMixSCDeconvolutionFramework2023)) and Bisque ([Jew et
+al. 2020](#ref-jewAccurateEstimationCell2020)) document this transfer
+problem; MuSiC favours genes that are stable across cells and across
+individuals ([Wang et al. 2019](#ref-wangBulkTissueCell2019)). The
+selection therefore compromises between five properties
+([Table 1](#tbl-fs-gene-properties)).
+
+| Property | Aim |
+|----|----|
+| Discrimination | Distinguish the cell types |
+| Within-type stability | Do not depend on a few atypical cells |
+| Transferability | Resist differences between platforms |
+| Numerical stability | Estimate the moments without degeneracy |
+| Complementarity | Add useful information in combination with the other genes |
+
+Table 1: Properties sought for a gene of the panel.
+
 ### 1.4 Comparison of second-generation methods
 
-[Table 1](#tbl-fs-review) summarises, method by method, the facts found
+[Table 2](#tbl-fs-review) summarises, method by method, the facts found
 in the papers, with the columns in the order of the tiers. Page numbers
 refer to the PDF pages of the local extractions (“supp.” marks a
 supplement). A dash means that the item was not found in the extracted
@@ -503,7 +525,7 @@ are in Appendix C of the CardamomOT comparison note.
 | cellGeometry ([Lau et al. 2026](#ref-lauCellGeometryUltrafastSinglecell2026)) | — | low-expression filter on the reference means (p. 5) | smallest angle between the sphere-scaled gene vector and the axis of its type (p. 5) | genes with extreme Studentised residuals removed over several passes (pp. 11, 30–31) | equal gene weights after sphere scaling; spillover compensation (pp. 6, 22–24) |
 | CardamomOT 2.0.0 (Maugé & Ventre 2026) | paper: —; code: per-cell depth factor, no cell removed | paper: gene sets of earlier studies (p. 32); code: no mitochondrial, ribosomal or non-coding genes | code: W_1 and entropy terminals, round robin of per-type Wilcoxon tests, NB separability, Steiner closure | not applicable (no bulk) | NB-mixture likelihood, \ell_1 towards a prior network (Eq. 10, p. 9) |
 
-Table 1: Gene selection in second-generation deconvolution methods, by
+Table 2: Gene selection in second-generation deconvolution methods, by
 tier. CardamomOT is a network-inference method, included for its gene
 selection; its code facts are from release 2.0.0
 (<https://github.com/eliasventre/CardamomOT>).
@@ -532,13 +554,17 @@ DeCovarT builds on these methods in three ways.
   markers break identifiability under gene-wise platform ratios
   ([Section 4](#sec-fs-cross-platform)); DWLS and DECALS still build
   marker-only signatures. DeCovarT removes perfect markers with the
-  presence gate and weights the remaining genes.
+  presence gate and weights the remaining genes. A perfect marker is a
+  gene expressed in one cell type and absent from all the others.
+  Enriched genes and differentially expressed genes stay eligible: the
+  gate removes only the zero and single-cell patterns of
+  [Equation 2](#eq-fs-presence).
 
 ## 2 Tier (i): quality control and prior knowledge
 
 QC removes cells and genes that lie outside the support of any
 expression model. The thresholds below are examples from the reviewed
-methods ([Table 1](#tbl-fs-review)), not defaults of DeCovarT.
+methods ([Table 2](#tbl-fs-review)), not defaults of DeCovarT.
 
 - **Cells.** Library size more than 3 median absolute deviations (MAD)
   from the median of its type, and cells more than 3 MAD from the median
@@ -564,7 +590,14 @@ methods ([Table 1](#tbl-fs-review)), not defaults of DeCovarT.
   test statistic under the null TODO-cite: Bourgon, Gentleman & Huber
   2010, PNAS, doi:10.1073/pnas.0914005107; not in Zotero; a filter
   computed on all cells without labels meets this condition, a filter
-  computed per type does not.
+  computed per type does not. DeCovarT does not remove sex-chromosome,
+  ribosomal or cell-cycle genes on principle. In a developmental system,
+  proliferation, metabolism and the cell cycle are part of the cell
+  state, and the normalisation of Fang and Pachter
+  ([2025](#ref-fangExtrinsicBiologicalStochasticity2025)) can erase
+  extrinsic biological variability together with technical noise.
+  Modelling that variability instead of removing it is discussed in
+  [5.3](https://bastienchassagnol.github.io/DeCovarT/articles/05-3-extensions-roadmap.html#sec-archetypes).
 
 ### 2.1 Multi-mapping (fractional) counts
 
@@ -593,6 +626,10 @@ kept, with their fractional counts.
   estimates, which are “possibly fractional” TODO-cite: Soneson, Love &
   Robinson 2015, F1000Research, doi:10.12688/f1000research.7563.2; not
   in Zotero. No reference recommends rounding up.
+
+Splitting one UMI over several genes creates artificial correlations
+between those genes. This matters for DeCovarT, which estimates the
+within-type covariance from the same counts.
 
 ### 2.2 Prior-knowledge markers
 
@@ -633,8 +670,9 @@ with a hypergeometric tail, as the reproducibility book does.
 >   singular (\det\boldsymbol{V}\_j=0), the correlation
 >   v\_{gh}/\sqrt{v\_{gg}v\_{hh}} is 0/0 and so undefined, and the
 >   fitted type-j Gaussian is degenerate, a point mass in coordinate g.
->   Its likelihood is unbounded, so no maximum-likelihood estimate
->   exists.
+>   This statement concerns the Gaussian fitted to the single-cell
+>   reference; the consequence for the bulk likelihood is derived in
+>   1.  
 > - **Detected in a single cell c.** With count a in that cell, the
 >   centred counts of g are a(\boldsymbol{e}\_c-\mathbf{1}/C_j), and its
 >   correlation with any gene h is r\_{gh}=\tilde
@@ -650,17 +688,122 @@ with a hypergeometric tail, as the reproducibility book does.
 > \min(C_j-1,G), so \boldsymbol{V}\_j is singular whenever G\ge C_j or
 > genes satisfy an exact linear relation, and shrinkage is still needed
 > ([3.2](https://bastienchassagnol.github.io/DeCovarT/articles/03-2-covariance-network-estimation.md)).
-> Nor does it make \boldsymbol{p} identifiable, which requires a
-> non-singular Fisher information for \boldsymbol{p}
+> The Schäfer–Strimmer shrinkage covariance estimator ([Schäfer and
+> Strimmer 2005](#ref-sch%C3%A4ferShrinkageApproachLargescale2005))
+> shrinks the correlations and keeps the empirical variances, so
+> shrinkage cannot repair a zero variance. Nor does the gate make
+> \boldsymbol{p} identifiable, which requires a non-singular Fisher
+> information for \boldsymbol{p}
 > ([1.2](https://bastienchassagnol.github.io/DeCovarT/articles/01-2-population-inference.html#sec-identifiability)).
 > The gate also removes perfect markers, whose effect under gene-wise
 > platform ratios is in [Section 4](#sec-fs-cross-platform).
 
-TODO (reply to Elias, 2026-11-20): alternative to exclusion for a gene
-never detected in a type: a Gamma–Poisson posterior mean
-\alpha/(\beta+L), with L the summed library sizes of the type (1/L flat
-prior, 1/(2L) Jeffreys; ledger V47f). The within-type variance would
-still need a prior.
+#### 2.3.1 Cost of the second condition for rare cell types
+
+Take independent genes (diagonal within-type covariance) and two cell
+types A and B. In the Gaussian single-cell model
+([2.2](https://bastienchassagnol.github.io/DeCovarT/articles/02-2-single-cell-inference.html#eq-sc-model)),
+gene g gives the Fisher information on p_A
+
+I_g(p_A)=\frac{c^{2}\\(\mu\_{gA}-\mu\_{gB})^{2}}{\phi\\v_g(p_A)}
++\frac12\left(\frac{\sigma^{2}\_{gA}-\sigma^{2}\_{gB}}{v_g(p_A)}\right)^{2},
+\qquad v_g(p_A)=p_A\sigma^{2}\_{gA}+(1-p_A)\sigma^{2}\_{gB}. \tag{3}
+
+For a perfect marker of A (\mu\_{gB}=\sigma^{2}\_{gB}=0),
+v_g=p_A\sigma^{2}\_{gA}. The first term then grows as 1/p_A and the
+second as 1/p_A^{2}. Perfect markers are thus the most informative genes
+for rare cell types, and the second condition of
+[Equation 2](#eq-fs-presence) removes them, so the panel leans towards
+abundant cell types. Near a face of the simplex the information diverges
+as 1/p_A and 1/p_A^{2}, so Newton and L-BFGS-B steps become unstable.
+The matrix \boldsymbol{S}\_W(\boldsymbol{p}) stays positive definite
+inside the simplex and becomes singular at p_A=0. Gate 2 remains the
+method: it protects the within-type covariance and the identifiability
+argument above. The cost is a loss of information on rare cell types,
+not a flaw of the estimator. Many exclusions also reflect detection
+power rather than biological absence, because a gene missing from the
+smallest cell type is lost by the gate.
+
+Perfect markers raise no identifiability problem in DeCovarT, which has
+one scale factor c_i per bulk sample. When every type has at least one
+perfect marker, the reference mean matrix \tilde{\boldsymbol{\mu}} is
+block diagonal, with one block per type, and has rank J. A single c_i
+per sample cannot absorb a type-specific factor. A perfect marker of
+type j carries information on p\_{ji} of order n_i/p\_{ji}
+([Equation 16](#eq-fs-single-marker)), so it is among the most
+informative genes of the panel. The case changes once the model has a
+free platform ratio per gene ([Section 4](#sec-fs-cross-platform)). A
+variant that applies the gate only at the post hoc stage is listed in
+[Section 7.4](#sec-fs-multivariate).
+
+#### 2.3.2 A cell type absent from the bulk
+
+A likelihood that tends to -\infty at the boundary of the simplex is
+unbounded below. It acts as a barrier, and the maximum stays inside the
+simplex. The harmful degeneracy is the opposite one, a supremum equal to
++\infty. Take the profile log-likelihood of the [single-cell
+model](https://bastienchassagnol.github.io/DeCovarT/articles/02-2-single-cell-inference.html#eq-sc-profile-recap)
+with the scale \phi concentrated out,
+
+\ell(\boldsymbol{p})=-\frac{G}{2}\log\hat\phi(\boldsymbol{p})-\frac12\log\det\boldsymbol{S}\_W(\boldsymbol{p}),
+\qquad
+\hat\phi(\boldsymbol{p})=\frac{1}{G}\\\boldsymbol{r}^{\top}\boldsymbol{S}\_W(\boldsymbol{p})^{-1}\boldsymbol{r},
+\tag{4}
+
+with
+\boldsymbol{r}=\boldsymbol{y}-c\tilde{\boldsymbol{\mu}}\boldsymbol{p},
+and a perfect marker g of A whose modelled variance
+\varepsilon=p_A\sigma^{2}\_{gA} tends to 0.
+
+- If the bulk expresses the marker (y_g\>0),
+  r_g^{2}/\varepsilon\to\infty, so \hat\phi\sim y_g^{2}/(G\varepsilon)
+  and \ell\approx-\tfrac{G-1}{2}\lvert\log\varepsilon\rvert\to-\infty.
+  The boundary is a barrier that repels p_A.
+- If the bulk is exactly 0 on the marker, the residual vanishes with p_A
+  and -\tfrac12\log\varepsilon\to+\infty. The likelihood is then
+  unbounded above and no maximum-likelihood estimate exists.
+
+The likelihood is therefore unbounded, in the harmful direction, only
+when the bulk is exactly 0 on a perfect marker. The presence gate
+removes these genes, so the case stays hypothetical here. The scope is
+the bulk likelihood; the degenerate Gaussian of the reference is the
+statement of [Section 2.3](#sec-fs-presence).
+
+#### 2.3.3 Genes never detected: a Gamma–Poisson reading
+
+A single-cell zero is not proof that the transcript is absent. Capture
+efficiency, ambient RNA, doublets and annotation errors all separate the
+observed count from the true expression. One way to keep a gene that is
+never detected in a cell type models the uncertainty of the zeros. Give
+the expression rate r a \mathrm{Gamma}(\alpha,\beta) prior and let the
+counts follow a Poisson law. After zero counts over a total exposure L
+(the summed library sizes of the cell type), the posterior mean is
+
+\mathbb{E}(r\mid X=0)=\frac{\alpha}{\beta+L}. \tag{5}
+
+This mean is not zero and decreases as L grows: the more we sequence
+without seeing the gene, the lower its true expression probably is. A
+flat 1/L prior and a Jeffreys 1/(2L) prior are special cases (ledger
+V47f). The within-type variance would still need a prior.
+
+Three sources of variability should stay separate: biological
+variability between cells, uncertainty on the expression parameters and
+measurement noise. A hierarchical Bayesian model, with priors on the
+means, the dispersions and the capture efficiencies, fits this aim. A
+variance floor or a penalised likelihood remain frequentist options. We
+reject pseudocounts, which carry no probabilistic justification.
+
+The Gamma prior gives a variance floor with a probabilistic reading. For
+a gene with zero counts in type j, we would set the mean and the
+variance of that type equal to \mathbb{E}(r\mid X=0), as for a Poisson
+law, that is 1/L for a flat prior and 1/(2L) for a Jeffreys prior. A
+rigorous justification moves from frequentist to Bayesian inference. A
+frequentist reading remains: the penalty of the lasso or the ridge is a
+prior whose mode is the penalised estimate, so the floor reads as a
+regularisation of the within-type covariance. We would compare fits with
+and without perfect markers, with the floor added so that the problem
+stays well defined. This extension is a perspective, not implemented,
+and not part of DeCovarT.
 
 ## 3 Tier (ii): cross-cell consistency
 
@@ -687,7 +830,7 @@ covariate,
 M\_{0}:\\ \log m\_{gc}=\beta\_{0g}+\log s\_{c}, \qquad
 x\_{gc}\sim\mathrm{NB}(m\_{gc},\psi\_{g}), \qquad
 \operatorname{Var}(x\_{gc})=V(m\_{gc})=m\_{gc}+\frac{m\_{gc}^{2}}{\psi_g}.
-\tag{3}
+\tag{6}
 
 M_0 is fitted gene by gene with our own NB GLM, with \psi_g estimated
 per gene by maximum likelihood (for example with `glmGamPoi`
@@ -699,7 +842,7 @@ The raw Pearson residual is
 
 r\_{gc}=\frac{x\_{gc}-\hat m\_{gc}}{\sqrt{V(\hat m\_{gc})}}, \qquad
 r^{\mathrm{SP}}\_{gc}=\frac{r\_{gc}}{\sqrt{\hat\phi_g\\(1-h\_{gc})}},
-\tag{4}
+\tag{7}
 
 and r^{\mathrm{SP}}\_{gc} is the standardised Pearson residual ([Agresti
 2015](#ref-agrestiFoundationsLinearGeneralized2015)). \hat\phi_g is the
@@ -720,7 +863,7 @@ The raw residuals of M_0 split as
 \mathrm{SS}\_{\mathrm{B},g} = \sum\_{j=1}^{J}C\_{j}\bigl(\bar
 r\_{gj}-\bar r\_{g}\bigr)^{2}, \qquad \mathrm{SS}\_{\mathrm{W},g} =
 \sum\_{j=1}^{J}\sum\_{c:j(c)=j}\bigl(r\_{gc}-\bar r\_{gj}\bigr)^{2},
-\tag{5}
+\tag{8}
 
 with \bar r\_{gj} the mean residual in type j and \bar r\_{g} the
 overall mean (\approx0). A lineage marker has a large between-type and a
@@ -755,16 +898,16 @@ depth, the type difference kept. Code:
 
 ### 3.2 Four tests of the type effect
 
-Add the type main effect to [Equation 3](#eq-fs-nb-null):
+Add the type main effect to [Equation 6](#eq-fs-nb-null):
 
 M\_{1}:\\ \log m\_{gc}=\beta\_{0g}+\beta\_{g,j(c)}+\log s\_{c}, \qquad
-\beta\_{g1}=0, \qquad H\_{0g}:\beta\_{g2}=\cdots=\beta\_{gJ}=0 . \tag{6}
+\beta\_{g1}=0, \qquad H\_{0g}:\beta\_{g2}=\cdots=\beta\_{gJ}=0 . \tag{9}
 
 The joint null has J-1 degrees of freedom ([Agresti
 2015](#ref-agrestiFoundationsLinearGeneralized2015)). One omnibus test
 per gene replaces \binom{J}{2} pairwise or J one-versus-rest tests, and
 a single Benjamini–Hochberg correction across genes follows. Four tests
-of H\_{0g} are compared ([Table 2](#tbl-fs-tests)). The presence gate
+of H\_{0g} are compared ([Table 3](#tbl-fs-tests)). The presence gate
 removes the all-zero types near which the Wald test fails (Hauck–Donner
 effect; Yee ([2022](#ref-yeeHauckDonnerEffectWald2022))), so the Wald
 test is not used.
@@ -786,7 +929,7 @@ test is not used.
   one-way test (Welch 1951) TODO-cite: Welch 1951, On the comparison of
   several mean values: an alternative approach, Biometrika 38:330-336 is
   the fallback.
-- **Quasi-likelihood F.** Defined below ([Equation 7](#eq-fs-qlf)).
+- **Quasi-likelihood F.** Defined below ([Equation 10](#eq-fs-qlf)).
 - **Permutation calibration.** Welch’s statistic on the residuals of
   M_0, referred to a permutation distribution
   ([Section 3.2.1](#sec-fs-calibration)).
@@ -796,10 +939,10 @@ dispersion of M_1 gives
 
 F\_{g} = \frac{\Lambda_g/(J-1)}{\hat\phi_g}, \qquad
 \hat\phi_g=\frac{1}{C-J}\sum\_{c}\frac{(x\_{gc}-\hat
-m^{(1)}\_{gc})^{2}}{V(\hat m^{(1)}\_{gc})}, \tag{7}
+m^{(1)}\_{gc})^{2}}{V(\hat m^{(1)}\_{gc})}, \tag{10}
 
 with \hat m^{(1)}\_{gc} the fitted means of M_1, referred to
-F\_{J-1,C-J}. The mean model [Equation 6](#eq-fs-nb-main) and the
+F\_{J-1,C-J}. The mean model [Equation 9](#eq-fs-nb-main) and the
 variance function V(m)=m+m^2/\psi_g are kept, and a scalar \phi_g
 absorbs a variance larger or smaller than V predicts. This is the
 quasi-likelihood F test of the edgeR pipeline and of
@@ -826,17 +969,26 @@ Huber 2020](#ref-glmGamPoi2020)). Three consequences follow.
   deviance explained
   R^{2}\_{D,g}=1-\mathcal{D}\_g(M_1)/\mathcal{D}\_g(M_0) or the ratio
   \mathrm{SS}\_{\mathrm{B},g}/\mathrm{SS}\_{\mathrm{W},g} of
-  [Equation 5](#eq-fs-ss), not by p-value.
+  [Equation 8](#eq-fs-ss), not by p-value.
 
 | Test | Statistic | Reference law | Assumptions | R function |
 |----|----|----|----|----|
 | Analysis of deviance (LR) | \Lambda_g=\mathcal{D}\_g(M_0)-\mathcal{D}\_g(M_1) | \chi^2\_{J-1} | NB mean and variance correct; \psi_g treated as known; enough counts per type | [`MASS::glm.nb()`](https://rdrr.io/pkg/MASS/man/glm.nb.html) for both models, [`stats::pchisq()`](https://rdrr.io/r/stats/Chisquare.html) |
 | One-way ANOVA F on the shifted logarithm | between/within mean squares of \log(x\_{gc}/s_c+y_0) | F\_{J-1,C-J} | equal variance across types on the transformed scale; approximately normal type means | `stats::oneway.test(var.equal = TRUE)`; Welch: `var.equal = FALSE` |
-| Quasi-likelihood F | [Equation 7](#eq-fs-qlf) | F\_{J-1,C-J} | NB mean model and variance function up to one scalar \phi_g for all types | `glmGamPoi::test_de()`, [`edgeR::glmQLFTest()`](https://rdrr.io/pkg/edgeR/man/glmQLFTest.html) |
+| Quasi-likelihood F | [Equation 10](#eq-fs-qlf) | F\_{J-1,C-J} | NB mean model and variance function up to one scalar \phi_g for all types | `glmGamPoi::test_de()`, [`edgeR::glmQLFTest()`](https://rdrr.io/pkg/edgeR/man/glmQLFTest.html) |
 | Permuted Welch G | Welch’s G on the Pearson residuals of M_0 | permutation distribution, B label permutations shared by all genes | labels fixed in advance; residuals of M_0 exchangeable across cells under H\_{0g}; type-specific variances allowed | `permuco::aovperm()` (Freedman–Lane, linear models, permutes F); `flipscores::flipscores()` (GLMs) |
 
-Table 2: Four tests of the type effect for one gene. C is the number of
+Table 3: Four tests of the type effect for one gene. C is the number of
 cells and J the number of types.
+
+Welch’s G weights each type mean by w_j=C_j/s_j^{2}, with C_j the number
+of cells of type j and s_j^{2} the variance of its Pearson residuals
+r\_{gc} of M_0. A type that is variable or rare has a less precise mean
+and a lower weight:
+
+G=\frac{\dfrac{1}{J-1}\sum_j w_j(\bar r_j-\bar r_w)^{2}}
+{1+\dfrac{2(J-2)}{J^{2}-1}\sum_j\dfrac{(1-w_j/W)^{2}}{C_j-1}}, \qquad
+W=\sum_j w_j,\quad \bar r_w=\frac{1}{W}\sum_j w_j\bar r_j . \tag{11}
 
 When the NB variance function itself fails, quasi-likelihood with an
 empirical variance function is the fallback ([Agresti
@@ -880,11 +1032,26 @@ distribution by the distribution under random relabelling of the cells.
   and a label permutation does not reproduce them. G stays approximately
   pivotal, so its permutation p-value remains close to its nominal
   level.
+- **The combination is the contribution.** Permuting a studentised
+  statistic is not new ([Chung and Romano
+  2013](#ref-chungExactAsymptoticallyRobust2013); [Winkler et al.
+  2014](#ref-winklerPermutationInferenceGeneral2014); [Freedman and Lane
+  1983](#ref-freedmanNonstochasticInterpretation1983)). What we add is
+  the combination of Welch’s G with a Freedman–Lane permutation of the
+  Pearson residuals, applied to the type effect of every gene.
 - **One permutation for all genes.** The same B permutations of the cell
   labels are applied to every gene. Each gene keeps its marginal
   distribution and its dependence on the other genes; only the link with
   the label is broken. Shuffling genes, or shuffling within cells, does
   not produce that null.
+- **Meaning of the false discovery rate.** Benjamini–Hochberg at level q
+  controls, under its conditions, the expected share of false
+  discoveries among the genes retained ([Benjamini and Hochberg
+  1995](#ref-benjaminiControllingFalseDiscovery1995)). It does not mean
+  that each retained gene has a 95 % chance of being differentially
+  expressed. We apply it at each time point separately. The union of the
+  panels across time points carries no global false discovery rate
+  guarantee.
 - **Smallest p-value.** With p_g=(1+\\\\G^{\*}\_g\ge G_g\\)/(B+1), the
   smallest attainable value is 1/(B+1). For smaller p-values, a
   generalised Pareto fit to the upper tail of the permutation
@@ -971,6 +1138,10 @@ null is true. On real data the null is built by permuting the labels.
 
 #### 3.2.3 The four tests on simulated counts
 
+The choice of Welch’s G rests on calibration, not on power. The
+simulation covers a dispersion that varies between types; laws other
+than the negative binomial remain to be simulated.
+
 The tests rank genes by the same type effect, so their gene orders
 should agree; [Figure 4](#fig-fs-type-tests) measures how far they do.
 The simulation has J=4 types of 2,000, 300, 60 and 25 cells and 1,000
@@ -1022,9 +1193,9 @@ genes the mean is the same in every type, but \psi\_{gj}=20 in the two
 large types and 1 in the two small ones (heteroscedastic null). The
 remaining 100 genes have a log fold change of 0.5 to 1.5 in absolute
 value in one or two types. Tests: the likelihood ratio of
-[Equation 6](#eq-fs-nb-main) against [Equation 3](#eq-fs-nb-null) at the
+[Equation 9](#eq-fs-nb-main) against [Equation 6](#eq-fs-nb-null) at the
 \hat\psi_g of M_1 (LR, blue solid); the quasi-likelihood F of
-[Equation 7](#eq-fs-qlf) (QL F, blue dashed; it overlaps LR); the
+[Equation 10](#eq-fs-qlf) (QL F, blue dashed; it overlaps LR); the
 one-way ANOVA F on \log(x\_{gc}/s_c+5), the shifted logarithm for
 \psi_0=20 (orange); Welch’s G on the Pearson residuals of M_0, referred
 to B=2{,}000 permutations of the cell labels shared by all genes
@@ -1057,7 +1228,7 @@ specimen). The reviewed methods handle it in four ways.
   combination of the type means, so on a common scale
 
   \min\_{j}\tilde\mu\_{gj}\\\le\\\operatorname{E}\tilde
-  y\_{g}\\\le\\\max\_{j}\tilde\mu\_{gj}. \tag{8}
+  y\_{g}\\\le\\\max\_{j}\tilde\mu\_{gj}. \tag{12}
 
   RNA-Sieve removes genes whose bulk value falls outside this range by
   more than a sub-Gaussian tail allows
@@ -1090,15 +1261,114 @@ specimen). The reviewed methods handle it in four ways.
   the bulk only ([Lu et al. 2025,
   2](#ref-luTranscriptomeSizeMatters2025)).
 
-Gene-wise ratios have a price. MEAD shows that the proportions are not
-identifiable when all genes are perfect markers and gene-wise ratios are
-allowed: rescaling the ratios of the markers of type j by a common
-factor is absorbed by the proportions ([Xie et al. 2026,
-7](#ref-xieStatisticalInferenceCell2026)). The presence gate
-([Section 2.3](#sec-fs-presence)) excludes these genes. Modelling a
+Gene-wise ratios have a price. With a free ratio per gene, the
+first-moment model is
+
+\mathbb{E}(\boldsymbol{y}\_{\cdot
+i})=c_i\tilde{\boldsymbol{B}}\tilde{\boldsymbol{\mu}}\boldsymbol{p}\_{\cdot
+i}, \qquad \tilde{\boldsymbol{B}}=\operatorname{diag}(\tilde
+b_1,\ldots,\tilde b_G). \tag{13}
+
+Identifiability is a property of the model, not of an estimator
+([S1](https://bastienchassagnol.github.io/DeCovarT/articles/S1-identifiability.html#sec-identifiability-definition)).
+
+**Proposition 1 (Identifiability with free platform ratios ([Xie et al.
+2026](#ref-xieStatisticalInferenceCell2026), Theorem 1, p. 7))** For
+N\ge J samples whose composition matrix has rank J, the composition of
+[Equation 13](#eq-fs-mead-model) is identifiable if and only if (a)
+\tilde{\boldsymbol{\mu}} has rank J, and (b) for every partition
+\\I_1,\ldots,I_t\\ of the genes with t\ge2,
+\sum\_{s=1}^{t}\operatorname{rank}(\tilde{\boldsymbol{\mu}}\_{I_s})\>J,
+where \tilde{\boldsymbol{\mu}}\_{I_s} holds the rows of
+\tilde{\boldsymbol{\mu}} indexed by I_s.
+
+When all genes are perfect markers, condition (b) fails and the
+proportions are not identifiable: rescaling the ratios of the markers of
+type j by a common factor is absorbed by the proportions. The presence
+gate ([Section 2.3](#sec-fs-presence)) excludes these genes. Modelling a
 gene-wise or module-wise scale \tilde b_g inside DeCovarT is a
 perspective of
 [5.3](https://bastienchassagnol.github.io/DeCovarT/articles/05-3-extensions-roadmap.md).
+
+**A two-marker counterexample.** A model is identifiable if two
+different parameter values never give the same law of the data. The mean
+bulk expression of a perfect marker of A depends on its reference mean,
+on p_A and on a possible gene-wise multiplicative factor b_g that
+corrects the difference between single-cell and bulk measurement. If
+that factor is free, two compositions can produce exactly the same bulk,
+and the signal cannot be attributed to composition or to the measurement
+efficiency of the gene. Take two cell types and two perfect markers, one
+per type, with reference mean 100 in its own type. The observed bulk is
+20 for the marker of A and 80 for the marker of B. Without correction
+(b_g=1), 100\\p_A=20 gives p_A=0.2. For any assumed p_A=p, the factors
+
+b_A=\frac{0.2}{p}, \qquad b_B=\frac{0.8}{1-p} \tag{14}
+
+reproduce the two observed values exactly, so every composition is
+compatible with the data. For p=0.4 the factors are 0.5 and 4/3. Three
+caveats limit the scope.
+
+- Without a free gene-wise factor, as in DeCovarT, perfect markers are
+  very informative and the model stays identifiable. The problem arises
+  with a free factor per gene, as in MEAD ([Xie et al.
+  2026](#ref-xieStatisticalInferenceCell2026)).
+- A known correction (gene length, for example) applied in the same way
+  to the data and to the moments preserves identifiability.
+- The second moments that DeCovarT uses can restore identifiability when
+  the means alone do not suffice.
+
+**General construction.** Let I_j be the set of perfect markers of type
+j, with \tilde\mu\_{gj}\>0 for g\in I_j and \tilde\mu\_{g\ell}=0 for
+\ell\ne j. Ordering the genes by type, \tilde{\boldsymbol{\mu}} is block
+diagonal and each block of genes depends on one proportion only. Only
+the simplex constraint links the blocks. For any \boldsymbol{\kappa}\>0,
+one factor per type, set
+
+\tilde b'\_g=\frac{\tilde b_g}{\kappa_j}\\ (g\in I_j),\qquad
+p'\_{ji}=\frac{\kappa_jp\_{ji}}{\sum\_\ell\kappa\_\ell p\_{\ell
+i}},\qquad c'\_i=c_i\sum\_\ell\kappa\_\ell p\_{\ell i}. \tag{15}
+
+For g\in I_j one type contributes to the mean, and the factors \kappa_j
+and \sum\_\ell\kappa\_\ell p\_{\ell i} cancel: c'\_i\tilde
+b'\_g\tilde\mu\_{gj}p'\_{ji}=c_i\tilde b_g\tilde\mu\_{gj}p\_{ji}. The
+mean is unchanged and \boldsymbol{p}'\ne\boldsymbol{p} as soon as the
+\kappa_j differ. Condition (b) fails because the partition
+\\I_1,\ldots,I_J\\ gives
+\sum_j\operatorname{rank}(\tilde{\boldsymbol{\mu}}\_{I_j})=J. Perfect
+markers for every gene are unrealistic except for types at very low
+resolution that are fully differentiated. That is not the case of the
+gastruloids, where the types form a continuum. The first moments alone
+lose identifiability, which is the situation of the estimating equation
+of `MEAD`. A single type known only through its markers has an isolated
+block and the same loss. The other genes identify \boldsymbol{p} if they
+alone form a matrix of rank J.
+
+The second moments break the \boldsymbol{\kappa}-invariance, but only at
+order 1. With a ratio applied to both moments, the variance of a perfect
+marker of type j is \tilde b_g^2\phi_i\Sigma\_{W,j,gg}p\_{ji}. The
+transformation multiplies it by 1/(\kappa_j\sum\_\ell\kappa\_\ell
+p\_{\ell i}), a factor that depends on j and that a \phi_i common to all
+genes cannot offset.
+
+**One marker gene.** Let g be a perfect marker of type j among variable
+genes, with bulk mean c_i\tilde b_g m\\p\_{ji} and bulk variance \phi_i
+s\\p\_{ji}. Its own information on p\_{ji} has a Mahalanobis term and a
+covariance-derivative term,
+
+I_g=\underbrace{\frac{n_i m^2}{p\_{ji}\\s}}\_{I^{\mathrm{Mah}}}
++\underbrace{\frac{1}{2p\_{ji}^{2}}}\_{I^{\mathrm{cov}}}, \qquad
+I\_{g\mid\tilde b_g}=\frac{1}{2p\_{ji}^{2}}\\ \text{if }\tilde b_g\text{
+is free (Schur complement)}, \tag{16}
+
+with c_i^2/\phi_i=n_i and \tilde b_g=1 at the evaluation point. Without
+a gene-wise factor, this gene identifies p\_{ji} alone, and its
+information diverges as p\_{ji}\to0, a face where \boldsymbol{S}\_W is
+singular. With a free \tilde b_g, the factor absorbs the whole O(n_i)
+information of the mean, and only the O(1) information of the variance
+remains, which is negligible asymptotically.
+
+Our interest is not to depend on genes whose interpretation rests on a
+strong assumption of comparability between platforms.
 
 DeCovarT’s tier (iii) has two parts: influence diagnostics for cells and
 genes ([Section 4.1](#sec-fs-leverage)), and a bulk filter whose
@@ -1118,9 +1388,9 @@ changes when the observation is removed. Influence needs both.
 | **High leverage** | potentially influential: inspect | extreme design point, often benign |
 | **Low leverage** | response outlier, limited influence | ordinary observation |
 
-Table 3: Leverage and residual size combine into influence.
+Table 4: Leverage and residual size combine into influence.
 
-**Cells.** In the gene-wise GLM M_1 of [Equation 6](#eq-fs-nb-main),
+**Cells.** In the gene-wise GLM M_1 of [Equation 9](#eq-fs-nb-main),
 leverage belongs to the cells, not to the gene. For a one-way design
 with a log link the hat value of cell c is
 
@@ -1128,7 +1398,7 @@ h\_{gc}=\frac{w\_{gc}}{\sum\_{c':\\j(c')=j(c)}w\_{gc'}}, \qquad
 w\_{gc}=\frac{\hat m\_{gc}^{2}}{V(\hat m\_{gc})}, \qquad
 \mathrm{Cook}\_{gc} =
 \frac{(r^{\mathrm{SP}}\_{gc})^{2}}{J}\\\frac{h\_{gc}}{1-h\_{gc}} =
-\frac{r\_{gc}^{2}\\h\_{gc}}{J\\\hat\phi_g\\(1-h\_{gc})^{2}}, \tag{9}
+\frac{r\_{gc}^{2}\\h\_{gc}}{J\\\hat\phi_g\\(1-h\_{gc})^{2}}, \tag{17}
 
 with w\_{gc} the IRLS weight. The hat values of each type sum to 1, so a
 cell of a type with C_j cells has h\_{gc}\approx1/C_j, and within a type
@@ -1162,7 +1432,7 @@ doublets have a Cook's distance 40 to 80 times
 larger.](figures/fig_03_1_influence_cells.svg)
 
 Figure 5: Leverage and influence of cells in the one-way
-negative-binomial GLM M_1 of [Equation 6](#eq-fs-nb-main), simulated for
+negative-binomial GLM M_1 of [Equation 9](#eq-fs-nb-main), simulated for
 one gene (J=4 types of 2,000, 300, 60 and 25 cells; log-normal size
 factors, standard deviation 0.5 on the log scale; \psi_g=5; type means
 per unit depth 1, 2, 0.5 and 30; seed 20261101). Colours: type 1 grey,
@@ -1192,7 +1462,7 @@ gene g. With \boldsymbol{X} the G\times J matrix of reference means and
 \boldsymbol{W}=\operatorname{diag}(1/\tau_g^{2}),
 
 h_g=\frac{\hat{\tilde{\boldsymbol\mu}}\_{g\cdot}^{\top}\bigl(\boldsymbol{X}^{\top}\boldsymbol{W}\boldsymbol{X}\bigr)^{-1}\hat{\tilde{\boldsymbol\mu}}\_{g\cdot}}{\tau_g^{2}},
-\qquad \mathrm{Cook}\_g=\frac{r_g^{2}}{J}\\\frac{h_g}{1-h_g}, \tag{10}
+\qquad \mathrm{Cook}\_g=\frac{r_g^{2}}{J}\\\frac{h_g}{1-h_g}, \tag{18}
 
 with r_g the standardised residual of gene g. h_g depends on the scaled
 row \hat{\tilde{\boldsymbol\mu}}\_{g\cdot}/\tau_g. When \tau_g grows in
@@ -1251,7 +1521,7 @@ h/(1-h), both on log scales; dotted lines of equal \|r\| (1, 2, 3, 6);
 dashed line at 4/G; values below 10^{-7} are drawn on the lower edge.
 Code: `scripts/theory_illustrations/fig_03_1_influence.R`.
 
-Two rules follow from [Table 3](#tbl-fs-leverage-residual) and the two
+Two rules follow from [Table 4](#tbl-fs-leverage-residual) and the two
 figures. A cell or a gene is flagged only when both its leverage and its
 standardised residual are large; neither a fixed Cook cut (0.5 or 1
 flags nothing in either figure) nor 4/C or 4/G alone separates the
@@ -1294,7 +1564,7 @@ PDF p. 11, Genome Res. p. 1804):
 \mathbb{P}\bigl(\delta^{\mathrm{R}}\_g\ge t\bigr), \qquad
 \delta^{\mathrm{R}}\_g =\inf\Bigl\\\lvert\tilde y\_{gi}-a\rvert:\\
 \min\_{j}\hat{\tilde\mu}\_{gj}\le
-a\le\max\_{j}\hat{\tilde\mu}\_{gj}\Bigr\\, \tag{11}
+a\le\max\_{j}\hat{\tilde\mu}\_{gj}\Bigr\\, \tag{19}
 
 the distance of the bulk per cell to the range of the reference means.
 The paper states only that this probability “decays in t with
@@ -1305,7 +1575,7 @@ composition \hat{\boldsymbol p}\_{\cdot i} and the scale a_i:
 
 D\_{gi}=\frac{\tilde y\_{gi}}{a_i}-\sum\_{j=1}^{J}\hat
 p\_{ji}\\\hat{\tilde\mu}\_{gj}, \qquad S_M=\sum\_{g\in
-M}\frac{D\_{gi}}{\operatorname{sd}D\_{gi}}, \tag{12}
+M}\frac{D\_{gi}}{\operatorname{sd}D\_{gi}}, \tag{20}
 
 with S_M its standardised sum over a gene module M. Under a consistent
 platform D\_{gi} is centred at 0; a gene-wise ratio \tilde b_g\neq1
@@ -1344,7 +1614,7 @@ from five tail statements ([Section 4.2.2](#sec-fs-five-bounds)).
 > the smallest \eta_3 in (iii) (Definition 2.8.4, Eq. 2.25, p. 45):
 >
 > \lVert X\rVert\_{\psi_1}=\inf\bigl\\\eta\>0:\\
-> \operatorname{E}\exp(\lvert X\rvert/\eta)\le2\bigr\\. \tag{13}
+> \operatorname{E}\exp(\lvert X\rvert/\eta)\le2\bigr\\. \tag{21}
 >
 > Centring costs an absolute constant, \lVert
 > X-\operatorname{E}X\rVert\_{\psi_1}\le\gamma'\lVert X\rVert\_{\psi_1}
@@ -1359,22 +1629,22 @@ from five tail statements ([Section 4.2.2](#sec-fs-five-bounds)).
 > **NB counts.** Let X follow an NB law with mean m and size \psi,
 > \mathbb{P}(X=x)=\binom{x+\psi-1}{x}\pi^{x}(1-\pi)^{\psi} for
 > x\in\\0,1,\dots\\, \pi=m/(m+\psi) and variance m+m^{2}/\psi (the law
-> of [Equation 3](#eq-fs-nb-null) with m=m\_{gc}, \psi=\psi_g). Its
+> of [Equation 6](#eq-fs-nb-null) with m=m\_{gc}, \psi=\psi_g). Its
 > moment generating function is (our derivation)
 >
 > M(u) =\operatorname{E}e^{uX} =\Bigl(\frac{1-\pi}{1-\pi
-> e^{u}}\Bigr)^{\psi}, \qquad u\<-\log\pi , \tag{14}
+> e^{u}}\Bigr)^{\psi}, \qquad u\<-\log\pi , \tag{22}
 >
 > and it is infinite for u\ge-\log\pi. Finite in an open interval around
 > 0, it gives property (iii) for the centred NB, which is therefore
 > sub-exponential (our derivation). It is not sub-Gaussian: a
 > sub-Gaussian variable has a finite moment generating function at every
-> u, and [Equation 14](#eq-fs-nb-mgf) diverges at -\log\pi. On the log
+> u, and [Equation 22](#eq-fs-nb-mgf) diverges at -\log\pi. On the log
 > scale the tail \mathbb{P}(X\ge x) is linear in x, not quadratic.
 > Vershynin’s list of sub-exponential laws contains the Poisson and the
 > geometric but not the NB (Example 2.8.7, p. 46). For an integer \psi
 > the NB is a sum of \psi geometric variables;
-> [Equation 14](#eq-fs-nb-mgf) covers every \psi\>0.
+> [Equation 22](#eq-fs-nb-mgf) covers every \psi\>0.
 
 > **Note 2: Hoeffding’s inequality**
 >
@@ -1399,10 +1669,10 @@ a union bound, give (our derivation)
 
 \mathbb{P}\bigl(\delta^{\mathrm{R}}\_g\ge t\bigr) \\\le\\
 2\exp\Bigl(-\frac{n_i\\t^2}{2A_g^2}\Bigr)
-+2\sum\_{j=1}^{J}\exp\Bigl(-\frac{C_j\\t^2}{2A_g^2}\Bigr), \tag{15}
++2\sum\_{j=1}^{J}\exp\Bigl(-\frac{C_j\\t^2}{2A_g^2}\Bigr), \tag{23}
 
 because the expected bulk lies in the range of the expected type means
-([Equation 8](#eq-fs-range)), so \delta^{\mathrm{R}}\_g\ge t requires a
+([Equation 12](#eq-fs-range)), so \delta^{\mathrm{R}}\_g\ge t requires a
 deviation of at least t/2 of the bulk mean or of one reference mean.
 Like the paper’s model, the bound treats the bulk as n_i independent
 cells; it is conservative. Counts have no bound A_g.
@@ -1417,7 +1687,7 @@ cells; it is conservative. Counts have no bound A_g.
 > t\Bigr\\ \le
 > 2\exp\Bigl\[-\gamma\min\Bigl(\frac{t^{2}}{\sum\_{\nu}\lVert
 > X\_\nu\rVert\_{\psi_1}^{2}},\\ \frac{t}{\max\_\nu\lVert
-> X\_\nu\rVert\_{\psi_1}}\Bigr)\Bigr\], \tag{16}
+> X\_\nu\rVert\_{\psi_1}}\Bigr)\Bigr\], \tag{24}
 >
 > where \gamma\>0 is an absolute constant that the theorem does not
 > give. The bound “has *two tails* – gaussian and exponential” (Remark
@@ -1434,42 +1704,42 @@ cells; it is conservative. Counts have no bound A_g.
 > p. 378); with t equal to n times the deviation of the mean, it is the
 > same bound. Unlike Hoeffding’s, this bound uses the variance.
 
-Apply [Equation 16](#eq-fs-bernstein) to the centred cell counts. Let
+Apply [Equation 24](#eq-fs-bernstein) to the centred cell counts. Let
 L_0 be the \psi_1 norm of the centred count of gene g in one bulk cell,
 and L_j that of one reference cell of type j. The union bound behind
-[Equation 15](#eq-fs-range-tail) then gives (our derivation)
+[Equation 23](#eq-fs-range-tail) then gives (our derivation)
 
 \mathbb{P}\bigl(\delta^{\mathrm{R}}\_g\ge t\bigr) \le
 2\exp\Bigl\[-\gamma\\n_i\min\Bigl(\frac{t^{2}}{4L_0^{2}},\frac{t}{2L_0}\Bigr)\Bigr\]
 +2\sum\_{j=1}^{J}\exp\Bigl\[-\gamma\\C_j\min\Bigl(\frac{t^{2}}{4L_j^{2}},\frac{t}{2L_j}\Bigr)\Bigr\].
-\tag{17}
+\tag{25}
 
 For t\le2L each term is a Gaussian tail, the shape of
-[Equation 15](#eq-fs-range-tail) with the range A_g replaced by the
+[Equation 23](#eq-fs-range-tail) with the range A_g replaced by the
 \psi_1 norm and an unknown constant; for t\ge2L it is an exponential
 tail, linear in t. Under NB counts the tail of
-[Equation 11](#eq-fs-rnasieve-12) is therefore sub-exponential in t, and
+[Equation 19](#eq-fs-rnasieve-12) is therefore sub-exponential in t, and
 the sub-Gaussian decay that RNA-Sieve states holds only for small t (our
 remark). A bulk cell is a mixture of types; its uncentred \psi_1 norm is
 at most the largest norm of the types, so L_0 is finite for NB types
 whatever the composition (our remark).
 
 **An explicit bound for NB cells.** The constant \gamma is unknown, so
-[Equation 17](#eq-fs-range-subexp) gives the shape of the tail but no
+[Equation 25](#eq-fs-range-subexp) gives the shape of the tail but no
 threshold. For the mean \bar X of n independent NB cells with mean m and
 size \psi, Markov’s inequality applied to e^{un\bar X} and the exact
-[Equation 14](#eq-fs-nb-mgf) give the Cramér–Chernoff bounds (our
+[Equation 22](#eq-fs-nb-mgf) give the Cramér–Chernoff bounds (our
 derivation)
 
 \mathbb{P}(\bar X-m\ge t)\le e^{-nK^{\ast}(m+t)}, \qquad \mathbb{P}(\bar
 X-m\le-t)\le e^{-nK^{\ast}(m-t)}, \qquad K^{\ast}(\bar
-x)=\sup\_{u\<-\log\pi}\bigl\[u\bar x-\log M(u)\bigr\], \tag{18}
+x)=\sup\_{u\<-\log\pi}\bigl\[u\bar x-\log M(u)\bigr\], \tag{26}
 
 for t\>0. The supremum is attained at e^{u^{\ast}}=\bar
 x(m+\psi)/\\m(\bar x+\psi)\\ and has the closed form (our derivation)
 
 K^{\ast}(\bar x)=\bar x\log\frac{\bar x(m+\psi)}{m(\bar
-x+\psi)}+\psi\log\frac{m+\psi}{\bar x+\psi}, \qquad \bar x\ge0, \tag{19}
+x+\psi)}+\psi\log\frac{m+\psi}{\bar x+\psi}, \qquad \bar x\ge0, \tag{27}
 
 with 0\log0=0 and K^{\ast}(\bar x)=+\infty for \bar x\<0. K^{\ast} is
 convex, with K^{\ast}(m)=0 and
@@ -1481,11 +1751,11 @@ K^{\ast}\_j the rate of type j and K^{\ast}\_0 that of a bulk cell,
 \mathbb{P}\bigl(\delta^{\mathrm{R}}\_g\ge t\bigr) \le
 \sum\_{\pm}e^{-n_iK^{\ast}\_0(\operatorname{E}\tilde y\_{g}\pm t/2)}
 +\sum\_{j=1}^{J}\sum\_{\pm}e^{-C_jK^{\ast}\_j(\tilde\mu\_{gj}\pm t/2)}.
-\tag{20}
+\tag{28}
 
 For the bulk mixture, K^{\ast}\_0 has no closed form and is a
 one-dimensional numerical maximisation. Like the precise tail bounds
-RNA-Sieve mentions, [Equation 20](#eq-fs-range-chernoff) needs the true
+RNA-Sieve mentions, [Equation 28](#eq-fs-range-chernoff) needs the true
 parameters (composition, means and sizes).
 
 #### 4.2.1 Which sum is Gaussian: five asymptotic flavours
@@ -1500,9 +1770,9 @@ quantities grow; a limit in one direction says nothing about another.
 | Dispersion \to0 (Jørgensen) | an average of n draws of an exponential dispersion model, with dispersion \sigma^2/n | T4 uses its exact cumulant generating function for NB cells | DeCovarT single cell, by analogy | the law is not an exponential dispersion model |
 | Genes, G\to\infty, with a dependency graph of bounded degree | a standardised sum over genes (Chen–Shao) | T2 ([Theorem 2](#thm-fs-dep-clt)) | `MEAD`, `DECALS` | dense gene–gene correlation |
 | Bulk samples, N\to\infty | estimating equations or likelihoods over independent samples | not used | `MEAD` Sect. 5, `RNA-Sieve` Eq. 11, DeCovarT with replicates | few samples (N=6 in the gastruloid design) |
-| Reference cells or donors, C_j\to\infty | the plug-in moments converge; the reference term of [Equation 21](#eq-fs-var-d) vanishes | the C_j terms | every plug-in method | rare types, one donor |
+| Reference cells or donors, C_j\to\infty | the plug-in moments converge; the reference term of [Equation 29](#eq-fs-var-d) vanishes | the C_j terms | every plug-in method | rare types, one donor |
 
-Table 4: Five asymptotic flavours and what each makes Gaussian.
+Table 5: Five asymptotic flavours and what each makes Gaussian.
 
 **Small dispersion and the NB cell.** Jørgensen
 ([1987](#ref-jorgensenExponentialDispersionModels1987)) shows that the
@@ -1514,7 +1784,7 @@ and that a saddlepoint approximation holds in that limit (Eq. 4.4,
 p. 135). An NB count with a fixed size \psi is the additive form of such
 a model, with index \psi: the sum of m cells of one type is NB with size
 m\psi, the convolution property of his Eq. 2.15 (p. 132). The exact
-cumulant generating function used by T4, [Equation 22](#eq-fs-cgf-d), is
+cumulant generating function used by T4, [Equation 30](#eq-fs-cgf-d), is
 therefore the additive exponential-dispersion form, and T1 is its
 first-order limit. A bulk mixes types with different means, so it is a
 convolution of J such sums, not one exponential dispersion model.
@@ -1569,9 +1839,9 @@ bounded-degree dependency graph that the gene-wise limits of `MEAD` and
 
 #### 4.2.2 Five tail statements for the discrepancy
 
-The range distance [Equation 11](#eq-fs-rnasieve-12) does not use the
+The range distance [Equation 19](#eq-fs-rnasieve-12) does not use the
 composition and loses power through the union bound. The discrepancy
-[Equation 12](#eq-fs-discrepancy) uses it, and its law has an exact
+[Equation 20](#eq-fs-discrepancy) uses it, and its law has an exact
 cumulant generating function under NB counts. The five statements below
 are exactly those implemented in
 `scripts/theory_illustrations/fig_03_1_tail_bounds.R`; they are ordered
@@ -1582,7 +1852,7 @@ i dropped, D=D\_{gi}).
 - **(A1) Cells.** Counts of different cells are independent. A cell of
   type j has an NB count with mean \tilde\mu\_{gj} and size \psi_g,
   \pi\_{gj}=\tilde\mu\_{gj}/(\tilde\mu\_{gj}+\psi_g)
-  ([Equation 14](#eq-fs-nb-mgf)).
+  ([Equation 22](#eq-fs-nb-mgf)).
 - **(A2) Composition.** The bulk contains exactly m\_{j}=p_jn cells of
   type j (fixed integers).
 - **(A3) Platforms.** Bulk and reference cells of type j have the same
@@ -1590,7 +1860,7 @@ i dropped, D=D\_{gi}).
   and reference are independent.
 - **(A4) Known parameters.** \boldsymbol p, \tilde\mu\_{g\cdot} and
   \psi_g are known, so \hat p_j=p_j in
-  [Equation 12](#eq-fs-discrepancy). No statement below accounts for
+  [Equation 20](#eq-fs-discrepancy). No statement below accounts for
   estimated parameters ([Section 4.2.4](#sec-fs-plugin)).
 
 Under (A1)–(A4), D=\tilde y\_{g}-\sum_jp_j\hat{\tilde\mu}\_{gj} is a sum
@@ -1599,7 +1869,7 @@ type, with
 
 \operatorname{E}D=0, \qquad
 \operatorname{Var}D=\sum\_{j=1}^{J}\frac{p_j\sigma\_{gj}^2}{n}+\sum\_{j=1}^{J}\frac{p_j^2\sigma\_{gj}^2}{C_j},
-\tag{21}
+\tag{29}
 
 and cumulant generating function
 
@@ -1607,16 +1877,16 @@ K_D(u)=\log\operatorname{E}e^{uD}
 =\sum\_{j=1}^{J}m\_{j}K\_{gj}\Bigl(\frac{u}{n}\Bigr)
 +\sum\_{j=1}^{J}C_jK\_{gj}\Bigl(-\frac{u\\p_j}{C_j}\Bigr), \qquad
 K\_{gj}(u)=-\psi_g\log\Bigl(1-\frac{\tilde\mu\_{gj}}{\psi_g}\bigl(e^{u}-1\bigr)\Bigr),
-\tag{22}
+\tag{30}
 
 K\_{gj} the per-cell cumulant generating function of type j
-([Equation 14](#eq-fs-nb-mgf)), defined for u\_-\<u\<u\_+ with
+([Equation 22](#eq-fs-nb-mgf)), defined for u\_-\<u\<u\_+ with
 u\_+=n\min_j(-\log\pi\_{gj}) and u\_-=\max_jC_j\log\pi\_{gj}/p_j\<0. K_D
 is convex with K_D(0)=K_D'(0)=0. Its Legendre transforms
 
 K_D^{+}(t)=\sup\_{0\<u\<u\_+}\bigl\[ut-K_D(u)\bigr\], \qquad
 K_D^{-}(t)=\sup\_{u\_-\<u\<0}\bigl\[-ut-K_D(u)\bigr\], \qquad t\>0,
-\tag{23}
+\tag{31}
 
 are computed at the root of K_D'(u)=\pm t. The threshold t\_{0.01} of a
 statement is the smallest t at which its tail probability, or its bound,
@@ -1627,7 +1897,7 @@ left-skewed in the simulation (skewness -0.08 and -0.06): its lower tail
 is the heavier one.
 
 **Two sources, two weights.** The two terms of
-[Equation 21](#eq-fs-var-d) come from different sampling. The bulk term
+[Equation 29](#eq-fs-var-d) come from different sampling. The bulk term
 \sum_jp_j\sigma\_{gj}^2/n is linear in \boldsymbol p: it sums m_j=p_jn
 independent cells, with the counts fixed by (A2). The reference term
 \sum_jp_j^2\sigma\_{gj}^2/C_j is quadratic: it is the error of the
@@ -1665,7 +1935,7 @@ bulk and reference are independent,
 \operatorname{Cov}(D_g,D_h)=\sum\_{j=1}^{J}\frac{p_j\\c\_{ghj}}{n}+\sum\_{j=1}^{J}\frac{p_j^2\\c\_{ghj}}{C_j},
 \qquad \operatorname{Var}S_M=\lvert
 M\rvert+2\sum\_{(g,h)\in\mathcal{E}}\operatorname{Corr}(D_g,D_h),
-\tag{24}
+\tag{32}
 
 with S_M=\sum\_{g\in M}Z_g, Z_g=D_g/\operatorname{sd}D_g and
 \operatorname{Corr}(D_g,D_h)\le\varrho by Cauchy–Schwarz. In the
@@ -1687,10 +1957,10 @@ and \bar d\le3.
 > \mathbb{P}(D\ge
 > t)\approx1-\Phi\Bigl(\frac{t}{\operatorname{sd}D}\Bigr), \qquad
 > \mathbb{P}(D\le-t)\approx\Phi\Bigl(-\frac{t}{\operatorname{sd}D}\Bigr),
-> \qquad t\_{0.01}=z\_{0.99}\operatorname{sd}D, \tag{25}
+> \qquad t\_{0.01}=z\_{0.99}\operatorname{sd}D, \tag{33}
 >
 > with z\_{0.99}=2.326 and \operatorname{sd}D from
-> [Equation 21](#eq-fs-var-d). It is an approximation, not a bound: no
+> [Equation 29](#eq-fs-var-d). It is an approximation, not a bound: no
 > error term is evaluated, and it is symmetric in the two tails.
 
 RNA-Sieve’s likelihood rests on this Gaussian approximation
@@ -1710,7 +1980,7 @@ RNA-Sieve’s likelihood rests on this Gaussian approximation
 > t\_{0.01}^{+}=\bar\mu_g\bigl(e^{z\_{0.99}\operatorname{sd}D/\bar\mu_g}-1\bigr),
 > \qquad
 > t\_{0.01}^{-}=\bar\mu_g\bigl(1-e^{-z\_{0.99}\operatorname{sd}D/\bar\mu_g}\bigr).
-> \tag{26}
+> \tag{34}
 >
 > It is an approximation in three steps (delta method, normality of \log
 > R without the -\operatorname{Var}\log R/2 shift, fixed denominator),
@@ -1734,10 +2004,10 @@ anti-conservative side in the lower tail.
 >
 > \mathbb{P}(S_M\ge t)\approx1-\Phi\Bigl(\frac{t}{\sigma_S}\Bigr),
 > \qquad \mathbb{P}(S_M\le-t)\approx\Phi\Bigl(-\frac{t}{\sigma_S}\Bigr),
-> \tag{27}
+> \tag{35}
 >
 > with \sigma_S^2=\operatorname{Var}S_M of
-> [Equation 24](#eq-fs-module-var).
+> [Equation 32](#eq-fs-module-var).
 >
 > Baldi & Rinott (1989) and Chen and Shao
 > ([2004](#ref-chenNormalApproximationLocal2004), Theorem 2.7) bound the
@@ -1749,20 +2019,20 @@ distributions in terms of dependency graphs, Ann. Probab. 17(4) The
 Gaussian approximation with \operatorname{Var}S_M=\lvert M\rvert, which
 ignores the edges, is T1 for the module. The bound of Chen & Shao is the
 result that MEAD uses for its central limit theorem across genes
-([Section 8.3](#sec-fs-appendix)).
+([Section 8.4](#sec-fs-appendix)).
 
 > **Theorem 3 (T3, Chernoff bound with Poisson cumulant generating
 > functions)**
 >
-> Replace each K\_{gj} in [Equation 22](#eq-fs-cgf-d) by the Poisson
+> Replace each K\_{gj} in [Equation 30](#eq-fs-cgf-d) by the Poisson
 > cumulant generating function \tilde\mu\_{gj}(e^{u}-1):
 >
 > K^{\mathrm{Pois}}\_D(u)=\sum\_{j=1}^{J}m\_{j}\tilde\mu\_{gj}\bigl(e^{u/n}-1\bigr)
 > +\sum\_{j=1}^{J}C_j\tilde\mu\_{gj}\bigl(e^{-up_j/C_j}-1\bigr), \qquad
-> u\in\mathbb{R}. \tag{28}
+> u\in\mathbb{R}. \tag{36}
 >
 > If the counts are Poisson (\psi_g=\infty) and (A1)–(A4) hold, then for
-> t\>0, with the transforms [Equation 23](#eq-fs-legendre) of
+> t\>0, with the transforms [Equation 31](#eq-fs-legendre) of
 > K^{\mathrm{Pois}}\_D, \mathbb{P}(D\ge
 > t)\le\exp\\-K^{\mathrm{Pois},+}\_D(t)\\ and
 > \mathbb{P}(D\le-t)\le\exp\\-K^{\mathrm{Pois},-}\_D(t)\\. For a single
@@ -1781,16 +2051,16 @@ misspecified twice (Poisson margins, independence).
 > Under (A1)–(A4), for every t\>0 and every n, C_j,
 >
 > \mathbb{P}(D\ge t)\le\exp\bigl\\-K_D^{+}(t)\bigr\\, \qquad
-> \mathbb{P}(D\le-t)\le\exp\bigl\\-K_D^{-}(t)\bigr\\, \tag{29}
+> \mathbb{P}(D\le-t)\le\exp\bigl\\-K_D^{-}(t)\bigr\\, \tag{37}
 >
-> with K_D^{\pm} the transforms [Equation 23](#eq-fs-legendre) of the
-> exact [Equation 22](#eq-fs-cgf-d). The bound follows from Markov’s
+> with K_D^{\pm} the transforms [Equation 31](#eq-fs-legendre) of the
+> exact [Equation 30](#eq-fs-cgf-d). The bound follows from Markov’s
 > inequality applied to e^{uD}; its prefactor is 1 and it has no unknown
-> constant, unlike [Equation 16](#eq-fs-bernstein) and
-> [Equation 17](#eq-fs-range-subexp).
+> constant, unlike [Equation 24](#eq-fs-bernstein) and
+> [Equation 25](#eq-fs-range-subexp).
 
 With J=1 and no reference noise (C_1=\infty), T4 reduces to
-[Equation 18](#eq-fs-nb-chernoff) with n bulk cells. For the module, T4
+[Equation 26](#eq-fs-nb-chernoff) with n bulk cells. For the module, T4
 sums the cumulant generating functions K\_{D_g}(u/\operatorname{sd}D_g)
 over genes: it is a finite-sample bound if the genes are independent,
 and it is not under (A5) with \varrho\>0.
@@ -1804,7 +2074,7 @@ and it is not under (A5) with \varrho\>0.
 > inside a class. One exists with
 >
 > \chi_G\le\bar\chi_G=\min\Bigl(d\_{\max}+1,\\
-> \frac{1+\sqrt{8\lvert\mathcal{E}\rvert+1}}{2}\Bigr). \tag{30}
+> \frac{1+\sqrt{8\lvert\mathcal{E}\rvert+1}}{2}\Bigr). \tag{38}
 >
 > By convexity of the exponential and independence within each class,
 > for every u in the domain,
@@ -1813,12 +2083,12 @@ and it is not under (A5) with \varrho\>0.
 > \le\frac{1}{\chi_G}\sum\_{c=1}^{\chi_G}\prod\_{g\in\mathcal{M}\_c}\operatorname{E}e^{\chi_GuZ_g}
 > =\exp\bar K_S(u), \qquad \bar
 > K_S(u)=\log\Bigl(\frac{1}{\chi_G}\sum\_{c=1}^{\chi_G}\exp\sum\_{g\in\mathcal{M}\_c}K\_{D_g}\Bigl(\frac{\chi_Gu}{\operatorname{sd}D_g}\Bigr)\Bigr),
-> \tag{31}
+> \tag{39}
 >
 > and therefore, for t\>0,
 >
 > \mathbb{P}(S_M\ge t)\le\inf\_{u\>0}\exp\\-ut+\bar K_S(u)\\, \qquad
-> \mathbb{P}(S_M\le-t)\le\inf\_{u\<0}\exp\\ut+\bar K_S(u)\\, \tag{32}
+> \mathbb{P}(S_M\le-t)\le\inf\_{u\<0}\exp\\ut+\bar K_S(u)\\, \tag{40}
 >
 > with \chi_Gu/\operatorname{sd}D_g inside the domain of every K\_{D_g}.
 > The bound holds for any dependence between colour classes, does not
@@ -1828,7 +2098,7 @@ TODO-cite: Janson 2004, Large deviations for sums of partly dependent
 random variables, Random Struct. Algorithms 24(3), doi:10.1002/rsa.20008
 Both degree conditions enter through \chi_G: the maximal degree through
 d\_{\max}+1, the number of edges, hence the mean degree, through the
-second term of [Equation 30](#eq-fs-colouring). The greedy colouring
+second term of [Equation 38](#eq-fs-colouring). The greedy colouring
 with vertices in decreasing degree order (Welsh & Powell 1967)
 TODO-cite: Welsh & Powell 1967, An upper bound for the chromatic number
 of a graph, Comput. J. 10(1) attains both bounds (our remark); in the
@@ -1841,7 +2111,7 @@ weights; the equal-weight proper colouring is the special case used here
 (this remark is not checked against the paper). The dependent Bernstein
 inequality of Zhang & Li, used by DECALS, has a constant equal to
 \bar\chi_G and an unknown absolute constant in the exponent
-([Equation 52](#eq-fs-bernstein-dep), [Section 8.3](#sec-fs-appendix)).
+([Equation 68](#eq-fs-bernstein-dep), [Section 8.4](#sec-fs-appendix)).
 
 #### 4.2.3 Comparing the statements
 
@@ -1849,7 +2119,7 @@ inequality of Zhang & Li, used by DECALS, has a constant equal to
 compare the statements with Monte Carlo tails for a bulk of n=10^4 cells
 with \boldsymbol p=(0.6,0.3,0.1), a reference with C_j=2000,300,30 cells
 and NB counts with \psi_g=2, all parameters known.
-[Table 5](#tbl-fs-thresholds) reads the thresholds at the common level
+[Table 6](#tbl-fs-thresholds) reads the thresholds at the common level
 \alpha/2=0.01 per side.
 
 ![Four panels of tail probability on a log scale, from 1 down to 10 to
@@ -1869,7 +2139,7 @@ dot per curve at its threshold and a black diamond at the Monte Carlo
 threshold.](figures/fig_03_1_tail_bounds_gene.svg)
 
 Figure 8: Tail probabilities of the discrepancy D\_{gi} of
-[Equation 12](#eq-fs-discrepancy) for one gene, under (A1)–(A4):
+[Equation 20](#eq-fs-discrepancy) for one gene, under (A1)–(A4):
 n_i=10^4 bulk cells of fixed composition \boldsymbol p=(0.6,0.3,0.1),
 reference with C_j=2000,300,30 cells, NB counts with size \psi_g=2.
 Rows: low expression, \tilde\mu\_{g\cdot}=(0.2,0.6,0.1), and high
@@ -1898,7 +2168,7 @@ threshold and a black diamond at the Monte Carlo threshold, at t about
 14.](figures/fig_03_1_tail_bounds_module.svg)
 
 Figure 9: Tail probabilities of the module sum S_M of
-[Equation 12](#eq-fs-discrepancy) for \lvert M\rvert=20 genes, with the
+[Equation 20](#eq-fs-discrepancy) for \lvert M\rvert=20 genes, with the
 setting of [Figure 8](#fig-fs-bounds-gene). Type means are log-normal
 around the two genes of [Figure 8](#fig-fs-bounds-gene) (ten genes each,
 log-scale standard deviation 0.5). Counts of two genes in one cell have
@@ -1911,7 +2181,7 @@ are exact, but the copula on the totals only approximates the joint law
 of the sums. Dashed curves assume independent genes: T1, Gaussian with
 \operatorname{Var}S_M=20 (blue); T3, Poisson Chernoff (orange); T4, NB
 Chernoff (green). Solid curves account for the dependence: T2, Gaussian
-with \operatorname{Var}S_M=37.2 of [Equation 24](#eq-fs-module-var)
+with \operatorname{Var}S_M=37.2 of [Equation 32](#eq-fs-module-var)
 ([Theorem 2](#thm-fs-dep-clt), blue; Monte Carlo variance 37.2); T5, NB
 Chernoff bound after a colouring into \chi_G=3 classes
 ([Theorem 5](#thm-fs-nb-dep), green). Dotted line: 0.01; dots:
@@ -1927,14 +2197,14 @@ thresholds t\_{0.01}; diamond: Monte Carlo threshold. Code:
 | module, lower | 10.40 (0.73) | — | 14.19 (0.99) | 8.84 (0.62) | 13.68 (0.96) | 24.54 (1.72) | 14.30 \[14.24, 14.37\] |
 | module, upper | 10.40 (0.74) | — | 14.19 (1.01) | 8.67 (0.62) | 13.47 (0.96) | 23.92 (1.70) | 14.04 \[13.99, 14.11\] |
 
-Table 5: Thresholds t\_{0.01} of the tail statements, with the ratio to
+Table 6: Thresholds t\_{0.01} of the tail statements, with the ratio to
 the Monte Carlo threshold in brackets. Low gene:
 \operatorname{sd}D=0.0186; high gene: \operatorname{sd}D=0.829. The
 Monte Carlo interval is the 95 % order-statistic interval of the
 empirical quantile. A dash means that the statement does not apply to
 that unit. Seed 20261101.
 
-Read from [Table 5](#tbl-fs-thresholds):
+Read from [Table 6](#tbl-fs-thresholds):
 
 - **Most conservative.** Per gene, T4 has the largest threshold in all
   four panels, 1.29 to 1.33 times the Monte Carlo one. Per module, T5
@@ -2033,7 +2303,7 @@ reference, A3 therefore fails gene by gene, and so do the tail
 statements. The relaxed mean is
 
 \operatorname{E}\Bigl(\frac{\tilde y\_{gi}}{a_i}\Bigr) =\tilde
-b_g\sum\_{j=1}^{J}p\_{ji}\tilde\mu\_{gj}, \tag{33}
+b_g\sum\_{j=1}^{J}p\_{ji}\tilde\mu\_{gj}, \tag{41}
 
 with one ratio \tilde b_g per gene (notation of [2.1,
 alignment](https://bastienchassagnol.github.io/DeCovarT/articles/02-1-single-cell-generative-optimisation.html#sec-alignment)).
@@ -2045,14 +2315,14 @@ D^{b}\_{gi}=\frac{\tilde y\_{gi}}{a_i\hat b_g}-\sum\_{j=1}^{J}\hat
 p\_{ji}\hat{\tilde\mu}\_{gj}, \qquad \delta^{\mathrm{R},b}\_g
 =\inf\Bigl\\\bigl\lvert\tilde y\_{gi}/\hat b_g-a\bigr\rvert:\\
 \min\_{j}\hat{\tilde\mu}\_{gj}\le
-a\le\max\_{j}\hat{\tilde\mu}\_{gj}\Bigr\\, \tag{34}
+a\le\max\_{j}\hat{\tilde\mu}\_{gj}\Bigr\\, \tag{42}
 
 and (a_i,\hat{\boldsymbol p}\_{\cdot i}) are fitted on \tilde
 y\_{gi}/\hat b_g.
 
 **Ratio known.** If \hat b_g=\tilde b_g, then \tilde y\_{gi}/\tilde b_g
 is a sum of a_i cells of the reference law, so D^{b}\_{gi} has the
-cumulant generating function [Equation 22](#eq-fs-cgf-d) with n=a_i. The
+cumulant generating function [Equation 30](#eq-fs-cgf-d) with n=a_i. The
 thresholds of T1 to T5 are unchanged.
 
 **Ratio estimated.** Write \hat b_g=\tilde b_ge^{\varepsilon_g} with
@@ -2061,12 +2331,12 @@ and let \varepsilon_g be independent of the bulk sample under test.
 Then, to first order in v_g,
 
 \operatorname{Var}D^{b}\_{gi} \approx\operatorname{Var}D\_{gi}
-+\Bigl(\sum\_{j=1}^{J}p\_{ji}\tilde\mu\_{gj}\Bigr)^{2}v_g . \tag{35}
++\Bigl(\sum\_{j=1}^{J}p\_{ji}\tilde\mu\_{gj}\Bigr)^{2}v_g . \tag{43}
 
 The expansion also has a term 2v_g\operatorname{Var}D\_{gi}, small
 relative to \operatorname{Var}D\_{gi} when v_g is small, and a bias
 v_g\sum_jp\_{ji}\tilde\mu\_{gj}/2. Both are dropped. The extra term of
-[Equation 35](#eq-fs-var-b) enters the standardised discrepancy and the
+[Equation 43](#eq-fs-var-b) enters the standardised discrepancy and the
 Gaussian statement T1. The Chernoff statements T3 to T5 are then
 conditional on \hat b_g: they treat it as known.
 
@@ -2077,7 +2347,7 @@ conditional on \hat b_g: they treat it as known.
   on each gene separately. The competition between genes for reads
   within a library is a common factor, which a_i absorbs.
 - **Up to a common factor.** Multiplying every \tilde b_g by c and a_i
-  by 1/c leaves [Equation 33](#eq-fs-platform-mean) unchanged, so a
+  by 1/c leaves [Equation 41](#eq-fs-platform-mean) unchanged, so a
   normalisation is needed, for example \operatorname{median}\_g\log\hat
   b_g=0.
 - **Not from the sample under test.** With one sample and free
@@ -2093,7 +2363,7 @@ conditional on \hat b_g: they treat it as known.
   \boldsymbol p. Cross-fitting uses this: the ratio applied to one
   sample is estimated on the other samples only. This also makes
   \varepsilon_g independent of that sample, as
-  [Equation 35](#eq-fs-var-b) requires.
+  [Equation 43](#eq-fs-var-b) requires.
 
 A ratio that depends on both the gene and the type, \tilde b\_{gj}, is
 confounded with \tilde\mu\_{gj} and is not identified without paired
@@ -2139,21 +2409,21 @@ model](https://bastienchassagnol.github.io/DeCovarT/articles/01-2-population-inf
 the mean scale is c_i=a_in_i and the variance scale \phi_i=a_i^{2}n_i,
 with a_i a platform scale and n_i the number of cells, so
 
-n_i=\frac{c_i^{2}}{\phi_i}. \tag{36}
+n_i=\frac{c_i^{2}}{\phi_i}. \tag{44}
 
 The plug-in a_i of the filter estimates c_i, not n_i: setting n=a_i
 assumes a platform scale of 1 and no variation between platforms beyond
 the sampling of cells. Any remaining variation, for example what a
 gene-wise ratio leaves ([Section 4.2.5](#sec-fs-platform-ratio)), widens
-D\_{gi} beyond [Equation 21](#eq-fs-var-d).
+D\_{gi} beyond [Equation 29](#eq-fs-var-d).
 
 **Model.** One factor \kappa_i\ge1 per sample multiplies the bulk term
-of [Equation 21](#eq-fs-var-d). This is the same as a bulk of
+of [Equation 29](#eq-fs-var-d). This is the same as a bulk of
 n\_{\mathrm{eff},i}=a_i/\kappa_i cells of the reference law:
 
 \operatorname{Var}D\_{gi}
 =\sum\_{j=1}^{J}\frac{p\_{ji}\sigma\_{gj}^{2}}{n\_{\mathrm{eff},i}}
-+\sum\_{j=1}^{J}\frac{p\_{ji}^{2}\sigma\_{gj}^{2}}{C_j}. \tag{37}
++\sum\_{j=1}^{J}\frac{p\_{ji}^{2}\sigma\_{gj}^{2}}{C_j}. \tag{45}
 
 The statements T1 to T5 then apply with n=n\_{\mathrm{eff},i}. For T1
 and T2 this only rescales the variance. For the Chernoff statements T3
@@ -2166,7 +2436,7 @@ z\_{gi}(n)=D\_{gi}/\operatorname{sd}D\_{gi} computed at n cells,
 n\_{\mathrm{eff},i} solves
 
 \operatorname\*{median}\_{g}\\z\_{gi}^{2}(n)=q\_{0.5}, \qquad
-q\_{0.5}=0.455, \tag{38}
+q\_{0.5}=0.455, \tag{46}
 
 the median of a \chi^2_1 variable. The left side increases with n, so
 the root is unique when it lies below a_i; otherwise
@@ -2188,7 +2458,7 @@ n\_{\mathrm{eff},i}=a_i\\q\_{0.5}/\operatorname{median}\_gz^{2}\_{gi}(a_i).
   G genes, with relative error of order G^{-1/2}. The statements treat
   it as known (our remark, not checked by simulation).
 - **Check against the multivariate fit.**
-  [Equation 36](#eq-fs-n-from-scales) applied to the fitted \hat c_i and
+  [Equation 44](#eq-fs-n-from-scales) applied to the fitted \hat c_i and
   \hat\phi_i of the deconvolution model gives a second estimate of the
   cell count. The two estimates share no formula: one comes from
   univariate residuals of the deMixSC plug-in, the other from the
@@ -2204,7 +2474,7 @@ gives the joint law of all genes in one bulk sample:
 
 \boldsymbol y_i\sim\mathcal N\bigl(c_i\boldsymbol\mu\boldsymbol p_i,\\
 \phi_i\mathbf S(\boldsymbol p_i)\bigr), \qquad \mathbf S(\boldsymbol
-p)=\sum\_{j=1}^{J}p_j\boldsymbol\Sigma_j, \tag{39}
+p)=\sum\_{j=1}^{J}p_j\boldsymbol\Sigma_j, \tag{47}
 
 with \boldsymbol\Sigma_j the regularised covariance of type j
 ([3.2](https://bastienchassagnol.github.io/DeCovarT/articles/03-2-covariance-network-estimation.md)).
@@ -2219,7 +2489,7 @@ z_g=\frac{(\mathbf W\boldsymbol r)\_g}{\sqrt{W\_{gg}}}, \qquad
 \frac{(\mathbf W\boldsymbol r)\_g}{W\_{gg}} =r_g-\mathbf
 V\_{g,-g}\mathbf V\_{-g,-g}^{-1}\boldsymbol r\_{-g}, \qquad
 \frac{1}{W\_{gg}}=\operatorname{Var}(y_g\mid\boldsymbol y\_{-g}).
-\tag{40}
+\tag{48}
 
 - **What it measures.** (\mathbf W\boldsymbol r)\_g/W\_{gg} is the
   residual of gene g after its regression on all other genes, and
@@ -2227,7 +2497,7 @@ V\_{g,-g}\mathbf V\_{-g,-g}^{-1}\boldsymbol r\_{-g}, \qquad
   part of a discrepancy that gene g shares with correlated genes is
   removed.
 - **Its law.** \operatorname{Var}\mathbf W\boldsymbol r=\mathbf W, so
-  z_g\sim\mathcal N(0,1) under [Equation 39](#eq-fs-mv-model) with known
+  z_g\sim\mathcal N(0,1) under [Equation 47](#eq-fs-mv-model) with known
   parameters.
 - **Module statistic.** S_M=\sum\_{g\in M}z_g has the exact variance
   \mathbf 1^\top\mathbf C_M\mathbf 1, with \mathbf C=\mathbf
@@ -2236,7 +2506,7 @@ V\_{g,-g}\mathbf V\_{-g,-g}^{-1}\boldsymbol r\_{-g}, \qquad
   are needed.
 - **Thresholds.** Gaussian thresholds, \pm z\_{1-\alpha/2}. The NB
   Chernoff statements do not carry over, because the model is Gaussian.
-- **Robust scale.** As in [Equation 38](#eq-fs-neff), z_g is divided by
+- **Robust scale.** As in [Equation 46](#eq-fs-neff), z_g is divided by
   \sqrt{\hat\kappa}, with
   \hat\kappa=\operatorname{median}\_gz_g^{2}/q\_{0.5}. This is a
   median-based \hat\phi_i, which the genes under test do not set.
@@ -2257,12 +2527,12 @@ r_g/\sqrt{V\_{gg}} ignores the other genes.
   statistic moves by k\sqrt{(1-\rho)/(1+\rho)}\<k: the shift is
   explained by the neighbour and partly removed. The two module sums
   move by the same \sqrt2\\k/\sqrt{1+\rho}.
-- **Consequence.** The gene statistic of [Equation 40](#eq-fs-mv-gene)
+- **Consequence.** The gene statistic of [Equation 48](#eq-fs-mv-gene)
   targets defects specific to a gene. A shift common to a correlated
   module, such as a platform effect shared by a pathway, is better seen
   in the module sum or in the diagonal statistic.
 
-**No gene-wise ratio.** [Equation 39](#eq-fs-mv-model) has no gene-wise
+**No gene-wise ratio.** [Equation 47](#eq-fs-mv-model) has no gene-wise
 platform ratio, and the test uses none.
 
 - A ratio \tilde b_g\ne1 is a mean shift of one gene, which this test
@@ -2290,7 +2560,7 @@ these plug-ins.
 
 Filters remove genes; a weighted likelihood keeps them and lets their
 variance decide their influence. The reviewed methods sit on a ladder of
-noise models ([Table 6](#tbl-fs-ladder); full ladder in
+noise models ([Table 7](#tbl-fs-ladder); full ladder in
 [5.1](https://bastienchassagnol.github.io/DeCovarT/articles/05-1-review-distribution-aware.md)).
 
 | Rung | Variance of the bulk residual | Methods (anchors) |
@@ -2300,7 +2570,7 @@ noise models ([Table 6](#tbl-fs-ladder); full ladder in
 | Feasible GLS | covariance estimated, then iterated with \hat{\boldsymbol{p}} | DECALS Algorithm 1, p. 9; DeCovarT plug-in \widehat{\boldsymbol{\Sigma}}\_{W,j} |
 | Sandwich / GEE | working covariance, robust variance | MEAD: sandwich over a dependence set, pp. 13, 18 |
 
-Table 6: Down-weighting classes in the reviewed methods. Page anchors
+Table 7: Down-weighting classes in the reviewed methods. Page anchors
 refer to the PDFs extracted for this review.
 
 Two observations follow.
@@ -2327,7 +2597,7 @@ Selecting genes changes the covariance that is then estimated on them.
 
 - **Small within-type variance by construction.** A ratio such as
   \mathrm{SS}\_{\mathrm{B},g}/\mathrm{SS}\_{\mathrm{W},g} of
-  [Equation 5](#eq-fs-ss) rewards a small within-type part. ReDeconv
+  [Equation 8](#eq-fs-ss) rewards a small within-type part. ReDeconv
   goes further and keeps the genes with the smallest coefficient of
   variation ([Lu et al. 2025, 14](#ref-luTranscriptomeSizeMatters2025));
   MuSiC’s tree-guided stage keeps genes with small intra-cluster
@@ -2342,7 +2612,7 @@ Selecting genes changes the covariance that is then estimated on them.
   signal lies in their covariance, not in their means, are then never
   examined. Covariance-aware criteria
   ([Section 7.4.4](#sec-optimal-design),
-  1.  can recover them only from a shortlist that still contains them.
+  2.  can recover them only from a shortlist that still contains them.
 
 Screening on marginal effects first is the practice that the design of
 experiments justifies with three principles (Wu & Hamada 2021, §4.6)
@@ -2482,6 +2752,14 @@ The likelihood of DeCovarT depends on \boldsymbol{\mu}\boldsymbol{p} and
 on the covariance mixture, so this is the geometry of the model; it is
 also why the stage is post hoc.
 
+> **Note 5: Presence gate at the post hoc stage only (not implemented)**
+>
+> The presence gate costs information on rare cell types
+> ([Section 2.3.1](#sec-fs-presence-rare)). One option applies the gate
+> only at the post hoc stage (contrasts and ranking) and keeps the
+> excluded genes in the deconvolution panel with a variance floor. This
+> is a perspective, not an implemented part of DeCovarT.
+
 > **Warning 2: Circularity**
 >
 > A panel optimised for DeCovarT’s own information makes DeCovarT’s
@@ -2502,7 +2780,7 @@ s(p)\bigr) with s(p)=p^2+(1-p)^2, and the Fisher information for p is
 
 I_g(p) = \frac{\Delta_g^{2}}{s(p)} +
 \frac12\Bigl(\frac{s'(p)}{s(p)}\Bigr)^{2}, \qquad
-\Delta_g=\frac{\mu\_{g1}-\mu\_{g2}}{\sigma_g}. \tag{41}
+\Delta_g=\frac{\mu\_{g1}-\mu\_{g2}}{\sigma_g}. \tag{49}
 
 The second term is the same for every gene, so I_g(p) is affine in
 \Delta_g^2 with a positive slope. Computed on the scale of the model,
@@ -2563,11 +2841,11 @@ conditioning in the (J-1)-dimensional contrast space induced by
 \kappa_2\bigl(\boldsymbol{T}\_{\mathcal{G}}^{-1/2}\boldsymbol{\mu}\_{\mathcal{G}}\boldsymbol{K}\bigr),
 \qquad
 \boldsymbol{T}\_{\mathcal{G}}=\operatorname{diag}(\tau_g^2)\_{g\in\mathcal{G}},
-\tag{42}
+\tag{50}
 
 where the J\times(J-1) matrix \boldsymbol{K} has orthonormal columns
 orthogonal to \mathbf{1}. Unweighted \kappa_2 can favour quiet but
-biased genes. [Equation 42](#eq-weighted-kappa) is the square root of
+biased genes. [Equation 50](#eq-weighted-kappa) is the square root of
 the condition number of the information of
 [Section 7.4.4](#sec-optimal-design) with a diagonal covariance, so it
 still misses the covariance-only regime in which DeCovarT identifies
@@ -2592,7 +2870,7 @@ reading)
 H^{\mathrm{vN}}\_g =-\sum\_{h=1}^{J}\tilde\lambda_h\log\tilde\lambda_h
 =\log J-\frac1J\sum\_{h=1}^{J}\lambda_h\log\lambda_h, \qquad
 \tilde\lambda_h=\frac{\lambda_h}{\operatorname{tr}\boldsymbol{R}\_g}=\frac{\lambda_h}{J},
-\tag{43}
+\tag{51}
 
 with 0\log0=0. The superscript separates it from the specificity entropy
 H_g of [Equation 1](#eq-gini). The \tilde\lambda_h form a probability
@@ -2614,7 +2892,7 @@ and
 With \overline{\rho^{2}}\_g the mean squared off-diagonal correlation,
 
 H^{\mathrm{vN}}\_g\\\ge\\\log\frac{J}{1+(J-1)\\\overline{\rho^{2}}\_g}.
-\tag{44}
+\tag{52}
 
 Small correlations force a high entropy. A low entropy therefore
 requires large correlations on average.
@@ -2641,7 +2919,7 @@ between-donor covariance \boldsymbol{\Sigma}\_{B,j} of
 [2.1](https://bastienchassagnol.github.io/DeCovarT/articles/02-1-single-cell-generative-optimisation.html#sec-one-replicate),
 extended across types (our remark). The covariance DeCovarT does model
 is the within-type covariance across genes. The analogue is then the
-entropy [Equation 43](#eq-fs-vn-entropy) of the
+entropy [Equation 51](#eq-fs-vn-entropy) of the
 \|\mathcal{G}\|\times\|\mathcal{G}\| within-type correlation
 \boldsymbol{R}\_j of \widehat{\boldsymbol{\Sigma}}\_{W,j} restricted to
 the panel, with J replaced by \|\mathcal{G}\| (our remark). Its
@@ -2667,7 +2945,7 @@ shared modules, hence few effective directions in type j.
   for \boldsymbol{p}, not \boldsymbol{R}\_j, and in the example of
   [Figure 10](#fig-dea-design) a correlation of 0.8 raises \det I. What
   separates types is the difference between \boldsymbol{R}\_j and
-  \boldsymbol{R}\_\ell, which the overlap \bar\varpi of 1 measures; a
+  \boldsymbol{R}\_\ell, which the overlap \bar\varpi of 2 measures; a
   low entropy in each type is not enough.
 
 The entropy uses no deconvolution fit, so the circularity of
@@ -2706,7 +2984,7 @@ I\_{\mathcal{G}}(\boldsymbol{p}) \\ \text{(robust D)}, \qquad
 \text{(E)}, \qquad
 \min\_{\mathcal{G}}\max\_{\boldsymbol{p}\in\mathcal{P}}
 \operatorname{tr}I\_{\mathcal{G}}(\boldsymbol{p})^{-1} \\ \text{(A)}.
-\tag{45}
+\tag{53}
 
 D-optimality shrinks the volume of the confidence ellipsoid for
 \hat{\boldsymbol{p}} and can leave one weak contrast; E-optimality
@@ -2730,7 +3008,7 @@ depend on \boldsymbol{p} and
 
 I\_{\mathcal{G}} =
 n_i\\\boldsymbol{K}^{\top}\boldsymbol{M}\_{\mathcal{G}}^{\top}\boldsymbol{\Sigma}\_W^{-1}\boldsymbol{M}\_{\mathcal{G}}\boldsymbol{K},
-\tag{46}
+\tag{54}
 
 with \boldsymbol{M}\_{\mathcal{G}} the \|\mathcal{G}\|\times J matrix of
 type means. If \boldsymbol{\Sigma}\_W=\boldsymbol{I},
@@ -2797,15 +3075,15 @@ score ([Mersmann 2024](#ref-R-mco)); the planned optimiser is NSGA-II
 via `mco::nsga2()`, with genes encoded as a mask in
 \[0,1\]^{\|\mathcal{G}\_0\|} and thresholded to a target size.
 
-> **Note 5: A third objective specific to DeCovarT (proposal)**
+> **Note 6: A third objective specific to DeCovarT (proposal)**
 >
-> The robust D- or E-criterion of [Equation 45](#eq-optimal-design) is a
+> The robust D- or E-criterion of [Equation 53](#eq-optimal-design) is a
 > third objective, best used to choose among non-dominated panels. The
 > two kinds of criteria need not agree: overlap measures how well the
 > type laws can be told apart, Fisher information how well
 > \boldsymbol{p} can be estimated. None of the reviewed methods uses the
 > information for \boldsymbol{p} to choose genes
-> ([Table 1](#tbl-fs-review)).
+> ([Table 2](#tbl-fs-review)).
 
 #### 7.4.6 Seeds and Markov boundaries
 
@@ -2865,6 +3143,27 @@ criteria of [Section 7.4](#sec-fs-multivariate). CardamomOT makes the
 same point about its own input: the selected gene set acts as prior
 information (Maugé & Ventre 2026, p. 27).
 
+### 7.7 Validation agenda
+
+Two checks remain open.
+
+- **Partial nulls.** A global permutation of the labels does not
+  necessarily give the null law of a contrast when some cell types
+  differ and others do not. Simulate for example A=B with C different,
+  or A equal to the mean of B and C while B and C differ, and check the
+  error control of the whole hierarchical procedure.
+- **Lineage and time are confounded.** In the Suppinger reference, the
+  cell line is confounded with the time point (B-S and SBR at 48 h, SBR
+  alone at 72 h, B-S alone at 96 h), so a comparison across time points
+  also compares lines. Cells of one specimen are not independent
+  biological replicates ([Zimmerman et al.
+  2021](#ref-zimmermanPracticalSolutionPseudoreplication2021); [Squair
+  et al. 2021](#ref-squairConfrontingFalseDiscoveries2021)); the
+  procedure says which genes separate the cell types of this reference,
+  not that the differences replicate in other specimens. Independent
+  replicates would allow a pseudo-bulk validation per specimen and cell
+  type.
+
 ## 8 Appendix
 
 ### 8.1 Which type drives the effect: post hoc inference
@@ -2878,17 +3177,19 @@ chapter of the reproducibility book.
 
 **Two hypotheses per gene and type.** With \eta\_{gj}=\log\mu\_{gj} the
 log-mean of type j (the coefficient of a cell-means NB model,
-[Equation 6](#eq-fs-nb-main) without intercept),
+[Equation 9](#eq-fs-nb-main) without intercept),
 
 \Delta\_{gj}=\eta\_{gj}-\frac{1}{J-1}\sum\_{k\neq j}\eta\_{gk}, \qquad
 A\_{gj}:\\ \Delta\_{gj}\>0, \qquad B\_{gj}:\\ \eta\_{gj}-\eta\_{gk}\>0\\
-\\ \forall k\neq j . \tag{47}
+\\ \forall k\neq j . \tag{55}
 
 - A\_{gj} (enrichment) compares type j with the equal-weighted average
   of the other types on the log scale, that is with their geometric
   mean. Equal weights make the contrast a property of the types, not of
   how many cells of each type were captured; a cell-weighted average
-  would change with the composition of the slot.
+  would change with the composition of the slot. At 48 h, a mean
+  weighted by cell counts would compare each type almost only with the
+  epiblast, the largest type.
 - B\_{gj} (unique superiority) is the stronger claim. It implies
   A\_{gj}, since the average of the J-1 positive differences is
   positive; the converse fails (means 10, 8, 1, 1 make both of the first
@@ -2907,24 +3208,24 @@ Multiparameter hypothesis testing and acceptance sampling, Technometrics
 24(4):295-300, doi:10.1080/00401706.1982.10487790:
 
 p^{B}\_{gj}=\max\_{k\neq j}p\_{gjk}, \qquad p\_{gjk}\\ \text{one-sided
-for}\\ \eta\_{gj}-\eta\_{gk}\>0 . \tag{48}
+for}\\ \eta\_{gj}-\eta\_{gk}\>0 . \tag{56}
 
 Each omnibus test has its own post hoc family:
 
 | Omnibus test | Contrast statistic | Reference |
 |----|----|----|
-| Likelihood ratio | Wald z on the NB coefficients; for a one-way design \operatorname{Var}\hat\eta\_{gj}=1/\sum\_{c\in j}w\_{gc} with w\_{gc}=m\_{gc}/(1+\phi_g m\_{gc}), \phi_g=1/\psi_g ([Equation 49](#eq-fs-nb-fisher)) | normal |
+| Likelihood ratio | Wald z on the NB coefficients; for a one-way design \operatorname{Var}\hat\eta\_{gj}=1/\sum\_{c\in j}w\_{gc} with w\_{gc}=m\_{gc}/(1+\phi_g m\_{gc}), \phi_g=1/\psi_g ([Equation 57](#eq-fs-nb-fisher)) | normal |
 | Quasi-likelihood F | contrast F with the shrunk dispersion (`glmGamPoi::test_de(contrast =)`) | F\_{1,\\\cdot}, one-sided by sign |
 | ANOVA, shifted log | t with the pooled residual variance; Tukey’s HSD for all pairs | t\_{C-J} |
 | Permuted Welch G | Welch t per contrast on the Pearson residuals of M_0 (the Games–Howell statistic) | the same B label permutations |
 
-Table 7: Post hoc families of the four omnibus tests.
+Table 8: Post hoc families of the four omnibus tests.
 
 For the NB fit with offset \log s_c and cell-means design, the Fisher
 information of \eta\_{gj} is diagonal across types:
 
 \mathcal{I}(\eta\_{gj})=\sum\_{c\in j}\frac{m\_{gc}}{1+\phi_g m\_{gc}},
-\qquad m\_{gc}=s_c\\e^{\eta\_{gj}} . \tag{49}
+\qquad m\_{gc}=s_c\\e^{\eta\_{gj}} . \tag{57}
 
 `emmeans` gives the same contrasts from these coefficients and this
 covariance: `contrast(method = "del.eff", side = ">")` for A and
@@ -2936,7 +3237,7 @@ Stage 1 screens genes with the omnibus test at Benjamini–Hochberg level
 q; R of the G tested genes pass. Stage 2 tests the 2J hypotheses of each
 screened gene with a family-wise procedure at
 
-\alpha_I=q\\\frac{R}{G}. \tag{50}
+\alpha_I=q\\\frac{R}{G}. \tag{58}
 
 This controls the overall false discovery rate over genes, the expected
 share of reported genes for which at least one claim (screen or
@@ -2979,7 +3280,19 @@ Figure 12: Within-gene graph for J=3 types. Enrichment hypotheses A_j
 hypothesis B_j of the same type (weight 1, a fixed sequence); each B_j
 passes its weight to the two other enrichment hypotheses (weight 1/2).
 The graph is tested at the stage-wise level \\alpha_I of
-[Equation 50](#eq-fs-alpha-stage).
+[Equation 58](#eq-fs-alpha-stage).
+
+The direction of the test depends on the aim
+([Table 9](#tbl-fs-posthoc-direction)).
+
+| Aim                                | Approach                        |
+|------------------------------------|---------------------------------|
+| Gene selection for deconvolution   | Two-sided or omnibus            |
+| Positive biological programmes     | One-sided                       |
+| Loss of transcriptional programmes | One-sided, negative             |
+| Very specific markers              | Comparison with each other type |
+
+Table 9: Test direction by aim.
 
 **Two-sided variant.** A\_{gj} and B\_{gj} look for genes *above* the
 other types only; a type marked by the loss of a gene is missed. The
@@ -2987,7 +3300,7 @@ two-sided hypotheses keep the same contrasts:
 
 A^{(2)}\_{gj}:\\ \Delta\_{gj}\neq0, \qquad B^{(2)}\_{gj}:\\
 \operatorname{sign}(\eta\_{gj}-\eta\_{gk})=\operatorname{sign}(\Delta\_{gj})\neq0\\
-\\ \forall k\neq j , \tag{51}
+\\ \forall k\neq j , \tag{59}
 
 that is, type j is above every other type or below every other type.
 p^{A(2)}\_{gj} is the two-sided p-value of the contrast;
@@ -3028,9 +3341,154 @@ there.
 | Local fdr, Kerfdr, `ashr` | Posterior quantities for ranking and shrinkage, not a frequentist FDR on the claims; `ashr`’s local false sign rate is an option for effect reporting TODO-cite: Stephens 2017, False discovery rates: a new deal, Biostatistics 18(2):275-294, doi:10.1093/biostatistics/kxw041. |
 | Knockoffs | Select genes that predict the type given the other genes, a conditional question, not a marginal type effect per gene. A group version on gene modules or enriched gene sets is a perspective TODO-cite: Barber & Candès 2015, Controlling the false discovery rate via knockoffs, Ann. Stat. 43(5):2055-2085, doi:10.1214/15-AOS1336. |
 
-Table 8: Post hoc strategies considered and dropped.
+Table 10: Post hoc strategies considered and dropped.
 
-### 8.2 Classifier-based marker selection: choices
+### 8.2 Empirical Bayes and DESeq2: shrinkage and all-zero types
+
+A cell type that is entirely zero for a gene is common in bulk
+differential expression (a gene switched off by a knock-out, a
+tissue-specific gene). DESeq2 ([Love et al.
+2014](#ref-loveModeratedEstimationFold2014a)) handles it by borrowing
+information from the other genes. This section describes that machinery
+and how it transposes to DeCovarT.
+
+**Definition 1 (Empirical Bayes)** Let \beta_1,\ldots,\beta_G be one
+parameter per gene, observed through estimates \hat\beta_g of law
+p(\hat\beta_g\mid\beta_g), with a common prior g(\cdot\\;\eta) of
+unknown hyperparameter \eta. The empirical Bayes approach estimates \eta
+over all genes by maximising the marginal likelihood
+
+\hat\eta=\arg\max\_{\eta}\\ \prod\_{g=1}^{G}\int
+p(\hat\beta_g\mid\beta)\\g(\beta;\eta)\\\mathrm{d}\beta , \tag{60}
+
+then applies Bayes’ rule to each gene with g(\cdot\\;\hat\eta) ([Efron
+and Morris 1973](#ref-efronSteinSEstimation1973)). Information is
+borrowed across genes, not across the groups of one gene.
+
+**The DESeq2 model.** With g the gene, c the sample and x\_{cr} the
+design matrix,
+
+x\_{gc}\sim\mathrm{NB}(\mu\_{gc},\alpha_g),\qquad
+\mu\_{gc}=s\_{c}\\q\_{gc},\qquad \log_2 q\_{gc}=\sum_r
+x\_{cr}\beta\_{gr}, \tag{61}
+
+where \alpha_g=1/\psi_g is the DESeq2 dispersion. It is common to all
+groups of a gene, so a group without variance does not make it
+degenerate as long as the other groups vary. It is then shrunk towards a
+trend shared by genes of similar mean expression \bar\mu_g:
+
+\log\alpha_g\sim\mathcal{N}\bigl(\log\alpha\_{\mathrm{tr}}(\bar\mu_g),\\\sigma_d^{2}\bigr),
+\qquad \alpha\_{\mathrm{tr}}(\bar\mu)=a_0+\frac{a_1}{\bar\mu}. \tag{62}
+
+The gene-wise estimate maximises the Cox–Reid adjusted profile
+likelihood ([Cox and Reid
+1987](#ref-coxParameterOrthogonalityApproximate1987)), and the final
+value is the maximum a posteriori. A gene whose estimate lies more than
+two residual standard deviations above the trend keeps its own estimate,
+and a floor of 10^{-8} prevents a null dispersion. The procedure is
+empirical Bayes ([Definition 1](#def-fs-empirical-bayes)).
+
+**Contrast between two types (Wald test).** For an all-zero group the
+maximum-likelihood estimate of its coefficient diverges to -\infty.
+DESeq2 adds no pseudocount. By default the coefficients are fitted under
+a very wide normal prior (standard deviation 1,000 on the \log_2 fold
+change), which keeps the estimate finite but huge, with a huge standard
+error. The Wald z and the log fold change then say nothing, and
+`results()` sets the log fold change to 0 only when both compared groups
+are zero. Three shrinkage rules for the log fold change are offered, all
+empirical Bayes.
+
+- `normal`, the 2014 version:
+  \beta\_{gr}\sim\mathcal{N}(0,\sigma_r^{2}), with \sigma_r fitted on
+  the upper 5 % quantile of \lvert\hat\beta\_{gr}\rvert.
+- `apeglm` ([Zhu et al. 2019](#ref-zhuHeavyTailedPrior2019)), a
+  heavy-tailed Cauchy prior and the posterior mode:
+  \beta\_{gk}\sim\mathrm{Cauchy}(0,S_k), \qquad
+  \tilde{\boldsymbol\beta}\_g=\arg\max\_{\boldsymbol\beta}\Bigl\\\ell_g(\boldsymbol\beta)+\sum_k\log
+  p(\beta_k;S_k)\Bigr\\, \tag{63} where \ell_g is the NB log-likelihood
+  of the gene and the scale S_k is estimated from the estimates of all
+  genes. A Laplace approximation gives the posterior standard deviation.
+  The heavy tails leave a large, well-estimated effect almost intact and
+  pull a poorly estimated effect towards 0.
+- `ashr` ([Stephens 2016](#ref-stephensFalseDiscoveryRates2016)) uses
+  only the estimate \hat\beta_g and its standard error \hat s_g, with a
+  prior that is unimodal at 0: a mixture of a point mass at 0 and
+  Gaussians on a fixed grid \sigma_1\<\cdots\<\sigma_K: \begin{aligned}
+  \hat\beta_g\mid\beta_g&\sim\mathcal{N}(\beta_g,\hat s_g^{2}), \qquad
+  g(\cdot\\;\boldsymbol\pi)=\pi_0\\\delta_0+\sum\_{k=1}^{K}\pi_k\\\mathcal{N}(0,\sigma_k^{2}),\\
+  \hat{\boldsymbol\pi}&=\arg\max\_{\boldsymbol\pi}\prod\_{g}\sum\_{k=0}^{K}\pi_k\\\mathcal{N}\bigl(\hat\beta_g;0,\sigma_k^{2}+\hat
+  s_g^{2}\bigr) \quad(\sigma_0=0),\\
+  \mathbb{E}(\beta_g\mid\hat\beta_g)&=\sum\_{k=1}^{K}w\_{gk}\\\frac{\sigma_k^{2}}{\sigma_k^{2}+\hat
+  s_g^{2}}\\\hat\beta_g, \qquad
+  w\_{gk}\propto\hat\pi_k\\\mathcal{N}\bigl(\hat\beta_g;0,\sigma_k^{2}+\hat
+  s_g^{2}\bigr). \end{aligned} \tag{64} The weights w\_{gk} are
+  normalised over k=0,\ldots,K; the point mass at 0 contributes nothing
+  to the mean. The local false sign rate is
+  \mathrm{lfsr}\_g=\min\\\Pr(\beta_g\ge0\mid\hat\beta_g),\Pr(\beta_g\le0\mid\hat\beta_g)\\.
+
+For an all-zero group, \hat s_g explodes, the factor
+\sigma_k^{2}/(\sigma_k^{2}+\hat s_g^{2}) tends to 0 and the log fold
+change is pulled towards 0. Shrinkage makes the contrast finite by
+declaring it uncertain. It does not use the information “absent from
+this type” that a perfect marker carries.
+
+**Omnibus likelihood-ratio test.** To ask whether a gene changes in at
+least one of k groups, as in a one-way ANOVA, DESeq2 compares the full
+model with the intercept-only model at the same dispersion:
+
+D_g=2\bigl\\\ell_g(\text{full})-\ell_g(\text{reduced})\bigr\\ \\
+\underset{H_0}{\sim}\\ \chi^{2}\_{k-1}. \tag{65}
+
+The degrees of freedom are the difference of the residual degrees of
+freedom of the two models, here k-1. An all-zero group does not hinder
+this test: the contribution of a zero to the likelihood,
+\log\Pr(X=0)=-\alpha^{-1}\log(1+\alpha\mu), tends to 0 as \mu\to0 and
+stays finite. A gene that is null in one group and expressed elsewhere
+therefore receives a small p-value. The `log2FoldChange` column shown
+with a likelihood-ratio test reports one coefficient (the last of the
+design) and is unrelated to the p-value.
+
+**Modelling the zeros separately.** Instead of shrinking an infinite log
+fold change, one can separate the origin of the zeros. Two families
+exist, here for type j and a count law f (NB or Poisson).
+
+- The zero-inflated mixture ([Lambert
+  1992](#ref-lambertZeroInflatedPoisson1992)) adds structural zeros of
+  probability \pi_j: \Pr(X=0)=\pi_j+(1-\pi_j)f(0;\mu_j), \qquad
+  \Pr(X=k)=(1-\pi_j)f(k;\mu_j)\quad(k\ge1). \tag{66} For an all-zero
+  group the likelihood is maximal at the boundary (\pi_j=1 or \mu_j=0),
+  and the two parameters cannot be separated from that group.
+- The hurdle model ([Mullahy
+  1986](#ref-mullahySpecificationTestingSome1986)) draws all zeros from
+  a binary part and the positive counts from a zero-truncated law:
+  \Pr(X=0)=\pi_j, \qquad
+  \Pr(X=k)=(1-\pi_j)\\\frac{f(k;\mu_j)}{1-f(0;\mu_j)}\quad(k\ge1).
+  \tag{67} It separates two questions. Detection (the share of positive
+  cells per type) stays defined and very informative for a perfect
+  marker. The level, measured on positive cells only, is undefined for a
+  type with no positive cell. MAST ([Finak et al.
+  2015](#ref-finakMASTFlexibleStatistical2015)) follows this logic, with
+  a Gaussian on the positives.
+
+Requiring at least two positive cells per type, as the presence gate
+does, is what is needed to estimate the mean and variance of the
+positive part of a hurdle model. Such a model would keep perfect markers
+in the detection part without an infinite log fold change. The limit is
+that, in droplet UMI data, the zeros are largely explained by NB
+sampling, without inflation ([Svensson
+2020](#ref-svenssonDropletScRNAseqNot2020)). A hurdle model is then
+justified by the question (presence against level), not by an excess of
+zeros.
+
+**Transposition to DeCovarT.** Our tests run on the cells of one
+specimen, with a gene-wise dispersion that is not shrunk for the
+likelihood-ratio test and for Welch’s G (the quasi-likelihood F does
+shrink it). Declining to shrink log fold changes requires the presence
+gate at the post hoc stage. Since `ashr` needs only an estimate and its
+standard error, it could be applied to the contrasts \hat\Delta\_{gj}
+([Equation 55](#eq-fs-posthoc-hypotheses)) of Welch’s test.
+
+### 8.3 Classifier-based marker selection: choices
 
 The marginal two-stage selection (omnibus gate, then the post hoc
 contrasts of [Section 8.1](#sec-fs-deg-posthoc)) asks whether each gene,
@@ -3041,7 +3499,7 @@ classifier was chosen and what was left out. The comparison is about the
 genes selected, not about DE discoveries: a gene can differ between
 types and be redundant for prediction.
 
-> **Note 6: Counts are predictors, the type is the outcome**
+> **Note 7: Counts are predictors, the type is the outcome**
 >
 > In a classifier the response is the categorical type and the counts
 > are predictors, so the likelihood is multinomial, not negative
@@ -3054,7 +3512,7 @@ types and be redundant for prediction.
 > PLN-LDA, Chiquet, Mariadassou & Robin, PLNmodels vignette “PLNLDA”;
 > page to check.
 
-> **Note 7: Multinomial elastic net: ungrouped, symmetric, no p-values**
+> **Note 8: Multinomial elastic net: ungrouped, symmetric, no p-values**
 >
 > `glmnet` fits P(Y=k\mid x)\propto\exp(\beta\_{0k}+x^\top\beta_k) with
 > the penalty \lambda\\\alpha\\\beta\\\_1+(1-\alpha)\\\beta\\\_2^2/2\\
@@ -3069,7 +3527,7 @@ types and be redundant for prediction.
 > judged on held-out prediction and selection stability, and formal
 > inference stays with the post hoc contrasts.
 
-> **Note 8: Sparse-group lasso on co-expression modules**
+> **Note 9: Sparse-group lasso on co-expression modules**
 >
 > `msgl` adds a group penalty
 > (1-\alpha)\sum_m\gamma_m\\\beta\_{G_m}\\\_2 to the lasso term, so
@@ -3090,7 +3548,7 @@ types and be redundant for prediction.
 > 48 h fold of about 8,700 cells took 38.6 h in the reproducibility
 > book.
 
-> **Note 9: Trees predict well; their importances are fragile**
+> **Note 10: Trees predict well; their importances are fragile**
 >
 > Random forests and boosted trees capture interactions and non-linear
 > effects without a link function TODO-cite: Breiman 2001, Random
@@ -3137,7 +3595,7 @@ types and be redundant for prediction.
 > centring would remove type signal. `multilevel` designs fail for the
 > same reason: destructive sampling gives no repeated cell.
 
-> **Note 10: Cell line at 48 h: covariate or ComBat**
+> **Note 11: Cell line at 48 h: covariate or ComBat**
 >
 > Two corrections are compared with the uncorrected fit. An unpenalised
 > cell-line covariate keeps the correction inside the model and is
@@ -3153,7 +3611,7 @@ types and be redundant for prediction.
 > sampled in one line only it removes type signal with the batch. Giving
 > the labels to ComBat-seq would leak the outcome into the predictors.
 
-### 8.3 Concentration results in MEAD and DECALS
+### 8.4 Concentration results in MEAD and DECALS
 
 **MEAD.** MEAD’s asymptotics are of another kind than those of
 [Section 4.2.2](#sec-fs-five-bounds). Its central limit theorem runs
@@ -3176,7 +3634,7 @@ result for its composition estimate.
   variance c\sum_tf_t\sigma^{2}\_{it}, where f_t=ck_t ([Lu et al.
   2025](#ref-luTranscriptomeSizeMatters2025), Eq. 5, p. 14). With
   (\boldsymbol f,c) free this is the diagonal of
-  [Equation 39](#eq-fs-mv-model) reparametrised, mean scale \sum_tf_t
+  [Equation 47](#eq-fs-mv-model) reparametrised, mean scale \sum_tf_t
   and variance scale c\sum_tf_t, not a variance scale tied to the mean
   scale (ledger V55h). Its package (`redeconv` 1.2.1, `MLMD()`) does not
   maximise that likelihood: it runs six rounds of weighted least squares
@@ -3213,7 +3671,7 @@ tail.
 the negative binomial distribution that is often used to model read
 counts from RNA-seq data” ([Cai et al.
 2024](#ref-caiStatisticalInferenceCelltype2024), supplement p. 22). The
-paper gives no derivation; [Equation 14](#eq-fs-nb-mgf) supplies one.
+paper gives no derivation; [Equation 22](#eq-fs-nb-mgf) supplies one.
 Its Lemma S3 (supplement p. 23) is property (ii) of
 [Note 1](#nte-fs-subexp): the moments of a mean-zero sub-exponential
 variable satisfy (\operatorname{E}\lvert
@@ -3228,7 +3686,7 @@ across genes, Lemma S4, the same result as [Lemma 1](#lem-fs-chen-shao).
 DECALS’s norm in Lemma S2 is the moment form
 \sup\_{\nu\ge1}\nu^{-1}(\operatorname{E}\lvert X\rvert^{\nu})^{1/\nu},
 the smallest \eta_2 of property (ii). It equals
-[Equation 13](#eq-fs-psi1) up to an absolute factor. DECALS cites the
+[Equation 21](#eq-fs-psi1) up to an absolute factor. DECALS cites the
 equivalences as “Proposition 2.7.1 in Vershynin (2018)”, the first
 edition; the numbering in [Note 1](#nte-fs-subexp) follows the second
 edition.
@@ -3246,15 +3704,15 @@ to be checked.
 > For \lvert M\rvert dependent mean-zero sub-exponential Y_g with
 > dependency graph \mathcal{H}=(M,\mathcal{E}), an edge joining two
 > dependent variables, maximal degree d\_{\max} and \bar\chi_G of
-> [Equation 30](#eq-fs-colouring),
+> [Equation 38](#eq-fs-colouring),
 >
 > \mathbb{P}\Bigl(\sum\_{g\in M}Y_g\ge t\Bigr) \le
 > \bar\chi_G\exp\Bigl\[-\gamma\min\Bigl\\\frac{t^{2}}{\bar\chi_G^{2}\sum\_{g}\lVert
 > Y_g\rVert\_{\psi_1}^{2}},\\ \frac{t}{\bar\chi_G\max_g\lVert
-> Y_g\rVert\_{\psi_1}}\Bigr\\\Bigr\]. \tag{52}
+> Y_g\rVert\_{\psi_1}}\Bigr\\\Bigr\]. \tag{68}
 >
 > With no edge, d\_{\max}=0, \lvert\mathcal{E}\rvert=0 and \bar\chi_G=1:
-> the one-sided form of [Equation 16](#eq-fs-bernstein) (our remark). A
+> the one-sided form of [Equation 24](#eq-fs-bernstein) (our remark). A
 > gene network of bounded degree, as DECALS assumes in its Theorem 1,
 > costs a constant factor in the prefactor and in the exponent. In the
 > module of [Section 4.2.2](#sec-fs-five-bounds),
@@ -3293,6 +3751,12 @@ Preter. 2018. ‘Computational Deconvolution of Transcriptomics Data from
 Mixed Cell Populations’. *Bioinformatics (Oxford, England)* 34.
 <https://doi.org/10.1093/bioinformatics/bty019>.
 
+Benjamini, Yoav, and Yosef Hochberg. 1995. ‘Controlling the False
+Discovery Rate: A Practical and Powerful Approach to Multiple Testing’.
+*Journal of the Royal Statistical Society Series B: Statistical
+Methodology* 57 (1): 289–300.
+<https://doi.org/10.1111/j.2517-6161.1995.tb02031.x>.
+
 Bolin, David, Alexandre B. Simas, and Jonas Wallin. 2026. ‘An Explicit
 Link Between Graphical Models and Gaussian Markov Random Fields on
 Metric Graphs’. *Stochastic Processes and Their Applications* 196:
@@ -3328,6 +3792,15 @@ Integrative Analysis Across Bulk and Single-Cell RNA Sequencing in
 Oncology’. *Nature Cancer* 3 (4): 505–17.
 <https://doi.org/10.1038/s43018-022-00356-3>.
 
+Chung, EunYi, and Joseph P. Romano. 2013. ‘Exact and Asymptotically
+Robust Permutation Tests’. *The Annals of Statistics* 41 (2): 484–507.
+<https://doi.org/10.1214/13-aos1090>.
+
+Cox, D. R., and N. Reid. 1987. ‘Parameter Orthogonality and Approximate
+Conditional Inference’. *Journal of the Royal Statistical Society:
+Series B (Methodological)* 49 (1): 1–18.
+<https://doi.org/10.1111/j.2517-6161.1987.tb01422.x>.
+
 Crowell, Helena L., Charlotte Soneson, Pierre-Luc Germain, et al. 2020.
 ‘Muscat Detects Subpopulation-Specific State Transitions from
 Multi-Sample Multi-Condition Single-Cell Transcriptomics Data’. *Nature
@@ -3338,10 +3811,25 @@ Bulk Gene Expression Deconvolution by Multiple Single-Cell RNA
 Sequencing References’. *Briefings in Bioinformatics* 22.
 <https://doi.org/10.1093/bib/bbz166>.
 
+Efron, Bradley, and Carl Morris. 1973. ‘Stein’s Estimation Rule and Its
+Competitors–An Empirical Bayes Approach’. *Journal of the American
+Statistical Association* 68 (341): 117–30.
+<https://doi.org/10.1080/01621459.1973.10481350>.
+
 Erdmann-Pham, Dan D., Jonathan Fischer, Justin Hong, and Yun S. Song.
 2021. ‘Likelihood-Based Deconvolution of Bulk Gene Expression Data Using
 Single-Cell References’. *Genome Research* 31 (10): 1794–806.
 <https://doi.org/10.1101/gr.272344.120>.
+
+Fang, Meichen, and Lior Pachter. 2025. *Extrinsic Biological
+Stochasticity and Technical Noise Normalization of Single-Cell RNA
+Sequencing Data*. bioRxiv preprint; bioRxiv.
+<https://doi.org/10.1101/2025.05.11.653373>.
+
+Finak, Greg, Andrew McDavid, Masanao Yajima, et al. 2015. ‘MAST: A
+Flexible Statistical Framework for Assessing Transcriptional Changes and
+Characterizing Heterogeneity in Single-Cell RNA Sequencing Data’.
+*Genome Biology* 16: 278. <https://doi.org/10.1186/s13059-015-0844-5>.
 
 Finotello, Francesca, Clemens Mayer, Christina Plattner, et al. 2019.
 ‘Molecular and Pharmacological Modulators of the Tumor Immune Contexture
@@ -3399,6 +3887,10 @@ Royal Statistical Society Series B: Statistical Methodology* 49 (2):
 Koller, Daphne, and Nir Friedman. 2009. *Probabilistic Graphical Models:
 Principles and Techniques*. MIT Press.
 
+Lambert, Diane. 1992. ‘Zero-Inflated Poisson Regression, with an
+Application to Defects in Manufacturing’. *Technometrics* 34 (1): 1.
+<https://doi.org/10.2307/1269547>.
+
 Lau, Rachel, Cankut Çubuk, Athina Spiliopoulou, et al. 2026.
 *cellGeometry: Ultra-Fast Single-Cell Deconvolution of Bulk RNA-Seq
 Using a Geometric Solution*. bioRxiv.
@@ -3448,6 +3940,10 @@ Simulating Data to Study Performance of Clustering Algorithms*.
 Mersmann, Olaf. 2024. *Mco: Multiple Criteria Optimization Algorithms
 and Related Functions*. <https://github.com/olafmersmann/mco>.
 
+Mullahy, John. 1986. ‘Specification and Testing of Some Modified Count
+Data Models’. *Journal of Econometrics* 33 (3): 341–65.
+<https://doi.org/10.1016/0304-4076(86)90002-3>.
+
 Newman, Aaron, Chih Liu, Michael Green, et al. 2015. ‘Robust Enumeration
 of Cell Subsets from Tissue Expression Profiles’. *Nature Methods* 12.
 <https://doi.org/10.1038/nmeth.3337>.
@@ -3484,6 +3980,11 @@ and Expression Models Clarifies Confusion in Single-Cell RNA Sequencing
 Analysis’. *Nature Genetics* 53 (6): 770–77.
 <https://doi.org/10.1038/s41588-021-00873-4>.
 
+Schäfer, Juliane, and Korbinian Strimmer. 2005. ‘A Shrinkage Approach to
+Large-Scale Covariance Matrix Estimation and Implications for Functional
+Genomics’. *Statistical Applications in Genetics and Molecular Biology*
+4: Article32. <https://doi.org/10.2202/1544-6115.1175>.
+
 Song, Dongyuan, Qingyang Wang, Guanao Yan, Tianyang Liu, Tianyi Sun, and
 Jingyi Jessica Li. 2024. ‘scDesign3 Generates Realistic in Silico Data
 for Multimodal Single-Cell and Spatial Omics’. *Nature Biotechnology* 42
@@ -3493,6 +3994,13 @@ Squair, Jordan W., Matthieu Gautier, Claudia Kathe, et al. 2021.
 ‘Confronting False Discoveries in Single-Cell Differential Expression’.
 *Nature Communications* 12 (1).
 <https://doi.org/10.1038/s41467-021-25960-2>.
+
+Stephens, Matthew. 2016. ‘False Discovery Rates: A New Deal’.
+*Biostatistics*, kxw041. <https://doi.org/10.1093/biostatistics/kxw041>.
+
+Svensson, Valentine. 2020. ‘Droplet scRNA-Seq Is Not Zero-Inflated’.
+*Nature Biotechnology* 38 (2): 147–50.
+<https://doi.org/10.1038/s41587-019-0379-5>.
 
 Tsoucas, Daphne, Rui Dong, Haide Chen, Qian Zhu, Guoji Guo, and
 Guo-Cheng Yuan. 2019. ‘Accurate Estimation of Cell-Type Composition from
@@ -3509,6 +4017,11 @@ Estimates of Tissue Components in Surgical Samples Based on Expression
 Profiling Data’. *Cancer Research* 70.
 <https://doi.org/10.1158/0008-5472.can-10-0021>.
 
+Winkler, Anderson M., Gerard R. Ridgway, Matthew A. Webster, Stephen M.
+Smith, and Thomas E. Nichols. 2014. ‘Permutation Inference for the
+General Linear Model’. *NeuroImage* 92: 381–97.
+<https://doi.org/10.1016/j.neuroimage.2014.01.060>.
+
 Xie, Dongyue, Lin Gui, and Jingshu Wang. 2026. ‘Statistical Inference
 for Cell Type Deconvolution’. *Journal of the Royal Statistical Society
 Series B: Statistical Methodology* 88 (4): 1449–68.
@@ -3522,6 +4035,11 @@ Detection, Tipping Points, and Parameter Space Characterization’.
 Zhang, Jitao David, Klas Hatje, Gregor Sturm, et al. 2017. ‘Detect
 Tissue Heterogeneity in Gene Expression Data with BioQC’. *BMC Genomics*
 18. <https://doi.org/10.1186/s12864-017-3661-2>.
+
+Zhu, Anqi, Joseph G Ibrahim, and Michael I Love. 2019. ‘Heavy-Tailed
+Prior Distributions for Sequence Count Data: Removing the Noise and
+Preserving Large Differences’. *Bioinformatics* 35 (12): 2084–92.
+<https://doi.org/10.1093/bioinformatics/bty895>.
 
 Zimmerman, Kip D., Mark A. Espeland, and Carl D. Langefeld. 2021. ‘A
 Practical Solution to Pseudoreplication Bias in Single-Cell Studies’.

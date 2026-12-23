@@ -14,7 +14,7 @@ are always evaluated **sequentially** to avoid nested parallelism;
 sample-level workers live only in
 [`deconvolute_ratios()`](https://bastienchassagnol.github.io/DeCovarT/reference/deconvolute_ratios.md).
 Scenario builders (factorial grids, overlap summaries, etc.) should live
-in analysis scripts; see `scripts/fig02_bivariate_toy.R` and the
+in analysis scripts; see `scripts/B3_bivariate_population.R` and the
 paper-scenario vignettes.
 
 ## Usage

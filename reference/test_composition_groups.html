@@ -8,7 +8,10 @@
 reference law is \(\chi^2_d\) (Wilks) and, with
 calibration = &quot;bootstrap&quot;, a parametric bootstrap under the fitted
 null that keeps each \(\boldsymbol{U}_i\) fixed (summary level, Gaussian
-marginal only), with Monte Carlo p-value \((1+\#\{T_b\ge T\})/(B+1)\)."><meta property="og:description" content="Likelihood-ratio statistic
+marginal only), with Monte Carlo p-value \((1+\#\{T_b\ge T\})/(B+1)\).
+With one variance per group, the &quot;proportion&quot; null has no closed form: it
+is solved at every evaluation, so the bootstrap is slower than with
+covariance = &quot;spherical&quot;; use cores."><meta property="og:description" content="Likelihood-ratio statistic
 \(T_{\mathrm{LR}}=2\{\ell(\hat{\boldsymbol{\theta}})-
 \ell(\hat{\boldsymbol{\theta}}_0)\}\) of fit_composition_groups() for
 \(H_0:\boldsymbol{\beta}_1=\mathbf{0}\) (estimand = &quot;ilr&quot;) or
@@ -17,7 +20,10 @@ marginal only), with Monte Carlo p-value \((1+\#\{T_b\ge T\})/(B+1)\)."><meta pr
 reference law is \(\chi^2_d\) (Wilks) and, with
 calibration = &quot;bootstrap&quot;, a parametric bootstrap under the fitted
 null that keeps each \(\boldsymbol{U}_i\) fixed (summary level, Gaussian
-marginal only), with Monte Carlo p-value \((1+\#\{T_b\ge T\})/(B+1)\)."><meta property="og:image" content="https://bastienchassagnol.github.io/DeCovarT/logo.svg"></head><body>
+marginal only), with Monte Carlo p-value \((1+\#\{T_b\ge T\})/(B+1)\).
+With one variance per group, the &quot;proportion&quot; null has no closed form: it
+is solved at every evaluation, so the bootstrap is slower than with
+covariance = &quot;spherical&quot;; use cores."><meta property="og:image" content="https://bastienchassagnol.github.io/DeCovarT/logo.svg"></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
@@ -63,12 +69,10 @@ marginal only), with Monte Carlo p-value \((1+\#\{T_b\ge T\})/(B+1)\)."><meta pr
     <li><a class="dropdown-item" href="../articles/05-3-extensions-roadmap.html"><span class="fa fa-compass"></span> 5.3 · Extensions roadmap: lineages, covariates, modalities</a></li>
     <li><a class="dropdown-item" href="../articles/05-4-mixture-experiments.html"><span class="fa fa-flask-vial"></span> 5.4 · DeCovarT as a mixture model: designed mixture experiments</a></li>
     <li><hr class="dropdown-divider"></li>
-    <li><h6 class="dropdown-header" data-toc-skip>Simulation study (article §2)</h6></li>
-    <li><a class="dropdown-item" href="../articles/R1-bivariate-toy.html"><span class="fa fa-chart-bar"></span> §2.2 · Bivariate toy (J = 2, G = 2)</a></li>
-    <li><a class="dropdown-item" href="../articles/R2-covariance-driven.html"><span class="fa fa-network-wired"></span> §2.3 · Covariance-driven hybrid (J = 3, G = 20)</a></li>
-    <li><a class="dropdown-item" href="../articles/R3-bivariate-single-cell.html"><span class="fa fa-chart-column"></span> §2.2 (single-cell law) · Bivariate toy, single-cell model (J = 2, G = 2)</a></li>
-    <li><a class="dropdown-item" href="../articles/R2-matched-core.html"><span class="fa fa-scale-balanced"></span> §2.4 · Matched core, single-cell and population laws (J = 3, G = 20)</a></li>
-    <li><a class="dropdown-item" href="../articles/R4-reference-estimation.html"><span class="fa fa-sliders"></span> §2.4 (continued) · Reference estimation, regularised covariances (J = 3, G = 20 to 200)</a></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Simulation study</h6></li>
+    <li><a class="dropdown-item" href="../articles/R1-bivariate-toy.html"><span class="fa fa-chart-bar"></span> R1-bivariate-toy</a></li>
+    <li><a class="dropdown-item" href="../articles/R3-bivariate-single-cell.html"><span class="fa fa-chart-column"></span> R3-bivariate-single-cell</a></li>
+    <li><a class="dropdown-item" href="../articles/R2-advanced-simulation.html"><span class="fa fa-scale-balanced"></span> R2-advanced-simulation</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Supplementary appendix</h6></li>
     <li><a class="dropdown-item" href="../articles/S1-identifiability.html"><span class="fa fa-vial"></span> S1 · Identifiability (ch. 1)</a></li>
@@ -112,7 +116,10 @@ marginal only), with Monte Carlo p-value \((1+\#\{T_b\ge T\})/(B+1)\)."><meta pr
 reference law is \(\chi^2_d\) (Wilks) and, with
 <code>calibration = "bootstrap"</code>, a parametric bootstrap under the fitted
 null that keeps each \(\boldsymbol{U}_i\) fixed (summary level, Gaussian
-marginal only), with Monte Carlo p-value \((1+\#\{T_b\ge T\})/(B+1)\).</p>
+marginal only), with Monte Carlo p-value \((1+\#\{T_b\ge T\})/(B+1)\).
+With one variance per group, the <code>"proportion"</code> null has no closed form: it
+is solved at every evaluation, so the bootstrap is slower than with
+<code>covariance = "spherical"</code>; use <code>cores</code>.</p>
     </div>
 
     <div class="section level2">
@@ -121,7 +128,7 @@ marginal only), with Monte Carlo p-value \((1+\#\{T_b\ge T\})/(B+1)\).</p>
 <span>  <span class="va">rho</span>,</span>
 <span>  vcov_rho <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  <span class="va">group</span>,</span>
-<span>  covariance <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"spherical"</span>, <span class="st">"spherical_group"</span>, <span class="st">"diagonal"</span>, <span class="st">"none"</span><span class="op">)</span>,</span>
+<span>  covariance <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"spherical_group"</span>, <span class="st">"spherical"</span>, <span class="st">"diagonal"</span>, <span class="st">"none"</span><span class="op">)</span>,</span>
 <span>  estimand <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"proportion"</span>, <span class="st">"ilr"</span><span class="op">)</span>,</span>
 <span>  marginal <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"gaussian"</span>, <span class="st">"nodes"</span><span class="op">)</span>,</span>
 <span>  integration_nodes <span class="op">=</span> <span class="cn">NULL</span>,</span>
@@ -218,8 +225,8 @@ the bootstrap).</p></dd>
 <span class="r-in"><span>             <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.8</span>, <span class="fl">0.3</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.7</span>, <span class="fl">0.2</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.9</span>, <span class="fl">0.4</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">U</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/diag.html" class="external-link">diag</a></span><span class="op">(</span><span class="fl">0.01</span>, <span class="fl">2</span><span class="op">)</span><span class="op">)</span>, <span class="fl">6</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">test_composition_groups</span><span class="op">(</span><span class="va">rho</span>, <span class="va">U</span>, group <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fl">0</span><span class="op">:</span><span class="fl">1</span>, each <span class="op">=</span> <span class="fl">3</span><span class="op">)</span><span class="op">)</span><span class="op">$</span><span class="va">table</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>     estimand covariance marginal statistic df      p_chisq p_boot n_boot</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1 proportion  spherical gaussian  28.82764  2 5.497394e-07     NA      0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     estimand      covariance marginal statistic df      p_chisq p_boot n_boot</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1 proportion spherical_group gaussian   21.9737  2 1.692279e-05     NA      0</span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
@@ -238,33 +245,5 @@ the bootstrap).</p></dd>
 
 
 
-  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script><script src="mermaid-init.js"></script><script>
-(function () {
-  var TOC_LEVELS = 4;
-  if (!window.Toc || !window.Toc.helpers) return;
-  var h = window.Toc.helpers;
-  h.getHeadings = function ($scope, topLevel) {
-    var sel = [];
-    for (var l = topLevel; l < topLevel + TOC_LEVELS && l <= 6; l++) sel.push("h" + l);
-    return this.findOrFilter($scope, sel.join(","));
-  };
-  h.populateNav = function ($topContext, topLevel, $headings) {
-    var helpers = this, stack = [];
-    $headings.each(function (i, el) {
-      var level = helpers.getNavLevel(el);
-      var $item = helpers.generateNavItem(el);
-      while (stack.length && stack[stack.length - 1].level >= level) stack.pop();
-      if (!stack.length) {
-        $topContext.append($item);
-      } else {
-        var $parent = stack[stack.length - 1].$item;
-        var $list = $parent.children("ul").last();
-        if (!$list.length) $list = helpers.createChildNavList($parent);
-        $list.append($item);
-      }
-      stack.push({ level: level, $item: $item });
-    });
-  };
-})();
-</script></body></html>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script><script src="../mermaid-init.js"></script><script src="../toc-depth.js"></script></body></html>
 

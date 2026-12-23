@@ -65,8 +65,8 @@ compute_benchmark_metrics(
   Optional standard errors matching `estimated_p`.
   Convolution-likelihood solvers fill these from
   [`vcov_ilr_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/vcov_ilr_population.md)
-  (expected Fisher information pulled back through the ILR chart).
-  Mean-only solvers (NNLS, LSEI) leave them missing.
+  (expected Fisher information pulled back through the ILR
+  transformation). Mean-only solvers (NNLS, LSEI) leave them missing.
 
 - elapsed, memory_bytes, kkt_residual:
 

@@ -286,9 +286,9 @@ are positive definite. Yet the Hessian at the strictly interior point
 > A negative determinant at a single admissible point is a
 > counterexample, so the unconstrained DeCovarT log-likelihood is **not
 > globally concave** under the stated positivity and rank assumptions.
-> The same conclusion transfers to the isometric log-ratio chart,
-> because a C^{2} diffeomorphism preserves the existence of directions
-> of positive curvature. Consequently:
+> The same conclusion transfers to the isometric log-ratio
+> transformation, because a C^{2} diffeomorphism preserves the existence
+> of directions of positive curvature. Consequently:
 >
 > - a converged optimiser certifies a **local** maximum at best;
 > - several starts may reach different modes (see
@@ -304,6 +304,27 @@ are positive definite. Yet the Hessian at the strictly interior point
 >   ([2006](#ref-commengesNewtonLikeAlgorithmLikelihood2006)) buy
 >   robustness against saddle points, not global optimality.
 
+A boundary example shows the same failure for the single-cell law, with
+known scales.
+
+**Example 1 (Non-concavity at one cell: the maximum sits on the
+boundary)** Take J=G=2, \tilde{\boldsymbol\mu}\_{\cdot1}=(2,1),
+\tilde{\boldsymbol\mu}\_{\cdot2}=(1,2), \boldsymbol\Sigma\_{W,1}=\mathbf
+I, \boldsymbol\Sigma\_{W,2}=4\mathbf I and c_i=\phi_i=1, so n_i=1. The
+bulk equals its mean at \boldsymbol p_0=(1/2,1/2), that is \boldsymbol
+y=(3/2,3/2). With p=p_1 and v(p)=4-3p,
+
+\ell(p)=-\log v(p)-\frac{(p-1/2)^2}{v(p)},\qquad
+\ell''(p)=\frac{9}{v^2}-\frac{2}{v}+O\bigl(p-\tfrac12\bigr),\qquad
+\ell''(1/2)=\frac{36}{25}-\frac{20}{25}=\frac{16}{25}\>0 . \tag{4}
+
+The log-likelihood is convex in a neighbourhood of the true composition.
+It is not globally concave, and its maximum over \[0,1\] is at the
+boundary, \hat p=1, although \boldsymbol y is exactly the mean at p=1/2
+(ledger V48b). With a single cell the determinant term dominates and
+pulls the estimate towards the less dispersed type. As above, a
+converged optimiser certifies only a local maximum.
+
 ### Population consistency and efficiency
 
 The failure of concavity is a statement about *one realised* data set.
@@ -317,7 +338,7 @@ the truth and define Q(\boldsymbol{p};\boldsymbol{p}\_0)
 > Q(\boldsymbol{p}\_0;\boldsymbol{p}\_0)-Q(\boldsymbol{p};\boldsymbol{p}\_0)
 > = D\_{\mathrm{KL}}\bigl(
 > P\_{\boldsymbol{p}\_0}\\\Vert\\P\_{\boldsymbol{p}} \bigr) \\ \ge\\ 0 ,
-> \tag{4}
+> \tag{5}
 >
 > with equality if and only if
 > P\_{\boldsymbol{p}}=P\_{\boldsymbol{p}\_0}. Under
@@ -325,7 +346,7 @@ the truth and define Q(\boldsymbol{p};\boldsymbol{p}\_0)
 > \boldsymbol{p}=\boldsymbol{p}\_0, so \boldsymbol{p}\_0 is the
 > **unique** maximiser of the expected log-likelihood.
 
-[Eq. 4](#eq-kl) is an identifiability statement, not a curvature
+[Eq. 5](#eq-kl) is an identifiability statement, not a curvature
 statement: it survives the non-concavity of [Note 1](#nte-nonconcave).
 It is also the engine of the usual asymptotics — consistency, asymptotic
 normality and efficiency of the MLE ([Vaart
@@ -338,7 +359,7 @@ D\_{\mathrm{KL}}\bigl(
 P\_{\boldsymbol{p}\_0}\\\Vert\\P\_{\boldsymbol{p}\_0+\boldsymbol{d}}
 \bigr) = \tfrac{1}{2}\\
 \boldsymbol{d}^{\top}I(\boldsymbol{p}\_0)\\\boldsymbol{d} +
-o(\lVert\boldsymbol{d}\rVert^{2}) , \tag{5}
+o(\lVert\boldsymbol{d}\rVert^{2}) , \tag{6}
 
 with I the expected information of
 [`expected_fisher_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/expected_fisher_population.md);
@@ -403,7 +424,7 @@ data.frame(
 ```
 
 The two columns agree to the order of \lVert\boldsymbol{d}\rVert^{3}, as
-[Eq. 5](#eq-fisher-metric) predicts.
+[Eq. 6](#eq-fisher-metric) predicts.
 
 ### Finite-sample bias versus asymptotic unbiasedness
 
@@ -428,7 +449,7 @@ Two calculations are easy to confuse and are not the same.
 **Score identity.** If the convolution is correctly specified,
 \mathbb{E}\_{\boldsymbol{p}\_0}\\\nabla\ell\_{\boldsymbol{Y}}(\boldsymbol{p}\_0)\\=\boldsymbol{0}.
 The identity is a property of the *random* bulk. It is what the Fisher
-metric of [Eq. 5](#eq-fisher-metric) linearises.
+metric of [Eq. 6](#eq-fisher-metric) linearises.
 
 **Mean-profile remainder.** Substituting the *conditional mean*
 \boldsymbol{y}=\boldsymbol{\mu}\boldsymbol{p}\_0 into the score of
@@ -438,7 +459,7 @@ unconstrained \boldsymbol{p}-coordinates that remainder is
 -p_j\operatorname{tr}\bigl(\boldsymbol{\Omega}(\boldsymbol{p})
 \boldsymbol{\Sigma}\_j\bigr) at each j, with
 \boldsymbol{\Omega}=\boldsymbol{\Sigma}(\boldsymbol{p})^{-1}. Mapped
-through the ILR chart it vanishes by symmetry when
+through the ILR transformation it vanishes by symmetry when
 \boldsymbol{p}\_0=(1/2,1/2) and
 \boldsymbol{\Sigma}\_1=\boldsymbol{\Sigma}\_2, and it does **not**
 vanish at an unbalanced interior point. Hence the maximiser of
@@ -446,9 +467,9 @@ vanish at an unbalanced interior point. Hence the maximiser of
 \boldsymbol{p}\_0 even though that bulk sits at the centre of the model.
 The bias of the *random* MLE is a different, typically larger, effect:
 \hat{\boldsymbol{p}} is a nonlinear function of \boldsymbol{Y}, and near
-a simplex face the ILR chart sends p_j\to 0 to \|\rho\|\to\infty so that
-a plateau in \ell (see [Sec. 4.3](#sec-boundary)) inflates the O(N^{-1})
-term.
+a simplex face the ILR transformation sends p_j\to 0 to
+\|\rho\|\to\infty so that a plateau in \ell (see
+[Sec. 4.3](#sec-boundary)) inflates the O(N^{-1}) term.
 
 Convex-optimisation guarantees do not close the gap. Boyd and
 Vandenberghe emphasise that a local maximum of a non-concave objective
@@ -518,15 +539,11 @@ zero, as the information identity requires. Finite-sample bias of
 \hat{\boldsymbol{p}} is therefore not a failure of
 \mathbb{E}(\nabla\ell)=0; it is the nonlinearity of the maximiser,
 amplified when [Eq. 1](#eq-loglik) is nearly flat along a simplex face.
-The bivariate and covariance-driven Monte Carlo packs in
-`output/fig02/mle_explanation/` and `output/fig03/mle_explanation/`
-quantify that geometry for N=1 (see [the bivariate
+The [bivariate
 toy](https://bastienchassagnol.github.io/DeCovarT/articles/R1-bivariate-toy.html#sec-bivariate-findings)
-and [the covariance-driven
-scenario](https://bastienchassagnol.github.io/DeCovarT/articles/R2-covariance-driven.html#sec-hybrid-findings)).
-A Jeffreys / Firth adjustment of \ell ([Firth
-1993](#ref-firthBiasReductionMaximum1993)) shrinks the O(N^{-1}) term
-when replicates are scarce ([Sec. 3.8](#sec-firth)).
+quantifies that geometry for N=1. A Jeffreys / Firth adjustment of \ell
+([Firth 1993](#ref-firthBiasReductionMaximum1993)) shrinks the O(N^{-1})
+term when replicates are scarce ([Sec. 3.8](#sec-firth)).
 
 ### Equivariance: affine yes, logarithmic no
 
@@ -566,7 +583,7 @@ Point estimation alone does not report uncertainty. Under a regular
 large-sample regime the MLE is asymptotically normal with covariance
 given by the inverse Fisher information. DeCovarT builds Wald standard
 errors from the *expected* Fisher information of the multivariate-normal
-convolution, then maps that information through the ILR chart.
+convolution, then maps that information through the ILR transformation.
 
 ### Unconstrained expected Fisher information
 
@@ -580,7 +597,7 @@ I(\boldsymbol{p})\_{j\ell} = \boldsymbol{\mu}\_{\cdot j}^{\top}
 2p\_{j}p\_{\ell}\\ \mathrm{tr}\bigl(
 \boldsymbol{\Omega}(\boldsymbol{p})\boldsymbol{\Sigma}\_{j}
 \boldsymbol{\Omega}(\boldsymbol{p})\boldsymbol{\Sigma}\_{\ell} \bigr).
-\tag{6}
+\tag{7}
 
 The first summand is the mean contribution (a \boldsymbol{\Omega}-inner
 product of signature columns); the second is the covariance contribution
@@ -589,14 +606,14 @@ of the quadratic map
 multivariate-normal formula on [Wikipedia: Fisher
 information](https://en.wikipedia.org/wiki/Fisher_information#Multivariate_normal_distribution).
 [`expected_fisher_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/expected_fisher_population.md)
-implements [Eq. 6](#eq-fisher-p).
+implements [Eq. 7](#eq-fisher-p).
 
 > **Note 2: Observed versus expected information**
 >
 > The analytic Hessian of the [unconstrained score and
 > Hessian](https://bastienchassagnol.github.io/DeCovarT/articles/01-1-population-generative-optimisation.html#sec-unconstrained)
 > is the *observed* information (up to sign). Wald intervals in
-> `decovart_fit` use the *expected* information [Eq. 6](#eq-fisher-p),
+> `decovart_fit` use the *expected* information [Eq. 7](#eq-fisher-p),
 > which does not depend on the residual
 > \boldsymbol{y}-\boldsymbol{\mu}\boldsymbol{p} and is positive definite
 > under the usual full-rank assumptions on
@@ -610,7 +627,7 @@ implements [Eq. 6](#eq-fisher-p).
 > and
 > [off-diagonal](https://bastienchassagnol.github.io/DeCovarT/articles/01-1-population-generative-optimisation.html#eq-hess-off)
 > Hessian entries cancels the determinant traces against the residual
-> traces and returns [Eq. 6](#eq-fisher-p) exactly, i.e.
+> traces and returns [Eq. 7](#eq-fisher-p) exactly, i.e.
 > \mathbb{E}\[-\mathbf{H}\]=I(\boldsymbol{p}). That identity only holds
 > with the factor \tfrac{1}{2} on the [determinant
 > term](https://bastienchassagnol.github.io/DeCovarT/articles/01-1-population-generative-optimisation.html#nte-halfdet)
@@ -619,17 +636,18 @@ implements [Eq. 6](#eq-fisher-p).
 ### Constrained case: ILR delta method
 
 Fisher information transforms as a covariant quadratic form under the
-ILR chart. With the [ILR
+ILR transformation. With the [ILR
 Jacobian](https://bastienchassagnol.github.io/DeCovarT/articles/01-1-population-generative-optimisation.html#sec-ilr-deriv)
 \mathbf{J}\_{\boldsymbol{\psi}}=\mathbf{S}(\boldsymbol{p})\mathbf{V},
 
 I\_{\boldsymbol{\rho}} = \mathbf{J}\_{\boldsymbol{\psi}}^{\mathsf{T}}
 I(\boldsymbol{p}) \mathbf{J}\_{\boldsymbol{\psi}} =
 \mathbf{V}^{\mathsf{T}} \mathbf{S}(\boldsymbol{p}) I(\boldsymbol{p})
-\mathbf{S}(\boldsymbol{p}) \mathbf{V}. \tag{7}
+\mathbf{S}(\boldsymbol{p}) \mathbf{V}. \tag{8}
 
-The mean/covariance split of [Eq. 6](#eq-fisher-p) pulls back
-separately, I\_{\boldsymbol{\rho}}=I\_{\boldsymbol{\rho},\mathrm{mean}}
+The split of [Eq. 7](#eq-fisher-p) into the Mahalanobis term and the
+covariance-derivative term pulls back separately,
+I\_{\boldsymbol{\rho}}=I\_{\boldsymbol{\rho},\mathrm{Mah}}
 +I\_{\boldsymbol{\rho},\mathrm{cov}}. Under regularity,
 \hat{\boldsymbol{\rho}} \overset{a}{\sim}
 \mathcal{N}(\boldsymbol{\rho}\_{0},I\_{\boldsymbol{\rho}}^{-1}) ([Vaart
@@ -640,24 +658,24 @@ simplex covariance used by
 
 \mathrm{Var}(\hat{\boldsymbol{p}}) \approx
 \mathbf{J}\_{\boldsymbol{\psi}} I\_{\boldsymbol{\rho}}^{-1}
-\mathbf{J}\_{\boldsymbol{\psi}}^{\mathsf{T}}. \tag{8}
+\mathbf{J}\_{\boldsymbol{\psi}}^{\mathsf{T}}. \tag{9}
 
 Diagonal square roots are asymptotic standard errors; Wald intervals at
 level 1-\alpha are \hat{p}\_{j}\pm z\_{1-\alpha/2}\\\mathrm{SE}\_{j}
 with z\_{q}=\Phi^{-1}(q), as in
 [`confint.decovart_fit()`](https://bastienchassagnol.github.io/DeCovarT/reference/fit_population.md).
 [`vcov_ilr_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/vcov_ilr_population.md)
-implements [Eq. 7](#eq-fisher-rho)–[Eq. 8](#eq-delta-p). Orthogonal
-rotations of \mathbf{V} leave [Eq. 8](#eq-delta-p) unchanged. The
-construction is undefined on the simplex boundary (the log-ratio chart
-blows up); the helper then returns `NA` with a warning.
+implements [Eq. 8](#eq-fisher-rho)–[Eq. 9](#eq-delta-p). Orthogonal
+rotations of \mathbf{V} leave [Eq. 9](#eq-delta-p) unchanged. The
+construction is undefined on the simplex boundary (the log-ratio
+transformation blows up); the helper then returns `NA` with a warning.
 
 > **Warning 3: Wald is the cheapest, not the safest, interval**
 >
-> [Eq. 8](#eq-delta-p) linearises the ILR chart at \hat{\boldsymbol{p}},
-> so it is neither invariant to a non-orthogonal reparametrisation nor
-> confined to \[0,1\], and it degenerates entirely when a proportion
-> reaches a simplex face. [Sec. 3](#sec-intervals) and
+> [Eq. 9](#eq-delta-p) linearises the ILR transformation at
+> \hat{\boldsymbol{p}}, so it is neither invariant to a non-orthogonal
+> reparametrisation nor confined to \[0,1\], and it degenerates entirely
+> when a proportion reaches a simplex face. [Sec. 3](#sec-intervals) and
 > [Sec. 4](#sec-inference) derive the alternatives: profile
 > likelihood-ratio intervals, the chi-bar-square calibration of Chernoff
 > and of Self and Liang for nulls on the boundary, a parametric
@@ -719,7 +737,7 @@ corrections beyond first order.
 > \sqrt{N}\\(\hat{\boldsymbol{\rho}}-\boldsymbol{\rho}\_0) \\
 > \rightsquigarrow\\
 > \mathcal{N}\_{J-1}\bigl(\boldsymbol{0},I\_{\boldsymbol{\rho}}(\boldsymbol{\rho}\_0)^{-1}\bigr).
-> \tag{9}
+> \tag{10}
 >
 > For a null hypothesis that fixes k smooth functions of
 > \boldsymbol{\rho}, the Wald, likelihood-ratio and score statistics of
@@ -748,12 +766,12 @@ where DeCovarT can fail.
 
 **Small-dispersion asymptotics.** [Proposition 4](#prp-regularity) needs
 replicates. A single bulk sample still has an asymptotic direction under
-the single-cell model of [Eq. 23](#eq-final-model): with
+the single-cell model of [Eq. 24](#eq-final-model): with
 \tilde{\boldsymbol{y}}\_{\cdot i}=\boldsymbol{y}\_{\cdot i}/c_i,
 
 \tilde{\boldsymbol{y}}\_{\cdot i}\sim
 \mathcal{N}\_G\bigl(\tilde{\boldsymbol{\mu}}\boldsymbol{p}\_{\cdot i},\\
-n_i^{-1}\boldsymbol{S}\_W(\boldsymbol{p}\_{\cdot i})\bigr), \tag{10}
+n_i^{-1}\boldsymbol{S}\_W(\boldsymbol{p}\_{\cdot i})\bigr), \tag{11}
 
 so the number of cells n_i plays the role of the index parameter of a
 dispersion model, and 1/n_i that of the dispersion. For a **single**
@@ -770,36 +788,38 @@ contingency tables are the classical special case. Five points carry
 this result to DeCovarT.
 
 1.  **Not exactly a dispersion model (our remark).** In
-    [Eq. 10](#eq-small-dispersion) the term
+    [Eq. 11](#eq-small-dispersion) the term
     -\tfrac12\log\det\boldsymbol{S}\_W(\boldsymbol{p}) is not multiplied
     by n_i. It is O(1) against the O(n_i) Mahalanobis term, so the
-    information is dominated by its mean part,
+    information is dominated by its Mahalanobis term,
     n_i\mathbf{J}\_{\boldsymbol{\psi}}^{\top}\tilde{\boldsymbol{\mu}}^{\top}\boldsymbol{S}\_W^{-1}\tilde{\boldsymbol{\mu}}\mathbf{J}\_{\boldsymbol{\psi}},
     and the quasi-score of [Sec. 6.3](#sec-decovart-glm) becomes
-    efficient in this limit. The proof still has to be written. The
-    identifiability condition, including its failure with free \phi,
-    equal means and proportional \boldsymbol\Sigma\_{W,j}, is in the
-    [single-cell inference
+    efficient in this limit. The identifiability condition, including
+    its failure with free \phi, equal means and proportional
+    \boldsymbol\Sigma\_{W,j}, is in the [single-cell inference
     vignette](https://bastienchassagnol.github.io/DeCovarT/articles/02-2-single-cell-inference.html#sec-sc-identifiability).
-    TODO (reply to Elias, 2026-11-20): write the small-dispersion proof
-    for the single-cell law (covariance linear in \boldsymbol p,
-    profiled c and \phi, estimated reference). Ledger V47a–b gives
-    I^{\mathrm{cov}}/I^{\mathrm{mean}}=O(1/n_i).
+    The proof, with the covariance score entering only at order 1/n_i,
+    is the [small-dispersion
+    theorem](https://bastienchassagnol.github.io/DeCovarT/articles/02-2-single-cell-inference.html#thm-sc-small-dispersion).
+
 2.  **Every type must grow.** The Gaussian law of the bulk is itself a
     central-limit approximation over the cells of each type, so the
     limit needs every count m\_{ji}=n_ip\_{ji} to grow, not only n_i. A
     rare type with few cells breaks the approximation first.
+
 3.  **Unknown dispersion.** Jørgensen estimates the dispersion by the
     deviance divided by its degrees of freedom (his Sect. 4.5). Here
     that is the Pearson estimate \hat\phi on G-J degrees of freedom: G
     must exceed J by a margin, and t or F quantiles replace normal and
     \chi^{2} ones when G-J is small.
+
 4.  **Reference error does not shrink.** The moments
     (\tilde{\boldsymbol{\mu}},\boldsymbol{\Sigma}\_{W,j}) come from C_j
     cells. Their error does not decrease with n_i and dominates once
     n_i\gg C_j, which
     [`reference_bootstrap_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/reference_bootstrap_population.md)
     propagates ([Sec. 4.6](#sec-reference-bootstrap)).
+
 5.  **The released model has no index.** The covariance
     \sum_jp_j^{2}\boldsymbol{\Sigma}\_j of [Eq. 1](#eq-loglik) does not
     scale with a number of cells, so only the replicate limit of
@@ -819,7 +839,7 @@ Every first-order interval reads the curvature at the estimate. Near
 -\tfrac12(\boldsymbol{\rho}-\hat{\boldsymbol{\rho}})^{\top}
 \boldsymbol{j}(\hat{\boldsymbol{\rho}})
 (\boldsymbol{\rho}-\hat{\boldsymbol{\rho}}), \qquad
-\boldsymbol{j}=-\nabla^{2}\_{\boldsymbol{\rho}}\ell , \tag{11}
+\boldsymbol{j}=-\nabla^{2}\_{\boldsymbol{\rho}}\ell , \tag{12}
 
 and a scalar Wald half-width is z\_{1-\alpha/2}\\\boldsymbol{j}^{-1/2}.
 A sharp peak gives a narrow interval, a plateau a wide one, and a ridge,
@@ -836,19 +856,18 @@ from that case in three ways.
   \boldsymbol{\Sigma}(\boldsymbol{p}) enters the log-determinant and the
   Mahalanobis weights, so \ell is not quadratic even in \boldsymbol{p},
   where the mean is linear.
-- **The chart is nonlinear.** The mean
+- **The transformation is nonlinear.** The mean
   \boldsymbol{\mu}\boldsymbol{\psi}(\boldsymbol{\rho}) is not linear in
   \boldsymbol{\rho}.
 - **Faces flatten the likelihood.** p_j\to0 sends \rho to infinity, and
   \ell levels off along that direction. With few replicates, an
   unbalanced composition or overlapping types, the profile is skewed and
-  its plateau wide. The ILR slices of the [covariance-driven
-  scenario](https://bastienchassagnol.github.io/DeCovarT/articles/R2-covariance-driven.html#sec-hybrid-findings)
-  show these ridges along the contrast of the two mean-collinear types.
+  its plateau wide. When two types have nearly collinear means, the
+  ridge runs along their contrast.
 
 The geometry is also a diagnostic of non-normality. Compare the Wald,
 score and likelihood-ratio intervals for the same estimate, and plot the
-signed root r(\tau) of [Eq. 13](#eq-signed-root) against the Wald pivot
+signed root r(\tau) of [Eq. 14](#eq-signed-root) against the Wald pivot
 (\hat\tau-\tau)/\mathrm{SE}: the two curves coincide when \ell is
 quadratic, and a curved r(\tau) or a large gap between the three
 intervals flags a non-Gaussian geometry. Ratios of the three statistics
@@ -873,7 +892,7 @@ W=(\hat{\boldsymbol{\tau}}-\boldsymbol{\tau}\_0)^{\top}
 \mathcal{D}=2\\\ell(\hat{\boldsymbol{\vartheta}})-\ell(\tilde{\boldsymbol{\vartheta}}\_0)\\,
 \quad S=\boldsymbol{U}\_{\tau}(\tilde{\boldsymbol{\vartheta}}\_0)^{\top}
 I^{\tau\tau}(\tilde{\boldsymbol{\vartheta}}\_0)
-\boldsymbol{U}\_{\tau}(\tilde{\boldsymbol{\vartheta}}\_0). \tag{12}
+\boldsymbol{U}\_{\tau}(\tilde{\boldsymbol{\vartheta}}\_0). \tag{13}
 
 |  | Wald W | Likelihood ratio \mathcal{D} | Score S |
 |:---|:---|:---|:---|
@@ -924,7 +943,7 @@ Table 1: The three first-order tests.
 A (1-\alpha) confidence set is the set of null values that a
 level-\alpha test does not reject,
 \\\tau_0:T(\tau_0)\le\chi^{2}\_{1,1-\alpha}\\ for each statistic of
-[Eq. 12](#eq-three-tests).
+[Eq. 13](#eq-three-tests).
 
 - **Wald.** The information is evaluated once, at \hat\tau, so the set
   is the symmetric interval \hat\tau\pm
@@ -944,7 +963,7 @@ level-\alpha test does not reject,
   squares the signed likelihood root
 
   r(\tau_0)=\operatorname{sign}(\hat\tau-\tau_0)\sqrt{\mathcal{D}(\tau_0)}
-  \\ \rightsquigarrow\\ \mathcal{N}(0,1). \tag{13}
+  \\ \rightsquigarrow\\ \mathcal{N}(0,1). \tag{14}
 
   The lower limit solves r(\tau_L)=z\_{1-\alpha/2}, the upper limit
   r(\tau_U)=-z\_{1-\alpha/2}, and z\_{1-\alpha} gives one-sided limits.
@@ -958,7 +977,7 @@ level-\alpha test does not reject,
 
 Software.
 [`confint_profile_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/confint_profile_population.md)
-inverts [Eq. 20](#eq-lrt) for DeCovarT. For generalised linear models,
+inverts [Eq. 21](#eq-lrt) for DeCovarT. For generalised linear models,
 [`stats::confint()`](https://www.rdocumentation.org/packages/stats/versions/3.6.2/topics/confint)
 inverts the signed root of the profile, and
 [`ProfileLikelihood`](https://cran.r-project.org/package=ProfileLikelihood)
@@ -987,8 +1006,8 @@ approximation ([Agresti 2015, sect.
     of
     [`confint.decovart_fit()`](https://bastienchassagnol.github.io/DeCovarT/reference/fit_population.md).
     It is symmetric, and nothing keeps its endpoints inside \[0,1\].
-2.  **Back-transformation through the ILR chart.** A smooth, monotone
-    map preserves quantiles. For J=2,
+2.  **Back-transformation through the ILR transformation.** A smooth,
+    monotone map preserves quantiles. For J=2,
     p_1=\operatorname{logistic}(\sqrt{2}\\\rho) is monotone, so
     \[\psi(\hat\rho-z\\\mathrm{SE}),\psi(\hat\rho+z\\\mathrm{SE})\] has
     exactly the coverage of the interval for \rho, lies inside (0,1) and
@@ -1012,18 +1031,19 @@ considered and are not kept.
   is not identifiable:
   \operatorname{softmax}(\boldsymbol{z}+t\mathbf{1})=\operatorname{softmax}(\boldsymbol{z}),
   and its information is singular along \mathbf{1}.
-- *The multinomial logit with a reference type* is the ALR chart. It is
-  a linear transform of the ILR chart, so it gives the same estimate,
-  the same likelihood ratio, the same delta-method covariance of
-  \hat{\boldsymbol{p}} and the same back-transformed regions ([chart
-  invariance](https://bastienchassagnol.github.io/DeCovarT/articles/01-1-population-generative-optimisation.html#sec-chart-choice)).
-  The ILR chart is kept for its numerical invariance: gradient norms,
-  damping and conditioning do not depend on a reference type.
+- *The multinomial logit with a reference type* is the ALR
+  transformation. It is a linear transform of the ILR transformation, so
+  it gives the same estimate, the same likelihood ratio, the same
+  delta-method covariance of \hat{\boldsymbol{p}} and the same
+  back-transformed regions ([invariance to the
+  transformation](https://bastienchassagnol.github.io/DeCovarT/articles/01-1-population-generative-optimisation.html#sec-chart-choice)).
+  The ILR transformation is kept for its numerical invariance: gradient
+  norms, damping and conditioning do not depend on a reference type.
 - *A component-wise logit interval*, the delta method applied to
   \operatorname{logit}\hat p_j with \mathrm{SE}(\operatorname{logit}\hat
   p_j)=\mathrm{SE}(\hat p_j)/\\\hat p_j(1-\hat p_j)\\, stacks a second
-  delta method on the first and does not use the chart the model was
-  fitted in.
+  delta method on the first and does not use the transformation the
+  model was fitted in.
 
 The transformation guarantees the **bounds**, not the **coverage**: both
 routes rest on the same normal approximation of \hat{\boldsymbol{\rho}}.
@@ -1078,7 +1098,7 @@ interval_routes <- function(p, n_draws = 2000L) {
   )
 }
 
-# Both routes need an interior estimate: on a face the ILR chart
+# Both routes need an interior estimate: on a face the ILR transformation
 # diverges and the information in rho is singular.
 interior <- apply(p_hat, 2L, min) > 1e-6
 routes <- lapply(which(interior), function(i) interval_routes(p_hat[, i]))
@@ -1134,7 +1154,7 @@ of [Sec. 4.2](#sec-interior), which needs no normal approximation of
 
 ### Nuisance scales: profile likelihood and orthogonality
 
-In [Eq. 23](#eq-final-model) the scales \boldsymbol{\eta}=(\log
+In [Eq. 24](#eq-final-model) the scales \boldsymbol{\eta}=(\log
 c_i,\log\phi_i) are technical nuisance parameters and
 \boldsymbol{\rho}\_i is the parameter of interest. Concentrating them
 out gives the profile log-likelihood
@@ -1150,13 +1170,13 @@ out gives the profile log-likelihood
 > \nabla\ell^{\ast}(\boldsymbol{\rho})
 > =\nabla\_{\boldsymbol{\rho}}\ell(\boldsymbol{\rho},\boldsymbol{\eta})
 > \big\rvert\_{\boldsymbol{\eta}=\hat{\boldsymbol{\eta}}(\boldsymbol{\rho})},
-> \tag{14}
+> \tag{15}
 >
 > because the chain-rule term
 > \\\partial\hat{\boldsymbol{\eta}}/\partial\boldsymbol{\rho}^{\top}\\^{\top}\nabla\_{\boldsymbol{\eta}}\ell
 > vanishes where \nabla\_{\boldsymbol{\eta}}\ell=\boldsymbol{0}.
 
-[Eq. 14](#eq-envelope) is how the profile score of the single-cell model
+[Eq. 15](#eq-envelope) is how the profile score of the single-cell model
 is obtained without differentiating the closed-form \hat
 c(\boldsymbol{p}) and \hat\phi(\boldsymbol{p}). Differentiating once
 more, and using
@@ -1165,7 +1185,7 @@ from the implicit function theorem, gives the Schur complement
 
 -\nabla^{2}\ell^{\ast}(\boldsymbol{\rho})
 =\boldsymbol{j}\_{\rho\rho}-\boldsymbol{j}\_{\rho\eta}\boldsymbol{j}\_{\eta\eta}^{-1}\boldsymbol{j}\_{\eta\rho},
-\tag{15}
+\tag{16}
 
 so profile and joint Wald intervals for \boldsymbol{\rho} agree, and
 estimating the scales widens them by the loss of [the Schur-complement
@@ -1201,7 +1221,7 @@ nuisance parameters, the Cox–Reid adjusted profile log-likelihood
 
 \ell\_{\mathrm{CR}}(\tau)=\ell^{\ast}(\tau)
 -\tfrac12\log\det\boldsymbol{j}\_{\eta\eta}(\tau,\hat{\boldsymbol{\eta}}\_{\tau})
-\tag{16}
+\tag{17}
 
 corrects the profile for the estimation of \boldsymbol{\eta}, as
 restricted maximum likelihood does for a variance. The [plug-in
@@ -1248,7 +1268,7 @@ and
 [`simulate_bulk_mixture()`](https://bastienchassagnol.github.io/DeCovarT/reference/simulate_bulk_mixture.md).
 Neither correction applies at a face, where the problem is not regular
 ([Sec. 4.3](#sec-boundary)). The Cox–Reid adjustment of
-[Eq. 16](#eq-cox-reid) is the third higher-order device, aimed at the
+[Eq. 17](#eq-cox-reid) is the third higher-order device, aimed at the
 nuisance parameters rather than at the tail of the statistic.
 
 ### Firth penalisation and finite-sample corrections
@@ -1267,7 +1287,7 @@ the adjusted score is
 \frac{\partial\ell\_{\mathrm{F}}}{\partial\vartheta_q}
 =\frac{\partial\ell}{\partial\vartheta_q}
 +\tfrac12\\\mathrm{tr}\Bigl(I(\boldsymbol{\vartheta})^{-1}\frac{\partial
-I(\boldsymbol{\vartheta})}{\partial\vartheta_q}\Bigr). \tag{17}
+I(\boldsymbol{\vartheta})}{\partial\vartheta_q}\Bigr). \tag{18}
 
 For the cell-count model of [independent cells, linear
 covariance](https://bastienchassagnol.github.io/DeCovarT/articles/02-1-single-cell-generative-optimisation.html#sec-cc-linear)
@@ -1281,25 +1301,26 @@ so
 k}^{\top}\boldsymbol{\Omega}\boldsymbol{\Sigma}\_{W,q}\boldsymbol{\Omega}\boldsymbol{\mu}\_{\cdot
 l}
 -\mathrm{tr}\bigl(\boldsymbol{\Omega}\boldsymbol{\Sigma}\_{W,k}\boldsymbol{\Omega}\boldsymbol{\Sigma}\_{W,q}\boldsymbol{\Omega}\boldsymbol{\Sigma}\_{W,l}\bigr),
-\tag{18}
+\tag{19}
 
 where the two trace terms of the product rule coincide by transposition
 and cyclicity. Both summands are negative semidefinite contributions:
 information about counts **decreases** as counts grow, because more
 cells inflate \boldsymbol{S}\_W(\boldsymbol{m}) and deflate
 \boldsymbol{\Omega}. Jeffreys’ prior \sqrt{\det I} therefore favours
-small totals, and the Firth penalty on the cell-count chart pulls \hat
-n_i downward. That is a prior statement, not a proven bias reduction:
-Firth’s exact removal of the O(N^{-1}) term holds for the canonical
-parameter of a full exponential family, whereas a Gaussian whose mean
-and covariance both depend on \boldsymbol{\vartheta} is a curved family,
-where the Jeffreys penalty is one of several bias-reducing modified
-scores and does not cancel the first-order bias exactly. On the simplex
-chart of Strategy 2 the same derivative applies to the \boldsymbol{p}
-block with the scales c_i and \phi_i fixed, and the collapse of \det I
-near faces and under collinear signatures is the regularising effect
-already argued in the perspectives vignette. A simulation under the
-ADEMP template of the [synthetic-scenarios
+small totals, and the Firth penalty on the cell-count parametrisation
+pulls \hat n_i downward. That is a prior statement, not a proven bias
+reduction: Firth’s exact removal of the O(N^{-1}) term holds for the
+canonical parameter of a full exponential family, whereas a Gaussian
+whose mean and covariance both depend on \boldsymbol{\vartheta} is a
+curved family, where the Jeffreys penalty is one of several
+bias-reducing modified scores and does not cancel the first-order bias
+exactly. On the simplex parametrisation of Strategy 2 the same
+derivative applies to the \boldsymbol{p} block with the scales c_i and
+\phi_i fixed, and the collapse of \det I near faces and under collinear
+signatures is the regularising effect already argued in the perspectives
+vignette. A simulation under the ADEMP template of the
+[synthetic-scenarios
 vignette](https://bastienchassagnol.github.io/DeCovarT/articles/04-1-synthetic-scenarios.md)
 is the only way to decide whether the pull is a correction or a bias.
 
@@ -1330,8 +1351,8 @@ alternating between \hat{\boldsymbol{p}}\_{\cdot i} and a bias-corrected
 bulk samples, is the route to a between-population covariance when the
 reference has a single replicate.
 
-In the \boldsymbol{\rho} chart the penalty has a further effect. The
-information
+In the \boldsymbol{\rho} parametrisation the penalty has a further
+effect. The information
 I\_{\boldsymbol{\rho}}=\mathbf{J}\_{\boldsymbol{\psi}}^{\top}I(\boldsymbol{p})\mathbf{J}\_{\boldsymbol{\psi}}
 inherits the factor \mathbf{S}(\boldsymbol{p}), whose determinant tends
 to zero as any p_j\to 0, so \tfrac12\log\det
@@ -1350,7 +1371,8 @@ information, and
 uses the observed information of the profile log-likelihood, with the
 two scales concentrated out. `confint_population(method = "firth")` and
 `confint_single_cell(method = "firth")` report a Wald interval at the
-penalised estimate, and map it through the inverse chart as well.
+penalised estimate, and map it through the inverse ILR transformation as
+well.
 
 **TODO: curvature of the Fisher metric.**
 
@@ -1362,10 +1384,10 @@ The Fisher matrix is a metric, and Chentsov’s theorem makes it the only
 one, up to scale, that a sufficient statistic leaves unchanged. Distance
 in it counts how many standard deviations separate two models. On a flat
 space some coordinates make the posterior Gaussian, and a Fisher
-forecast is then reliable; strong curvature means no chart does that. A
-singular metric is the geometric form of a degeneracy. The Firth penalty
-\tfrac12\log\det I is the log-volume of this metric (the volume element
-itself is on [slide
+forecast is then reliable; strong curvature means no transformation does
+that. A singular metric is the geometric form of a degeneracy. The Firth
+penalty \tfrac12\log\det I is the log-volume of this metric (the volume
+element itself is on [slide
 2](https://dipakmunshi87.github.io/ML_Stat_Notes/bayesian-physics/#geometry/2)).
 A Gaussian whose mean and covariance both depend on
 \boldsymbol{\vartheta} is a curved family, which is why the Jeffreys
@@ -1392,7 +1414,7 @@ likelihood. With the Cholesky factor \boldsymbol{L}(\boldsymbol{p}) of
 \boldsymbol{e}=\boldsymbol{L}^{-1}(\boldsymbol{y}-\boldsymbol{\mu}\boldsymbol{p}),
 
 \ell(\boldsymbol{\rho})=\sum\_{g=1}^{G}\ell_g(\boldsymbol{\rho}), \qquad
-\ell_g=-\log L\_{gg}-\tfrac12e_g^{2}, \tag{19}
+\ell_g=-\log L\_{gg}-\tfrac12e_g^{2}, \tag{20}
 
 where \ell_g is the log-density of y_g given y_1,\ldots,y\_{g-1}. Under
 the model the scores \nabla\ell_g are martingale differences, so
@@ -1494,7 +1516,7 @@ with \mathrm{SE}\_j the delta-method standard error of
 giving the symmetric interval of
 [`confint.decovart_fit()`](https://bastienchassagnol.github.io/DeCovarT/reference/fit_population.md).
 It costs one matrix inversion, but it linearises the isometric log-ratio
-chart at \hat{\boldsymbol{p}} ([Oehlert
+transformation at \hat{\boldsymbol{p}} ([Oehlert
 1992](#ref-oehlertNoteDeltaMethod1992)) and is therefore *not* invariant
 to reparametrisation and can place limits outside \[0,1\].
 
@@ -1513,10 +1535,10 @@ The **profile likelihood-ratio** statistic
 
 D_j(c) = 2\bigl\\ \ell(\hat{\boldsymbol{p}}) -
 \max\_{\boldsymbol{p}\in\Delta^{J-1},\\p_j=c}\ell(\boldsymbol{p})
-\bigr\\ \\ \rightsquigarrow\\ \chi^{2}\_{1} \tag{20}
+\bigr\\ \\ \rightsquigarrow\\ \chi^{2}\_{1} \tag{21}
 
 concentrates out the other J-2 proportions instead. Because a smooth
-bijection leaves likelihood ratios unchanged, [Eq. 20](#eq-lrt) needs
+bijection leaves likelihood ratios unchanged, [Eq. 21](#eq-lrt) needs
 **no** delta method and respects the simplex automatically. Inverting it
 gives the asymmetric intervals of
 [`confint_profile_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/confint_profile_population.md).
@@ -1597,7 +1619,7 @@ than a vector space, and Wilks’ theorem does not apply.
 > orthogonal to the nuisance block,
 >
 > \mathcal{D} \\ \rightsquigarrow\\ \bar{\chi}^{2} = \sum\_{u=0}^{q}
-> \binom{q}{u}2^{-q}\\ \chi^{2}\_{t+u}, \tag{21}
+> \binom{q}{u}2^{-q}\\ \chi^{2}\_{t+u}, \tag{22}
 >
 > where \chi^{2}\_{0} denotes a point mass at zero ([Self and Liang
 > 1987](#ref-selfAsymptoticPropertiesMaximum1987), Case 9). For a single
@@ -1608,7 +1630,7 @@ than a vector space, and Wilks’ theorem does not apply.
 > **half** the naive value.
 
 [`chi_bar_square_pvalue()`](https://bastienchassagnol.github.io/DeCovarT/reference/chi_bar_square_pvalue.md)
-evaluates [Eq. 21](#eq-chibar), and
+evaluates [Eq. 22](#eq-chibar), and
 [`lrt_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/lrt_population.md)
 selects it automatically when a tested value reaches 0 or 1.
 
@@ -1636,7 +1658,7 @@ lrt_population(
 #> ct3 chi-bar-square (Self-Liang)
 ```
 
-> **Warning 4: Three caveats on [Eq. 21](#eq-chibar)**
+> **Warning 4: Three caveats on [Eq. 22](#eq-chibar)**
 >
 > 1.  **Binomial weights are conditional.** They require the active
 >     block of the information matrix to be orthogonal to the nuisance
@@ -1648,9 +1670,9 @@ lrt_population(
 >     explicit `weights`, or calibrate by simulation
 >     ([Sec. 4.5](#sec-bootstrap)).
 > 2.  **Do not encode the null in ILR coordinates.** p_j=0 corresponds
->     to an infinite log-ratio, so the chart cannot represent the
->     hypothesis. The restricted fits substitute the constrained value
->     directly.
+>     to an infinite log-ratio, so the transformation cannot represent
+>     the hypothesis. The restricted fits substitute the constrained
+>     value directly.
 > 3.  **Wald is unusable here.** The delta-method covariance is
 >     undefined on the face, and the Hauck–Donner effect ([Yee
 >     2022](#ref-yeeHauckDonnerEffectWald2022)) makes its test
@@ -1661,7 +1683,7 @@ lrt_population(
 
 ### Replication is what makes the asymptotics meaningful
 
-[Eq. 20](#eq-lrt) and [Eq. 21](#eq-chibar) are limits as the amount of
+[Eq. 21](#eq-lrt) and [Eq. 22](#eq-chibar) are limits as the amount of
 information about **one** composition grows. That is a strong
 requirement in deconvolution, and it is the same N\to\infty that turns
 the O(N^{-1}) bias of [Sec. 1.5](#sec-finite-sample) into consistency.
@@ -1750,7 +1772,7 @@ c(
 ```
 
 The observed share of zero statistics is the empirical counterpart of
-the \tfrac{1}{2}\chi^{2}\_{0} atom in [Eq. 21](#eq-chibar). A restricted
+the \tfrac{1}{2}\chi^{2}\_{0} atom in [Eq. 22](#eq-chibar). A restricted
 bootstrap is still only *approximate* for a composite null, because the
 nuisance proportions are held at their restricted estimates rather than
 profiled over; it is exact only when \boldsymbol{p}\_0 is fully
@@ -2078,7 +2100,8 @@ with inference.
 >   V^{-1}\boldsymbol m and -\tfrac12\boldsymbol V^{-1}, are functions
 >   of \boldsymbol p, so the model is, generically, a curved subfamily
 >   of the multivariate normal exponential family ([Efron
->   1975](#ref-efronDefiningCurvatureStatistical1975)), in any chart
+>   1975](#ref-efronDefiningCurvatureStatistical1975)), in any
+>   parametrisation
 >   ([2.3](https://bastienchassagnol.github.io/DeCovarT/articles/02-3-population-single-cell-bridge.html#sec-bridge-curved)).
 > - **What is correct.** The mean has an inverse link on the parameter,
 >   and the moment-based quasi-score below is a multivariate
@@ -2097,7 +2120,7 @@ per-cell means \tilde{\boldsymbol{\mu}}:
 \qquad
 \operatorname{Cov}(\boldsymbol{y}\mid\boldsymbol{\rho})=\boldsymbol{\Sigma}\_{y}(\boldsymbol{\rho})
 =\phi\\\boldsymbol{S}\_W(\boldsymbol{p})+c^{2}\boldsymbol{S}\_B(\boldsymbol{p})+\omega\operatorname{diag}\\\boldsymbol{\mu}\_{y}(\boldsymbol{\rho})\\.
-\tag{22}
+\tag{23}
 
 The mean is the systematic component: identity on the mixing scale,
 inverse link \boldsymbol{\psi} on the composition. The covariance is the
@@ -2119,7 +2142,7 @@ function of each mean ([Note 7](#nte-not-a-glm)). With a raw
 \boldsymbol{S}\_W this term contains the bulk Poisson diagonal exactly
 when a=\phi/c=1.
 
-Two estimators share [Eq. 22](#eq-decovart-glm).
+Two estimators share [Eq. 23](#eq-decovart-glm).
 
 - **Gaussian likelihood** with this mean and covariance, as released
   DeCovarT does for its own covariance. It uses the dependence of
@@ -2132,7 +2155,7 @@ Two estimators share [Eq. 22](#eq-decovart-glm).
   \mathbf{J}\_{\boldsymbol{\mu}\_y}=\partial\boldsymbol{\mu}\_{y}/\partial\boldsymbol{\rho}^{\top}=c\tilde{\boldsymbol{\mu}}\mathbf{J}\_{\boldsymbol{\psi}}.
   It needs only the first two moments, its information is
   \mathbf{J}\_{\boldsymbol{\mu}\_y}^{\top}\boldsymbol{\Sigma}\_{y}^{-1}\mathbf{J}\_{\boldsymbol{\mu}\_y}
-  (the mean part of the Fisher information), and the sandwich of
+  (the Mahalanobis term of the Fisher information), and the sandwich of
   [Sec. 3.9](#sec-sandwich) keeps it valid when \boldsymbol{\Sigma}\_{y}
   is misspecified. With \boldsymbol{\Sigma}\_{y}=\phi\boldsymbol{S}\_W,
   the dispersion cancels from the quasi-score and is estimated after the
@@ -2161,7 +2184,7 @@ cohort; raw counts on both sides. The model below is the one fitted to
 the Suppinger gastruloid bulks in the [reproducibility book,
 deconvolution
 pipeline](https://github.com/bastienchassagnol/DeCovarT_reproducibility/blob/main/docs/04-deconvolution-pipeline.qmd).
-It is [Eq. 22](#eq-decovart-glm) reduced to what one reference specimen
+It is [Eq. 23](#eq-decovart-glm) reduced to what one reference specimen
 and one bulk sample identify: the linear layer of Strategy 2
 ([single-cell
 law](https://bastienchassagnol.github.io/DeCovarT/articles/02-1-single-cell-generative-optimisation.html#eq-av-scale-law))
@@ -2174,7 +2197,7 @@ c_i\tilde{\boldsymbol{\mu}}\boldsymbol{p}\_{\cdot i},\\
 \widehat{\boldsymbol{\Sigma}}\_{W,j}
 =\boldsymbol{\Delta}\_j^{1/2}\bigl\\(1-\lambda)\boldsymbol{R}\_j+\lambda\mathbf{I}\bigr\\\boldsymbol{\Delta}\_j^{1/2},
 \qquad \boldsymbol{p}\_{\cdot
-i}=\boldsymbol{\psi}(\boldsymbol{\rho}\_i), \tag{23}
+i}=\boldsymbol{\psi}(\boldsymbol{\rho}\_i), \tag{24}
 
 with c_i=a_in_i and \phi_i=a_i^{2}n_i. The mean and the covariance
 \phi_i\boldsymbol{S}\_W(\boldsymbol{p}\_{\cdot i}) are both linear in
@@ -2207,10 +2230,10 @@ is a choice with a reason.
     mean squared Mahalanobis residual ([closed-form
     scales](https://bastienchassagnol.github.io/DeCovarT/articles/02-1-single-cell-generative-optimisation.html#eq-sc-closed-scales)).
     L-BFGS-B maximises the profile log-likelihood left in
-    \boldsymbol{p}\_{\cdot i} on the closure chart,
-    `deconvolute_single_cell(optimiser = "lbfgsb")` ([L-BFGS-B on the
-    closure
-    chart](https://bastienchassagnol.github.io/DeCovarT/articles/02-1-single-cell-generative-optimisation.html#sec-profile-lbfgsb));
+    \boldsymbol{p}\_{\cdot i} in closure coordinates,
+    [`deconvolute_single_cell()`](https://bastienchassagnol.github.io/DeCovarT/reference/deconvolute_single_cell.md)
+    ([L-BFGS-B in closure
+    coordinates](https://bastienchassagnol.github.io/DeCovarT/articles/02-1-single-cell-generative-optimisation.html#sec-profile-lbfgsb));
     the ILR coordinates \boldsymbol{\rho}\_i serve the intervals of
     item 6. With a_i free per sample, (a_i,n_i)\mapsto(c_i,\phi_i) is a
     bijection, so (a_i,n_i) is only a reparametrisation of (c_i,\phi_i):
@@ -2239,9 +2262,9 @@ is a choice with a reason.
     is chosen on the bulks that are then deconvolved. On the Welch
     panel, over eight levels in \[0.1,1\], the chosen level is
     \lambda=0.1 at 48 h, the smallest level of the grid, and \lambda=0.5
-    at 72 h and 96 h, in both conditions. In the standard-Wnt condition,
-    which has an observed composition, the mean RMSE of the proportions
-    at these levels is 0.021, 0.043 and 0.034
+    at 72 h and 96 h, in both conditions. In the control condition (Chir
+    pulse at 48 h), which has an observed composition, the mean RMSE of
+    the proportions at these levels is 0.021, 0.043 and 0.034
     (`output/deconvolution/lambda_selection.csv` of the reproducibility
     repository). The other covariance arms, the two-parameter shrinkage
     towards the pooled within-type correlation and Gaussian factor
@@ -2309,7 +2332,7 @@ is a choice with a reason.
     model to use when the covariance is a factor model.
 
 5.  **Three terms tried and set aside.** The reproducibility runs fitted
-    three further terms of [Eq. 22](#eq-decovart-glm) and left them out
+    three further terms of [Eq. 23](#eq-decovart-glm) and left them out
     of the final fit.
 
     - The between-type covariance
@@ -2366,7 +2389,7 @@ supports.
 |:---|:---|:---|:---|:---|:---|
 | Wald (delta method on \boldsymbol{p}) | per-sample CI, may leave \[0,1\] | \mathrm{N}(\boldsymbol{0},I(\hat{\boldsymbol{z}})^{-1}) mapped by \mathbf{J}\_{\boldsymbol{\psi}} | unusable (`NA`) | one bulk column is a plug-in approximation ([Note 5](#nte-replication)) | [`confint()`](https://rdrr.io/r/stats/confint.html) / [`vcov_ilr_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/vcov_ilr_population.md) |
 | ILR back-transformation | per-sample CI inside (0,1), jointly a composition | quantiles of \boldsymbol{\psi}(\boldsymbol{\rho}^{(b)}), \boldsymbol{\rho}^{(b)}\sim\mathcal{N}(\hat{\boldsymbol{\rho}},I\_{\boldsymbol{\rho}}^{-1}) ([Sec. 3.5](#sec-wald-routes)) | undefined on a face | as Wald | [`confint_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/confint_population.md) (default), [`confint_single_cell()`](https://bastienchassagnol.github.io/DeCovarT/reference/confint_single_cell.md) |
-| Score-test inversion | asymmetric CI, information at each null value | \chi^2_1 on [Eq. 12](#eq-three-tests) ([Sec. 3.4](#sec-test-inversion)) | defined in \boldsymbol{p} coordinates | as profile | not implemented |
+| Score-test inversion | asymmetric CI, information at each null value | \chi^2_1 on [Eq. 13](#eq-three-tests) ([Sec. 3.4](#sec-test-inversion)) | defined in \boldsymbol{p} coordinates | as profile | not implemented |
 | Firth-penalised Wald | per-sample CI, estimate always interior | Jeffreys-penalised likelihood ([Sec. 3.8](#sec-firth)) | defined | exact bias removal only for canonical exponential families; simulation check needed here | [`fit_firth_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/fit_firth_population.md), [`fit_firth_single_cell()`](https://bastienchassagnol.github.io/DeCovarT/reference/fit_firth_single_cell.md) |
 | Sandwich (Godambe) | per-sample CI robust to a wrong variance | sequential score contributions ([Sec. 3.9](#sec-sandwich)) | interior only | few genes make it noisy | not implemented |
 | Profile likelihood | CI in \[0,1\], lower and upper limits from the signed root | Wilks \chi^2_1 on the deviance (Wilks ([1938](#ref-wilksLargeSampleDistributionLikelihood1938))), nuisance scales profiled out ([Sec. 3.6](#sec-nuisance)) | stays inside the simplex; endpoints on a face need the boundary LRT | pooled replicates, or many cells per type ([Sec. 3.1](#sec-regularity)) | [`confint_profile_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/confint_profile_population.md) |
@@ -2435,11 +2458,11 @@ derives that menu, with its REML calibration for few genes.
 ### Propagating the uncertainty of the reference
 
 Every interval of this vignette conditions on the reference moments,
-including the regularised covariances and their shrinkage level \lambda.
-Three ideas are often merged and should be kept apart. *Regularisation*
-changes the estimator of \boldsymbol\Sigma_j, trading bias for variance
-and conditioning. *Plug-in inference* conditions the bulk likelihood on
-the realised
+including the regularised covariances and their shrinkage intensity
+\lambda. Three ideas are often merged and should be kept apart.
+*Regularisation* changes the estimator of \boldsymbol\Sigma_j, trading
+bias for variance and conditioning. *Plug-in inference* conditions the
+bulk likelihood on the realised
 (\hat{\boldsymbol\mu},\hat{\boldsymbol\Sigma}\_j,\hat\lambda).
 *Propagation* accounts for the fact that these came from a finite
 reference. Regularisation does not propagate anything. Directions, as
@@ -2467,7 +2490,7 @@ perspectives, with the routes laid out in
   `RNA-Sieve` does for the means
   ([review](https://bastienchassagnol.github.io/DeCovarT/articles/05-1-review-distribution-aware.html#sec-eiv));
   extending it to \boldsymbol\Sigma_j is open.
-- **The shrinkage level.** A \lambda chosen on the bulk under study
+- **The shrinkage intensity.** A \lambda chosen on the bulk under study
   gives intervals conditional on that choice; choosing it on the
   reference alone avoids the circularity. A composition-dependent
   \lambda(\boldsymbol p) would add

@@ -13,7 +13,7 @@ Writing \\A\\ for the constrained index set and \\s=\sum\_{j\in A}c_j\\,
 the free block is reparametrised as \$\$ \boldsymbol{p}\_{A^{c}} =
 (1-s)\\\boldsymbol{\psi}(\boldsymbol{z}), \qquad
 \boldsymbol{z}\in\mathbb{R}^{\|A^{c}\|-1}, \$\$ with
-\\\boldsymbol{\psi}\\ the isometric logistic map
+\\\boldsymbol{\psi}\\ the inverse ILR transformation
 ([`isometric_logistic()`](https://bastienchassagnol.github.io/DeCovarT/reference/isometric_logistic.md))
 on a Helmert basis of the free face. The constrained coordinates are
 *substituted* rather than pushed through a logarithm, so a null such as
@@ -83,8 +83,9 @@ is flat, and stop there.
 
 Without `fixed`, the interior ILR optimum is compared with the
 restricted fit on the face where it stops (coordinates below `1e-3` set
-to zero), and the larger likelihood is kept: the ILR chart cannot
-represent an exact zero, so this is how a boundary MLE is reached.
+to zero), and the larger likelihood is kept: the ILR transformation
+cannot represent an exact zero, so this is how a boundary MLE is
+reached.
 
 ## See also
 
@@ -109,6 +110,7 @@ Other decovart_inference:
 [`lrt_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/lrt_population.md),
 [`lrt_single_cell()`](https://bastienchassagnol.github.io/DeCovarT/reference/lrt_single_cell.md),
 [`multistart_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/multistart_population.md),
+[`propagate_reference_single_cell()`](https://bastienchassagnol.github.io/DeCovarT/reference/propagate_reference_single_cell.md),
 [`reference_bootstrap_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/reference_bootstrap_population.md),
 [`reference_bootstrap_single_cell()`](https://bastienchassagnol.github.io/DeCovarT/reference/reference_bootstrap_single_cell.md),
 [`restricted_mle_single_cell()`](https://bastienchassagnol.github.io/DeCovarT/reference/restricted_mle_single_cell.md)

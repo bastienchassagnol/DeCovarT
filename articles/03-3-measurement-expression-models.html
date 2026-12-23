@@ -71,12 +71,10 @@
     <li><a class="dropdown-item" href="../articles/05-3-extensions-roadmap.html"><span class="fa fa-compass"></span> 5.3 · Extensions roadmap: lineages, covariates, modalities</a></li>
     <li><a class="dropdown-item" href="../articles/05-4-mixture-experiments.html"><span class="fa fa-flask-vial"></span> 5.4 · DeCovarT as a mixture model: designed mixture experiments</a></li>
     <li><hr class="dropdown-divider"></li>
-    <li><h6 class="dropdown-header" data-toc-skip>Simulation study (article §2)</h6></li>
-    <li><a class="dropdown-item" href="../articles/R1-bivariate-toy.html"><span class="fa fa-chart-bar"></span> §2.2 · Bivariate toy (J = 2, G = 2)</a></li>
-    <li><a class="dropdown-item" href="../articles/R2-covariance-driven.html"><span class="fa fa-network-wired"></span> §2.3 · Covariance-driven hybrid (J = 3, G = 20)</a></li>
-    <li><a class="dropdown-item" href="../articles/R3-bivariate-single-cell.html"><span class="fa fa-chart-column"></span> §2.2 (single-cell law) · Bivariate toy, single-cell model (J = 2, G = 2)</a></li>
-    <li><a class="dropdown-item" href="../articles/R2-matched-core.html"><span class="fa fa-scale-balanced"></span> §2.4 · Matched core, single-cell and population laws (J = 3, G = 20)</a></li>
-    <li><a class="dropdown-item" href="../articles/R4-reference-estimation.html"><span class="fa fa-sliders"></span> §2.4 (continued) · Reference estimation, regularised covariances (J = 3, G = 20 to 200)</a></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Simulation study</h6></li>
+    <li><a class="dropdown-item" href="../articles/R1-bivariate-toy.html"><span class="fa fa-chart-bar"></span> R1-bivariate-toy</a></li>
+    <li><a class="dropdown-item" href="../articles/R3-bivariate-single-cell.html"><span class="fa fa-chart-column"></span> R3-bivariate-single-cell</a></li>
+    <li><a class="dropdown-item" href="../articles/R2-advanced-simulation.html"><span class="fa fa-scale-balanced"></span> R2-advanced-simulation</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Supplementary appendix</h6></li>
     <li><a class="dropdown-item" href="../articles/S1-identifiability.html"><span class="fa fa-vial"></span> S1 · Identifiability (ch. 1)</a></li>
@@ -115,7 +113,7 @@
       <img src="../logo.svg" class="logo" alt=""><h1>3.3 Measurement and expression models of single-cell counts</h1>
 
       <p class="author">Bastien Chassagnol</p>
-      <p class="date">13 Dec 2026</p>
+      <p class="date">23 Dec 2026</p>
 
       <small class="dont-index">Source: <a href="https://github.com/bastienchassagnol/DeCovarT/blob/main/vignettes/03-3-measurement-expression-models.qmd" class="external-link"><code>vignettes/03-3-measurement-expression-models.qmd</code></a></small>
       <div class="d-none name"><code></code></div>
@@ -134,13 +132,22 @@
 </blockquote>
 </div>
 </div>
+<p>The variance of a count between cells has two parts, by the law of total variance: a technical part added by capture, amplification and sequencing, and a biological part that comes from cell types and states, bursty transcription, the cell cycle and cell size <span class="citation" data-cites="kolodziejczykTechnologyBiologySingleCell2015 fangExtrinsicBiologicalStochasticity2025">(<a href="#ref-kolodziejczykTechnologyBiologySingleCell2015" role="doc-biblioref">Kolodziejczyk et al. 2015</a>; <a href="#ref-fangExtrinsicBiologicalStochasticity2025" role="doc-biblioref">Fang and Pachter 2025</a>)</span>. <a href="#fig-variability-sources" class="quarto-xref">Figure 1</a> draws both; the rest of this vignette separates them with explicit models.</p>
+<div id="fig-variability-sources" class="quarto-float quarto-figure quarto-figure-center" alt="Panel a shows three kinds of heterogeneous samples: discrete cell types, a spatial gradient of cells and a continuum of cell states. Panel b splits the variance of a measured count between cells into a technical part, drawn as a coefficient of variation falling with the mean count, and a biological part with four sources: cell types and states, transcription kinetics, the cell cycle and a cell size shared by all genes.">
+<figure class="quarto-float quarto-float-fig"><div aria-describedby="fig-variability-sources-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/variability-sources.svg" alt="Panel a shows three kinds of heterogeneous samples: discrete cell types, a spatial gradient of cells and a continuum of cell states. Panel b splits the variance of a measured count between cells into a technical part, drawn as a coefficient of variation falling with the mean count, and a biological part with four sources: cell types and states, transcription kinetics, the cell cycle and a cell size shared by all genes.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-variability-sources-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure 1: Sources of variability of single-cell RNA expression. (a) Three kinds of heterogeneous samples: discrete cell types, a spatial gradient and a continuum of cell states. (b) The law of total variance splits the variance of the measured count <span class="math inline">Y</span> of one gene into a technical part, drawn as a stylised squared coefficient of variation against the mean UMI count (no data), and a biological part with four sources. Our schematic; concepts after <span class="citation" data-cites="kolodziejczykTechnologyBiologySingleCell2015">Kolodziejczyk et al. (<a href="#ref-kolodziejczykTechnologyBiologySingleCell2015" role="doc-biblioref">2015</a>)</span> and <span class="citation" data-cites="fangExtrinsicBiologicalStochasticity2025">Fang and Pachter (<a href="#ref-fangExtrinsicBiologicalStochasticity2025" role="doc-biblioref">2025</a>)</span>.
+</figcaption></figure>
+</div>
 <div>
 <div class="decovart-callout callout-note">
 <blockquote>
 <p><strong>Notation used in this vignette</strong></p>
 <p>A symbol absent from these groups is defined in this vignette, with one meaning. The full table is the <a href="notation.html">notation article</a>.</p>
-<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="d2c0d806-23bc-4fa4-965f-538cc974c432">
-<div id="d2c0d806-23bc-4fa4-965f-538cc974c432" class="cell" data-tags="[&quot;notation-indices&quot;,&quot;embed&quot;]">
+<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="bb476800-5498-4803-a2e6-733e553ad505">
+<div id="bb476800-5498-4803-a2e6-733e553ad505" class="cell" data-tags="[&quot;notation-indices&quot;,&quot;embed&quot;]">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="table caption-top">
 <caption>Indices. The scalar <span class="math inline">R</span> is the number of reference donors.</caption>
@@ -185,8 +192,8 @@
 </div>
 </div>
 </div>
-<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="5136d760-553b-4592-b63e-ee902e325af9">
-<div id="5136d760-553b-4592-b63e-ee902e325af9" class="cell" data-tags="[&quot;notation-means&quot;,&quot;embed&quot;]">
+<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="eff5a1c5-83c1-4cb3-9420-c68b58c33081">
+<div id="eff5a1c5-83c1-4cb3-9420-c68b58c33081" class="cell" data-tags="[&quot;notation-means&quot;,&quot;embed&quot;]">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="table caption-top">
 <caption>Purified profiles and per-cell means of raw counts.</caption>
@@ -237,8 +244,8 @@
 </div>
 </div>
 </div>
-<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="9cae1df9-ef71-49c1-9acf-172feb9eddec">
-<div id="9cae1df9-ef71-49c1-9acf-172feb9eddec" class="cell" data-tags="[&quot;notation-biological&quot;,&quot;embed&quot;]">
+<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="a37311f7-473b-4a9c-b80f-c443dc5c7aa7">
+<div id="a37311f7-473b-4a9c-b80f-c443dc5c7aa7" class="cell" data-tags="[&quot;notation-biological&quot;,&quot;embed&quot;]">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="table caption-top">
 <caption>Gene–gene covariance within a type, and variation across donors or types.</caption>
@@ -325,8 +332,8 @@
 </div>
 </div>
 </div>
-<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="1782cd7c-3d28-4d8e-a699-9a8dbc22d0cf">
-<div id="1782cd7c-3d28-4d8e-a699-9a8dbc22d0cf" class="cell" data-tags="[&quot;notation-technical&quot;,&quot;embed&quot;]">
+<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="cd5529e6-55df-4c17-b5c4-05a8b3eaaedf">
+<div id="cd5529e6-55df-4c17-b5c4-05a8b3eaaedf" class="cell" data-tags="[&quot;notation-technical&quot;,&quot;embed&quot;]">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="table caption-top">
 <caption>Size factors, capture efficiencies, and measurement noise.</caption>
@@ -404,7 +411,7 @@
 <img src="figures/tikz/fig-dag-measurement.svg" alt="Plate diagram. Inside a plate over cell types j, fixed mu_j and Sigma lambda_j generate the latent expression lambda_c. Inside a nested plate over cells, the latent biological size factor s bio multiplies lambda_c to give the deterministic molecule content m_c, and the latent technical size factor s tech together with the fixed gene capture vector b outside the plates generate the observed counts x_c through a Poisson law.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-dag-measurement-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure 1: Measurement and expression model of a single-cell reference, in the notation of this vignette. Inside cell type <span class="math inline">j</span>, the size-free expression <span class="math inline">\boldsymbol{\lambda}_{\cdot c}</span> follows an expression model <span class="math inline">F_j</span> with mean <span class="math inline">\tilde{\boldsymbol{\mu}}_{\cdot j}</span> and covariance <span class="math inline">\boldsymbol{\Sigma}^{\lambda}_j</span>; the biological size factor turns it into a molecule content; the technical size factor and the gene capture efficiency <span class="math inline">\boldsymbol{b}</span> act through a Poisson measurement.
+Figure 2: Measurement and expression model of a single-cell reference, in the notation of this vignette. Inside cell type <span class="math inline">j</span>, the size-free expression <span class="math inline">\boldsymbol{\lambda}_{\cdot c}</span> follows an expression model <span class="math inline">F_j</span> with mean <span class="math inline">\tilde{\boldsymbol{\mu}}_{\cdot j}</span> and covariance <span class="math inline">\boldsymbol{\Sigma}^{\lambda}_j</span>; the biological size factor turns it into a molecule content; the technical size factor and the gene capture efficiency <span class="math inline">\boldsymbol{b}</span> act through a Poisson measurement.
 </figcaption></figure>
 </div>
 <section class="level2"><h3 id="sec-poisson-measurement">Poisson measurement of UMI counts<a class="anchor" aria-label="anchor" href="#sec-poisson-measurement"></a>
@@ -500,6 +507,13 @@ Table 1: Expression and observation models for UMI counts, after Sarkar and Ste
 <p><span id="eq-poisson-size-factor"><span class="math display">
 \hat s_c=\frac{\sum_{g\in\mathcal{P}}x_{gc}}{\sum_{g\in\mathcal{P}}\tilde\mu_{gj}}.
 \tag{3}</span></span></p>
+<p>The two-gene covariance shows where that term comes from. Write <span class="math inline">X_g=sY_g</span> and <span class="math inline">X_h=sY_h</span>, with a scalar capture factor <span class="math inline">s</span> independent of <span class="math inline">\boldsymbol{Y}</span> and <span class="math inline">\mu_g=\mathbb{E}(Y_g)</span>. Then <span class="math inline">\operatorname{Cov}(X_g,X_h)=\mathbb{E}(s^{2})\,\mathbb{E}(Y_gY_h)-\mathbb{E}(s)^{2}\mu_g\mu_h</span>. Replacing <span class="math inline">\mathbb{E}(Y_gY_h)</span> by <span class="math inline">\operatorname{Cov}(Y_g,Y_h)+\mu_g\mu_h</span> gives</p>
+<p><span id="eq-extrinsic-two-gene"><span class="math display">
+\operatorname{Cov}(X_g,X_h)=\mathbb{E}(s^{2})\operatorname{Cov}(Y_g,Y_h)
++\operatorname{Var}(s)\,\mu_g\mu_h .
+\tag{4}</span></span></p>
+<!-- chk: V49h -->
+<p>The second term has rank one over genes. It can create a dominant direction of the spectrum between genes that are not co-regulated (<a href="03-2-covariance-network-estimation.html#sec-cov-raw-decomposition">what the raw covariance contains</a>). Bulk RNA-seq has no cell-by-cell capture step, so this term transfers to the bulk only if it is biological. The shrinkage covariance estimator cannot separate biological from technical correlation: it attenuates both by the same factor <span class="math inline">1-\lambda</span>.</p>
 <p>Two findings matter here. Normalising each cell by its total removes <span class="math inline">s^{\mathrm{bio}}_c</span> together with <span class="math inline">s^{\mathrm{tech}}_c</span>, and with it the biological extrinsic variability, including cell size <span class="citation" data-cites="fangExtrinsicBiologicalStochasticity2025">(<a href="#ref-fangExtrinsicBiologicalStochasticity2025" role="doc-biblioref">Fang and Pachter 2025</a>)</span>. In peripheral blood, sums over Poisson genes no longer track total UMI counts and differ between cell types, so the choice of size factor changes downstream comparisons. Separating <span class="math inline">s^{\mathrm{tech}}_c</span> from <span class="math inline">s^{\mathrm{bio}}_c</span> needs external controls (spike-ins, ambient RNA, pooled RNA); the nascent-mRNA counts did not fit the binomial sampling model in their pooled-RNA experiment.</p>
 <section class="level3"><h4 id="sec-fang-pachter-procedure">How Fang and Pachter estimate the extrinsic noise<a class="anchor" aria-label="anchor" href="#sec-fang-pachter-procedure"></a>
 </h4>
@@ -516,7 +530,7 @@ Table 1: Expression and observation models for UMI counts, after Sarkar and Ste
 <p>For this package the procedure has two consequences.</p>
 <ul>
 <li>The extrinsic term <span class="math inline">\nu\,\tilde{\boldsymbol\mu}_{\cdot j}
-\tilde{\boldsymbol\mu}_{\cdot j}^{\top}</span> of <a href="#eq-count-covariance" class="quarto-xref">Eq. 4</a> below is a rank-one direction along the mean profile of the type. The covariance generators of the simulations carry the same size-like direction <span class="math inline">\boldsymbol u_j=\tilde{\boldsymbol\mu}_{\cdot j}/\lVert
+\tilde{\boldsymbol\mu}_{\cdot j}^{\top}</span> of <a href="#eq-count-covariance" class="quarto-xref">Eq. 5</a> below is a rank-one direction along the mean profile of the type. The covariance generators of the simulations carry the same size-like direction <span class="math inline">\boldsymbol u_j=\tilde{\boldsymbol\mu}_{\cdot j}/\lVert
 \tilde{\boldsymbol\mu}_{\cdot j}\rVert</span> (<a href="04-3-covariance-structures.html#sec-cs-factor">4.3, factor covariances</a>).</li>
 <li>A covariance estimated from library-size-normalised cells has lost both shares of <span class="math inline">\nu</span>; one estimated from raw counts keeps both. Only the technical share should be removed (<a href="#sec-measurement-implications" class="quarto-xref">Sec. 1.4</a>).</li>
 </ul></section></section><section class="level2"><h3 id="sec-measurement-implications">What the measurement model implies for the reference covariance<a class="anchor" aria-label="anchor" href="#sec-measurement-implications"></a>
@@ -529,7 +543,7 @@ Table 1: Expression and observation models for UMI counts, after Sarkar and Ste
 \underbrace{(1+\nu)\boldsymbol{\Sigma}^{\lambda}_j}_{\text{biology}}
 +\underbrace{\nu\,\tilde{\boldsymbol{\mu}}_{\cdot j}\tilde{\boldsymbol{\mu}}_{\cdot j}^{\top}}_{\text{size factor}}
 \Bigr]\boldsymbol{\mathcal{B}}.
-\tag{4}</span></span></p>
+\tag{5}</span></span></p>
 <p>The sample covariance of raw UMI counts, which is what a single-cell reference returns as <span class="math inline">\hat{\boldsymbol{\Sigma}}_{W,j}</span>, mixes three objects. Only part of it belongs in the bulk law.</p>
 <ol type="1">
 <li>
@@ -545,8 +559,8 @@ Table 1: Expression and observation models for UMI counts, after Sarkar and Ste
 =\boldsymbol{V}_j-\operatorname{diag}(\bar{\boldsymbol{x}}_j)
 -\hat\kappa\,
 \Bigl[\boldsymbol{V}_j-\operatorname{diag}(\bar{\boldsymbol{x}}_j)+\bar{\boldsymbol{x}}_j\bar{\boldsymbol{x}}_j^{\top}-\frac{\boldsymbol{V}_j}{C_j}\Bigr],
-\tag{5}</span></span></p>
-<p>where <span class="math inline">\boldsymbol{V}_j</span> is the unbiased sample covariance of the <span class="math inline">C_j</span> type-<span class="math inline">j</span> cells and <span class="math inline">\bar{\boldsymbol{x}}_j</span> their mean. It estimates the <span class="math inline">s^{\mathrm{tech}}</span>-free covariance of <span class="math inline">\boldsymbol{\mathcal{B}}\boldsymbol{m}_{\cdot c}</span>, <span class="math inline">\boldsymbol{\mathcal{B}}[(1+\nu^{\mathrm{bio}})\boldsymbol{\Sigma}^{\lambda}_j+\nu^{\mathrm{bio}}\tilde{\boldsymbol{\mu}}_{\cdot j}\tilde{\boldsymbol{\mu}}_{\cdot j}^{\top}]\boldsymbol{\mathcal{B}}</span>, obtained by solving <a href="#eq-count-covariance" class="quarto-xref">Eq. 4</a> with <span class="math inline">1+\nu=(1+\nu^{\mathrm{bio}})(1+\nu^{\mathrm{tech}})</span> (our derivation). Given <span class="math inline">\nu^{\mathrm{tech}}</span> it is unbiased. The term <span class="math inline">-\boldsymbol{V}_j/C_j</span> is needed because <span class="math inline">\bar{\boldsymbol{x}}_j\bar{\boldsymbol{x}}_j^{\top}</span> overestimates the outer product of the means by <span class="math inline">\operatorname{Cov}(\boldsymbol{x})/C_j</span>; without it the estimator is biased by <span class="math inline">-\kappa\operatorname{Cov}(\boldsymbol{x})/C_j</span>, which a simulation with <span class="math inline">C_j=10</span> cells detects. <!-- chk: V14a, V14b, V14c, V14e --> The error of an estimated <span class="math inline">\hat\nu^{\mathrm{tech}}</span> is not covered by this statement. Plugging in the total extrinsic noise <span class="math inline">\nu</span>, which a size factor fitted on Poisson genes estimates (<a href="#sec-extrinsic-noise" class="quarto-xref">Sec. 1.3</a>), returns <span class="math inline">\boldsymbol{\mathcal{B}}\boldsymbol{\Sigma}^{\lambda}_j\boldsymbol{\mathcal{B}}</span>: it removes the biological share <span class="math inline">\nu^{\mathrm{bio}}\boldsymbol{\mathcal{B}}(\boldsymbol{\Sigma}^{\lambda}_j+\tilde{\boldsymbol{\mu}}_{\cdot j}\tilde{\boldsymbol{\mu}}_{\cdot j}^{\top})\boldsymbol{\mathcal{B}}</span> with the technical one. <!-- chk: V14d --> Whether this denoised covariance enters the bulk alone or with the bulk’s own sampling term depends on the bulk depth per cell (<a href="03-2-covariance-network-estimation.html#sec-raw-vs-denoised">raw or denoised</a>). Estimating <span class="math inline">\nu^{\mathrm{tech}}</span> before the deconvolution is the first plug-in of Strategy 4 (<a href="02-1-single-cell-generative-optimisation.html#sec-strategy-plugin">plug-in scales (Strategy 4)</a>).</p>
+\tag{6}</span></span></p>
+<p>where <span class="math inline">\boldsymbol{V}_j</span> is the unbiased sample covariance of the <span class="math inline">C_j</span> type-<span class="math inline">j</span> cells and <span class="math inline">\bar{\boldsymbol{x}}_j</span> their mean. It estimates the <span class="math inline">s^{\mathrm{tech}}</span>-free covariance of <span class="math inline">\boldsymbol{\mathcal{B}}\boldsymbol{m}_{\cdot c}</span>, <span class="math inline">\boldsymbol{\mathcal{B}}[(1+\nu^{\mathrm{bio}})\boldsymbol{\Sigma}^{\lambda}_j+\nu^{\mathrm{bio}}\tilde{\boldsymbol{\mu}}_{\cdot j}\tilde{\boldsymbol{\mu}}_{\cdot j}^{\top}]\boldsymbol{\mathcal{B}}</span>, obtained by solving <a href="#eq-count-covariance" class="quarto-xref">Eq. 5</a> with <span class="math inline">1+\nu=(1+\nu^{\mathrm{bio}})(1+\nu^{\mathrm{tech}})</span> (our derivation). Given <span class="math inline">\nu^{\mathrm{tech}}</span> it is unbiased. The term <span class="math inline">-\boldsymbol{V}_j/C_j</span> is needed because <span class="math inline">\bar{\boldsymbol{x}}_j\bar{\boldsymbol{x}}_j^{\top}</span> overestimates the outer product of the means by <span class="math inline">\operatorname{Cov}(\boldsymbol{x})/C_j</span>; without it the estimator is biased by <span class="math inline">-\kappa\operatorname{Cov}(\boldsymbol{x})/C_j</span>, which a simulation with <span class="math inline">C_j=10</span> cells detects. <!-- chk: V14a, V14b, V14c, V14e --> The error of an estimated <span class="math inline">\hat\nu^{\mathrm{tech}}</span> is not covered by this statement. Plugging in the total extrinsic noise <span class="math inline">\nu</span>, which a size factor fitted on Poisson genes estimates (<a href="#sec-extrinsic-noise" class="quarto-xref">Sec. 1.3</a>), returns <span class="math inline">\boldsymbol{\mathcal{B}}\boldsymbol{\Sigma}^{\lambda}_j\boldsymbol{\mathcal{B}}</span>: it removes the biological share <span class="math inline">\nu^{\mathrm{bio}}\boldsymbol{\mathcal{B}}(\boldsymbol{\Sigma}^{\lambda}_j+\tilde{\boldsymbol{\mu}}_{\cdot j}\tilde{\boldsymbol{\mu}}_{\cdot j}^{\top})\boldsymbol{\mathcal{B}}</span> with the technical one. <!-- chk: V14d --> Whether this denoised covariance enters the bulk alone or with the bulk’s own sampling term depends on the bulk depth per cell (<a href="03-2-covariance-network-estimation.html#sec-raw-vs-denoised">raw or denoised</a>). Estimating <span class="math inline">\nu^{\mathrm{tech}}</span> before the deconvolution is the first plug-in of Strategy 4 (<a href="02-1-single-cell-generative-optimisation.html#sec-strategy-plugin">plug-in scales (Strategy 4)</a>).</p>
 <section class="level3"><h4 id="sec-batch-methods">ComBat, scVI and scANVI: what they remove<a class="anchor" aria-label="anchor" href="#sec-batch-methods"></a>
 </h4>
 <p>Three families of correction are often proposed for the same job. Each removes a different quantity, on a different unit.</p>
@@ -565,7 +579,7 @@ Table 1: Expression and observation models for UMI counts, after Sarkar and Ste
 <li>
 <strong>One reference specimen.</strong> There is no second batch for <span class="math inline">\gamma_{gi}</span> or for the batch covariate <span class="math inline">s_n</span>. With one specimen only the cell-wide factor (<span class="math inline">s_c</span>, or scVI’s <span class="math inline">\ell_n</span>) can be estimated.</li>
 <li>
-<strong>The target is the bulk, at its own depth.</strong> The question is which part of the reference second moments a deeper bulk inherits, not how to map one dataset onto another. <a href="#eq-denoised-within" class="quarto-xref">Eq. 5</a> removes the Poisson and technical size-factor shares from the covariance; it changes no count and aligns no batch.</li>
+<strong>The target is the bulk, at its own depth.</strong> The question is which part of the reference second moments a deeper bulk inherits, not how to map one dataset onto another. <a href="#eq-denoised-within" class="quarto-xref">Eq. 6</a> removes the Poisson and technical size-factor shares from the covariance; it changes no count and aligns no batch.</li>
 <li>
 <strong>The biological size factor must stay.</strong> scVI’s frequencies sum to one, so <span class="math inline">\ell_n</span> absorbs the whole cell-wide factor, cell size included: the moment analogue is the total-<span class="math inline">\nu</span> plug-in above, which drops <span class="math inline">\nu^{\mathrm{bio}}</span>. Its gene–gene covariance is also of rank at most the latent dimension, whereas <span class="math inline">\boldsymbol{S}_W</span> needs a full-rank <span class="math inline">\boldsymbol{\Sigma}_{W,j}</span>.</li>
 </ol>
@@ -591,6 +605,9 @@ Abbas, Alexander R., Kristen Wolslegel, Dhaya Seshasayee, Zora Modrusan, and Hil
 </div>
 <div id="ref-fangExtrinsicBiologicalStochasticity2025" class="csl-entry" role="listitem">
 Fang, Meichen, and Lior Pachter. 2025. <em>Extrinsic Biological Stochasticity and Technical Noise Normalization of Single-Cell <span>RNA</span> Sequencing Data</em>. bioRxiv preprint; bioRxiv. <a href="https://doi.org/10.1101/2025.05.11.653373" class="external-link">https://doi.org/10.1101/2025.05.11.653373</a>.
+</div>
+<div id="ref-kolodziejczykTechnologyBiologySingleCell2015" class="csl-entry" role="listitem">
+Kolodziejczyk, Aleksandra A., Jong Kyoung Kim, Valentine Svensson, John C. Marioni, and Sarah A. Teichmann. 2015. <span>‘The Technology and Biology of Single-Cell <span>RNA</span> Sequencing’</span>. <em>Molecular Cell</em> 58 (4): 610–20. <a href="https://doi.org/10.1016/j.molcel.2015.04.005" class="external-link">https://doi.org/10.1016/j.molcel.2015.04.005</a>.
 </div>
 <div id="ref-lahdesmakiSilicoMicrodissectionMicroarray2005" class="csl-entry" role="listitem">
 <span class="nocase">Lähdesmäki, Harri, llya Shmulevich, Valerie Dunmire, Olli Yli-Harja, and Wei Zhang</span>. 2005. <span>‘In Silico Microdissection of Microarray Data from Heterogeneous Cell Populations’</span>. <em>BMC Bioinformatics</em> 6. <a href="https://doi.org/10.1186/1471-2105-6-54" class="external-link">https://doi.org/10.1186/1471-2105-6-54</a>.
@@ -766,34 +783,6 @@ Shen-Orr, Shai S., Robert Tibshirani, Purvesh Khatri, et al. 2010. <span>‘Cell
 
 
 
-  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script><script src="mermaid-init.js"></script><script>
-(function () {
-  var TOC_LEVELS = 4;
-  if (!window.Toc || !window.Toc.helpers) return;
-  var h = window.Toc.helpers;
-  h.getHeadings = function ($scope, topLevel) {
-    var sel = [];
-    for (var l = topLevel; l < topLevel + TOC_LEVELS && l <= 6; l++) sel.push("h" + l);
-    return this.findOrFilter($scope, sel.join(","));
-  };
-  h.populateNav = function ($topContext, topLevel, $headings) {
-    var helpers = this, stack = [];
-    $headings.each(function (i, el) {
-      var level = helpers.getNavLevel(el);
-      var $item = helpers.generateNavItem(el);
-      while (stack.length && stack[stack.length - 1].level >= level) stack.pop();
-      if (!stack.length) {
-        $topContext.append($item);
-      } else {
-        var $parent = stack[stack.length - 1].$item;
-        var $list = $parent.children("ul").last();
-        if (!$list.length) $list = helpers.createChildNavList($parent);
-        $list.append($item);
-      }
-      stack.push({ level: level, $item: $item });
-    });
-  };
-})();
-</script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script><script src="../mermaid-init.js"></script><script src="../toc-depth.js"></script>
 </body>
 </html>

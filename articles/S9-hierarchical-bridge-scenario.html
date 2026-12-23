@@ -71,12 +71,10 @@
     <li><a class="dropdown-item" href="../articles/05-3-extensions-roadmap.html"><span class="fa fa-compass"></span> 5.3 · Extensions roadmap: lineages, covariates, modalities</a></li>
     <li><a class="dropdown-item" href="../articles/05-4-mixture-experiments.html"><span class="fa fa-flask-vial"></span> 5.4 · DeCovarT as a mixture model: designed mixture experiments</a></li>
     <li><hr class="dropdown-divider"></li>
-    <li><h6 class="dropdown-header" data-toc-skip>Simulation study (article §2)</h6></li>
-    <li><a class="dropdown-item" href="../articles/R1-bivariate-toy.html"><span class="fa fa-chart-bar"></span> §2.2 · Bivariate toy (J = 2, G = 2)</a></li>
-    <li><a class="dropdown-item" href="../articles/R2-covariance-driven.html"><span class="fa fa-network-wired"></span> §2.3 · Covariance-driven hybrid (J = 3, G = 20)</a></li>
-    <li><a class="dropdown-item" href="../articles/R3-bivariate-single-cell.html"><span class="fa fa-chart-column"></span> §2.2 (single-cell law) · Bivariate toy, single-cell model (J = 2, G = 2)</a></li>
-    <li><a class="dropdown-item" href="../articles/R2-matched-core.html"><span class="fa fa-scale-balanced"></span> §2.4 · Matched core, single-cell and population laws (J = 3, G = 20)</a></li>
-    <li><a class="dropdown-item" href="../articles/R4-reference-estimation.html"><span class="fa fa-sliders"></span> §2.4 (continued) · Reference estimation, regularised covariances (J = 3, G = 20 to 200)</a></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Simulation study</h6></li>
+    <li><a class="dropdown-item" href="../articles/R1-bivariate-toy.html"><span class="fa fa-chart-bar"></span> R1-bivariate-toy</a></li>
+    <li><a class="dropdown-item" href="../articles/R3-bivariate-single-cell.html"><span class="fa fa-chart-column"></span> R3-bivariate-single-cell</a></li>
+    <li><a class="dropdown-item" href="../articles/R2-advanced-simulation.html"><span class="fa fa-scale-balanced"></span> R2-advanced-simulation</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Supplementary appendix</h6></li>
     <li><a class="dropdown-item" href="../articles/S1-identifiability.html"><span class="fa fa-vial"></span> S1 · Identifiability (ch. 1)</a></li>
@@ -115,7 +113,7 @@
       <img src="../logo.svg" class="logo" alt=""><h1>Appendix S9: hierarchical bridge between the population and single-cell laws (perspective)</h1>
 
       <p class="author">Bastien Chassagnol</p>
-      <p class="date">13 Dec 2026</p>
+      <p class="date">23 Dec 2026</p>
 
       <small class="dont-index">Source: <a href="https://github.com/bastienchassagnol/DeCovarT/blob/main/vignettes/S9-hierarchical-bridge-scenario.qmd" class="external-link"><code>vignettes/S9-hierarchical-bridge-scenario.qmd</code></a></small>
       <div class="d-none name"><code></code></div>
@@ -130,7 +128,7 @@
 <div class="decovart-callout callout-note">
 <blockquote>
 <p><strong>Scope</strong></p>
-<p>A design, not a run: no result is reported. The first matched core (version 3 of <a href="R2-matched-core.html">§2.4</a>) compared the population and single-cell laws by making their covariances equal at one anchor composition; the current one fits the single-cell law alone. This appendix plans the second comparison: a reference with <span class="math inline">R\ge2</span> biological replicates, in which both layers of variation are present at every composition, and the population law is the limit of many cells per bulk. The theory is in <a href="02-1-single-cell-generative-optimisation.html#sec-av-replicates">2.1, four layers</a> and <a href="02-3-population-single-cell-bridge.html#sec-fisher-bridge">2.3, the bridge</a>.</p>
+<p>A design, not a run: no result is reported. The first advanced simulation (version 3 of <a href="R2-advanced-simulation.html">R2-advanced-simulation</a>) compared the population and single-cell laws by making their covariances equal at one anchor composition; the current one fits the single-cell law alone. This appendix plans the second comparison: a reference with <span class="math inline">R\ge2</span> biological replicates, in which both layers of variation are present at every composition, and the population law is the limit of many cells per bulk. The theory is in <a href="02-1-single-cell-generative-optimisation.html#sec-av-replicates">2.1, four layers</a> and <a href="02-3-population-single-cell-bridge.html#sec-fisher-bridge">2.3, the bridge</a>.</p>
 </blockquote>
 </div>
 </div>
@@ -139,8 +137,8 @@
 <blockquote>
 <p><strong>Notation used in this vignette</strong></p>
 <p>A symbol absent from these groups is defined in this vignette, with one meaning. The full table is the <a href="notation.html">notation article</a>.</p>
-<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="d2c0d806-23bc-4fa4-965f-538cc974c432">
-<div id="d2c0d806-23bc-4fa4-965f-538cc974c432" class="cell" data-tags="[&quot;notation-indices&quot;,&quot;embed&quot;]">
+<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="bb476800-5498-4803-a2e6-733e553ad505">
+<div id="bb476800-5498-4803-a2e6-733e553ad505" class="cell" data-tags="[&quot;notation-indices&quot;,&quot;embed&quot;]">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="table caption-top">
 <caption>Indices. The scalar <span class="math inline">R</span> is the number of reference donors.</caption>
@@ -185,8 +183,8 @@
 </div>
 </div>
 </div>
-<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="9cae1df9-ef71-49c1-9acf-172feb9eddec">
-<div id="9cae1df9-ef71-49c1-9acf-172feb9eddec" class="cell" data-tags="[&quot;notation-biological&quot;,&quot;embed&quot;]">
+<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="a37311f7-473b-4a9c-b80f-c443dc5c7aa7">
+<div id="a37311f7-473b-4a9c-b80f-c443dc5c7aa7" class="cell" data-tags="[&quot;notation-biological&quot;,&quot;embed&quot;]">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="table caption-top">
 <caption>Gene–gene covariance within a type, and variation across donors or types.</caption>
@@ -273,8 +271,8 @@
 </div>
 </div>
 </div>
-<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="1782cd7c-3d28-4d8e-a699-9a8dbc22d0cf">
-<div id="1782cd7c-3d28-4d8e-a699-9a8dbc22d0cf" class="cell" data-tags="[&quot;notation-technical&quot;,&quot;embed&quot;]">
+<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="cd5529e6-55df-4c17-b5c4-05a8b3eaaedf">
+<div id="cd5529e6-55df-4c17-b5c4-05a8b3eaaedf" class="cell" data-tags="[&quot;notation-technical&quot;,&quot;embed&quot;]">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="table caption-top">
 <caption>Size factors, capture efficiencies, and measurement noise.</caption>
@@ -357,7 +355,7 @@
 <p>(<a href="02-1-single-cell-generative-optimisation.html#eq-av-four-layer">2.1, four-layer law</a> without the bulk residual, divided by <span class="math inline">c^2</span>). Drawn with one Cholesky factor of the total covariance per composition, or as the sum of the two layers with independent normal vectors; both give the same law.</p>
 <ul>
 <li>As <span class="math inline">n\to\infty</span> the within layer vanishes and the population law <span class="math inline">\boldsymbol S_B(\boldsymbol p)</span> is recovered at every composition, not only at an anchor (ledger V52b).</li>
-<li>With <span class="math inline">\boldsymbol\Sigma_{B,j}=\boldsymbol 0</span> (one replicate) the single-cell law of the matched core is recovered.</li>
+<li>With <span class="math inline">\boldsymbol\Sigma_{B,j}=\boldsymbol 0</span> (one replicate) the single-cell law of the advanced simulation is recovered.</li>
 <li>The covariance derivative mixes both layers, <span class="math inline">\partial\boldsymbol V/\partial p_j=2p_j\boldsymbol\Sigma_{B,j}+\boldsymbol\Sigma_{W,j}/n</span>, so the covariance information comes from the between layer at large <span class="math inline">n</span> and from the within layer at small <span class="math inline">n</span>.</li>
 </ul></section><section class="section level2"><h2 id="sec-s9-design">Design<a class="anchor" aria-label="anchor" href="#sec-s9-design"></a>
 </h2>
@@ -373,7 +371,7 @@ Table 1: Factors of the hierarchical bridge.
 <tbody>
 <tr class="odd">
 <td>Genes, types, means, compositions</td>
-<td>as in the first matched core: <span class="math inline">G=20</span>, <span class="math inline">J=3</span>, the Gram with cosines 0.9 and 0.1, three compositions</td>
+<td>as in the first advanced simulation: <span class="math inline">G=20</span>, <span class="math inline">J=3</span>, the Gram with cosines 0.9 and 0.1, three compositions</td>
 </tr>
 <tr class="even">
 <td>Between-replicate covariances <span class="math inline">\boldsymbol\Sigma_{B,j}</span>
@@ -577,34 +575,6 @@ Table 1: Factors of the hierarchical bridge.
 
 
 
-  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script><script src="mermaid-init.js"></script><script>
-(function () {
-  var TOC_LEVELS = 4;
-  if (!window.Toc || !window.Toc.helpers) return;
-  var h = window.Toc.helpers;
-  h.getHeadings = function ($scope, topLevel) {
-    var sel = [];
-    for (var l = topLevel; l < topLevel + TOC_LEVELS && l <= 6; l++) sel.push("h" + l);
-    return this.findOrFilter($scope, sel.join(","));
-  };
-  h.populateNav = function ($topContext, topLevel, $headings) {
-    var helpers = this, stack = [];
-    $headings.each(function (i, el) {
-      var level = helpers.getNavLevel(el);
-      var $item = helpers.generateNavItem(el);
-      while (stack.length && stack[stack.length - 1].level >= level) stack.pop();
-      if (!stack.length) {
-        $topContext.append($item);
-      } else {
-        var $parent = stack[stack.length - 1].$item;
-        var $list = $parent.children("ul").last();
-        if (!$list.length) $list = helpers.createChildNavList($parent);
-        $list.append($item);
-      }
-      stack.push({ level: level, $item: $item });
-    });
-  };
-})();
-</script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script><script src="../mermaid-init.js"></script><script src="../toc-depth.js"></script>
 </body>
 </html>

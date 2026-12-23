@@ -1,10 +1,12 @@
 # Maximum likelihood on a face of the single-cell model
 
 Profiles the two technical scales out. Without `fixed`, this is
-[`deconvolute_single_cell()`](https://bastienchassagnol.github.io/DeCovarT/reference/deconvolute_single_cell.md).
-With `fixed`, the free block is an ILR chart of the remaining face, so a
-coordinate can be held at zero, and it is fitted by Newton-Raphson on
-the profile log-likelihood with the PORT trust region of
+[`deconvolute_single_cell()`](https://bastienchassagnol.github.io/DeCovarT/reference/deconvolute_single_cell.md)
+with `optimiser = "newton"`, so that both fits of a likelihood ratio use
+the same solver. With `fixed`, the free block is an ILR transformation
+of the remaining face, so a coordinate can be held at zero, and it is
+fitted by Newton-Raphson on the profile log-likelihood with the PORT
+trust region of
 [`stats::nlminb()`](https://rdrr.io/r/stats/nlminb.html), as
 [`restricted_mle_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/restricted_mle_population.md).
 
@@ -48,8 +50,8 @@ restricted_mle_single_cell(
 
 - epsilon:
 
-  Relative function and step tolerances passed to
-  [`stats::nlminb()`](https://rdrr.io/r/stats/nlminb.html).
+  Relative tolerance on the log-likelihood (L-BFGS-B), or on the
+  log-likelihood and the step (Newton, Marquardt-Levenberg).
 
 - itmax:
 
@@ -83,6 +85,7 @@ Other decovart_inference:
 [`lrt_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/lrt_population.md),
 [`lrt_single_cell()`](https://bastienchassagnol.github.io/DeCovarT/reference/lrt_single_cell.md),
 [`multistart_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/multistart_population.md),
+[`propagate_reference_single_cell()`](https://bastienchassagnol.github.io/DeCovarT/reference/propagate_reference_single_cell.md),
 [`reference_bootstrap_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/reference_bootstrap_population.md),
 [`reference_bootstrap_single_cell()`](https://bastienchassagnol.github.io/DeCovarT/reference/reference_bootstrap_single_cell.md),
 [`restricted_mle_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/restricted_mle_population.md)

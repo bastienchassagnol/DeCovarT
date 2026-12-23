@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>§2.2 Bivariate toy model (G = 2 genes, J = 2 cell types) • DeCovarT</title>
+<title>R1-bivariate-toy • DeCovarT</title>
 <!-- favicons --><link rel="icon" type="image/png" sizes="96x96" href="../favicon-96x96.png">
 <link rel="icon" type="”image/svg+xml”" href="../favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
@@ -21,7 +21,7 @@
 <link href="R1-bivariate-toy_files/libs/quarto-html/light-border.css" rel="stylesheet">
 <link rel="stylesheet" href="decovart-html.css">
 <script src="R1-bivariate-toy_files/libs/quarto-diagram/mermaid.min.js"></script><script src="R1-bivariate-toy_files/libs/quarto-diagram/mermaid-init.js"></script><link href="R1-bivariate-toy_files/libs/quarto-diagram/mermaid.css" rel="stylesheet">
-<!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="§2.2 Bivariate toy model (G = 2 genes, J = 2 cell types)">
+<!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="R1-bivariate-toy">
 <meta property="og:image" content="https://bastienchassagnol.github.io/DeCovarT/logo.svg">
 </head>
 <body>
@@ -72,12 +72,10 @@
     <li><a class="dropdown-item" href="../articles/05-3-extensions-roadmap.html"><span class="fa fa-compass"></span> 5.3 · Extensions roadmap: lineages, covariates, modalities</a></li>
     <li><a class="dropdown-item" href="../articles/05-4-mixture-experiments.html"><span class="fa fa-flask-vial"></span> 5.4 · DeCovarT as a mixture model: designed mixture experiments</a></li>
     <li><hr class="dropdown-divider"></li>
-    <li><h6 class="dropdown-header" data-toc-skip>Simulation study (article §2)</h6></li>
-    <li><a class="dropdown-item" href="../articles/R1-bivariate-toy.html"><span class="fa fa-chart-bar"></span> §2.2 · Bivariate toy (J = 2, G = 2)</a></li>
-    <li><a class="dropdown-item" href="../articles/R2-covariance-driven.html"><span class="fa fa-network-wired"></span> §2.3 · Covariance-driven hybrid (J = 3, G = 20)</a></li>
-    <li><a class="dropdown-item" href="../articles/R3-bivariate-single-cell.html"><span class="fa fa-chart-column"></span> §2.2 (single-cell law) · Bivariate toy, single-cell model (J = 2, G = 2)</a></li>
-    <li><a class="dropdown-item" href="../articles/R2-matched-core.html"><span class="fa fa-scale-balanced"></span> §2.4 · Matched core, single-cell and population laws (J = 3, G = 20)</a></li>
-    <li><a class="dropdown-item" href="../articles/R4-reference-estimation.html"><span class="fa fa-sliders"></span> §2.4 (continued) · Reference estimation, regularised covariances (J = 3, G = 20 to 200)</a></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Simulation study</h6></li>
+    <li><a class="dropdown-item" href="../articles/R1-bivariate-toy.html"><span class="fa fa-chart-bar"></span> R1-bivariate-toy</a></li>
+    <li><a class="dropdown-item" href="../articles/R3-bivariate-single-cell.html"><span class="fa fa-chart-column"></span> R3-bivariate-single-cell</a></li>
+    <li><a class="dropdown-item" href="../articles/R2-advanced-simulation.html"><span class="fa fa-scale-balanced"></span> R2-advanced-simulation</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Supplementary appendix</h6></li>
     <li><a class="dropdown-item" href="../articles/S1-identifiability.html"><span class="fa fa-vial"></span> S1 · Identifiability (ch. 1)</a></li>
@@ -113,10 +111,10 @@
 </nav><div class="container template-quarto">
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
-      <img src="../logo.svg" class="logo" alt=""><h1>§2.2 Bivariate toy model (G = 2 genes, J = 2 cell types)</h1>
-      <p class="subtitle">Full script: <code>scripts/fig02_bivariate_toy.R</code></p>
+      <img src="../logo.svg" class="logo" alt=""><h1>R1-bivariate-toy</h1>
+      <p class="subtitle">Full script: <code>scripts/B3_bivariate_population.R</code></p>
       <p class="author">Bastien Chassagnol</p>
-      <p class="date">13 Dec 2026</p>
+      <p class="date">23 Dec 2026</p>
 
       <small class="dont-index">Source: <a href="https://github.com/bastienchassagnol/DeCovarT/blob/main/vignettes/R1-bivariate-toy.qmd" class="external-link"><code>vignettes/R1-bivariate-toy.qmd</code></a></small>
       <div class="d-none name"><code></code></div>
@@ -127,7 +125,7 @@
 
 
 
-    <p>This article is the bivariate Gaussian-convolution toy of the methods paper (<span class="math inline">G=2</span>, <span class="math inline">J=2</span>). It isolates gene–gene correlation from mean separation. The factorial grid and ADEMP pipeline live in a <strong>single</strong> script, <code>scripts/fig02_bivariate_toy.R</code>. Scenario builders (<code>build_bivariate_scenario_config()</code>, <code>bivariate_toy_deconvolution_functions()</code>) sit at the top of that file. Sourcing the script from a vignette or from a temp copy in tests defines those functions without launching the 972-scenario pipeline.</p>
+    <p>This article is the bivariate Gaussian-convolution toy of the methods paper (<span class="math inline">G=2</span>, <span class="math inline">J=2</span>). It isolates gene–gene correlation from mean separation. The factorial grid and ADEMP pipeline live in a <strong>single</strong> script, <code>scripts/B3_bivariate_population.R</code>. Scenario builders (<code>build_bivariate_scenario_config()</code>, <code>bivariate_toy_deconvolution_functions()</code>) sit at the top of that file. Sourcing the script from a vignette or from a temp copy in tests defines those functions without launching the 972-scenario pipeline.</p>
 <p><a href="../reference/run_simulation_benchmark.html"><code>run_simulation_benchmark()</code></a> wraps <code><a href="../reference/simulate_bulk_mixture.html">simulate_bulk_mixture()</a></code>, <code><a href="../reference/deconvolute_ratios.html">deconvolute_ratios()</a></code>, and <code><a href="../reference/compute_benchmark_metrics.html">compute_benchmark_metrics()</a></code>. Scenario rows are sequential; sample-level workers live only in <code><a href="../reference/deconvolute_ratios.html">deconvolute_ratios()</a></code>. Reporting conventions (ADEMP, Nature Methods, raincloud / forest plots) are in <a href="04-1-synthetic-scenarios.html#sec-ademp">how to build synthetic scenarios</a>.</p>
 <div id="fig-bivariate-design" class="quarto-float quarto-figure quarto-figure-center" alt="Four design factors, three compositions, two variance structures, two CLD mean separations, and a 9 by 9 grid of gene-gene correlations rho from -0.8 to 0.8, combine into 972 scenarios, each analysed by 7 deconvolution solvers.">
 <figure class="quarto-float quarto-float-fig"><div aria-describedby="fig-bivariate-design-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -324,12 +322,12 @@ Figure 3: Factorial design (left) and correlation-only 2D densities (right) for
 </tr>
 </tbody>
 </table>
-<p>Every result of the run is in <code>output/fig02/fig02_benchmark.rds</code>, a list keyed by the scenario <code>ID</code>: <code>meta</code> (seed, <span class="math inline">N</span>, <span class="math inline">B</span>, date, git commit, session), <code>config</code> (the design grid without the true moments), <code>theta_true</code> (convolution parameters per <code>ID</code>), <code>descriptors</code> (geometry, MixSim <code>BarOmega</code>, Hellinger, Jeffreys), <code>regression</code> and <code>monte_carlo</code> (composition and ADEMP blocks of <code><a href="../reference/compute_benchmark_metrics.html">compute_benchmark_metrics()</a></code>), <code>optimisation</code> (one row per replicate <span class="math inline">\times</span> algorithm <span class="math inline">\times</span> scenario, with the estimates, convergence, KKT residual, elapsed time and memory), <code>intervals</code> (coverage and width of every interval construction) and <code>data</code> (the simulated bulks and their targets).</p>
+<p>Every result of the run is in <code>output/B3_bivariate_population/B3_bivariate_population_benchmark.rds</code>, a list keyed by the scenario <code>ID</code>: <code>meta</code> (seed, <span class="math inline">N</span>, <span class="math inline">B</span>, date, git commit, session), <code>config</code> (the design grid without the true moments), <code>theta_true</code> (convolution parameters per <code>ID</code>), <code>descriptors</code> (geometry, MixSim <code>BarOmega</code>, Hellinger, Jeffreys), <code>regression</code> and <code>monte_carlo</code> (composition and ADEMP blocks of <code><a href="../reference/compute_benchmark_metrics.html">compute_benchmark_metrics()</a></code>), <code>optimisation</code> (one row per replicate <span class="math inline">\times</span> algorithm <span class="math inline">\times</span> scenario, with the estimates, convergence, KKT residual, elapsed time and memory), <code>intervals</code> (coverage and width of every interval construction) and <code>data</code> (the simulated bulks and their targets).</p>
 <p>Mean-only <code>lsei</code> and NNLS do not maximise the convolution likelihood, so no interval is computed for them.</p>
 <div class="cell">
 <details class="code-fold"><summary>Show the code</summary><div class="sourceCode cell-code" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/bastienchassagnol/DeCovarT" class="external-link">DeCovarT</a></span><span class="op">)</span></span>
-<span><span class="kw"><a href="https://rdrr.io/r/base/source.html" class="external-link">source</a></span><span class="op">(</span><span class="st">"scripts/fig02_bivariate_toy.R"</span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/source.html" class="external-link">source</a></span><span class="op">(</span><span class="st">"scripts/B3_bivariate_population.R"</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">bivariate_config</span> <span class="op">&lt;-</span> <span class="fu">build_bivariate_scenario_config</span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">bivariate_config</span><span class="op">)</span></span></code></pre></div>
@@ -417,7 +415,7 @@ Table 1: Methods of the bivariate benchmark.
 </tr>
 <tr class="even">
 <td><code>L-BFGS-B</code></td>
-<td>Limited-memory quasi-Newton on the closure chart <span class="math inline">\boldsymbol p=\boldsymbol w/\mathbf 1^{\top}\boldsymbol w</span>, <span class="math inline">\boldsymbol w\ge0</span>
+<td>Limited-memory quasi-Newton in closure coordinates <span class="math inline">\boldsymbol p=\boldsymbol w/\mathbf 1^{\top}\boldsymbol w</span>, <span class="math inline">\boldsymbol w\ge0</span>
 </td>
 <td>Wald, ILR</td>
 </tr>
@@ -434,7 +432,7 @@ Table 1: Methods of the bivariate benchmark.
 </div>
 <ul>
 <li>
-<strong>Dropped from the figure.</strong> Marquardt–Levenberg, projected gradient and simulated annealing remain in the package but leave the benchmark. CIBERSORT is not run at <span class="math inline">G=2</span>: its <span class="math inline">\nu</span>-SVR regresses the <span class="math inline">G</span> bulk values on the <span class="math inline">J</span> signatures, so two genes give two observations for two coefficients and an intercept. The second-generation methods (MEAD, RNA-Sieve, ReDeconv, DECALS) are left to the covariance-driven scenario, since a two-gene reference cannot carry their reference estimation.</li>
+<strong>Dropped from the figure.</strong> Marquardt–Levenberg, projected gradient and simulated annealing remain in the package but leave the benchmark. CIBERSORT is not run at <span class="math inline">G=2</span>: its <span class="math inline">\nu</span>-SVR regresses the <span class="math inline">G</span> bulk values on the <span class="math inline">J</span> signatures, so two genes give two observations for two coefficients and an intercept. The second-generation methods (MEAD, RNA-Sieve, ReDeconv, DECALS) are left to the <a href="https://bastienchassagnol.github.io/DeCovarT/articles/R2-advanced-simulation.html">advanced simulation</a>, since a two-gene reference cannot carry their reference estimation.</li>
 <li>
 <strong>NNLS</strong> followed by renormalisation is least squares on the simplex with a <strong>free</strong> scale (<span class="math inline">\boldsymbol\beta=c\boldsymbol p</span>, <span class="math inline">c=\mathbf 1^{\top}\boldsymbol\beta</span>); <code>lsei</code> fixes <span class="math inline">c=1</span>. The two agree only when <span class="math inline">\hat c=1</span>. On 500 bulks of this design the largest coordinate difference has median <span class="math inline">0.002</span> and 95th percentile <span class="math inline">0.015</span>, and the fitted scale has standard deviation <span class="math inline">0.03</span> around 1: close, but not identical. Both are run: <code>lsei</code> keeps the sum-to-one equality and the bounds at every iteration, NNLS renormalises a free-scale fit. A robust linear model is not run on two genes.</li>
 </ul>
@@ -462,12 +460,12 @@ Table 1: Methods of the bivariate benchmark.
 </h2>
 <section class="level2"><h3 id="sec-bivariate-viz">Results description<a class="anchor" aria-label="anchor" href="#sec-bivariate-viz"></a>
 </h3>
-<p>Figures are drawn from <code>output/fig02/fig02_plot_data.rds</code>, a list keyed by figure file stem that holds the data handed to each plot function, so any figure can be redrawn without the benchmark:</p>
+<p>Figures are drawn from <code>output/B3_bivariate_population/B3_bivariate_population_plot_data.rds</code>, a list keyed by figure file stem that holds the data handed to each plot function, so any figure can be redrawn without the benchmark:</p>
 <div class="cell">
 <details class="code-fold"><summary>Show the code</summary><div class="sourceCode cell-code" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/source.html" class="external-link">source</a></span><span class="op">(</span><span class="st">"scripts/visualisation/load_visualisation.R"</span><span class="op">)</span></span>
-<span><span class="va">plot_data</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/readRDS.html" class="external-link">readRDS</a></span><span class="op">(</span><span class="st">"output/fig02/fig02_plot_data.rds"</span><span class="op">)</span></span>
-<span><span class="fu">render_figure_from_data</span><span class="op">(</span><span class="st">"heatmap_rmse"</span>, <span class="va">plot_data</span>, <span class="st">"output/fig02"</span><span class="op">)</span></span></code></pre></div>
+<span><span class="va">plot_data</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/readRDS.html" class="external-link">readRDS</a></span><span class="op">(</span><span class="st">"output/B3_bivariate_population/B3_bivariate_population_plot_data.rds"</span><span class="op">)</span></span>
+<span><span class="fu">render_figure_from_data</span><span class="op">(</span><span class="st">"heatmap_rmse"</span>, <span class="va">plot_data</span>, <span class="st">"output/B3_bivariate_population"</span><span class="op">)</span></span></code></pre></div>
 </details>
 </div>
 <p>Density and performance books share the four correlation corners <span class="math inline">(\varrho_1,\varrho_2)\in\{(0,0),(-0.8,-0.8),(0.8,0.8),(-0.8,0.8)\}</span> and the twelve meta-scenarios (CLD <span class="math inline">\times</span> variance <span class="math inline">\times</span> composition). Every log-likelihood panel uses the same axes and the same fill, <span class="math inline">\log_{10}(L/\max L)</span> on <span class="math inline">[-10,0]</span>, with one legend per page: white diamond at <span class="math inline">\boldsymbol p^{\star}</span>, red point at the MLE (observed surface) or at the Monte Carlo mean of <span class="math inline">\hat{\boldsymbol p}</span> (expected surface, whose maximiser is <span class="math inline">\boldsymbol p^{\star}</span> exactly by the information inequality).</p>
@@ -575,7 +573,7 @@ Table 2: Plot books of the bivariate scenario.
 <div class="decovart-callout callout-tip">
 <blockquote>
 <p><strong>Tip 1: Other one-sample log-likelihood slices</strong></p>
-<p>The current <code>loglik_rgl.pdf</code> holds the two mean profiles fixed and varies only <span class="math inline">\boldsymbol{p}</span> (or its ILR coordinate). White diamonds mark <span class="math inline">p^{\star}</span> and red circles the numerical MLE. Expected log-likelihood surfaces <span class="math inline">\mathbb{E}_{\boldsymbol{y}\mid\boldsymbol{p}^{\star}}[\ell(\boldsymbol{p};\boldsymbol{y})]</span> are drawn separately as <code>loglik_expected_surface_p.pdf</code> and <code>loglik_expected_ilr_profile.pdf</code> (not overlaid on the one-draw books). Three alternatives; the first two are drawn for the single-cell model in <a href="https://bastienchassagnol.github.io/DeCovarT/articles/R3-bivariate-single-cell.html#sec-scb-results">§2.2, single-cell law</a> (<code>loglik_mean_shift_slice</code>, <code>loglik_correlation_slice</code>):</p>
+<p>The current <code>loglik_rgl.pdf</code> holds the two mean profiles fixed and varies only <span class="math inline">\boldsymbol{p}</span> (or its ILR coordinate). White diamonds mark <span class="math inline">p^{\star}</span> and red circles the numerical MLE. Expected log-likelihood surfaces <span class="math inline">\mathbb{E}_{\boldsymbol{y}\mid\boldsymbol{p}^{\star}}[\ell(\boldsymbol{p};\boldsymbol{y})]</span> are drawn separately as <code>loglik_expected_surface_p.pdf</code> and <code>loglik_expected_ilr_profile.pdf</code> (not overlaid on the one-draw books). Three alternatives; the first two are drawn for the single-cell model in <a href="https://bastienchassagnol.github.io/DeCovarT/articles/R3-bivariate-single-cell.html#sec-scb-results">R3-bivariate-single-cell</a> (<code>loglik_mean_shift_slice</code>, <code>loglik_correlation_slice</code>):</p>
 <ul>
 <li>Hold <span class="math inline">\boldsymbol{p}^{\star}</span> fixed and vary one column of <span class="math inline">\boldsymbol{\mu}</span> (a mean-shift slice) to show how centroid collision flattens <span class="math inline">\ell</span>.</li>
 <li>Hold <span class="math inline">\boldsymbol{p}^{\star}</span> and <span class="math inline">\boldsymbol{\mu}</span> fixed and vary one correlation <span class="math inline">\varrho_j</span>, so the surface is a covariance diagnostic rather than a mixing-weight diagnostic.</li>
@@ -590,8 +588,8 @@ Table 2: Plot books of the bivariate scenario.
 <p><strong>Large CLD, balanced, <span class="math inline">\varrho_j=0</span> (<code>B567</code>).</strong> The mean map is well conditioned. The ILR profile spans about <span class="math inline">101</span> nats and <span class="math inline">\mathrm{SE}_{\rho}=0.071</span>. Newton and Marquardt agree to numerical noise: bias of <span class="math inline">p_1</span> about <span class="math inline">0</span>, RMSE <span class="math inline">0.024</span>, coverage <span class="math inline">0.96</span>, and the empirical SD matches the expected-Fisher SE (<span class="math inline">0.025</span>). This is the textbook interior MLE: strongly concave locally, RDM and Newton stop at the same point.</p>
 <p><strong>Large CLD, balanced, <span class="math inline">\varrho_j=-0.8</span> (<code>B487</code>).</strong> Equal negative correlation inflates variance along the anti-diagonal of gene space but does not destroy the mean contrast. Profile range <span class="math inline">56</span>, <span class="math inline">\mathrm{SE}_{\rho}=0.095</span>, RMSE <span class="math inline">0.033</span> for both second-order solvers. Covariance-aware curvature is still enough.</p>
 <p><strong>Small CLD, balanced (<code>B1</code>, <code>B81</code>).</strong> Means <span class="math inline">(20,22)</span> versus <span class="math inline">(22,20)</span> almost collinear. Profile range drops to <span class="math inline">1.2</span>–<span class="math inline">1.7</span> nats; <span class="math inline">\mathrm{SE}_{\rho}</span> is <span class="math inline">0.95</span> (both <span class="math inline">\varrho=-0.8</span>) or <span class="math inline">0.71</span> (<span class="math inline">\varrho=0</span>). RMSE of <span class="math inline">p_1</span> is <span class="math inline">0.19</span>–<span class="math inline">0.23</span> and Wald coverage is conservative (<span class="math inline">0.98</span>–<span class="math inline">1</span>). Marquardt is slightly <em>less</em> variable than Newton here (RMSE <span class="math inline">0.192</span> versus <span class="math inline">0.234</span> on <code>B1</code>): damping and RDM cut walks along the ridge, which for a <em>balanced</em> truth is a small bias toward <span class="math inline">1/2</span> that happens to reduce RMSE. Mean-only QPs see an even flatter residual and are the ones that snap to vertices.</p>
-<p><strong>Highly unbalanced, small CLD (<code>B325</code>, <code>B405</code>, <span class="math inline">p^{\star}=(0.99,0.01)</span>).</strong> The ILR chart sends the rare type to <span class="math inline">\rho\to+\infty</span>. Fisher curvature in <span class="math inline">\rho</span> collapses: <span class="math inline">\mathrm{SE}_{\rho}</span> is <span class="math inline">24</span> (both <span class="math inline">\varrho=-0.8</span>) or <span class="math inline">20</span> (<span class="math inline">\varrho=0</span>), while the profile range on a finite grid is only <span class="math inline">2.4</span>–<span class="math inline">4.1</span> nats — a plateau, not a peak. Newton bias for <span class="math inline">p_1</span> is <span class="math inline">-0.22</span> and <span class="math inline">-0.18</span>; Marquardt bias is <span class="math inline">-0.40</span> and <span class="math inline">-0.38</span>. Both shrink toward the barycentre, Marquardt more so, exactly as RDM predicts on a flat tail. Coverage stays near <span class="math inline">0.92</span>–<span class="math inline">0.94</span> because the Wald interval is already huge. This is the geometry behind chi-bar-square calibration on a face (<a href="https://bastienchassagnol.github.io/DeCovarT/articles/01-2-population-inference.html#sec-boundary">boundary LRTs</a>): the tangent cone is a half-line, Wilks does not apply, and a Wald SE in ILR is not a calibrated rare-type interval.</p>
-<p><strong>Highly unbalanced, large CLD (<code>B811</code>, <code>B891</code>).</strong> The profile in <span class="math inline">\rho</span> is <em>not</em> flat in the raw log-likelihood (range <span class="math inline">218</span>–<span class="math inline">392</span>), because a <span class="math inline">1\%</span> contamination still shifts a well-separated mean. The ILR SE remains large (<span class="math inline">3.3</span> and <span class="math inline">2.5</span>) because a small <span class="math inline">p_2</span> is a long way out on the chart. Newton follows that peak: bias <span class="math inline">-0.017</span> and <span class="math inline">-0.010</span>, RMSE <span class="math inline">0.035</span> and <span class="math inline">0.026</span>, coverage <span class="math inline">0.97</span>. Marquardt does <strong>not</strong>: bias <span class="math inline">-0.26</span> and <span class="math inline">-0.29</span>, RMSE <span class="math inline">0.35</span> and <span class="math inline">0.37</span>, coverage <span class="math inline">0.47</span> and <span class="math inline">0.40</span>. The damping / RDM pair stops in ILR before <span class="math inline">|\rho|</span> is large enough to represent <span class="math inline">p_2=0.01</span>. A sharp peak in <span class="math inline">p</span> can still look like a long walk in <span class="math inline">\rho</span>; Marquardt’s statistical stopping rule then under-shoots a rare type even when the convolution likelihood is informative. That failure is an optimiser-chart interaction, not a lack of covariance signal.</p>
+<p><strong>Highly unbalanced, small CLD (<code>B325</code>, <code>B405</code>, <span class="math inline">p^{\star}=(0.99,0.01)</span>).</strong> The ILR transformation sends the rare type to <span class="math inline">\rho\to+\infty</span>. Fisher curvature in <span class="math inline">\rho</span> collapses: <span class="math inline">\mathrm{SE}_{\rho}</span> is <span class="math inline">24</span> (both <span class="math inline">\varrho=-0.8</span>) or <span class="math inline">20</span> (<span class="math inline">\varrho=0</span>), while the profile range on a finite grid is only <span class="math inline">2.4</span>–<span class="math inline">4.1</span> nats — a plateau, not a peak. Newton bias for <span class="math inline">p_1</span> is <span class="math inline">-0.22</span> and <span class="math inline">-0.18</span>; Marquardt bias is <span class="math inline">-0.40</span> and <span class="math inline">-0.38</span>. Both shrink toward the barycentre, Marquardt more so, exactly as RDM predicts on a flat tail. Coverage stays near <span class="math inline">0.92</span>–<span class="math inline">0.94</span> because the Wald interval is already huge. This is the geometry behind chi-bar-square calibration on a face (<a href="https://bastienchassagnol.github.io/DeCovarT/articles/01-2-population-inference.html#sec-boundary">boundary LRTs</a>): the tangent cone is a half-line, Wilks does not apply, and a Wald SE in ILR is not a calibrated rare-type interval.</p>
+<p><strong>Highly unbalanced, large CLD (<code>B811</code>, <code>B891</code>).</strong> The profile in <span class="math inline">\rho</span> is <em>not</em> flat in the raw log-likelihood (range <span class="math inline">218</span>–<span class="math inline">392</span>), because a <span class="math inline">1\%</span> contamination still shifts a well-separated mean. The ILR SE remains large (<span class="math inline">3.3</span> and <span class="math inline">2.5</span>) because a small <span class="math inline">p_2</span> is a long way out on the transformation. Newton follows that peak: bias <span class="math inline">-0.017</span> and <span class="math inline">-0.010</span>, RMSE <span class="math inline">0.035</span> and <span class="math inline">0.026</span>, coverage <span class="math inline">0.97</span>. Marquardt does <strong>not</strong>: bias <span class="math inline">-0.26</span> and <span class="math inline">-0.29</span>, RMSE <span class="math inline">0.35</span> and <span class="math inline">0.37</span>, coverage <span class="math inline">0.47</span> and <span class="math inline">0.40</span>. The damping / RDM pair stops in ILR before <span class="math inline">|\rho|</span> is large enough to represent <span class="math inline">p_2=0.01</span>. A sharp peak in <span class="math inline">p</span> can still look like a long walk in <span class="math inline">\rho</span>; Marquardt’s statistical stopping rule then under-shoots a rare type even when the convolution likelihood is informative. That failure is an optimiser-parametrisation interaction, not a lack of covariance signal.</p>
 <p>Moderately unbalanced rows sit between these extremes: small-CLD RMSE <span class="math inline">0.23</span>–<span class="math inline">0.31</span> with Marquardt again more barycentric; large-CLD RMSE about <span class="math inline">0.03</span>–<span class="math inline">0.04</span> with the two second-order solvers aligned.</p>
 </section></section><section class="level2"><h3 id="sec-bivariate-findings">Discussion and interpretation of relative deconvolution performance<a class="anchor" aria-label="anchor" href="#sec-bivariate-findings"></a>
 </h3>
@@ -602,11 +600,11 @@ Table 2: Plot books of the bivariate scenario.
 <p>The convolution solvers maximise the Gaussian-convolution log-likelihood of the <a href="https://bastienchassagnol.github.io/DeCovarT/articles/01-2-population-inference.html">MLE properties article</a> (that article is pkgdown-only; this vignette is the CRAN-shipped companion). None of them inherits Boyd’s global certificate, because that likelihood is not concave. They differ in <strong>coordinates and damping</strong>:</p>
 <ul>
 <li>
-<code>L-BFGS-B</code> (<code><a href="https://rdrr.io/r/stats/optim.html" class="external-link">stats::optim</a></code>) runs limited-memory BFGS on the closure chart <span class="math inline">\boldsymbol p=\boldsymbol w/\mathbf 1^{\top}\boldsymbol w</span> with the box <span class="math inline">\boldsymbol w\ge0</span> <span class="citation" data-cites="byrdLimitedMemoryAlgorithm1995 zhuAlgorithm778LBFGSB1997">(<a href="#ref-byrdLimitedMemoryAlgorithm1995" role="doc-biblioref">Byrd et al. 1995</a>; <a href="#ref-zhuAlgorithm778LBFGSB1997" role="doc-biblioref">Zhu et al. 1997</a>)</span> (<a href="https://bastienchassagnol.github.io/DeCovarT/articles/01-1-population-generative-optimisation.html#sec-closure-box">closure chart</a>). The objective is the convolution log-likelihood itself, the box KKT points are exactly the simplex KKT points, and exact zeros are reachable. The archived version instead fitted a box-constrained surrogate and renormalised it, so its faces were not stationary points of <span class="math inline">\ell</span> (KKT residual about <span class="math inline">0.1</span>).</li>
+<code>L-BFGS-B</code> (<code><a href="https://rdrr.io/r/stats/optim.html" class="external-link">stats::optim</a></code>) runs limited-memory BFGS in closure coordinates <span class="math inline">\boldsymbol p=\boldsymbol w/\mathbf 1^{\top}\boldsymbol w</span> with the box <span class="math inline">\boldsymbol w\ge0</span> <span class="citation" data-cites="byrdLimitedMemoryAlgorithm1995 zhuAlgorithm778LBFGSB1997">(<a href="#ref-byrdLimitedMemoryAlgorithm1995" role="doc-biblioref">Byrd et al. 1995</a>; <a href="#ref-zhuAlgorithm778LBFGSB1997" role="doc-biblioref">Zhu et al. 1997</a>)</span> (<a href="https://bastienchassagnol.github.io/DeCovarT/articles/01-1-population-generative-optimisation.html#sec-closure-box">closure coordinates</a>). The objective is the convolution log-likelihood itself, the box KKT points are exactly the simplex KKT points, and exact zeros are reachable. The archived version instead fitted a box-constrained surrogate and renormalised it, so its faces were not stationary points of <span class="math inline">\ell</span> (KKT residual about <span class="math inline">0.1</span>).</li>
 <li>
 <code>Newton-Raphson</code> (<code><a href="https://rdrr.io/r/stats/nlminb.html" class="external-link">stats::nlminb</a></code>) and <code>Marquardt-Levenberg</code> (<code>marqLevAlg</code>; <span class="citation" data-cites="R-marqLevAlg philippsRobustEfficientOptimization2021">(<a href="#ref-R-marqLevAlg" role="doc-biblioref">Philipps et al. 2023</a>, <a href="#ref-philippsRobustEfficientOptimization2021" role="doc-biblioref">2021</a>)</span>) work in ILR coordinates, so the walk stays in the relative interior until a coordinate diverges. Newton uses the analytic Hessian. Marquardt adds a Levenberg damping term so that the working matrix stays positive definite <span class="citation" data-cites="marquardtAlgorithmLeastSquaresEstimation1963">(<a href="#ref-marquardtAlgorithmLeastSquaresEstimation1963" role="doc-biblioref">Marquardt 1963</a>)</span> even when the Hessian of <span class="math inline">\ell</span> is indefinite, and stops on the relative-distance-to-maximum (RDM) criterion: the ratio of <em>optimisation</em> error to <em>statistical</em> error <span class="citation" data-cites="commengesNewtonLikeAlgorithmLikelihood2006">(<a href="#ref-commengesNewtonLikeAlgorithmLikelihood2006" role="doc-biblioref">Commenges et al. 2006</a>)</span>. On a plateau, RDM is a feature — further progress along a flat ridge does not change inferential accuracy — and a bias: the iterate can halt nearer the barycentre than the true face.</li>
 </ul>
-<p>The <code>gradient</code> solver is ILR BFGS without a Hessian, so it inherits the chart but not Newton’s local quadratic rate. Boyd’s Newton analysis (quadratic convergence in a neighbourhood of a strict local maximiser with positive-definite Hessian) applies to <code>nlminb</code> only when the realised <span class="math inline">\ell</span> is locally strongly concave. The bivariate small-CLD profiles are not.</p>
+<p>The <code>gradient</code> solver is ILR BFGS without a Hessian, so it inherits the transformation but not Newton’s local quadratic rate. Boyd’s Newton analysis (quadratic convergence in a neighbourhood of a strict local maximiser with positive-definite Hessian) applies to <code>nlminb</code> only when the realised <span class="math inline">\ell</span> is locally strongly concave. The bivariate small-CLD profiles are not.</p>
 </section><section class="level3"><h4 id="one-bulk-n1">One bulk, <span class="math inline">N=1</span>
 <a class="anchor" aria-label="anchor" href="#one-bulk-n1"></a>
 </h4>
@@ -614,9 +612,9 @@ Table 2: Plot books of the bivariate scenario.
 </section></section><section class="level2"><h3 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a>
 </h3>
 <ul>
-<li>Variance-driven hybrid (<span class="math inline">G=20</span>, <span class="math inline">J=3</span>): <a href="R2-covariance-driven.html">§2.3</a>
+<li>Advanced simulation, four cell types and 40 to 160 genes: <a href="https://bastienchassagnol.github.io/DeCovarT/articles/R2-advanced-simulation.html">R2-advanced-simulation</a>
 </li>
-<li>The same toy on the single-cell model, known scales: <a href="https://bastienchassagnol.github.io/DeCovarT/articles/R3-bivariate-single-cell.html">§2.2, single-cell law</a>
+<li>The same toy on the single-cell model, known scales: <a href="https://bastienchassagnol.github.io/DeCovarT/articles/R3-bivariate-single-cell.html">R3-bivariate-single-cell</a>
 </li>
 <li>Moment generator and ADEMP reporting: <a href="04-1-synthetic-scenarios.html">How to build synthetic scenarios</a>
 </li>
@@ -826,34 +824,6 @@ Zhu, Ciyou, Richard H. Byrd, Peihuang Lu, and Jorge Nocedal. 1997. <span>‘Algo
 
 
 
-  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script><script src="mermaid-init.js"></script><script>
-(function () {
-  var TOC_LEVELS = 4;
-  if (!window.Toc || !window.Toc.helpers) return;
-  var h = window.Toc.helpers;
-  h.getHeadings = function ($scope, topLevel) {
-    var sel = [];
-    for (var l = topLevel; l < topLevel + TOC_LEVELS && l <= 6; l++) sel.push("h" + l);
-    return this.findOrFilter($scope, sel.join(","));
-  };
-  h.populateNav = function ($topContext, topLevel, $headings) {
-    var helpers = this, stack = [];
-    $headings.each(function (i, el) {
-      var level = helpers.getNavLevel(el);
-      var $item = helpers.generateNavItem(el);
-      while (stack.length && stack[stack.length - 1].level >= level) stack.pop();
-      if (!stack.length) {
-        $topContext.append($item);
-      } else {
-        var $parent = stack[stack.length - 1].$item;
-        var $list = $parent.children("ul").last();
-        if (!$list.length) $list = helpers.createChildNavList($parent);
-        $list.append($item);
-      }
-      stack.push({ level: level, $item: $item });
-    });
-  };
-})();
-</script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script><script src="../mermaid-init.js"></script><script src="../toc-depth.js"></script>
 </body>
 </html>

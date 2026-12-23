@@ -207,10 +207,10 @@ Bernoulli zero-inflation layer for dropout ([Batardière et al.
 2025](#ref-batardiereZeroInflationMultivariatePoisson2025)). A
 DeCovarT-style extension would replace
 [Eq. 15](#eq-gaussian-convolution) by a PLN (or ZIPLN) convolution on
-the latent log-abundance scale, keeping the ILR chart on \boldsymbol{p}.
-A multinomial **logit-normal** on the *gene* simplex is a different
-discrete model: it is compositional association, not a cell-type
-convolution ([two simplices without
+the latent log-abundance scale, keeping the ILR transformation on
+\boldsymbol{p}. A multinomial **logit-normal** on the *gene* simplex is
+a different discrete model: it is compositional association, not a
+cell-type convolution ([two simplices without
 convolution](https://bastienchassagnol.github.io/DeCovarT/articles/05-3-extensions-roadmap.html#sec-logit-normal-compositional)).
 
 ## Second-generation deconvolution: univariate versus multivariate
@@ -749,8 +749,8 @@ gene in `RNA-Sieve`, as a dense covariance in DeCovarT; neither adds a
 technical error term. The population law differs more: one latent
 profile per type, \sum_jp\_{ji}^{2}\boldsymbol{\Sigma}\_j, quadratic in
 \boldsymbol p. DeCovarT already has the Fisher analogue of `RNA-Sieve`’s
-intervals, the expected information mapped through the ILR chart
-([interior
+intervals, the expected information mapped through the ILR
+transformation ([interior
 intervals](https://bastienchassagnol.github.io/DeCovarT/articles/01-2-population-inference.html#sec-interior)),
 undefined on a face of the simplex. A Godambe correction matters only if
 the Gaussian law is misspecified (counts, protocol shift, omitted
@@ -918,8 +918,8 @@ learned map, then a homoscedastic moment estimator; no interval.
 > Not implemented. DeCovarT learns its sample scales inside the
 > likelihood ([2.1,
 > alignment](https://bastienchassagnol.github.io/DeCovarT/articles/02-1-single-cell-generative-optimisation.html#sec-alignment);
-> [2.1, profile
-> Newton](https://bastienchassagnol.github.io/DeCovarT/articles/02-1-single-cell-generative-optimisation.html#sec-profile-newton)).
+> [2.1, the implemented
+> fit](https://bastienchassagnol.github.io/DeCovarT/articles/02-1-single-cell-generative-optimisation.html#sec-profile-newton)).
 > This subsection says what a richer alignment would add.
 
 `Bisque` states its goal per gene: “For each gene j, our goal is to
@@ -1104,9 +1104,9 @@ w\_{ji}=p\_{ji}e^{\alpha_i}\ge0 by sequential quadratic programming: the
 Hessian is replaced by its positive-semidefinite part and each step is a
 constrained quadratic programme with step size 0.3. Zeros on the orthant
 boundary are native to that formulation, which suits spots with few
-types. DeCovarT instead maps \boldsymbol{p} to the ILR chart and takes
-Newton–Raphson steps with the analytic score and Hessian of a Gaussian
-law.
+types. DeCovarT instead transforms \boldsymbol{p} to ILR coordinates and
+takes Newton–Raphson steps with the analytic score and Hessian of a
+Gaussian law.
 
 *Ladder and errors in variables ([Sec. 2.3](#sec-ladder),
 [Sec. 2.2](#sec-eiv)):* rung 7, a Poisson–log-normal GLMM; response
@@ -1277,6 +1277,43 @@ bootstrap to measure what that costs.
 *Ladder and errors in variables ([Sec. 2.3](#sec-ladder),
 [Sec. 2.2](#sec-eiv)):* rung 4; response error only, with a
 central-limit law over cells; the reference is plugged in.
+
+#### Ignoring gene correlation: which way does the interval err?
+
+The direction of the error depends on the geometry of the markers. Take
+one coefficient \beta.
+
+1.  The true model is \boldsymbol y=\boldsymbol x\beta+\boldsymbol e
+    with \operatorname{Cov}(\boldsymbol e)=\boldsymbol\Sigma.
+2.  The univariate approach assumes independent genes, with \boldsymbol
+    D=\operatorname{diag}(\boldsymbol\Sigma) and \hat\beta=(\boldsymbol
+    x^{\top}\boldsymbol D^{-1}\boldsymbol x)^{-1}\boldsymbol
+    x^{\top}\boldsymbol D^{-1}\boldsymbol y.
+3.  Its true variance is the sandwich
+    \operatorname{Var}(\hat\beta)=(\boldsymbol x^{\top}\boldsymbol
+    D^{-1}\boldsymbol x)^{-2}\\\boldsymbol x^{\top}\boldsymbol
+    D^{-1}\boldsymbol\Sigma\boldsymbol D^{-1}\boldsymbol x.
+4.  The variance it announces is (\boldsymbol x^{\top}\boldsymbol
+    D^{-1}\boldsymbol x)^{-1}.
+5.  The ratio of the true to the announced variance is R=\boldsymbol
+    x^{\top}\boldsymbol D^{-1}\boldsymbol\Sigma\boldsymbol
+    D^{-1}\boldsymbol x\\/\\\boldsymbol x^{\top}\boldsymbol
+    D^{-1}\boldsymbol x.
+6.  For two genes of variance \sigma^2 and correlation \rho, R=1+\rho if
+    \boldsymbol x=(1,1) and R=1-\rho if \boldsymbol x=(1,-1) (ledger
+    V48f).
+
+Positively correlated markers that move together with the cell type
+(R=1+\rho) make the independent-gene interval too narrow. Markers that
+move in opposite directions (R=1-\rho) make it too wide. The same ratio
+holds asymptotically for \hat{\boldsymbol p}, because the Mahalanobis
+term dominates the information ([small-dispersion
+theorem](https://bastienchassagnol.github.io/DeCovarT/articles/02-2-single-cell-inference.html#thm-sc-small-dispersion)).
+The advanced simulation of
+[R2](https://bastienchassagnol.github.io/DeCovarT/articles/R2-advanced-simulation.html#sec-mc-ladder)
+is the second case: on the child contrasts, whose markers move in
+opposite directions, the independent-gene WLS announces an SD 4.5% to
+13% larger than its true spread, the 1-\rho direction.
 
 ### Multivariate methods: gene–gene covariance
 
@@ -1498,6 +1535,28 @@ methods above:
 - `RCTD` is a read-level mixture with gene-wise random effects (rung 7),
   not a type-level covariance.
 
+Several of these methods do not treat the single-cell reference as a
+fixed truth: they adapt it to the bulk
+([Table 4](#tbl-adapt-reference)). The methods differ, but using the
+bulk to improve the reference is an established principle. `RNA-Sieve`
+is the closest probabilistic precedent of DeCovarT: both maximise a
+likelihood of the bulk that is built from reference moments. The
+adaptation in DeCovarT is the bulk-likelihood selection of the shrinkage
+intensity \lambda ([bulk likelihood or held-out
+cells](https://bastienchassagnol.github.io/DeCovarT/articles/03-2-covariance-network-estimation.html#sec-cov-bulk-selection)).
+
+| Method | How the reference is adapted to the bulk |
+|----|----|
+| `RNA-Sieve` ([Erdmann-Pham et al. 2021](#ref-erdmann-phamLikelihoodbasedDeconvolutionBulk2021)) | alternating optimisation that refines the reference means together with the compositions |
+| `Bisque` ([Jew et al. 2020](#ref-jewAccurateEstimationCell2020)) | gene-specific transformation of the expression, to correct the technology |
+| `deMixSC` ([Guo et al. 2023](#ref-guoDeMixSCDeconvolutionFramework2023)) | cross-platform correction on matched data, then iterative update of the weights |
+| `DWLS` ([Tsoucas et al. 2019](#ref-tsoucasAccurateEstimationCelltype2019)) | iterative update of the gene weights from the estimated expression |
+| `MuSiC` ([Wang et al. 2019](#ref-wangBulkTissueCell2019)) | gene weights by stability, updated on the mixture |
+| `ReDeconv` ([Lu et al. 2025](#ref-luTranscriptomeSizeMatters2025)) | transcriptome size, gene length and expression variance |
+| DeCovarT | shrinkage intensity of the covariance, chosen by the bulk likelihood |
+
+Table 4: Methods that adapt the single-cell reference to the bulk.
+
 For a single-cell reference the bulk is a physical sum of cells, and the
 variance becomes linear in p\_{ji}, as in `RNA-Sieve`: rung 4 with a
 dense covariance. The strategies that rebuild DeCovarT for that
@@ -1643,7 +1702,7 @@ single column is concentrated in \boldsymbol{p}\_{\cdot i}.
 | Law | Multivariate Gaussian convolution | Same, posterior of the latents | Moments only; Gaussian optional |
 | Second moment | Sparse **precision** \boldsymbol{\Omega}\_j as input | Uses \boldsymbol{\Sigma}\_j, does not re-estimate it | Sparse **correlation** R_j as output |
 | Replication | One bulk column is enough | One bulk column | N\gg J bulks with varying \boldsymbol{p} |
-| Estimator | Constrained MLE on the ILR chart | Posterior mean / Wiener gain | Gene-wise OLS, then pairwise LS, then SCAD |
+| Estimator | Constrained MLE on the ILR transformation | Posterior mean / Wiener gain | Gene-wise OLS, then pairwise LS, then SCAD |
 
 *Ladder and errors in variables ([Sec. 2.3](#sec-ladder),
 [Sec. 2.2](#sec-eiv)):* the reverse problem, with the composition known
@@ -1976,7 +2035,7 @@ only through the multinomial total.
 | `BayesPrism` | counts | from single cells | none | Dirichlet | Gibbs | proportions, sample-level profiles |
 | `BLEND` | counts | convex mixture of M_j observed references, Dirichlet weights | none stated; rank \le M_j-1 implied (our remark) | Dirichlet | Gibbs or EM-MAP | RNA fractions, per-sample references |
 
-Table 4: Bayesian methods for cell-type-specific profiles. None models a
+Table 5: Bayesian methods for cell-type-specific profiles. None models a
 G\times G gene–gene covariance.
 
 The contrast with DeCovarT is the dimension of the covariance. `bMIND`
@@ -2211,7 +2270,7 @@ coupled through the multinomial simplex; there is no overdispersion. Its
 | Genes | independent | independent | conditionally independent | coupled by the simplex |
 | Proportion | mixing weight on raw scale | transcript fraction | weight on log scale | transcript fraction |
 
-Table 5: Semi-reference methods. The extension of DeCovarT to one
+Table 6: Semi-reference methods. The extension of DeCovarT to one
 unknown component is outlined in the [extensions
 roadmap](https://bastienchassagnol.github.io/DeCovarT/articles/05-3-extensions-roadmap.html#sec-semi-reference).
 
@@ -2334,7 +2393,7 @@ measurement](https://bastienchassagnol.github.io/DeCovarT/articles/03-3-measurem
 | `DeMixNB` | counts | negative binomial | no | no | plug-in | 3 | ICM |
 | `swCAM` | linear | constant | low rank (implicit) | no | no | 1 | ADMM |
 
-Table 6: Where second-order information enters each method. “Quadratic”
+Table 7: Where second-order information enters each method. “Quadratic”
 and “linear” refer to the weight of a type’s variance in the bulk
 variance (p\_{ji}^{2} for a random population profile, p\_{ji} for
 independent cells).

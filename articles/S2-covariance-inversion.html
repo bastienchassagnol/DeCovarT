@@ -71,12 +71,10 @@
     <li><a class="dropdown-item" href="../articles/05-3-extensions-roadmap.html"><span class="fa fa-compass"></span> 5.3 · Extensions roadmap: lineages, covariates, modalities</a></li>
     <li><a class="dropdown-item" href="../articles/05-4-mixture-experiments.html"><span class="fa fa-flask-vial"></span> 5.4 · DeCovarT as a mixture model: designed mixture experiments</a></li>
     <li><hr class="dropdown-divider"></li>
-    <li><h6 class="dropdown-header" data-toc-skip>Simulation study (article §2)</h6></li>
-    <li><a class="dropdown-item" href="../articles/R1-bivariate-toy.html"><span class="fa fa-chart-bar"></span> §2.2 · Bivariate toy (J = 2, G = 2)</a></li>
-    <li><a class="dropdown-item" href="../articles/R2-covariance-driven.html"><span class="fa fa-network-wired"></span> §2.3 · Covariance-driven hybrid (J = 3, G = 20)</a></li>
-    <li><a class="dropdown-item" href="../articles/R3-bivariate-single-cell.html"><span class="fa fa-chart-column"></span> §2.2 (single-cell law) · Bivariate toy, single-cell model (J = 2, G = 2)</a></li>
-    <li><a class="dropdown-item" href="../articles/R2-matched-core.html"><span class="fa fa-scale-balanced"></span> §2.4 · Matched core, single-cell and population laws (J = 3, G = 20)</a></li>
-    <li><a class="dropdown-item" href="../articles/R4-reference-estimation.html"><span class="fa fa-sliders"></span> §2.4 (continued) · Reference estimation, regularised covariances (J = 3, G = 20 to 200)</a></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Simulation study</h6></li>
+    <li><a class="dropdown-item" href="../articles/R1-bivariate-toy.html"><span class="fa fa-chart-bar"></span> R1-bivariate-toy</a></li>
+    <li><a class="dropdown-item" href="../articles/R3-bivariate-single-cell.html"><span class="fa fa-chart-column"></span> R3-bivariate-single-cell</a></li>
+    <li><a class="dropdown-item" href="../articles/R2-advanced-simulation.html"><span class="fa fa-scale-balanced"></span> R2-advanced-simulation</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Supplementary appendix</h6></li>
     <li><a class="dropdown-item" href="../articles/S1-identifiability.html"><span class="fa fa-vial"></span> S1 · Identifiability (ch. 1)</a></li>
@@ -115,7 +113,7 @@
       <img src="../logo.svg" class="logo" alt=""><h1>Appendix S2 — Covariance Inversion Strategies</h1>
       <p class="subtitle">Full script: <code>scripts/supp_S2_covariance_inversion.R</code></p>
 
-      <p class="date">13 Dec 2026</p>
+      <p class="date">23 Dec 2026</p>
 
       <small class="dont-index">Source: <a href="https://github.com/bastienchassagnol/DeCovarT/blob/main/vignettes/S2-covariance-inversion.qmd" class="external-link"><code>vignettes/S2-covariance-inversion.qmd</code></a></small>
       <div class="d-none name"><code></code></div>
@@ -405,7 +403,7 @@ Figure 1: Wall-clock cost of <span class="math inline">\boldsymbol{\Sigma}(\bol
 </ul>
 <p>Do not map two of those scores to colour and size on one scatter. Facet by metric, as in <code><a href="../reference/plot_mc_metric_dots.html">plot_mc_metric_dots()</a></code>. Marquardt and Newton should reach the threshold in few iterations because they use curvature; L-BFGS-B is cheaper per step but may need more evaluations; projected gradient is the slow baseline (DICEPro’s Adam / gradient-descent comparison). Report median and SD across Monte Carlo samples, and keep <span class="math inline">J</span> as a second <span class="math inline">x</span>-axis or facet so the claimed linear-<span class="math inline">J</span> assembly cost is visible beside the cubic-<span class="math inline">G</span> inversion cost.</p>
 <p><strong>Panel D (simplex adherence and analytic gradients).</strong> Two stacked checks, combining DICEPro Figure S5 (unit-sum / reconstruction trade-off) with their Figure S2A (analytical versus finite-difference gradients).</p>
-<p>The ILR / softmax chart is a <span class="math inline">C^{2}</span> diffeomorphism onto the open simplex (<a href="01-1-population-generative-optimisation.html#sec-constrained">constrained optimisation</a>), so Marquardt, Newton, and the projected gradient keep <span class="math inline">\sum_{j}\hat p_{j}=1</span> by construction. L-BFGS-B only boxes <span class="math inline">[0,1]^{J}</span> and renormalises after <code><a href="https://rdrr.io/r/stats/optim.html" class="external-link">optim()</a></code>; during the line search <span class="math inline">\lvert 1-\sum_{j}p_{j}\rvert</span> can leave zero, which is why that path needs the guarded objective in <a href="01-1-population-generative-optimisation.html#sec-numerical-speedups">solver safeguards</a>. The ADEMP field <code>optimisation$kkt_residual</code> (<a href="04-1-synthetic-scenarios.html#sec-ademp">synthetic scenarios</a>) is the projected-score residual <span class="math inline">\lVert\Pi_{\Delta}(\hat{\boldsymbol{p}}+\alpha\nabla\ell)-\hat{\boldsymbol{p}}\rVert_{2}/\alpha</span>. It is the right analogue of DICEPro’s unit-sum violation for an interior (or bound-constrained) stationary point: small residual means the score has no feasible first-order improvement. Plot it on a log scale against iteration or against reconstruction error, with a Pareto outline only if a penalty-weight grid is actually run.</p>
+<p>The ILR / softmax transformation is a <span class="math inline">C^{2}</span> diffeomorphism onto the open simplex (<a href="01-1-population-generative-optimisation.html#sec-constrained">constrained optimisation</a>), so Marquardt, Newton, and the projected gradient keep <span class="math inline">\sum_{j}\hat p_{j}=1</span> by construction. L-BFGS-B only boxes <span class="math inline">[0,1]^{J}</span> and renormalises after <code><a href="https://rdrr.io/r/stats/optim.html" class="external-link">optim()</a></code>; during the line search <span class="math inline">\lvert 1-\sum_{j}p_{j}\rvert</span> can leave zero, which is why that path needs the guarded objective in <a href="01-1-population-generative-optimisation.html#sec-numerical-speedups">solver safeguards</a>. The ADEMP field <code>optimisation$kkt_residual</code> (<a href="04-1-synthetic-scenarios.html#sec-ademp">synthetic scenarios</a>) is the projected-score residual <span class="math inline">\lVert\Pi_{\Delta}(\hat{\boldsymbol{p}}+\alpha\nabla\ell)-\hat{\boldsymbol{p}}\rVert_{2}/\alpha</span>. It is the right analogue of DICEPro’s unit-sum violation for an interior (or bound-constrained) stationary point: small residual means the score has no feasible first-order improvement. Plot it on a log scale against iteration or against reconstruction error, with a Pareto outline only if a penalty-weight grid is actually run.</p>
 <p>The companion scatter is analytic <span class="math inline">\nabla\ell</span> (and, where stored, the Hessian) against Richardson extrapolation in <code>numDeriv</code> <span class="citation" data-cites="R-numDeriv">(<a href="#ref-R-numDeriv" role="doc-biblioref">Gilbert and Varadhan 2019</a>)</span>, as already used in <a href="01-1-population-generative-optimisation.html">the generative-model vignette</a> and in <code>tests/testthat/test-02_02_population_decovart_estimate_ratios.R</code>. DICEPro reported relative errors below <span class="math inline">6\times 10^{-6}</span> with central differences <span class="math inline">\varepsilon=10^{-5}</span>. DeCovarT prefers Richardson’s tableau rather than a single-step central difference, because the score mixes traces of <span class="math inline">\boldsymbol{\Omega}(\boldsymbol{p})</span> with quadratic forms that have a wide dynamic range. Points should fall on the identity; stratify by parameter block (ILR coordinates versus unconstrained <span class="math inline">\boldsymbol{p}</span> on the L-BFGS-B path).</p>
 <div class="cell">
 <details class="code-fold"><summary>Show the code</summary><div class="sourceCode cell-code" id="cb5"><pre class="downlit sourceCode r">
@@ -463,7 +461,7 @@ Figure 2: Computational profile of the four DeCovarT MLE solvers and first-orde
 </section><section class="level3"><h3 id="expected-findings">Expected findings<a class="anchor" aria-label="anchor" href="#expected-findings"></a>
 </h3>
 <p>Dense Cholesky should dominate for <span class="math inline">G \le 50</span> where cache effects matter more than sparsity. For <span class="math inline">G \ge 250</span> with banded or block-diagonal structure, the corresponding sparse solvers should be <span class="math inline">5</span>–<span class="math inline">20\times</span> faster. Woodbury is competitive for low-rank perturbations (rank <span class="math inline">r = 5</span>) at all <span class="math inline">G</span>. On log–log axes the dense inversion curve should approach slope <span class="math inline">3</span> in <span class="math inline">G</span>; increasing <span class="math inline">J</span> should shift times almost linearly through assembly of <span class="math inline">\boldsymbol{\Sigma}(\boldsymbol{p})</span>, not cubically.</p>
-<p>Marquardt–Levenberg and Newton–Raphson should need far fewer iterations than projected gradient, at a higher cost per step. L-BFGS-B should sit between them in wall-clock time, with a larger KKT / unit-sum residual before the final renormalisation. Analytic and Richardson gradients should agree to relative error <span class="math inline">\ll 10^{-6}</span> on interior points; discrepancies flag a backend or ILR-chart bug, not optimiser tuning.</p>
+<p>Marquardt–Levenberg and Newton–Raphson should need far fewer iterations than projected gradient, at a higher cost per step. L-BFGS-B should sit between them in wall-clock time, with a larger KKT / unit-sum residual before the final renormalisation. Analytic and Richardson gradients should agree to relative error <span class="math inline">\ll 10^{-6}</span> on interior points; discrepancies flag a backend or ILR-transformation bug, not optimiser tuning.</p>
 </section></section><section class="level2"><h2 id="out-of-scope-extensions">Out-of-scope extensions<a class="anchor" aria-label="anchor" href="#out-of-scope-extensions"></a>
 </h2>
 <p>The following factors from the full simulation plan (<code>temp_rag_simualtions_scenarios/detailled_siulation_code.md</code> §Full factorial) are noted here but not yet implemented:</p>
@@ -660,34 +658,6 @@ Philipps, Viviane, Cecile Proust-Lima, Melanie Prague, Boris Hejblum, Daniel Com
 
 
 
-  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script><script src="mermaid-init.js"></script><script>
-(function () {
-  var TOC_LEVELS = 4;
-  if (!window.Toc || !window.Toc.helpers) return;
-  var h = window.Toc.helpers;
-  h.getHeadings = function ($scope, topLevel) {
-    var sel = [];
-    for (var l = topLevel; l < topLevel + TOC_LEVELS && l <= 6; l++) sel.push("h" + l);
-    return this.findOrFilter($scope, sel.join(","));
-  };
-  h.populateNav = function ($topContext, topLevel, $headings) {
-    var helpers = this, stack = [];
-    $headings.each(function (i, el) {
-      var level = helpers.getNavLevel(el);
-      var $item = helpers.generateNavItem(el);
-      while (stack.length && stack[stack.length - 1].level >= level) stack.pop();
-      if (!stack.length) {
-        $topContext.append($item);
-      } else {
-        var $parent = stack[stack.length - 1].$item;
-        var $list = $parent.children("ul").last();
-        if (!$list.length) $list = helpers.createChildNavList($parent);
-        $list.append($item);
-      }
-      stack.push({ level: level, $item: $item });
-    });
-  };
-})();
-</script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script><script src="../mermaid-init.js"></script><script src="../toc-depth.js"></script>
 </body>
 </html>

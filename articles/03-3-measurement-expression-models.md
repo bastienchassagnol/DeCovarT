@@ -15,6 +15,33 @@
 > and the covariance generators of the simulations in
 > [4.3](https://bastienchassagnol.github.io/DeCovarT/articles/04-3-covariance-structures.md).
 
+The variance of a count between cells has two parts, by the law of total
+variance: a technical part added by capture, amplification and
+sequencing, and a biological part that comes from cell types and states,
+bursty transcription, the cell cycle and cell size ([Kolodziejczyk et
+al. 2015](#ref-kolodziejczykTechnologyBiologySingleCell2015); [Fang and
+Pachter 2025](#ref-fangExtrinsicBiologicalStochasticity2025)).
+[Figure 1](#fig-variability-sources) draws both; the rest of this
+vignette separates them with explicit models.
+
+![Panel a shows three kinds of heterogeneous samples: discrete cell
+types, a spatial gradient of cells and a continuum of cell states. Panel
+b splits the variance of a measured count between cells into a technical
+part, drawn as a coefficient of variation falling with the mean count,
+and a biological part with four sources: cell types and states,
+transcription kinetics, the cell cycle and a cell size shared by all
+genes.](figures/variability-sources.svg)
+
+Figure 1: Sources of variability of single-cell RNA expression. (a)
+Three kinds of heterogeneous samples: discrete cell types, a spatial
+gradient and a continuum of cell states. (b) The law of total variance
+splits the variance of the measured count Y of one gene into a technical
+part, drawn as a stylised squared coefficient of variation against the
+mean UMI count (no data), and a biological part with four sources. Our
+schematic; concepts after Kolodziejczyk et al.
+([2015](#ref-kolodziejczykTechnologyBiologySingleCell2015)) and Fang and
+Pachter ([2025](#ref-fangExtrinsicBiologicalStochasticity2025)).
+
 > **Notation used in this vignette**
 >
 > A symbol absent from these groups is defined in this vignette, with
@@ -109,7 +136,7 @@ size factor s tech together with the fixed gene capture vector b outside
 the plates generate the observed counts x_c through a Poisson
 law.](figures/tikz/fig-dag-measurement.svg)
 
-Figure 1: Measurement and expression model of a single-cell reference,
+Figure 2: Measurement and expression model of a single-cell reference,
 in the notation of this vignette. Inside cell type j, the size-free
 expression \boldsymbol{\lambda}\_{\cdot c} follows an expression model
 F_j with mean \tilde{\boldsymbol{\mu}}\_{\cdot j} and covariance
@@ -237,6 +264,25 @@ size factor has the closed-form MLE
 s_c=\frac{\sum\_{g\in\mathcal{P}}x\_{gc}}{\sum\_{g\in\mathcal{P}}\tilde\mu\_{gj}}.
 \tag{3}
 
+The two-gene covariance shows where that term comes from. Write X_g=sY_g
+and X_h=sY_h, with a scalar capture factor s independent of
+\boldsymbol{Y} and \mu_g=\mathbb{E}(Y_g). Then
+\operatorname{Cov}(X_g,X_h)=\mathbb{E}(s^{2})\\\mathbb{E}(Y_gY_h)-\mathbb{E}(s)^{2}\mu_g\mu_h.
+Replacing \mathbb{E}(Y_gY_h) by \operatorname{Cov}(Y_g,Y_h)+\mu_g\mu_h
+gives
+
+\operatorname{Cov}(X_g,X_h)=\mathbb{E}(s^{2})\operatorname{Cov}(Y_g,Y_h)
++\operatorname{Var}(s)\\\mu_g\mu_h . \tag{4}
+
+The second term has rank one over genes. It can create a dominant
+direction of the spectrum between genes that are not co-regulated ([what
+the raw covariance
+contains](https://bastienchassagnol.github.io/DeCovarT/articles/03-2-covariance-network-estimation.html#sec-cov-raw-decomposition)).
+Bulk RNA-seq has no cell-by-cell capture step, so this term transfers to
+the bulk only if it is biological. The shrinkage covariance estimator
+cannot separate biological from technical correlation: it attenuates
+both by the same factor 1-\lambda.
+
 Two findings matter here. Normalising each cell by its total removes
 s^{\mathrm{bio}}\_c together with s^{\mathrm{tech}}\_c, and with it the
 biological extrinsic variability, including cell size ([Fang and Pachter
@@ -280,7 +326,7 @@ For this package the procedure has two consequences.
 
 - The extrinsic term \nu\\\tilde{\boldsymbol\mu}\_{\cdot j}
   \tilde{\boldsymbol\mu}\_{\cdot j}^{\top} of
-  [Eq. 4](#eq-count-covariance) below is a rank-one direction along the
+  [Eq. 5](#eq-count-covariance) below is a rank-one direction along the
   mean profile of the type. The covariance generators of the simulations
   carry the same size-like direction \boldsymbol
   u_j=\tilde{\boldsymbol\mu}\_{\cdot j}/\lVert
@@ -304,7 +350,7 @@ j}\bigr)}\_{\text{Poisson measurement}} +\boldsymbol{\mathcal{B}}\Bigl\[
 \underbrace{(1+\nu)\boldsymbol{\Sigma}^{\lambda}\_j}\_{\text{biology}}
 +\underbrace{\nu\\\tilde{\boldsymbol{\mu}}\_{\cdot
 j}\tilde{\boldsymbol{\mu}}\_{\cdot j}^{\top}}\_{\text{size factor}}
-\Bigr\]\boldsymbol{\mathcal{B}}. \tag{4}
+\Bigr\]\boldsymbol{\mathcal{B}}. \tag{5}
 
 The sample covariance of raw UMI counts, which is what a single-cell
 reference returns as \hat{\boldsymbol{\Sigma}}\_{W,j}, mixes three
@@ -339,7 +385,7 @@ spike-ins and
 =\boldsymbol{V}\_j-\operatorname{diag}(\bar{\boldsymbol{x}}\_j)
 -\hat\kappa\\
 \Bigl\[\boldsymbol{V}\_j-\operatorname{diag}(\bar{\boldsymbol{x}}\_j)+\bar{\boldsymbol{x}}\_j\bar{\boldsymbol{x}}\_j^{\top}-\frac{\boldsymbol{V}\_j}{C_j}\Bigr\],
-\tag{5}
+\tag{6}
 
 where \boldsymbol{V}\_j is the unbiased sample covariance of the C_j
 type-j cells and \bar{\boldsymbol{x}}\_j their mean. It estimates the
@@ -347,7 +393,7 @@ s^{\mathrm{tech}}-free covariance of
 \boldsymbol{\mathcal{B}}\boldsymbol{m}\_{\cdot c},
 \boldsymbol{\mathcal{B}}\[(1+\nu^{\mathrm{bio}})\boldsymbol{\Sigma}^{\lambda}\_j+\nu^{\mathrm{bio}}\tilde{\boldsymbol{\mu}}\_{\cdot
 j}\tilde{\boldsymbol{\mu}}\_{\cdot j}^{\top}\]\boldsymbol{\mathcal{B}},
-obtained by solving [Eq. 4](#eq-count-covariance) with
+obtained by solving [Eq. 5](#eq-count-covariance) with
 1+\nu=(1+\nu^{\mathrm{bio}})(1+\nu^{\mathrm{tech}}) (our derivation).
 Given \nu^{\mathrm{tech}} it is unbiased. The term
 -\boldsymbol{V}\_j/C_j is needed because
@@ -427,7 +473,7 @@ Our setting differs on three points (our reading).
     the cell-wide factor (s_c, or scVI’s \ell_n) can be estimated.
 2.  **The target is the bulk, at its own depth.** The question is which
     part of the reference second moments a deeper bulk inherits, not how
-    to map one dataset onto another. [Eq. 5](#eq-denoised-within)
+    to map one dataset onto another. [Eq. 6](#eq-denoised-within)
     removes the Poisson and technical size-factor shares from the
     covariance; it changes no count and aligns no batch.
 3.  **The biological size factor must stay.** scVI’s frequencies sum to
@@ -503,6 +549,11 @@ Fang, Meichen, and Lior Pachter. 2025. *Extrinsic Biological
 Stochasticity and Technical Noise Normalization of Single-Cell RNA
 Sequencing Data*. bioRxiv preprint; bioRxiv.
 <https://doi.org/10.1101/2025.05.11.653373>.
+
+Kolodziejczyk, Aleksandra A., Jong Kyoung Kim, Valentine Svensson, John
+C. Marioni, and Sarah A. Teichmann. 2015. ‘The Technology and Biology of
+Single-Cell RNA Sequencing’. *Molecular Cell* 58 (4): 610–20.
+<https://doi.org/10.1016/j.molcel.2015.04.005>.
 
 Lähdesmäki, Harri, llya Shmulevich, Valerie Dunmire, Olli Yli-Harja, and
 Wei Zhang. 2005. ‘In Silico Microdissection of Microarray Data from

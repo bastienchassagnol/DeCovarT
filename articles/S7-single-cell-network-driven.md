@@ -29,26 +29,22 @@ library(DeCovarT)
 >   now sets m\_{ji}=n_ip\_{ji} by the largest-remainder rule
 >   ([`fixed_cell_counts()`](https://bastienchassagnol.github.io/DeCovarT/reference/fixed_cell_counts.md)).
 >
-> The questions it asked are now split. The matched core
-> ([§2.4](https://bastienchassagnol.github.io/DeCovarT/articles/R2-matched-core.md))
+> The questions it asked are now split. The advanced simulation
+> ([R2-advanced-simulation](https://bastienchassagnol.github.io/DeCovarT/articles/R2-advanced-simulation.md))
 > measures, at fixed composition, known scales and a designed covariance
 > share of the information, what each estimator gains from the
-> covariance; the reference-estimation experiment ([§2.4, reference
-> estimation](https://bastienchassagnol.github.io/DeCovarT/articles/R4-reference-estimation.md))
-> estimates the covariances; the technical factors become the stress
-> test planned in [Sec. 5](#sec-s7-stress), on top of the core.
+> covariance; the technical factors become the stress test planned in
+> [Sec. 5](#sec-s7-stress), on top of the core.
 
-The bivariate toy and the covariance-driven scenario use a population
-reference: every cell type is one purified Gaussian profile, and the
-bulk is their convolution. This scenario uses a **single-cell**
-reference: the bulk is the sum of n_i cells, each drawn from the law of
-its type, and DeCovarT fits the single-cell model with its two scales
-profiled out ([single-cell
+The bivariate toy uses a population reference: every cell type is one
+purified Gaussian profile, and the bulk is their convolution. This
+scenario uses a **single-cell** reference: the bulk is the sum of n_i
+cells, each drawn from the law of its type, and DeCovarT fits the
+single-cell model with its two scales profiled out ([single-cell
 model](https://bastienchassagnol.github.io/DeCovarT/articles/02-1-single-cell-generative-optimisation.html#sec-profile-newton)).
 The J=4 cell types form two lineages, types 1–2 and types 3–4, so every
-type has a close sibling and a distant cousin. Construction, benchmark
-and plot books live in one script,
-`scripts/fig06_single_cell_hierarchical.R` (seed `20261024`).
+type has a close sibling and a distant cousin. The archived run used
+seed `20261024`; its script is no longer in the repository.
 
 ![Five design factors, composition, sibling overlap, cells per bulk,
 cell sizes and number of genes, each with two levels, combine with the
@@ -238,7 +234,7 @@ Table 3: Methods of the single-cell benchmark.
   of DeCovarT and RNA-Sieve. RLM is the robust linear model of Monaco et
   al., renormalised.
 - **DeCovarT.** Newton–Raphson and L-BFGS-B maximise the same profile
-  log-likelihood; L-BFGS-B works on the closure chart \boldsymbol
+  log-likelihood; L-BFGS-B works in closure coordinates \boldsymbol
   p=\boldsymbol w/\mathbf1^{\top}\boldsymbol w, \boldsymbol w\ge0
   ([L-BFGS-B](https://bastienchassagnol.github.io/DeCovarT/articles/02-1-single-cell-generative-optimisation.html#sec-profile-lbfgsb)).
   Bootstraps refit with the optimiser of the estimate. A boundary
@@ -247,11 +243,13 @@ Table 3: Methods of the single-cell benchmark.
   so their coverage for L-BFGS-B is over interior estimates;
   `n_boundary` gives the count. Profile intervals refit from the bulk
   and are reported under Newton–Raphson only.
-- **Second-generation methods** follow the protocol of the
-  [covariance-driven
-  scenario](https://bastienchassagnol.github.io/DeCovarT/articles/R2-covariance-driven.html#sec-hybrid-methods).
-  MEAD and RNA-Sieve read a reference panel of R individuals and 20
-  cells per type and individual, drawn by
+- **Second-generation methods** run from their authors’ code through
+  [`run_competitor_batch()`](https://bastienchassagnol.github.io/DeCovarT/reference/run_competitor_batch.md),
+  with gene selection and preprocessing filters off and the other
+  defaults kept; the Python methods run in the `uv` project of
+  `inst/python/` and exchange CSV files with R. MEAD and RNA-Sieve read
+  a reference panel of R individuals and 20 cells per type and
+  individual, drawn by
   [`simulate_reference_replicates()`](https://bastienchassagnol.github.io/DeCovarT/reference/simulate_reference_replicates.md)
   with its own seed, independent of the bulks.
   - MEAD rescales every reference cell to a unit total, so its
@@ -304,8 +302,7 @@ the generator. Coverage is reported with a Wilson Monte Carlo interval
 | `CORES` | workers for the N bulks of a scenario; the three figure scripts run at the same time | a third of half the cores (14 of 88) |
 | `POSTPROCESS_ONLY` | `TRUE` redraws the figures from the saved benchmark | `FALSE` |
 
-Table 5: Run-size constants at the top of
-`scripts/fig06_single_cell_hierarchical.R`.
+Table 5: Run-size constants of the archived four-type run.
 
 The parametric bootstrap is not run: the moments of a scenario are
 fixed, so coverage is measured over its N bulks. Parallel workers load
@@ -344,10 +341,18 @@ names(plot_data)
 render_figure_from_data("ci_width_forest", plot_data, "output/fig06")
 ```
 
-The books follow those of the [covariance-driven
-scenario](https://bastienchassagnol.github.io/DeCovarT/articles/R2-covariance-driven.html#sec-hybrid-viz),
+The books follow those of the [bivariate
+toy](https://bastienchassagnol.github.io/DeCovarT/articles/R1-bivariate-toy.html#sec-bivariate-viz),
 with these changes:
 
+- five density books describe the reference instead of the two-gene
+  densities: the signature heatmap (`mean_signature.pdf`), the graph
+  skeletons (`network_topologies.pdf`), the scenario descriptors
+  (`scenario_metrics.pdf`, and as numbers in
+  `scenario_metrics_table.pdf`), the principal components and the
+  supervised `MclustDR` plane of the purified profiles
+  (`latent_projections.pdf`), and the pairwise distances between the
+  purified laws (`pairwise_network_aware_distances.pdf`);
 - pages follow [Fig. 2](#fig-single-cell-hierarchy): G, then n_i, the
   composition and the sibling overlap; each page is a 2\times2 panel
   with the platform scale in rows and the cell sizes in columns;
@@ -407,8 +412,8 @@ Table 6: Median per-bulk RMSE of the composition.
 
 - With 20 or 200 genes the mean part of the Fisher information
   dominates, so the covariance-aware fits beat NNLS by a few per cent
-  only (the bivariate toy, [§2.2, single-cell
-  law](https://bastienchassagnol.github.io/DeCovarT/articles/R3-bivariate-single-cell.md),
+  only (the bivariate toy,
+  [R3-bivariate-single-cell](https://bastienchassagnol.github.io/DeCovarT/articles/R3-bivariate-single-cell.md),
   isolates the regime where the covariance part matters). The value of
   the likelihood here is the interval: a variance scale estimated from
   G=20 genes is biased by (G-J)/G=0.8, and only the REML-calibrated
@@ -440,10 +445,10 @@ Table 6: Median per-bulk RMSE of the composition.
   the reference; the precision of a bulk also grows with n_i, which the
   expected Wald standard error reported with each scenario captures.
 
-## Technical stress test on top of the matched core (perspective)
+## Technical stress test on top of the advanced simulation (perspective)
 
-Not run. The stress test reuses the design of the matched core
-([§2.4](https://bastienchassagnol.github.io/DeCovarT/articles/R2-matched-core.md)):
+Not run. The stress test reuses the design of the advanced simulation
+([R2-advanced-simulation](https://bastienchassagnol.github.io/DeCovarT/articles/R2-advanced-simulation.md)):
 its genes, types, mean profiles, compositions and covariances, bulks at
 fixed composition, and common random numbers between arms. It switches
 the technical factors back on one at a time, so that each loss can be
@@ -492,18 +497,14 @@ hierarchical bridge
 a gene-wise platform bias, a count layer and semi-synthetic pseudo-bulks
 with disjoint donors in the misspecification appendix
 ([S5](https://bastienchassagnol.github.io/DeCovarT/articles/S5-misspecification.html#sec-s5-fixed-profiles));
-an estimated reference in [§2.4, reference
-estimation](https://bastienchassagnol.github.io/DeCovarT/articles/R4-reference-estimation.md);
 and the construction that moves only the covariance part of the
 information in
 [4.3](https://bastienchassagnol.github.io/DeCovarT/articles/04-3-covariance-structures.html#sec-cs-fcov).
 
 ### See also
 
-- [Matched core
-  experiment](https://bastienchassagnol.github.io/DeCovarT/articles/R2-matched-core.md)
-- [Reference
-  estimation](https://bastienchassagnol.github.io/DeCovarT/articles/R4-reference-estimation.md)
+- [Advanced simulation
+  experiment](https://bastienchassagnol.github.io/DeCovarT/articles/R2-advanced-simulation.md)
 - [Bivariate toy on the single-cell
   model](https://bastienchassagnol.github.io/DeCovarT/articles/R3-bivariate-single-cell.md)
 - Single-cell model and its fit: [generative model and

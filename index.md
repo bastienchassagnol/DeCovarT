@@ -3,6 +3,7 @@
 - [DeCovarT](#decovart-) [![DeCovarT
   logo](reference/figures/logo.png)](https://bastienchassagnol.github.io/DeCovarT/)
   - [Overview](#overview)
+    - [Sources of variability](#sources-of-variability)
     - [Seminar slides (iframe)](#seminar-slides-iframe)
   - [Pipeline Architecture](#pipeline-architecture)
     - [Interactive package structure](#interactive-package-structure)
@@ -33,6 +34,20 @@ The main entry point is
 which runs one or more solvers in parallel and returns estimated
 proportions plus optional benchmark metrics.
 
+### Sources of variability
+
+Single-cell RNA expression varies between cells for technical reasons
+(capture, amplification, sequencing depth) and biological ones (cell
+types and states, bursty transcription, the cell cycle, cell size).
+DeCovarT models the biological part that a bulk sample inherits from its
+cells: the mean and the gene–gene covariance of each cell type.
+
+![Sources of variability of single-cell RNA expression: (a)
+heterogeneous samples, (b) the law of total variance splits the variance
+between cells into a technical and a biological part. Our schematic;
+concepts after Kolodziejczyk et al. (2015) and Fang and Pachter
+(2025).](reference/figures/README-variability-sources.svg)
+
 ### Seminar slides (iframe)
 
 Doctorants seminar overview (Quarto reveal.js). Prefer [full
@@ -53,7 +68,7 @@ Etienne Becht
 
 Anaïs Baudot
 
-2026-12-12
+2026-12-13
 
 ## 
 
@@ -559,10 +574,8 @@ Package website: <https://bastienchassagnol.github.io/DeCovarT/>
 
 - [How to build synthetic
   scenarios](https://bastienchassagnol.github.io/DeCovarT/articles/04-1-synthetic-scenarios.html)
-- [§2.2 Bivariate
-  toy](https://bastienchassagnol.github.io/DeCovarT/articles/R1-bivariate-toy.html)
-- [§2.3 Covariance-driven
-  hybrid](https://bastienchassagnol.github.io/DeCovarT/articles/R2-covariance-driven.html)
+- [R1-bivariate-toy](https://bastienchassagnol.github.io/DeCovarT/articles/R1-bivariate-toy.html)
+- [R2-advanced-simulation](https://bastienchassagnol.github.io/DeCovarT/articles/R2-advanced-simulation.html)
 - [Population references: generative model and
   optimisation](https://bastienchassagnol.github.io/DeCovarT/articles/01-1-population-generative-optimisation.html)
 - [Population references: MLE properties and confidence
@@ -647,10 +660,9 @@ p\_{J}=\frac{1}{\sum\_{k\<J}e^{\rho\_{k}}+1},\qquad
 ## Compiling the LaTeX article
 
 Source files: `article/decovart.tex` (Bioinformatics draft) and
-`article/decovart-long-paper.tex` (preserved outline). The appendix is
-`article/appendix_layout.tex`. Bibliography:
-`article/decovart_library.bib` and `article/packages.bib`. DAG panels in
-Fig.~DAG-model are drawn with
+`article/decovart-appendix.tex` (supplementary information).
+Bibliography: `article/decovart_library.bib` and `article/packages.bib`.
+DAG panels in Fig.~DAG-model are drawn with
 [`tikz-bayesnet`](https://ctan.org/pkg/tikz-bayesnet).
 
 **Published PDF:** the peer-reviewed / preprint PDF is on

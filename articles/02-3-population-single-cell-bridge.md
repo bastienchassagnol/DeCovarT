@@ -177,18 +177,18 @@ m,-\tfrac12\boldsymbol V^{-1}) are linearly independent, so \gamma\neq0.
 With \boldsymbol V constant the acceleration vanishes and the slice is
 flat (ledger V55d).
 
-Curvature belongs to the family, not to the chart. Writing \boldsymbol
-p=\boldsymbol\psi(\boldsymbol\rho) changes the coordinates of the curve,
-not the curve, so the statement holds in \boldsymbol p and in ILR
-coordinates alike (V55d checks one reparametrisation). Generically, both
-laws are therefore curved Gaussian exponential subfamilies; a special
-set of covariances, a constant one for instance, makes the restriction
-flat. Efron ties curvature to efficiency: in a curved family the
-maximum-likelihood estimate loses information relative to the full
-sample, of order i\_\theta\gamma\_\theta^2 in his heuristic limit (Eq.
-9.1, p. 1204; Remark 2, p. 1207, restricts the exact statement). The
-curvature of DeCovarT scenarios has not been computed here; the
-statement is qualitative.
+Curvature belongs to the family, not to the transformation. Writing
+\boldsymbol p=\boldsymbol\psi(\boldsymbol\rho) changes the coordinates
+of the curve, not the curve, so the statement holds in \boldsymbol p and
+in ILR coordinates alike (V55d checks one reparametrisation).
+Generically, both laws are therefore curved Gaussian exponential
+subfamilies; a special set of covariances, a constant one for instance,
+makes the restriction flat. Efron ties curvature to efficiency: in a
+curved family the maximum-likelihood estimate loses information relative
+to the full sample, of order i\_\theta\gamma\_\theta^2 in his heuristic
+limit (Eq. 9.1, p. 1204; Remark 2, p. 1207, restricts the exact
+statement). The curvature of DeCovarT scenarios has not been computed
+here; the statement is qualitative.
 
 **Not a generalised linear model.** A generalised linear model draws the
 response from an exponential dispersion family and links its mean to a
@@ -229,8 +229,8 @@ A dashed arrow labelled labels drawn leads from the right box to a
 dashed box, mixture of cells with random labels as in RNA-Sieve, which
 adds n times the sum of p_j delta_j delta_j transposed. Arrows labelled
 generically lead from both middle boxes to a bottom box: curved Gaussian
-exponential subfamily in any chart, p or ILR; both natural parameters
-move with p; not a GLM.](figures/tikz/fig-model-taxonomy.svg)
+exponential subfamily in any parametrisation, p or ILR; both natural
+parameters move with p; not a GLM.](figures/tikz/fig-model-taxonomy.svg)
 
 Figure 1: The two DeCovarT laws as members of one class. Solid arrows
 read “is a member of” (down from the top box) and “is generically a”
@@ -381,13 +381,20 @@ V\_{\mathrm{pop}}(\boldsymbol p_0). Their derivatives at \boldsymbol p_0
 are then p\_{0j}\boldsymbol\Sigma\_{B,j} and
 2p\_{0j}\boldsymbol\Sigma\_{B,j}: the anchor matches the noise level,
 not the covariance information, which is four times larger under the
-population law at \boldsymbol p_0 (ledger V52a). Matching the
-derivatives instead
+population law at \boldsymbol p_0 (ledger V52a). In every tangent
+direction, the population derivative is twice the single-cell derivative
+at \boldsymbol p_0, so the covariance information, quadratic in that
+derivative, is four times larger. Matching the derivatives instead
 (\boldsymbol\Sigma\_{W,j}=2np\_{0j}\boldsymbol\Sigma\_{B,j}) doubles the
 covariance. No fixed \boldsymbol\Sigma\_{W,j} turns a linear function of
 \boldsymbol p into a quadratic one on the whole simplex. The
 impossibility reflects what the two references measure, one profile per
 type against many cells per type; neither model is at fault.
+
+With f^{\star} the single-cell covariance share at the anchor, the
+population share is f\_{\mathrm{pop}}=4f^{\star}/(1+3f^{\star}) (ledger
+V47b). The checked values are f\_{\mathrm{pop}}=0.093, 0.174 and 0.308
+for f^{\star}=0.025, 0.05 and 0.10 (ledger V57l).
 
 **Limit.** With R\ge2 biological replicates both layers are present
 ([2.1](https://bastienchassagnol.github.io/DeCovarT/articles/02-1-single-cell-generative-optimisation.html#eq-av-four-layer)).
@@ -401,8 +408,8 @@ p)\qquad(n\to\infty) \tag{4}
 at every composition, not only at an anchor (ledger V52b). The
 population model is the large-n limit of the hierarchical one, and the
 single-cell model is its \boldsymbol\Sigma\_{B,j}=\boldsymbol 0 case.
-The matched core experiment
-([§2.4](https://bastienchassagnol.github.io/DeCovarT/articles/R2-matched-core.md))
+The advanced simulation experiment
+([R2-advanced-simulation](https://bastienchassagnol.github.io/DeCovarT/articles/R2-advanced-simulation.md))
 fits the single-cell law only; the hierarchical bridge is a perspective
 ([S9](https://bastienchassagnol.github.io/DeCovarT/articles/S9-hierarchical-bridge-scenario.md)).
 
@@ -425,7 +432,8 @@ the anchor that equates the two covariances at one composition
 
 For a Gaussian model \boldsymbol y\sim\mathcal N\\\boldsymbol
 m(\boldsymbol\theta),\boldsymbol V(\boldsymbol\theta)\\, the expected
-information splits into a mean part and a covariance part,
+information splits into a Mahalanobis term and a covariance-derivative
+term ([Sec. 3.5](#sec-bridge-mahalanobis)),
 
 I\_{ab}=\boldsymbol m_a^{\top}\boldsymbol V^{-1}\boldsymbol m_b
 +\tfrac12\operatorname{tr}\bigl(\boldsymbol V^{-1}\boldsymbol
@@ -452,18 +460,19 @@ S_W^{-1}\boldsymbol\Sigma\_{W,k}\bigr), \qquad
 (ledger V52c). Along a contrast \boldsymbol d (\mathbf
 1^{\top}\boldsymbol d=0),
 
-I\_{\mathrm{mean}}(\boldsymbol d)=n\\(\tilde{\boldsymbol\mu}\boldsymbol
+I\_{\mathrm{Mah}}(\boldsymbol d)=n\\(\tilde{\boldsymbol\mu}\boldsymbol
 d)^{\top}\boldsymbol S_W^{-1}(\tilde{\boldsymbol\mu}\boldsymbol d),
 \qquad I\_{\mathrm{cov}}(\boldsymbol d)=\frac12\Bigl\lVert\boldsymbol
 S_W^{-1/2}\Bigl(\sum_jd_j\boldsymbol\Sigma\_{W,j}\Bigr)\boldsymbol
 S_W^{-1/2}\Bigr\rVert_F^2 . \tag{7}
 
-The mean part grows with the number of cells; the covariance part does
-not depend on it, so the ratio I\_{\mathrm{cov}}/I\_{\mathrm{mean}} is
-O(1/n). More cells make the means more precise; they do not strengthen
-the covariance-specific information. A bulk of thousands of cells is
-therefore mean-dominated unless the per-cell covariances are large
-compared with the gaps between the mean profiles
+The Mahalanobis term grows with the number of cells; the
+covariance-derivative term does not depend on it, so the ratio
+I\_{\mathrm{cov}}/I\_{\mathrm{Mah}} is O(1/n). More cells make the means
+more precise; they do not strengthen the covariance-specific
+information. A bulk of thousands of cells is therefore dominated by the
+Mahalanobis term unless the per-cell covariances are large compared with
+the gaps between the mean profiles
 ([4.3](https://bastienchassagnol.github.io/DeCovarT/articles/04-3-covariance-structures.html#sec-cs-fcov)).
 [`fisher_split()`](https://bastienchassagnol.github.io/DeCovarT/reference/fisher_split.md)
 and
@@ -472,7 +481,7 @@ return both parts under either law.
 
 **The variance scale is subtler than more noise.** If \phi multiplies
 the whole covariance at a fixed c, \boldsymbol V=\phi\boldsymbol
-S_W(\boldsymbol p), then I\_{\mathrm{mean}}\propto1/\phi while \phi
+S_W(\boldsymbol p), then I\_{\mathrm{Mah}}\propto1/\phi while \phi
 cancels from I\_{\mathrm{cov}}. With a second layer, \boldsymbol
 V=\phi\boldsymbol S_W(\boldsymbol p)+\boldsymbol D or c^2\boldsymbol
 S_B(\boldsymbol p)+\phi\boldsymbol S_W(\boldsymbol p)+\boldsymbol D, the
@@ -480,8 +489,8 @@ cancellation is lost: \boldsymbol V^{-1} and \partial\boldsymbol
 V/\partial p_j both change with \phi, and no monotone statement holds
 for the covariance part. A diagonal bulk residual \boldsymbol D can be
 confounded with \phi unless it is constrained. TODO: a simulation arm
-with a non-zero diagonal residual \boldsymbol D; the matched core sets
-\boldsymbol D=\boldsymbol 0.
+with a non-zero diagonal residual \boldsymbol D; the advanced simulation
+sets \boldsymbol D=\boldsymbol 0.
 
 **Estimated scales.** When c and \phi are estimated with \boldsymbol p,
 the information left for the composition is the Schur complement
@@ -497,10 +506,35 @@ Simulations that compare the two laws use known plug-in scales first, so
 that this loss does not hide the comparison, and report the efficient
 information beside.
 
+**Congruence under a change of coordinates.** Let \boldsymbol
+p=\boldsymbol h(\boldsymbol\rho)=\operatorname{softmax}(\mathbf
+V\boldsymbol\rho) be the ILR transformation, with Jacobian \mathbf
+J_h=(\operatorname{diag}\boldsymbol p-\boldsymbol p\boldsymbol
+p^{\top})\mathbf V. Both parts of [Eq. 5](#eq-bridge-gaussian-fisher)
+transform by congruence,
+
+\mathbf I\_{\rho}^{\mathrm{Mah}}=\mathbf J_h^{\top}\mathbf
+I_p^{\mathrm{Mah}}\mathbf J_h, \qquad \mathbf
+I\_{\rho}^{\mathrm{cov}}=\mathbf J_h^{\top}\mathbf
+I_p^{\mathrm{cov}}\mathbf J_h . \tag{8}
+
+The curvature of the softmax does not break the split: the
+second-derivative term of \boldsymbol h in the observed Hessian vanishes
+in expectation, because the score has mean zero. The ledger check V57e
+computes the information directly from the derivatives in
+\boldsymbol\rho and recovers [Eq. 8](#eq-congruence) to 10^{-30} with 40
+digits.
+[`fisher_split()`](https://bastienchassagnol.github.io/DeCovarT/reference/fisher_split.md)
+returns the two parts in the \boldsymbol p coordinates (V47a, V51b).
+Congruence is a change of coordinates of the Fisher information. Traces
+and trace ratios are invariant only when \mathbf J_h is orthogonal up to
+scale, so a covariance share computed in \boldsymbol\rho differs in
+general from the one in \boldsymbol p.
+
 ### Two sources of covariance information
 
-The covariance part of [Eq. 5](#eq-bridge-gaussian-fisher) has a
-different origin under each law. Take equal type covariances,
+The covariance-derivative term of [Eq. 5](#eq-bridge-gaussian-fisher)
+has a different origin under each law. Take equal type covariances,
 \boldsymbol\Sigma\_{B,j}=\boldsymbol\Sigma\_{W,j}=\sigma^2\mathbf I_G.
 The single-cell covariance \boldsymbol S_W(\boldsymbol
 p)/n=\sigma^2\mathbf I/n does not move with \boldsymbol p, and its
@@ -512,7 +546,7 @@ p=\boldsymbol p_0+\mathbf B\boldsymbol\eta,
 
 \mathbf I_T^{\mathrm{cov,pop}}=\frac{2G}{\lVert\boldsymbol
 p\rVert^4}\\(\mathbf B^{\top}\boldsymbol p)(\mathbf B^{\top}\boldsymbol
-p)^{\top}, \tag{8}
+p)^{\top}, \tag{9}
 
 a matrix of rank one, zero at the barycentre, and independent of
 \sigma^2 (ledger V53f).
@@ -528,21 +562,25 @@ a matrix of rank one, zero at the barycentre, and independent of
 > - Under the population law, \partial\boldsymbol S_B/\partial
 >   p_j=2p_j\boldsymbol\Sigma\_{B,j}: the quadratic weights give a
 >   concentration signal even when every type has the same covariance
->   ([Eq. 8](#eq-bridge-concentration)). This signal is one direction of
+>   ([Eq. 9](#eq-bridge-concentration)). This signal is one direction of
 >   the simplex, the one that changes \lVert\boldsymbol p\rVert^2, and
 >   vanishes at the barycentre.
 > - A large covariance share f\_{\mathrm{cov}} under the population law
->   can therefore come from that single direction. The matched core
->   reports the share along each contrast, not the trace: a large share
->   does not mean that every contrast is identified.
+>   can therefore come from that single direction. The advanced
+>   simulation reports the share along each contrast, not the trace: a
+>   large share does not mean that every contrast is identified.
+
+For J=3, the flat-mode EEV covariance is isotropic at the barycentre but
+the Mahalanobis term is not, because types 1 and 2 are close (cosine
+0.8). The contrast p_1-p_2 carries 15% of the Mahalanobis term, and 27%
+of its information comes from the covariance (ledger V53g).
 
 At an anchor \boldsymbol p_0=\mathbf 1/J and
 \boldsymbol\Sigma\_{B,j}=\boldsymbol\Sigma\_{W,j}/(n_0p\_{0j}), both
-laws give the same bulk distribution at n=n_0, the same mean
-information, and the population law four times the covariance
-information. A single-cell share f at n_0 is then a population share
-4f/(1+3f), and a single-cell share f/\\f+(1-f)n/n_0\\ at n cells (ledger
-V53e, V52f).
+laws give the same bulk distribution at n=n_0, the same Mahalanobis
+term, and the population law four times the covariance information. A
+single-cell share f at n_0 is then a population share 4f/(1+3f), and a
+single-cell share f/\\f+(1-f)n/n_0\\ at n cells (ledger V53e, V52f).
 
 ### Absolute and relative information, interactively
 
@@ -668,6 +706,97 @@ Show the code
 }
 ```
 
+### The likelihood as a Mahalanobis distance plus a log-determinant
+
+The log-likelihood of the single-cell law is a log-determinant plus a
+squared Mahalanobis distance. With \boldsymbol r_i=\boldsymbol y\_{\cdot
+i}-\boldsymbol m_i and \boldsymbol W_i=\boldsymbol\Sigma_i^{-1},
+
+\ell_i=-\frac
+G2\log2\pi-\frac12\log\det\boldsymbol\Sigma_i-\frac12\\D_M^2, \qquad
+D_M^2=\boldsymbol r_i^{\top}\boldsymbol W_i\boldsymbol r_i . \tag{10}
+
+Differentiating splits the score in two,
+
+\frac{\partial\ell_i}{\partial p\_{ji}}=
+\underbrace{\partial_j\boldsymbol m_i^{\top}\boldsymbol W_i\boldsymbol
+r_i}\_{\text{GLS quasi-score}} +\underbrace{\tfrac12\bigl\\\boldsymbol
+r_i^{\top}\boldsymbol W_i\partial_j\boldsymbol\Sigma_i\boldsymbol
+W_i\boldsymbol r_i -\operatorname{tr}(\boldsymbol
+W_i\partial_j\boldsymbol\Sigma_i)\bigr\\}\_{\text{covariance score}} .
+\tag{11}
+
+The first term comes from D_M^2 at fixed weights. The second comes from
+the determinant and from the dependence of \boldsymbol W_i on
+\boldsymbol p. The two terms are uncorrelated and the second has mean
+zero, so the expected information splits into the Mahalanobis term and
+the covariance-derivative term of [Eq. 5](#eq-bridge-gaussian-fisher)
+(ledger V47a, V23a).
+
+Along a contrast \boldsymbol d, the derivatives are
+\partial\_{\boldsymbol d}\boldsymbol
+m_i=c_i\tilde{\boldsymbol\mu}\boldsymbol d and \partial\_{\boldsymbol
+d}\boldsymbol\Sigma_i=\phi_i\boldsymbol S_W(\boldsymbol d), and the
+weight is \boldsymbol W_i=\boldsymbol S_W(\boldsymbol p)^{-1}/\phi_i.
+Hence
+
+I^{\mathrm{Mah}}\_{\boldsymbol
+d}=\frac{c_i^2}{\phi_i}(\tilde{\boldsymbol\mu}\boldsymbol
+d)^{\top}\boldsymbol S_W^{-1}(\tilde{\boldsymbol\mu}\boldsymbol
+d)=n_i\\\Delta_M^2(\boldsymbol d), \qquad I^{\mathrm{cov}}\_{\boldsymbol
+d}=\tfrac12\operatorname{tr}\bigl\[\\\boldsymbol S_W(\boldsymbol
+p)^{-1}\boldsymbol S_W(\boldsymbol d)\\^2\bigr\], \tag{12}
+
+where \Delta_M^2(\boldsymbol d)=(\tilde{\boldsymbol\mu}\boldsymbol
+d)^{\top}\boldsymbol S_W(\boldsymbol
+p)^{-1}(\tilde{\boldsymbol\mu}\boldsymbol d) is the Mahalanobis
+separation of the contrast. For J=2 and \boldsymbol d=(1,-1) it is the
+separation between the two mean profiles. The scale \phi_i cancels from
+I^{\mathrm{cov}}\_{\boldsymbol d}, so that term does not depend on n_i,
+and
+
+\frac{I^{\mathrm{cov}}\_{\boldsymbol d}}{I^{\mathrm{Mah}}\_{\boldsymbol
+d}} =\frac{\operatorname{tr}\bigl\[\\\boldsymbol S_W^{-1}\boldsymbol
+S_W(\boldsymbol d)\\^2\bigr\]}{2n_i\\\Delta_M^2(\boldsymbol d)}=O(1/n_i)
+\tag{13}
+
+(ledger V47b).
+
+Iterated generalised least squares (IRLS, weights recomputed at the
+current \boldsymbol p\_{\cdot i}) uses only the quasi-score. Its
+asymptotic variance is (I^{\mathrm{Mah}})^{-1}, against
+(I^{\mathrm{Mah}}+I^{\mathrm{cov}})^{-1} for the maximum likelihood
+estimate. As n_i\to\infty, DeCovarT and a GLS with the full covariance,
+re-evaluated at each iteration, therefore agree to first order
+([small-dispersion
+theorem](https://bastienchassagnol.github.io/DeCovarT/articles/02-2-single-cell-inference.html#thm-sc-small-dispersion)).
+The link with robust regression follows: the same IRLS solves the same
+problem once the Mahalanobis distance dominates the determinant. At a
+small n_i the covariance-derivative term is not negligible, as the
+boundary example of the [population inference
+vignette](https://bastienchassagnol.github.io/DeCovarT/articles/01-2-population-inference.html#nte-nonconcave-boundary)
+shows.
+
+`MuSiC` is rung 2 of the ladder: weighted least squares with diagonal
+weights recomputed after a first fit
+([`MuSiC`](https://bastienchassagnol.github.io/DeCovarT/articles/05-1-review-distribution-aware.html#sec-music)).
+Its full-covariance version is the GLS of the [extensions
+roadmap](https://bastienchassagnol.github.io/DeCovarT/articles/05-3-extensions-roadmap.html#sec-robust-gls).
+The nearest theoretical neighbours of the single-cell DeCovarT are
+`RNA-Sieve` ([Erdmann-Pham et al.
+2021](#ref-erdmann-phamLikelihoodbasedDeconvolutionBulk2021)) and
+`ReDeconv` ([Lu et al. 2025](#ref-luTranscriptomeSizeMatters2025)). Both
+sum independent cells, so the variance is linear in p\_{ji}, but they
+work gene by gene
+([`ReDeconv`](https://bastienchassagnol.github.io/DeCovarT/articles/05-1-review-distribution-aware.html#sec-redeconv)).
+Relative to `MuSiC`, DeCovarT adds two things:
+
+- a likelihood function, hence intervals and tests (likelihood-ratio and
+  boundary tests; [single-cell
+  inference](https://bastienchassagnol.github.io/DeCovarT/articles/02-2-single-cell-inference.html#sec-sc-tests));
+- a multivariate version, which changes the width of the intervals more
+  than the point estimates.
+
 ### Information, overlap, and nested estimators
 
 The average overlap of the cell-type laws predicts how hard a scenario
@@ -694,6 +823,14 @@ p_j. Five nested estimators on the same bulk separate the two.
 
 Table 2: Nested estimators of the composition.
 
+Nested estimators 2 to 4 (diagonal GLS, full-covariance GLS, the
+likelihood) isolate two effects. The step from the diagonal to the
+full-covariance GLS isolates the multivariate weighting. The step from
+the full-covariance GLS to the likelihood isolates the covariance score,
+which is what separates DeCovarT from a GLS regression that assumes no
+distribution. The two coincide when f\_{\mathrm{cov}}\approx0 and
+diverge only when the covariance-derivative term is not negligible.
+
 The frozen covariance of WLS and GLS is \boldsymbol V(\boldsymbol
 p^\ast) at a fixed composition: the barycentre, a practical choice, or
 the true composition, an oracle used to decompose the gain and not an
@@ -712,7 +849,7 @@ to the first cells of type j:
 \frac{\partial\boldsymbol S_B}{\partial
 p_j}\Big\|\_{p_j=0}=2p_j\boldsymbol\Sigma\_{B,j}\Big\|\_{p_j=0}=\boldsymbol
 0, \qquad \frac{\partial\boldsymbol S_W}{\partial
-p_j}\Big\|\_{p_j=0}=\boldsymbol\Sigma\_{W,j} \tag{9}
+p_j}\Big\|\_{p_j=0}=\boldsymbol\Sigma\_{W,j} \tag{14}
 
 (ledger V55c). Under the population law the covariance carries no
 first-order information about a type that is absent: the covariance

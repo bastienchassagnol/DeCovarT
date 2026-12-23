@@ -21,10 +21,8 @@ articles:
   decovart-paper-slides: decovart-paper-slides.html
   notation: notation.html
   R1-bivariate-toy: R1-bivariate-toy.html
-  R2-covariance-driven: R2-covariance-driven.html
-  R2-matched-core: R2-matched-core.html
+  R2-advanced-simulation: R2-advanced-simulation.html
   R3-bivariate-single-cell: R3-bivariate-single-cell.html
-  R4-reference-estimation: R4-reference-estimation.html
   S1-identifiability: S1-identifiability.html
   S2-covariance-inversion: S2-covariance-inversion.html
   S3-scaling: S3-scaling.html
@@ -33,7 +31,7 @@ articles:
   S6-feature-screening-scenario: S6-feature-screening-scenario.html
   S7-single-cell-network-driven: S7-single-cell-network-driven.html
   S9-hierarchical-bridge-scenario: S9-hierarchical-bridge-scenario.html
-last_built: 2026-12-13T21:00Z
+last_built: 2026-12-23T11:24Z
 urls:
   reference: https://bastienchassagnol.github.io/DeCovarT/reference
   article: https://bastienchassagnol.github.io/DeCovarT/articles

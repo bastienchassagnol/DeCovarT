@@ -72,12 +72,10 @@
     <li><a class="dropdown-item" href="../articles/05-3-extensions-roadmap.html"><span class="fa fa-compass"></span> 5.3 · Extensions roadmap: lineages, covariates, modalities</a></li>
     <li><a class="dropdown-item" href="../articles/05-4-mixture-experiments.html"><span class="fa fa-flask-vial"></span> 5.4 · DeCovarT as a mixture model: designed mixture experiments</a></li>
     <li><hr class="dropdown-divider"></li>
-    <li><h6 class="dropdown-header" data-toc-skip>Simulation study (article §2)</h6></li>
-    <li><a class="dropdown-item" href="../articles/R1-bivariate-toy.html"><span class="fa fa-chart-bar"></span> §2.2 · Bivariate toy (J = 2, G = 2)</a></li>
-    <li><a class="dropdown-item" href="../articles/R2-covariance-driven.html"><span class="fa fa-network-wired"></span> §2.3 · Covariance-driven hybrid (J = 3, G = 20)</a></li>
-    <li><a class="dropdown-item" href="../articles/R3-bivariate-single-cell.html"><span class="fa fa-chart-column"></span> §2.2 (single-cell law) · Bivariate toy, single-cell model (J = 2, G = 2)</a></li>
-    <li><a class="dropdown-item" href="../articles/R2-matched-core.html"><span class="fa fa-scale-balanced"></span> §2.4 · Matched core, single-cell and population laws (J = 3, G = 20)</a></li>
-    <li><a class="dropdown-item" href="../articles/R4-reference-estimation.html"><span class="fa fa-sliders"></span> §2.4 (continued) · Reference estimation, regularised covariances (J = 3, G = 20 to 200)</a></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Simulation study</h6></li>
+    <li><a class="dropdown-item" href="../articles/R1-bivariate-toy.html"><span class="fa fa-chart-bar"></span> R1-bivariate-toy</a></li>
+    <li><a class="dropdown-item" href="../articles/R3-bivariate-single-cell.html"><span class="fa fa-chart-column"></span> R3-bivariate-single-cell</a></li>
+    <li><a class="dropdown-item" href="../articles/R2-advanced-simulation.html"><span class="fa fa-scale-balanced"></span> R2-advanced-simulation</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Supplementary appendix</h6></li>
     <li><a class="dropdown-item" href="../articles/S1-identifiability.html"><span class="fa fa-vial"></span> S1 · Identifiability (ch. 1)</a></li>
@@ -116,7 +114,7 @@
       <img src="../logo.svg" class="logo" alt=""><h1>5.1 Deconvolution with reference distributions: a review of methods that use more than the mean</h1>
 
       <p class="author">Bastien Chassagnol</p>
-      <p class="date">13 Dec 2026</p>
+      <p class="date">23 Dec 2026</p>
 
       <small class="dont-index">Source: <a href="https://github.com/bastienchassagnol/DeCovarT/blob/main/vignettes/05-1-review-distribution-aware.qmd" class="external-link"><code>vignettes/05-1-review-distribution-aware.qmd</code></a></small>
       <div class="d-none name"><code></code></div>
@@ -180,8 +178,8 @@ Figure 1: Deconvolution methods that use more than the reference mean, grouped 
 <blockquote>
 <p><strong>Notation used in this vignette</strong></p>
 <p>A symbol absent from these groups is defined in this vignette, with one meaning. The full table is the <a href="notation.html">notation article</a>.</p>
-<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="d2c0d806-23bc-4fa4-965f-538cc974c432">
-<div id="d2c0d806-23bc-4fa4-965f-538cc974c432" class="cell" data-tags="[&quot;notation-indices&quot;,&quot;embed&quot;]">
+<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="bb476800-5498-4803-a2e6-733e553ad505">
+<div id="bb476800-5498-4803-a2e6-733e553ad505" class="cell" data-tags="[&quot;notation-indices&quot;,&quot;embed&quot;]">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="table caption-top">
 <caption>Indices. The scalar <span class="math inline">R</span> is the number of reference donors.</caption>
@@ -226,8 +224,8 @@ Figure 1: Deconvolution methods that use more than the reference mean, grouped 
 </div>
 </div>
 </div>
-<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="f985d752-d882-4f82-90b8-5ee603034316">
-<div id="f985d752-d882-4f82-90b8-5ee603034316" class="cell" data-tags="[&quot;notation-ratios&quot;,&quot;embed&quot;]">
+<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="b414c548-5551-4efa-8f30-c3d5cd305dfd">
+<div id="b414c548-5551-4efa-8f30-c3d5cd305dfd" class="cell" data-tags="[&quot;notation-ratios&quot;,&quot;embed&quot;]">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="table caption-top">
 <caption>Cell fractions and transcript fractions.</caption>
@@ -281,8 +279,8 @@ Figure 1: Deconvolution methods that use more than the reference mean, grouped 
 </div>
 </div>
 </div>
-<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="5136d760-553b-4592-b63e-ee902e325af9">
-<div id="5136d760-553b-4592-b63e-ee902e325af9" class="cell" data-tags="[&quot;notation-means&quot;,&quot;embed&quot;]">
+<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="eff5a1c5-83c1-4cb3-9420-c68b58c33081">
+<div id="eff5a1c5-83c1-4cb3-9420-c68b58c33081" class="cell" data-tags="[&quot;notation-means&quot;,&quot;embed&quot;]">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="table caption-top">
 <caption>Purified profiles and per-cell means of raw counts.</caption>
@@ -333,8 +331,8 @@ Figure 1: Deconvolution methods that use more than the reference mean, grouped 
 </div>
 </div>
 </div>
-<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="9cae1df9-ef71-49c1-9acf-172feb9eddec">
-<div id="9cae1df9-ef71-49c1-9acf-172feb9eddec" class="cell" data-tags="[&quot;notation-biological&quot;,&quot;embed&quot;]">
+<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="a37311f7-473b-4a9c-b80f-c443dc5c7aa7">
+<div id="a37311f7-473b-4a9c-b80f-c443dc5c7aa7" class="cell" data-tags="[&quot;notation-biological&quot;,&quot;embed&quot;]">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="table caption-top">
 <caption>Gene–gene covariance within a type, and variation across donors or types.</caption>
@@ -421,8 +419,8 @@ Figure 1: Deconvolution methods that use more than the reference mean, grouped 
 </div>
 </div>
 </div>
-<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="1782cd7c-3d28-4d8e-a699-9a8dbc22d0cf">
-<div id="1782cd7c-3d28-4d8e-a699-9a8dbc22d0cf" class="cell" data-tags="[&quot;notation-technical&quot;,&quot;embed&quot;]">
+<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="cd5529e6-55df-4c17-b5c4-05a8b3eaaedf">
+<div id="cd5529e6-55df-4c17-b5c4-05a8b3eaaedf" class="cell" data-tags="[&quot;notation-technical&quot;,&quot;embed&quot;]">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="table caption-top">
 <caption>Size factors, capture efficiencies, and measurement noise.</caption>
@@ -489,8 +487,8 @@ Figure 1: Deconvolution methods that use more than the reference mean, grouped 
 </div>
 </div>
 </div>
-<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="ddc5b129-da30-4b6b-b5cc-4f641e5a4e12">
-<div id="ddc5b129-da30-4b6b-b5cc-4f641e5a4e12" class="cell" data-tags="[&quot;notation-bulk&quot;,&quot;embed&quot;]">
+<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="7e56632e-fd2c-43d4-904c-15042e6f9377">
+<div id="7e56632e-fd2c-43d4-904c-15042e6f9377" class="cell" data-tags="[&quot;notation-bulk&quot;,&quot;embed&quot;]">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="table caption-top">
 <caption>The bulk profile and the two reference paradigms. Neither is a gold-standard reference.</caption>
@@ -571,7 +569,7 @@ Figure 1: Deconvolution methods that use more than the reference mean, grouped 
 <section class="level3"><h4 id="sec-discrete-counts">Discrete counts<a class="anchor" aria-label="anchor" href="#sec-discrete-counts"></a>
 </h4>
 <p>A multinomial (or Dirichlet–multinomial) model treats <span class="math inline">\boldsymbol{y}_{\cdot i}</span> as integer reads that sum to a library size. <code>ISOpureR</code> implements a hierarchical multinomial–Dirichlet purification of mixed tumour profiles <span class="citation" data-cites="anghelISOpureRImplementationComputational2015">(<a href="#ref-anghelISOpureRImplementationComputational2015" role="doc-biblioref">Anghel et al. 2015</a>)</span>. <code>BayesPrism</code> is the multinomial model with a single-cell prior (<a href="#sec-bayes-cts" class="quarto-xref">Sec. 4.1</a>). <code>DeconV</code> instead uses Poisson aggregation from single-cell to bulk (sums of independent Poissons remain Poisson) and returns interval estimates of <span class="math inline">\boldsymbol{p}_{\cdot i}</span> <span class="citation" data-cites="gynterDeconvProbabilisticCellType2023">(<a href="#ref-gynterDeconvProbabilisticCellType2023" role="doc-biblioref">Gynter et al. 2023</a>)</span> (<a href="#sec-deconv" class="quarto-xref">Sec. 2.5.8</a>). <code>RCTD</code> is a Poisson–log-normal <strong>mixture</strong> of reads (<a href="#sec-rctd" class="quarto-xref">Sec. 2.5.7</a>).</p>
-<p>Over-dispersed, correlated counts are the domain of the multivariate <strong>Poisson–log-normal (PLN)</strong> family: a latent Gaussian vector induces dependence, and a Poisson observation layer yields integer reads <span class="citation" data-cites="chiquetPoissonLognormalModelVersatile2021 chiquetVariationalInferenceSparse2018">(<a href="#ref-chiquetPoissonLognormalModelVersatile2021" role="doc-biblioref">Chiquet et al. 2021</a>, <a href="#ref-chiquetVariationalInferenceSparse2018" role="doc-biblioref">2018</a>)</span>. <strong>ZIPLN</strong> adds a Bernoulli zero-inflation layer for dropout <span class="citation" data-cites="batardiereZeroInflationMultivariatePoisson2025">(<a href="#ref-batardiereZeroInflationMultivariatePoisson2025" role="doc-biblioref">Batardière et al. 2025</a>)</span>. A DeCovarT-style extension would replace <a href="#eq-gaussian-convolution" class="quarto-xref">Eq. 15</a> by a PLN (or ZIPLN) convolution on the latent log-abundance scale, keeping the ILR chart on <span class="math inline">\boldsymbol{p}</span>. A multinomial <strong>logit-normal</strong> on the <em>gene</em> simplex is a different discrete model: it is compositional association, not a cell-type convolution (<a href="05-3-extensions-roadmap.html#sec-logit-normal-compositional">two simplices without convolution</a>).</p>
+<p>Over-dispersed, correlated counts are the domain of the multivariate <strong>Poisson–log-normal (PLN)</strong> family: a latent Gaussian vector induces dependence, and a Poisson observation layer yields integer reads <span class="citation" data-cites="chiquetPoissonLognormalModelVersatile2021 chiquetVariationalInferenceSparse2018">(<a href="#ref-chiquetPoissonLognormalModelVersatile2021" role="doc-biblioref">Chiquet et al. 2021</a>, <a href="#ref-chiquetVariationalInferenceSparse2018" role="doc-biblioref">2018</a>)</span>. <strong>ZIPLN</strong> adds a Bernoulli zero-inflation layer for dropout <span class="citation" data-cites="batardiereZeroInflationMultivariatePoisson2025">(<a href="#ref-batardiereZeroInflationMultivariatePoisson2025" role="doc-biblioref">Batardière et al. 2025</a>)</span>. A DeCovarT-style extension would replace <a href="#eq-gaussian-convolution" class="quarto-xref">Eq. 15</a> by a PLN (or ZIPLN) convolution on the latent log-abundance scale, keeping the ILR transformation on <span class="math inline">\boldsymbol{p}</span>. A multinomial <strong>logit-normal</strong> on the <em>gene</em> simplex is a different discrete model: it is compositional association, not a cell-type convolution (<a href="05-3-extensions-roadmap.html#sec-logit-normal-compositional">two simplices without convolution</a>).</p>
 <div style="page-break-after: always;"></div>
 </section></section></section><section class="section level2"><h2 id="sec-methods">Second-generation deconvolution: univariate versus multivariate<a class="anchor" aria-label="anchor" href="#sec-methods"></a>
 </h2>
@@ -1015,7 +1013,7 @@ y_{gi}\sim\mathcal{N}\bigl(n_i(\tilde{\boldsymbol{\mu}}\boldsymbol{p}_{\cdot i})
 <li>
 <strong>Scales.</strong> <code>RNA-Sieve</code> has one free scale, <span class="math inline">n_i</span>, and no extra term for bulk measurement noise: mean <span class="math inline">n_i\tilde{\boldsymbol\mu}\boldsymbol p</span> and variance <span class="math inline">n_i\sigma^2_{gi}</span> share it. DeCovarT frees a mean scale <span class="math inline">c_i=a_in_i</span> and a covariance scale <span class="math inline">\phi_i=a_i^2n_i</span>, so a capture ratio <span class="math inline">a_i\neq1</span> is not read as a number of cells.</li>
 </ol>
-<p>The within-type variance is modelled stochastically in both, gene by gene in <code>RNA-Sieve</code>, as a dense covariance in DeCovarT; neither adds a technical error term. The population law differs more: one latent profile per type, <span class="math inline">\sum_jp_{ji}^{2}\boldsymbol{\Sigma}_j</span>, quadratic in <span class="math inline">\boldsymbol p</span>. DeCovarT already has the Fisher analogue of <code>RNA-Sieve</code>’s intervals, the expected information mapped through the ILR chart (<a href="01-2-population-inference.html#sec-interior">interior intervals</a>), undefined on a face of the simplex. A Godambe correction matters only if the Gaussian law is misspecified (counts, protocol shift, omitted types); its one-column construction is a proposal, not implemented (<a href="01-2-population-inference.html#sec-sandwich">sandwich for a misspecified convolution</a>). It replaces neither the boundary tests nor <code><a href="../reference/reference_bootstrap_population.html">reference_bootstrap_population()</a></code>, the resampling counterpart of the noisy-reference term.</p>
+<p>The within-type variance is modelled stochastically in both, gene by gene in <code>RNA-Sieve</code>, as a dense covariance in DeCovarT; neither adds a technical error term. The population law differs more: one latent profile per type, <span class="math inline">\sum_jp_{ji}^{2}\boldsymbol{\Sigma}_j</span>, quadratic in <span class="math inline">\boldsymbol p</span>. DeCovarT already has the Fisher analogue of <code>RNA-Sieve</code>’s intervals, the expected information mapped through the ILR transformation (<a href="01-2-population-inference.html#sec-interior">interior intervals</a>), undefined on a face of the simplex. A Godambe correction matters only if the Gaussian law is misspecified (counts, protocol shift, omitted types); its one-column construction is a proposal, not implemented (<a href="01-2-population-inference.html#sec-sandwich">sandwich for a misspecified convolution</a>). It replaces neither the boundary tests nor <code><a href="../reference/reference_bootstrap_population.html">reference_bootstrap_population()</a></code>, the resampling counterpart of the noisy-reference term.</p>
 <p><em>Ladder and errors in variables (<a href="#sec-ladder" class="quarto-xref">Sec. 2.3</a>, <a href="#sec-eiv" class="quarto-xref">Sec. 2.2</a>):</em> rung 4, a composite asymptotic Gaussian; both layers, the response error with a central-limit law over cells and the regressor error in a joint likelihood.</p>
 </section><section class="level3"><h4 id="sec-dwls">DWLS<a class="anchor" aria-label="anchor" href="#sec-dwls"></a>
 </h4>
@@ -1080,7 +1078,7 @@ Figure 7: <code>Bisque</code> <span class="citation" data-cites="jewAccurateEst
 <div class="decovart-callout callout-note">
 <blockquote>
 <p><strong>Perspective</strong></p>
-<p>Not implemented. DeCovarT learns its sample scales inside the likelihood (<a href="02-1-single-cell-generative-optimisation.html#sec-alignment">2.1, alignment</a>; <a href="02-1-single-cell-generative-optimisation.html#sec-profile-newton">2.1, profile Newton</a>). This subsection says what a richer alignment would add.</p>
+<p>Not implemented. DeCovarT learns its sample scales inside the likelihood (<a href="02-1-single-cell-generative-optimisation.html#sec-alignment">2.1, alignment</a>; <a href="02-1-single-cell-generative-optimisation.html#sec-profile-newton">2.1, the implemented fit</a>). This subsection says what a richer alignment would add.</p>
 </blockquote>
 </div>
 </div>
@@ -1176,7 +1174,7 @@ y_{gi}\mid\lambda_{gi}\sim\mathrm{Poisson}(L_i\lambda_{gi}),
 Figure 10: <code>RCTD</code> estimation. Stage 1 identifies the gene-wise platform ratio from a pseudobulk of all samples; stage 2 fits each sample by sequential quadratic programming on the unnormalised weights <span class="math inline">w_{ji}=p_{ji}e^{\alpha_i}</span>.
 </figcaption></figure>
 </div>
-<p>The fit is two-stage because <span class="math inline">\tilde{\boldsymbol{b}}</span> cannot be free inside one sample (<a href="02-1-single-cell-generative-optimisation.html#sec-alignment">alignment scales</a>): stage 1 estimates <span class="math inline">\sigma_\gamma</span> and predicts <span class="math inline">\gamma_g</span> from one pseudobulk of all spots (supplementary equations 14–19), stage 2 holds it fixed. That is Strategy 4 in its purest form (<a href="02-1-single-cell-generative-optimisation.html#sec-strategy-plugin">plug-in scales</a>). Stage 2 maximises a non-convex Poisson–log-normal likelihood in <span class="math inline">w_{ji}=p_{ji}e^{\alpha_i}\ge0</span> by sequential quadratic programming: the Hessian is replaced by its positive-semidefinite part and each step is a constrained quadratic programme with step size <span class="math inline">0.3</span>. Zeros on the orthant boundary are native to that formulation, which suits spots with few types. DeCovarT instead maps <span class="math inline">\boldsymbol{p}</span> to the ILR chart and takes Newton–Raphson steps with the analytic score and Hessian of a Gaussian law.</p>
+<p>The fit is two-stage because <span class="math inline">\tilde{\boldsymbol{b}}</span> cannot be free inside one sample (<a href="02-1-single-cell-generative-optimisation.html#sec-alignment">alignment scales</a>): stage 1 estimates <span class="math inline">\sigma_\gamma</span> and predicts <span class="math inline">\gamma_g</span> from one pseudobulk of all spots (supplementary equations 14–19), stage 2 holds it fixed. That is Strategy 4 in its purest form (<a href="02-1-single-cell-generative-optimisation.html#sec-strategy-plugin">plug-in scales</a>). Stage 2 maximises a non-convex Poisson–log-normal likelihood in <span class="math inline">w_{ji}=p_{ji}e^{\alpha_i}\ge0</span> by sequential quadratic programming: the Hessian is replaced by its positive-semidefinite part and each step is a constrained quadratic programme with step size <span class="math inline">0.3</span>. Zeros on the orthant boundary are native to that formulation, which suits spots with few types. DeCovarT instead transforms <span class="math inline">\boldsymbol{p}</span> to ILR coordinates and takes Newton–Raphson steps with the analytic score and Hessian of a Gaussian law.</p>
 <p><em>Ladder and errors in variables (<a href="#sec-ladder" class="quarto-xref">Sec. 2.3</a>, <a href="#sec-eiv" class="quarto-xref">Sec. 2.2</a>):</em> rung 7, a Poisson–log-normal GLMM; response error only; the reference means are plugged in and the platform effect is predicted in stage 1, then held fixed.</p>
 </section><section class="level3"><h4 id="sec-deconv">DeconV<a class="anchor" aria-label="anchor" href="#sec-deconv"></a>
 </h4>
@@ -1212,6 +1210,19 @@ y_{gi}\sim\mathcal{N}\Bigl(\sum_jf_{ji}\tilde\mu_{gj},\ c\sum_jf_{ji}\sigma^{2}_
 <p><strong>Caveats.</strong> About 100 signature genes per type are chosen by a <span class="math inline">t</span>-test against every other type (<span class="math inline">P&lt;0.05</span>, no multiplicity correction), a fold change of at least 2 and the smallest coefficient of variation (<a href="03-1-feature-selection.html#sec-fs-review">feature-selection review</a>); the synthetic benchmarks draw bulk and reference from the same single-cell source, as the authors acknowledge.</p>
 <p><strong>Against single-cell DeCovarT.</strong> <code>ReDeconv</code> is the closest published analogue of the single-cell law. Both start from fixed numbers of cells per type and apply the central limit theorem within each type, so both variances are linear in the counts. With <span class="math inline">(\boldsymbol f,c)</span> free, the law <a href="#eq-redeconv" class="quarto-xref">Eq. 11</a> is exactly the diagonal of the single-cell law, reparametrised: mean scale <span class="math inline">\sum_jf_{ji}</span>, composition <span class="math inline">\boldsymbol f_{\cdot i}/\sum_jf_{ji}</span> and covariance scale <span class="math inline">c\sum_jf_{ji}</span> (<!-- chk: V55h -->ledger V55h). Three things separate them: DeCovarT keeps the gene–gene covariance <span class="math inline">\boldsymbol\Sigma_{W,j}</span> where <code>ReDeconv</code> keeps its diagonal; DeCovarT maximises the Gaussian likelihood, with its determinant and covariance terms, where the <code>ReDeconv</code> package solves the quasi-score. Both plug the reference moments in; DeCovarT offers a reference bootstrap to measure what that costs.</p>
 <p><em>Ladder and errors in variables (<a href="#sec-ladder" class="quarto-xref">Sec. 2.3</a>, <a href="#sec-eiv" class="quarto-xref">Sec. 2.2</a>):</em> rung 4; response error only, with a central-limit law over cells; the reference is plugged in.</p>
+</section><section class="level3"><h4 id="sec-univariate-direction">Ignoring gene correlation: which way does the interval err?<a class="anchor" aria-label="anchor" href="#sec-univariate-direction"></a>
+</h4>
+<p>The direction of the error depends on the geometry of the markers. Take one coefficient <span class="math inline">\beta</span>.</p>
+<ol type="1">
+<li>The true model is <span class="math inline">\boldsymbol y=\boldsymbol x\beta+\boldsymbol e</span> with <span class="math inline">\operatorname{Cov}(\boldsymbol e)=\boldsymbol\Sigma</span>.</li>
+<li>The univariate approach assumes independent genes, with <span class="math inline">\boldsymbol D=\operatorname{diag}(\boldsymbol\Sigma)</span> and <span class="math inline">\hat\beta=(\boldsymbol x^{\top}\boldsymbol D^{-1}\boldsymbol x)^{-1}\boldsymbol x^{\top}\boldsymbol D^{-1}\boldsymbol y</span>.</li>
+<li>Its true variance is the sandwich <span class="math inline">\operatorname{Var}(\hat\beta)=(\boldsymbol x^{\top}\boldsymbol D^{-1}\boldsymbol x)^{-2}\,\boldsymbol x^{\top}\boldsymbol D^{-1}\boldsymbol\Sigma\boldsymbol D^{-1}\boldsymbol x</span>.</li>
+<li>The variance it announces is <span class="math inline">(\boldsymbol x^{\top}\boldsymbol D^{-1}\boldsymbol x)^{-1}</span>.</li>
+<li>The ratio of the true to the announced variance is <span class="math inline">R=\boldsymbol x^{\top}\boldsymbol D^{-1}\boldsymbol\Sigma\boldsymbol D^{-1}\boldsymbol x\,/\,\boldsymbol x^{\top}\boldsymbol D^{-1}\boldsymbol x</span>.</li>
+<li>For two genes of variance <span class="math inline">\sigma^2</span> and correlation <span class="math inline">\rho</span>, <span class="math inline">R=1+\rho</span> if <span class="math inline">\boldsymbol x=(1,1)</span> and <span class="math inline">R=1-\rho</span> if <span class="math inline">\boldsymbol x=(1,-1)</span> (ledger V48f). <!-- chk: V48f V47g V25c -->
+</li>
+</ol>
+<p>Positively correlated markers that move together with the cell type (<span class="math inline">R=1+\rho</span>) make the independent-gene interval too narrow. Markers that move in opposite directions (<span class="math inline">R=1-\rho</span>) make it too wide. The same ratio holds asymptotically for <span class="math inline">\hat{\boldsymbol p}</span>, because the Mahalanobis term dominates the information (<a href="02-2-single-cell-inference.html#thm-sc-small-dispersion">small-dispersion theorem</a>). The advanced simulation of <a href="R2-advanced-simulation.html#sec-mc-ladder">R2</a> is the second case: on the child contrasts, whose markers move in opposite directions, the independent-gene WLS announces an SD 4.5% to 13% larger than its true spread, the <span class="math inline">1-\rho</span> direction.</p>
 </section></section><section class="level2"><h3 id="sec-multivariate">Multivariate methods: gene–gene covariance<a class="anchor" aria-label="anchor" href="#sec-multivariate"></a>
 </h3>
 <section class="level3"><h4 id="sec-decals">DECALS<a class="anchor" aria-label="anchor" href="#sec-decals"></a>
@@ -1282,6 +1293,66 @@ Figure 13: <code>MEAD</code> <span class="citation" data-cites="xieStatisticalI
 <li>
 <code>RCTD</code> is a read-level mixture with gene-wise random effects (rung 7), not a type-level covariance.</li>
 </ul>
+<p>Several of these methods do not treat the single-cell reference as a fixed truth: they adapt it to the bulk (<a href="#tbl-adapt-reference" class="quarto-xref">Table 4</a>). The methods differ, but using the bulk to improve the reference is an established principle. <code>RNA-Sieve</code> is the closest probabilistic precedent of DeCovarT: both maximise a likelihood of the bulk that is built from reference moments. The adaptation in DeCovarT is the bulk-likelihood selection of the shrinkage intensity <span class="math inline">\lambda</span> (<a href="03-2-covariance-network-estimation.html#sec-cov-bulk-selection">bulk likelihood or held-out cells</a>).</p>
+<div id="tbl-adapt-reference" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-adapt-reference-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table 4: Methods that adapt the single-cell reference to the bulk.
+</figcaption><div aria-describedby="tbl-adapt-reference-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="table caption-top">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead><tr class="header">
+<th>Method</th>
+<th>How the reference is adapted to the bulk</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>
+<code>RNA-Sieve</code> <span class="citation" data-cites="erdmann-phamLikelihoodbasedDeconvolutionBulk2021">(<a href="#ref-erdmann-phamLikelihoodbasedDeconvolutionBulk2021" role="doc-biblioref">Erdmann-Pham et al. 2021</a>)</span>
+</td>
+<td>alternating optimisation that refines the reference means together with the compositions</td>
+</tr>
+<tr class="even">
+<td>
+<code>Bisque</code> <span class="citation" data-cites="jewAccurateEstimationCell2020">(<a href="#ref-jewAccurateEstimationCell2020" role="doc-biblioref">Jew et al. 2020</a>)</span>
+</td>
+<td>gene-specific transformation of the expression, to correct the technology</td>
+</tr>
+<tr class="odd">
+<td>
+<code>deMixSC</code> <span class="citation" data-cites="guoDeMixSCDeconvolutionFramework2023">(<a href="#ref-guoDeMixSCDeconvolutionFramework2023" role="doc-biblioref">Guo et al. 2023</a>)</span>
+</td>
+<td>cross-platform correction on matched data, then iterative update of the weights</td>
+</tr>
+<tr class="even">
+<td>
+<code>DWLS</code> <span class="citation" data-cites="tsoucasAccurateEstimationCelltype2019">(<a href="#ref-tsoucasAccurateEstimationCelltype2019" role="doc-biblioref">Tsoucas et al. 2019</a>)</span>
+</td>
+<td>iterative update of the gene weights from the estimated expression</td>
+</tr>
+<tr class="odd">
+<td>
+<code>MuSiC</code> <span class="citation" data-cites="wangBulkTissueCell2019">(<a href="#ref-wangBulkTissueCell2019" role="doc-biblioref">Wang et al. 2019</a>)</span>
+</td>
+<td>gene weights by stability, updated on the mixture</td>
+</tr>
+<tr class="even">
+<td>
+<code>ReDeconv</code> <span class="citation" data-cites="luTranscriptomeSizeMatters2025">(<a href="#ref-luTranscriptomeSizeMatters2025" role="doc-biblioref">Lu et al. 2025</a>)</span>
+</td>
+<td>transcriptome size, gene length and expression variance</td>
+</tr>
+<tr class="odd">
+<td>DeCovarT</td>
+<td>shrinkage intensity of the covariance, chosen by the bulk likelihood</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
 <p>For a single-cell reference the bulk is a physical sum of cells, and the variance becomes linear in <span class="math inline">p_{ji}</span>, as in <code>RNA-Sieve</code>: rung 4 with a dense covariance. The strategies that rebuild DeCovarT for that reference, and the three-layer law that combines within- and between-donor covariances, are in the <a href="02-1-single-cell-generative-optimisation.html#sec-strategies">single-cell generative vignette</a>; the model retained for real data is in the <a href="01-2-population-inference.html#sec-final-choice">MLE vignette</a>.</p>
 <div style="page-break-after: always;"></div>
 </section></section><section class="section level2"><h2 id="sec-cts-given-p">Cell-type-specific moments when the composition is known<a class="anchor" aria-label="anchor" href="#sec-cts-given-p"></a>
@@ -1393,7 +1464,7 @@ Figure 14: Two inverse problems on the same convolution. DeCovarT estimates p g
 </tr>
 <tr class="even">
 <td>Estimator</td>
-<td>Constrained MLE on the ILR chart</td>
+<td>Constrained MLE on the ILR transformation</td>
 <td>Posterior mean / Wiener gain</td>
 <td>Gene-wise OLS, then pairwise LS, then SCAD</td>
 </tr>
@@ -1487,7 +1558,7 @@ e_{gi}\sim\mathcal{N}(0,\sigma_g^{2}),
 <p><strong><code>BayesPrism</code></strong> places a multinomial likelihood on bulk counts with a patient-derived single-cell prior and infers proportions and sample-level profiles jointly by Gibbs sampling <span class="citation" data-cites="chuCellTypeGeneExpression2022">(<a href="#ref-chuCellTypeGeneExpression2022" role="doc-biblioref">Chu et al. 2022</a>)</span>. The multinomial is the Poisson measurement model conditioned on the library size (<a href="03-3-measurement-expression-models.html#sec-poisson-measurement">3.3, Poisson measurement</a>), so <code>BayesPrism</code> is the count-scale member of this family. When the reference is updated, the non-malignant profiles pooled across bulks deviate from the single-cell profiles by gene-wise fold changes with a weak, zero-mean log-normal prior (<span class="math inline">\sigma=2</span>, pp. 5–6): a gene-wise random effect that absorbs platform factors, as <span class="math inline">\gamma_g</span> does in <code>RCTD</code> (our reading). The read model has no overdispersion, and genes are coupled only through the multinomial total.</p>
 <div id="tbl-bayes-cts" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-bayes-cts-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table 4: Bayesian methods for cell-type-specific profiles. None models a <span class="math inline">G\times G</span> gene–gene covariance.
+Table 5: Bayesian methods for cell-type-specific profiles. None models a <span class="math inline">G\times G</span> gene–gene covariance.
 </figcaption><div aria-describedby="tbl-bayes-cts-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="table caption-top" style="width:100%;">
 <colgroup>
@@ -1647,7 +1718,7 @@ N_{j,gi},T_{gi}\sim\log_2\text{-normal}.
 <p><strong><code>ISOpureR</code></strong> places a multinomial on the discretised tumour profile, with probability vector <span class="math inline">\alpha_i\boldsymbol{c}_i+\sum_r\omega_{ri}\boldsymbol{x}^{\mathrm{ref}}_r</span>: the normal part is a convex combination of individual reference <strong>samples</strong>, the cancer profile <span class="math inline">\boldsymbol{c}_i</span> is shrunk towards a cohort mean by a Dirichlet prior, and the estimate is a MAP by block coordinate descent <span class="citation" data-cites="anghelISOpureRImplementationComputational2015">(<a href="#ref-anghelISOpureRImplementationComputational2015" role="doc-biblioref">Anghel et al. 2015</a>)</span>. Genes are coupled through the multinomial simplex; there is no overdispersion. Its <span class="math inline">\alpha_i</span> is a fraction of transcripts.</p>
 <div id="tbl-semi-reference" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-semi-reference-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table 5: Semi-reference methods. The extension of DeCovarT to one unknown component is outlined in the <a href="05-3-extensions-roadmap.html#sec-semi-reference">extensions roadmap</a>.
+Table 6: Semi-reference methods. The extension of DeCovarT to one unknown component is outlined in the <a href="05-3-extensions-roadmap.html#sec-semi-reference">extensions roadmap</a>.
 </figcaption><div aria-describedby="tbl-semi-reference-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="table caption-top">
 <colgroup>
@@ -1761,7 +1832,7 @@ Figure 20: <code>swCAM</code> read as a probabilistic model (our reading, not t
 </h2>
 <div id="tbl-synthesis" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-synthesis-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table 6: Where second-order information enters each method. “Quadratic” and “linear” refer to the weight of a type’s variance in the bulk variance (<span class="math inline">p_{ji}^{2}</span> for a random population profile, <span class="math inline">p_{ji}</span> for independent cells).
+Table 7: Where second-order information enters each method. “Quadratic” and “linear” refer to the weight of a type’s variance in the bulk variance (<span class="math inline">p_{ji}^{2}</span> for a random population profile, <span class="math inline">p_{ji}</span> for independent cells).
 </figcaption><div aria-describedby="tbl-synthesis-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="table caption-top">
 <colgroup>
@@ -2336,34 +2407,6 @@ Xie, Dongyue, Lin Gui, and Jingshu Wang. 2026. <span>‘Statistical Inference fo
 
 
 
-  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script><script src="mermaid-init.js"></script><script>
-(function () {
-  var TOC_LEVELS = 4;
-  if (!window.Toc || !window.Toc.helpers) return;
-  var h = window.Toc.helpers;
-  h.getHeadings = function ($scope, topLevel) {
-    var sel = [];
-    for (var l = topLevel; l < topLevel + TOC_LEVELS && l <= 6; l++) sel.push("h" + l);
-    return this.findOrFilter($scope, sel.join(","));
-  };
-  h.populateNav = function ($topContext, topLevel, $headings) {
-    var helpers = this, stack = [];
-    $headings.each(function (i, el) {
-      var level = helpers.getNavLevel(el);
-      var $item = helpers.generateNavItem(el);
-      while (stack.length && stack[stack.length - 1].level >= level) stack.pop();
-      if (!stack.length) {
-        $topContext.append($item);
-      } else {
-        var $parent = stack[stack.length - 1].$item;
-        var $list = $parent.children("ul").last();
-        if (!$list.length) $list = helpers.createChildNavList($parent);
-        $list.append($item);
-      }
-      stack.push({ level: level, $item: $item });
-    });
-  };
-})();
-</script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script><script src="../mermaid-init.js"></script><script src="../toc-depth.js"></script>
 </body>
 </html>

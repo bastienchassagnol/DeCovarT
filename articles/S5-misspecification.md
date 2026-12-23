@@ -689,7 +689,7 @@ scenarios](https://bastienchassagnol.github.io/DeCovarT/articles/04-1-synthetic-
 
 Every planned experiment below is run on the frame of the first matched
 core (G=20 genes, J=3 types; replaced in
-[§2.4](https://bastienchassagnol.github.io/DeCovarT/articles/R2-matched-core.md)
+[R2-advanced-simulation](https://bastienchassagnol.github.io/DeCovarT/articles/R2-advanced-simulation.md)
 by a four-type design): the same mean profiles and covariances, and
 B=500 to 1000 independent bulks at exactly the same composition
 \boldsymbol p. Repeated bulks at one \boldsymbol p estimate the
@@ -709,9 +709,7 @@ factors are switched on one at a time on that frame: the observation law
 gene-wise platform ratio \tilde b_g applied to the bulk only, a count
 layer drawn from the fitted simulator of [Section 4](#sec-s5-simulator),
 and semi-synthetic pseudo-bulks whose donors never appear in the
-reference. The reference moments are known in this frame; their
-estimation is the subject of [§2.4, reference
-estimation](https://bastienchassagnol.github.io/DeCovarT/articles/R4-reference-estimation.md).
+reference. The reference moments are known in this frame.
 
 ### S5a — Observation noise model
 

@@ -13,7 +13,7 @@ I\_{p_jp_k}=\frac{c^2}{\phi}\tilde{\boldsymbol{\mu}}\_{\cdot j}^{\top}
 scale blocks are those of
 [`vignette("02-2-single-cell-inference")`](https://bastienchassagnol.github.io/DeCovarT/articles/02-2-single-cell-inference.md)
 (\\I\_{c\phi}=0\\), and the Schur complement removing \\(c,\phi)\\ is
-pushed to the ILR chart by
+pushed to the ILR transformation by
 \\\mathbf{J}\_{\boldsymbol{\psi}}=\mathbf{S}(\boldsymbol{p})\mathbf{V}\\.
 [`vcov_single_cell()`](https://bastienchassagnol.github.io/DeCovarT/reference/vcov_single_cell.md)
 returns the observed counterpart (inverse of minus the profile Hessian).
@@ -70,6 +70,7 @@ Other decovart_inference:
 [`lrt_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/lrt_population.md),
 [`lrt_single_cell()`](https://bastienchassagnol.github.io/DeCovarT/reference/lrt_single_cell.md),
 [`multistart_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/multistart_population.md),
+[`propagate_reference_single_cell()`](https://bastienchassagnol.github.io/DeCovarT/reference/propagate_reference_single_cell.md),
 [`reference_bootstrap_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/reference_bootstrap_population.md),
 [`reference_bootstrap_single_cell()`](https://bastienchassagnol.github.io/DeCovarT/reference/reference_bootstrap_single_cell.md),
 [`restricted_mle_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/restricted_mle_population.md),

@@ -1,6 +1,6 @@
 # Isometric logistic transform (ILR coordinates to the simplex)
 
-Inverse isometric log-ratio map
+Inverse isometric log-ratio transformation
 \\\boldsymbol{\psi}:\boldsymbol{z}\mapsto\boldsymbol{p}\\ with a Helmert
 basis \\\mathbf{V}\\, \$\$ \boldsymbol{p} =
 \operatorname{softmax}(\mathbf{V}\boldsymbol{z}) =

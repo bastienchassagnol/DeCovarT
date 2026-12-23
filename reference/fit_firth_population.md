@@ -1,11 +1,12 @@
 # Firth-penalised DeCovarT fit
 
 Maximises \\\ell(\boldsymbol{\rho})+\tfrac12\log\det
-I\_{\boldsymbol{\rho}}\\ on the ILR chart. The penalty is Jeffreys'
-prior for the expected Fisher information of one bulk column; extra
-replicate columns add only a constant, so they do not change the penalty
-gradient. The returned Wald covariance is that information multiplied by
-the number of columns and evaluated at the penalised estimate.
+I\_{\boldsymbol{\rho}}\\ on the ILR transformation. The penalty is
+Jeffreys' prior for the expected Fisher information of one bulk column;
+extra replicate columns add only a constant, so they do not change the
+penalty gradient. The returned Wald covariance is that information
+multiplied by the number of columns and evaluated at the penalised
+estimate.
 
 The penalty is differentiated numerically. The log-likelihood score
 stays analytic. This is not an exact removal of the \\O(N^{-1})\\ bias:
@@ -83,6 +84,7 @@ Other decovart_inference:
 [`lrt_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/lrt_population.md),
 [`lrt_single_cell()`](https://bastienchassagnol.github.io/DeCovarT/reference/lrt_single_cell.md),
 [`multistart_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/multistart_population.md),
+[`propagate_reference_single_cell()`](https://bastienchassagnol.github.io/DeCovarT/reference/propagate_reference_single_cell.md),
 [`reference_bootstrap_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/reference_bootstrap_population.md),
 [`reference_bootstrap_single_cell()`](https://bastienchassagnol.github.io/DeCovarT/reference/reference_bootstrap_single_cell.md),
 [`restricted_mle_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/restricted_mle_population.md),

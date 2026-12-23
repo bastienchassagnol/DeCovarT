@@ -2,9 +2,9 @@
 
 > **Scope**
 >
-> A design, not a run: no result is reported. The first matched core
-> (version 3 of
-> [§2.4](https://bastienchassagnol.github.io/DeCovarT/articles/R2-matched-core.md))
+> A design, not a run: no result is reported. The first advanced
+> simulation (version 3 of
+> [R2-advanced-simulation](https://bastienchassagnol.github.io/DeCovarT/articles/R2-advanced-simulation.md))
 > compared the population and single-cell laws by making their
 > covariances equal at one anchor composition; the current one fits the
 > single-cell law alone. This appendix plans the second comparison: a
@@ -97,7 +97,7 @@ layers with independent normal vectors; both give the same law.
   \boldsymbol S_B(\boldsymbol p) is recovered at every composition, not
   only at an anchor (ledger V52b).
 - With \boldsymbol\Sigma\_{B,j}=\boldsymbol 0 (one replicate) the
-  single-cell law of the matched core is recovered.
+  single-cell law of the advanced simulation is recovered.
 - The covariance derivative mixes both layers, \partial\boldsymbol
   V/\partial
   p_j=2p_j\boldsymbol\Sigma\_{B,j}+\boldsymbol\Sigma\_{W,j}/n, so the
@@ -108,7 +108,7 @@ layers with independent normal vectors; both give the same law.
 
 | Factor | Levels |
 |----|----|
-| Genes, types, means, compositions | as in the first matched core: G=20, J=3, the Gram with cosines 0.9 and 0.1, three compositions |
+| Genes, types, means, compositions | as in the first advanced simulation: G=20, J=3, the Gram with cosines 0.9 and 0.1, three compositions |
 | Between-replicate covariances \boldsymbol\Sigma\_{B,j} | the core covariances (factor base perturbed to a target covariance share) |
 | Within-replicate covariances \boldsymbol\Sigma\_{W,j} | a controlled multiple of \boldsymbol\Sigma\_{B,j}, or an independent factor family ([4.3](https://bastienchassagnol.github.io/DeCovarT/articles/04-3-covariance-structures.md)) |
 | Cells per bulk n | 10, 10^2, 10^3, 10^4, \infty (population law) |

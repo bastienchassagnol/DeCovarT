@@ -71,12 +71,10 @@
     <li><a class="dropdown-item" href="../articles/05-3-extensions-roadmap.html"><span class="fa fa-compass"></span> 5.3 · Extensions roadmap: lineages, covariates, modalities</a></li>
     <li><a class="dropdown-item" href="../articles/05-4-mixture-experiments.html"><span class="fa fa-flask-vial"></span> 5.4 · DeCovarT as a mixture model: designed mixture experiments</a></li>
     <li><hr class="dropdown-divider"></li>
-    <li><h6 class="dropdown-header" data-toc-skip>Simulation study (article §2)</h6></li>
-    <li><a class="dropdown-item" href="../articles/R1-bivariate-toy.html"><span class="fa fa-chart-bar"></span> §2.2 · Bivariate toy (J = 2, G = 2)</a></li>
-    <li><a class="dropdown-item" href="../articles/R2-covariance-driven.html"><span class="fa fa-network-wired"></span> §2.3 · Covariance-driven hybrid (J = 3, G = 20)</a></li>
-    <li><a class="dropdown-item" href="../articles/R3-bivariate-single-cell.html"><span class="fa fa-chart-column"></span> §2.2 (single-cell law) · Bivariate toy, single-cell model (J = 2, G = 2)</a></li>
-    <li><a class="dropdown-item" href="../articles/R2-matched-core.html"><span class="fa fa-scale-balanced"></span> §2.4 · Matched core, single-cell and population laws (J = 3, G = 20)</a></li>
-    <li><a class="dropdown-item" href="../articles/R4-reference-estimation.html"><span class="fa fa-sliders"></span> §2.4 (continued) · Reference estimation, regularised covariances (J = 3, G = 20 to 200)</a></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Simulation study</h6></li>
+    <li><a class="dropdown-item" href="../articles/R1-bivariate-toy.html"><span class="fa fa-chart-bar"></span> R1-bivariate-toy</a></li>
+    <li><a class="dropdown-item" href="../articles/R3-bivariate-single-cell.html"><span class="fa fa-chart-column"></span> R3-bivariate-single-cell</a></li>
+    <li><a class="dropdown-item" href="../articles/R2-advanced-simulation.html"><span class="fa fa-scale-balanced"></span> R2-advanced-simulation</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Supplementary appendix</h6></li>
     <li><a class="dropdown-item" href="../articles/S1-identifiability.html"><span class="fa fa-vial"></span> S1 · Identifiability (ch. 1)</a></li>
@@ -115,7 +113,7 @@
       <img src="../logo.svg" class="logo" alt=""><h1>Appendix S7: single-cell scenario with gene networks and technical factors (perspective)</h1>
 
       <p class="author">Bastien Chassagnol</p>
-      <p class="date">13 Dec 2026</p>
+      <p class="date">23 Dec 2026</p>
 
       <small class="dont-index">Source: <a href="https://github.com/bastienchassagnol/DeCovarT/blob/main/vignettes/S7-single-cell-network-driven.qmd" class="external-link"><code>vignettes/S7-single-cell-network-driven.qmd</code></a></small>
       <div class="d-none name"><code></code></div>
@@ -141,11 +139,11 @@
 <li>its bulks were mean-information dominated: with <span class="math inline">10^3</span> to <span class="math inline">10^5</span> cells the mean part of the information grows with <span class="math inline">n_i</span> and the covariance part does not (<a href="02-3-population-single-cell-bridge.html#sec-bridge-fisher">2.3</a>);</li>
 <li>the package no longer draws cell counts: <code><a href="../reference/simulate_bulk_from_cells.html">simulate_bulk_from_cells()</a></code> now sets <span class="math inline">m_{ji}=n_ip_{ji}</span> by the largest-remainder rule (<code><a href="../reference/fixed_cell_counts.html">fixed_cell_counts()</a></code>).</li>
 </ul>
-<p>The questions it asked are now split. The matched core (<a href="R2-matched-core.html">§2.4</a>) measures, at fixed composition, known scales and a designed covariance share of the information, what each estimator gains from the covariance; the reference-estimation experiment (<a href="R4-reference-estimation.html">§2.4, reference estimation</a>) estimates the covariances; the technical factors become the stress test planned in <a href="#sec-s7-stress" class="quarto-xref">Sec. 5</a>, on top of the core.</p>
+<p>The questions it asked are now split. The advanced simulation (<a href="R2-advanced-simulation.html">R2-advanced-simulation</a>) measures, at fixed composition, known scales and a designed covariance share of the information, what each estimator gains from the covariance; the technical factors become the stress test planned in <a href="#sec-s7-stress" class="quarto-xref">Sec. 5</a>, on top of the core.</p>
 </blockquote>
 </div>
 </div>
-<p>The bivariate toy and the covariance-driven scenario use a population reference: every cell type is one purified Gaussian profile, and the bulk is their convolution. This scenario uses a <strong>single-cell</strong> reference: the bulk is the sum of <span class="math inline">n_i</span> cells, each drawn from the law of its type, and DeCovarT fits the single-cell model with its two scales profiled out (<a href="02-1-single-cell-generative-optimisation.html#sec-profile-newton">single-cell model</a>). The <span class="math inline">J=4</span> cell types form two lineages, types 1–2 and types 3–4, so every type has a close sibling and a distant cousin. Construction, benchmark and plot books live in one script, <code>scripts/fig06_single_cell_hierarchical.R</code> (seed <code>20261024</code>).</p>
+<p>The bivariate toy uses a population reference: every cell type is one purified Gaussian profile, and the bulk is their convolution. This scenario uses a <strong>single-cell</strong> reference: the bulk is the sum of <span class="math inline">n_i</span> cells, each drawn from the law of its type, and DeCovarT fits the single-cell model with its two scales profiled out (<a href="02-1-single-cell-generative-optimisation.html#sec-profile-newton">single-cell model</a>). The <span class="math inline">J=4</span> cell types form two lineages, types 1–2 and types 3–4, so every type has a close sibling and a distant cousin. The archived run used seed <code>20261024</code>; its script is no longer in the repository.</p>
 <div id="fig-single-cell-design" class="quarto-float quarto-figure quarto-figure-center" alt="Five design factors, composition, sibling overlap, cells per bulk, cell sizes and number of genes, each with two levels, combine with the platform scale 1 or 5 into 64 scenarios, each analysed by eight methods.">
 <figure class="quarto-float quarto-float-fig"><div aria-describedby="fig-single-cell-design-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="figures/tikz/fig-single-cell-design.svg" alt="Five design factors, composition, sibling overlap, cells per bulk, cell sizes and number of genes, each with two levels, combine with the platform scale 1 or 5 into 64 scenarios, each analysed by eight methods.">
@@ -416,9 +414,9 @@ Table 3: Methods of the single-cell benchmark.
 <li>
 <strong><code>lsei</code> and NNLS.</strong> The scale <span class="math inline">c=a\,n_i</span> of a single-cell bulk is unknown, so <code>lsei</code>, which fixes it at one, is misspecified here. NNLS followed by renormalisation is the same least squares with a free scale (<span class="math inline">\boldsymbol\beta=c\boldsymbol p</span>); it is also the starting point of DeCovarT and RNA-Sieve. RLM is the robust linear model of Monaco et al., renormalised.</li>
 <li>
-<strong>DeCovarT.</strong> Newton–Raphson and L-BFGS-B maximise the same profile log-likelihood; L-BFGS-B works on the closure chart <span class="math inline">\boldsymbol p=\boldsymbol w/\mathbf1^{\top}\boldsymbol w</span>, <span class="math inline">\boldsymbol w\ge0</span> (<a href="02-1-single-cell-generative-optimisation.html#sec-profile-lbfgsb">L-BFGS-B</a>). Bootstraps refit with the optimiser of the estimate. A boundary estimate (one, two or up to <span class="math inline">J-1</span> zero proportions: a face, an edge or a vertex) has no Wald or ILR interval, for the fractions or the scales, so their coverage for L-BFGS-B is over interior estimates; <code>n_boundary</code> gives the count. Profile intervals refit from the bulk and are reported under Newton–Raphson only.</li>
+<strong>DeCovarT.</strong> Newton–Raphson and L-BFGS-B maximise the same profile log-likelihood; L-BFGS-B works in closure coordinates <span class="math inline">\boldsymbol p=\boldsymbol w/\mathbf1^{\top}\boldsymbol w</span>, <span class="math inline">\boldsymbol w\ge0</span> (<a href="02-1-single-cell-generative-optimisation.html#sec-profile-lbfgsb">L-BFGS-B</a>). Bootstraps refit with the optimiser of the estimate. A boundary estimate (one, two or up to <span class="math inline">J-1</span> zero proportions: a face, an edge or a vertex) has no Wald or ILR interval, for the fractions or the scales, so their coverage for L-BFGS-B is over interior estimates; <code>n_boundary</code> gives the count. Profile intervals refit from the bulk and are reported under Newton–Raphson only.</li>
 <li>
-<strong>Second-generation methods</strong> follow the protocol of the <a href="R2-covariance-driven.html#sec-hybrid-methods">covariance-driven scenario</a>. MEAD and RNA-Sieve read a reference panel of <span class="math inline">R</span> individuals and <span class="math inline">20</span> cells per type and individual, drawn by <code><a href="../reference/simulate_reference_replicates.html">simulate_reference_replicates()</a></code> with its own seed, independent of the bulks.
+<strong>Second-generation methods</strong> run from their authors’ code through <code><a href="../reference/run_competitor_batch.html">run_competitor_batch()</a></code>, with gene selection and preprocessing filters off and the other defaults kept; the Python methods run in the <code>uv</code> project of <code>inst/python/</code> and exchange CSV files with R. MEAD and RNA-Sieve read a reference panel of <span class="math inline">R</span> individuals and <span class="math inline">20</span> cells per type and individual, drawn by <code><a href="../reference/simulate_reference_replicates.html">simulate_reference_replicates()</a></code> with its own seed, independent of the bulks.
 <ul>
 <li>MEAD rescales every reference cell to a unit total, so its proportions are transcript fractions <span class="math inline">q_j=p_jS_j/\sum_kp_kS_k</span>; with <span class="math inline">\boldsymbol S=(1,1,5,5)</span> they differ from the cell fractions. Its intervals are scored against both.</li>
 <li>RNA-Sieve’s released interval code returns <span class="math inline">[0,1]</span> when its averaged Hessian is ill-conditioned (version 0.1.4, <code>stats.py</code>, lines 224 and 234). The runner also returns the two intervals of the paper, recomputed on all genes: Fisher, <span class="math inline">\boldsymbol B^{-1}/G</span>, and Godambe, <span class="math inline">\boldsymbol H^{-1}\boldsymbol B\boldsymbol H^{-\top}/G</span>, with <span class="math inline">\alpha_K=1-\sum_{k&lt;K}\alpha_k</span>. In the dry run (<span class="math inline">N=5</span>), averaged over the 132 scenario and cell-type pairs, the released interval has mean width <span class="math inline">0.91</span> (coverage <span class="math inline">1</span>), the Godambe interval <span class="math inline">0.36</span> (coverage <span class="math inline">0.97</span>) and the Fisher interval <span class="math inline">0.002</span> (coverage <span class="math inline">0.02</span>). The per-gene scores vary far more than the Hessian predicts, since RNA-Sieve’s model is not the generator here, so only the sandwich is calibrated.</li>
@@ -475,7 +473,7 @@ Table 4: Single-cell interval menu.
 </h3>
 <div id="tbl-fig06-run-size" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-fig06-run-size-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table 5: Run-size constants at the top of <code>scripts/fig06_single_cell_hierarchical.R</code>.
+Table 5: Run-size constants of the archived four-type run.
 </figcaption><div aria-describedby="tbl-fig06-run-size-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="table caption-top">
 <colgroup>
@@ -542,8 +540,9 @@ Table 5: Run-size constants at the top of <code>scripts/fig06_single_cell_hiera
 <span><span class="fu">render_figure_from_data</span><span class="op">(</span><span class="st">"ci_width_forest"</span>, <span class="va">plot_data</span>, <span class="st">"output/fig06"</span><span class="op">)</span></span></code></pre></div>
 </details>
 </div>
-<p>The books follow those of the <a href="R2-covariance-driven.html#sec-hybrid-viz">covariance-driven scenario</a>, with these changes:</p>
+<p>The books follow those of the <a href="R1-bivariate-toy.html#sec-bivariate-viz">bivariate toy</a>, with these changes:</p>
 <ul>
+<li>five density books describe the reference instead of the two-gene densities: the signature heatmap (<code>mean_signature.pdf</code>), the graph skeletons (<code>network_topologies.pdf</code>), the scenario descriptors (<code>scenario_metrics.pdf</code>, and as numbers in <code>scenario_metrics_table.pdf</code>), the principal components and the supervised <code>MclustDR</code> plane of the purified profiles (<code>latent_projections.pdf</code>), and the pairwise distances between the purified laws (<code>pairwise_network_aware_distances.pdf</code>);</li>
 <li>pages follow <a href="#fig-single-cell-hierarchy" class="quarto-xref">Fig. 2</a>: <span class="math inline">G</span>, then <span class="math inline">n_i</span>, the composition and the sibling overlap; each page is a <span class="math inline">2\times2</span> panel with the platform scale in rows and the cell sizes in columns;</li>
 <li>log-likelihood surfaces are drawn on the two <strong>within-lineage</strong> balances, <span class="math inline">1\mid2</span> and <span class="math inline">3\mid4</span>, with the between-lineage balance held at its true value, each panel zoomed on its own peak;</li>
 <li>CIBERSORT is left out of the RMSE and Aitchison heatmaps and of the RMSE dot book, where its large error squeezed the shared colour scale;</li>
@@ -662,7 +661,7 @@ Table 6: Median per-bulk RMSE of the composition.
 </ul></section><section class="level2"><h3 id="sec-fig06-discussion">Discussion and interpretation of relative deconvolution performance<a class="anchor" aria-label="anchor" href="#sec-fig06-discussion"></a>
 </h3>
 <ul>
-<li>With 20 or 200 genes the mean part of the Fisher information dominates, so the covariance-aware fits beat NNLS by a few per cent only (the bivariate toy, <a href="R3-bivariate-single-cell.html">§2.2, single-cell law</a>, isolates the regime where the covariance part matters). The value of the likelihood here is the interval: a variance scale estimated from <span class="math inline">G=20</span> genes is biased by <span class="math inline">(G-J)/G=0.8</span>, and only the REML-calibrated intervals reach nominal coverage (<a href="02-2-single-cell-inference.html#sec-sc-reml">REML</a>).</li>
+<li>With 20 or 200 genes the mean part of the Fisher information dominates, so the covariance-aware fits beat NNLS by a few per cent only (the bivariate toy, <a href="R3-bivariate-single-cell.html">R3-bivariate-single-cell</a>, isolates the regime where the covariance part matters). The value of the likelihood here is the interval: a variance scale estimated from <span class="math inline">G=20</span> genes is biased by <span class="math inline">(G-J)/G=0.8</span>, and only the REML-calibrated intervals reach nominal coverage (<a href="02-2-single-cell-inference.html#sec-sc-reml">REML</a>).</li>
 <li>Newton–Raphson, L-BFGS-B and Firth reach the same interior maximum, so the choice of optimiser does not matter here: the profile log-likelihood is close to quadratic with <span class="math inline">10^3</span> cells or more.</li>
 <li>
 <code>lsei</code> is wrong by construction when the bulk scale <span class="math inline">c=a\,n_i</span> is not 1; NNLS, with a free scale, is the fair mean-only baseline. MEAD is not wrong but answers another question (transcript fractions).</li>
@@ -678,9 +677,9 @@ Table 6: Median per-bulk RMSE of the composition.
 <strong>Negative values.</strong> Between <span class="math inline">21\%</span> and <span class="math inline">29\%</span> of the simulated single-cell values are negative. The reference panels of MEAD and RNA-Sieve receive them as such.</li>
 <li>
 <strong>Per-cell overlap and bulk precision.</strong> The sibling overlap describes the reference; the precision of a bulk also grows with <span class="math inline">n_i</span>, which the expected Wald standard error reported with each scenario captures.</li>
-</ul></section><section class="section level2"><h2 id="sec-s7-stress">Technical stress test on top of the matched core (perspective)<a class="anchor" aria-label="anchor" href="#sec-s7-stress"></a>
+</ul></section><section class="section level2"><h2 id="sec-s7-stress">Technical stress test on top of the advanced simulation (perspective)<a class="anchor" aria-label="anchor" href="#sec-s7-stress"></a>
 </h2>
-<p>Not run. The stress test reuses the design of the matched core (<a href="R2-matched-core.html">§2.4</a>): its genes, types, mean profiles, compositions and covariances, bulks at fixed composition, and common random numbers between arms. It switches the technical factors back on one at a time, so that each loss can be read against the core.</p>
+<p>Not run. The stress test reuses the design of the advanced simulation (<a href="R2-advanced-simulation.html">R2-advanced-simulation</a>): its genes, types, mean profiles, compositions and covariances, bulks at fixed composition, and common random numbers between arms. It switches the technical factors back on one at a time, so that each loss can be read against the core.</p>
 <div id="tbl-s7-stress" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-s7-stress-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table 7: Technical factors of the stress test, varied one at a time.
@@ -750,12 +749,11 @@ Table 7: Technical factors of the stress test, varied one at a time.
 <li>When the scales are estimated, the information left for <span class="math inline">\boldsymbol p</span> is the Schur complement <span class="math inline">I_{pp}-I_{p\eta}I_{\eta\eta}^{-1}I_{\eta p}</span> (<a href="02-2-single-cell-inference.html#sec-sc-information">inference</a>), with <span class="math inline">\eta=(c,\phi)</span>. The stress test reports the efficient information (<code>expected_fisher_single_cell(nuisance = "free")</code>) beside the fixed-scale one, and the interval coverage after the REML calibration.</li>
 </ul>
 <p>Cell counts are not drawn: a multinomial count adds a variability of the composition that the estimand does not carry. A stress level on counts, if wanted, would draw <span class="math inline">\boldsymbol m_i</span> as a separate, labelled factor and score against both <span class="math inline">\boldsymbol p</span> and <span class="math inline">\boldsymbol m_i/n_i</span>.</p>
-<p>The other extensions planned in the reply to the reviewer are placed elsewhere: the between-replicate layer <span class="math inline">\boldsymbol\Sigma_{B,j}</span> in the hierarchical bridge (<a href="S9-hierarchical-bridge-scenario.html">S9</a>); a gene-wise platform bias, a count layer and semi-synthetic pseudo-bulks with disjoint donors in the misspecification appendix (<a href="S5-misspecification.html#sec-s5-fixed-profiles">S5</a>); an estimated reference in <a href="R4-reference-estimation.html">§2.4, reference estimation</a>; and the construction that moves only the covariance part of the information in <a href="04-3-covariance-structures.html#sec-cs-fcov">4.3</a>.</p>
+<p>The other extensions planned in the reply to the reviewer are placed elsewhere: the between-replicate layer <span class="math inline">\boldsymbol\Sigma_{B,j}</span> in the hierarchical bridge (<a href="S9-hierarchical-bridge-scenario.html">S9</a>); a gene-wise platform bias, a count layer and semi-synthetic pseudo-bulks with disjoint donors in the misspecification appendix (<a href="S5-misspecification.html#sec-s5-fixed-profiles">S5</a>); and the construction that moves only the covariance part of the information in <a href="04-3-covariance-structures.html#sec-cs-fcov">4.3</a>.</p>
 <section class="level2"><h3 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a>
 </h3>
 <ul>
-<li><a href="R2-matched-core.html">Matched core experiment</a></li>
-<li><a href="R4-reference-estimation.html">Reference estimation</a></li>
+<li><a href="R2-advanced-simulation.html">Advanced simulation experiment</a></li>
 <li><a href="R3-bivariate-single-cell.html">Bivariate toy on the single-cell model</a></li>
 <li>Single-cell model and its fit: <a href="02-1-single-cell-generative-optimisation.html">generative model and optimisation</a>
 </li>
@@ -934,34 +932,6 @@ Morris, Tim P., Ian R. White, and Michael J. Crowther. 2019. <span>‘Using Simu
 
 
 
-  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script><script src="mermaid-init.js"></script><script>
-(function () {
-  var TOC_LEVELS = 4;
-  if (!window.Toc || !window.Toc.helpers) return;
-  var h = window.Toc.helpers;
-  h.getHeadings = function ($scope, topLevel) {
-    var sel = [];
-    for (var l = topLevel; l < topLevel + TOC_LEVELS && l <= 6; l++) sel.push("h" + l);
-    return this.findOrFilter($scope, sel.join(","));
-  };
-  h.populateNav = function ($topContext, topLevel, $headings) {
-    var helpers = this, stack = [];
-    $headings.each(function (i, el) {
-      var level = helpers.getNavLevel(el);
-      var $item = helpers.generateNavItem(el);
-      while (stack.length && stack[stack.length - 1].level >= level) stack.pop();
-      if (!stack.length) {
-        $topContext.append($item);
-      } else {
-        var $parent = stack[stack.length - 1].$item;
-        var $list = $parent.children("ul").last();
-        if (!$list.length) $list = helpers.createChildNavList($parent);
-        $list.append($item);
-      }
-      stack.push({ level: level, $item: $item });
-    });
-  };
-})();
-</script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script><script src="../mermaid-init.js"></script><script src="../toc-depth.js"></script>
 </body>
 </html>

@@ -45,12 +45,10 @@
     <li><a class="dropdown-item" href="../articles/05-3-extensions-roadmap.html"><span class="fa fa-compass"></span> 5.3 · Extensions roadmap: lineages, covariates, modalities</a></li>
     <li><a class="dropdown-item" href="../articles/05-4-mixture-experiments.html"><span class="fa fa-flask-vial"></span> 5.4 · DeCovarT as a mixture model: designed mixture experiments</a></li>
     <li><hr class="dropdown-divider"></li>
-    <li><h6 class="dropdown-header" data-toc-skip>Simulation study (article §2)</h6></li>
-    <li><a class="dropdown-item" href="../articles/R1-bivariate-toy.html"><span class="fa fa-chart-bar"></span> §2.2 · Bivariate toy (J = 2, G = 2)</a></li>
-    <li><a class="dropdown-item" href="../articles/R2-covariance-driven.html"><span class="fa fa-network-wired"></span> §2.3 · Covariance-driven hybrid (J = 3, G = 20)</a></li>
-    <li><a class="dropdown-item" href="../articles/R3-bivariate-single-cell.html"><span class="fa fa-chart-column"></span> §2.2 (single-cell law) · Bivariate toy, single-cell model (J = 2, G = 2)</a></li>
-    <li><a class="dropdown-item" href="../articles/R2-matched-core.html"><span class="fa fa-scale-balanced"></span> §2.4 · Matched core, single-cell and population laws (J = 3, G = 20)</a></li>
-    <li><a class="dropdown-item" href="../articles/R4-reference-estimation.html"><span class="fa fa-sliders"></span> §2.4 (continued) · Reference estimation, regularised covariances (J = 3, G = 20 to 200)</a></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Simulation study</h6></li>
+    <li><a class="dropdown-item" href="../articles/R1-bivariate-toy.html"><span class="fa fa-chart-bar"></span> R1-bivariate-toy</a></li>
+    <li><a class="dropdown-item" href="../articles/R3-bivariate-single-cell.html"><span class="fa fa-chart-column"></span> R3-bivariate-single-cell</a></li>
+    <li><a class="dropdown-item" href="../articles/R2-advanced-simulation.html"><span class="fa fa-scale-balanced"></span> R2-advanced-simulation</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Supplementary appendix</h6></li>
     <li><a class="dropdown-item" href="../articles/S1-identifiability.html"><span class="fa fa-vial"></span> S1 · Identifiability (ch. 1)</a></li>
@@ -86,8 +84,18 @@
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="3.0.0" id="decovart-300">DeCovarT 3.0.0<a class="anchor" aria-label="anchor" href="#decovart-300"></a></h2>
 <div class="section level3">
+<h3 id="new-features-3-0-0">New features<a class="anchor" aria-label="anchor" href="#new-features-3-0-0"></a></h3>
+<ul><li>
+<code><a href="../reference/propagate_reference_single_cell.html">propagate_reference_single_cell()</a></code> propagates the error of an estimated reference into the intervals of the single-cell model: it redraws the reference moments, refits every bulk, adds the variance of the refits and corrects their mean shift.</li>
+</ul></div>
+<div class="section level3">
 <h3 id="breaking-changes-3-0-0">Breaking changes<a class="anchor" aria-label="anchor" href="#breaking-changes-3-0-0"></a></h3>
-<ul><li>Population-level functions are renamed with a <code>_population</code> suffix, with no alias, so that a population function cannot be mistaken for its single-cell counterpart: <code>fit_decovart()</code> -&gt; <code><a href="../reference/fit_population.html">fit_population()</a></code>, <code>confint_decovart()</code> -&gt; <code><a href="../reference/confint_population.html">confint_population()</a></code>, <code>confint_profile_decovart()</code> -&gt; <code><a href="../reference/confint_profile_population.html">confint_profile_population()</a></code>, <code>fit_firth_decovart()</code> -&gt; <code><a href="../reference/fit_firth_population.html">fit_firth_population()</a></code>, <code>restricted_mle_decovart()</code> -&gt; <code><a href="../reference/restricted_mle_population.html">restricted_mle_population()</a></code>, <code>lrt_decovart()</code> -&gt; <code><a href="../reference/lrt_population.html">lrt_population()</a></code>, <code>bootstrap_decovart()</code> -&gt; <code><a href="../reference/bootstrap_population.html">bootstrap_population()</a></code>, <code>reference_bootstrap_decovart()</code> -&gt; <code><a href="../reference/reference_bootstrap_population.html">reference_bootstrap_population()</a></code>, <code>multistart_decovart()</code> -&gt; <code><a href="../reference/multistart_population.html">multistart_population()</a></code>, <code>equivariance_check_decovart()</code> -&gt; <code><a href="../reference/equivariance_check_population.html">equivariance_check_population()</a></code>, <code>expected_fisher_unconstrained()</code> -&gt; <code><a href="../reference/expected_fisher_population.html">expected_fisher_population()</a></code>, <code>vcov_ilr_delta()</code> -&gt; <code><a href="../reference/vcov_ilr_population.html">vcov_ilr_population()</a></code>.</li>
+<ul><li>
+<code><a href="../reference/deconvolute_single_cell.html">deconvolute_single_cell()</a></code>, <code><a href="../reference/bootstrap_single_cell.html">bootstrap_single_cell()</a></code> and <code><a href="../reference/propagate_reference_single_cell.html">propagate_reference_single_cell()</a></code> fit by L-BFGS-B by default, instead of Newton-Raphson: <code>optimiser = c("lbfgsb", "newton", "marquardt")</code>. Both solvers reach the same estimate when it lies inside the simplex. L-BFGS-B is faster, and it returns an exact zero for an absent cell type; such a fit has no ILR coordinates, so <code>rho</code> and the covariances are <code>NA</code> (the covariances were <code>NULL</code>). Use <code>optimiser = "newton"</code> when the ILR coordinates are needed, as before <code><a href="../reference/fit_composition_groups.html">fit_composition_groups()</a></code>. The Wald, ILR, Firth and profile intervals and the likelihood-ratio tests still use Newton-Raphson. The bootstraps allow 100 iterations per refit instead of 40.</li>
+<li>
+<code><a href="../reference/fit_composition_groups.html">fit_composition_groups()</a></code> and <code><a href="../reference/test_composition_groups.html">test_composition_groups()</a></code> estimate one between-sample variance per group by default (<code>covariance = "spherical_group"</code>) instead of one variance for both groups (<code>covariance = "spherical"</code>).</li>
+<li>In <code><a href="../reference/run_simulation_benchmark.html">run_simulation_benchmark()</a></code>, the bootstrap intervals of the single-cell model refit by L-BFGS-B unless <code>ci$optimiser</code> names another solver.</li>
+<li>Population-level functions are renamed with a <code>_population</code> suffix, with no alias, so that a population function cannot be mistaken for its single-cell counterpart: <code>fit_decovart()</code> -&gt; <code><a href="../reference/fit_population.html">fit_population()</a></code>, <code>confint_decovart()</code> -&gt; <code><a href="../reference/confint_population.html">confint_population()</a></code>, <code>confint_profile_decovart()</code> -&gt; <code><a href="../reference/confint_profile_population.html">confint_profile_population()</a></code>, <code>fit_firth_decovart()</code> -&gt; <code><a href="../reference/fit_firth_population.html">fit_firth_population()</a></code>, <code>restricted_mle_decovart()</code> -&gt; <code><a href="../reference/restricted_mle_population.html">restricted_mle_population()</a></code>, <code>lrt_decovart()</code> -&gt; <code><a href="../reference/lrt_population.html">lrt_population()</a></code>, <code>bootstrap_decovart()</code> -&gt; <code><a href="../reference/bootstrap_population.html">bootstrap_population()</a></code>, <code>reference_bootstrap_decovart()</code> -&gt; <code><a href="../reference/reference_bootstrap_population.html">reference_bootstrap_population()</a></code>, <code>multistart_decovart()</code> -&gt; <code><a href="../reference/multistart_population.html">multistart_population()</a></code>, <code>equivariance_check_decovart()</code> -&gt; <code><a href="../reference/equivariance_check_population.html">equivariance_check_population()</a></code>, <code>expected_fisher_unconstrained()</code> -&gt; <code><a href="../reference/expected_fisher_population.html">expected_fisher_population()</a></code>, <code>vcov_ilr_delta()</code> -&gt; <code><a href="../reference/vcov_ilr_population.html">vcov_ilr_population()</a></code>.</li>
 <li>
 <code><a href="../reference/simulate_bulk_from_cells.html">simulate_bulk_from_cells()</a></code> no longer draws the cell counts from a multinomial law: they are set to <code>n * p</code> by the largest-remainder rule (<code><a href="../reference/fixed_cell_counts.html">fixed_cell_counts()</a></code>), so repeated bulks vary through the expression of the cells only, and <code>p_realised</code> equals <code>p</code> up to rounding.</li>
 <li>
@@ -132,14 +140,15 @@
 </ul></div>
 <div class="section level3">
 <h3 id="vignettes-3-0-0">Vignettes<a class="anchor" aria-label="anchor" href="#vignettes-3-0-0"></a></h3>
-<ul><li>The single-cell scenario with two lineages (former §2.5) is archived as appendix S7, with the technical stress test planned on top of the matched core; appendix S9 plans the hierarchical bridge.</li>
+<ul><li>The covariance-driven scenario (§2.3: article R2-covariance-driven, <code>scripts/fig03_variance_covariance_driven.R</code> and its plot books) is removed: the matched core (§2.4) replaces it. The former URLs redirect to the matched core.</li>
+<li>The single-cell scenario with two lineages (former §2.5) is archived as appendix S7, with the technical stress test planned on top of the matched core; appendix S9 plans the hierarchical bridge.</li>
 <li>New 03-3 (measurement and expression models, moved from 05-1), 04-3 (covariance structures and the covariance share of the information) and 04-4 (gene networks with a target overlap, moved from 04-1).</li>
 <li>02-2 gains several absent types, calibration by simulation under the null, an estimated regularised reference, and the parametric bootstrap at fixed parameters; 03-2 drops the graphical lasso and the nonparanormal route.</li>
 <li>New 02-3 (population and single-cell laws: one model class, two generative mechanisms). It names the class shared by both laws (heteroscedastic multivariate Gaussian regression with composition-dependent mean and covariance), shows that both are curved Gaussian exponential subfamilies rather than generalised linear models, derives the random-profile and fixed-composition mechanisms, discusses random labels and random compositions, and receives the bridge section moved from 02-1 (labels unchanged).</li>
 <li>Terminology aligned across vignettes and the article: random-profile model (population), fixed-composition aggregation model (single cell); “mixture of cells” kept for random cell labels; the GLM sections of 01-2 and 05-1 now say what does and does not carry over.</li>
 <li>01-1 gains an appendix on technical scales and on dependent profiles and random compositions for the population law; 01-2 gains perspectives on propagating the uncertainty of the reference; 02-2 gains identifiability, existence and consistency for the single-cell law, a table of four asymptotic regimes, and the relation to <code>MEAD</code>’s composition regression.</li>
 <li>03-1 gains the asymptotic flavours behind its tail statements (cells, small dispersion, genes on a dependency graph, samples, reference cells), the residual-based gene removal and spillover compensation of <code>cellGeometry</code>, and corrected statements on <code>ReDeconv</code> and <code>MEAD</code>; 04-3 names the Slepian–Bangs formula and the score split behind <code>f_cov</code>; 05-1 separates the errors-in-variables problem from the three methods that model it and revises the <code>RNA-Sieve</code> and <code>ReDeconv</code> comparisons; 05-3 links its composition regression to the two-arm contrasts and summarises <code>imply</code> for repeated bulks of one individual.</li>
-<li>Simulation vignettes are numbered by the article subsection they support: §2.2 (bivariate toy, and its single-cell law), §2.3 (covariance-driven scenario), §2.4 (matched core, and its continuation on reference estimation).</li>
+<li>Simulation vignettes are numbered by the article subsection they support: §2.2 (bivariate toy, and its single-cell law) and §2.4 (matched core, and its continuation on reference estimation).</li>
 <li>Ledger checks V55 (model class, scales, information, MEAD, ReDeconv, random labels, Markov versus dependency graphs) and V56 (signature spillover and compensation).</li>
 </ul></div>
 </div>
@@ -360,33 +369,5 @@
 
 
 
-  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script><script src="mermaid-init.js"></script><script>
-(function () {
-  var TOC_LEVELS = 4;
-  if (!window.Toc || !window.Toc.helpers) return;
-  var h = window.Toc.helpers;
-  h.getHeadings = function ($scope, topLevel) {
-    var sel = [];
-    for (var l = topLevel; l < topLevel + TOC_LEVELS && l <= 6; l++) sel.push("h" + l);
-    return this.findOrFilter($scope, sel.join(","));
-  };
-  h.populateNav = function ($topContext, topLevel, $headings) {
-    var helpers = this, stack = [];
-    $headings.each(function (i, el) {
-      var level = helpers.getNavLevel(el);
-      var $item = helpers.generateNavItem(el);
-      while (stack.length && stack[stack.length - 1].level >= level) stack.pop();
-      if (!stack.length) {
-        $topContext.append($item);
-      } else {
-        var $parent = stack[stack.length - 1].$item;
-        var $list = $parent.children("ul").last();
-        if (!$list.length) $list = helpers.createChildNavList($parent);
-        $list.append($item);
-      }
-      stack.push({ level: level, $item: $item });
-    });
-  };
-})();
-</script></body></html>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script><script src="../mermaid-init.js"></script><script src="../toc-depth.js"></script></body></html>
 
