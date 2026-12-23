@@ -52,6 +52,10 @@ jobs:
 
       # Same undeclared MEAD imports as R-CMD-check.yaml.
       - name: Install packages MEAD loads but does not declare
+        env:
+          # The container ships a stale GitHub PAT; remotes needs a live one
+          # to install vashr from GitHub.
+          GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
         shell: Rscript {0}
         run: |
           options(repos = c(CRAN = "https://cloud.r-project.org"))
