@@ -52,7 +52,7 @@ Etienne Becht
 
 Anaïs Baudot
 
-2026-12-13
+2026-12-23
 
 ## 
 
@@ -268,7 +268,7 @@ Figure 11: Toy estimation results.
 Package vignettes: [synthetic
 scenarios](../vignettes/04-1-synthetic-scenarios.qmd) and
 [`run_simulation_benchmark()`](https://bastienchassagnol.github.io/DeCovarT/reference/run_simulation_benchmark.html)
-with scenario grids from `scripts/fig02_bivariate_toy.R`.
+with scenario grids from `scripts/B3_bivariate_population.R`.
 
 # Applications & perspectives
 
