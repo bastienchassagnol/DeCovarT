@@ -10,6 +10,7 @@ R="Rscript --no-save --no-restore scripts/fig03_simbu_pseudobulk.R"
 $R stages=data,decovart cores="$cores"
 $R stages=comparators cores="$cores" \
   methods=NNLS,RLM,lsei,WLS,GLS,DWLS,DeMixSC,SCDC,CIBERSORT,DICEPro,ReDeconv,DECALS,RNA-Sieve,MuSiC,MEAD
+$R stages=comparators cores="$cores" methods="Diagonal likelihood"
 $R stages=comparators cores="$((2 * cores))" methods=BayesPrism
 $R stages=intervals cores="$cores"
 $R stages=tables

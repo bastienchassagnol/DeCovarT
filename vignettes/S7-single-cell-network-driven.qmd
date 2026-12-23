@@ -59,7 +59,7 @@ description, and none of its code chunks can be rerun. Three reasons:
   (`fixed_cell_counts()`).
 
 The questions it asked are now split. The advanced simulation
-([R2-advanced-simulation](R2-advanced-simulation.html)) measures, at fixed composition, known
+([R3-advanced-simulation](R3-advanced-simulation.html)) measures, at fixed composition, known
 scales and a designed covariance share of the information, what each
 estimator gains from the covariance; the technical factors become the
 stress test planned in @sec-s7-stress, on top of the core.
@@ -405,7 +405,7 @@ render_figure_from_data("ci_width_forest", plot_data, "output/fig06")
 ```
 
 The books follow those of the
-[bivariate toy](R1-bivariate-toy.html#sec-bivariate-viz),
+[bivariate toy](R2-bivariate-population.html#sec-bivariate-viz),
 with these changes:
 
 - five density books describe the reference instead of the two-gene
@@ -477,7 +477,7 @@ scenarios and cell types.
 
 - With 20 or 200 genes the mean part of the Fisher information dominates,
   so the covariance-aware fits beat NNLS by a few per cent only (the
-  bivariate toy, [R3-bivariate-single-cell](R3-bivariate-single-cell.html), isolates the
+  bivariate toy, [R1-bivariate-single-cell](R1-bivariate-single-cell.html), isolates the
   regime where the covariance part matters). The value of the
   likelihood here is the interval: a variance scale estimated from
   $G=20$ genes is biased by $(G-J)/G=0.8$, and only the REML-calibrated
@@ -516,7 +516,7 @@ scenarios and cell types.
 # Technical stress test on top of the advanced simulation (perspective) {#sec-s7-stress}
 
 Not run. The stress test reuses the design of the advanced simulation
-([R2-advanced-simulation](R2-advanced-simulation.html)): its genes, types, mean profiles,
+([R3-advanced-simulation](R3-advanced-simulation.html)): its genes, types, mean profiles,
 compositions and covariances, bulks at fixed composition, and
 common random numbers between arms. It switches the technical factors
 back on one at a time, so that each loss can be read against the core.
@@ -568,8 +568,8 @@ construction that moves only the covariance part of the information in
 
 ## See also
 
-- [Advanced simulation experiment](R2-advanced-simulation.html)
-- [Bivariate toy on the single-cell model](R3-bivariate-single-cell.html)
+- [Advanced simulation experiment](R3-advanced-simulation.html)
+- [Bivariate toy on the single-cell model](R1-bivariate-single-cell.html)
 - Single-cell model and its fit:
   [generative model and optimisation](02-1-single-cell-generative-optimisation.html)
 - Single-cell intervals and tests:

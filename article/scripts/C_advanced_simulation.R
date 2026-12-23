@@ -1,6 +1,6 @@
 #!/usr/bin/env Rscript
 # Supplementary figure, advanced simulation (article/decovart-appendix.tex,
-# Appendix C): the hierarchical advanced simulation, J = 4 cell types in two lineages, single-cell law (vignettes/R2-advanced-simulation.qmd).
+# Appendix C): the hierarchical advanced simulation, J = 4 cell types in two lineages, single-cell law (vignettes/R3-advanced-simulation.qmd).
 # This script draws the ggplot2 glyphs and writes values.tex; the lineage
 # tree, the boxes, the gauges and the layout are drawn by
 # article/scripts/C_advanced_simulation.tex.

@@ -1341,7 +1341,7 @@ The direction of the error depends on the geometry of the markers. Take one coef
 
 Positively correlated markers that move together with the cell type ($R=1+\rho$) make the independent-gene interval too narrow. Markers that move in opposite directions ($R=1-\rho$) make it too wide. The same ratio holds asymptotically for $\hat{\boldsymbol p}$, because the Mahalanobis term dominates the information
 ([small-dispersion theorem](02-2-single-cell-inference.html#thm-sc-small-dispersion)). The advanced simulation of
-[R2](R2-advanced-simulation.html#sec-mc-ladder) is the second case: on the child contrasts, whose markers move in opposite directions, the independent-gene WLS announces an SD 4.5% to 13% larger than its true spread, the $1-\rho$ direction.
+[R3](R3-advanced-simulation.html#sec-mc-ladder) is the second case: on the child contrasts, whose markers move in opposite directions, the independent-gene WLS announces an SD 4.5% to 13% larger than its true spread, the $1-\rho$ direction.
 
 ## Multivariate methods: gene--gene covariance {#sec-multivariate}
 

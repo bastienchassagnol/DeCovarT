@@ -149,6 +149,11 @@
 
 ## Vignettes
 
+* The simulation vignettes follow the order of the paper:
+  `R3-bivariate-single-cell` is now `R1-bivariate-single-cell`,
+  `R1-bivariate-toy` is `R2-bivariate-population`, and
+  `R2-advanced-simulation` is `R3-advanced-simulation`. The former addresses
+  of these pages are not redirected.
 * The covariance-driven scenario (§2.3: article R2-covariance-driven,
   `scripts/fig03_variance_covariance_driven.R` and its plot books) is
   removed: the matched core (§2.4) replaces it. The former URLs redirect to

@@ -137,19 +137,20 @@ transcriptomes''}
 
 \abstract{%
 Appendix~A describes the pipeline and its statistical model (Figure~1),
-Appendix~B the simple simulation (Figure~2) and Appendix~D the gastruloid data
-(Figure~4).
+Appendix~B the simple simulation (Figure~2), Appendix~D the pseudo-bulk
+simulation on annotated single cells (Figure~3) and Appendix~E the gastruloid
+data (Figure~4).
 Appendix~C reports a further simulation, with four cell types in two lineages,
 and the settings of every compared method (C4).
 Appendix~A9 propagates the uncertainty of the reference to the composition, and
 Appendix~A10 explains why intervals that treat the reference as known are too
 narrow.
-Appendix~E presents count models that would replace the Gaussian law, and two
-extensions, a lineage constraint and latent factors (E3).
-Appendix~F reviews related methods and lists supplementary simulations.
-Appendix~G gives the detailed legends of Figures~1, 2 and~4 and of the figure of
+Appendix~F presents count models that would replace the Gaussian law, and two
+extensions, a lineage constraint and latent factors (F3).
+Appendix~G reviews related methods and lists supplementary simulations.
+Appendix~H gives the detailed legends of Figures~1 to~4 and of the figure of
 Appendix~C, and
-Appendix~H the lexicon, which defines every term of the paper once.
+Appendix~I the lexicon, which defines every term of the paper once.
 Section, figure and equation numbers without the prefix S refer to the main
 text.
 Symbolic checks are cited by their identifier in the verification ledger of
@@ -446,8 +447,9 @@ Section~\ref{M-sec:model}, estimates cell fractions with cell sizes taken from
 the reference. Here \(S_{j}\) is the mean raw UMI total of a cell of type \(j\),
 which is the measured transcriptome size of \texttt{ReDeconv}
 \cite{luTranscriptomeSizeMatters2025}. \texttt{ReDeconv} shows that a
-CP10K-normalised reference inflates the fractions of cell types with small
-transcriptomes. It aligns sizes across reference samples by its CLTS
+CP10K-normalised reference lowers the fractions of cell types with small
+transcriptomes (Appendix~\ref{app:scaling-mismatch}). It aligns sizes across
+reference samples by its CLTS
 normalisation and keeps raw counts for a single-sample reference, as we do here.
 On the bulk side, however, \texttt{ReDeconv} normalises by gene length and
 library size, a closure that Equation~\ref{M-eq:model} avoids
@@ -461,6 +463,52 @@ S_{j}^{2}\boldsymbol{\Sigma}^{\theta}_{j}\), with
 This construction is a first-order approximation when cell totals vary within a
 cell type. The \(\hat S_{j}\) enter through the rescaled moments
 (\texttt{rescale\_single\_cell\_moments()}), and only their ratios matter.
+
+\textbf{Biological and technical cell size.}
+The measured size \(S_{j}\) is a product: the RNA content of a cell of type
+\(j\), which is biology, times the share \(t_{j}\) of that RNA that the
+protocol captures and sequences.
+Only the ratios of the sizes matter, so a technical share common to all cell
+types cancels.
+A share that depends on the cell type does not cancel: construction (b) then
+returns \(p_{ji}/t_{j}\) up to closure, and over-estimates the cell types that
+the single-cell protocol captures poorly (check V71a).
+Two external measurements separate the two parts and give the \(\hat S_{j}\) of
+construction (c).
+
+\textbf{Spike-ins measure the technical size.}
+Exogenous RNA, such as the ERCC mix, is added in the same amount to every cell,
+so the number of spike-in molecules counted in a cell estimates its technical
+size, and the ratio of endogenous to spike-in counts ranks the cells by RNA
+content \cite{dietrichSimBuBiasawareSimulation2022}.
+% Dietrich et al. 2022, p. ii142 (Introduction) and Section 2.4, p. ii143
+\texttt{SimBu} scales each cell by the share of its reads that map to genes
+instead of spike-ins; this share cannot exceed one, so it understates the ratio
+of two RNA contents (our remark, check V71c).
+Two cautions apply.
+Spike-ins use part of the sequencing depth, so few datasets include them
+\cite{dietrichSimBuBiasawareSimulation2022}.
+Moreover, in a droplet experiment on pooled RNA, the technical noise of the ERCC
+molecules was slightly lower than that of the endogenous mRNA, which suggests a
+slightly different capture \cite{fangExtrinsicBiologicalStochasticity2025}.
+% Fang and Pachter 2025, p. 6
+
+\textbf{Imaging measures the biological size.}
+\texttt{lute} takes the sizes from an adjacent section of the same tissue: the
+nuclei are segmented, the segments are dilated, cell-type markers label the
+cells, and single-molecule in situ hybridisation (RNAscope) counts the
+transcripts of \textit{AKT3}, a gene whose expression follows the size of the
+cell; the median over the cells of a type is its size factor
+\cite{madenLuteEstimatingCell2025}.
+% Maden et al. 2025, pp. 9-10
+The uncertainty of such factors is large: in the brain cortex, the
+neuron-to-glia
+ratio was 11.6 from the marker counts, whereas the authors set it to 3.3,
+between
+that value and published ones.
+% Maden et al. 2025, p. 10: 10 / 3 = 3.33; k = 2 neuron/glial = 11.58
+A wrong ratio moves every proportion, and neither \texttt{lute} nor
+\texttt{DeCovarT} propagates its error into an interval.
 
 \textbf{Transcript-fraction parametrisation.} For construction (a), define
 \(L_{i}=c_{i}\sum_{\ell}p_{\ell i}S_{\ell}\) and \(\kappa_{i}=\phi_{i}
@@ -2239,7 +2287,7 @@ simplex, but it pulls the composition towards equal proportions. In the simple
 simulation at \(p_{1}^{\star}=0.99\), it raises the RMSE from 0.243 to 0.286 for
 close means and from 0.026 to 0.040 for distant means, and its ILR interval
 covers the truth in 8 and 20\% of the bulks
-(\vignette{R3-bivariate-single-cell.html}{vignette R3}). No
+(\vignette{R1-bivariate-single-cell.html}{vignette R1}). No
 result of the paper uses it.
 
 \textbf{Bias of the plug-in precision.} The plug-in precision is biased,
@@ -3238,7 +3286,8 @@ The population-level simple simulation draws the bulk directly from
 \eqref{eq:population-model}, with the centroids and correlations of
 Figure~\ref{M-fig:bivariate}, three compositions, a homoscedastic or a
 heteroscedastic variance (\((1,1)\) or \((1,2)\)), 972 scenarios and 500
-bulks per scenario (\vignette{R1-bivariate-toy.html}{vignette R1}), and fits
+bulks per scenario (\vignette{R2-bivariate-population.html}{vignette R2}), and
+fits
 it with the same solvers.
 
 \subsubsection{From one law to the other}
@@ -3282,7 +3331,8 @@ even when every cell type has the same covariance, except at the barycentre
 
 \textbf{The population-level simulation.}
 The population-level bivariate simulation of the package
-(\vignette{R1-bivariate-toy.html}{vignette R1}) uses the same centroids and
+(\vignette{R2-bivariate-population.html}{vignette R2}) uses the same centroids
+and
 correlations with the quadratic law.
 With far-apart means, a balanced composition and uncorrelated genes, the
 trust-region Newton and Marquardt--Levenberg fits agree, with an RMSE of 0.024
@@ -3298,7 +3348,7 @@ With far-apart means the likelihood is informative, Newton reaches an RMSE of
 comes from the optimiser in ILR coordinates, not from the likelihood.
 
 \textbf{A paired comparison.}
-Vignette R3 refits the bulks of Figure~\ref{M-fig:bivariate} under both laws on
+Vignette R1 refits the bulks of Figure~\ref{M-fig:bivariate} under both laws on
 the same random numbers: each single-cell bulk
 \(\tilde{\boldsymbol{\mu}}\boldsymbol{p}^{\star}+\boldsymbol{L}_{\mathrm{sc}}
 \boldsymbol{\varepsilon}_{i}\) has a population twin
@@ -3325,7 +3375,7 @@ law then gives the covariance the larger share of the information (0.86 against
 \begin{table*}[tbp]
   \centering
   \caption{Paired comparison of the single-cell and population laws on common
-    random numbers (\vignette{R3-bivariate-single-cell.html}{vignette R3},
+    random numbers (\vignette{R1-bivariate-single-cell.html}{vignette R1},
     table ``Paired comparison''). RMSE of the scalar maximum-likelihood
     estimate of \(p_{1}\) under each law, median over the 81 correlation
     pairs; median \(\log_{2}(\mathrm{RMSE}_{\mathrm{sc}}/\mathrm{RMSE}_{
@@ -3364,7 +3414,7 @@ The plot books are in the
 output
 directory}; each multi-page PDF comes with the RDS file of the data that drew
 it, so that any page can be redrawn without the benchmark
-(\vignette{R3-bivariate-single-cell.html}{vignette R3}).
+(\vignette{R1-bivariate-single-cell.html}{vignette R1}).
 
 Density books draw the law of each cell type and of the bulk, the
 log-likelihood of one bulk and its expectation on \((p_{1},p_{2})\) and along
@@ -3522,7 +3572,7 @@ Each column answers its own question, so no composite score is formed.
 % =========================================================================
 
 \section{C- Advanced simulation: four cell types in two lineages}
-\label{app:fig3}
+\label{app:advanced}
 
 This appendix gives the design, the information analysis and the results of a
 second simulation, with more genes and more cell types than the simple
@@ -3882,7 +3932,7 @@ largest for bulks of few cells, such as small biopsies or single organoids.
 
 % === C3 ===
 \subsection{C3- Plot books}
-\label{app:fig3-books}
+\label{app:advanced-books}
 
 The plot books of the advanced simulation are in the
 \repo{tree/main/output/C_advanced_simulation}{Appendix C output directory}: one
@@ -4069,11 +4119,174 @@ on all the genes.
 
 % =========================================================================
 
-\section{D- Figure 4: the gastruloid data}
-\label{app:fig4}
+\section{D- Figure 3: the pseudo-bulk simulation}
+\label{app:simbu}
+
+This appendix gives the design of the pseudo-bulk simulation of
+Section~\ref{M-sec:res-simbu}.
 
 % === D1 ===
-\subsection{D1- Atlas reference and complementary panels}
+\subsection{D1- From annotated cells to pseudo-bulk samples}
+\label{app:simbu-design}
+
+\textbf{The principle of \texttt{SimBu}.}
+\texttt{SimBu} multiplies the composition of a bulk sample by its number of
+cells, draws that many annotated cells of each type with replacement, and sums
+their counts \cite{dietrichSimBuBiasawareSimulation2022}.
+% Dietrich et al. 2022, Section 2.3, p. ii142
+Two options change the sum.
+A scaling factor multiplies each cell before the sum, to give the cell types
+different RNA contents.
+A requested sequencing depth is reached by rarefaction, or by multiplication
+when the sum is too small.
+% ibid., Sections 2.3 and 2.4, pp. ii142-ii143
+
+\textbf{What we keep, and what we leave out.}
+Our sampler applies the same rule.
+A bulk sample of \(n\) cells holds \(m_{j}=np_{j}\) cells of type \(j\), rounded
+so that the counts sum to \(n\), and its true composition is \(m_{j}/n\).
+We add no scaling factor, because the raw counts of a cell already carry its RNA
+content.
+This content varies ninefold between the broad cell types, from 2,311 UMIs per
+cell for CD8 T and NK cells to 20,458 for tumour cells (Supplementary
+Table~\ref{tab:simbu-types}); a further factor would count it twice.
+Nor do we equalise the sequencing depths: the total count of a bulk sample then
+follows its composition, as it does in \eqref{eq:scaling-mismatch}.
+
+\textbf{An exact reference.}
+The signatures are computed on the same \(C_{j}\) cells from which the bulk
+samples are drawn.
+Given these cells, a bulk sample has mean
+\(n\tilde{\boldsymbol{\mu}}\boldsymbol{p}\) and covariance
+\(n\sum_{j}p_{j}\boldsymbol{S}_{j}\), with \(\boldsymbol{S}_{j}\) the empirical
+covariance of the cells of type \(j\) (divisor \(C_{j}\)).
+The first two moments of Equation~\ref{M-eq:model} therefore hold exactly, with
+\(c_{i}=\phi_{i}=n\), and only the shape of the counts departs from the model.
+The reference carries no error, and no platform or batch effect separates it
+from the bulk samples, so the simulation measures the error that remains in the
+best case.
+Each cell type has one global signature, estimated on all patients: a bulk
+sample mixes cells of the 23 patients, whereas a real one comes from a single
+patient.
+The variability between patients, which the model ignores, is thus out of the
+scope of Figure~\ref{M-fig:simbu} (see \emph{Extensions} in
+Section~\ref{M-sec:discussion}).
+
+\textbf{Cells and cell types.}
+The cells come from the tumour samples of 23 patients with colorectal cancer
+(GSE132465) \cite{leeLineagedependentGeneExpression2020,leeSingleCellRNA2020}.
+We group 22 labels of the authors into 16 fine cell types, and these into eight
+broad ones (Supplementary Table~\ref{tab:simbu-types}).
+The fine resolution separates sister cell types, such as the CD4\(^{+}\) T, the
+regulatory T and the T helper 17 cells, whose mean profiles are close.
+Among the 47,285 cells, we keep 44,162.
+The others have no label (2,002 cells), are proliferating (209), a state rather
+than a type, or belong to six labels left out to keep 16 fine cell types: T
+follicular helper (548), \(\gamma\delta\) T (219), smooth muscle (91), lymphatic
+endothelial (28), enteric glial (23) and mast cells (3).
+
+\begin{table*}[tbp]
+  \centering
+  \small
+  \caption{Cell types of the pseudo-bulk simulation. Labels: annotation of the
+    authors \cite{leeLineagedependentGeneExpression2020}. Cells: number in the
+    tumour samples of the reference cohort (GSE132465, 23 patients) and in the
+    tumour and border samples of the external cohort (GSE144735, 6 patients).
+    UMIs per cell: mean and standard deviation of the raw total of a cell in the
+    reference cohort, over all genes but the mitochondrial ones.}
+  \label{tab:simbu-types}
+  \begin{tabular}{@{}lllrrr@{}}
+    \toprule
+    & & & \multicolumn{2}{c}{Cells} & \\
+    \cmidrule(lr){4-5}
+    Broad cell type & Fine cell type & Labels & Reference & External
+      & UMIs per cell \\
+    \midrule
+    Tumour epithelial & Tumour & CMS1, CMS2, CMS3, CMS4 & 17,469 & 2,212
+      & 20,458 (12,978) \\
+    Fibroblast and mural & Fibroblast & Stromal 1, Stromal 2, Stromal 3 & 355
+      & 1,025 & 12,598 (8,148) \\
+    & Myofibroblast & Myofibroblasts & 1,146 & 1,200 & 12,414 (7,829) \\
+    & Pericyte & Pericytes & 353 & 366 & 11,773 (7,582) \\
+    Endothelial & Tip-like EC & Tip-like ECs & 354 & 664 & 10,930 (7,005) \\
+    & Stalk-like EC & Stalk-like ECs & 342 & 384 & 7,382 (5,881) \\
+    Myeloid & SPP1\(^{+}\) macrophage & SPP1+, SPP1+A, SPP1+B & 3,096 & 729
+      & 6,958 (4,274) \\
+    & Pro-inflammatory & Pro-inflammatory & 2,325 & 439 & 3,314 (1,973) \\
+    & cDC & cDC & 353 & 102 & 9,848 (3,685) \\
+    B & B & CD19+CD20+ B & 2,049 & 1,404 & 2,988 (1,339) \\
+    Plasma & Plasma & IgA+ Plasma, IgG+ Plasma & 1,841 & 769
+      & 16,493 (8,908) \\
+    CD4 T & CD4\(^{+}\) T & CD4+ T cells & 3,980 & 1,452 & 2,736 (1,120) \\
+    & Regulatory T & Regulatory T cells & 2,943 & 1,065 & 2,810 (1,163) \\
+    & T helper 17 & T helper 17 cells & 1,961 & 196 & 2,998 (1,101) \\
+    CD8 T and NK & CD8\(^{+}\) T & CD8+ T cells & 4,647 & 823
+      & 2,274 (1,034) \\
+    & NK & NK cells & 948 & 166 & 2,492 (1,105) \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+\textbf{Genes.}
+The two cohorts of Supplementary Table~\ref{tab:simbu-types} share 33,681 genes,
+without the mitochondrial genes.
+At each resolution, the gates and the omnibus test of
+Appendix~\ref{app:gene-selection} are applied to the reference cells, with the
+labels permuted within each patient.
+With 44,162 cells, almost every gene passes: 12,827 of the 13,179 genes tested
+at the broad resolution, and 10,389 of the 10,566 at the fine one.
+We therefore rank the genes that pass by the share of their deviance that the
+cell type explains, and keep the first 500; the panels of the gastruloids, which
+hold fewer cells, need no such ranking.
+In a pilot on the nine fine scenarios, with five bulk samples each, a panel of
+1,000 genes lowered the RMSE by at most 17\%, for fits six times longer.
+% scripts/fig03_simbu_functions.R, PANEL_SIZE; output/fig03_simbu_pseudobulk/
+% panel_broad.rds and panel_fine.rds
+
+\textbf{Eighteen scenarios.}
+The design crosses the two resolutions, three compositions and
+\(n\in\{250,1000,4000\}\) cells, with 100 bulk samples per scenario.
+In the balanced composition every cell type has the proportion \(1/J\).
+In the other two, one cell type has the proportion 0.70 and the rest is shared
+equally.
+The dominant cell type is the tumour cell, whose profile is unlike the others,
+or the CD4 T cell (the CD4\(^{+}\) T cell at the fine resolution), whose profile
+is close to those of its sister cell types.
+Within a scenario the composition is fixed, so the bulk samples differ only by
+the cells drawn.
+
+\textbf{Methods.}
+Every method receives the same genes, bulk samples and signatures, under the
+settings of Appendix~\ref{app:competitors}.
+\texttt{RNA-Sieve}, \texttt{MuSiC} and \texttt{MEAD} receive the 100 bulk
+samples of a scenario in one fit.
+\texttt{MuSiC} and \texttt{MEAD} weight the genes by their variance between
+donors, and take the patients as donors.
+Both use the patients with at least five cells of every type: 18 of the 23
+patients at the broad resolution, 9 at the fine one.
+\texttt{DeCovarT} selects \(\lambda\) in \(\{0.01,0.05,0.1,0.25,0.375,0.5,
+0.625,0.75,0.9,1\}\) by the profile log-likelihood summed over the bulk samples
+of a scenario, and WLS and GLS use the covariances shrunk by the same
+\(\lambda\).
+
+\textbf{Intervals and metrics.}
+Four methods give a 95\% interval: \texttt{DeCovarT} (profile likelihood-ratio
+interval), \texttt{RNA-Sieve} (Godambe interval), \texttt{MEAD} (sandwich
+interval, carried from the shares of the RNA to the proportions by the delta
+method) and \texttt{BayesPrism} (quantiles of the posterior draws).
+The RMSE is taken over the cell types and the bulk samples of a scenario; its
+Monte Carlo standard error comes from the variance of the mean squared error
+between bulk samples, by the delta method.
+The coverage is averaged in the same way, and its standard error is clustered by
+bulk sample, because the intervals of one bulk sample are dependent.
+
+% =========================================================================
+
+\section{E- Figure 4: the gastruloid data}
+\label{app:fig4}
+
+% === E1 ===
+\subsection{E1- Atlas reference and complementary panels}
 \label{app:gastruloid-panels}
 
 \textbf{Atlas cells used as an unpaired reference.}
@@ -4171,8 +4384,8 @@ drawn versions still use one between-batch variance for both arms}
   \label{fig:gastruloid-appendix}
 \end{figure*}
 
-% === D2 ===
-\subsection{D2- Gene selection}
+% === E2 ===
+\subsection{E2- Gene selection}
 \label{app:gene-selection}
 
 \textbf{How deconvolution methods choose genes.}
@@ -4383,8 +4596,8 @@ with \texttt{MAST}, \texttt{RNA-Sieve} with its trimming and its gene filter.
 (iv) Nested panels of increasing size.
 Compare the errors of the methods between the four designs.}
 
-% === D3 ===
-\subsection{D3- Controlled omission and spillover}
+% === E3 ===
+\subsection{E3- Controlled omission and spillover}
 
 \subsubsection{Controlled omission and directional spillover}
 
@@ -4509,8 +4722,8 @@ It is a model of the correspondence, not a measurement.
   \label{fig:omission-atlas}
 \end{figure*}
 
-% === D4 ===
-\subsection{D4- Three interval constructions}
+% === E4 ===
+\subsection{E4- Three interval constructions}
 \label{app:three-intervals}
 
 \textbf{Model.}
@@ -4536,11 +4749,11 @@ Figure~\ref{M-fig:gastruloid}k keeps the profile likelihood-ratio interval.
 
 % =========================================================================
 
-\section{E- Limits and perspectives: count models}
+\section{F- Limits and perspectives: count models}
 \label{app:pitfalls}
 
-% === E1 ===
-\subsection{E1- Tractable count models for transcriptomic data}
+% === F1 ===
+\subsection{F1- Tractable count models for transcriptomic data}
 \label{app:count-models}
 
 \textbf{What a complete model would contain.}
@@ -4645,8 +4858,8 @@ Spike-ins, ambient RNA or pooled RNA give \(\nu^{\mathrm{tech}}\), and make the
 biological part identifiable.
 Without them, any split is an assumption.
 
-% === E2 ===
-\subsection{E2- Count noise and misspecification}
+% === F2 ===
+\subsection{F2- Count noise and misspecification}
 \label{app:count-noise}
 
 \textbf{Capture couples the mean and the variance.}
@@ -4743,8 +4956,124 @@ The profile likelihood-ratio intervals of \texttt{DeCovarT} rely on the
 \(\chi^{2}\) calibration, so their coverage under misspecification must be
 checked by simulation from a count model.
 
-% === E3 ===
-\subsection{E3- Two extensions: a lineage constraint and latent factors}
+\subsubsection{Scaling mismatches between the reference and the bulk}
+\label{app:scaling-mismatch}
+
+\textbf{Where the two assays diverge.}
+Supplementary Figure~\ref{fig:platform-mismatch}a follows the RNA of one sample
+through both assays.
+Let the reference supply the signature of type \(j\) multiplied by a factor
+\(h_{j}\), and let the bulk measure gene \(g\) with a platform ratio
+\(\tilde b_{g}\).
+Then
+\begin{equation}
+  \mathbb{E}y_{gi}=c_{i}\,\tilde b_{g}\sum_{j}p_{ji}\,\tilde\mu_{gj}
+  =c_{i}\,\tilde b_{g}\sum_{j}\frac{p_{ji}}{h_{j}}\,
+  \bigl(h_{j}\tilde\mu_{gj}\bigr).
+  \label{eq:scaling-mismatch}
+\end{equation}
+With \(\tilde b_{g}=1\), the fit returns \(p_{ji}/h_{j}\) up to closure, and
+\(c_{i}\) cancels (check V71a).
+A ratio \(\tilde b_{g}\) that varies between genes has no such solution.
+Following \texttt{ReDeconv}, we call the first case Type~I and the second
+Type~II \cite{luTranscriptomeSizeMatters2025,luTacklingCriticalIssues2025}.
+% Lu 2025 (Preprints.org, not peer-reviewed), pp. 6-7, eqs. 2-4
+
+\textbf{Type I: a reference normalised by library size.}
+CP10K and CPM divide each reference cell by its library size, in order to remove
+differences in sequencing depth.
+The division also removes the RNA content, so \(h_{j}\propto1/S_{j}\) and the
+fit
+returns \(p_{ji}S_{j}\) up to closure, the share of the RNA instead of the share
+of the cells.
+The same confusion is reported for tissues whose cells differ in size, such as
+the brain \cite{madenLuteEstimatingCell2025}.
+% Maden et al. 2025, pp. 1-2
+\texttt{DeCovarT} therefore reads raw counts, which keep \(S_{j}\) in the
+signature (Appendix~\ref{sec:estimand}).
+Differences in depth between the cells of one library then stay in the
+covariance (Equation~\ref{eq:count-covariance}), and bias the composition only
+if
+they depend on the cell type.
+
+\textbf{Type II: units that differ between the two inputs.}
+A UMI count is a number of molecules, whereas the reads of a full-length library
+are fragments, whose number grows with the length of the transcript
+\cite{oshlackTranscriptLengthBias2009,phipsonGeneLengthDetection2017}.
+Applying the same units to both inputs, raw counts or CPM, leaves the length in
+\(\tilde b_{g}\) (Supplementary Figure~\ref{fig:platform-mismatch}b; check
+V71d).
+The gastruloid data show this factor.
+Their bulk libraries select the polyadenylated RNA before its fragmentation, so
+the reads cover the whole transcript, whereas the reference counts
+3\(^{\prime}\)
+ends.
+% Illumina Stranded mRNA Prep, reference guide 1000000124518: oligo(dT) capture,
+% then fragmentation
+The log ratio of the bulk to the fitted reference rises with the log length of
+the transcript with a slope of 1.04, 1.15 and 1.05 at 48, 72 and 96\,h (median
+regression, 6,727 genes), where a pure length effect predicts 1.
+Length explains 31 to 34\% of the variance of this ratio between genes, and half
+of the genes lie more than twofold away from the reference.
+% DeCovarT_reproducibility, output/feature_selection/tier_03/platform_length.csv
+% and platform_log_ratio.csv (scripts/02_03_stats_cross_platform_consistency.R)
+\texttt{DeCovarT} does not correct this ratio, which Assumption A3 excludes.
+Two scale factors per sample cannot absorb it: it inflates \(\hat\phi_{i}\), and
+it shifts the composition whenever the marker genes of one cell type are longer
+than those of another (check V71b).
+
+\textbf{No logarithm.}
+A bulk profile is a sum over cells, so the mixture is linear on the scale of the
+counts only: the logarithm of a sum is not the sum of the logarithms.
+In a benchmark of 20 deconvolution methods, the logarithm and a
+variance-stabilising transformation multiplied the median RMSE by two to four
+\cite{avilacobosBenchmarkingCellType2020}.
+% Avila Cobos et al. 2020, preprint, p. 5
+On the linear scale, the normalisation mattered less for most methods, except
+that min--max scaling, z-scores and quantile normalisation lowered the accuracy.
+% ibid., pp. 6 and 21
+\texttt{DeCovarT} applies no transformation to either input.
+
+\textbf{Bulk samples of unequal depth.}
+A method without a scale factor needs the bulk samples in library-size units.
+In a second benchmark, which mixed libraries of 12 and 24 million reads, six
+methods gained accuracy from such units, whereas three that normalise internally
+were accurate in every unit \cite{jinBenchmarkRNAseqDeconvolution2021}.
+% Jin and Liu 2021, pp. 8-9
+\texttt{DeCovarT} belongs to the second group, because \(c_{i}\) carries the
+depth of each sample.
+Library-size units have a price.
+CPM and TPM both close the profile to a constant sum, which induces negative
+correlations between genes that no cell type contains
+(Remark~\ref{rem:scale-not-closure}).
+TPM divides by the length first, and so removes a length factor that CPM keeps,
+but not the closure.
+\begin{figure*}[tp]
+  \centering
+  \includegraphics[width=\textwidth,height=0.8\textheight,
+    keepaspectratio]{figs/figS_platform_mismatch.pdf}
+  \caption{Sources of mismatch between a single-cell reference and a bulk
+    sample.
+    (a) The RNA of one sample followed through the two assays, from top to
+    bottom; the fourth column gives the factor that each step leaves between
+    the two inputs, and the fifth what \texttt{DeCovarT} does with it.
+    Discs: cells; dots: RNA molecules; hollow dots: molecules that are not
+    captured; bars: sequenced fragments.
+    (b) Counts of two genes with one molecule each, a short one and a long one,
+    under four library types: 3\(^{\prime}\) UMI counts, poly(A) RNA selected
+    after or before the fragmentation, and total RNA (open bars: RNA without
+    poly(A) tail).
+    The table gives the raw counts, then each gene's share after a division by
+    the library size (CPM) or by the transcript length and the library size
+    (TPM); shaded cells return the share of the molecules.
+    Panel (b) is adapted from Figure~7 of \cite{luTacklingCriticalIssues2025}
+    (CC BY 4.0), a preprint; the stranded mRNA library and the shares are ours.
+    Schematic drawn in TikZ, no data.}
+  \label{fig:platform-mismatch}
+\end{figure*}
+
+% === F3 ===
+\subsection{F3- Two extensions: a lineage constraint and latent factors}
 \label{app:lineage-latent}
 
 \textbf{Lineage constraint.}
@@ -4905,15 +5234,15 @@ variation is exactly that of the raw covariance, which may explain the loss.
 
 % =========================================================================
 
-\section{F- Extended material}
+\section{G- Extended material}
 \label{app:extended}
 
 This appendix keeps, in outline form, material that supports no figure of the
 main text: a review of deconvolution algorithms and of dynamic models of
-single-cell expression, and the design of four supplementary simulations.
+single-cell expression, and the design of one supplementary simulation.
 
-% === F1 ===
-\subsection{F1- Review of deconvolution algorithms with
+% === G1 ===
+\subsection{G1- Review of deconvolution algorithms with
   cell-type-specific variances}
 \label{app:review}
 
@@ -6250,8 +6579,8 @@ Equation~\eqref{eq:dyn-fokker-planck}.
   \label{fig:dyn-potency}
 \end{figure*}
 
-% === F2 ===
-\subsection{F2- Supplementary simulations}
+% === G2 ===
+\subsection{G2- Supplementary simulations}
 \label{app:supp-sim}
 
 \textbf{Misspecified law.}
@@ -6269,8 +6598,8 @@ each gene and a Gaussian copula to each cell type of a reference.
 \todo[inline]{run this design with \texttt{scDesign2}: it has no results yet}
 
 % =========================================================================
-% === G ===
-\section{G- Detailed figure legends}
+% === H ===
+\section{H- Detailed figure legends}
 \label{app:figure-legends}
 
 The legends below detail how each panel of the main figures was made: the
@@ -6280,8 +6609,8 @@ The short captions stay under the figures of the main text.
 \input{figure_legends}
 
 % =========================================================================
-% === H ===
-\section{H- Lexicon}
+% === I ===
+\section{I- Lexicon}
 \label{app:lexicon}
 
 Each term of the paper is defined once below; the main text, this supplement

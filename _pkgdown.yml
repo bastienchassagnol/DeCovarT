@@ -148,15 +148,18 @@ navbar:
           href: articles/05-4-mixture-experiments.html
         - text: -------
         - text: Simulation study
-        - text: R1-bivariate-toy
-          icon: fa-chart-bar
-          href: articles/R1-bivariate-toy.html
-        - text: R3-bivariate-single-cell
+        - text: R1-bivariate-single-cell
           icon: fa-chart-column
-          href: articles/R3-bivariate-single-cell.html
-        - text: R2-advanced-simulation
+          href: articles/R1-bivariate-single-cell.html
+        - text: R2-bivariate-population
+          icon: fa-chart-bar
+          href: articles/R2-bivariate-population.html
+        - text: R3-advanced-simulation
           icon: fa-scale-balanced
-          href: articles/R2-advanced-simulation.html
+          href: articles/R3-advanced-simulation.html
+        - text: R4-simbu-pseudobulk
+          icon: fa-vials
+          href: articles/R4-simbu-pseudobulk.html
         - text: -------
         - text: Supplementary appendix
         - text: "S1 · Identifiability (ch. 1)"
@@ -481,19 +484,26 @@ articles:
       - 05-4-mixture-experiments
   - title: Simulation study
     desc: |
-      The simulation scenarios of the DeCovarT article.
-      **R1-bivariate-toy** (J = 2, G = 2): factorial sweep of gene–gene
-      correlation, mean distance, and composition.
-      **R3-bivariate-single-cell** (J = 2, G = 2): known technical scales
-      (oracle or nominal cell count), three cell counts per bulk, the same
-      correlation sweep, three optimisers.
-      **R2-advanced-simulation** (J = 4, G = 40 to 160): population and
-      single-cell laws on the same means, compositions and covariances.
+      The simulations of the DeCovarT article, in the order of the paper
+      and of its supplement.
+      **R1-bivariate-single-cell** (J = 2, G = 2): the single-cell law,
+      known scale factors (oracle or nominal cell count), three cell
+      counts per bulk, a sweep of gene–gene correlations, three
+      optimisers.
+      **R2-bivariate-population** (J = 2, G = 2): the same sweep of
+      correlation, mean distance and composition under the population
+      law.
+      **R3-advanced-simulation** (J = 4, G = 40 to 160): two pairs of
+      sister cell types, and a ladder of estimators from least squares to
+      the full single-cell likelihood, fitted on the same bulks.
+      **R4-simbu-pseudobulk** (J = 8 and 16, G = 500): pseudo-bulks drawn
+      from the annotated cells of a colorectal cancer atlas, 18 methods.
       The numbers are those of the article's Results subsections.
     contents:
-      - R1-bivariate-toy
-      - R3-bivariate-single-cell
-      - R2-advanced-simulation
+      - R1-bivariate-single-cell
+      - R2-bivariate-population
+      - R3-advanced-simulation
+      - R4-simbu-pseudobulk
   - title: Supplementary appendix
     desc: |
       Regular-case MLE checks in the open simplex, identifiability
@@ -543,10 +553,10 @@ redirects:
   - ["articles/theory-decovart-bayesian-wiener.html", "articles/05-2-bayesian-wiener.html"]
   - ["articles/theory-decovart-extensions-roadmap.html", "articles/05-3-extensions-roadmap.html"]
   - ["articles/theory-mixture-regression-applications.html", "articles/05-4-mixture-experiments.html"]
-  - ["articles/fig02-bivariate-toy.html", "articles/R1-bivariate-toy.html"]
-  - ["articles/fig03-covariance-driven.html", "articles/R2-advanced-simulation.html"]
-  - ["articles/R2-covariance-driven.html", "articles/R2-advanced-simulation.html"]
-  - ["articles/R2-matched-core.html", "articles/R2-advanced-simulation.html"]
+  - ["articles/fig02-bivariate-toy.html", "articles/R2-bivariate-population.html"]
+  - ["articles/fig03-covariance-driven.html", "articles/R3-advanced-simulation.html"]
+  - ["articles/R2-covariance-driven.html", "articles/R3-advanced-simulation.html"]
+  - ["articles/R2-matched-core.html", "articles/R3-advanced-simulation.html"]
   - ["articles/fig05-single-cell-hierarchical.html", "articles/S7-single-cell-network-driven.html"]
   - ["articles/R4-single-cell-hierarchical.html", "articles/S7-single-cell-network-driven.html"]
   - ["articles/supp-S1-identifiability.html", "articles/S1-identifiability.html"]

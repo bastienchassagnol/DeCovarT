@@ -373,8 +373,8 @@
       "claim": "With the mean estimated, $\\operatorname{rank}\\bm V=\\operatorname{rank}\\bm X_c\\le\\min(C-1,G)$, with equality for data in general position; $\\bm V\\succ0$ needs $C\\ge G+1$",
       "kind": "exact",
       "status": "pass",
-      "detail": "$G=3$, symbolic data: $\\det\\bm V\\equiv0$ at $C=3$; at $C=4$, $\\det\\bm V$ is a non-zero polynomial (value $\\frac{16507969}{1024}$ at a rational point); exact ranks at rational points for $C=2,\\dots,6$: 1, 2, 3, 3, 3",
-      "detail_full": "det V (G=3, C=3, symbolic) == 0: True; det V (G=3, C=4) at a rational point = 16507969/1024; rank(I - 11'/5) = 4: True; ranks of V (= ranks of X_c) for C=2..6: {2: 1, 3: 2, 4: 3, 5: 3, 6: 3}",
+      "detail": "$G=3$, symbolic data: $\\det\\bm V\\equiv0$ at $C=3$; at $C=4$, $\\det\\bm V$ is a non-zero polynomial (value $\\frac{210163009}{9216}$ at a rational point); exact ranks at rational points for $C=2,\\dots,6$: 1, 2, 3, 3, 3",
+      "detail_full": "det V (G=3, C=3, symbolic) == 0: True; det V (G=3, C=4) at a rational point = 210163009/9216; rank(I - 11'/5) = 4: True; ranks of V (= ranks of X_c) for C=2..6: {2: 1, 3: 2, 4: 3, 5: 3, 6: 3}",
       "tex_line": "298, 319, 642",
       "script": "verification/sympy/check_V10_empirical_covariance_rank.py",
       "qmd_lines": [
@@ -1969,7 +1969,7 @@
       "script": "verification/sympy/check_V49_bivariate_single_cell.py",
       "qmd_lines": [
         "03-1:720",
-        "R3-bivariate:94",
+        "R1-bivariate:94",
         "retour_figure_1:630"
       ]
     },
@@ -2022,7 +2022,7 @@
       "script": "verification/sympy/check_V49_bivariate_single_cell.py",
       "qmd_lines": [
         "02-2:1065",
-        "R3-bivariate:144"
+        "R1-bivariate:144"
       ]
     },
     {
@@ -2037,7 +2037,7 @@
       "qmd_lines": [
         "02-2:1126",
         "02-3:473",
-        "R3-bivariate:160",
+        "R1-bivariate:160",
         "retour_figure_2:738"
       ]
     },
@@ -2052,7 +2052,7 @@
       "script": "verification/sympy/check_V49_retour_fig1_fig4.py",
       "qmd_lines": [
         "03-1:720",
-        "R3-bivariate:94",
+        "R1-bivariate:94",
         "retour_figure_1:630"
       ]
     },
@@ -2269,7 +2269,7 @@
       "script": "verification/sympy/check_V51_group_inference.py",
       "qmd_lines": [
         "02-2:1065",
-        "R3-bivariate:144"
+        "R1-bivariate:144"
       ]
     },
     {
@@ -2284,7 +2284,7 @@
       "qmd_lines": [
         "02-2:1126",
         "02-3:473",
-        "R3-bivariate:160",
+        "R1-bivariate:160",
         "retour_figure_2:738"
       ]
     },
@@ -2796,8 +2796,8 @@
       "qmd_lines": [
         "02-2:1151",
         "04-3:597",
-        "R2-advanced:135",
-        "R2-advanced:515",
+        "R3-advanced:135",
+        "R3-advanced:515",
         "retour_figure_3:185"
       ]
     },
@@ -2855,7 +2855,7 @@
       "script": "verification/sympy/check_V55_hierarchical_core.py",
       "qmd_lines": [
         "02-3:279",
-        "R2-advanced:208"
+        "R3-advanced:208"
       ]
     },
     {
@@ -2935,8 +2935,8 @@
       "qmd_lines": [
         "02-2:1151",
         "04-3:597",
-        "R2-advanced:135",
-        "R2-advanced:515",
+        "R3-advanced:135",
+        "R3-advanced:515",
         "retour_figure_3:185"
       ]
     },
@@ -2994,7 +2994,7 @@
       "script": "verification/sympy/check_V55_terminology.py",
       "qmd_lines": [
         "02-3:279",
-        "R2-advanced:208"
+        "R3-advanced:208"
       ]
     },
     {
@@ -3229,7 +3229,7 @@
       "detail_full": "symbolic $p_1,\\varrho_1,\\varrho_2,\\delta$; $\\boldsymbol d=(-\\delta,\\delta)$, unit variances",
       "script": "verification/sympy/check_V58_bivariate_fisher.py",
       "qmd_lines": [
-        "R3-bivariate:185"
+        "R1-bivariate:185"
       ]
     },
     {
@@ -3242,7 +3242,7 @@
       "detail_full": "symbolic $p_1,\\varrho_1,\\varrho_2$",
       "script": "verification/sympy/check_V58_bivariate_fisher.py",
       "qmd_lines": [
-        "R3-bivariate:185"
+        "R1-bivariate:185"
       ]
     },
     {
@@ -3255,7 +3255,7 @@
       "detail_full": "$p_1=1/2$: $I_{\\mathrm{mean}}=8$, $I_{\\mathrm{cov}}=\\frac{64}{25}$, $f=0.2424$; $p_1=17/20$: $I_{\\mathrm{mean}}=\\frac{200}{39}$, $I_{\\mathrm{cov}}=\\frac{1313600}{184041}$, $f=0.5819$",
       "script": "verification/sympy/check_V58_bivariate_fisher.py",
       "qmd_lines": [
-        "R3-bivariate:206"
+        "R1-bivariate:206"
       ]
     },
     {
@@ -3526,7 +3526,7 @@
       "detail_full": "$G=8$, $a=p_1-p_2$, $b=p_3-p_4$, $\\delta,\\kappa,d_1,d_2$ symbolic",
       "script": "verification/sympy/check_V62_wls_gls_matched_core.py",
       "qmd_lines": [
-        "R2-advanced:329",
+        "R3-advanced:329",
         "retour_figure_3:503"
       ]
     },
@@ -3540,7 +3540,7 @@
       "detail_full": "$G=8$ symbolic residuals; $G=80$ relative residual of the parent column up to 0.353, children below 1e-12",
       "script": "verification/sympy/check_V62_wls_gls_matched_core.py",
       "qmd_lines": [
-        "R2-advanced:329",
+        "R3-advanced:329",
         "retour_figure_3:503"
       ]
     },
@@ -3554,7 +3554,7 @@
       "detail_full": "predicted (observed) parents: C1 rho 0.99: 1.000 (1.000), C2 rho 0.99: 1.009 (1.010), C3 rho 0.99: 1.022 (1.032), C4 rho 0.99: 1.051 (1.070), C1 rho 0.9: 1.000 (1.000), C2 rho 0.9: 1.009 (1.010), C3 rho 0.9: 1.022 (1.034), C4 rho 0.9: 1.051 (1.069)",
       "script": "verification/sympy/check_V62_wls_gls_matched_core.py",
       "qmd_lines": [
-        "R2-advanced:329",
+        "R3-advanced:329",
         "retour_figure_3:503"
       ]
     },
@@ -3568,7 +3568,7 @@
       "detail_full": "reported/true WLS SD, children: C1: 1.000, C2: 1.045, C3: 1.127, C4: 1.098; parents: C1: 1.000, C2: 1.005, C3: 0.978, C4: 1.037",
       "script": "verification/sympy/check_V62_wls_gls_matched_core.py",
       "qmd_lines": [
-        "R2-advanced:329",
+        "R3-advanced:329",
         "retour_figure_3:503"
       ]
     },
@@ -3582,7 +3582,7 @@
       "detail_full": "$f=0.3171$, gain $1.2101$, reduction $0.1736$",
       "script": "verification/sympy/check_V62_wls_gls_matched_core.py",
       "qmd_lines": [
-        "R2-advanced:401"
+        "R3-advanced:401"
       ]
     },
     {
@@ -4084,6 +4084,46 @@
       "detail_full": "symbolic coefficients and sizes, $J=3$: True",
       "tex_line": "not cited",
       "script": "verification/sympy/check_V70_mead_cell_scale.py"
+    },
+    {
+      "id": "V71a",
+      "claim": "Signatures scaled by $h_j$ per cell type return $p_j/h_j$ up to closure, whatever the scale $c$",
+      "kind": "exact",
+      "status": "pass",
+      "detail": "symbolic $p$, $h$, $c$ on a $4\\times3$ design: True",
+      "detail_full": "symbolic $p$, $h$, $c$ on a $4\\times3$ design: True",
+      "tex_line": "not cited",
+      "script": "verification/sympy/check_V71_scaling_mismatch.py"
+    },
+    {
+      "id": "V71b",
+      "claim": "A gene factor leaves an exact composition only when it is constant; if the markers of type 1 carry the large factor, least squares over-estimates type 1",
+      "kind": "exact",
+      "status": "pass",
+      "detail": "factor (3, 1, 1), $p=(1/2,1/2)$: least-squares share 97/104 for type 1",
+      "detail_full": "factor (3, 1, 1), $p=(1/2,1/2)$: least-squares share 97/104 for type 1",
+      "tex_line": "not cited",
+      "script": "verification/sympy/check_V71_scaling_mismatch.py"
+    },
+    {
+      "id": "V71c",
+      "claim": "The gene share $x/(x+s)$ of the reads of a cell understates every ratio $x_1/x_2>1$ of RNA contents",
+      "kind": "exact",
+      "status": "pass",
+      "detail": "$x_1/x_2$ minus the ratio of shares is $\\frac{d \\left(d + x_{2}\\right)}{x_{2} \\left(d + s + x_{2}\\right)}>0$",
+      "detail_full": "$x_1/x_2$ minus the ratio of shares is $\\frac{d \\left(d + x_{2}\\right)}{x_{2} \\left(d + s + x_{2}\\right)}>0$",
+      "tex_line": "not cited",
+      "script": "verification/sympy/check_V71_scaling_mismatch.py"
+    },
+    {
+      "id": "V71d",
+      "claim": "Library-size units keep the length factor of a full-length library; TPM removes it",
+      "kind": "exact",
+      "status": "pass",
+      "detail": "two genes, symbolic lengths: True",
+      "detail_full": "two genes, symbolic lengths: True",
+      "tex_line": "not cited",
+      "script": "verification/sympy/check_V71_scaling_mismatch.py"
     }
   ]
 }

@@ -1,4 +1,4 @@
-# Numbers quoted in the Results of vignettes/R3-bivariate-single-cell.qmd.
+# Numbers quoted in the Results of vignettes/R1-bivariate-single-cell.qmd.
 # Usage: Rscript scripts/fig02_bivariate_single_cell_summary_numbers.R [output/fig02_bivariate_single_cell/fig02_bivariate_single_cell_benchmark.rds]
 #
 # Monte Carlo standard errors: RMSE by the delta method,

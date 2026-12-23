@@ -37,7 +37,7 @@
 # of one contrast (CT1-CT2), little of another (CT3-CT4) and none of the
 # parent contrast?
 #
-# Generative model (vignettes/R2-advanced-simulation.qmd, 04-3; ledger V55)
+# Generative model (vignettes/R3-advanced-simulation.qmd, 04-3; ledger V55)
 #  Means, covariances  hierarchical_eev_design(): balances b1 = (1,-1,0,0)/
 #                      sqrt 2, b2 = (0,0,1,-1)/sqrt 2, b3 = (1,1,-1,-1)/2;
 #                      Sigma_W,1|2 = kappa D^1/2 (I +/- delta H1) D^1/2,

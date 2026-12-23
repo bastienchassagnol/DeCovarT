@@ -1,6 +1,6 @@
 #!/usr/bin/env Rscript
 # Figure 2 of article/main_layout.tex: the bivariate toy on the single-cell
-# law (vignettes/R3-bivariate-single-cell.qmd). This script draws the ggplot2
+# law (vignettes/R1-bivariate-single-cell.qmd). This script draws the ggplot2
 # glyphs only; the layout, the pipeline and the coloured zoom links are drawn
 # by article/scripts/fig02_bivariate_single_cell.tex.
 #

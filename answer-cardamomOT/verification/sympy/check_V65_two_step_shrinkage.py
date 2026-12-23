@@ -4,7 +4,7 @@
 # ///
 """V65: two-step inference, shrinkage and the profile likelihood
 (article/decovart.tex, Discussion; article/decovart-appendix.tex,
-Appendices A and E).
+Appendices A and F).
 
 V65a: Murphy and Topel (1985, JBES 3(4), reprint pp. 92-94), eqs. 15 and 24,
 on a scalar toy: first step w = theta + e (ML: theta_hat = mean w), second

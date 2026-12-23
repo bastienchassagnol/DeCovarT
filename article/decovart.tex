@@ -281,6 +281,11 @@ Multivariate methods keep the gene--gene covariance: \texttt{DECALS} and
 \texttt{MEAD} use it through moment equations, a generalised-estimating-equation
 variant and an errors-in-variables model respectively
 \cite{caiStatisticalInferenceCelltype2024,xieStatisticalInferenceCell2026}.
+Both estimate the composition by least squares, so this covariance enters their
+intervals only.
+% Cai et al. 2024 (DECALS), eqs. 6-9, pp. 8-9; GLS considered and not adopted,
+% pp. 9-10. Xie et al. 2026 (MEAD, arXiv v5), eq. 6 with a diagonal weight
+% matrix, p. 9; dependent gene pairs, p. 18
 These methods also differ in the uncertainty they report: \texttt{RNA-Sieve} and
 \texttt{MEAD} account for the noise of the estimated cell-type means, whereas
 \texttt{DECALS} takes them as given.
@@ -393,7 +398,7 @@ with \texttt{SimBu} (Section~\ref{sec:res-simbu}), and on mouse gastruloids,
 stem-cell aggregates whose cell types follow early embryonic differentiation
 (Section~\ref{sec:res-gastruloid}).
 A further simulation, with four cell types, shows along which contrasts the
-covariance helps (Supplementary Appendix~\ref{SI-app:fig3}).
+covariance helps (Supplementary Appendix~\ref{SI-app:advanced}).
 On the gastruloids, \texttt{DeCovarT} separates the three cell types of the
 paraxial mesoderm at 96\,h with the lowest error among the methods compared.
 A reference from mouse embryos, related to gastruloids but not matched to them,
@@ -495,6 +500,19 @@ their biases depend more on the gene
 ratio may absorb them less well.}
 % Suppinger et al. 2023, STAR Methods, p. e5; Kolodziejczyk et al. 2015,
 % pp. 612-613
+
+\textbf{Units of the two inputs.}
+The units of the counts can widen this gap.
+Dividing each reference cell by its library size removes the RNA content of its
+cell type, so a fit returns shares of RNA instead of shares of cells.
+A logarithm breaks the linear mixture, because a bulk profile is a sum of cells
+\cite{avilacobosBenchmarkingCellType2020}.
+% Avila Cobos et al. 2020, preprint, p. 5
+\texttt{DeCovarT} therefore reads the raw counts of both assays.
+Raw counts nonetheless leave a gene-specific factor, which Assumption A3
+excludes: the fragments of a full-length bulk library increase in number with
+the length of the transcript, whereas a UMI counts one molecule
+(Supplementary Appendix~\ref{SI-app:scaling-mismatch}).
 
 \textbf{Existing corrections.}
 Other methods correct the gap with extra data or a transformation.
@@ -851,7 +869,7 @@ A least-squares fit with a frozen covariance uses the Mahalanobis term only, so
 \(f_{\mathrm{cov}}\) bounds what a covariance-aware fit can gain.
 The same principle generates the simple simulation below, whose results are in
 Section~\ref{sec:res-bivariate}, and a simulation with four cell types in two
-lineages (Supplementary Appendix~\ref{SI-app:fig3}).
+lineages (Supplementary Appendix~\ref{SI-app:advanced}).
 
 \textbf{Scenario descriptors.}
 The imbalance of a composition is its normalised Shannon entropy,
@@ -898,7 +916,7 @@ samples of varying composition.
 \texttt{RNA-Sieve} and \texttt{ReDeconv} estimate the reference from a panel of
 cells.
 These methods are compared on designs with more genes than cell types, in
-Supplementary Appendix~\ref{SI-app:fig3} and on the gastruloids.
+Supplementary Appendix~\ref{SI-app:advanced} and on the gastruloids.
 Every cell is captured with the same ratio as in the reference, so the mean and
 covariance scale factors equal the number of cells, \(c_{i}=\phi_{i}=n\), and
 \texttt{DeCovarT} is fitted with both scale factors known.
@@ -1087,7 +1105,7 @@ does not separate the methods.
 At 96\,h the error comes from one lineage.
 Pre-somitic mesoderm, caudal mesoderm and the somite differentiation front have
 nearly collinear mean signatures, as the sister cell types of Supplementary
-Appendix~\ref{SI-app:fig3}.
+Appendix~\ref{SI-app:advanced}.
 \texttt{DeCovarT} has the lowest error over the five scored cell types (0.040),
 ahead of \texttt{MEAD} (0.049, with pseudo-individuals) and \texttt{DeMixSC}
 (0.065), and well ahead of
@@ -1239,13 +1257,13 @@ correlations between bulk samples.
 single-cell reference must hold several.
 The gastruloid data meet neither condition: each arm has three bulk samples, and
 the reference has a single pool at 72 and 96\,h.
-We therefore ran \texttt{MEAD} on pseudo-individuals, a random split of the
-reference cells that adds sampling noise only (Supplementary
-Appendix~\ref{SI-app:competitors}).
+On these data we therefore do not run \texttt{MEAD}, and we report no interval
+for \texttt{DECALS} (Supplementary Appendix~\ref{SI-app:competitors}).
 \texttt{DeCovarT} needs one reference and one bulk sample.
-Moreover, the dependence between genes enters only the intervals of
-\texttt{MEAD}, whereas it also moves the estimate of \texttt{DeCovarT}, because
-the covariance of the bulk changes with the composition.
+Moreover, both methods estimate the composition by least squares, without the
+dependence between genes, which enters their intervals only.
+It also moves the estimate of \texttt{DeCovarT}, because the covariance of the
+bulk changes with the composition.
 Between two sister cell types, using that change divides the RMSE of GLS at the
 true covariance by 2.3, 1.7 and 1.2 at 250, 1000 and 4000 cells per bulk
 (Supplementary Appendix~\ref{SI-app:res-lineages}).
@@ -1313,7 +1331,18 @@ log-likelihood is explicit, and the scale factors have closed forms
 (Section~\ref{sec:align-distributions}).
 The two scale factors absorb a global shift between the reference protocol and
 the bulk protocol, but a gene-specific shift is not a parameter of the
-likelihood (Section~\ref{sec:model}).
+likelihood (Section~\ref{sec:model}).\footnote{Nor is a capture ratio that
+differs between cell types.
+RNA spiked in at the same amount in every cell measures this technical size, and
+in situ imaging of the transcripts (RNAscope) measures the RNA content of each
+cell type
+\cite{dietrichSimBuBiasawareSimulation2022,madenLuteEstimatingCell2025}; both
+correct the reference before the fit
+(\texttt{rescale\_single\_cell\_moments}, Supplementary
+Appendix~\ref{SI-sec:estimand}).}
+On the gastruloids, the length of the transcripts alone explains about a third
+of that shift between genes (Supplementary
+Appendix~\ref{SI-app:scaling-mismatch}).
 At 72 and 96\,h, the signatures come from one batch of pooled gastruloids, whose
 cells carry no gastruloid label: the variability between biological replicates
 cannot be estimated, and counting every cell as an independent replicate

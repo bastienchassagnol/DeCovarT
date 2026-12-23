@@ -720,7 +720,7 @@ if (
     file.path(OUT_DIR, "fig02_bivariate_single_cell_plot_data.rds")
   )
   render_figure_books(plot_data, OUT_DIR)
-  # Pages shown in vignettes/R3-bivariate-single-cell.qmd (pkgdown only).
+  # Pages shown in vignettes/R1-bivariate-single-cell.qmd (pkgdown only).
   shown <- c(
     "density_visualisations/purified_density/small_centroid_gap_balanced",
     "density_visualisations/loglik_mean_shift_slice/small_centroid_gap_moderately_unbalanced",

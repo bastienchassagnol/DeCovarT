@@ -2,7 +2,7 @@
 # requires-python = ">=3.10"
 # dependencies = ["sympy==1.14.0"]
 # ///
-"""V49: the bivariate single-cell scenario (vignette R3-bivariate-single-cell,
+"""V49: the bivariate single-cell scenario (vignette R1-bivariate-single-cell,
 script scripts/fig05_bivariate_single_cell.R).
 
 Model at known scales (a = 1, so c = phi = n): y ~ N(n mu p, n S_W(p)),

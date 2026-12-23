@@ -1,12 +1,12 @@
 ---
-title: "R3-bivariate-single-cell"
-description: "The two-gene, two-type toy of R1-bivariate-toy rebuilt on the single-cell model: same means, compositions and correlations, fixed cell counts, known technical scales."
+title: "R1-bivariate-single-cell"
+description: "The two-gene, two-type toy of R2-bivariate-population rebuilt on the single-cell model: same means, compositions and correlations, fixed cell counts, known technical scales."
 subtitle: "Full script: `scripts/fig02_bivariate_single_cell.R`"
 author: "Bastien Chassagnol"
 date: last-modified
 date-format: "D MMM YYYY"
 vignette: >
-  %\VignetteIndexEntry{R3-bivariate-single-cell}
+  %\VignetteIndexEntry{R1-bivariate-single-cell}
   %\VignetteEngine{quarto::html}
   %\VignetteEncoding{UTF-8}
 knitr:
@@ -39,7 +39,7 @@ execute:
 library(DeCovarT)
 ```
 
-The [bivariate toy](R1-bivariate-toy.html) fits the population
+The [bivariate toy](R2-bivariate-population.html) fits the population
 convolution, whose bulk covariance is $\sum_jp_j^2\boldsymbol R_j$. The
 model that DeCovarT fits on real bulks is the single-cell model: a bulk
 is the sum of $n$ cells, and its covariance is linear in the composition
@@ -47,7 +47,7 @@ is the sum of $n$ cells, and its covariance is linear in the composition
 This scenario rebuilds the toy on that model and changes nothing else:
 the two mean configurations, the three compositions, the $9\times9$ grid
 of gene–gene correlations and the unit-variance correlation matrices
-$\boldsymbol R_j$ are those of R1-bivariate-toy. The cell counts are fixed, the
+$\boldsymbol R_j$ are those of R2-bivariate-population. The cell counts are fixed, the
 technical scales are known, and only the composition is estimated. A
 gap between the two scenarios is therefore a consequence of the
 covariance law, $p_j^2$ against $p_j$. Construction, benchmark and
@@ -91,23 +91,23 @@ p_1^\star\boldsymbol R_1+p_2^\star\boldsymbol R_2\bigr),
 $$ {#eq-scb-generator}
 
 with $\boldsymbol S_W(\boldsymbol p)=\sum_jp_j\boldsymbol\Sigma_{W,j}$
-(<!-- chk: V49a -->ledger V49a). The population toy of R1-bivariate-toy draws
+(<!-- chk: V49a -->ledger V49a). The population toy of R2-bivariate-population draws
 $\boldsymbol z_i\sim\mathcal N_2(\tilde{\boldsymbol\mu}\boldsymbol p^\star,\,
 p_1^{\star2}\boldsymbol R_1+p_2^{\star2}\boldsymbol R_2)$: the means are
 the same, and only the weights of the covariance mixture differ. The
 target is the design composition $\boldsymbol p^\star$, the same in every
 bulk of a scenario.
 
-- The per-cell means are those of R1-bivariate-toy: $(20,22)$ and $(22,20)$ for the
+- The per-cell means are those of R2-bivariate-population: $(20,22)$ and $(22,20)$ for the
   small centroid gap, $(20,40)$ and $(40,20)$ for the large one.
 - $\boldsymbol R_j$ is the exchangeable correlation matrix of
-  $\varrho_j$, with unit variances (the homoscedastic level of R1-bivariate-toy).
+  $\varrho_j$, with unit variances (the homoscedastic level of R2-bivariate-population).
 - $n=1000$ gives whole cell counts for every composition:
   $(500,500)$, $(850,150)$ and $(990,10)$.
 
 **Why $\boldsymbol\Sigma_{W,j}=n\boldsymbol R_j$.** With this choice a bulk
 of one type has per-cell covariance $\boldsymbol R_j$, the covariance of
-the purified type in R1-bivariate-toy. The component laws
+the purified type in R2-bivariate-population. The component laws
 $\mathcal N_2(\tilde{\boldsymbol\mu}_{\cdot j},\boldsymbol R_j)$, and with
 them the Gaussian overlap computed by `MixSim`, are identical in both
 scenarios. The cell count then cancels from the law of
@@ -160,7 +160,7 @@ $4(2p_1-1)^2/\{p_1^2+p_2^2\}^2$, positive at every composition but the
 balanced one (<!-- chk: V51b -->ledger V51b). The population model
 learns $p_1$ from the overall bulk variance even when the two cell types
 have the same covariance; the single-cell model cannot. Some gains of
-R1-bivariate-toy away from the balanced composition are therefore out of reach here,
+R2-bivariate-population away from the balanced composition are therefore out of reach here,
 whatever the simulation settings. The config records both parts for both
 laws (`fisher_mean_sc`, `fisher_cov_sc`, `fisher_mean_pop`,
 `fisher_cov_pop`).
@@ -240,7 +240,7 @@ contrast, $\boldsymbol d^\top\boldsymbol R_j\boldsymbol d/\boldsymbol d^\top\bol
 For both gaps $\boldsymbol d\propto(-1,1)$, so that variance is
 $1-\varrho_j$: a negative correlation stretches a type along the
 direction that separates the two means and increases the overlap. The
-heteroscedastic level of R1-bivariate-toy is not crossed.
+heteroscedastic level of R2-bivariate-population is not crossed.
 
 ```{r}
 #| label: design
@@ -296,8 +296,8 @@ Every method is scored on the same simulated bulks.
   point estimate is `lsei`. BayesPrism, SCDC and DeMixSC need count data
   or many genes. RNA-Sieve and ReDeconv estimate or read the reference
   from a cell panel; they are compared in the
-  [advanced simulation](R2-advanced-simulation.html), where the reference is part
-  of the problem. None of these runs here, as in R1-bivariate-toy.
+  [advanced simulation](R3-advanced-simulation.html), where the reference is part
+  of the problem. None of these runs here, as in R2-bivariate-population.
 
 ## Interval constructions {#sec-scb-intervals}
 
@@ -623,7 +623,7 @@ gap it never moves by more than 0.07 under either law.
 
 ## Discussion {#sec-scb-discussion}
 
-The benchmark differs from R1-bivariate-toy only in the covariance law, so the gaps
+The benchmark differs from R2-bivariate-population only in the covariance law, so the gaps
 between the two scenarios are properties of the laws.
 
 When the cell types share their covariance, the single-cell covariance
@@ -667,7 +667,7 @@ scalar MLE.
 - A sum of Gaussian cells is Gaussian at any $n$. A count layer would be
   needed to test the central-limit step itself.
 - $\boldsymbol\Sigma_{W,j}=n\boldsymbol R_j$ makes the per-cell covariance
-  grow with the bulk size. It holds the component laws of R1-bivariate-toy fixed; it
+  grow with the bulk size. It holds the component laws of R2-bivariate-population fixed; it
   is not a model of cells.
 - Every fit reads the true moments and the true scales. The cost of an
   unknown cell count and of a platform scale is a perspective of
@@ -678,11 +678,11 @@ scalar MLE.
 
 ## See also
 
-- Population toy: [R1-bivariate-toy](R1-bivariate-toy.html)
+- Population toy: [R2-bivariate-population](R2-bivariate-population.html)
 - Single-cell model and its fit:
   [generative model and optimisation](02-1-single-cell-generative-optimisation.html)
 - Single-cell intervals and tests:
   [inference](02-2-single-cell-inference.html)
-- Four types in two pairs, 40 to 160 genes: [advanced simulation](R2-advanced-simulation.html)
+- Four types in two pairs, 40 to 160 genes: [advanced simulation](R3-advanced-simulation.html)
 
 ## References

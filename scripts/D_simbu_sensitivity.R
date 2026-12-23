@@ -6,9 +6,10 @@
 #   OPENBLAS_CORETYPE=Haswell OPENBLAS_NUM_THREADS=1 \
 #     Rscript scripts/D_simbu_sensitivity.R parts=nested,cell_size,absent,scales
 #
-# Options: parts, cores (45), resolution (broad,fine), out.
+# Options: parts, cores (45), resolution (broad,fine), partitions (1 to 5, for
+# the nested part: run disjoint sets side by side), out.
 # Parts (panel b, the external cohort, is the main script with
-# bulk_cells=kul3):
+# bulk_cells=kul3 n_cells=1000 n_bulk=50 out=output/D_simbu_sensitivity/external):
 #   nested     nested cross-validation over the patients of SMC
 #   cell_size  signatures from raw, library-size-normalised and corrected cells
 #   absent     boundary test for one and two absent types: level and power
@@ -388,7 +389,7 @@ if ("nested" %in% parts) {
     sys.source(file.path(repro, "R", f), tests)
   }
   for (res in resolutions) {
-    for (r in seq_len(N_PARTITIONS)) {
+    for (r in as.integer(arg_value("partitions", seq_len(N_PARTITIONS)))) {
       # The same partitions at both resolutions: the fine types decide.
       splits <- draw_partition(smc$cells$fine, smc$cells$patient, SEED + r)
       for (k in seq_len(N_FOLDS)) {
@@ -580,8 +581,22 @@ if ("tables" %in% parts) {
     )
   }
   nested <- read_all("nested")
+  # Panel b: the same scenarios with the bulk samples of the external cohort,
+  # and with those of the main simulation (exact reference).
+  at_n <- function(path) {
+    x <- readRDS(path)
+    keep <- x$design$scenario[x$design$n_cells == N_CELLS]
+    list(
+      design = x$design[x$design$scenario %in% keep, ],
+      estimates = x$estimates[x$estimates$scenario %in% keep, ],
+      status = x$status[x$status$scenario %in% keep, ],
+      lambda = x$lambda[x$lambda$scenario %in% keep, ]
+    )
+  }
   saveRDS(
     list(
+      external = at_n(file.path(out_dir, "external", "fig03_benchmark.rds")),
+      exact = at_n(file.path(main_dir, "fig03_benchmark.rds")),
       nested = do.call(rbind, lapply(nested, `[[`, "estimates")),
       nested_lambda = do.call(rbind, lapply(nested, `[[`, "lambda")),
       nested_splits = lapply(nested, `[[`, "split"),

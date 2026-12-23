@@ -3,7 +3,7 @@
 # dependencies = ["sympy==1.14.0", "mpmath"]
 # ///
 """V68: the omnibus test of the cell-type effect used for gene selection
-(article/decovart-appendix.tex, Appendix D.2).
+(article/decovart-appendix.tex, Appendix E.2).
 
 V68a: one-way design, intercept and J - 1 indicators. The Wald statistic of
 H0: all type effects are zero, with White's covariance built from the

@@ -100,6 +100,7 @@ inputs <- lapply(
       counts = counts,
       type = type,
       patient = smc$cells$patient,
+      size_factor = smc$cells$library_size / mean(smc$cells$library_size),
       moments = cell_moments(counts, type)
     )
   }
@@ -121,12 +122,23 @@ fit_path <- function(s, method) {
 }
 
 if ("data" %in% stages) {
+  # Cells of the pseudo-bulks: those of the reference, or the external cohort.
+  cells_of <- function(res) inputs[[res]][c("counts", "type")]
+  if (bulk_cells == "kul3") {
+    kul3 <- readRDS(file.path(in_dir, "cells_kul3.rds"))
+    cells_of <- function(res) {
+      list(
+        counts = kul3$counts[rownames(inputs[[res]]$counts), ],
+        type = factor(kul3$cells[[res]], levels(inputs[[res]]$type))
+      )
+    }
+  }
   for (s in scenario_rows()) {
     path <- fit_path(s, "data")
     if (file.exists(path)) {
       next
     }
-    x <- inputs[[s$resolution]]
+    x <- cells_of(s$resolution)
     p <- compositions(
       levels(x$type),
       DOMINANT[[s$resolution]][["independent"]],
@@ -268,6 +280,19 @@ if ("comparators" %in% stages) {
       adapters$deconvolute_frozen(d$bulk, d$mu, d$sigma(), TRUE)
     },
     GLS = function(d) adapters$deconvolute_frozen(d$bulk, d$mu, d$sigma()),
+    # DeCovarT without the covariances (intensity 1), one job per pseudo-bulk.
+    `Diagonal likelihood` = function(d) {
+      variances <- shrink_moments(d$moments, 1)
+      p <- parallel::mclapply(
+        seq_len(ncol(d$bulk)),
+        function(b) deconvolute_single_cell(d$bulk[, b], d$mu, variances)$p,
+        mc.cores = cores,
+        mc.preschedule = FALSE
+      )
+      p <- do.call(rbind, p)
+      rownames(p) <- colnames(d$bulk)
+      adapters$proportions_long(p)
+    },
     DWLS = function(d) adapters$deconvolute_dwls(d$bulk, d$mu),
     DeMixSC = function(d) adapters$deconvolute_demixsc_wnnls(d$bulk, d$mu),
     SCDC = function(d) adapters$deconvolute_scdc(d$bulk, d$cells(), d$type),
@@ -323,6 +348,7 @@ if ("comparators" %in% stages) {
     list(
       bulk = scenario_data(s)$bulk,
       mu = mu,
+      moments = x$moments,
       sd = sqrt(apply(x$moments$sigma, 3L, diag)),
       # GLS and WLS use the covariance that DeCovarT selected on these bulks.
       sigma = function() {
@@ -340,8 +366,12 @@ if ("comparators" %in% stages) {
       function(s) !file.exists(fit_path(s, method)),
       scenario_rows()
     )
-    # BayesPrism is parallel over bulks, the others over scenarios.
-    outer <- if (method == "BayesPrism") 1L else min(cores, length(todo), 9L)
+    # Two methods are parallel over bulks, the others over scenarios.
+    outer <- if (method %in% c("BayesPrism", "Diagonal likelihood")) {
+      1L
+    } else {
+      min(cores, length(todo), 9L)
+    }
     status <- parallel::mclapply(
       todo,
       function(s) {
@@ -480,11 +510,27 @@ if ("tables" %in% stages) {
     rownames(out) <- NULL
     out
   }
+  # Correlation between cell types of their mean Pearson residuals under a
+  # negative binomial without cell type, as in article Figure 4e.
+  qc <- new.env(parent = globalenv())
+  sys.source(file.path(repro, "R", "02_01_vis_quality_control.R"), qc)
+  residual_correlation <- lapply(inputs, function(x) {
+    res <- qc$pearson_residuals_m0(x$counts, x$size_factor)
+    stats::cor(vapply(
+      levels(x$type),
+      function(j) rowMeans(res[, x$type == j]),
+      numeric(nrow(res))
+    ))
+  })
   estimates <- bind("estimates")
   estimates$truth <- truth$truth[match(
     paste(estimates$scenario, estimates$cell_type),
     paste(truth$scenario, truth$cell_type)
   )]
+  # DICEPro adds an unknown class; the reference is complete, so its truth is
+  # zero, as in the gastruloid analysis.
+  estimates$truth[estimates$cell_type == "Unknown"] <- 0
+  stopifnot(!anyNA(estimates$truth))
   saveRDS(
     list(
       design = design,
@@ -493,6 +539,11 @@ if ("tables" %in% stages) {
       status = bind("status"),
       lambda = bind("lambda"),
       moments = lapply(inputs, function(x) x$moments),
+      residual_correlation = residual_correlation,
+      # Cells and patients per type, for the design panel.
+      cells = lapply(inputs, function(x) {
+        table(patient = x$patient, type = x$type)
+      }),
       panel_size = panel_size,
       n_bulk = n_bulk,
       session = utils::sessionInfo()

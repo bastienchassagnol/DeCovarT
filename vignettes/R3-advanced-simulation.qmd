@@ -1,12 +1,12 @@
 ---
-title: "R2-advanced-simulation"
+title: "R3-advanced-simulation"
 description: "Four cell types in two pairs, one contrast informed mostly by the covariance, one mostly by the means, one by the means alone: a ladder of estimators from least squares to the full single-cell likelihood, fitted on the same bulks."
 subtitle: "Full script: `scripts/C_advanced_simulation.R`"
 author: "Bastien Chassagnol"
 date: last-modified
 date-format: "D MMM YYYY"
 vignette: >
-  %\VignetteIndexEntry{R2-advanced-simulation}
+  %\VignetteIndexEntry{R3-advanced-simulation}
   %\VignetteEngine{quarto::html}
   %\VignetteEncoding{UTF-8}
 knitr:
@@ -595,7 +595,7 @@ the diagonal likelihood slightly less, RNA-Sieve 0.38 to 0.52 s, DWLS
   [4.3](04-3-covariance-structures.html#sec-cs-hierarchical)
 - The two laws and their information:
   [2.3](02-3-population-single-cell-bridge.html#sec-fisher-bridge)
-- Two genes, two types, single-cell law: [R3-bivariate-single-cell](R3-bivariate-single-cell.html)
+- Two genes, two types, single-cell law: [R1-bivariate-single-cell](R1-bivariate-single-cell.html)
 
 ## References
 

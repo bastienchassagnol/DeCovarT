@@ -52,8 +52,9 @@
 ^vignettes/05-2-bayesian-wiener\.qmd$
 ^vignettes/05-3-extensions-roadmap\.qmd$
 ^vignettes/05-4-mixture-experiments\.qmd$
-^vignettes/R3-bivariate-single-cell\.qmd$
-^vignettes/R2-advanced-simulation\.qmd$
+^vignettes/R1-bivariate-single-cell\.qmd$
+^vignettes/R3-advanced-simulation\.qmd$
+^vignettes/R4-simbu-pseudobulk\.qmd$
 ^vignettes/S1-identifiability\.qmd$
 ^vignettes/S2-covariance-inversion\.qmd$
 ^vignettes/S3-scaling\.qmd$
@@ -67,7 +68,7 @@
 # notation.qmd is the shared symbol article (pkgdown only).
 # _notation.qmd was the old include fragment.
 ^vignettes/_extensions/jmgirard/
-# TikZ build inputs and the SVGs of pkgdown-only articles; only R1 (CRAN)
+# TikZ build inputs and the SVGs of pkgdown-only articles; only R2 (CRAN)
 # ships its diagram, vignettes/figures/tikz/fig-bivariate-design.svg.
 ^vignettes/figures/tikz/preamble\.tex$
 ^vignettes/figures/tikz/.*\.sha1$
