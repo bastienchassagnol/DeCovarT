@@ -3746,7 +3746,7 @@ covariance frozen at the truth (oracle) or at the \texttt{lsei} estimate
 (feasible), to the likelihood restricted to the diagonal of each covariance and
 \texttt{DeCovarT}.
 The constant balanced composition is the negative control.
-Eleven competitors complete the comparison;
+Nine competitors complete the comparison;
 Appendix~\ref{app:competitors} gives their versions, inputs and settings.
 \texttt{DeCovarT} reports likelihood-ratio, Wald and percentile
 parametric-bootstrap intervals, the bootstrap with 999 replicates on the first
@@ -3898,9 +3898,6 @@ between lineages.
 On the contrast between CT3 and CT4, \texttt{DeCovarT} reaches 0.099 against
 0.128 for GLS; between CT1 and CT2, 0.141 against 0.341, for a Cramér--Rao gain
 of 3.26.
-At the balanced composition C1, the barycentre towards which \texttt{MEAD}
-shrinks its estimates, \texttt{MEAD} has a lower RMSE than \texttt{DeCovarT}
-between CT1 and CT2 (ratio down to 0.31).
 Over the 36 scenarios at that correlation, the RMSE of \texttt{DeCovarT} on the
 within-lineage contrasts is 0.87 to 1.14 times the Cramér--Rao standard
 deviation of the full model, and that of GLS 0.56 to 1.05 times the bound of the
@@ -3950,9 +3947,9 @@ calibration plots and the run times.
 \label{app:competitors}
 
 \textbf{The same data for every method.}
-In the advanced simulation and on the gastruloids, every method receives the
-same genes, bulk samples and reference, so the errors compare estimators and not
-gene panels.
+In each analysis (the advanced simulation, the pseudo-bulk simulation and the
+gastruloids), every method receives the same genes, bulk samples and reference,
+so the errors compare estimators and not gene panels.
 The preprocessing of each package (gene selection, trimming of cells, outlier
 filter, library-size normalisation) is therefore switched off; the other
 arguments keep the defaults of the authors, except where Supplementary
@@ -3964,40 +3961,58 @@ Appendix~\ref{app:gene-selection} will measure.
 The methods of the first two groups of Supplementary Table~\ref{tab:competitors}
 read moments: the mean signature, and the variances or the covariances of each
 cell type where the table says so.
-In the simulation these are the true moments, and the bulk is divided by its
-number of cells; on the gastruloids they are the moments of the reference cells.
-The other methods read cells: in the simulation, a panel of 500 cells per type
-whose sample mean and covariance equal the truth; on the gastruloids, every cell
-of the scored types.
-\texttt{lsei}, WLS and GLS impose the unit sum during the fit, so they need the
-bulk on the scale of one cell.
-On the gastruloids, we divide each bulk by its panel total, relative to the mean
-panel total of the cell types.
+In the advanced simulation these are the true moments, and the bulk is divided
+by its number of cells; in the two other analyses they are the moments of the
+reference cells.
+The other methods read cells: in the advanced simulation, a panel of 500 cells
+per type whose sample mean and covariance equal the truth; in the two other
+analyses, every cell of the scored types.
 
 \textbf{Transcript shares.}
-\texttt{MEAD} and \texttt{DECALS} estimate shares of the transcripts of the
-panel, \(q_{j}\).
-We convert them into cell-type proportions with the panel total \(S_{j}\) of a
-cell, \(p_{j}=(q_{j}/S_{j})/\sum_{k}q_{k}/S_{k}\).
+\texttt{MEAD}, \texttt{DECALS} and \texttt{BayesPrism} estimate shares of the
+transcripts of the panel, \(q_{j}\).
+\texttt{lsei}, WLS and GLS impose the unit sum during the fit, which requires
+the bulk on the scale of one cell.
+When the number of cells is unknown, the unit sum holds for \(q\) only, once the
+bulk and each signature are divided by their panel totals.
+In the two analyses on real cells we therefore fit these shares, and
+\texttt{lsei} is then the point estimator of \texttt{DECALS}.
+We convert the shares into cell-type proportions with the panel total \(S_{j}\)
+of a cell, \(p_{j}=(q_{j}/S_{j})/\sum_{k}q_{k}/S_{k}\).
 
-\textbf{Several individuals, several bulk samples.}
+\textbf{Several donors, several bulk samples.}
 \texttt{MuSiC} and \texttt{MEAD} weight the genes by their variance between the
-individuals of the reference.
-In the simulation, the cells of each type are split at random into four
-pseudo-individuals.
-The gastruloid reference holds a single sample at 72 and 96\,h, so
-\texttt{MuSiC} is not run on it.
-\texttt{MEAD} is run on it with four pseudo-individuals, which differ by
-sampling
-noise only; the split concerns the reference, not the bulk samples.
+donors of the reference
+\cite{wangBulkTissueCell2019,xieStatisticalInferenceCell2026}.
+We run both on the pseudo-bulk simulation only, where the patients are the
+donors.
+The advanced simulation has no donors, and the gastruloid reference holds a
+single sample at 72 and 96\,h.
+Splitting its cells at random into four pseudo-individuals gave \texttt{MEAD} an
+RMSE of 0.049 on the gastruloids, second to \texttt{DeCovarT} (0.040).
+Such a split nonetheless carries the sampling noise of the cells, without the
+variability between donors on which the weights and the intervals of
+\texttt{MEAD} rest, so Figure~\ref{M-fig:gastruloid} leaves this result out.
 \texttt{MEAD} also learns its pairs of dependent genes from the bulk samples:
-all
-those of one scenario (1000) or of one time (six) enter the same fit.
+the 100 samples of a scenario enter the same fit.
+\texttt{DECALS} regresses the products of the residuals of two genes on the
+squared proportions, over the bulk samples
+\cite{caiStatisticalInferenceCelltype2024}.
+% Cai et al. 2024, eq. 6, p. 8
+This regression needs at least as many samples as cell types, with compositions
+that vary.
+Three samples per arm and time do not suffice, and the composition is fixed
+within a scenario of the pseudo-bulk simulation; we therefore report its
+estimates without intervals.
 
 \textbf{Count models.}
-\texttt{BayesPrism} models counts, whereas the simulated bulks are Gaussian, so
-it is run on the gastruloids only.
-Each bulk sample takes 43 to 46\,s there, on six cores.
+\texttt{BayesPrism} models counts, whereas the bulk samples of the advanced
+simulation are Gaussian, so it is run on the two other analyses.
+Its fitted object keeps the mean and the coefficient of variation of the
+posterior only.
+We run its last Gibbs sampler again with the same seed, keep the 250 draws left
+after the burn-in and the thinning, and convert each draw into proportions; the
+credible interval lies between their 2.5\% and 97.5\% quantiles.
 
 \textbf{Corrections.}
 In \texttt{rnasieve} 0.1.4, the constraints of the proportion update are passed
@@ -4006,16 +4021,18 @@ With the locked version of \texttt{cvxpy} that call fails, the error is caught
 silently and the proportions stay at their starting values; we pass the
 constraints to the problem.
 The released interval of \texttt{RNA-Sieve} widens to \([0,1]\) when the
-averaged
-Hessian is ill conditioned (condition number of \(10^{6}\) or more).
-In the simulation, we therefore also recompute its Fisher and Godambe intervals
-on all the genes.
+averaged Hessian is ill conditioned (condition number of \(10^{6}\) or more).
+We therefore compute its Godambe interval, the sandwich of its paper, on all the
+genes; the advanced simulation also gives the released interval and the Fisher
+one.
+% Erdmann-Pham et al. 2021, pp. 1804-1805
 
 \begin{table*}[tbp]
   \centering
   \footnotesize
-  \caption{Methods compared in the advanced simulation (S) and on the
-    gastruloids (G). Versions are those of the lock files of the two
+  \caption{Methods compared in the advanced simulation (S), in the pseudo-bulk
+    simulation (P) and on the gastruloids (G). Versions are those of the lock
+    files of the two
     repositories (\texttt{renv.lock}, \texttt{inst/python/uv.lock}), with the
     commit of the packages installed from GitHub; R is version 4.6.2. The mean
     signature is an input of every method, computed from the cells when the
@@ -4035,84 +4052,88 @@ on all the genes.
       & negative coefficients set to zero, the others divided by their sum
       & none & S \\
     \texttt{lsei} & \texttt{limSolve} 2.0.3 & mean signature
-      & non-negativity and unit sum imposed during the fit & none & S, G \\
+      & non-negativity and unit sum imposed during the fit; quadratic
+        programming when the default solver fails & none & S, P, G \\
     WLS, GLS & \texttt{DeCovarT} 3.0.0, on \texttt{lsei} & covariances
       & covariance frozen at the truth (oracle, S only) or at the \texttt{lsei}
-        estimate (feasible); on G, \(\lambda\) of \texttt{DeCovarT} for GLS,
-        variances alone for WLS & none & S, G \\
+        estimate (feasible); on P and G, \(\lambda\) of \texttt{DeCovarT} for
+        GLS, variances alone for WLS & none & S, P, G \\
     Diagonal likelihood & \texttt{DeCovarT} 3.0.0 & variances
-      & \texttt{DeCovarT} at \(\lambda=1\) & none & S, G \\
+      & \texttt{DeCovarT} at \(\lambda=1\) & none & S, P, G \\
     \texttt{DeCovarT} & \texttt{DeCovarT} 3.0.0, L-BFGS-B & covariances
-      & S: scale factors known, true covariances; G: scale factors profiled out,
-        \(\lambda\) selected on the bulk samples of each arm
-      & likelihood ratio, Wald, bootstrap & S, G \\
+      & S: scale factors known, true covariances; P and G: scale factors
+        profiled out, \(\lambda\) selected on the bulk samples of each scenario
+        or arm
+      & likelihood ratio; S, G: also Wald and bootstrap & S, P, G \\
     \addlinespace
     \multicolumn{6}{@{}l}{\emph{Methods that read moments}}\\
     NNLS & \texttt{nnls} 1.6 & mean signature
-      & coefficients divided by their sum & none & S, G \\
+      & coefficients divided by their sum & none & S, P, G \\
     Robust regression & \texttt{MASS} 7.3-66, \texttt{rlm()} & mean signature
       & Huber M-estimation without intercept, 20 steps at most; negative
         coefficients set to zero, the others rescaled. On the gastruloids, each
         of the 18 bulk samples had a negative coefficient, and at each time at
-        least one fit did not converge & none & S, G \\
+        least one fit did not converge & none & S, P, G \\
     \texttt{CIBERSORT} \cite{newmanRobustEnumerationCell2015}
       & our \(\nu\)-regression, on \texttt{e1071} 1.7-17 & mean signature
       & linear kernel; \(\nu\in\{0.2,0.5,0.8\}\) chosen on a quarter of the genes
         held out; signature and bulk standardised by their own global mean and
-        standard deviation; negative weights set to zero & none & S, G \\
+        standard deviation; negative weights set to zero & none & S, P, G \\
     \texttt{DWLS} \cite{tsoucasAccurateEstimationCelltype2019}
       & \texttt{DWLS} 0.5.2 (\texttt{omnideconv/DWLS}, 9a767ce)
       & mean signature
       & \texttt{solveDampenedWLS()}; its signature step (\texttt{MAST}) is not
-        used & none & S, G \\
+        used & none & S, P, G \\
     \texttt{DeMixSC} \cite{guoDeMixSCDeconvolutionFramework2023}
       & our code for its weights, on \texttt{nnls} 1.6 & mean signature
       & weights \(1/\{\hat y^{2}+(y-\hat y)^{2}+2\}\), tolerance \(10^{-6}\), 100
         steps at most; no platform adjustment, which needs bulk and
-        single-nucleus libraries of the same samples & none & S, G \\
+        single-nucleus libraries of the same samples & none & S, P, G \\
     \texttt{ReDeconv} \cite{luTranscriptomeSizeMatters2025}
       & Python \texttt{redeconv} 1.2.1 & means and standard deviations
       & supplied moments, which bypass its gene selection and its normalisation of
-        transcriptome size & none & S, G \\
+        transcriptome size & none & S, P, G \\
     \texttt{DECALS} \cite{caiStatisticalInferenceCelltype2024}
       & no public code; ours, on \texttt{quadprog} 1.5-8 & covariances
       & bulk and signature divided by their panel totals; its regression of the
         covariance on many bulk samples is not implemented
-      & sandwich (their Theorem~1), clipped to \([0,1]\) & S, G \\
+      & not reported (see text) & S, P, G \\
     \texttt{DICEPro} \cite{baWhenLessNot2026}
       & \texttt{dicepro} 1.0.2 (\texttt{kalidouBA/dicepro}, 165ec88)
       & mean signature
       & starts from \texttt{CIBERSORT}; genes standardised; one unknown component;
         100 evaluations of its hyper-parameters; estimates floored at zero and
         rescaled
-      & none & G \\
+      & none & P, G \\
     \addlinespace
     \multicolumn{6}{@{}l}{\emph{Methods that read cells}}\\
     \texttt{SCDC} \cite{dongSCDCBulkGene2021}
       & \texttt{SCDC} 0.0.0.9000 (\texttt{meichendong/SCDC}, 7a49c76) & cells
       & \texttt{SCDC\_prop\_ONE()}, one subject for all the cells & none
-      & S, G \\
+      & S, P, G \\
     \texttt{MuSiC} \cite{wangBulkTissueCell2019}
       & \texttt{MuSiC} 1.0.0 (\texttt{xuranw/MuSiC},
-        f21fe67) & cells, individuals
-      & \texttt{music\_prop()}, weighted estimate; four pseudo-individuals
-      & none & S \\
+        f21fe67) & cells, donors
+      & \texttt{music\_prop()}, weighted estimate; donors with at least five cells
+        of every type
+      & none & P \\
     \texttt{MEAD} \cite{xieStatisticalInferenceCell2026}
       & \texttt{MEAD} 1.0.2 (\texttt{DongyueXie/MEAD}, d66fa10)
-      & cells, individuals, all bulk samples
-      & four pseudo-individuals; gene filter off; dependent pairs of genes from
-        \texttt{get\_R01()} with \(\alpha=0.1\)
-      & sandwich, \texttt{get\_ci()} & S, G \\
+      & cells, donors, all bulk samples
+      & donors with at least five cells of every type; gene filter off; dependent
+        pairs of genes from \texttt{get\_R01()} with \(\alpha=0.1\)
+      & sandwich, \texttt{get\_ci()} & P \\
     \texttt{RNA-Sieve} \cite{erdmann-phamLikelihoodbasedDeconvolutionBulk2021}
       & Python \texttt{rnasieve} 0.1.4 & cells
       & no trimming of cells, no gene filter, no library normalisation;
         constraints of the proportion update corrected
-      & marginal, Fisher, Godambe & S, G \\
+      & Godambe; S: also released and Fisher & S, P, G \\
     \texttt{BayesPrism} \cite{chuCellTypeGeneExpression2022}
       & \texttt{BayesPrism} 2.2.3 (\texttt{Danko-Lab/BayesPrism}, 1905205)
       & cells
       & one state per cell type, no malignant type, outlier filter off, second
-        Gibbs pass on the updated reference & not used & G \\
+        Gibbs pass on the updated reference & credible, posterior quantiles
+      & P, G \\
     \bottomrule
   \end{tabularx}
 \end{table*}

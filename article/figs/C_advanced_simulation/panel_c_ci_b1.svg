@@ -35,8 +35,8 @@
 <circle cx='101.46' cy='39.77' r='1.85' style='stroke-width: 0.71; stroke: #1C2B24; fill: #FFFFFF;' />
 <circle cx='102.50' cy='13.52' r='1.85' style='stroke-width: 0.71; stroke: #1C2B24; fill: #FFFFFF;' />
 <circle cx='101.73' cy='26.65' r='1.85' style='stroke-width: 0.71; stroke: #1C2B24; fill: #FFFFFF;' />
-<text x='34.60' y='41.74' text-anchor='end' style='font-size: 5.50px; font-weight: bold;fill: #891100; font-family: "Noto Sans";' textLength='13.67px' lengthAdjust='spacingAndGlyphs'>Wald</text>
-<text x='34.60' y='28.61' text-anchor='end' style='font-size: 5.50px; font-weight: bold;fill: #A23B0E; font-family: "Noto Sans";' textLength='27.00px' lengthAdjust='spacingAndGlyphs'>bootstrap</text>
+<text x='34.60' y='41.74' text-anchor='end' style='font-size: 5.50px; font-weight: bold;fill: #891100; font-family: "Noto Sans";' textLength='13.69px' lengthAdjust='spacingAndGlyphs'>Wald</text>
+<text x='34.60' y='28.61' text-anchor='end' style='font-size: 5.50px; font-weight: bold;fill: #A23B0E; font-family: "Noto Sans";' textLength='27.02px' lengthAdjust='spacingAndGlyphs'>bootstrap</text>
 <text x='34.60' y='15.49' text-anchor='end' style='font-size: 5.50px; font-weight: bold;fill: #AC8209; font-family: "Noto Sans";' textLength='33.75px' lengthAdjust='spacingAndGlyphs'>LR inversion</text>
 <text x='130.02' y='41.74' style='font-size: 5.50px;fill: #1C2B24; font-family: "Noto Sans";' textLength='10.86px' lengthAdjust='spacingAndGlyphs'>97%</text>
 <text x='130.02' y='28.61' style='font-size: 5.50px;fill: #1C2B24; font-family: "Noto Sans";' textLength='10.86px' lengthAdjust='spacingAndGlyphs'>98%</text>
@@ -48,8 +48,8 @@
 <text x='54.84' y='54.43' text-anchor='middle' style='font-size: 5.50px;fill: #1C2B24; font-family: "Noto Sans";' textLength='9.52px' lengthAdjust='spacingAndGlyphs'>-0.4</text>
 <text x='80.04' y='54.43' text-anchor='middle' style='font-size: 5.50px;fill: #1C2B24; font-family: "Noto Sans";' textLength='7.75px' lengthAdjust='spacingAndGlyphs'>0.0</text>
 <text x='105.24' y='54.43' text-anchor='middle' style='font-size: 5.50px;fill: #1C2B24; font-family: "Noto Sans";' textLength='7.75px' lengthAdjust='spacingAndGlyphs'>0.4</text>
-<text x='82.31' y='60.19' text-anchor='middle' style='font-size: 5.50px;fill: #1C2B24; font-family: "Noto Sans";' textLength='76.66px' lengthAdjust='spacingAndGlyphs'>DeCovarT interval of CT1−CT2</text>
-<text x='140.88' y='4.78' text-anchor='end' style='font-size: 5.50px; font-weight: bold; font-family: "Noto Sans";' textLength='24.92px' lengthAdjust='spacingAndGlyphs'>coverage</text>
+<text x='82.31' y='60.19' text-anchor='middle' style='font-size: 5.50px;fill: #1C2B24; font-family: "Noto Sans";' textLength='76.67px' lengthAdjust='spacingAndGlyphs'>DeCovarT interval of CT1−CT2</text>
+<text x='140.88' y='4.78' text-anchor='end' style='font-size: 5.50px; font-weight: bold; font-family: "Noto Sans";' textLength='24.95px' lengthAdjust='spacingAndGlyphs'>coverage</text>
 </g>
 </g>
 </svg>

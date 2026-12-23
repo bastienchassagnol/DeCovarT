@@ -77,10 +77,11 @@
 #               rescaled, as in the reproducibility pipeline), CIBERSORT
 #               (standardised nu-SVR) in the benchmark stage; DECALS, DWLS,
 #               DeMixSC (wNNLS), ReDeconv on the bulk per cell y / n and the
-#               true moments; SCDC, MuSiC, MEAD, RNA-Sieve on the raw bulk
-#               and a moment-matched reference panel (sample mean and
-#               covariance equal to the truth, C_REFERENCE cells per type,
-#               4 pseudo-individuals); no rounding, no truncation
+#               true moments; SCDC, RNA-Sieve on the raw bulk and a
+#               moment-matched reference panel (sample mean and covariance
+#               equal to the truth, C_REFERENCE cells per type); no rounding,
+#               no truncation. MuSiC and MEAD need several reference donors,
+#               which this simulation does not have
 #
 # Outputs (output/C_advanced_simulation/)
 #  C_advanced_simulation_benchmark.rds   every method, interval and competitor; the bulks
@@ -747,8 +748,7 @@ moment_matched_panel <- function(mu_j, sigma_j, n_cells, seed) {
 
 #' Inputs of the competitor stage for one scenario: the raw bulk and the
 #' bulk per cell y / n, the true moments, and a moment-matched reference
-#' panel with 4 pseudo-individuals. Nothing is rounded or clipped; the
-#' negative values are counted.
+#' panel. Nothing is rounded or clipped; the negative values are counted.
 competitor_input <- function(theta, id, bulk, n_reference) {
   mu <- theta$mu
   types <- colnames(mu)
@@ -765,11 +765,6 @@ competitor_input <- function(theta, id, bulk, n_reference) {
     )
     x
   })
-  cell_type <- rep(types, each = n_reference)
-  individual <- paste0(
-    "ind_",
-    pseudo_individuals(cell_type, n_pseudo = 4L, seed = theta$reference_seed)
-  )
   list(
     ID = id,
     mu = mu,
@@ -778,8 +773,7 @@ competitor_input <- function(theta, id, bulk, n_reference) {
     bulk_per_cell = bulk / theta$n_cells,
     reference = reference,
     reference_counts = t(do.call(cbind, reference)),
-    cell_type = cell_type,
-    individual = individual,
+    cell_type = rep(types, each = n_reference),
     n_negative = c(
       bulk = sum(bulk < 0),
       reference = sum(vapply(reference, function(r) sum(r < 0), numeric(1)))
@@ -806,14 +800,6 @@ competitor_one <- function(input) {
         input$bulk,
         input$reference_counts,
         input$cell_type
-      )
-    },
-    "MuSiC" = function() {
-      DeCovarT::deconvolute_music(
-        input$bulk,
-        input$reference_counts,
-        input$cell_type,
-        input$individual
       )
     }
   )
@@ -879,7 +865,7 @@ run_C_competitors <- function(benchmark, config, ids, n_reference, cores = 1L) {
         scenario_id = x$ID,
         bulk = if (raw) x$bulk else x$bulk_per_cell,
         reference = x$reference,
-        individual = split(x$individual, x$cell_type)[colnames(x$mu)],
+        individual = lapply(x$reference, function(r) rep("one", ncol(r))),
         mean_signature_matrix = x$mu,
         Sigma = x$sigma
       )
@@ -896,7 +882,7 @@ run_C_competitors <- function(benchmark, config, ids, n_reference, cores = 1L) {
     estimates = dplyr::bind_rows(
       dplyr::bind_rows(r_side),
       batch("ReDeconv", raw = FALSE),
-      batch(c("MEAD", "RNA-Sieve"), raw = TRUE)
+      batch("RNA-Sieve", raw = TRUE)
     ),
     negatives = negatives
   )
@@ -2307,13 +2293,16 @@ run_C_summary_numbers <- function() {
 }
 
 # Dispatcher ----
+# The compositor article/scripts/C_advanced_simulation.R sources this file and
+# has the same name, so its path is excluded.
 .C_called <- any(grepl(
-  "C_advanced_simulation\\.R$",
+  "^(?!.*article/scripts/).*C_advanced_simulation\\.R$",
   sub(
     "^--file=",
     "",
     grep("^--file=", commandArgs(trailingOnly = FALSE), value = TRUE)
-  )
+  ),
+  perl = TRUE
 ))
 if (.C_called) {
   .C_part <- Sys.getenv("C_PART", "benchmark")

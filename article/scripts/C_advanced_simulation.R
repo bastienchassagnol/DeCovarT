@@ -9,7 +9,7 @@
 #                model, GLS frozen at p*), anchor scenario
 #   c_proj_<k>   MclustDR projection of purified profiles, only the pair (or
 #                the two lineages, b3) compared by contrast k in colour
-#   c_dots_<k>   Monte Carlo estimates of the contrast for the seven shown
+#   c_dots_<k>   Monte Carlo estimates of the contrast for the six shown
 #                methods (quantile dot plots, 50 dots, as fig02), RMSE at right
 #   c_ci_<k>     mean 95% intervals of DeCovarT (LR inversion, bootstrap,
 #                Wald), coverage at right
@@ -129,7 +129,6 @@ shown <- tibble::tribble(
   "DWLS"                , "DWLS"      , "#C7821C"                                  ,
   "RNA-Sieve"           , "RNA-Sieve" , "#00AD9A"                                  ,
   "ReDeconv"            , "ReDeconv"  , "#006B5F"                                  ,
-  "MEAD"                , "MEAD"      , "#9183E6"                                  ,
   "GLS (oracle)"        , "GLS"       , "#4D4D4D"                                  ,
   "DeCovarT (L-BFGS-B)" , "DeCovarT"  , unname(.base_method_palette[["L-BFGS-B"]])
 )
@@ -988,7 +987,7 @@ values <- c(
   # method label colours of panel a (the darkened `text` colours of `shown`)
   sprintf(
     "\\definecolor{m%s}{HTML}{%s}",
-    c("lsei", "dwls", "sieve", "redeconv", "mead", "gls", "decovart"),
+    c("lsei", "dwls", "sieve", "redeconv", "gls", "decovart"),
     sub("^#", "", toupper(shown$text))
   )
 )

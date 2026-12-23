@@ -210,14 +210,16 @@ with the true moments:
 **Competitors**, aligned with the reproducibility pipeline: NNLS, RLM
 (Huber M-estimation, negative coefficients set to zero and the rest
 rescaled), CIBERSORT (standardised ν-SVR), DECALS, DWLS and DeMixSC
-(wNNLS) and ReDeconv on $\tilde{\boldsymbol y}$ and the true moments; SCDC,
-MuSiC, MEAD and RNA-Sieve on the raw bulk and a reference panel of 500
-cells per type whose sample mean and covariance equal the truth exactly,
-split into four pseudo-individuals. Remaining error is then the method's
-own, not that of a finite reference. Not run: BayesPrism (about 36 s per
-bulk, and its low error in round 3 came from a prior centred on the
-truth), DeMixSC in its aligned mode (it needs pseudo-bulks from other
-conditions), and the population-law solvers.
+(wNNLS) and ReDeconv on $\tilde{\boldsymbol y}$ and the true moments; SCDC
+and RNA-Sieve on the raw bulk and a reference panel of 500 cells per type
+whose sample mean and covariance equal the truth exactly. Remaining error is
+then the method's own, not that of a finite reference. Not run: MuSiC and
+MEAD, which weight the genes by their variance between donors and need
+several of them (they are run on real donors in
+[R4](R4-simbu-pseudobulk.html)); BayesPrism (about 36 s per bulk, and its
+low error in round 3 came from a prior centred on the truth); DeMixSC in its
+aligned mode (it needs pseudo-bulks from other conditions); and the
+population-law solvers.
 
 **Intervals of DeCovarT.** Wald (observed information at the estimate,
 delta method), likelihood-ratio inversion
@@ -550,10 +552,10 @@ parents every method covers at 0.935 to 0.950 with the Cramér–Rao width.
 ## Competitors {#sec-mc-competitors}
 
 RMSE relative to oracle GLS, median over scenarios, all proportions
-together: ReDeconv 1.02 to 1.04, RNA-Sieve 1.06 to 1.10, MuSiC 1.11 to
-1.15, NNLS, DECALS, DWLS and DeMixSC (wNNLS) 1.12 to 1.19, RLM 1.17 to
-1.18, MEAD 1.21 to 3.09, SCDC 1.81 to 3.33 and CIBERSORT 2.14 to 5.74.
-The ratios of MEAD, SCDC and CIBERSORT grow with $n$: their error does not
+together: ReDeconv 1.02 to 1.04, RNA-Sieve 1.06 to 1.10, NNLS, DECALS,
+DWLS and DeMixSC (wNNLS) 1.12 to 1.19, RLM 1.17 to 1.18, SCDC 1.81 to 3.33
+and CIBERSORT 2.14 to 5.74.
+The ratios of SCDC and CIBERSORT grow with $n$: their error does not
 shrink as fast as the GLS error. Because the reference is exact, this
 growth with $n$ points to a bias specific to their model. The ratios are nearly the same under EEV
 and matched EEE, because no competitor uses the covariance as a function of
@@ -563,12 +565,11 @@ competitor trails it. NNLS, DECALS, DWLS and DeMixSC (wNNLS) have the same
 ratios in every row: the common shift makes the mean-based gene weights
 uniform (@sec-mc-caveats). CIBERSORT is worst on the parent contrast (42 to
 189 times the GLS RMSE), consistent with its answer $(0,0,0.5,0.5)$ on the
-noise-free bulk of the smoke run. MEAD returned estimates on every bulk with the note
-`get_R01(alpha = 0.1)` on every scenario.
+noise-free bulk of the smoke run.
 
 Per bulk, DeCovarT takes 0.009, 0.028 and 0.090 s at $G=40$, 80 and 160,
-the diagonal likelihood slightly less, RNA-Sieve 0.38 to 0.52 s, DWLS
-0.05 s and MEAD 0.02 s; the other methods take under 0.01 s. The bootstrap costs 12.7,
+the diagonal likelihood slightly less, RNA-Sieve 0.38 to 0.52 s and DWLS
+0.05 s; the other methods take under 0.01 s. The bootstrap costs 12.7,
 29.3 and 88.2 s per bulk for $B=999$.
 
 ![Profile log-likelihood along each balance (columns), the two other balances profiled out, $G=80$, $n=1000$, EEV, $\varrho=0.99$, $\boldsymbol p^\star=\mathbf 1/4$. Rows: full single-cell likelihood, its log-determinant term and its quadratic term along the full profile path, GLS with the covariance frozen at $\boldsymbol p^\star$, and the diagonal likelihood. Solid: first bulk; dashed: expected log-likelihood under $\boldsymbol p^\star$. Red: true value. Each curve is shifted to a maximum of zero.](figures/C_advanced_simulation/C_advanced_simulation_d_contrast_profiles.svg){#fig-mc-profiles fig-alt="Grid of five rows by three columns of profile curves. Along CT1 minus CT2 the full likelihood drops about seven nats over the range, the log-determinant term is U-shaped with its minimum at the truth, and the GLS and diagonal curves drop about two nats. Along the parent balance all rows except the log-determinant one are the same narrow parabola."}

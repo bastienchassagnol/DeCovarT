@@ -19,6 +19,10 @@
 ## Bug fixes
 
 * `fixed_cell_counts()` keeps the names of its proportions.
+* `deconvolute_ratios_deconrnaseq()`, and the WLS, GLS and default starts that
+  call it, no longer stop when the default solver of `limSolve::lsei()` fails:
+  the quadratic-programming solver takes over. The failure concerned 1 to 3% of
+  the bulks with 16 cell types.
 * `run_competitor_batch()` and `deconvolute_mead()` stop when the reference has
   a single individual, since MEAD weights genes by their variance between
   individuals. The batch runner returns MEAD estimates as cell proportions,

@@ -18,7 +18,8 @@ deconvolute_ratios_cibersort <- function(y, mean_signature_matrix) {
   # CIBERSORT's standardisation; without it a baseline shared by every type
   # goes to the SVR intercept and the regularisation shrinks the weights.
   mean_signature_matrix <- as.matrix(mean_signature_matrix)
-  mean_signature_matrix <- (mean_signature_matrix - mean(mean_signature_matrix)) /
+  mean_signature_matrix <- (mean_signature_matrix -
+    mean(mean_signature_matrix)) /
     stats::sd(as.vector(mean_signature_matrix))
   y <- as.numeric(y)
   y <- (y - mean(y)) / stats::sd(y)
@@ -96,30 +97,44 @@ deconvolute_ratios_ols <- function(y, mean_signature_matrix) {
   estimated_p <- stats::lm.fit(mu, as.numeric(y))$coefficients
   estimated_p[!is.finite(estimated_p) | estimated_p < 0] <- 0
   total <- sum(estimated_p)
-  estimated_p <- if (total > 0) estimated_p / total else
+  estimated_p <- if (total > 0) {
+    estimated_p / total
+  } else {
     rep(NA_real_, ncol(mu))
+  }
   names(estimated_p) <- colnames(mean_signature_matrix)
   estimated_p
 }
 
 #' @describeIn deconvolute_ratios_Marquardt_Levenberg Equality- and
 #'   inequality-constrained least squares on the simplex
-#'   ([limSolve::lsei()]), in the spirit of `deconRNASeq`.
+#'   ([limSolve::lsei()]), in the spirit of `deconRNASeq`. When the default
+#'   solver of `lsei()` reports an error, which happens with many cell types of
+#'   close profiles, its quadratic-programming solver is used (`type = 2`).
 #' @references
 #' \insertAllCited{}
 #' @export
 deconvolute_ratios_deconrnaseq <- function(y, mean_signature_matrix) {
   .check_suggested_package("limSolve", "deconvolute_ratios_deconrnaseq")
   n_celltypes <- ncol(mean_signature_matrix)
-  estimated_p <- limSolve::lsei(
-    A = mean_signature_matrix,
-    B = as.numeric(y),
-    E = rep(1, n_celltypes),
-    F = 1,
-    G = diag(nrow = n_celltypes),
-    H = rep(0, n_celltypes),
-    verbose = FALSE
-  )$X
+  solve_with <- function(type) {
+    limSolve::lsei(
+      A = mean_signature_matrix,
+      B = as.numeric(y),
+      E = rep(1, n_celltypes),
+      F = 1,
+      G = diag(nrow = n_celltypes),
+      H = rep(0, n_celltypes),
+      type = type,
+      verbose = FALSE
+    )
+  }
+  solution <- solve_with(1)
+  if (isTRUE(solution$IsError)) {
+    # The point returned with an error can lie outside the simplex.
+    solution <- solve_with(2)
+  }
+  estimated_p <- solution$X
   names(estimated_p) <- colnames(mean_signature_matrix)
   repair_simplex(estimated_p)
 }
