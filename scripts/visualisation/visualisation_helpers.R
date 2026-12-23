@@ -19,7 +19,7 @@
   "MEAD" = "#CC79A7",
   "RNA-Sieve" = "#D55E00",
   "ReDeconv" = "#8C6D31",
-  # fig07 (matched core): controls, frozen plug-ins, start diagnostics and
+  # fig07 (advanced simulation): controls, frozen plug-ins, start diagnostics and
   # the competitors not used before.
   "Barycentre (constant)" = "#D9D9D9",
   "WLS (barycentre)" = "#C7B9DD",
@@ -255,11 +255,17 @@
     # (columns).
     config$cov_family <- factor(config$cov_family, c("EEV", "EEE"))
     config <- dplyr::arrange(
-      config, .data$cov_family, dplyr::desc(.data$rho), .data$composition
+      config,
+      .data$cov_family,
+      dplyr::desc(.data$rho),
+      .data$composition
     )
     config$proportions <- config$composition
     config$page <- sprintf(
-      "%s / rho12 = %.2f / %s", config$cov_family, config$rho, config$composition
+      "%s / rho12 = %.2f / %s",
+      config$cov_family,
+      config$rho,
+      config$composition
     )
     n_levels <- sort(unique(config$n_cells))
     config$panel_y <- factor(
@@ -273,7 +279,8 @@
     config$panel_x_title <- "Genes"
     config$panel_y_title <- "Cells per bulk"
     config$panel <- paste(config$panel_y, config$panel_x, sep = " / ")
-    config$corner <- config$n_cells %in% range(n_levels) &
+    config$corner <- config$n_cells %in%
+      range(n_levels) &
       config$n_genes %in% range(config$n_genes)
     # Key read by the reference-scenario helpers.
     config$overlap_label <- sprintf("rho12 = %.2f", config$rho)

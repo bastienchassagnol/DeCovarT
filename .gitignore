@@ -121,8 +121,8 @@ output/manual/
 
 # scripts/generate_random_markov_network.R: exploratory outputs (gene
 # summary CSV, heatmap, interactive visNetwork widgets + dependency
-# folders). The single static counterpart embedded by the pkgdown
-# vignette lives at vignettes/figures/fig_network_topologies.png (tracked).
+# folders). The static figure of the pkgdown vignette 04-4 is
+# vignettes/figures/fig_network_topologies_six.png (tracked).
 output/random_markov_network/
 /doc/
 /Meta/

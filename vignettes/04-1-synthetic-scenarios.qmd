@@ -81,7 +81,7 @@ Each cell type carries its own graph-constrained signed precision $\boldsymbol{\
 
 # Pipeline API
 
-The exported entry point orchestrates internal helpers and returns moments that can be passed to `simulate_bulk_mixture()`. For end-to-end benchmarking, see the [bivariate toy](R1-bivariate-toy.html) and [covariance-driven hybrid](R2-covariance-driven.html); scenario grids live in `scripts/fig02_bivariate_toy.R`. Direct solver calls use `deconvolute_ratios()`.
+The exported entry point orchestrates internal helpers and returns moments that can be passed to `simulate_bulk_mixture()`. For end-to-end benchmarking, see the [bivariate toy](R1-bivariate-toy.html) and the [advanced simulation](R2-advanced-simulation.html); scenario grids live in `scripts/B3_bivariate_population.R`. Direct solver calls use `deconvolute_ratios()`.
 
 ::: {.content-hidden}
 ```{.tikz}
@@ -600,10 +600,9 @@ as stacked compositions, labelled by $H^{\star}(\boldsymbol{p})$. High-entropy
 collapse onto one type. DeCovarT’s Gaussian convolution uses the same
 idea at the *moment* layer: supply `p` (or a $J\times N$ matrix of
 sample-wise ratios) to `simulate_bulk_mixture()`, and report $H^{\star}$
-alongside overlap or condition-number diagnostics. The hybrid $J=3$
-manuscript scenario uses `composition_from_entropy()` at
-$H^{\star}\in\{1,0.5,0.1\}$
-([covariance-driven hybrid](R2-covariance-driven.html#sec-scenario-grid)).
+alongside overlap or condition-number diagnostics.
+`composition_from_entropy()` returns a composition with a target
+$H^{\star}$.
 
 ```{r}
 #| label: fig-simbu-entropy
@@ -1761,7 +1760,7 @@ both $\lambda_{\min}(H_z)$ and $\lambda_{\max}(H_z)$ so a saddle
 ::: {#fig-simulation-outcomes-venn}
 ![Monte Carlo solver outcomes as an Euler diagram: numerical failure is nested in theoretical failure; theoretical success is disjoint.](figures/fig-simulation-outcomes-venn.png)
 
-Euler diagram of the three ADEMP solver outcomes. Numerical failure (solver crash or a non-finite simplex) implies theoretical failure, so the red disc sits inside the amber set. Theoretical success is the disjoint green disc. Stacked bars in `output/fig02/performance_visualisations/convergence_stacked.pdf` and the fig03 counterpart count these three categories on the same corner layout as the Wald forest.
+Euler diagram of the three ADEMP solver outcomes. Numerical failure (solver crash or a non-finite simplex) implies theoretical failure, so the red disc sits inside the amber set. Theoretical success is the disjoint green disc. Stacked bars in `output/B3_bivariate_population/performance_visualisations/convergence_stacked.pdf` count these three categories on the same corner layout as the Wald forest.
 :::
 
 
@@ -1856,8 +1855,8 @@ $D^{2}=W^{\mathsf{T}}W$ against $\chi^{2}_{J-1}$. The KS lollipops
 report one $p$-value per scenario $\times$ solver: below $0.05$ we
 reject normality at the conventional 5% level. `qqplotr` needs system
 `libfftw3`. The books are
-`output/fig02/performance_visualisations/qq_normal.pdf`,
-`qq_chi2.pdf` and `ks_normal.pdf` (and the fig03 counterparts).
+`output/B3_bivariate_population/performance_visualisations/qq_normal.pdf`,
+`qq_chi2.pdf` and `ks_normal.pdf`.
 
 [![Q-Q plots: points hug the diagonal when the normal assumption holds, and curve away when it does not. Normal: points on the line. Heavy tails: S-curve, ends flare. Right-skewed: concave-up bend. Light tails: flatter S-shape.](figures/fig-qqplot-explainer.png){#fig-qqplot-explainer}](https://datainterview.com)
 

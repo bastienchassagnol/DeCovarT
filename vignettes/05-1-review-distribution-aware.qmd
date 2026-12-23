@@ -922,7 +922,7 @@ estimator; no interval.
 Not implemented. DeCovarT learns its sample scales inside the
 likelihood
 ([2.1, alignment](02-1-single-cell-generative-optimisation.html#sec-alignment);
-[2.1, profile Newton](02-1-single-cell-generative-optimisation.html#sec-profile-newton)).
+[2.1, the implemented fit](02-1-single-cell-generative-optimisation.html#sec-profile-newton)).
 This subsection says what a richer alignment would add.
 :::
 
@@ -1340,8 +1340,8 @@ The direction of the error depends on the geometry of the markers. Take one coef
    (ledger V48f). <!-- chk: V48f V47g V25c -->
 
 Positively correlated markers that move together with the cell type ($R=1+\rho$) make the independent-gene interval too narrow. Markers that move in opposite directions ($R=1-\rho$) make it too wide. The same ratio holds asymptotically for $\hat{\boldsymbol p}$, because the Mahalanobis term dominates the information
-([small-dispersion theorem](02-2-single-cell-inference.html#thm-sc-small-dispersion)). The matched core of
-[R2](R2-matched-core.html#sec-mc-ladder) is the second case: on the child contrasts, whose markers move in opposite directions, the independent-gene WLS announces an SD 4.5% to 13% larger than its true spread, the $1-\rho$ direction.
+([small-dispersion theorem](02-2-single-cell-inference.html#thm-sc-small-dispersion)). The advanced simulation of
+[R2](R2-advanced-simulation.html#sec-mc-ladder) is the second case: on the child contrasts, whose markers move in opposite directions, the independent-gene WLS announces an SD 4.5% to 13% larger than its true spread, the $1-\rho$ direction.
 
 ## Multivariate methods: gene--gene covariance {#sec-multivariate}
 

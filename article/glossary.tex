@@ -1,0 +1,449 @@
+% Lexicon of decovart-appendix.tex (Appendix "Lexicon"), which defines
+% \glossthmref, the reference to the boxed envelope theorem.
+\newglossaryentry{simplex}{name={unit simplex},sort={simplex},
+  description={the set
+  \(\Delta^{J-1}=\{\boldsymbol{p}\in[0,1]^{J}:\sum_{j}p_{j}=1\}\) of the
+  compositions of \(J\) cell types}}
+\newglossaryentry{spectrum}{name={spectrum},sort={spectrum},
+  description={the set of eigenvalues of a square matrix}}
+\newglossaryentry{diagop}{name={\(\operatorname{diag}\) operator},sort={diag},
+  description={the operator that keeps the diagonal entries of a matrix and sets
+  the
+  off-diagonal entries to zero; applied to a vector, it builds the diagonal
+  matrix with
+  that vector on its diagonal}}
+\newglossaryentry{condnum}{name={condition number},sort={condition number},
+  description={\(\kappa(\boldsymbol{X})=\lambda_{\max}/\lambda_{\min}\), the
+  ratio of the largest to the
+  smallest eigenvalue of a symmetric positive-definite matrix; a large value
+  signals strong
+  multicollinearity, an ill-posed inversion and a loss of numerical precision}}
+\newglossaryentry{posdef}{name={positive definite},sort={positive definite},
+  description={a symmetric matrix \(\boldsymbol{A}\) with
+  \(\boldsymbol{x}^{\top}\boldsymbol{A}\boldsymbol{x}>0\) for every
+  non-zero \(\boldsymbol{x}\); a covariance must be positive definite for the
+  Gaussian density
+  to exist}}
+\newglossaryentry{precision}{name={precision matrix},sort={precision matrix},
+  description={the inverse \(\boldsymbol{\Omega}=\boldsymbol{\Sigma}^{-1}\) of a
+  covariance matrix; for a Gaussian, a zero
+  entry \(\omega_{gg'}=0\) means that genes \(g\) and \(g'\) are independent
+  given all other genes}}
+\newglossaryentry{exogeneity}{name={exogeneity},sort={exogeneity},
+  description={the regression assumption that the regressors are fixed, or
+  independent of the
+  error term, and that the law of the error does not depend on the regression
+  coefficients;
+  in deconvolution, the reference signature plays the role of the regressors and
+  the
+  proportions that of the coefficients}}
+\newglossaryentry{convolution}{name={convolution},sort={convolution},
+  description={the law of a sum of independent random vectors; the sum of
+  independent
+  Gaussian vectors is Gaussian, with summed means and summed covariances}}
+\newglossaryentry{ilr}{name={isometric log-ratio (ILR)
+transformation},sort={isometric log-ratio},
+  description={the bijection
+  \(\boldsymbol{\rho}=\mathbf{V}^{\top}\log\boldsymbol{p}\) between the open
+  simplex and
+  \(\mathbb{R}^{J-1}\), whose values \(\boldsymbol{\rho}\) are the ILR
+  coordinates; its inverse, the inverse ILR
+  transformation
+  \(\boldsymbol{p}=\operatorname{softmax}(\mathbf{V}\boldsymbol{\rho})\), sends
+  every \(\boldsymbol{\rho}\) to positive
+  proportions that sum to one, so optimising in \(\boldsymbol{\rho}\) enforces
+  the simplex constraint without bounds; \(\mathbf{V}\) is a Helmert basis
+  orthogonal to \(\mathbf{1}\)}}
+\newglossaryentry{overlap}{name={overlap},sort={overlap},
+  description={the \texttt{MixSim} misclassification probability of two Gaussian
+  components under the
+  Bayes rule, averaged over pairs of cell types}}
+\newglossaryentry{closure}{name={closure},sort={closure},
+  description={the division of a vector of positive values by its total, as in
+  TPM or CPM
+  normalisation; the result lies on a simplex and its entries are no longer
+  free}}
+\newglossaryentry{ambient}{name={ambient likelihood and Hessian},sort={ambient},
+  description={the log-likelihood \(\ell(\boldsymbol{p})\) and its derivatives
+  taken with respect to the
+  \(J\) proportions as if they were free coordinates of \((0,1)^{J}\), ignoring
+  \(\sum_{j}p_{j}=1\); the constrained derivatives follow by the chain rule
+  through the ILR transformation}}
+\newglossaryentry{isometry}{name={isometry},sort={isometry},
+  description={a map that preserves distances; the ILR transformation is an
+  isometry between the simplex
+  with the Aitchison distance and \(\mathbb{R}^{J-1}\) with the Euclidean
+  distance, so a
+  given fold change between two cell types has the same length whatever their
+  abundance}}
+\newglossaryentry{helmert}{name={Helmert basis},sort={Helmert},
+  description={an explicit orthonormal basis of the hyperplane
+  \(\mathbf{1}_{J}^{\perp}\) of vectors summing to
+  zero; column \(j\) is \((1,\ldots,1,-j,0,\ldots,0)^{\top}\), with \(j\) ones,
+  divided by its norm \(\sqrt{j(j+1)}\), the
+  Gram--Schmidt
+  orthonormalisation of the successive differences
+  \(\boldsymbol{e}_{j}-\boldsymbol{e}_{j+1}\)}}
+\newglossaryentry{envelope}{name={envelope theorem},sort={envelope theorem},
+  description={for
+  \(\ell_{p}(\boldsymbol{\rho})=\max_{\boldsymbol{\eta}}\ell(\boldsymbol{\rho},\boldsymbol{\eta})\) with maximiser
+  \(\hat{\boldsymbol{\eta}}(\boldsymbol{\rho})\), the derivative of the
+  maximised function is the partial derivative of
+  \(\ell\) at the maximiser,
+  \(\nabla\ell_{p}(\boldsymbol{\rho})=\nabla_{\boldsymbol{\rho}}\ell(\boldsymbol{\rho},\hat{\boldsymbol{\eta}}(\boldsymbol{\rho}))\), because
+  \(\nabla_{\boldsymbol{\eta}}\ell=\boldsymbol{0}\) there; the profile score
+  therefore needs no derivative of
+  \(\hat{\boldsymbol{\eta}}\), and its Hessian is the Schur complement of the
+  observed Hessian, whose expectation is the efficient information
+  (\glossthmref)}}
+\newglossaryentry{orthogonality}{name={parameter orthogonality},sort={parameter
+orthogonality},
+  description={two parameter blocks are orthogonal when the cross block of the
+  expected Fisher
+  information vanishes, \(I_{\rho\eta}=\boldsymbol{0}\); the information is then
+  block diagonal, the two
+  estimates are asymptotically independent, and estimating one block does not
+  widen the intervals of the
+  other}}
+\newglossaryentry{fisherscoring}{name={Fisher scoring},sort={Fisher scoring},
+  description={a Newton-type iteration that replaces the observed Hessian by the
+  expected Fisher information,
+  \(\boldsymbol{\theta}^{(t+1)}=\boldsymbol{\theta}^{(t)}+I(\boldsymbol{\theta}^{(t)})^{-1}\boldsymbol{U}(\boldsymbol{\theta}^{(t)})\); the information is positive
+  definite, so each step is an ascent direction}}
+\newglossaryentry{irls}{name={iteratively reweighted least squares
+(IRLS)},sort={iteratively reweighted},
+  description={an iteration whose every step regresses a working response, the
+  linearised mean plus the
+  current residual, on the current design with the current weights; for a
+  generalised linear model it is
+  Fisher scoring}}
+\newglossaryentry{sandwich}{name={sandwich covariance},sort={sandwich},
+  description={the robust covariance
+  \(\boldsymbol{A}^{-1}\boldsymbol{B}\boldsymbol{A}^{-\top}\) of an estimate
+  defined by estimating equations, with
+  bread \(\boldsymbol{A}\) the expected derivative of the estimating function
+  and meat \(\boldsymbol{B}\) its variance, estimated by
+  outer products of the contributions of independent units; it stays consistent
+  when the variance model is
+  wrong, but its plug-in version underestimates the variance in small samples,
+  because fitted residuals are
+  smaller than the errors}}
+\newglossaryentry{hccorr}{name={HC0--HC3 corrections},sort={HC corrections},
+  description={heteroscedasticity-consistent versions of the sandwich meat in a
+  regression with \(n\)
+  observations, \(k\) parameters, residuals \(e_{i}\) and leverages \(h_{i}\),
+  the diagonal of the hat matrix: HC0
+  uses \(e_{i}^{2}\); HC1 multiplies HC0 by \(n/(n-k)\); HC2 uses
+  \(e_{i}^{2}/(1-h_{i})\), unbiased under homoscedasticity;
+  HC3 uses \(e_{i}^{2}/(1-h_{i})^{2}\), close to the leave-one-out jackknife and
+  the most conservative of the four;
+  the corrections grow with the leverage, so they matter for small samples and
+  influential observations}}
+\newglossaryentry{gee}{name={generalised estimating equations
+(GEE)},sort={generalised estimating},
+  description={estimating equations
+  \(\sum_{i}\boldsymbol{D}_{i}^{\top}\boldsymbol{V}_{i}^{-1}\{\boldsymbol{y}_{i}-\boldsymbol{\mu}_{i}(\boldsymbol{\beta})\}=\boldsymbol{0}\) for the mean
+  parameters of correlated responses, with a working covariance
+  \(\boldsymbol{V}_{i}\) for each independent unit \(i\); the
+  estimate stays consistent when \(\boldsymbol{V}_{i}\) is wrong, and its
+  variance is the sandwich}}
+\newglossaryentry{gmm}{name={generalised method of moments
+(GMM)},sort={generalised method},
+  description={estimation by making sample moment conditions
+  \(\mathbb{E}\{\boldsymbol{h}(\boldsymbol{Y};\boldsymbol{\theta})\}=\boldsymbol{0}\) as close to zero as
+  possible in a weighted norm; with as many conditions as parameters it reduces
+  to estimating equations such
+  as GEE, and with more conditions an optimal weight matrix, the inverse
+  variance of the moments, gives the
+  efficient estimate}}
+\newglossaryentry{kkt}{name={Karush--Kuhn--Tucker (KKT) conditions},sort={KKT},
+  description={the first-order conditions met by a local optimum of a problem
+  with equality and
+  inequality constraints under a constraint qualification: stationarity of the
+  Lagrangian,
+  feasibility, non-negative multipliers for the inequalities, and complementary
+  slackness;
+  linear constraints, such as those of the simplex, always qualify}}
+\newglossaryentry{slackness}{name={complementary slackness},sort={complementary
+slackness},
+  description={the KKT condition \(\nu_{j}p_{j}=0\) pairing each inequality
+  constraint with its multiplier:
+  either the constraint is inactive (\(p_{j}>0\)) and its multiplier is zero, or
+  it binds exactly
+  (\(p_{j}=0\)) and its multiplier may be positive; it identifies the
+  constraints that determine
+  the optimum}}
+
+\newglossaryentry{celltype}{name={cell type},sort={cell type},
+  description={annotated category of cells whose proportion in a bulk sample is
+  estimated; written
+  cell-type when it modifies a noun (cell-type proportions). Grouped synonyms,
+  not used: cell population,
+  subpopulation}}
+\newglossaryentry{sample}{name={sample},sort={sample},
+  description={the biological unit that is measured: one bulk library, one donor
+  or one pool of gastruloids.
+  Grouped synonyms, not used: specimen}}
+\newglossaryentry{bulkprofile}{name={bulk profile},sort={bulk profile},
+  description={the measured expression vector of one bulk sample, over the
+  selected genes. Grouped synonyms,
+  not used: bulk transcriptome, bulk analysis}}
+\newglossaryentry{screference}{name={single-cell reference},sort={single-cell
+reference},
+  description={the annotated single-cell RNA-seq dataset from which every
+  cell-type signature is estimated.
+  Grouped synonyms, not used: single cells, reference population}}
+\newglossaryentry{signature}{name={cell-type signature},sort={cell-type
+signature},
+  description={the mean expression \(\tilde{\boldsymbol{\mu}}_{\cdot j}\) and
+  the within-type covariance
+  \(\boldsymbol{\Sigma}_{W,j}\) of one cell type, estimated from the single-cell
+  reference. Grouped synonyms,
+  not used: reference profile, purified profile, signature matrix (for the mean
+  alone)}}
+\newglossaryentry{proportions}{name={cell-type proportions},sort={cell-type
+proportions},
+  description={the proportions \(p_{ji}\) of the cell types in bulk sample
+  \(i\), on the simplex; the vector
+  \(\boldsymbol{p}_{\cdot i}\) is the composition of the sample. Grouped
+  synonyms, not used: ratios,
+  fractions, abundances}}
+\newglossaryentry{cellstate}{name={cell state},sort={cell state},
+  description={a transient or condition-dependent configuration of a cell, such
+  as a phase of the cell
+  cycle, an activation state or a stage of differentiation; the main paper calls
+  it a cell type for
+  simplicity}}
+\newglossaryentry{archetype}{name={archetype},sort={archetype},
+  description={an extreme profile of a continuum of cells, each cell being a
+  mixture of archetypes; the
+  main paper calls it a cell type for simplicity}}
+\newglossaryentry{withincor}{name={within-type correlation
+matrix},sort={within-type correlation},
+  description={the correlation matrix \(\boldsymbol{R}_{j}\) of cell type \(j\)
+  in the single-cell reference, with
+  \(\boldsymbol{\Sigma}_{W,j}=\boldsymbol{\Delta}_{j}^{1/2}\boldsymbol{R}_{j}\boldsymbol{\Delta}_{j}^{1/2}\) and
+  \(\boldsymbol{\Delta}_{j}\) the diagonal of its variances. Grouped synonym,
+  not used: sample correlation, since a
+  sample is a bulk sample}}
+\newglossaryentry{shrinkage}{name={shrinkage covariance
+estimator},sort={shrinkage covariance estimator},
+  description={the estimator of Sch\"afer and Strimmer with the diagonal target,
+  \(\boldsymbol{\Delta}_{j}^{1/2}\{(1-\lambda)\boldsymbol{R}_{j}+\lambda\mathbf{I}\}\boldsymbol{\Delta}_{j}^{1/2}\);
+  \(\lambda\in[0,1]\) is the shrinkage intensity. Grouped synonyms, not used:
+  regularised covariance,
+  regularisation level, shrinkage level}}
+\newglossaryentry{bulkselection}{name={bulk-likelihood
+selection},sort={bulk-likelihood selection},
+  description={the choice of the shrinkage intensity that maximises the profile
+  log-likelihood summed over the
+  bulk samples of one condition. True compositions are never used, but the
+  deconvolved bulk samples also tune
+  \(\lambda\): a form of unsupervised domain adaptation, not an independent
+  validation}}
+\newglossaryentry{arm}{name={arm},sort={arm},
+  description={one of the two Chir-pulse protocols of the gastruloid bulk
+  RNA-seq, three gastruloid pools per arm and
+  per time: the control (Chir pulse at 48\,h) and the early pulse (Chir pulse at
+  24\,h); Chir is CHIR99021, a Wnt
+  agonist. Grouped synonyms, not used: standard Wnt, early Wnt, standard arm,
+  early arm}}
+\newglossaryentry{mahalanobisterm}{name={Mahalanobis term},sort={Mahalanobis
+term},
+  description={the part
+  \(\mathbf{I}^{\mathrm{Mah}}=n(\tilde{\boldsymbol{\mu}}\boldsymbol{d})^{\top}
+  \boldsymbol{S}_{W}(\boldsymbol{p})^{-1}(\tilde{\boldsymbol{\mu}}\boldsymbol{d})\) of the expected Fisher
+  information along a contrast \(\boldsymbol{d}\): the squared Mahalanobis
+  separation of the contrast in the metric
+  of the bulk covariance, the only part a frozen-covariance GLS fit uses.
+  Grouped synonyms, not used: mean
+  information, mean part, \(\mathbf{I}^{\mathrm{mean}}\)}}
+\newglossaryentry{covderivterm}{name={covariance-derivative
+term},sort={covariance-derivative term},
+  description={the part
+  \(\mathbf{I}^{\mathrm{cov}}=\tfrac12\operatorname{tr}[\{\boldsymbol{S}_{W}^{-1}
+  \boldsymbol{S}_{W}(\boldsymbol{d})\}^{2}]\) of the expected Fisher
+  information: the information carried by the
+  change of the bulk covariance with the composition, that is by the differences
+  between the within-type
+  covariances; \(f_{\mathrm{cov}}\) is its share. Grouped synonyms, not used:
+  covariance information, covariance
+  part}}
+\newglossaryentry{scalefactor}{name={scale factors},sort={scale factors},
+  description={the mean scale factor \(c_{i}=a_{i}n_{i}\) and the covariance
+  scale factor
+  \(\phi_{i}=a_{i}^{2}n_{i}\) of bulk sample \(i\): nuisance parameters,
+  profiled out of the likelihood.
+  Grouped synonyms, not used: technical scales, nuisance scales, size factors}}
+\newglossaryentry{alignment}{name={alignment},sort={alignment},
+  description={a map that puts the moments of the single-cell reference on the
+  scale of a bulk sample:
+  sample-wise through the scale factors in \texttt{DeCovarT}, gene-wise in
+  \texttt{Bisque}}}
+\newglossaryentry{congruence}{name={congruence and tangent space},
+  sort={congruence},
+  description={the tangent space of the simplex is
+  \(\mathcal{T}=\{\boldsymbol{t}:\mathbf{1}^{\top}\boldsymbol{t}=0\}\), the
+  directions that keep \(\sum_{j}p_{j}=1\).
+  With an orthonormal basis \(\mathbf{B}\) of \(\mathcal{T}\) (the Helmert
+  basis), the congruence \(\mathbf{B}^{\top}\mathbf{I}\mathbf{B}\) is the
+  Fisher information restricted to \(\mathcal{T}\), and it is inverted on
+  \(\mathcal{T}\).
+  Projection differs: \(\mathbf{P}=\mathbf{B}\mathbf{B}^{\top}\) maps a vector
+  onto \(\mathcal{T}\), whereas congruence changes the coordinates of a
+  quadratic form, and
+  \(\mathbf{B}(\mathbf{B}^{\top}\mathbf{I}\mathbf{B})^{-1}\mathbf{B}^{\top}\) is
+  the Moore--Penrose inverse of \(\mathbf{P}\mathbf{I}\mathbf{P}\) (check V66f;
+  \glossfigref).
+  A contrast \(\boldsymbol{d}^{\top}\boldsymbol{p}\) has the Cramér--Rao
+  variance \(\boldsymbol{d}^{\top}\mathbf{B}(\mathbf{B}^{\top}\mathbf{I}
+  \mathbf{B})^{-1}\mathbf{B}^{\top}\boldsymbol{d}\), the same for every basis
+  of \(\mathcal{T}\) (check V65l), and the split into Mahalanobis and
+  covariance-derivative terms survives the congruence (check V66c).
+  % Stoica and Ng 1998, Theorem 1 and Proposition 1, pp. 177-178
+  This is the constrained Cramér--Rao bound of
+  Stoica and Ng \cite{stoicaOnCramerRaoBound1998}, which exists when
+  \(\mathbf{B}^{\top}\mathbf{I}\mathbf{B}\) is non-singular even if
+  \(\mathbf{I}\) is singular, as it is here along the scaling direction (see
+  the entry on invariance).
+  The ILR information
+  \(\mathbf{I}_{\boldsymbol{\rho}}=\mathbf{J}^{\top}\mathbf{I}_{\boldsymbol{p}}
+  \mathbf{J}\) is one such congruence; traces and trace ratios are invariant
+  only when \(\mathbf{J}\) is orthogonal up to scale}}
+\newglossaryentry{simulation}{name={simulation},sort={simulation},
+  description={a simulation framework, that is a generator and its factorial
+  design (the simple simulation of the main text and the advanced simulation of
+  the supplement); one configuration of its design parameters is a
+  scenario. Grouped synonyms, not used:
+  experiment, toy model, setting, and scenario for a whole simulation}}
+\newglossaryentry{withincov}{name={within-type covariance},sort={within-type
+covariance},
+  description={the gene--gene covariance \(\boldsymbol{\Sigma}_{W,j}\) of the
+  cells of one type; the bulk
+  covariance is
+  \(\boldsymbol{S}_{W}(\boldsymbol{p})=\sum_{j}p_{j}\boldsymbol{\Sigma}_{W,j}\).
+  Grouped
+  synonyms, not used in the main paper: precision matrix, network}}
+\newglossaryentry{nat}{name={nat},sort={nat},
+  description={the unit of a quantity measured with the natural logarithm,
+  here a log-likelihood; 1~nat \(=1/\ln 2\approx1.443\) bits.
+  A log-likelihood 3~nats below its maximum means a likelihood
+  \(e^{-3}\approx0.05\) times the maximum, and the 95\% likelihood-ratio
+  interval keeps the values within 1.92~nats of the maximum, half the
+  \(\chi^{2}_{1}\) quantile 3.84.
+  A Fisher information is a curvature, in nats per squared unit of the
+  parameter, and \(1/\sqrt{I}\) is the Cramér--Rao standard deviation}}
+\newglossaryentry{wilson}{name={Wilson score interval},sort={Wilson},
+  description={the interval for a binomial proportion obtained by inverting
+  the score test.
+  With \(\hat{c}\) the share of \(R\) Monte Carlo replicates whose interval
+  covers the truth, its bounds are the two roots of
+  \((\hat{c}-c)^{2}=z^{2}c(1-c)/R\), namely
+  \(\{\hat{c}+z^{2}/(2R)\pm z\sqrt{\hat{c}(1-\hat{c})/R+z^{2}/(4R^{2})}\}
+  /(1+z^{2}/R)\) (check V66d).
+  It stays inside \([0,1]\) and keeps close to its nominal level for a
+  coverage near 0.95, where the Wald interval
+  \(\hat{c}\pm z\sqrt{\hat{c}(1-\hat{c})/R}\) under-covers and the exact
+  Clopper--Pearson interval over-covers
+  \citep{wilsonProbableInferenceLaw1927,agrestiApproximateBetterExact1998}.
+  We therefore use it as the Monte Carlo error band of every estimated
+  coverage}}
+\newglossaryentry{zyskind}{name={Zyskind--Kruskal condition},sort={Zyskind},
+  description={in the linear model
+  \(\boldsymbol{y}=\mathbf{X}\boldsymbol{\beta}+\boldsymbol{\varepsilon}\) with
+  \(\operatorname{Var}\boldsymbol{\varepsilon}=\boldsymbol{S}\), ordinary least
+  squares (OLS) equals generalised least squares (GLS) for every
+  \(\boldsymbol{y}\) if and only if
+  \(\boldsymbol{S}\mathbf{X}=\mathbf{X}\mathbf{Q}\) for some matrix
+  \(\mathbf{Q}\), that is if the columns of \(\mathbf{X}\) are spanned by
+  eigenvectors of \(\boldsymbol{S}\)
+  \citep{kruskalWhenAreGaussMarkov1968,
+  mcaleerEfficientEstimationRaoZyskind1992}.
+  For one function \(\boldsymbol{g}^{\top}\boldsymbol{\beta}\) the condition is
+  \(\boldsymbol{S}\mathbf{X}(\mathbf{X}^{\top}\mathbf{X})^{-1}\boldsymbol{g}\in
+  \operatorname{col}\mathbf{X}\) (checks V66a--b).
+  When it holds, the covariance adds nothing to a least-squares fit.
+  In deconvolution, \(\mathbf{X}\) is the mean signature matrix on the tangent
+  space and \(\boldsymbol{S}=\boldsymbol{S}_{W}(\boldsymbol{p})\)}}
+\newglossaryentry{stein}{name={Stein's paradox, maximum-likelihood summary and
+  bias--variance trade-off},sort={Stein},
+  description={Stein's paradox: in three or more dimensions the
+  maximum-likelihood estimator of a Gaussian mean is dominated, in total
+  squared error, by an estimator that shrinks it towards a target
+  \citep{efronSteinSEstimation1973}.
+  Efron \cite{efronMaximumLikelihoodDecisionTheory1982} separates maximum
+  likelihood as a summary of the data, the best fit, which it remains, from
+  maximum likelihood as an estimating procedure, which it need not be
+  \citep{schäferShrinkageApproachLargescale2005}.
+  The mean squared error is the squared bias plus the variance.
+  For \(\lambda T+(1-\lambda)U\), with \(U\) unbiased for \(\theta\) and \(T\)
+  a fixed target, it is
+  \(\lambda^{2}(T-\theta)^{2}+(1-\lambda)^{2}\operatorname{Var}U\), minimised at
+  an interior \(\lambda\) (check V66e): the bias--variance trade-off, which
+  machine learning tunes by regularisation.
+  In the shrinkage covariance estimator, \(\lambda=0\) is unbiased with a large
+  variance and \(\lambda=1\) biased with a small one; the bias it induces in
+  the composition is not monotone in \(\lambda\) (check V65k)}}
+\newglossaryentry{invariance}{name={invariance of the maximum-likelihood
+  estimator and identification},sort={invariance},
+  description={if \(\hat{\boldsymbol{\theta}}\) maximises the likelihood, then
+  \(g(\hat{\boldsymbol{\theta}})\) maximises it in the parametrisation
+  \(g(\boldsymbol{\theta})\) \citep{zehnaInvarianceMaximumLikelihood1966}.
+  A bijective reparametrisation, such as the ILR, additive log-ratio or
+  closure coordinates, therefore gives the same composition.
+  Monotonicity is not needed: a reparametrisation changes the coordinates,
+  not the likelihood values, so a maximum stays a maximum and a saddle point a
+  saddle point.
+  Only the Wald interval depends on the parametrisation.
+  Identification comes first: without \(\mathbf{1}^{\top}\boldsymbol{p}=1\),
+  the map \((c,\phi,\boldsymbol{p})\mapsto(c/k,\phi/k,k\boldsymbol{p})\)
+  leaves the law of the bulk profile unchanged for every \(k>0\), and the
+  information is singular along that direction (check V66h).
+  Only the simplex constraint identifies the scale factors, as in the
+  partially identified models of
+  Luo et al.\ \cite{luoTheConstrainedMaximumLikelihood2016}, who extend
+  Aitchison and Silvey
+  \cite{aitchisonMaximumLikelihoodEstimationParameters1958}}}
+\newglossaryentry{attenuation}{name={attenuation (errors-in-variables bias)},
+  sort={attenuation},
+  description={the shift of the estimated composition caused by noise in the
+  estimated signatures, towards the share of each cell type among the reference
+  cells (Equation~\glossattref); a correction of the variance does not remove
+  it}}
+\newglossaryentry{fiml}{name={full-information maximum likelihood (FIML)},
+  sort={full-information},
+  description={maximisation of the joint likelihood of the reference cells
+  and of the bulk, over the signatures and the composition at once; the
+  opposite of a two-step, or plug-in, fit}}
+\newglossaryentry{cutposterior}{name={cut posterior},sort={cut posterior},
+  description={a Bayesian analysis in which the reference informs the
+  composition but the bulk does not inform the signatures}}
+\newglossaryentry{reml}{name={restricted maximum likelihood (REML)},
+  sort={restricted maximum likelihood},
+  description={the estimation of a variance after accounting for the fitted mean
+  parameters: here \(\hat\phi\) divides by \(G-J\) instead of \(G\).
+  It corrects a variance and leaves the estimated composition unchanged}}
+\newglossaryentry{scad}{name={SCAD thresholding},sort={SCAD},
+  description={the rule of \texttt{DECALS} for a correlation matrix: weak
+  entries are set to zero, strong ones are kept, and a linear ramp joins the two
+  (smoothly clipped absolute deviation)}}
+\newglossaryentry{coda}{name={compositional data analysis},
+  sort={compositional data analysis},
+  description={the statistics of vectors that carry relative information only,
+  built on scale invariance, permutation invariance and subcompositional
+  coherence; its distance is the Aitchison distance}}
+\newglossaryentry{involution}{name={involution},sort={involution},
+  description={a symmetric matrix \(\boldsymbol{\Pi}\) with
+  \(\boldsymbol{\Pi}^{2}=\mathbf{I}\); here, a permutation that swaps the genes
+  two by two.
+  Its eigenvalues are 1 and \(-1\), in equal numbers, so
+  \(\mathbf{I}+\delta\boldsymbol{\Pi}\) and
+  \(\mathbf{I}-\delta\boldsymbol{\Pi}\) have the same spectrum: two cell types
+  built on them differ only by the sign of their gene--gene correlations}}
+\newglossaryentry{orbit}{name={orbit},sort={orbit},
+  description={the set of genes that a group of permutations exchanges; here,
+  the four genes linked by the two commuting involutions of the advanced
+  simulation.
+  A diagonal matrix of variances that is constant on every orbit commutes with
+  both involutions, so the variances can differ between orbits while sister
+  cell types keep the same spectrum}}

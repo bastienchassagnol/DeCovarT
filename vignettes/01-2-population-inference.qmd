@@ -514,11 +514,8 @@ zero, as the information identity requires. Finite-sample bias of
 $\hat{\boldsymbol{p}}$ is therefore not a failure of
 $\mathbb{E}(\nabla\ell)=0$; it is the nonlinearity of the maximiser,
 amplified when @eq-loglik is nearly flat along a simplex face. The
-bivariate and covariance-driven Monte Carlo packs in
-`output/fig02/mle_explanation/` and `output/fig03/mle_explanation/`
-quantify that geometry for $N=1$ (see
-[the bivariate toy](R1-bivariate-toy.html#sec-bivariate-findings) and
-[the covariance-driven scenario](R2-covariance-driven.html#sec-hybrid-findings)).
+[bivariate toy](R1-bivariate-toy.html#sec-bivariate-findings)
+quantifies that geometry for $N=1$.
 A Jeffreys / Firth adjustment of $\ell$
 [@firthBiasReductionMaximum1993] shrinks the $O(N^{-1})$ term when
 replicates are scarce (@sec-firth).
@@ -861,9 +858,8 @@ from that case in three ways.
 - **Faces flatten the likelihood.** $p_j\to0$ sends $\rho$ to infinity,
   and $\ell$ levels off along that direction. With few replicates, an
   unbalanced composition or overlapping types, the profile is skewed and
-  its plateau wide. The ILR slices of the
-  [covariance-driven scenario](R2-covariance-driven.html#sec-hybrid-findings)
-  show these ridges along the contrast of the two mean-collinear types.
+  its plateau wide. When two types have nearly collinear means, the
+  ridge runs along their contrast.
 
 The geometry is also a diagnostic of non-normality. Compare the Wald,
 score and likelihood-ratio intervals for the same estimate, and plot the
@@ -2142,7 +2138,7 @@ Each term is a choice with a reason.
    ([closed-form scales](02-1-single-cell-generative-optimisation.html#eq-sc-closed-scales)).
    L-BFGS-B maximises the profile log-likelihood left in
    $\boldsymbol{p}_{\cdot i}$ in closure coordinates,
-   `deconvolute_single_cell(optimiser = "lbfgsb")`
+   `deconvolute_single_cell()`
    ([L-BFGS-B in closure coordinates](02-1-single-cell-generative-optimisation.html#sec-profile-lbfgsb));
    the ILR coordinates $\boldsymbol{\rho}_i$ serve the intervals of item 6.
    With $a_i$ free per sample, $(a_i,n_i)\mapsto(c_i,\phi_i)$ is a

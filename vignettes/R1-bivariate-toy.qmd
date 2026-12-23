@@ -1,12 +1,12 @@
 ---
-title: "§2.2 Bivariate toy model (G = 2 genes, J = 2 cell types)"
+title: "R1-bivariate-toy"
 description: "A two-gene, two-type simulation used as a toy benchmark."
-subtitle: "Full script: `scripts/fig02_bivariate_toy.R`"
+subtitle: "Full script: `scripts/B3_bivariate_population.R`"
 author: "Bastien Chassagnol"
 date: last-modified
 date-format: "D MMM YYYY"
 vignette: >
-  %\VignetteIndexEntry{§2.2 Bivariate toy model}
+  %\VignetteIndexEntry{R1-bivariate-toy}
   %\VignetteEngine{quarto::html}
   %\VignetteEncoding{UTF-8}
 knitr:
@@ -49,7 +49,7 @@ p_bal <- c(0.5, 0.5)
 This article is the bivariate Gaussian-convolution toy of the methods
 paper ($G=2$, $J=2$). It isolates gene–gene correlation from mean
 separation. The factorial grid and ADEMP pipeline live in a **single**
-script, `scripts/fig02_bivariate_toy.R`. Scenario builders
+script, `scripts/B3_bivariate_population.R`. Scenario builders
 (`build_bivariate_scenario_config()`,
 `bivariate_toy_deconvolution_functions()`) sit at the top of that file.
 Sourcing the script from a vignette or from a temp copy in tests
@@ -173,7 +173,7 @@ small CLD.
 | `Ba` / `Mo` / `Hi` | Balanced / moderately unbalanced / highly unbalanced $\boldsymbol{p}$ |
 | `Sm` / `Lg` | Small / large CLD (Euclidean centroid gap) |
 
-Every result of the run is in `output/fig02/fig02_benchmark.rds`, a list
+Every result of the run is in `output/B3_bivariate_population/B3_bivariate_population_benchmark.rds`, a list
 keyed by the scenario `ID`: `meta` (seed, $N$, $B$, date, git commit,
 session), `config` (the design grid without the true moments),
 `theta_true` (convolution parameters per `ID`), `descriptors`
@@ -191,7 +191,7 @@ interval is computed for them.
 ```{r}
 #| label: gen-model
 library(DeCovarT)
-source("scripts/fig02_bivariate_toy.R")
+source("scripts/B3_bivariate_population.R")
 
 bivariate_config <- build_bivariate_scenario_config()
 nrow(bivariate_config)
@@ -335,8 +335,8 @@ Five methods are evaluated on each scenario:
   $G$ bulk values on the $J$ signatures, so two genes give two
   observations for two coefficients and an intercept. The second-generation
   methods (MEAD, RNA-Sieve, ReDeconv, DECALS) are left to the
-  covariance-driven scenario, since a two-gene reference cannot carry
-  their reference estimation.
+  [advanced simulation](https://bastienchassagnol.github.io/DeCovarT/articles/R2-advanced-simulation.html),
+  since a two-gene reference cannot carry their reference estimation.
 - **NNLS** followed by renormalisation is least squares on the simplex
   with a **free** scale ($\boldsymbol\beta=c\boldsymbol p$,
   $c=\mathbf 1^{\top}\boldsymbol\beta$); `lsei` fixes $c=1$. The two agree
@@ -392,15 +392,15 @@ $\boldsymbol{p}$ and MixSim overlap for tests.
 
 ## Results description {#sec-bivariate-viz}
 
-Figures are drawn from `output/fig02/fig02_plot_data.rds`, a list keyed
+Figures are drawn from `output/B3_bivariate_population/B3_bivariate_population_plot_data.rds`, a list keyed
 by figure file stem that holds the data handed to each plot function,
 so any figure can be redrawn without the benchmark:
 
 ```{r}
 #| label: redraw
 source("scripts/visualisation/load_visualisation.R")
-plot_data <- readRDS("output/fig02/fig02_plot_data.rds")
-render_figure_from_data("heatmap_rmse", plot_data, "output/fig02")
+plot_data <- readRDS("output/B3_bivariate_population/B3_bivariate_population_plot_data.rds")
+render_figure_from_data("heatmap_rmse", plot_data, "output/B3_bivariate_population")
 ```
 
 Density and performance books share the four correlation corners
@@ -458,7 +458,7 @@ are drawn separately as `loglik_expected_surface_p.pdf` and
 `loglik_expected_ilr_profile.pdf` (not overlaid on the one-draw
 books). Three alternatives; the first two are drawn for the single-cell
 model in
-[§2.2, single-cell law](https://bastienchassagnol.github.io/DeCovarT/articles/R3-bivariate-single-cell.html#sec-scb-results)
+[R3-bivariate-single-cell](https://bastienchassagnol.github.io/DeCovarT/articles/R3-bivariate-single-cell.html#sec-scb-results)
 (`loglik_mean_shift_slice`, `loglik_correlation_slice`):
 
 - Hold $\boldsymbol{p}^{\star}$ fixed and vary one column of $\boldsymbol{\mu}$
@@ -608,10 +608,10 @@ $\boldsymbol{Y}$.
 
 ## See also
 
-- Variance-driven hybrid ($G=20$, $J=3$):
-  [§2.3](R2-covariance-driven.html)
+- Advanced simulation, four cell types and 40 to 160 genes:
+  [R2-advanced-simulation](https://bastienchassagnol.github.io/DeCovarT/articles/R2-advanced-simulation.html)
 - The same toy on the single-cell model, known scales:
-  [§2.2, single-cell law](https://bastienchassagnol.github.io/DeCovarT/articles/R3-bivariate-single-cell.html)
+  [R3-bivariate-single-cell](https://bastienchassagnol.github.io/DeCovarT/articles/R3-bivariate-single-cell.html)
 - Moment generator and ADEMP reporting:
   [How to build synthetic scenarios](04-1-synthetic-scenarios.html)
 - Regular-case MLE checks:

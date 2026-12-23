@@ -36,7 +36,7 @@ values. The composition block is
 }
 the scale blocks are those of \code{vignette("02-2-single-cell-inference")}
 (\eqn{I_{c\phi}=0}), and the Schur complement removing \eqn{(c,\phi)}
-is pushed to the ILR chart by
+is pushed to the ILR transformation by
 \eqn{\mathbf{J}_{\boldsymbol{\psi}}=\mathbf{S}(\boldsymbol{p})\mathbf{V}}.
 \code{\link[=vcov_single_cell]{vcov_single_cell()}} returns the observed counterpart (inverse of minus
 the profile Hessian). The expected version needs an interior
@@ -67,6 +67,7 @@ Other decovart_inference:
 \code{\link[=lrt_population]{lrt_population()}},
 \code{\link[=lrt_single_cell]{lrt_single_cell()}},
 \code{\link[=multistart_population]{multistart_population()}},
+\code{\link[=propagate_reference_single_cell]{propagate_reference_single_cell()}},
 \code{\link[=reference_bootstrap_population]{reference_bootstrap_population()}},
 \code{\link[=reference_bootstrap_single_cell]{reference_bootstrap_single_cell()}},
 \code{\link[=restricted_mle_population]{restricted_mle_population()}},

@@ -8,7 +8,7 @@ test_composition_groups(
   rho,
   vcov_rho = NULL,
   group,
-  covariance = c("spherical", "spherical_group", "diagonal", "none"),
+  covariance = c("spherical_group", "spherical", "diagonal", "none"),
   estimand = c("proportion", "ilr"),
   marginal = c("gaussian", "nodes"),
   integration_nodes = NULL,
@@ -68,6 +68,9 @@ reference law is \eqn{\chi^2_d} (Wilks) and, with
 \code{calibration = "bootstrap"}, a parametric bootstrap under the fitted
 null that keeps each \eqn{\boldsymbol{U}_i} fixed (summary level, Gaussian
 marginal only), with Monte Carlo p-value \eqn{(1+\#\{T_b\ge T\})/(B+1)}.
+With one variance per group, the \code{"proportion"} null has no closed form: it
+is solved at every evaluation, so the bootstrap is slower than with
+\code{covariance = "spherical"}; use \code{cores}.
 }
 \examples{
 rho <- rbind(c(0.1, 0.0), c(0.2, -0.1), c(0.0, 0.1),

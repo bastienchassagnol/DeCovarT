@@ -23,7 +23,7 @@ starting_simplex(
 \code{mean_signature_matrix} are given, the barycentre otherwise;
 \item \code{"lsei"} (aliases \code{"qp"}, \code{"deconrnaseq"}): mean-only simplex QP
 from \code{\link[=deconvolute_ratios_deconrnaseq]{deconvolute_ratios_deconrnaseq()}}, floored at \code{floor} and
-renormalised, so the start stays off the faces where the ILR chart
+renormalised, so the start stays off the faces where the ILR transformation
 is flat;
 \item \code{"barycentre"}: equi-balanced \eqn{(1/J,\ldots,1/J)};
 \item a numeric vector of length \eqn{J}: used as-is after

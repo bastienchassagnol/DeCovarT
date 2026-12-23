@@ -287,7 +287,7 @@ scoping reviews); keep every artefact in `review/` under git.
 ## Zotero item creation
 
 - Keys and collections of existing items: `zotc` (dry run by default).
-- New items from DOIs: `scripts/curate_bibliography/zotero_add.py` (uv
+- New items from DOIs: `~/.local/share/curate_bibliography/zotero_add.py` (uv
   project, pyzotero): reads a `doi,collection_key` CSV, skips DOIs already in
   the library (read-only `zotero.sqlite`), resolves metadata from Crossref,
   then OpenAlex, then bioRxiv, adds a citation key, and posts in batches of

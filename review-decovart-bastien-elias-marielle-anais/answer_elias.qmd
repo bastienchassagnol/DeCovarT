@@ -1081,8 +1081,7 @@ non ses vrais moments.
 
 ***Overlap* ou *tangent Fisher information* ?** Jusqu'ici je pilotais
 surtout l'*overlap* moyen des lois des types (`BarOmega` de `MixSim` ;
-[vignette 4.2](https://bastienchassagnol.github.io/DeCovarT/articles/04-2-distances-overlap-metrics.html#sec-fig03-scale),
-[R2](https://bastienchassagnol.github.io/DeCovarT/articles/R2-covariance-driven.html#sec-scenario-grid)) :
+[vignette 4.2](https://bastienchassagnol.github.io/DeCovarT/articles/04-2-distances-overlap-metrics.html#sec-fig03-scale)) :
 on multiplie chaque covariance par un facteur $s$ en gardant les zéros
 structurels, avec 12 tirages de covariance (4 topologies × 3 cibles
 $\{0{,}02;0{,}08;0{,}20\}$). L'*overlap* mélange l'information des moyennes et
@@ -1548,7 +1547,7 @@ est gelée à sa valeur en $\boldsymbol{p}_0$. Contrôles :
 **Mise en œuvre dans les deux expériences.** Le plan est désormais
 réalisé en deux temps, qui répondent à deux questions distinctes.
 
-- *Noyau apparié* ([R2](https://bastienchassagnol.github.io/DeCovarT/articles/R2-matched-core.html)) :
+- *Noyau apparié* ([R2](https://bastienchassagnol.github.io/DeCovarT/articles/R2-advanced-simulation.html)) :
   quand une covariance **connue** améliore-t-elle la déconvolution ? On
   prend $\boldsymbol{S}=\mathbf{I}_G$ et deux modes de spectre plat,
   $\boldsymbol{H}_1=\operatorname{diag}(\mathbf{I},-\mathbf{I})/\sqrt G$ et
@@ -1564,7 +1563,7 @@ réalisé en deux temps, qui répondent à deux questions distinctes.
   moyennes (V53d). Les mêmes covariances servent à $n=10^2$ et $10^4$, où la
   part de covariance devient $f/\{f+(1-f)n/n_0\}$ ; la loi de population
   ancrée en $\boldsymbol{p}_0$ donne $4f/(1+3f)$ à tout $n$ (V52f, V53e).
-- *Estimation de la référence* ([R4](https://bastienchassagnol.github.io/DeCovarT/articles/R4-reference-estimation.html)) :
+- *Estimation de la référence* ([covariance de type](https://bastienchassagnol.github.io/DeCovarT/articles/03-2-covariance-network-estimation.html)) :
   la part utile de covariance survit-elle à une estimation régularisée à
   partir de $C_j$ cellules ? Les vérités y portent une structure
   biologique (facteurs latents, axe de taille, modules, familles de Celeux

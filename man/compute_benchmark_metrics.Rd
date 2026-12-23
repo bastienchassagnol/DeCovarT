@@ -46,7 +46,7 @@ omitted, reconstitution scores compare
 
 \item{se}{Optional standard errors matching \code{estimated_p}.
 Convolution-likelihood solvers fill these from \code{\link[=vcov_ilr_population]{vcov_ilr_population()}}
-(expected Fisher information pulled back through the ILR chart).
+(expected Fisher information pulled back through the ILR transformation).
 Mean-only solvers (NNLS, LSEI) leave them missing.}
 
 \item{elapsed, memory_bytes, kkt_residual}{Optional per-sample runtime

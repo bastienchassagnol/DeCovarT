@@ -34,7 +34,7 @@ confint_single_cell(
 
 \item{variance}{\code{"ml"} (default) or \code{"reml"}; see Description.}
 
-\item{n_draws}{Monte Carlo size for the ILR map when \eqn{J>2}.}
+\item{n_draws}{Monte Carlo size for the inverse ILR transformation when \eqn{J>2}.}
 
 \item{n_boot}{Bootstrap size.}
 
@@ -55,7 +55,7 @@ replicate matrices.
 \description{
 The composition and the two technical scales are separated by the
 Schur complement of the observed Hessian. \code{method} chooses the
-interval for the composition. The default is the inverse ILR chart
+interval for the composition. The default is the inverse ILR transformation
 applied to a Wald interval for \eqn{\boldsymbol{\rho}}, using the
 profile information
 \eqn{\{-\nabla^{2}_{\boldsymbol{\rho}}\ell^{\ast}\}^{-1}}.
@@ -72,11 +72,11 @@ follow by the delta method on \eqn{\log a=\log\phi-\log c} and
 with percentile intervals.
 
 \describe{
-\item{\code{ilr}}{Default. Inverse ILR chart.}
+\item{\code{ilr}}{Default. Inverse ILR transformation.}
 \item{\code{wald}}{Delta method on the composition. Endpoints can leave
 \eqn{[0,1]}.}
 \item{\code{firth}}{Wald interval at the penalised profile estimate.
-\code{interval_ilr} maps that estimate through the inverse chart.}
+\code{interval_ilr} maps that estimate through the inverse ILR transformation.}
 \item{\code{profile}}{Interior likelihood-ratio interval. A face null is
 \code{\link[=lrt_single_cell]{lrt_single_cell()}}.}
 \item{\code{bootstrap}}{Parametric percentile interval.}
@@ -85,13 +85,17 @@ that regenerates the bulk. See
 \code{\link[=reference_bootstrap_single_cell]{reference_bootstrap_single_cell()}}.}
 }
 
+The Wald, ILR, Firth and profile intervals need an estimate inside the
+simplex, so they start from a fit with \code{optimiser = "newton"}. The two
+bootstraps refit with the default solver of \code{\link[=deconvolute_single_cell]{deconvolute_single_cell()}}.
+
 These intervals treat the reference covariance as known. They do not
 add a sandwich or higher-order correction for that plug-in.
 
 \code{variance = "reml"} corrects for the \eqn{\nu=G-J} residual degrees of
 freedom of the variance scale: covariances are inflated by
 \eqn{G/\nu}, Wald and ILR quantiles come from \eqn{t_{\nu}} (a
-multivariate \eqn{t} for the ILR map when \eqn{J>2}), \eqn{\phi} gets
+multivariate \eqn{t} for the inverse ILR transformation when \eqn{J>2}), \eqn{\phi} gets
 the chi-square interval \eqn{[G\hat\phi/\chi^2_{\nu;1-\alpha/2},
 G\hat\phi/\chi^2_{\nu;\alpha/2}]}, and the profile interval uses the
 cut-off of \code{\link[=confint_profile_single_cell]{confint_profile_single_cell()}}. The maximum-likelihood
@@ -127,6 +131,7 @@ Other decovart_inference:
 \code{\link[=lrt_population]{lrt_population()}},
 \code{\link[=lrt_single_cell]{lrt_single_cell()}},
 \code{\link[=multistart_population]{multistart_population()}},
+\code{\link[=propagate_reference_single_cell]{propagate_reference_single_cell()}},
 \code{\link[=reference_bootstrap_population]{reference_bootstrap_population()}},
 \code{\link[=reference_bootstrap_single_cell]{reference_bootstrap_single_cell()}},
 \code{\link[=restricted_mle_population]{restricted_mle_population()}},

@@ -8,7 +8,7 @@ fit_composition_groups(
   rho,
   vcov_rho = NULL,
   group,
-  covariance = c("spherical", "spherical_group", "diagonal", "none"),
+  covariance = c("spherical_group", "spherical", "diagonal", "none"),
   null = c("none", "ilr", "proportion"),
   marginal = c("gaussian", "nodes"),
   integration_nodes = NULL,
@@ -61,7 +61,8 @@ free parameters, \code{NULL} when singular), \code{convergence} and the inputs.
 Second stage of the group comparison. Bulk \eqn{i} contributes its ILR
 estimate \eqn{\hat{\boldsymbol{\rho}}_i} and covariance
 \eqn{\boldsymbol{U}_i} (\code{vcov_rho} of \code{\link[=deconvolute_single_cell]{deconvolute_single_cell()}}, which
-already carries the estimation of the two scales). With
+already carries the estimation of the two scales). Fit the bulks with
+\code{optimiser = "newton"}: an exact zero has no ILR coordinates. With
 \eqn{D_i=\mathbb{I}(\text{bulk } i\text{ is treated})},
 \deqn{
   \boldsymbol{\rho}_i\sim\mathcal{N}_{J-1}(\boldsymbol{\beta}_0+
@@ -77,9 +78,11 @@ integrates the profile likelihood of each bulk itself, from the fixed
 nodes of \code{\link[=integration_nodes_single_cell]{integration_nodes_single_cell()}}. \code{vcov_rho = NULL} treats
 \eqn{\hat{\boldsymbol{\rho}}_i} as exact (plug-in).
 
-Covariances: \code{"none"} (\eqn{\boldsymbol{\Xi}_d=\mathbf{0}}), \code{"spherical"}
-(\eqn{\tau^2\mathbf{I}}), \code{"spherical_group"} (\eqn{\tau_d^2\mathbf{I}}),
-\code{"diagonal"} (common diagonal). Nulls: \code{"ilr"}
+Covariances: \code{"spherical_group"} (default, \eqn{\tau_d^2\mathbf{I}}, one
+variance per group), \code{"spherical"} (\eqn{\tau^2\mathbf{I}}, one variance
+for both), \code{"diagonal"} (common diagonal) and \code{"none"}
+(\eqn{\boldsymbol{\Xi}_d=\mathbf{0}}). The default does not assume that
+the two groups vary equally between samples. Nulls: \code{"ilr"}
 (\eqn{\boldsymbol{\beta}_1=\mathbf{0}}) and \code{"proportion"}
 (\eqn{\boldsymbol{\pi}_1=\boldsymbol{\pi}_0}, mean compositions). With a
 common covariance the two nulls coincide.

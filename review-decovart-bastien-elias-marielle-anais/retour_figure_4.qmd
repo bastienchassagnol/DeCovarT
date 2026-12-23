@@ -684,7 +684,7 @@ tt(width = 1, data.frame(
 ```
 
 **Tester ces hypothèses sur une vérité connue.** L'expérience
-d'[estimation de la référence](https://bastienchassagnol.github.io/DeCovarT/articles/R4-reference-estimation.html)
+d'[estimation de la covariance](https://bastienchassagnol.github.io/DeCovarT/articles/03-2-covariance-network-estimation.html)
 simule des covariances à structure connue (deux facteurs biologiques à
 30°, 60° ou 90°, un axe de taille plus deux facteurs, trois modules de
 gènes, et les familles de Celeux et Govaert), pour $G$ de 20 à 200 gènes

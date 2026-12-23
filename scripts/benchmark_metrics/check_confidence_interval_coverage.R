@@ -108,7 +108,7 @@ check_single_cell_information <- function(n_celltypes) {
   y <- sim$Y[, 1L]
   mu <- ref$mean_signature_matrix
   sigma <- ref$Sigma
-  fit <- deconvolute_single_cell(y, mu, sigma)
+  fit <- deconvolute_single_cell(y, mu, sigma, optimiser = "newton")
   theta <- c(fit$rho, log(fit$mean_scale), log(fit$variance_scale))
   n_rho <- length(fit$rho)
   full_loglik <- function(theta) {

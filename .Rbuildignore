@@ -52,10 +52,8 @@
 ^vignettes/05-2-bayesian-wiener\.qmd$
 ^vignettes/05-3-extensions-roadmap\.qmd$
 ^vignettes/05-4-mixture-experiments\.qmd$
-^vignettes/R2-covariance-driven\.qmd$
 ^vignettes/R3-bivariate-single-cell\.qmd$
-^vignettes/R2-matched-core\.qmd$
-^vignettes/R4-reference-estimation\.qmd$
+^vignettes/R2-advanced-simulation\.qmd$
 ^vignettes/S1-identifiability\.qmd$
 ^vignettes/S2-covariance-inversion\.qmd$
 ^vignettes/S3-scaling\.qmd$
@@ -75,11 +73,11 @@
 ^vignettes/figures/tikz/.*\.sha1$
 ^vignettes/figures/tikz/(fig-[^b]|fig-b[^i]|fig-bi[^v]).*\.svg$
 ^vignettes/figures/tikz/fig-bivariate-single-cell-design\.svg$
-^vignettes/figures/fig05$
+^vignettes/figures/fig02_bivariate_single_cell$
 ^vignettes/_environment\.local$
 ^vignettes/_notation\.qmd$
 ^vignettes/notation\.qmd$
-# Temporary solver smoke test (not testthat; requires fig03 GRN cache).
+# Temporary solver smoke test (not testthat; requires a GRN cache).
 ^tests/manual/
 # pkgdown-only vignette figures (CRAN vignettes use the two kept below)
 ^vignettes/figures/condition_number_poor_performance_correlated_cell_types\.png$
@@ -196,3 +194,4 @@
 ^pachater\.pdf$
 ^redesing_expanded_scenario\.md$
 ^temp_.*\.md$
+^behavior-r\.md$

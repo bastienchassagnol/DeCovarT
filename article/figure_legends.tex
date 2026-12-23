@@ -1,9 +1,9 @@
-% Detailed legends of the four main figures, shared by decovart.tex (appendix)
-% and decovart-long-paper.tex (Figure legends section). Each legend says how
-% the panels were made: design, encodings, axes, fits and intervals. Findings
-% belong to Results and Discussion.
+% Detailed legends of the main figures and of the figure of the advanced
+% simulation, printed in decovart-appendix.tex (Appendix G). Each legend says
+% how the panels were made: design, encodings, axes, fits and intervals.
+% Findings belong to Results and Discussion.
 
-\noindent\textbf{Figure~\ref{fig:overview}.}
+\noindent\textbf{Figure~\legfigref{fig:overview}.}
 (a)~\textbf{Cell-type signature construction.}
 Gate~1 removes the cell types with fewer than 20 cells in the single-cell
 reference (CT4, 8 cells).
@@ -49,8 +49,9 @@ Orange: bulk sample \(\boldsymbol{y}_{\cdot i}\) and its spread.
 Plate diagram of the model: grey circles are observed, diamonds computed,
 squares estimated.
 The Gaussian likelihood of each bulk sample is maximised over
-\(\boldsymbol{p}\) on the simplex, by Newton--Raphson in isometric log-ratio
-coordinates or by L-BFGS-B.
+\(\boldsymbol{p}\) on the simplex, by L-BFGS-B in closure coordinates or by
+Newton--Raphson in isometric log-ratio coordinates
+(Appendix~\ref{app:optim}).
 Middle row: summed profile log-likelihood, root mean squared error (RMSE) of
 the composition and effective rank of the shrunk correlation, against
 \(\lambda\); the lenses mark \(\lambda=0\) (unshrunk within-type correlation),
@@ -69,7 +70,7 @@ face of the simplex), and \(\tfrac14\chi^2_0+\tfrac12\chi^2_1+\tfrac14
 \chi^2_2\) when two cell types are tested absent (an edge).
 
 \medskip
-\noindent\textbf{Figure~\ref{fig:bivariate}.}
+\noindent\textbf{Figure~\legfigref{fig:bivariate}.}
 (a)~Simulation design.
 A bulk sample sums \(n=1000\) cells, \(m_{j}=np_{j}\) of cell type~\(j\), each
 drawn from \(\mathcal N(\tilde{\boldsymbol\mu}_{\cdot j},n\boldsymbol R_{j})\);
@@ -120,7 +121,7 @@ linear fits on log--log axes; dashed, identity.
 Estimates are kept in \([0,1]\), so the RMSE can fall below this bound.
 
 \medskip
-\noindent\textbf{Figure~\ref{fig:sc-hierarchical}.}
+\noindent\textbf{\legfigadvanced.}
 (a)~Arrows show the flow of data.
 Tree: centred Pearson correlation \(r\) of the mean profiles at \(G=80\),
 within a lineage (balances \(\boldsymbol{b}_{1}\), \(\boldsymbol{b}_{2}\)) and
@@ -153,7 +154,9 @@ where
 \(\boldsymbol{S}_{W}(\boldsymbol{b}_{3})=\boldsymbol{0}\), and is the same on
 \(\boldsymbol{b}_{1}\) and \(\boldsymbol{b}_{2}\).
 Curves: expected profile log-likelihood along \(\boldsymbol{b}_{k}\), relative
-to its maximum, for the full model (blue) and for GLS (dashed).
+to its maximum, in nats (natural-logarithm units: a drop of 1.92~nats bounds
+the 95\% likelihood-ratio interval), for the full model (blue) and for GLS
+(dashed).
 (c)~Anchor scenario, from the contrast whose information is all in the
 Mahalanobis term (\(\boldsymbol{b}_{3}\)) to the one whose information comes
 mostly from the covariance-derivative term (\(\boldsymbol{b}_{1}\)).
@@ -185,7 +188,7 @@ bound; filled symbols mark a coverage whose Wilson 95\% interval contains
 0.95.
 
 \medskip
-\noindent\textbf{Figure~\ref{fig:gastruloid}.}
+\noindent\textbf{Figure~\legfigref{fig:gastruloid}.}
 (a)~Schematic of the two arms after
 \cite{suppingerMultimodalCharacterizationMurine2023}: a pulse of the Wnt agonist
 Chir (CHIR99021) at 48\,h, the control, gives elongated gastruloids at 96\,h,
@@ -216,14 +219,29 @@ for three interval constructions, in the gastruloid supplementary figure.
 and 96\,h, solid arrows the routes and dashed arrows the reduced routes.
 (h)~Composition of ps2024, the extended mouse embryo atlas of
 \cite{imaz-rosshandlerTrackingEarlyMammalian2024}, at every stage.
-(j)~RMSE of the proportions of the control bulk samples, one dumbbell per
-method across three references: the matched gastruloid single-cell reference
-(Suppinger matched); ps2024 restricted to the classes that match gastruloid
-cell types (ps2024 knowledge classes); and ps2024 with every class present at
-the matching stages (ps2024 all classes).
-Methods are grouped by error model; dashed grey, the lower bound of the atlas
-(LB).
+(j)~RMSE of the composition of a control bulk sample, averaged over the three
+replicates, with one dumbbell per method across three references.
+The references are the matched gastruloid single-cell reference (Suppinger
+matched); ps2024 restricted to the classes that match gastruloid cell types
+(ps2024 knowledge classes); and ps2024 with every class present at the matching
+stages (ps2024 all classes).
+The true proportions are the shares of the scored cell types in the single-cell
+reference at the same time.
+The error is taken over the same classes for the three references.
+Each scored cell type outside the pluripotent states is one class.
+The naive, exiting-naive and ectopic pluripotent states, which no atlas class
+matches, form one class together, in which the unknown component of
+\texttt{DICEPro} is counted.
+Every other estimated cell type falls into a last class, whose true proportion
+is
+zero.
+Dashed grey, the lower bound of the atlas (LB): the smallest RMSE of a
+composition that gives nothing to the pluripotent class.
+Methods are grouped by error model; the pseudo-individuals of \texttt{MEAD} are
+described in Appendix~\ref{app:competitors}.
 (k)~Log fold change of each cell type, early pulse against control, on the
 scale of \(\log(p_{j}/\text{geometric mean of the parts})\), with its 95\%
-profile likelihood-ratio interval, estimated with each of the three references
-of (j); underlined, a cell type present in all three references at that time.
+profile likelihood-ratio interval, from the two-level logistic-normal model with
+one between-batch variance per arm (Appendix~\ref{app:three-intervals}),
+estimated with each of the three references of (j); underlined, a cell type
+present in all three references at that time.

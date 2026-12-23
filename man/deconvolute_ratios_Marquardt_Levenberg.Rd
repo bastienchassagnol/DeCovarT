@@ -100,7 +100,7 @@ the proportion vector.}
 \item{initial_p}{Optional start: \code{NULL} (default, the floored \code{lsei}
 estimate), \code{"barycentre"}, a length-\eqn{J} numeric vector, or
 \code{"dirichlet"}. See \code{\link[=starting_simplex]{starting_simplex()}}. Starts
-on a simplex face are nudged into the interior so the ILR map is
+on a simplex face are nudged into the interior so the ILR transformation is
 defined (ILR methods) and so L-BFGS-B does not start on a
 degenerate \eqn{\boldsymbol{\Sigma}(\boldsymbol{p})}.}
 

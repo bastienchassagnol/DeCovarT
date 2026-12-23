@@ -35,23 +35,26 @@ Workflow:
 3. Software → `packages.bib` (or the repo equivalent), never the Zotero
    literature library.
 
-## Curation scripts (`scripts/curate_bibliography/`, uv project)
+## Curation scripts (`~/.local/share/curate_bibliography`, uv project)
 
-They live in the package repo (DeCovarT); other repos vendor a copy or call
-the sibling repo with `uv run --project <path>/scripts/curate_bibliography`.
+Canonical sources live in ubuntu-genesis `scripts/curate_bibliography/`.
+`agent-sync install-user` deploys them to `~/.local/share/curate_bibliography`
+and points `~/.cursor/curate_bibliography` and `~/.claude/curate_bibliography`
+at that directory. `check_bibliography.py` and `generate_packages_bib.R` take
+`--root` of the package repository.
 
 ```bash
-uv run --project scripts/curate_bibliography \
-  python scripts/curate_bibliography/bib_enrich.py PATH.bib --write --backup \
-  --min-score 92 --report scripts/curate_bibliography/bib-enrichment.json
+uv run --project ~/.local/share/curate_bibliography \
+  python ~/.local/share/curate_bibliography/bib_enrich.py PATH.bib --write --backup \
+  --min-score 92 --report bib-enrichment.json
 npx bibtex-tidy@1.14.0 PATH.bib --modify --curly --numeric --sort=key
 ```
 
 - `bib_enrich.py` fills missing fields only; never overwrite verified fields
-  without review. The report is gitignored.
-- `check_bibliography.py --clean` (field whitelist, DOI dedupe, paired
-  `article/` and `inst/` copies) only in package layouts; never on a book or
-  website bibliography.
+  without review. Keep the report out of git.
+- `check_bibliography.py --root PATH --clean` (field whitelist, DOI dedupe,
+  paired `article/` and `inst/` copies) only in package layouts; never on a
+  book or website bibliography. The check stays local: do not add it to CI.
 - `zotero_add.py`: create Zotero items from a `doi,collection_key` CSV
   (pyzotero; dry run unless `--write`; one leaf collection each). It replaced
   `add_zotero_perspectives.py`, whose DOI list is kept as `perspectives.csv`.
@@ -61,8 +64,6 @@ npx bibtex-tidy@1.14.0 PATH.bib --modify --curly --numeric --sort=key
   Allowed fields when a whitelist applies: `title`, `author`, `editor`, `year`,
   `journal`, `booktitle`, `publisher`, `howpublished`, `doi`, `volume`,
   `number`, `pages`, `isbn`, `issn`, `edition`, `school`, `institution`, `url`.
-- Without a repo copy: `uv venv ~/.venvs/bib-enrich` with `bibtexparser httpx
-  rapidfuzz typer rich`.
 
 ## Software citations
 

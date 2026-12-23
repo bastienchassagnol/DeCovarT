@@ -372,8 +372,8 @@ $$ {#eq-bridge-hier}
 at every composition, not only at an anchor
 (<!-- chk: V52b -->ledger V52b). The population model is the large-$n$ limit
 of the hierarchical one, and the single-cell model is its
-$\boldsymbol\Sigma_{B,j}=\boldsymbol 0$ case. The matched core experiment
-([§2.4](R2-matched-core.html)) fits the single-cell law only; the
+$\boldsymbol\Sigma_{B,j}=\boldsymbol 0$ case. The advanced simulation experiment
+([R2-advanced-simulation](R2-advanced-simulation.html)) fits the single-cell law only; the
 hierarchical bridge is a perspective ([S9](S9-hierarchical-bridge-scenario.html)).
 
 ::: {.content-hidden}
@@ -445,7 +445,7 @@ cancellation is lost: $\boldsymbol V^{-1}$ and $\partial\boldsymbol V/\partial p
 change with $\phi$, and no monotone statement holds for the covariance
 part. A diagonal bulk residual $\boldsymbol D$ can be confounded with
 $\phi$ unless it is constrained.
-[TODO: a simulation arm with a non-zero diagonal residual $\boldsymbol D$; the matched core sets $\boldsymbol D=\boldsymbol 0$.]{.highlight}
+[TODO: a simulation arm with a non-zero diagonal residual $\boldsymbol D$; the advanced simulation sets $\boldsymbol D=\boldsymbol 0$.]{.highlight}
 
 **Estimated scales.** When $c$ and $\phi$ are estimated with
 $\boldsymbol p$, the information left for the composition is the Schur
@@ -515,7 +515,7 @@ $\sigma^2$ (<!-- chk: V53f -->ledger V53f).
   direction of the simplex, the one that changes $\lVert\boldsymbol p\rVert^2$,
   and vanishes at the barycentre.
 - A large covariance share $f_{\mathrm{cov}}$ under the population law
-  can therefore come from that single direction. The matched core reports
+  can therefore come from that single direction. The advanced simulation reports
   the share along each contrast, not the trace: a large share does not
   mean that every contrast is identified.
 :::

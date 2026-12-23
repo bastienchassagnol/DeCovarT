@@ -17,7 +17,7 @@ vcov_single_cell(
 }
 \arguments{
 \item{p}{Fitted composition. A boundary coordinate makes the ILR
-chart undefined.}
+transformation undefined.}
 
 \item{y}{Bulk vector of length \eqn{G}.}
 

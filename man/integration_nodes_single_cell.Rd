@@ -62,6 +62,16 @@ never inside the second-stage optimiser. The profile likelihood is not
 a density in \eqn{\boldsymbol{\rho}}; the integral is an integrated
 profile likelihood.
 }
+\examples{
+mu <- matrix(c(20, 40, 15, 2, 40, 20, 25, 5, 10, 30, 5, 30), nrow = 4)
+sigma <- array(rep(diag(4), 3), dim = c(4, 4, 3))
+y <- 50 * drop(mu \%*\% c(0.5, 0.3, 0.2)) + c(3, -2, 1, -1)
+fit <- deconvolute_single_cell(y, mu, sigma, optimiser = "newton")
+nd <- integration_nodes_single_cell(
+  y, mu, sigma, fit$rho, fit$vcov_rho, order = 5L
+)
+nrow(nd$nodes)
+}
 \seealso{
 Other decovart_group_inference:
 \code{\link[=contrast_composition_groups]{contrast_composition_groups()}},

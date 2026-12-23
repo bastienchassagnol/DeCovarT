@@ -141,7 +141,12 @@ test_that("single-cell Schur intervals stay on the simplex and on the scales", {
   expect_true(all(fit$nuisance$interval[, 2] > fit$nuisance$estimate))
   expect_true(all(fit$nuisance$interval > 0))
 
-  direct <- deconvolute_single_cell(setup$y, setup$mu, setup$sigma)
+  direct <- deconvolute_single_cell(
+    setup$y,
+    setup$mu,
+    setup$sigma,
+    optimiser = "newton"
+  )
   expect_equal(direct$vcov, fit$vcov)
   expect_identical(dim(direct$vcov_nuisance), c(2L, 2L))
 })
@@ -212,16 +217,16 @@ test_that("single-cell Firth and bootstrap intervals have the right shape", {
     boot$scales["mean_scale", ]
   )
 
-  boot_lbfgsb <- bootstrap_single_cell(
+  boot_newton <- bootstrap_single_cell(
     setup$y,
     setup$mu,
     setup$sigma,
     n_boot = 3L,
     itmax = 25L,
-    optimiser = "lbfgsb"
+    optimiser = "newton"
   )
-  expect_identical(dim(boot_lbfgsb$interval), c(2L, 2L))
-  expect_true(all(boot_lbfgsb$interval >= 0 & boot_lbfgsb$interval <= 1))
+  expect_identical(dim(boot_newton$interval), c(2L, 2L))
+  expect_true(all(boot_newton$interval >= 0 & boot_newton$interval <= 1))
 })
 
 test_that("single-cell reference bootstrap regenerates without donors", {
@@ -247,6 +252,48 @@ test_that("single-cell reference bootstrap regenerates without donors", {
   expect_identical(fit$resample, "cells")
   expect_true(fit$regenerate_bulk)
   expect_identical(dim(fit$interval), c(2L, 2L))
+})
+
+test_that("propagated reference error widens and shifts the interval", {
+  setup <- .single_cell_interval_setup()
+  y <- cbind(a = setup$y, b = setup$y)
+  run <- function(cells, ...) {
+    withr::with_seed(
+      1L,
+      propagate_reference_single_cell(
+        y,
+        setup$mu,
+        setup$sigma,
+        n_reference_cells = cells,
+        lambda = 0.2,
+        n_draws = 20L,
+        ...
+      )
+    )
+  }
+  small <- run(20)
+  large <- run(2000)
+  expect_identical(dim(small$interval), c(2L, 2L, 2L))
+  expect_equal(colSums(small$estimate_corrected), c(a = 1, b = 1))
+  # Bulks share the reference draws, so identical bulks move together.
+  expect_identical(small$rho_draws[, "a", ], small$rho_draws[, "b", ])
+  # The reference part shrinks with the number of reference cells; the
+  # bulk part does not depend on it.
+  expect_gt(small$vcov_reference[1, 1, 1], large$vcov_reference[1, 1, 1])
+  expect_identical(small$vcov_bulk, large$vcov_bulk)
+  expect_identical(
+    run(20, bias_correct = FALSE)$estimate_corrected,
+    small$estimate
+  )
+})
+
+test_that("a singular redrawn covariance is refused", {
+  setup <- .single_cell_interval_setup()
+  expect_error(
+    propagate_reference_single_cell(setup$y, setup$mu, setup$sigma, 2),
+    "`lambda` must be positive",
+    fixed = TRUE
+  )
 })
 
 # Numerical checks ---------------------------------------------------------
@@ -483,7 +530,12 @@ test_that("a unit contrast reproduces the coordinate profile interval", {
   unit <- diag(3)
   rownames(unit) <- colnames(setup$mu)
   expect_equal(
-    confint_profile_single_cell(setup$y, setup$mu, setup$sigma, contrast = unit),
+    confint_profile_single_cell(
+      setup$y,
+      setup$mu,
+      setup$sigma,
+      contrast = unit
+    ),
     confint_profile_single_cell(setup$y, setup$mu, setup$sigma),
     tolerance = 1e-6
   )
@@ -608,4 +660,147 @@ test_that("known scales give G = J = 2 Firth, profile, LRT and bootstrap", {
   )
   expect_identical(boot$n_failed, 0L)
   expect_true(all(boot$interval[, 1] <= boot$interval[, 2]))
+})
+
+.face_bulk_three_types <- function() {
+  mu <- cbind(
+    ct1 = c(20, 5, 5, 10, 3),
+    ct2 = c(5, 20, 5, 3, 10),
+    ct3 = c(5, 5, 20, 6, 6)
+  )
+  sigma <- array(rep(diag(4, 5), 3), c(5, 5, 3))
+  y <- 50 * drop(mu %*% c(0.7, 0.35, -0.05))
+  list(mu = mu, sigma = sigma, y = y)
+}
+
+test_that("a face estimate bootstraps to a lower bound of 0", {
+  setup <- .face_bulk_three_types()
+  fit <- deconvolute_single_cell(setup$y, setup$mu, setup$sigma)
+  expect_identical(fit$p[["ct3"]], 0)
+  boot <- withr::with_seed(
+    1L,
+    bootstrap_single_cell(setup$y, setup$mu, setup$sigma, n_boot = 40L)
+  )
+  expect_identical(boot$interval["ct3", 1L], 0)
+  expect_gt(boot$interval["ct3", 2L], 0)
+})
+
+test_that("ILR on a face bulk is close to the unit interval", {
+  setup <- .face_bulk_three_types()
+  ilr <- confint_single_cell(
+    setup$y,
+    setup$mu,
+    setup$sigma,
+    method = "ilr"
+  )
+  expect_lt(ilr$interval["ct3", 1L], 0.05)
+  expect_gt(ilr$interval["ct3", 2L], 0.95)
+})
+
+test_that("profile on a face bulk keeps lower 0 and upper below 1", {
+  setup <- .face_bulk_three_types()
+  profile <- confint_single_cell(
+    setup$y,
+    setup$mu,
+    setup$sigma,
+    method = "profile"
+  )
+  expect_identical(profile$interval["ct3", "2.5%"], 0)
+  expect_lt(profile$interval["ct3", "97.5%"], 1)
+})
+
+test_that("lambda 0 runs when each type has genes plus one cell", {
+  setup <- .single_cell_interval_setup()
+  fit <- withr::with_seed(
+    1L,
+    propagate_reference_single_cell(
+      setup$y,
+      setup$mu,
+      setup$sigma,
+      n_reference_cells = nrow(setup$mu) + 1L,
+      lambda = 0,
+      n_draws = 8L
+    )
+  )
+  expect_true(all(is.finite(fit$interval)))
+})
+
+test_that("lambda above 1 is refused", {
+  setup <- .single_cell_interval_setup()
+  expect_error(
+    propagate_reference_single_cell(
+      setup$y,
+      setup$mu,
+      setup$sigma,
+      n_reference_cells = 20,
+      lambda = 1.01,
+      n_draws = 4L
+    ),
+    "`lambda` must be one number, or one per cell type, in [0, 1].",
+    fixed = TRUE
+  )
+})
+
+test_that("a face fit returns NA intervals with a warning", {
+  setup <- .face_bulk_three_types()
+  expect_warning(
+    fit <- propagate_reference_single_cell(
+      setup$y,
+      setup$mu,
+      setup$sigma,
+      n_reference_cells = 20,
+      lambda = 0.2,
+      n_draws = 8L
+    ),
+    "No interval for bulk 1: its fit, or all its refits but one, lie on a face of the simplex.",
+    fixed = TRUE
+  )
+  expect_true(all(is.na(fit$interval)))
+})
+
+test_that("face refits are counted in n_failed", {
+  setup <- .single_cell_interval_setup()
+  y <- 20 * drop(setup$mu %*% c(0.97, 0.03)) + c(0.3, -0.2, 0.1, -0.1)
+  fit <- deconvolute_single_cell(y, setup$mu, setup$sigma)
+  expect_gt(min(fit$composition), 0)
+  propagated <- withr::with_seed(
+    5L,
+    propagate_reference_single_cell(
+      y,
+      setup$mu,
+      setup$sigma,
+      n_reference_cells = 12,
+      lambda = 0.2,
+      n_draws = 40L
+    )
+  )
+  expect_gt(propagated$n_failed, 0L)
+  expect_lt(propagated$n_failed, 40L)
+})
+
+test_that("ten cells on one type enlarge the reference variance", {
+  setup <- .single_cell_interval_setup()
+  few <- withr::with_seed(
+    3L,
+    propagate_reference_single_cell(
+      setup$y,
+      setup$mu,
+      setup$sigma,
+      n_reference_cells = c(10, 1000),
+      lambda = 0.2,
+      n_draws = 40L
+    )
+  )
+  many <- withr::with_seed(
+    3L,
+    propagate_reference_single_cell(
+      setup$y,
+      setup$mu,
+      setup$sigma,
+      n_reference_cells = c(1000, 1000),
+      lambda = 0.2,
+      n_draws = 40L
+    )
+  )
+  expect_gt(few$vcov_reference[1, 1, 1], many$vcov_reference[1, 1, 1])
 })

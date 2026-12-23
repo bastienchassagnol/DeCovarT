@@ -1,6 +1,6 @@
 ---
 title: "Appendix S7: single-cell scenario with gene networks and technical factors (perspective)"
-description: "An archived four-type simulation with two lineages of single cells, and the technical stress test planned on top of the matched core."
+description: "An archived four-type simulation with two lineages of single cells, and the technical stress test planned on top of the advanced simulation."
 author: "Bastien Chassagnol"
 date: last-modified
 date-format: "D MMM YYYY"
@@ -58,25 +58,22 @@ description, and none of its code chunks can be rerun. Three reasons:
   now sets $m_{ji}=n_ip_{ji}$ by the largest-remainder rule
   (`fixed_cell_counts()`).
 
-The questions it asked are now split. The matched core
-([§2.4](R2-matched-core.html)) measures, at fixed composition, known
+The questions it asked are now split. The advanced simulation
+([R2-advanced-simulation](R2-advanced-simulation.html)) measures, at fixed composition, known
 scales and a designed covariance share of the information, what each
-estimator gains from the covariance; the
-reference-estimation experiment ([§2.4, reference estimation](R4-reference-estimation.html))
-estimates the covariances; the technical factors become the stress test
-planned in @sec-s7-stress, on top of the core.
+estimator gains from the covariance; the technical factors become the
+stress test planned in @sec-s7-stress, on top of the core.
 :::
 
-The bivariate toy and the covariance-driven scenario use a population
+The bivariate toy uses a population
 reference: every cell type is one purified Gaussian profile, and the bulk
 is their convolution. This scenario uses a **single-cell** reference:
 the bulk is the sum of $n_i$ cells, each drawn from the law of its type,
 and DeCovarT fits the single-cell model with its two scales profiled out
 ([single-cell model](02-1-single-cell-generative-optimisation.html#sec-profile-newton)).
 The $J=4$ cell types form two lineages, types 1–2 and types 3–4, so
-every type has a close sibling and a distant cousin. Construction,
-benchmark and plot books live in one script,
-`scripts/fig06_single_cell_hierarchical.R` (seed `20261024`).
+every type has a close sibling and a distant cousin. The archived run
+used seed `20261024`; its script is no longer in the repository.
 
 ::: {.content-hidden}
 ```{.tikz}
@@ -311,8 +308,10 @@ feature selection).
   L-BFGS-B is over interior estimates; `n_boundary` gives the count.
   Profile intervals refit from the bulk and are reported under
   Newton–Raphson only.
-- **Second-generation methods** follow the protocol of the
-  [covariance-driven scenario](R2-covariance-driven.html#sec-hybrid-methods).
+- **Second-generation methods** run from their authors' code through
+  `run_competitor_batch()`, with gene selection and preprocessing filters
+  off and the other defaults kept; the Python methods run in the `uv`
+  project of `inst/python/` and exchange CSV files with R.
   MEAD and RNA-Sieve read a reference panel of $R$ individuals and $20$
   cells per type and individual, drawn by `simulate_reference_replicates()`
   with its own seed, independent of the bulks.
@@ -367,7 +366,7 @@ with a Wilson Monte Carlo interval [@morrisUsingSimulationStudies2019].
 | `CORES` | workers for the $N$ bulks of a scenario; the three figure scripts run at the same time | a third of half the cores (14 of 88) |
 | `POSTPROCESS_ONLY` | `TRUE` redraws the figures from the saved benchmark | `FALSE` |
 
-: Run-size constants at the top of `scripts/fig06_single_cell_hierarchical.R`. {#tbl-fig06-run-size}
+: Run-size constants of the archived four-type run. {#tbl-fig06-run-size}
 
 The parametric bootstrap is not run: the moments of a scenario are
 fixed, so coverage is measured over its $N$ bulks. Parallel workers load
@@ -406,9 +405,17 @@ render_figure_from_data("ci_width_forest", plot_data, "output/fig06")
 ```
 
 The books follow those of the
-[covariance-driven scenario](R2-covariance-driven.html#sec-hybrid-viz),
+[bivariate toy](R1-bivariate-toy.html#sec-bivariate-viz),
 with these changes:
 
+- five density books describe the reference instead of the two-gene
+  densities: the signature heatmap (`mean_signature.pdf`), the graph
+  skeletons (`network_topologies.pdf`), the scenario descriptors
+  (`scenario_metrics.pdf`, and as numbers in
+  `scenario_metrics_table.pdf`), the principal components and the
+  supervised `MclustDR` plane of the purified profiles
+  (`latent_projections.pdf`), and the pairwise distances between the
+  purified laws (`pairwise_network_aware_distances.pdf`);
 - pages follow @fig-single-cell-hierarchy: $G$, then $n_i$, the
   composition and the sibling overlap; each page is a $2\times2$ panel
   with the platform scale in rows and the cell sizes in columns;
@@ -470,7 +477,7 @@ scenarios and cell types.
 
 - With 20 or 200 genes the mean part of the Fisher information dominates,
   so the covariance-aware fits beat NNLS by a few per cent only (the
-  bivariate toy, [§2.2, single-cell law](R3-bivariate-single-cell.html), isolates the
+  bivariate toy, [R3-bivariate-single-cell](R3-bivariate-single-cell.html), isolates the
   regime where the covariance part matters). The value of the
   likelihood here is the interval: a variance scale estimated from
   $G=20$ genes is biased by $(G-J)/G=0.8$, and only the REML-calibrated
@@ -506,10 +513,10 @@ scenarios and cell types.
   the reference; the precision of a bulk also grows with $n_i$, which the
   expected Wald standard error reported with each scenario captures.
 
-# Technical stress test on top of the matched core (perspective) {#sec-s7-stress}
+# Technical stress test on top of the advanced simulation (perspective) {#sec-s7-stress}
 
-Not run. The stress test reuses the design of the matched core
-([§2.4](R2-matched-core.html)): its genes, types, mean profiles,
+Not run. The stress test reuses the design of the advanced simulation
+([R2-advanced-simulation](R2-advanced-simulation.html)): its genes, types, mean profiles,
 compositions and covariances, bulks at fixed composition, and
 common random numbers between arms. It switches the technical factors
 back on one at a time, so that each loss can be read against the core.
@@ -554,16 +561,14 @@ elsewhere: the between-replicate layer $\boldsymbol\Sigma_{B,j}$ in the
 hierarchical bridge ([S9](S9-hierarchical-bridge-scenario.html)); a
 gene-wise platform bias, a count layer and semi-synthetic pseudo-bulks
 with disjoint donors in the misspecification appendix
-([S5](S5-misspecification.html#sec-s5-fixed-profiles)); an estimated
-reference in [§2.4, reference estimation](R4-reference-estimation.html); and the construction
-that moves only the covariance part of the information in
+([S5](S5-misspecification.html#sec-s5-fixed-profiles)); and the
+construction that moves only the covariance part of the information in
 [4.3](04-3-covariance-structures.html#sec-cs-fcov).
 
 
 ## See also
 
-- [Matched core experiment](R2-matched-core.html)
-- [Reference estimation](R4-reference-estimation.html)
+- [Advanced simulation experiment](R2-advanced-simulation.html)
 - [Bivariate toy on the single-cell model](R3-bivariate-single-cell.html)
 - Single-cell model and its fit:
   [generative model and optimisation](02-1-single-cell-generative-optimisation.html)

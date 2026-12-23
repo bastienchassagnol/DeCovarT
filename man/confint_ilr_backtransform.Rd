@@ -2,7 +2,7 @@
 % Please edit documentation in R/03_01_interior_intervals.R
 \name{confint_ilr_backtransform}
 \alias{confint_ilr_backtransform}
-\title{Confidence intervals by mapping a Wald region through the ILR chart}
+\title{Confidence intervals by mapping a Wald region through the ILR transformation}
 \usage{
 confint_ilr_backtransform(
   y,
@@ -51,7 +51,7 @@ A list with \code{estimate}, \code{interval} on the simplex, \code{rho},
 \description{
 Forms a Wald interval for the unconstrained ILR coordinate
 \eqn{\boldsymbol{\rho}} from the expected Fisher information, then
-maps it to the simplex by the inverse chart
+maps it to the simplex by the inverse ILR transformation
 \eqn{\boldsymbol{\psi}}. For two cell types the map is monotone, so
 the endpoints of the interval for \eqn{\rho} are transformed. For
 more than two cell types the joint normal draw
@@ -92,6 +92,7 @@ Other decovart_inference:
 \code{\link[=lrt_population]{lrt_population()}},
 \code{\link[=lrt_single_cell]{lrt_single_cell()}},
 \code{\link[=multistart_population]{multistart_population()}},
+\code{\link[=propagate_reference_single_cell]{propagate_reference_single_cell()}},
 \code{\link[=reference_bootstrap_population]{reference_bootstrap_population()}},
 \code{\link[=reference_bootstrap_single_cell]{reference_bootstrap_single_cell()}},
 \code{\link[=restricted_mle_population]{restricted_mle_population()}},

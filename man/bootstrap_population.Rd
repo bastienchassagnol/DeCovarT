@@ -112,6 +112,7 @@ Other decovart_inference:
 \code{\link[=lrt_population]{lrt_population()}},
 \code{\link[=lrt_single_cell]{lrt_single_cell()}},
 \code{\link[=multistart_population]{multistart_population()}},
+\code{\link[=propagate_reference_single_cell]{propagate_reference_single_cell()}},
 \code{\link[=reference_bootstrap_population]{reference_bootstrap_population()}},
 \code{\link[=reference_bootstrap_single_cell]{reference_bootstrap_single_cell()}},
 \code{\link[=restricted_mle_population]{restricted_mle_population()}},

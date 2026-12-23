@@ -455,7 +455,8 @@ test_that("profile Newton reaches the joint maximum on the four scenarios", {
         fit <- deconvolute_single_cell(
           y,
           ref$mean_signature_matrix,
-          ref$Sigma
+          ref$Sigma,
+          optimiser = "newton"
         )
         expect_identical(fit$fit_type, "profile")
         expect_identical(fit$convergence, 0L)
@@ -555,6 +556,48 @@ test_that("known scales fit G = J = 2 with the three optimisers", {
   expect_true(all(is.finite(fits[[1L]]$vcov)))
 })
 
+test_that("the default solver returns an exact zero, without ILR coordinates", {
+  mu <- cbind(
+    ct1 = c(20, 5, 5, 10, 3),
+    ct2 = c(5, 20, 5, 3, 10),
+    ct3 = c(5, 5, 20, 6, 6)
+  )
+  sigma <- array(rep(diag(4, 5), 3), c(5, 5, 3))
+  # Without the constraint, the bulk is matched by a negative share of ct3.
+  y <- 50 * drop(mu %*% c(0.7, 0.35, -0.05))
+  for (names_kept in c(TRUE, FALSE)) {
+    reference <- if (names_kept) mu else unname(mu)
+    fit <- deconvolute_single_cell(y, reference, sigma)
+    expect_identical(fit$p[[3L]], 0)
+    expect_equal(sum(fit$p), 1)
+    expect_identical(fit$convergence, 0L)
+    expect_identical(fit$rho, rep(NA_real_, 2L))
+    expect_identical(dim(fit$vcov_rho), c(2L, 2L))
+    expect_identical(dim(fit$vcov), c(3L, 3L))
+    expect_true(all(is.na(c(fit$vcov_rho, fit$vcov, fit$vcov_nuisance))))
+  }
+  # Newton stays inside the simplex, at a likelihood that is not higher.
+  newton <- deconvolute_single_cell(y, mu, sigma, optimiser = "newton")
+  expect_gt(newton$p[["ct3"]], 0)
+  expect_true(all(is.finite(newton$rho)))
+  expect_lte(newton$loglik, fit$loglik + 1e-6)
+})
+
+test_that("an unknown optimiser is rejected by match.arg", {
+  mu <- cbind(
+    ct1 = c(20, 5, 5, 10, 3),
+    ct2 = c(5, 20, 5, 3, 10),
+    ct3 = c(5, 5, 20, 6, 6)
+  )
+  sigma <- array(rep(diag(4, 5), 3), c(5, 5, 3))
+  y <- 50 * drop(mu %*% c(0.7, 0.35, -0.05))
+  expect_error(
+    deconvolute_single_cell(y, mu, sigma, optimiser = "bfgs"),
+    "'arg' should be one of \"lbfgsb\", \"newton\", \"marquardt\"",
+    fixed = TRUE
+  )
+})
+
 test_that("the fit needs more genes than cell types", {
   mu <- diag(3)
   sigma <- array(rep(diag(3), 3), dim = c(3, 3, 3))
@@ -611,7 +654,12 @@ test_that("both single-cell optimisers are equivariant to the bulk scale", {
       tolerance = 1e-5
     )
   }
-  newton <- deconvolute_single_cell(y, ref$mean_signature_matrix, ref$Sigma)
+  newton <- deconvolute_single_cell(
+    y,
+    ref$mean_signature_matrix,
+    ref$Sigma,
+    optimiser = "newton"
+  )
   lbfgsb <- deconvolute_single_cell(
     y,
     ref$mean_signature_matrix,
@@ -647,9 +695,15 @@ test_that("Newton restarts and the L-BFGS-B warm start reach the L-BFGS-B optimu
   )$Y[, 1]
   mu <- ref$mean_signature_matrix
   lbfgsb <- deconvolute_single_cell(y, mu, ref$Sigma, optimiser = "lbfgsb")
-  newton <- deconvolute_single_cell(y, mu, ref$Sigma)
+  newton <- deconvolute_single_cell(y, mu, ref$Sigma, optimiser = "newton")
 
-  warm <- deconvolute_single_cell(y, mu, ref$Sigma, initial_p = "lbfgsb")
+  warm <- deconvolute_single_cell(
+    y,
+    mu,
+    ref$Sigma,
+    initial_p = "lbfgsb",
+    optimiser = "newton"
+  )
   expect_gte(warm$loglik, lbfgsb$loglik - 1e-6)
   expect_equal(
     unname(warm$p_start),
@@ -661,7 +715,7 @@ test_that("Newton restarts and the L-BFGS-B warm start reach the L-BFGS-B optimu
     "initial_p"
   )
 
-  # First start: the default Newton fit, so the best start cannot be worse.
+  # First start: the Newton fit, so the best start cannot be worse.
   restarts <- withr::with_seed(
     5L,
     multistart_population(
@@ -670,6 +724,7 @@ test_that("Newton restarts and the L-BFGS-B warm start reach the L-BFGS-B optimu
       ref$Sigma,
       n_starts = 2L,
       solver = deconvolute_single_cell,
+      optimiser = "newton",
       initial_p = newton$p
     )
   )
@@ -687,7 +742,7 @@ test_that("Newton restarts and the L-BFGS-B warm start reach the L-BFGS-B optimu
     "..",
     "..",
     "scripts",
-    "fig05_bivariate_single_cell.R"
+    "fig02_bivariate_single_cell.R"
   )
   skip_if_not(file.exists(script))
   tmp <- withr::local_tempfile(fileext = ".R", .local_envir = parent.frame())
@@ -706,8 +761,14 @@ test_that("the bivariate single-cell scenario script builds and runs", {
   theta <- config$true_theta[[122L]]
   # Sigma_W,j / n is the unit-diagonal R_j of fig02.
   R <- theta$sigma / theta$n_cells
-  expect_equal(unname(R[,, 1L]), env$corr2(config$correlation_celltype1[[122L]]))
-  expect_equal(unname(R[,, 2L]), env$corr2(config$correlation_celltype2[[122L]]))
+  expect_equal(
+    unname(R[,, 1L]),
+    env$corr2(config$correlation_celltype1[[122L]])
+  )
+  expect_equal(
+    unname(R[,, 2L]),
+    env$corr2(config$correlation_celltype2[[122L]])
+  )
   methods <- env$bivariate_single_cell_deconvolution_functions(
     intervals = FALSE
   )
@@ -736,12 +797,26 @@ test_that("fig05 overlaps match fig02's homoscedastic scenarios", {
   env <- .fig05_env()
   fig02 <- new.env()
   sys.source(
-    file.path(testthat::test_path(), "..", "..", "scripts", "fig02_bivariate_toy.R"),
+    file.path(
+      testthat::test_path(),
+      "..",
+      "..",
+      "scripts",
+      "B3_bivariate_population.R"
+    ),
     envir = fig02
   )
-  keys <- c("centroids", "proportions", "correlation_celltype1", "correlation_celltype2")
+  keys <- c(
+    "centroids",
+    "proportions",
+    "correlation_celltype1",
+    "correlation_celltype2"
+  )
   population <- fig02$build_bivariate_scenario_config()
-  population <- population[population$variance == "homoscedastic", c(keys, "overlap")]
+  population <- population[
+    population$variance == "homoscedastic",
+    c(keys, "overlap")
+  ]
   single_cell <- env$build_bivariate_single_cell_config()[c(keys, "overlap")]
   joined <- merge(single_cell, population, by = keys)
   expect_identical(nrow(joined), 486L)
@@ -778,7 +853,11 @@ test_that("the scalar likelihood has the analytic score, Hessian and Fisher spli
   for (law in c("linear", "quadratic")) {
     ll <- function(q) env$sc_terms(q, z, mu, R, law)$loglik
     at <- env$sc_terms(0.63, z, mu, R, law)
-    expect_equal(at$score, (ll(0.63 + h) - ll(0.63 - h)) / (2 * h), tolerance = 1e-6)
+    expect_equal(
+      at$score,
+      (ll(0.63 + h) - ll(0.63 - h)) / (2 * h),
+      tolerance = 1e-6
+    )
     expect_equal(
       at$hessian,
       (ll(0.63 + h) - 2 * ll(0.63) + ll(0.63 - h)) / h^2,
@@ -790,9 +869,18 @@ test_that("the scalar likelihood has the analytic score, Hessian and Fisher spli
   # Equal covariances: no covariance information under the linear law, some
   # under the quadratic law away from p = 1/2.
   R_equal <- array(c(env$corr2(0.5), env$corr2(0.5)), c(2L, 2L, 2L))
-  expect_identical(env$fisher_split(c(0.85, 0.15), mu, R_equal, "linear")[["cov"]], 0)
-  expect_gt(env$fisher_split(c(0.85, 0.15), mu, R_equal, "quadratic")[["cov"]], 0)
-  expect_equal(env$fisher_split(c(0.5, 0.5), mu, R_equal, "quadratic")[["cov"]], 0)
+  expect_identical(
+    env$fisher_split(c(0.85, 0.15), mu, R_equal, "linear")[["cov"]],
+    0
+  )
+  expect_gt(
+    env$fisher_split(c(0.85, 0.15), mu, R_equal, "quadratic")[["cov"]],
+    0
+  )
+  expect_equal(
+    env$fisher_split(c(0.5, 0.5), mu, R_equal, "quadratic")[["cov"]],
+    0
+  )
 })
 
 test_that("the scalar MLE keeps the endpoints and beats the package solver", {

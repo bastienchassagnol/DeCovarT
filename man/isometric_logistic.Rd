@@ -22,7 +22,7 @@ Numeric vector \eqn{\boldsymbol{p}} on the unit simplex.
 Numeric vector \eqn{\boldsymbol{z}\in\mathbb{R}^{J-1}}.
 }
 \description{
-Inverse isometric log-ratio map
+Inverse isometric log-ratio transformation
 \eqn{\boldsymbol{\psi}:\boldsymbol{z}\mapsto\boldsymbol{p}} with a
 Helmert basis \eqn{\mathbf{V}},
 \deqn{

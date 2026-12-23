@@ -488,7 +488,8 @@ mean_composition_logistic_normal <- function(
 #' Second stage of the group comparison. Bulk \eqn{i} contributes its ILR
 #' estimate \eqn{\hat{\boldsymbol{\rho}}_i} and covariance
 #' \eqn{\boldsymbol{U}_i} (`vcov_rho` of [deconvolute_single_cell()], which
-#' already carries the estimation of the two scales). With
+#' already carries the estimation of the two scales). Fit the bulks with
+#' `optimiser = "newton"`: an exact zero has no ILR coordinates. With
 #' \eqn{D_i=\mathbb{I}(\text{bulk } i\text{ is treated})},
 #' \deqn{
 #'   \boldsymbol{\rho}_i\sim\mathcal{N}_{J-1}(\boldsymbol{\beta}_0+
@@ -504,9 +505,11 @@ mean_composition_logistic_normal <- function(
 #' nodes of [integration_nodes_single_cell()]. `vcov_rho = NULL` treats
 #' \eqn{\hat{\boldsymbol{\rho}}_i} as exact (plug-in).
 #'
-#' Covariances: `"none"` (\eqn{\boldsymbol{\Xi}_d=\mathbf{0}}), `"spherical"`
-#' (\eqn{\tau^2\mathbf{I}}), `"spherical_group"` (\eqn{\tau_d^2\mathbf{I}}),
-#' `"diagonal"` (common diagonal). Nulls: `"ilr"`
+#' Covariances: `"spherical_group"` (default, \eqn{\tau_d^2\mathbf{I}}, one
+#' variance per group), `"spherical"` (\eqn{\tau^2\mathbf{I}}, one variance
+#' for both), `"diagonal"` (common diagonal) and `"none"`
+#' (\eqn{\boldsymbol{\Xi}_d=\mathbf{0}}). The default does not assume that
+#' the two groups vary equally between samples. Nulls: `"ilr"`
 #' (\eqn{\boldsymbol{\beta}_1=\mathbf{0}}) and `"proportion"`
 #' (\eqn{\boldsymbol{\pi}_1=\boldsymbol{\pi}_0}, mean compositions). With a
 #' common covariance the two nulls coincide.
@@ -548,7 +551,7 @@ fit_composition_groups <- function(
   rho,
   vcov_rho = NULL,
   group,
-  covariance = c("spherical", "spherical_group", "diagonal", "none"),
+  covariance = c("spherical_group", "spherical", "diagonal", "none"),
   null = c("none", "ilr", "proportion"),
   marginal = c("gaussian", "nodes"),
   integration_nodes = NULL,
@@ -691,6 +694,15 @@ print.decovart_groups <- function(x, ...) {
 #'   `loglik_hat`.
 #'
 #' @family decovart_group_inference
+#' @examples
+#' mu <- matrix(c(20, 40, 15, 2, 40, 20, 25, 5, 10, 30, 5, 30), nrow = 4)
+#' sigma <- array(rep(diag(4), 3), dim = c(4, 4, 3))
+#' y <- 50 * drop(mu %*% c(0.5, 0.3, 0.2)) + c(3, -2, 1, -1)
+#' fit <- deconvolute_single_cell(y, mu, sigma, optimiser = "newton")
+#' nd <- integration_nodes_single_cell(
+#'   y, mu, sigma, fit$rho, fit$vcov_rho, order = 5L
+#' )
+#' nrow(nd$nodes)
 #' @export
 integration_nodes_single_cell <- function(
   y,
@@ -1024,6 +1036,9 @@ log_marginal_single_cell <- function(
 #' `calibration = "bootstrap"`, a parametric bootstrap under the fitted
 #' null that keeps each \eqn{\boldsymbol{U}_i} fixed (summary level, Gaussian
 #' marginal only), with Monte Carlo p-value \eqn{(1+\#\{T_b\ge T\})/(B+1)}.
+#' With one variance per group, the `"proportion"` null has no closed form: it
+#' is solved at every evaluation, so the bootstrap is slower than with
+#' `covariance = "spherical"`; use `cores`.
 #'
 #' @inheritParams fit_composition_groups
 #' @param estimand `"proportion"` or `"ilr"`.
@@ -1046,7 +1061,7 @@ test_composition_groups <- function(
   rho,
   vcov_rho = NULL,
   group,
-  covariance = c("spherical", "spherical_group", "diagonal", "none"),
+  covariance = c("spherical_group", "spherical", "diagonal", "none"),
   estimand = c("proportion", "ilr"),
   marginal = c("gaussian", "nodes"),
   integration_nodes = NULL,

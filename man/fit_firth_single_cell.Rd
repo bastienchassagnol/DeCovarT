@@ -21,8 +21,8 @@ fit_firth_single_cell(
 
 \item{Sigma}{Cell-level covariances, \eqn{G\times G\times J}.}
 
-\item{epsilon}{Relative function and step tolerances passed to
-\code{\link[stats:nlminb]{stats::nlminb()}}.}
+\item{epsilon}{Relative tolerance on the log-likelihood (L-BFGS-B), or on
+the log-likelihood and the step (Newton, Marquardt-Levenberg).}
 
 \item{itmax}{Maximum number of iterations.}
 
@@ -67,6 +67,7 @@ Other decovart_inference:
 \code{\link[=lrt_population]{lrt_population()}},
 \code{\link[=lrt_single_cell]{lrt_single_cell()}},
 \code{\link[=multistart_population]{multistart_population()}},
+\code{\link[=propagate_reference_single_cell]{propagate_reference_single_cell()}},
 \code{\link[=reference_bootstrap_population]{reference_bootstrap_population()}},
 \code{\link[=reference_bootstrap_single_cell]{reference_bootstrap_single_cell()}},
 \code{\link[=restricted_mle_population]{restricted_mle_population()}},

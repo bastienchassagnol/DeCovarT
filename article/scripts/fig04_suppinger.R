@@ -1623,7 +1623,7 @@ save_panel(archive_clr, "clr_preset", 70, 60, dir = archive_dir)
 # (scripts/05_04_vis_early_wnt_inference.R, lines 147-205): early minus
 # standard mean proportion, in percentage points, per cell type and time,
 # with three 95 % intervals: profile of the integrated likelihood
-# (nodes|spherical|ilr), percentile bootstrap of the Gaussian sub-composition
+# (nodes|spherical_group|ilr), percentile bootstrap of the Gaussian sub-composition
 # model, and Welch t on the Newton proportions. A red cross marks a part at 0
 # or 1 in one arm (boundary null not rejected, or Newton estimate at 0): no
 # interval is drawn there. A time where one arm is a single type (48 h) has
@@ -1655,7 +1655,7 @@ route_levels <- c("profile likelihood", "bootstrap", "Welch t")
 m_ci <- rbind(
   cbind(
     ew_raw[
-      ew_raw$model == "nodes|spherical|ilr" &
+      ew_raw$model == "nodes|spherical_group|ilr" &
         ew_raw$estimand == "proportion" &
         ew_raw$method == "profile" &
         !ew_raw$time %in% vertex_times,
@@ -2573,7 +2573,10 @@ if (j_ready) {
   # intervals (semi-supervised, between WLS and the univariate likelihood).
   method_model <- c(
     NNLS = "ls",
+    LSEI = "ls",
     CIBERSORT = "svr",
+    `WLS (feasible)` = "wls",
+    `GLS (feasible)` = "wls",
     RLM = "wls",
     DWLS = "wls",
     SCDC = "wls",
@@ -2581,6 +2584,7 @@ if (j_ready) {
     `DICEPro (K + 1)` = "semi",
     `RNA-Sieve` = "ul",
     ReDeconv = "ul",
+    `Diagonal likelihood` = "hvr",
     `DeCovarT shrinkage` = "hvr",
     `DeCovarT factor (rank 12)` = "hvr",
     `MEAD (pseudo-individuals)` = "gee",
@@ -2589,6 +2593,9 @@ if (j_ready) {
   )
   stopifnot(all(mis$method %in% names(method_model)))
   method_short <- c(
+    LSEI = "lsei",
+    `WLS (feasible)` = "WLS",
+    `GLS (feasible)` = "GLS",
     `DeMixSC wNNLS` = "DeMixSC",
     `MEAD (pseudo-individuals)` = "MEAD",
     `DICEPro (K + 1)` = "DICEPro",
@@ -2597,7 +2604,7 @@ if (j_ready) {
   )
   j_model_short <- c(
     ls = "LS",
-    wls = "WLS",
+    wls = "WLS, GLS",
     svr = "SVR",
     semi = "semi-\nsupervised",
     ul = "univariate\nlikelihood",
@@ -2774,8 +2781,9 @@ if (j_ready) {
   )
 }
 
-# k: early - standard Wnt, per Suppinger type, from the spherical group model
-# of each reference (scripts/04_07_stats_reference_ilr.R): hybrid route,
+# k: early - standard Wnt, per Suppinger type, from the group model of each
+# reference with one between-bulk variance per arm (spherical_group;
+# scripts/04_07_stats_reference_ilr.R): hybrid route,
 # profile 95 % interval of the ILR pivot, rescaled to the change of
 # log(p_j / geometric mean of the reference's parts). A type that every
 # reference holding it estimates in one arm only is a red cross at the edge

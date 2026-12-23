@@ -144,6 +144,7 @@ test_that("the single-cell model scores the realised composition and scales", {
       list(
         "Newton-Raphson" = list(
           FUN = deconvolute_single_cell,
+          additional_parameters = list(optimiser = "newton"),
           ci = list(methods = c("wald", "ilr_reml"), n_draws = 100L)
         )
       ),

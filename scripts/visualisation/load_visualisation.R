@@ -1,11 +1,9 @@
-# Figure books of scripts/fig02_bivariate_toy.R,
-# scripts/fig03_variance_covariance_driven.R,
-# scripts/fig05_bivariate_single_cell.R and
-# scripts/fig06_single_cell_hierarchical.R.
+# Figure books of scripts/B3_bivariate_population.R and
+# scripts/fig02_bivariate_single_cell.R.
 #
-#   plot_data <- figure_plot_data(readRDS(file), "fig03")
-#   render_figure_books(plot_data, "output/fig03")
-#   render_figure_from_data("ci_width_forest", plot_data, "output/fig03")
+#   plot_data <- figure_plot_data(readRDS(file), "fig02")
+#   render_figure_books(plot_data, "output/B3_bivariate_population")
+#   render_figure_from_data("ci_width_forest", plot_data, "output/B3_bivariate_population")
 #
 # `plot_data` is a list keyed by file stem; each entry holds the plot
 # function, its data and the page size, so any book is redrawn from
@@ -41,7 +39,9 @@ figure_plot_data <- function(
     benchmark$optimisation <- benchmark$optimisation[
       benchmark$optimisation$ID %in% layout$ID,
     ]
-    benchmark$intervals <- benchmark$intervals[benchmark$intervals$ID %in% layout$ID, ]
+    benchmark$intervals <- benchmark$intervals[
+      benchmark$intervals$ID %in% layout$ID,
+    ]
   }
   density <- "density_visualisations"
   performance <- "performance_visualisations"

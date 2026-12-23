@@ -21,8 +21,8 @@
 #              Cramer-Rao SD (iv)
 #   d_key      the composition key
 #
-# Data: output/fig05/fig05_benchmark.rds written by
-# scripts/fig05_bivariate_single_cell.R (N = 2000 bulks per scenario).
+# Data: output/fig02_bivariate_single_cell/fig02_bivariate_single_cell_benchmark.rds written by
+# scripts/fig02_bivariate_single_cell.R (N = 2000 bulks per scenario).
 # FIG02_BENCHMARK overrides the path; FIG02_DEV=1 accepts a smaller run.
 #
 # Build, from the DeCovarT repository root:
@@ -104,7 +104,11 @@ save_panel <- function(plot, name, width_mm, height_mm) {
 
 benchmark_file <- Sys.getenv(
   "FIG02_BENCHMARK",
-  file.path("output", "fig05", "fig05_benchmark.rds")
+  file.path(
+    "output",
+    "fig02_bivariate_single_cell",
+    "fig02_bivariate_single_cell_benchmark.rds"
+  )
 )
 benchmark <- readRDS(benchmark_file)
 if (
@@ -113,8 +117,8 @@ if (
   stop(
     benchmark_file,
     " is not the bivariate single-cell benchmark; copy ",
-    "output/fig05/fig05_benchmark.rds from the machine that ran ",
-    "scripts/fig05_bivariate_single_cell.R."
+    "output/fig02_bivariate_single_cell/fig02_bivariate_single_cell_benchmark.rds from the machine that ran ",
+    "scripts/fig02_bivariate_single_cell.R."
   )
 }
 if (
@@ -137,7 +141,7 @@ layout$p1_star <- vapply(
 small <- layout[layout$centroids == "small_CLD", ]
 rows <- c(b = "balanced", c = "moderately unbalanced")
 
-# RMSE of p_1 per scenario and method, as scripts/fig05_summary_numbers.R
+# RMSE of p_1 per scenario and method, as scripts/fig02_bivariate_single_cell_summary_numbers.R
 opt <- benchmark$optimisation[benchmark$optimisation$ID %in% small$ID, ]
 opt$p1_star <- small$p1_star[match(opt$ID, small$ID)]
 rmse <- opt |>

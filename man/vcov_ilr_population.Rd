@@ -24,7 +24,7 @@ undefined / singular.
 }
 \description{
 Maps the expected Fisher information of unconstrained proportions
-through the isometric log-ratio (ILR) chart and back to the simplex
+through the isometric log-ratio (ILR) transformation and back to the simplex
 via the delta method.
 
 Let \eqn{\boldsymbol{p}=\operatorname{softmax}(\mathbf{V}\boldsymbol{z})}
@@ -55,11 +55,11 @@ The first-order delta method then yields
 }
 This simplex covariance is invariant to orthogonal rotations of
 \eqn{\mathbf{V}}. The construction is undefined on the simplex
-boundary (the log-ratio chart blows up); the function then returns
+boundary (the log-ratio transformation blows up); the function then returns
 \code{NA} with a warning.
 
 Wald intervals in \code{\link[=vcov.decovart_fit]{vcov.decovart_fit()}}, \code{\link[=confint.decovart_fit]{confint.decovart_fit()}}
-and \code{\link[=deconvolute_ratios]{deconvolute_ratios()}} all use this expected-Fisher ILR map.
+and \code{\link[=deconvolute_ratios]{deconvolute_ratios()}} all use this expected-Fisher ILR transformation.
 The observed Hessian \code{\link[=hessian_loglik_constrained]{hessian_loglik_constrained()}} is for Newton
 steps only; it is not the Wald covariance.
 }

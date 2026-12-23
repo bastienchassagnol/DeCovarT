@@ -139,7 +139,7 @@ vig <- "https://bastienchassagnol.github.io/DeCovarT/articles/"
 # scénario x méthode x intervalle x paramètre x quantité.
 csv <- function(f) utils::read.csv(file.path("..", "output", "csv", f))
 f2 <- csv("fig02_bivariate_single_cell_long.csv")
-f3 <- csv("fig03_matched_core_long.csv")
+f3 <- csv("C_advanced_simulation_long.csv")
 stopifnot(length(unique(f2$scenario_id)) == 243, length(unique(f3$scenario_id)) == 108)
 
 wide_ci <- function(d, keys) {
@@ -982,7 +982,7 @@ single-cell), par contraste et pour la trace sur le tangent, en fonction du
 nombre de cellules $n$. Version PDF : $f^\star=0{,}10$, réalisation 1 ;
 version HTML : famille, composition, réalisation et $f^\star$ au choix.
 Toutes les courbes décroissent en $n$ selon @eq-fsc ; les contrastes
-s'écartent nettement de la trace. Source : `output/csv/fig03_matched_core_long.csv`.
+s'écartent nettement de la trace. Source : `output/csv/C_advanced_simulation_long.csv`.
 :::
 
 ## Un ratio n'est pas une quantité d'information {#sec-ratio}

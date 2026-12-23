@@ -798,17 +798,8 @@ vcov_single_cell <- function(
   }
   rho <- isometric_log_ratio(p)
   jac <- jacobian_isometric_logistic(rho)
-  na_rho <- matrix(NA_real_, length(rho), length(rho))
-  na_p <- matrix(NA_real_, length(p), length(p), dimnames = list(nms, nms))
-  na_eta <- matrix(
-    NA_real_,
-    2L,
-    2L,
-    dimnames = list(
-      c("mean_scale", "variance_scale"),
-      c("mean_scale", "variance_scale")
-    )
-  )
+  undefined <- .undefined_vcov_single_cell(length(p), nms)
+  na_eta <- undefined$vcov_nuisance
   h_rho <- .symmetrise(hessian_loglik_single_cell_ilr(
     rho,
     y,
@@ -835,8 +826,8 @@ vcov_single_cell <- function(
     what = if (isTRUE(scales_known)) "fixed-scale" else "profile"
   )
   if (is.null(vcov_rho)) {
-    vcov_rho <- na_rho
-    vcov_p <- na_p
+    vcov_rho <- undefined$vcov_rho
+    vcov_p <- undefined$vcov
   } else {
     vcov_p <- jac %*% vcov_rho %*% t(jac)
     dimnames(vcov_p) <- list(nms, nms)
@@ -885,6 +876,17 @@ vcov_single_cell <- function(
 }
 
 
+#' Covariances of a single-cell fit when they do not exist: all `NA`
+#' @noRd
+.undefined_vcov_single_cell <- function(n_types, nms) {
+  scales <- c("mean_scale", "variance_scale")
+  list(
+    vcov_rho = matrix(NA_real_, n_types - 1L, n_types - 1L),
+    vcov = matrix(NA_real_, n_types, n_types, dimnames = list(nms, nms)),
+    vcov_nuisance = matrix(NA_real_, 2L, 2L, dimnames = list(scales, scales))
+  )
+}
+
 #' @noRd
 .invert_pd <- function(info, warn, what) {
   ev <- eigen(info, symmetric = TRUE, only.values = TRUE)$values
@@ -916,10 +918,9 @@ vcov_single_cell <- function(
 #' With `profile = TRUE` (default) the two scales are profiled out: for
 #' every trial composition they are recomputed in closed form, so the
 #' weight matrix \eqn{\boldsymbol{S}_W(\boldsymbol{p})^{-1}} is rebuilt at
-#' every iterate, and Newton-Raphson runs on the profile log-likelihood of
-#' the \eqn{J-1} ILR coordinates ([profile_loglik_single_cell_ilr()]). Its
-#' limit is the joint maximum-likelihood estimate of
-#' \eqn{(\boldsymbol{p},c,\phi)}, reached in one loop.
+#' every iterate. The maximum of that profile log-likelihood is the joint
+#' maximum-likelihood estimate of \eqn{(\boldsymbol{p},c,\phi)}, reached in
+#' one loop.
 #'
 #' With `profile = FALSE` the scales stay at their start values (a
 #' two-stage plug-in fit), which is not the joint maximum. Supplying both
@@ -927,28 +928,34 @@ vcov_single_cell <- function(
 #' \eqn{J-1} composition coordinates are then estimated, so \eqn{G=J}
 #' genes suffice (with profiled scales the fit needs \eqn{G>J}).
 #'
-#' With `optimiser = "newton"` (default) every fit uses the analytic
-#' score and observed Hessian with the PORT trust region of
-#' [stats::nlminb()]: the step maximises the quadratic model inside a ball
-#' whose radius grows or shrinks with the ratio of actual to predicted
-#' increase; there is no line search and no fixed step length. With
-#' `optimiser = "lbfgsb"` the same objective is maximised by L-BFGS-B on
-#' the closure \eqn{\boldsymbol{p}=\boldsymbol{w}/\mathbf{1}^{\top}
-#' \boldsymbol{w}}, \eqn{\boldsymbol{w}\ge0}, as in
-#' [deconvolute_ratios_L_BFGS_B()]; it can return exact zeros, where `rho`
-#' and the covariances are `NA`. With `optimiser = "marquardt"` it is
-#' maximised by [marqLevAlg::marqLevAlg()] in ILR coordinates, as in
+#' With `optimiser = "lbfgsb"` (default) the profile log-likelihood is
+#' maximised by L-BFGS-B ([stats::optim()]) on the closure
+#' \eqn{\boldsymbol{p}=\boldsymbol{w}/\mathbf{1}^{\top}\boldsymbol{w}},
+#' \eqn{\boldsymbol{w}\ge0}, as in [deconvolute_ratios_L_BFGS_B()]. It needs
+#' the score only, and it can return exact zeros. A fit with an exact zero
+#' lies on a face of the simplex, where the ILR transformation diverges:
+#' `rho`, `vcov_rho`, `vcov` and `vcov_nuisance` are then `NA`.
+#'
+#' With `optimiser = "newton"` the maximisation runs in the \eqn{J-1} ILR
+#' coordinates ([profile_loglik_single_cell_ilr()]) with the analytic score
+#' and observed Hessian, and the PORT trust region of [stats::nlminb()]: the
+#' step maximises the quadratic model inside a ball whose radius grows or
+#' shrinks with the ratio of actual to predicted increase; there is no line
+#' search and no fixed step length. The estimate stays inside the simplex, so
+#' use it when the ILR coordinates and their covariance are needed, as in
+#' [fit_composition_groups()]. With `optimiser = "marquardt"` the same
+#' objective is maximised by [marqLevAlg::marqLevAlg()], as in
 #' [deconvolute_ratios_Marquardt_Levenberg()]: Levenberg damping and the
 #' relative-distance-to-maximum stopping rule. The returned `vcov` is the
 #' delta-method image of the inverse negative profile Hessian; intervals are
 #' [confint_single_cell()].
 #'
 #' @inheritParams loglik_single_cell
-#' @param epsilon Relative function and step tolerances passed to
-#'   [stats::nlminb()].
+#' @param epsilon Relative tolerance on the log-likelihood (L-BFGS-B), or on
+#'   the log-likelihood and the step (Newton, Marquardt-Levenberg).
 #' @param itmax Maximum number of iterations.
-#' @param optimiser `"newton"` (trust-region Newton in ILR coordinates),
-#'   `"lbfgsb"` (L-BFGS-B on the closed simplex) or `"marquardt"`
+#' @param optimiser `"lbfgsb"` (default; L-BFGS-B on the closed simplex),
+#'   `"newton"` (trust-region Newton in ILR coordinates) or `"marquardt"`
 #'   (Marquardt-Levenberg in ILR coordinates).
 #' @param profile If `TRUE`, profile the two scales out; if `FALSE`, keep
 #'   them at their start values.
@@ -957,7 +964,8 @@ vcov_single_cell <- function(
 #'   population solvers, [starting_simplex()]) and otherwise the free-scale
 #'   least-squares start, both floored at `1e-3` off the faces; a
 #'   length-\eqn{J} numeric vector is moved into
-#'   the open simplex with [repair_simplex()]; `"lbfgsb"` first fits the
+#'   the open simplex with [repair_simplex()]; `"lbfgsb"`, for the two
+#'   solvers in ILR coordinates, first fits the
 #'   model with `optimiser = "lbfgsb"` (same scales and tolerances) and
 #'   starts from that fit. Newton is sensitive to its start: from the
 #'   least-squares start it can stop early at a lower likelihood, while a
@@ -979,10 +987,11 @@ vcov_single_cell <- function(
 #'   `p`, `q`, `rho`, `estimand`, `fit_type` (`"profile"`, `"two_stage"`
 #'   or `"fixed_scales"`), `mean_scale`, `variance_scale`,
 #'   `platform_scale`, `n_cells`, `cell_size`, `ols_scale`, `loglik`,
-#'   `convergence` (0 from [stats::nlminb()] means success), `iterations`,
-#'   `p_start`, `message`, `vcov_rho`, `vcov` and `vcov_nuisance`
-#'   (see [vcov_single_cell()]). A singular information matrix is
-#'   returned as `NA` without failing the fit.
+#'   `convergence` (0 means success), `iterations` (function evaluations
+#'   for L-BFGS-B), `p_start`, `message`, `vcov_rho`, `vcov` and
+#'   `vcov_nuisance` (see [vcov_single_cell()]). The covariances are `NA`
+#'   when the information matrix is singular or the estimate has an exact
+#'   zero; `rho` is `NA` with an exact zero.
 #'
 #' @examples
 #' genes <- paste0("g", 1:4)
@@ -1022,7 +1031,7 @@ deconvolute_single_cell <- function(
   variance_scale = NULL,
   estimand = c("cellular", "transcript"),
   cell_size = NULL,
-  optimiser = c("newton", "lbfgsb", "marquardt")
+  optimiser = c("lbfgsb", "newton", "marquardt")
 ) {
   estimand <- match.arg(estimand)
   optimiser <- match.arg(optimiser)
@@ -1258,6 +1267,9 @@ deconvolute_single_cell <- function(
       error = function(e) NULL
     )
   }
+  if (is.null(uncertainty)) {
+    uncertainty <- .undefined_vcov_single_cell(length(p), nms)
+  }
 
   list(
     composition = fitted_composition,
@@ -1266,7 +1278,7 @@ deconvolute_single_cell <- function(
     rho = if (interior) {
       isometric_log_ratio(fitted_composition)
     } else {
-      rep(NA_real_, length(nms) - 1L)
+      rep(NA_real_, length(p) - 1L)
     },
     estimand = estimand,
     fit_type = fit_type,
@@ -1288,12 +1300,8 @@ deconvolute_single_cell <- function(
     iterations = fit$iterations,
     p_start = p_start,
     message = fit$message,
-    vcov_rho = if (is.null(uncertainty)) NULL else uncertainty$vcov_rho,
-    vcov = if (is.null(uncertainty)) NULL else uncertainty$vcov,
-    vcov_nuisance = if (is.null(uncertainty)) {
-      NULL
-    } else {
-      uncertainty$vcov_nuisance
-    }
+    vcov_rho = uncertainty$vcov_rho,
+    vcov = uncertainty$vcov,
+    vcov_nuisance = uncertainty$vcov_nuisance
   )
 }

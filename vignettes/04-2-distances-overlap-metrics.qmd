@@ -40,8 +40,8 @@ library(DeCovarT)
 
 This note collects the **component-separation** scores used in
 [synthetic scenario descriptors](04-1-synthetic-scenarios.html#sec-scenario-descriptors)
-and the **covariance-driven** factorial
-([§2.3](R2-covariance-driven.html)). The scores describe the $J$
+and in the calibration of a covariance scale to a target overlap
+(@sec-fig03-scale). The scores describe the $J$
 purified Gaussians
 $\mathcal{N}(\boldsymbol{\mu}_{\cdot j},\boldsymbol{\Sigma}_j)$ that enter
 the convolution, not the deconvolution estimator.
@@ -182,9 +182,10 @@ midpoints larger than both endpoints). `compute_average_riemannian()`
 implements only AIRM. The descriptor
 column `riemannian_sigma` is the unweighted mean of
 $d_R(\Sigma_j,\Sigma_\ell)$ over $j<\ell$. The distance is
-*scale-invariant*: $d_R(sA,sB)=d_R(A,B)$. In fig03 it therefore
-tracks the **shape** of the completed graphs, not the overlap knob
-$s$.
+*scale-invariant*: $d_R(sA,sB)=d_R(A,B)$. When every covariance is
+multiplied by one factor $s$ to reach a target overlap
+(@sec-fig03-scale), it therefore tracks the **shape** of the completed
+graphs, not $s$.
 
 
 {{< pagebreak >}}
@@ -205,7 +206,7 @@ $\varpi_{j\ell}$). The MixSim **generator** `MixSim()` can simulate
 mixtures with a prescribed *average* overlap
 ([CRAN MixSim](https://cran.r-project.org/web/packages/MixSim/refman/MixSim.html#MixSim))
 but it draws unconstrained means and covariances. It cannot keep the
-structural zeros of a graph-constrained precision. Fig03 therefore
+structural zeros of a graph-constrained precision. DeCovarT therefore
 does **not** call `MixSim()` as a generator; it only matches
 `BarOmega` after the graph is fixed (@sec-fig03-scale).
 
@@ -253,12 +254,10 @@ closed-form *descriptor*, not a MixSim `BarOmega` substitute.
 
 {{< pagebreak >}}
 
-# Fig03: topology fixed, overlap as the knob {#sec-fig03-scale}
+# Topology fixed, overlap as the design factor {#sec-fig03-scale}
 
-The covariance-driven script
-`scripts/fig03_variance_covariance_driven.R` still draws one sparse graph per
-cell type (scale-free or cluster SBM on the mean-collinear types;
-type 3 held at scale-free). After SPD completion, each
+A graph-constrained scenario draws one sparse graph per cell type
+([4.4](04-4-network-overlap.html)). After SPD completion, each
 $\Sigma_j$ is replaced by $s\Sigma_j$. Then
 $\Omega_j(s)=\Omega_j/s$: **every structural zero is preserved**.
 Larger $s$ inflates the Gaussians, raises MixSim `BarOmega`, and
@@ -278,7 +277,7 @@ stronger predictor of deconvolution error when means are collinear.
 
 - Scenario descriptors:
   [How to build synthetic scenarios](04-1-synthetic-scenarios.html#sec-scenario-descriptors)
-- Covariance-driven factorial: [§2.3](R2-covariance-driven.html)
+- Covariances built from sparse gene networks: [4.4](04-4-network-overlap.html)
 - Feature-selection overlap monitors: [Appendix S6](03-1-feature-selection.html)
 
 ## References

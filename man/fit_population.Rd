@@ -66,7 +66,7 @@ cell-type covariances.}
 
 \item{method}{Optimiser; one of \code{"Newton-Raphson"} (default),
 \code{"Marquardt-Levenberg"}, \code{"L-BFGS-B"} (case-insensitive). These three
-maps already land on the simplex (ILR or \eqn{p/\sum p}); they do
+transformations already land on the simplex (ILR or \eqn{p/\sum p}); they do
 \strong{not} call \code{\link[=repair_simplex]{repair_simplex()}}.}
 
 \item{epsilon, itmax}{Absolute convergence tolerance and iteration

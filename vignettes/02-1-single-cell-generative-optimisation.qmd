@@ -73,8 +73,8 @@ this vignette uses their conclusions.
    mean and the covariance.
 6. @sec-summary compares the strategies, and @sec-profile-newton
    describes the fit that is implemented: the linear layer of Strategy 2,
-   with both scales profiled out, maximised by trust-region Newton or by
-   L-BFGS-B.
+   with both scales profiled out, maximised by L-BFGS-B (the default) or by
+   trust-region Newton.
 
 The intervals for that fit, with the two scale factors profiled out,
 are derived in the
@@ -1840,7 +1840,7 @@ report @eq-plugin-variance rather than the naive $I_{pp}^{-1}$.
 
 {{< pagebreak >}}
 
-# The implemented fit: profile Newton {#sec-profile-newton}
+# The implemented fit: profile likelihood {#sec-profile-newton}
 
 [`deconvolute_single_cell()`](../reference/deconvolute_single_cell.html)
 fits the linear layer of Strategy 2, @eq-av-scale-law, to one bulk
@@ -2010,8 +2010,8 @@ its variance needs the plug-in correction of @sec-plugin-uncertainty.
 
 ## L-BFGS-B in closure coordinates {#sec-profile-lbfgsb}
 
-`deconvolute_single_cell(optimiser = "lbfgsb")` maximises the same
-profile log-likelihood in closure coordinates
+`deconvolute_single_cell()` maximises the profile log-likelihood by
+L-BFGS-B by default, in closure coordinates
 $\boldsymbol{p}=\boldsymbol{w}/\mathbf{1}^{\top}\boldsymbol{w}$, $\boldsymbol{w}\ge\boldsymbol{0}$,
 of the
 [population vignette](01-1-population-generative-optimisation.html#sec-closure-box).
@@ -2022,8 +2022,10 @@ the simplex problem, so a type absent from the bulk is estimated at an
 exact zero instead of being approached. At such an estimate the ILR
 coordinates and the Wald covariances are undefined and returned as
 `NA`; the profile interval and the boundary likelihood-ratio test remain
-available. Newton–Raphson on ILR stays the default; both solvers return
-the same estimate when the maximum is interior. The population vignette
+available. Both solvers return the same estimate when the maximum is
+interior, and L-BFGS-B is faster. `optimiser = "newton"` works in ILR
+coordinates and keeps the estimate inside the simplex: the Wald interval and
+the comparison of two groups need it. The population vignette
 gives the score transported to the closure coordinates,
 $(\mathbf 1^{\top}\boldsymbol w)^{-1}(\mathbf I-\mathbf 1\boldsymbol p^{\top})\,\partial\ell/\partial\boldsymbol p$
 ([closure coordinates](01-1-population-generative-optimisation.html#eq-closure-gradient)); here $\partial\ell/\partial\boldsymbol p$ is the profile score
@@ -2033,13 +2035,13 @@ $(\mathbf 1^{\top}\boldsymbol w)^{-1}(\mathbf I-\mathbf 1\boldsymbol p^{\top})\,
 ## Pseudo-code of the fit and of the profile interval {#sec-profile-pseudocode}
 
 The sketch below follows the code. It is not executed. Both solvers maximise
-the same profile log-likelihood, but only Newton–Raphson returns the Fisher
-information, and $\lambda$ is chosen before the fit, so it is not an input.
+the same profile log-likelihood, but only Newton–Raphson uses its Hessian,
+and $\lambda$ is chosen before the fit, so it is not an input.
 
 ```text
 # deconvolute_single_cell()
 #   inputs:  y (length G), mu_tilde (G x J), Sigma_W (J PD matrices),
-#            optimiser in {"newton", "lbfgsb"}; requires G > J
+#            optimiser in {"lbfgsb" (default), "newton"}; requires G > J
 #   output:  p, c, phi, a = phi / c, n = c^2 / phi
 
 profile(p):
@@ -2050,8 +2052,8 @@ profile(p):
 fit_bulk():
   p0 <- NNLS start with a free scale, floored at 1e-3 and renormalised
   for each start in (p0, extra starts):
-    newton:  p = softmax(V rho), trust-region Newton on profile(p)
     lbfgsb:  w >= 0, p = w / sum(w), L-BFGS-B on profile(p)
+    newton:  p = softmax(V rho), trust-region Newton on profile(p)
   keep the start with the best log-likelihood
 
 # profile_interval(j, level = 0.95)

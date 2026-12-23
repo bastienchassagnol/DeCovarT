@@ -5,7 +5,7 @@
 #
 # The fig02 script is copied into a withr temp directory and sourced
 # from there so builders load without running the 972-scenario pipeline
-# (that path is gated on Rscript --file=...fig02_bivariate_toy.R or an
+# (that path is gated on Rscript --file=...B3_bivariate_population.R or an
 # interactive session). The temp copy is deleted when this helper
 # returns.
 
@@ -22,7 +22,7 @@ new_bivariate_toy_scenario <- function(
   scenario_script <- file.path(
     pkg_root,
     "scripts",
-    "fig02_bivariate_toy.R"
+    "B3_bivariate_population.R"
   )
   if (!file.exists(scenario_script)) {
     return(NULL)
@@ -32,7 +32,7 @@ new_bivariate_toy_scenario <- function(
   }
 
   tmp_dir <- withr::local_tempdir()
-  tmp_script <- file.path(tmp_dir, "fig02_bivariate_toy.R")
+  tmp_script <- file.path(tmp_dir, "B3_bivariate_population.R")
   file.copy(scenario_script, tmp_script)
   source(tmp_script, local = TRUE)
 

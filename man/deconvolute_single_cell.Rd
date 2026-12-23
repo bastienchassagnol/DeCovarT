@@ -16,7 +16,7 @@ deconvolute_single_cell(
   variance_scale = NULL,
   estimand = c("cellular", "transcript"),
   cell_size = NULL,
-  optimiser = c("newton", "lbfgsb", "marquardt")
+  optimiser = c("lbfgsb", "newton", "marquardt")
 )
 }
 \arguments{
@@ -26,8 +26,8 @@ deconvolute_single_cell(
 
 \item{Sigma}{Cell-level covariances, \eqn{G\times G\times J}.}
 
-\item{epsilon}{Relative function and step tolerances passed to
-\code{\link[stats:nlminb]{stats::nlminb()}}.}
+\item{epsilon}{Relative tolerance on the log-likelihood (L-BFGS-B), or on
+the log-likelihood and the step (Newton, Marquardt-Levenberg).}
 
 \item{itmax}{Maximum number of iterations.}
 
@@ -39,7 +39,8 @@ them at their start values.}
 population solvers, \code{\link[=starting_simplex]{starting_simplex()}}) and otherwise the free-scale
 least-squares start, both floored at \code{1e-3} off the faces; a
 length-\eqn{J} numeric vector is moved into
-the open simplex with \code{\link[=repair_simplex]{repair_simplex()}}; \code{"lbfgsb"} first fits the
+the open simplex with \code{\link[=repair_simplex]{repair_simplex()}}; \code{"lbfgsb"}, for the two
+solvers in ILR coordinates, first fits the
 model with \code{optimiser = "lbfgsb"} (same scales and tolerances) and
 starts from that fit. Newton is sensitive to its start: from the
 least-squares start it can stop early at a lower likelihood, while a
@@ -60,8 +61,8 @@ cell fraction.}
 the mean, which equal the cell sizes for a \code{cellular_raw}
 reference.}
 
-\item{optimiser}{\code{"newton"} (trust-region Newton in ILR coordinates),
-\code{"lbfgsb"} (L-BFGS-B on the closed simplex) or \code{"marquardt"}
+\item{optimiser}{\code{"lbfgsb"} (default; L-BFGS-B on the closed simplex),
+\code{"newton"} (trust-region Newton in ILR coordinates) or \code{"marquardt"}
 (Marquardt-Levenberg in ILR coordinates).}
 }
 \value{
@@ -69,10 +70,11 @@ A list with \code{composition} (the fitted simplex coordinate),
 \code{p}, \code{q}, \code{rho}, \code{estimand}, \code{fit_type} (\code{"profile"}, \code{"two_stage"}
 or \code{"fixed_scales"}), \code{mean_scale}, \code{variance_scale},
 \code{platform_scale}, \code{n_cells}, \code{cell_size}, \code{ols_scale}, \code{loglik},
-\code{convergence} (0 from \code{\link[stats:nlminb]{stats::nlminb()}} means success), \code{iterations},
-\code{p_start}, \code{message}, \code{vcov_rho}, \code{vcov} and \code{vcov_nuisance}
-(see \code{\link[=vcov_single_cell]{vcov_single_cell()}}). A singular information matrix is
-returned as \code{NA} without failing the fit.
+\code{convergence} (0 means success), \code{iterations} (function evaluations
+for L-BFGS-B), \code{p_start}, \code{message}, \code{vcov_rho}, \code{vcov} and
+\code{vcov_nuisance} (see \code{\link[=vcov_single_cell]{vcov_single_cell()}}). The covariances are \code{NA}
+when the information matrix is singular or the estimate has an exact
+zero; \code{rho} is \code{NA} with an exact zero.
 }
 \description{
 Fits one bulk sample from the linear single-cell mixture
@@ -86,10 +88,9 @@ equality), then the closed-form scales at that composition.
 With \code{profile = TRUE} (default) the two scales are profiled out: for
 every trial composition they are recomputed in closed form, so the
 weight matrix \eqn{\boldsymbol{S}_W(\boldsymbol{p})^{-1}} is rebuilt at
-every iterate, and Newton-Raphson runs on the profile log-likelihood of
-the \eqn{J-1} ILR coordinates (\code{\link[=profile_loglik_single_cell_ilr]{profile_loglik_single_cell_ilr()}}). Its
-limit is the joint maximum-likelihood estimate of
-\eqn{(\boldsymbol{p},c,\phi)}, reached in one loop.
+every iterate. The maximum of that profile log-likelihood is the joint
+maximum-likelihood estimate of \eqn{(\boldsymbol{p},c,\phi)}, reached in
+one loop.
 
 With \code{profile = FALSE} the scales stay at their start values (a
 two-stage plug-in fit), which is not the joint maximum. Supplying both
@@ -97,17 +98,23 @@ two-stage plug-in fit), which is not the joint maximum. Supplying both
 \eqn{J-1} composition coordinates are then estimated, so \eqn{G=J}
 genes suffice (with profiled scales the fit needs \eqn{G>J}).
 
-With \code{optimiser = "newton"} (default) every fit uses the analytic
-score and observed Hessian with the PORT trust region of
-\code{\link[stats:nlminb]{stats::nlminb()}}: the step maximises the quadratic model inside a ball
-whose radius grows or shrinks with the ratio of actual to predicted
-increase; there is no line search and no fixed step length. With
-\code{optimiser = "lbfgsb"} the same objective is maximised by L-BFGS-B on
-the closure \eqn{\boldsymbol{p}=\boldsymbol{w}/\mathbf{1}^{\top}
-\boldsymbol{w}}, \eqn{\boldsymbol{w}\ge0}, as in
-\code{\link[=deconvolute_ratios_L_BFGS_B]{deconvolute_ratios_L_BFGS_B()}}; it can return exact zeros, where \code{rho}
-and the covariances are \code{NA}. With \code{optimiser = "marquardt"} it is
-maximised by \code{\link[marqLevAlg:marqLevAlg]{marqLevAlg::marqLevAlg()}} in ILR coordinates, as in
+With \code{optimiser = "lbfgsb"} (default) the profile log-likelihood is
+maximised by L-BFGS-B (\code{\link[stats:optim]{stats::optim()}}) on the closure
+\eqn{\boldsymbol{p}=\boldsymbol{w}/\mathbf{1}^{\top}\boldsymbol{w}},
+\eqn{\boldsymbol{w}\ge0}, as in \code{\link[=deconvolute_ratios_L_BFGS_B]{deconvolute_ratios_L_BFGS_B()}}. It needs
+the score only, and it can return exact zeros. A fit with an exact zero
+lies on a face of the simplex, where the ILR transformation diverges:
+\code{rho}, \code{vcov_rho}, \code{vcov} and \code{vcov_nuisance} are then \code{NA}.
+
+With \code{optimiser = "newton"} the maximisation runs in the \eqn{J-1} ILR
+coordinates (\code{\link[=profile_loglik_single_cell_ilr]{profile_loglik_single_cell_ilr()}}) with the analytic score
+and observed Hessian, and the PORT trust region of \code{\link[stats:nlminb]{stats::nlminb()}}: the
+step maximises the quadratic model inside a ball whose radius grows or
+shrinks with the ratio of actual to predicted increase; there is no line
+search and no fixed step length. The estimate stays inside the simplex, so
+use it when the ILR coordinates and their covariance are needed, as in
+\code{\link[=fit_composition_groups]{fit_composition_groups()}}. With \code{optimiser = "marquardt"} the same
+objective is maximised by \code{\link[marqLevAlg:marqLevAlg]{marqLevAlg::marqLevAlg()}}, as in
 \code{\link[=deconvolute_ratios_Marquardt_Levenberg]{deconvolute_ratios_Marquardt_Levenberg()}}: Levenberg damping and the
 relative-distance-to-maximum stopping rule. The returned \code{vcov} is the
 delta-method image of the inverse negative profile Hessian; intervals are

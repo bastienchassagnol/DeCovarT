@@ -1629,10 +1629,9 @@ every iterate.
 ::: {.callout-warning}
 ## Numerical speed-ups and solver safeguards {#sec-numerical-speedups}
 
-The analytic maps above are only half of a usable optimiser. Practical
-bottlenecks that showed up on the hybrid scenario in
-[Covariance-driven hybrid scenario](R2-covariance-driven.html#sec-hybrid-deconvolution)
-live in `R/02_02_population_decovart_estimate_ratios.R`.
+The analytic maps above are only half of a usable optimiser. The practical
+bottlenecks met with $G=20$ genes and $J=3$ cell types are handled in
+`R/02_02_population_decovart_estimate_ratios.R`.
 
 ---
 

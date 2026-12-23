@@ -85,7 +85,7 @@ repos:
     hooks:
       - id: check-bibliography
         name: check-bibliography
-        entry: python3 scripts/curate_bibliography/check_bibliography.py
+        entry: scripts/dev/check_bibliography.sh
         language: system
         pass_filenames: false
         always_run: true

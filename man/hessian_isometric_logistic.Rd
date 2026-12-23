@@ -2,7 +2,7 @@
 % Please edit documentation in R/02_00_ilr_chart.R
 \name{hessian_isometric_logistic}
 \alias{hessian_isometric_logistic}
-\title{Hessian tensor of the isometric logistic map}
+\title{Hessian tensor of the inverse ILR transformation}
 \usage{
 hessian_isometric_logistic(z, V = NULL)
 }

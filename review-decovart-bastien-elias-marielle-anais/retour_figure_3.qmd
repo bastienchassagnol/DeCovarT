@@ -62,9 +62,9 @@ format:
 library(tinytable)
 fr <- function(x, d = 2) formatC(x, format = "f", digits = d, decimal.mark = ",", big.mark = " ")
 vig <- "https://bastienchassagnol.github.io/DeCovarT/articles/"
-design_file <- file.path("..", "output", "fig07", "fig07_design.csv")
+design_file <- file.path("..", "output", "C_advanced_simulation", "C_advanced_simulation_design.csv")
 if (!file.exists(design_file)) {
-  design_file <- file.path("..", "output", "fig07_smoke", "fig07_design.csv")
+  design_file <- file.path("..", "output", "C_advanced_simulation_smoke", "C_advanced_simulation_design.csv")
 }
 des <- utils::read.csv(design_file, check.names = FALSE)
 stopifnot(nrow(des) == 144)
@@ -77,7 +77,7 @@ propose de remplacer le *matched core* de la figure 3 ($J=3$, $G=20$, lois
 population et single-cell) par un plan à quatre types organisés en deux
 paires. Ce rapport dit ce qui a été repris, ce qui a été modifié et
 pourquoi, puis donne les points de contrôle de la simulation
-(`scripts/fig07_matched_core.R`). Les notations suivent la
+(`scripts/C_advanced_simulation.R`). Les notations suivent la
 [vignette de notation](`r vig`notation.html). La partie commune à la
 figure 2 (modèle, profilage des échelles, NNLS, information de Fisher sous
 ILR) est dans `retour_figure_2.qmd`.

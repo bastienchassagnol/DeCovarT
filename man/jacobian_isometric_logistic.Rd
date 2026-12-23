@@ -2,7 +2,7 @@
 % Please edit documentation in R/02_00_ilr_chart.R
 \name{jacobian_isometric_logistic}
 \alias{jacobian_isometric_logistic}
-\title{Jacobian of the isometric logistic map}
+\title{Jacobian of the inverse ILR transformation}
 \usage{
 jacobian_isometric_logistic(z, V = NULL)
 }

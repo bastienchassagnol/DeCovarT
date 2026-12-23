@@ -104,7 +104,7 @@ A named list from \code{\link[=compute_benchmark_metrics]{compute_benchmark_metr
 \code{optimisation} (per-sample elapsed time, memory, KKT residual, and
 \eqn{\hat{\boldsymbol{p}}}) and \code{intervals} (coverage and width per
 interval method). First-generation solvers still call
-\code{\link[=repair_simplex]{repair_simplex()}}; the three native DeCovarT maps (ILR or
+\code{\link[=repair_simplex]{repair_simplex()}}; the three native DeCovarT transformations (ILR or
 \eqn{p/\sum p}) already lie on the simplex. When \code{Sigma} is
 supplied, Newton-Raphson, Marquardt-Levenberg, L-BFGS-B, BFGS
 (gradient), simulated annealing, the Firth fits and

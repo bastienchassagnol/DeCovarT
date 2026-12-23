@@ -475,7 +475,14 @@ print.decovart_likelihood <- function(x, ...) {
   ci$level <- if (is.null(ci$level)) 0.95 else ci$level
   ci$n_boot <- if (is.null(ci$n_boot)) 200L else ci$n_boot
   ci$n_draws <- if (is.null(ci$n_draws)) 2000L else ci$n_draws
-  ci$optimiser <- if (is.null(ci$optimiser)) "newton" else ci$optimiser
+  # The bootstrap refits with the default solver of the model.
+  if (is.null(ci$optimiser)) {
+    ci$optimiser <- switch(
+      likelihood$name,
+      single_cell = "lbfgsb",
+      "newton"
+    )
+  }
   parameters <- likelihood$parameters(names(p_hat))
   on_boundary <- any(p_hat <= 0)
   stats::setNames(

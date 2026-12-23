@@ -54,8 +54,8 @@ precision, and a global covariance scale chosen to reach a target MixSim
 average overlap $\bar\varpi$ ([4.2](04-2-distances-overlap-metrics.html#sec-fig03-scale)).
 It was part of [4.1](04-1-synthetic-scenarios.html). The network-driven
 scenario of the single-cell perspective
-([S7](S7-single-cell-network-driven.html)) and the population scenario
-of §2.3 use it. The matched core experiment controls the covariance
+([S7](S7-single-cell-network-driven.html)) uses it. The advanced simulation
+experiment controls the covariance
 share of the Fisher information instead
 ([4.3](04-3-covariance-structures.html#sec-cs-fcov)): the overlap mixes
 the information of the means and of the covariances, so the core does

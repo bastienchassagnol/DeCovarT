@@ -2,6 +2,7 @@
 
 - [DeCovarT <a href="https://bastienchassagnol.github.io/DeCovarT/"><img src="man/figures/logo.png" alt="DeCovarT logo" align="right" height="139"/></a>](#decovart-)
   - [Overview](#overview)
+    - [Sources of variability](#sources-of-variability)
     - [Seminar slides (iframe)](#seminar-slides-iframe)
   - [Pipeline Architecture](#pipeline-architecture)
     - [Interactive package structure](#interactive-package-structure)
@@ -47,6 +48,16 @@ cellular proportions recovered on the open simplex via an unconstrained
 
 The main entry point is `deconvolute_ratios()`, which runs one or more solvers
 in parallel and returns estimated proportions plus optional benchmark metrics.
+
+### Sources of variability
+
+Single-cell RNA expression varies between cells for technical reasons
+(capture, amplification, sequencing depth) and biological ones (cell types and
+states, bursty transcription, the cell cycle, cell size). DeCovarT models the
+biological part that a bulk sample inherits from its cells: the mean and the
+gene–gene covariance of each cell type.
+
+<img src="man/figures/README-variability-sources.svg" data-fig-alt="Panel a shows three kinds of heterogeneous samples: discrete cell types, a spatial gradient of cells and a continuum of cell states. Panel b splits the variance of a measured count between cells into a technical part, drawn as a coefficient of variation falling with the mean count, and a biological part with four sources: cell types and states, transcription kinetics, the cell cycle and a cell size shared by all genes." alt="Sources of variability of single-cell RNA expression: (a) heterogeneous samples, (b) the law of total variance splits the variance between cells into a technical and a biological part. Our schematic; concepts after Kolodziejczyk et al. (2015) and Fang and Pachter (2025)." />
 
 ### Seminar slides (iframe)
 
@@ -244,8 +255,8 @@ Package website: <https://bastienchassagnol.github.io/DeCovarT/>
 **Vignettes**
 
 - [How to build synthetic scenarios](https://bastienchassagnol.github.io/DeCovarT/articles/04-1-synthetic-scenarios.html)
-- [§2.2 Bivariate toy](https://bastienchassagnol.github.io/DeCovarT/articles/R1-bivariate-toy.html)
-- [§2.3 Covariance-driven hybrid](https://bastienchassagnol.github.io/DeCovarT/articles/R2-covariance-driven.html)
+- [R1-bivariate-toy](https://bastienchassagnol.github.io/DeCovarT/articles/R1-bivariate-toy.html)
+- [R2-advanced-simulation](https://bastienchassagnol.github.io/DeCovarT/articles/R2-advanced-simulation.html)
 - [Population references: generative model and optimisation](https://bastienchassagnol.github.io/DeCovarT/articles/01-1-population-generative-optimisation.html)
 - [Population references: MLE properties and confidence intervals](https://bastienchassagnol.github.io/DeCovarT/articles/01-2-population-inference.html)
 - [Single-cell references: reference moments and the profile fit](https://bastienchassagnol.github.io/DeCovarT/articles/02-1-single-cell-generative-optimisation.html)
@@ -331,7 +342,7 @@ $$
 
 ## Compiling the LaTeX article
 
-Source files: `article/decovart.tex` (Bioinformatics draft) and `article/decovart-long-paper.tex` (preserved outline). The appendix is `article/appendix_layout.tex`. Bibliography:
+Source files: `article/decovart.tex` (Bioinformatics draft) and `article/decovart-appendix.tex` (supplementary information). Bibliography:
 `article/decovart_library.bib` and `article/packages.bib`.
 DAG panels in Fig.~DAG-model are drawn with [`tikz-bayesnet`](https://ctan.org/pkg/tikz-bayesnet).
 

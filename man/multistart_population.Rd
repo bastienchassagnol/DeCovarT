@@ -34,8 +34,8 @@ and \code{initial_p}, and returning \code{coefficients} (population solvers,
 called with \code{return_model = TRUE}) or \code{p} (as
 \code{\link[=deconvolute_single_cell]{deconvolute_single_cell()}}) together with \code{loglik}. Defaults to
 \code{\link[=deconvolute_ratios_Newton_Raphson]{deconvolute_ratios_Newton_Raphson()}}. With
-\code{solver = deconvolute_single_cell} the single-cell Newton fit is
-restarted; pass \code{optimiser} through \code{...} to change it.}
+\code{solver = deconvolute_single_cell} the single-cell fit is restarted
+with its default solver; pass \code{optimiser} through \code{...} to change it.}
 
 \item{loglik_tol}{Two starts count as reaching the same mode when their
 log-likelihoods differ by less than this amount.}
@@ -93,6 +93,7 @@ Other decovart_inference:
 \code{\link[=fit_firth_single_cell]{fit_firth_single_cell()}},
 \code{\link[=lrt_population]{lrt_population()}},
 \code{\link[=lrt_single_cell]{lrt_single_cell()}},
+\code{\link[=propagate_reference_single_cell]{propagate_reference_single_cell()}},
 \code{\link[=reference_bootstrap_population]{reference_bootstrap_population()}},
 \code{\link[=reference_bootstrap_single_cell]{reference_bootstrap_single_cell()}},
 \code{\link[=restricted_mle_population]{restricted_mle_population()}},

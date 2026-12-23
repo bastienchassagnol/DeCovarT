@@ -37,3 +37,5 @@ jobs:
         uses: pre-commit/action@v3.0.1
     env:
       RENV_CONFIG_CACHE_ENABLED: FALSE
+      # The bibliography checker is a local user install, not a CI job.
+      SKIP: check-bibliography

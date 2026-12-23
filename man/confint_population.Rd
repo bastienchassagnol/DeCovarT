@@ -72,12 +72,12 @@ The default, \code{method = "ilr"}, is \code{\link[=confint_ilr_backtransform]{c
 
 \describe{
 \item{\code{ilr}}{Wald interval for \eqn{\boldsymbol{\rho}}, mapped by
-the inverse ILR chart.}
+the inverse ILR transformation.}
 \item{\code{wald}}{Delta method on \eqn{\boldsymbol{p}}. Endpoints can
 leave \eqn{[0,1]}.}
 \item{\code{firth}}{Wald interval at the Jeffreys-penalised estimate
 (\code{\link[=fit_firth_population]{fit_firth_population()}}). \code{interval_ilr} is the same estimate
-mapped through the inverse chart.}
+mapped through the inverse ILR transformation.}
 \item{\code{profile}}{Likelihood-ratio interval
 (\code{\link[=confint_profile_population]{confint_profile_population()}}). This is the interior calibration.
 A null on a face is \code{\link[=lrt_population]{lrt_population()}}, not an interval.}
@@ -122,6 +122,7 @@ Other decovart_inference:
 \code{\link[=lrt_population]{lrt_population()}},
 \code{\link[=lrt_single_cell]{lrt_single_cell()}},
 \code{\link[=multistart_population]{multistart_population()}},
+\code{\link[=propagate_reference_single_cell]{propagate_reference_single_cell()}},
 \code{\link[=reference_bootstrap_population]{reference_bootstrap_population()}},
 \code{\link[=reference_bootstrap_single_cell]{reference_bootstrap_single_cell()}},
 \code{\link[=restricted_mle_population]{restricted_mle_population()}},

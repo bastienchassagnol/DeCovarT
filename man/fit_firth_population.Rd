@@ -37,7 +37,7 @@ A list with \code{coefficients}, \code{rho}, \code{loglik} (unpenalised),
 \description{
 Maximises
 \eqn{\ell(\boldsymbol{\rho})+\tfrac12\log\det I_{\boldsymbol{\rho}}}
-on the ILR chart. The penalty is Jeffreys' prior for the expected
+on the ILR transformation. The penalty is Jeffreys' prior for the expected
 Fisher information of one bulk column; extra replicate columns add
 only a constant, so they do not change the penalty gradient. The
 returned Wald covariance is that information multiplied by the number
@@ -76,6 +76,7 @@ Other decovart_inference:
 \code{\link[=lrt_population]{lrt_population()}},
 \code{\link[=lrt_single_cell]{lrt_single_cell()}},
 \code{\link[=multistart_population]{multistart_population()}},
+\code{\link[=propagate_reference_single_cell]{propagate_reference_single_cell()}},
 \code{\link[=reference_bootstrap_population]{reference_bootstrap_population()}},
 \code{\link[=reference_bootstrap_single_cell]{reference_bootstrap_single_cell()}},
 \code{\link[=restricted_mle_population]{restricted_mle_population()}},

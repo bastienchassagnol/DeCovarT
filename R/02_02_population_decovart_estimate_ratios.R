@@ -599,8 +599,8 @@ starting_simplex <- function(
 #'   called with `return_model = TRUE`) or `p` (as
 #'   [deconvolute_single_cell()]) together with `loglik`. Defaults to
 #'   [deconvolute_ratios_Newton_Raphson()]. With
-#'   `solver = deconvolute_single_cell` the single-cell Newton fit is
-#'   restarted; pass `optimiser` through `...` to change it.
+#'   `solver = deconvolute_single_cell` the single-cell fit is restarted
+#'   with its default solver; pass `optimiser` through `...` to change it.
 #' @param loglik_tol Two starts count as reaching the same mode when their
 #'   log-likelihoods differ by less than this amount.
 #' @param ... Passed to `solver` (e.g. `epsilon`, `itmax`).

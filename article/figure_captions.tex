@@ -1,9 +1,8 @@
-% Captions and alt text of the four main figures, shared by decovart.tex and
-% decovart-long-paper.tex so that both papers print the same text. Each
-% caption is a bold title and one sentence per panel saying how the plot was
-% made; findings belong to Results and Discussion. The detailed legends are in
-% figure_legends.tex. Each paper defines \figlegendref, the place where its
-% detailed legends are printed.
+% Captions and alt text of the main figures (decovart.tex) and of the figure of
+% the advanced simulation (decovart-appendix.tex). Each caption is a bold title
+% and one sentence per panel saying how the plot was made; findings belong to
+% Results and Discussion. The detailed legends are in figure_legends.tex. Each
+% document defines \figlegendref, the place where they are printed.
 
 \newcommand{\capOverview}{%
 \textbf{The \texttt{DeCovarT} pipeline.}
@@ -69,6 +68,14 @@ two genes; heat maps of the error of the estimated proportion over the grid of
 within-type correlations at two compositions; and the error and interval width
 plotted against the overlap, the correlation of cell type 1 and the Fisher
 information.}
+
+\newcommand{\capSimbu}{%
+\textbf{Pseudo-bulk simulation with \texttt{SimBu} (placeholder).}
+The figure will be drawn once the design of Section~\ref{sec:simulation} is
+fixed and the simulation is run.}
+
+\newcommand{\altSimbu}{%
+Empty frame that holds the place of the \texttt{SimBu} figure.}
 
 \newcommand{\capMatched}{%
 \textbf{Four cell types in two lineages: simulation design, Fisher

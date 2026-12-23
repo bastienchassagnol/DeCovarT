@@ -50,7 +50,7 @@ reparametrised as
   \qquad
   \boldsymbol{z}\in\mathbb{R}^{|A^{c}|-1},
 }
-with \eqn{\boldsymbol{\psi}} the isometric logistic map
+with \eqn{\boldsymbol{\psi}} the inverse ILR transformation
 (\code{\link[=isometric_logistic]{isometric_logistic()}}) on a Helmert basis of the free face.
 The constrained coordinates are \emph{substituted}
 rather than pushed through a logarithm, so a null such as
@@ -71,7 +71,7 @@ is flat, and stop there.
 
 Without \code{fixed}, the interior ILR optimum is compared with the restricted
 fit on the face where it stops (coordinates below \code{1e-3} set to zero),
-and the larger likelihood is kept: the ILR chart cannot represent an
+and the larger likelihood is kept: the ILR transformation cannot represent an
 exact zero, so this is how a boundary MLE is reached.
 }
 \examples{
@@ -102,6 +102,7 @@ Other decovart_inference:
 \code{\link[=lrt_population]{lrt_population()}},
 \code{\link[=lrt_single_cell]{lrt_single_cell()}},
 \code{\link[=multistart_population]{multistart_population()}},
+\code{\link[=propagate_reference_single_cell]{propagate_reference_single_cell()}},
 \code{\link[=reference_bootstrap_population]{reference_bootstrap_population()}},
 \code{\link[=reference_bootstrap_single_cell]{reference_bootstrap_single_cell()}},
 \code{\link[=restricted_mle_single_cell]{restricted_mle_single_cell()}}

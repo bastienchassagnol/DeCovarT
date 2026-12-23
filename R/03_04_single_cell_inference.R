@@ -34,10 +34,12 @@
 #'
 #' @description
 #' Profiles the two technical scales out. Without `fixed`, this is
-#' [deconvolute_single_cell()]. With `fixed`, the free block is an ILR
-#' transformation of the remaining face, so a coordinate can be held at zero, and
-#' it is fitted by Newton-Raphson on the profile log-likelihood with the
-#' PORT trust region of [stats::nlminb()], as [restricted_mle_population()].
+#' [deconvolute_single_cell()] with `optimiser = "newton"`, so that both
+#' fits of a likelihood ratio use the same solver. With `fixed`, the free
+#' block is an ILR transformation of the remaining face, so a coordinate can
+#' be held at zero, and it is fitted by Newton-Raphson on the profile
+#' log-likelihood with the PORT trust region of [stats::nlminb()], as
+#' [restricted_mle_population()].
 #'
 #' With `mean_scale` and `variance_scale`, the scales are known and held
 #' at those values under both the full and the restricted fit, so the
@@ -91,7 +93,8 @@ restricted_mle_single_cell <- function(
       itmax = itmax,
       profile = TRUE,
       mean_scale = mean_scale,
-      variance_scale = variance_scale
+      variance_scale = variance_scale,
+      optimiser = "newton"
     )
     return(list(
       coefficients = stats::setNames(fit$composition, nms),
@@ -662,7 +665,8 @@ fit_firth_single_cell <- function(
     itmax = itmax,
     profile = TRUE,
     mean_scale = mean_scale,
-    variance_scale = variance_scale
+    variance_scale = variance_scale,
+    optimiser = "newton" # an exact zero has no ILR coordinates
   )
   z0 <- isometric_log_ratio(start$composition)
   ilr <- if (known) {
@@ -826,8 +830,8 @@ bootstrap_single_cell <- function(
   n_boot = 200L,
   level = 0.95,
   epsilon = 1e-6,
-  itmax = 40L,
-  optimiser = c("newton", "lbfgsb", "marquardt"),
+  itmax = 100L,
+  optimiser = c("lbfgsb", "newton", "marquardt"),
   mean_scale = NULL,
   variance_scale = NULL,
   n_cells_sdlog = 0
@@ -966,7 +970,7 @@ reference_bootstrap_single_cell <- function(
   regenerate_bulk = NULL,
   ridge = 1e-6,
   epsilon = 1e-6,
-  itmax = 40L
+  itmax = 100L
 ) {
   level <- .check_level(level)
   plan <- .reference_resample_plan(donor_ids)
@@ -1062,6 +1066,227 @@ reference_bootstrap_single_cell <- function(
   )
 }
 
+#' Propagate the error of the reference into single-cell intervals
+#'
+#' @description
+#' [deconvolute_single_cell()] plugs in estimated reference moments and its
+#' intervals treat them as known. This function redraws the moments from
+#' their sampling law, refits every bulk at each draw, and combines two
+#' variances in ILR coordinates, by the law of total variance: the one of
+#' the fit at the supplied moments (bulk noise) and the one of the refits
+#' (reference error), as proposed by Di Mari and Kuha (2026) for two-step
+#' estimators. The scale factors stay profiled out, so the number of cells
+#' in the bulk is not needed.
+#'
+#' Noise in the reference means also biases the composition, towards the
+#' share of each cell type among the reference cells. A redraw adds that
+#' noise a second time, so the mean shift of the refits estimates the bias;
+#' `bias_correct = TRUE` subtracts it. The correction is first order: it
+#' removes part of the bias when the cell types are hard to separate.
+#'
+#' @details
+#' At each draw, cell type \eqn{j} receives `n_reference_cells[j]` Gaussian
+#' cells with the supplied moments; their mean and their covariance, shrunk
+#' towards its diagonal by `lambda`, replace the reference. All bulks share
+#' the same draws, because a reference error moves them together: use
+#' `rho_draws` for the covariance between bulks.
+#'
+#' The draw covers the sampling of the cells only. It ignores the
+#' variability between donors, which one reference sample cannot show. As a
+#' sensitivity analysis, replace \eqn{C_j} by the effective number
+#' \eqn{C_j/\{1+(C_j-1)\mathrm{ICC}\}} for an assumed intra-donor
+#' correlation. [reference_bootstrap_single_cell()] resamples the observed
+#' cells or donors instead and returns percentile intervals, without bias
+#' correction.
+#'
+#' @inheritParams deconvolute_single_cell
+#' @param y Bulk profile, or a gene-by-sample matrix of bulk profiles.
+#' @param n_reference_cells Number of reference cells of each type: one
+#'   value, or one per column of `mean_signature_matrix`.
+#' @param lambda Shrinkage intensity in \eqn{[0,1]} used to estimate
+#'   `Sigma`, one value or one per cell type. It must be positive when a
+#'   cell type has no more cells than genes.
+#' @param n_draws Number of reference draws.
+#' @param level Confidence level.
+#' @param bias_correct Subtract the mean shift of the refits?
+#'
+#' @return A list with one row (or one array slice) per bulk:
+#'   `estimate` (plug-in composition), `estimate_corrected`, `interval`
+#'   (type by bound by bulk), `vcov_bulk` and `vcov_reference` (the two
+#'   variances of the ILR coordinates), `rho_draws` (coordinate by bulk by
+#'   draw) and `n_failed`, the refits that errored or stopped on a face of
+#'   the simplex. The interval is `NA`, with a warning, for a bulk whose own
+#'   fit lies on a face; `optimiser = "newton"` keeps every estimate inside
+#'   the simplex.
+#'
+#' @references
+#' Di Mari R, Kuha J (2026). Estimating the variance-covariance matrix of
+#' two-step estimates of latent variable models: a general simulation-based
+#' approach. *Statistical Analysis and Data Mining*.
+#' \doi{10.1002/sam.70094}
+#'
+#' @seealso [confint_single_cell()], [reference_bootstrap_single_cell()]
+#' @family decovart_inference
+#' @export
+#' @examples
+#' mu <- cbind(ct1 = c(2, 2, 0.2, 0.2), ct2 = c(0.2, 0.2, 3, 3))
+#' sigma <- array(rep(diag(0.05, 4), 2), c(4, 4, 2))
+#' y <- 20 * drop(mu %*% c(0.7, 0.3)) + c(0.3, -0.2, 0.1, -0.1)
+#' withr::local_seed(1)
+#' propagate_reference_single_cell(y, mu, sigma,
+#'   n_reference_cells = 50, n_draws = 5
+#' )$interval
+propagate_reference_single_cell <- function(
+  y,
+  mean_signature_matrix,
+  Sigma,
+  n_reference_cells,
+  lambda = 0,
+  n_draws = 100L,
+  level = 0.95,
+  bias_correct = TRUE,
+  epsilon = 1e-6,
+  itmax = 100L,
+  optimiser = c("lbfgsb", "newton", "marquardt")
+) {
+  optimiser <- match.arg(optimiser)
+  level <- .check_level(level)
+  y <- .as_bulk_columns(y, mean_signature_matrix)
+  types <- colnames(mean_signature_matrix)
+  n_types <- ncol(mean_signature_matrix)
+  n_genes <- nrow(mean_signature_matrix)
+  if (length(n_draws) != 1L || is.na(n_draws) || n_draws < 2) {
+    stop("`n_draws` must be a single integer >= 2.", call. = FALSE)
+  }
+  per_type <- function(x, name, ok, rule) {
+    if (!is.numeric(x) || !length(x) %in% c(1L, n_types) || !all(ok(x))) {
+      stop(
+        "`",
+        name,
+        "` must be one number, or one per cell type, ",
+        rule,
+        ".",
+        call. = FALSE
+      )
+    }
+    rep_len(x, n_types)
+  }
+  n_reference_cells <- per_type(
+    n_reference_cells,
+    "n_reference_cells",
+    function(x) is.finite(x) & x >= 2,
+    ">= 2"
+  )
+  lambda <- per_type(
+    lambda,
+    "lambda",
+    function(x) is.finite(x) & x >= 0 & x <= 1,
+    "in [0, 1]"
+  )
+  if (any(lambda == 0 & n_reference_cells <= n_genes)) {
+    stop(
+      "`lambda` must be positive for a cell type with no more reference ",
+      "cells than genes: its redrawn covariance is singular.",
+      call. = FALSE
+    )
+  }
+  fit_one <- function(column, mu, sigma) {
+    deconvolute_single_cell(
+      column,
+      mu,
+      sigma,
+      epsilon = epsilon,
+      itmax = itmax,
+      optimiser = optimiser
+    )
+  }
+  n_bulk <- ncol(y)
+  bulks <- colnames(y)
+  coords <- n_types - 1L
+  fits <- lapply(seq_len(n_bulk), function(i) {
+    fit_one(y[, i], mean_signature_matrix, Sigma)
+  })
+  roots <- lapply(seq_len(n_types), function(j) .covariance_root(Sigma[,, j]))
+  rho_draws <- array(
+    NA_real_,
+    c(coords, n_bulk, n_draws),
+    list(NULL, bulks, NULL)
+  )
+  for (b in seq_len(n_draws)) {
+    mu_b <- mean_signature_matrix
+    sigma_b <- Sigma
+    for (j in seq_len(n_types)) {
+      cells <- .rmvnorm_chol(
+        round(n_reference_cells[[j]]),
+        mean_signature_matrix[, j],
+        root = roots[[j]]
+      )
+      mu_b[, j] <- colMeans(cells)
+      s <- stats::cov(cells)
+      sigma_b[,, j] <- (1 - lambda[[j]]) * s + lambda[[j]] * diag(diag(s))
+    }
+    for (i in seq_len(n_bulk)) {
+      refit <- tryCatch(
+        fit_one(y[, i], mu_b, sigma_b),
+        error = function(e) NULL
+      )
+      # A face has no finite ILR coordinate: its variance is not returned.
+      if (!is.null(refit) && all(is.finite(refit$vcov_rho))) {
+        rho_draws[, i, b] <- refit$rho
+      }
+    }
+  }
+  estimate <- vapply(fits, function(f) f$composition, numeric(n_types))
+  dimnames(estimate) <- list(types, bulks)
+  corrected <- estimate
+  interval <- array(
+    NA_real_,
+    c(n_types, 2L, n_bulk),
+    list(types, .level_bounds(level), bulks)
+  )
+  vcov_bulk <- vcov_reference <- array(NA_real_, c(coords, coords, n_bulk))
+  n_failed <- integer(n_bulk)
+  for (i in seq_len(n_bulk)) {
+    draws <- matrix(rho_draws[, i, ], nrow = coords)
+    draws <- draws[, stats::complete.cases(t(draws)), drop = FALSE]
+    n_failed[[i]] <- n_draws - ncol(draws)
+    vcov_bulk[,, i] <- fits[[i]]$vcov_rho
+    if (ncol(draws) < 2L || !all(is.finite(vcov_bulk[,, i]))) {
+      warning(
+        "No interval for bulk ",
+        i,
+        ": its fit, or all its refits but one, ",
+        "lie on a face of the simplex.",
+        call. = FALSE
+      )
+      next
+    }
+    vcov_reference[,, i] <- stats::cov(t(draws))
+    rho <- as.numeric(fits[[i]]$rho)
+    if (isTRUE(bias_correct)) {
+      rho <- 2 * rho - rowMeans(draws)
+      corrected[, i] <- isometric_logistic(rho)
+    }
+    interval[,, i] <- .map_wald_rho(
+      rho = rho,
+      vcov_rho = matrix(vcov_bulk[,, i] + vcov_reference[,, i], coords),
+      p_names = types,
+      level = level,
+      n_draws = 2000L,
+      seed = NULL
+    )$interval
+  }
+  list(
+    estimate = estimate,
+    estimate_corrected = corrected,
+    interval = interval,
+    vcov_bulk = vcov_bulk,
+    vcov_reference = vcov_reference,
+    rho_draws = rho_draws,
+    n_failed = n_failed
+  )
+}
+
 # Dispatcher ---------------------------------------------------------------
 
 #' Confidence intervals for one single-cell bulk sample
@@ -1098,6 +1323,10 @@ reference_bootstrap_single_cell <- function(
 #'     that regenerates the bulk. See
 #'     [reference_bootstrap_single_cell()].}
 #' }
+#'
+#' The Wald, ILR, Firth and profile intervals need an estimate inside the
+#' simplex, so they start from a fit with `optimiser = "newton"`. The two
+#' bootstraps refit with the default solver of [deconvolute_single_cell()].
 #'
 #' These intervals treat the reference covariance as known. They do not
 #' add a sandwich or higher-order correction for that plug-in.
@@ -1315,6 +1544,7 @@ confint_single_cell <- function(
     mean_signature_matrix,
     Sigma,
     profile = TRUE,
+    optimiser = "newton", # an exact zero has no ILR coordinates
     ...
   )
   pieces <- .composition_intervals(

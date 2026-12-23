@@ -20,52 +20,11 @@ template:
   bootstrap: 5
   light-switch: true
   includes:
-    # Inline scripts (file includes have previously been written as a
-    # literal path string into index.html on this site). Assets under
-    # pkgdown/assets/ are still copied to the site root.
-    #
-    # "On this page" to heading level 4. pkgdown (BS5) builds the sidebar
-    # with bootstrap-toc 1.0.1, which keeps only the top level and the next
-    # one (h2, h3). Quarto's `toc-depth` does not reach it: pkgdown renders
-    # articles with `toc: false`, and shifts Quarto `#`..`####` to h2..h5.
-    # The script below runs before pkgdown's ready handler calls Toc.init()
-    # and makes it nest h2..h5. Nested levels stay hidden until their parent
-    # is active (pkgdown.scss `a.active + .nav`; Bootstrap 5.3 scrollspy marks
-    # every ancestor link), so they open as the reader scrolls. Inline, not a
-    # pkgdown/assets file: a relative src would not resolve from articles/.
-    # Rule: no level-5 headings in vignettes (pre-commit no-level5-headings).
-    after_body: |
-      <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
-      <script src="mermaid-init.js"></script>
-      <script>
-      (function () {
-        var TOC_LEVELS = 4;
-        if (!window.Toc || !window.Toc.helpers) return;
-        var h = window.Toc.helpers;
-        h.getHeadings = function ($scope, topLevel) {
-          var sel = [];
-          for (var l = topLevel; l < topLevel + TOC_LEVELS && l <= 6; l++) sel.push("h" + l);
-          return this.findOrFilter($scope, sel.join(","));
-        };
-        h.populateNav = function ($topContext, topLevel, $headings) {
-          var helpers = this, stack = [];
-          $headings.each(function (i, el) {
-            var level = helpers.getNavLevel(el);
-            var $item = helpers.generateNavItem(el);
-            while (stack.length && stack[stack.length - 1].level >= level) stack.pop();
-            if (!stack.length) {
-              $topContext.append($item);
-            } else {
-              var $parent = stack[stack.length - 1].$item;
-              var $list = $parent.children("ul").last();
-              if (!$list.length) $list = helpers.createChildNavList($parent);
-              $list.append($item);
-            }
-            stack.push({ level: level, $item: $item });
-          });
-        };
-      })();
-      </script>
+    # pkgdown 2.2.1 dumps template.includes.after_body as HTML, so a path
+    # string would appear on the page. The after-body tags live in
+    # pkgdown/after_body.html and pkgdown/templates/after-body.html; the
+    # TOC patch is pkgdown/assets/toc-depth.js (copied to the site root).
+    # {{root}} makes the script URLs resolve from articles/.
   # KaTeX supports the AMS-style maths used throughout the vignettes,
   # including \boldsymbol, without additional runtime macro configuration.
   math-rendering: katex
@@ -188,22 +147,16 @@ navbar:
           icon: fa-flask-vial
           href: articles/05-4-mixture-experiments.html
         - text: -------
-        - text: "Simulation study (article §2)"
-        - text: "§2.2 · Bivariate toy (J = 2, G = 2)"
+        - text: Simulation study
+        - text: R1-bivariate-toy
           icon: fa-chart-bar
           href: articles/R1-bivariate-toy.html
-        - text: "§2.3 · Covariance-driven hybrid (J = 3, G = 20)"
-          icon: fa-network-wired
-          href: articles/R2-covariance-driven.html
-        - text: "§2.2 (single-cell law) · Bivariate toy, single-cell model (J = 2, G = 2)"
+        - text: R3-bivariate-single-cell
           icon: fa-chart-column
           href: articles/R3-bivariate-single-cell.html
-        - text: "§2.4 · Matched core, single-cell and population laws (J = 3, G = 20)"
+        - text: R2-advanced-simulation
           icon: fa-scale-balanced
-          href: articles/R2-matched-core.html
-        - text: "§2.4 (continued) · Reference estimation, regularised covariances (J = 3, G = 20 to 200)"
-          icon: fa-sliders
-          href: articles/R4-reference-estimation.html
+          href: articles/R2-advanced-simulation.html
         - text: -------
         - text: Supplementary appendix
         - text: "S1 · Identifiability (ch. 1)"
@@ -332,6 +285,7 @@ reference:
       - lrt_single_cell
       - bootstrap_single_cell
       - reference_bootstrap_single_cell
+      - propagate_reference_single_cell
   - subtitle: Group comparisons
     desc: |
       Logistic-normal means of several samples, quadrature nodes, and
@@ -525,31 +479,21 @@ articles:
       - 05-2-bayesian-wiener
       - 05-3-extensions-roadmap
       - 05-4-mixture-experiments
-  - title: "Simulation study (article §2)"
+  - title: Simulation study
     desc: |
       The simulation scenarios of the DeCovarT article.
-      **§2.2** Bivariate toy (J = 2, G = 2): factorial sweep of gene–gene
+      **R1-bivariate-toy** (J = 2, G = 2): factorial sweep of gene–gene
       correlation, mean distance, and composition.
-      **§2.3** Covariance-driven hybrid (J = 3, G = 20): fixed Gram
-      (cosines 0.9 / 0.1), $2^2$ scale-free / cluster-SBM assignments
-      on the mean-collinear types $\times$ three target MixSim
-      average overlaps (precision zeros kept), Shannon $H^{\star}$
-      compositions.
-      **§2.2 (single-cell law)** Bivariate toy on the single-cell model
-      (J = 2, G = 2): known technical scales (oracle or nominal cell
-      count), three cell counts per bulk, the same correlation sweep,
-      three optimisers.
-      **§2.4** Matched core (J = 3, G = 20): population and single-cell
-      laws on the same means, compositions and covariances; **§2.4
-      (continued)** reference estimation: how much of that covariance
-      survives a regularised estimate.
+      **R3-bivariate-single-cell** (J = 2, G = 2): known technical scales
+      (oracle or nominal cell count), three cell counts per bulk, the same
+      correlation sweep, three optimisers.
+      **R2-advanced-simulation** (J = 4, G = 40 to 160): population and
+      single-cell laws on the same means, compositions and covariances.
       The numbers are those of the article's Results subsections.
     contents:
       - R1-bivariate-toy
-      - R2-covariance-driven
       - R3-bivariate-single-cell
-      - R2-matched-core
-      - R4-reference-estimation
+      - R2-advanced-simulation
   - title: Supplementary appendix
     desc: |
       Regular-case MLE checks in the open simplex, identifiability
@@ -600,7 +544,9 @@ redirects:
   - ["articles/theory-decovart-extensions-roadmap.html", "articles/05-3-extensions-roadmap.html"]
   - ["articles/theory-mixture-regression-applications.html", "articles/05-4-mixture-experiments.html"]
   - ["articles/fig02-bivariate-toy.html", "articles/R1-bivariate-toy.html"]
-  - ["articles/fig03-covariance-driven.html", "articles/R2-covariance-driven.html"]
+  - ["articles/fig03-covariance-driven.html", "articles/R2-advanced-simulation.html"]
+  - ["articles/R2-covariance-driven.html", "articles/R2-advanced-simulation.html"]
+  - ["articles/R2-matched-core.html", "articles/R2-advanced-simulation.html"]
   - ["articles/fig05-single-cell-hierarchical.html", "articles/S7-single-cell-network-driven.html"]
   - ["articles/R4-single-cell-hierarchical.html", "articles/S7-single-cell-network-driven.html"]
   - ["articles/supp-S1-identifiability.html", "articles/S1-identifiability.html"]

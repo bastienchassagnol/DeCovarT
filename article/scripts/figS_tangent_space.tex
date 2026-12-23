@@ -1,0 +1,82 @@
+% Supplementary figure (Appendix C): tangent space, projection and congruence
+% for J = 3 cell types. Our own schematic; the constrained Cramer-Rao bound
+% it illustrates is that of Stoica and Ng (1998, IEEE SPL 5:177-179).
+% Brief: left, the simplex in R^3, an estimate p_hat, the tangent plane
+% T = {t : 1't = 0} through it with its orthonormal Helmert basis b1, b2, a
+% direction d = (0.1, 0.5, 0.3) outside T and its orthogonal projection
+% B B'd = (-0.2, 0.2, 0) (dashed), the residual 0.3 * 1 along 1 (dotted). Right, the 95% ellipse of the quadratic form
+% u' B'IB u in the tangent coordinates u = B't, for the illustrative
+% B'IB = [[4, 1.5], [1.5, 2]] (eigenvalues 4.803 and 1.197, chi2_2 = 5.991).
+% Arrows are directions (vectors). Reading order: left to right.
+% Build, from article/scripts (SVG first, latex-scientific rule):
+%   lualatex -interaction=nonstopmode -halt-on-error \
+%     -output-directory=../figs figS_tangent_space.tex
+%   qpdf --qdf --object-streams=disable figS_tangent_space.pdf q.pdf
+%   sed 's/STIXTwoMath-Regular/STIXTwoMathOutlined/g' q.pdf > src.pdf
+%   inkscape src.pdf --pages=1 --pdf-font-strategy=draw-missing \
+%     --export-plain-svg -o edit.svg
+%   inkscape edit.svg --export-text-to-path --export-plain-svg \
+%     -o ../figs/figS_tangent_space.svg
+%   inkscape ../figs/figS_tangent_space.svg --export-type=pdf \
+%     -o ../figs/figS_tangent_space.pdf
+% Every label is mathematics, so the editable and portable SVGs coincide;
+% only the portable SVG is kept.
+\documentclass[border=1pt]{standalone}
+\usepackage{iftex}
+\ifPDFTeX
+  \PackageError{figS}{Use LuaLaTeX}{}
+\fi
+\usepackage{amsmath}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmathfont{STIX Two Math}
+\setmainfont{TeX Gyre Heros}[Ligatures=CommonOff]
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{ink}{HTML}{1C2B24}
+\definecolor{muted}{HTML}{6B7280}
+\definecolor{simplex}{HTML}{E5E7EB}
+\definecolor{basis}{HTML}{0072B2}
+\definecolor{dir}{HTML}{D55E00}
+\begin{document}
+\begin{tikzpicture}[font=\footnotesize, text=ink,
+  vec/.style={-{Stealth[length=2mm]}, semithick}]
+  % --- Left panel: oblique projection of R^3 (p1 lower left, p2 right, p3 up)
+  \begin{scope}[x={(-14mm,-9mm)}, y={(30mm,0mm)}, z={(0mm,30mm)}]
+    \draw[muted, -{Stealth[length=1.6mm]}] (0,0,0) -- (1.25,0,0)
+      node[below left] {$p_{1}$};
+    \draw[muted, -{Stealth[length=1.6mm]}] (0,0,0) -- (0,1.25,0)
+      node[right] {$p_{2}$};
+    \draw[muted, -{Stealth[length=1.6mm]}] (0,0,0) -- (0,0,1.25)
+      node[above] {$p_{3}$};
+    \filldraw[fill=simplex, draw=muted] (1,0,0) -- (0,1,0) -- (0,0,1) -- cycle;
+    \coordinate (p) at (0.45,0.35,0.20);
+    % Orthonormal Helmert basis of T, scaled by 0.3 for display.
+    \draw[vec, basis] (p) -- ++(0.212,-0.212,0) node[below] {$\symbfit{b}_{1}$};
+    \draw[vec, basis] (p) -- ++(0.122,0.122,-0.245)
+      node[right] {$\symbfit{b}_{2}$};
+    % Direction d outside T, its projection B B'd and the residual along 1.
+    \draw[vec, dir] (p) -- ++(0.10,0.50,0.30) coordinate (dtip)
+      node[above] {$\symbfit{d}$};
+    \draw[vec, dir, dashed] (p) -- ++(-0.20,0.20,0.00) coordinate (ptip)
+      node[below right] {$\symbf{B}\symbf{B}^{\top}\symbfit{d}$};
+    \draw[muted, dotted, thick] (dtip) -- (ptip);
+    \fill[ink] (p) circle[radius=0.9pt] node[below left=-1pt] {$\hat{\symbfit{p}}$};
+    \node[muted, align=center] at (0.0,-0.50,0.92)
+      {$\mathcal{T}=\{\symbfit{t}:\symbf{1}^{\top}\symbfit{t}=0\}$};
+  \end{scope}
+  % --- Right panel: the congruence B'IB as an ellipse in u = B't ----------
+  \begin{scope}[shift={(68mm,4mm)}, x=8mm, y=8mm]
+    \draw[muted, -{Stealth[length=1.6mm]}] (-3,0) -- (3,0) node[right] {$u_{1}$};
+    \draw[muted, -{Stealth[length=1.6mm]}] (0,-2.6) -- (0,2.8) node[above] {$u_{2}$};
+    \draw[basis, thick, rotate=118.2] (0,0) ellipse[x radius=2.237,
+      y radius=1.117];
+    \fill[ink] (0,0) circle[radius=0.9pt] node[below right] {$\hat{\symbfit{u}}$};
+    \node[align=center] at (0,-3.35)
+      {$(\symbfit{u}-\hat{\symbfit{u}})^{\top}\symbf{B}^{\top}
+      \symbf{I}\symbf{B}\,(\symbfit{u}-\hat{\symbfit{u}})
+      =\chi^{2}_{2;\,0.95}$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

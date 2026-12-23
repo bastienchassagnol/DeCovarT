@@ -1,7 +1,30 @@
 # DeCovarT 3.0.0
 
+## New features
+
+* `propagate_reference_single_cell()` propagates the error of an estimated
+  reference into the intervals of the single-cell model: it redraws the
+  reference moments, refits every bulk, adds the variance of the refits and
+  corrects their mean shift.
+
 ## Breaking changes
 
+* `deconvolute_single_cell()`, `bootstrap_single_cell()` and
+  `propagate_reference_single_cell()` fit by L-BFGS-B by default, instead of
+  Newton-Raphson: `optimiser = c("lbfgsb", "newton", "marquardt")`. Both
+  solvers reach the same estimate when it lies inside the simplex. L-BFGS-B
+  is faster, and it returns an exact zero for an absent cell type; such a fit
+  has no ILR coordinates, so `rho` and the covariances are `NA` (the
+  covariances were `NULL`). Use `optimiser = "newton"` when the ILR
+  coordinates are needed, as before `fit_composition_groups()`. The Wald,
+  ILR, Firth and profile intervals and the likelihood-ratio tests still use
+  Newton-Raphson. The bootstraps allow 100 iterations per refit instead of 40.
+* `fit_composition_groups()` and `test_composition_groups()` estimate one
+  between-sample variance per group by default
+  (`covariance = "spherical_group"`) instead of one variance for both groups
+  (`covariance = "spherical"`).
+* In `run_simulation_benchmark()`, the bootstrap intervals of the single-cell
+  model refit by L-BFGS-B unless `ci$optimiser` names another solver.
 * Population-level functions are renamed with a `_population` suffix, with
   no alias, so that a population function cannot be mistaken for its
   single-cell counterpart: `fit_decovart()` -> `fit_population()`,
@@ -109,6 +132,10 @@
 
 ## Vignettes
 
+* The covariance-driven scenario (§2.3: article R2-covariance-driven,
+  `scripts/fig03_variance_covariance_driven.R` and its plot books) is
+  removed: the matched core (§2.4) replaces it. The former URLs redirect to
+  the matched core.
 * The single-cell scenario with two lineages (former §2.5) is archived as
   appendix S7, with the technical stress test planned on top of the
   matched core; appendix S9 plans the hierarchical bridge.
@@ -147,9 +174,8 @@
   comparisons; 05-3 links its composition regression to the two-arm
   contrasts and summarises `imply` for repeated bulks of one individual.
 * Simulation vignettes are numbered by the article subsection they
-  support: §2.2 (bivariate toy, and its single-cell law), §2.3
-  (covariance-driven scenario), §2.4 (matched core, and its continuation
-  on reference estimation).
+  support: §2.2 (bivariate toy, and its single-cell law) and §2.4 (matched
+  core, and its continuation on reference estimation).
 * Ledger checks V55 (model class, scales, information, MEAD, ReDeconv,
   random labels, Markov versus dependency graphs) and V56 (signature
   spillover and compensation).

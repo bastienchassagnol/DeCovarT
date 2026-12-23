@@ -24,8 +24,8 @@ restricted_mle_single_cell(
 
 \item{fixed}{Named ratios held fixed, as in \code{\link[=restricted_mle_population]{restricted_mle_population()}}.}
 
-\item{epsilon}{Relative function and step tolerances passed to
-\code{\link[stats:nlminb]{stats::nlminb()}}.}
+\item{epsilon}{Relative tolerance on the log-likelihood (L-BFGS-B), or on
+the log-likelihood and the step (Newton, Marquardt-Levenberg).}
 
 \item{itmax}{Maximum number of iterations.}
 
@@ -38,10 +38,12 @@ A list with \code{coefficients} (the fitted composition), \code{loglik},
 }
 \description{
 Profiles the two technical scales out. Without \code{fixed}, this is
-\code{\link[=deconvolute_single_cell]{deconvolute_single_cell()}}. With \code{fixed}, the free block is an ILR
-chart of the remaining face, so a coordinate can be held at zero, and
-it is fitted by Newton-Raphson on the profile log-likelihood with the
-PORT trust region of \code{\link[stats:nlminb]{stats::nlminb()}}, as \code{\link[=restricted_mle_population]{restricted_mle_population()}}.
+\code{\link[=deconvolute_single_cell]{deconvolute_single_cell()}} with \code{optimiser = "newton"}, so that both
+fits of a likelihood ratio use the same solver. With \code{fixed}, the free
+block is an ILR transformation of the remaining face, so a coordinate can
+be held at zero, and it is fitted by Newton-Raphson on the profile
+log-likelihood with the PORT trust region of \code{\link[stats:nlminb]{stats::nlminb()}}, as
+\code{\link[=restricted_mle_population]{restricted_mle_population()}}.
 
 With \code{mean_scale} and \code{variance_scale}, the scales are known and held
 at those values under both the full and the restricted fit, so the
@@ -72,6 +74,7 @@ Other decovart_inference:
 \code{\link[=lrt_population]{lrt_population()}},
 \code{\link[=lrt_single_cell]{lrt_single_cell()}},
 \code{\link[=multistart_population]{multistart_population()}},
+\code{\link[=propagate_reference_single_cell]{propagate_reference_single_cell()}},
 \code{\link[=reference_bootstrap_population]{reference_bootstrap_population()}},
 \code{\link[=reference_bootstrap_single_cell]{reference_bootstrap_single_cell()}},
 \code{\link[=restricted_mle_population]{restricted_mle_population()}}

@@ -35,7 +35,7 @@ mixture fitted by
 [`deconvolute_single_cell()`](../reference/deconvolute_single_cell.html):
 one bulk sample, one single-cell reference, a composition on the
 simplex and two scale factors estimated with it. The model, the
-closed-form scales and the profile Newton fit are in the
+closed-form scales and the two solvers are in the
 [single-cell generative and optimisation vignette](02-1-single-cell-generative-optimisation.html#sec-profile-newton).
 The population-level counterpart, with the regularity conditions, the
 three first-order tests and the boundary theory that this vignette
@@ -568,10 +568,12 @@ with the scales concentrated out. The theory and the chi-bar-square
 weights are in the
 [population inference vignette](01-2-population-inference.html#sec-boundary).
 
-The L-BFGS-B branch of `deconvolute_single_cell()` can return an exact
-zero. There the ILR coordinates, the Wald covariances and the Wald and
-ILR intervals are undefined (`NA`); the profile interval and the
-boundary test are the procedures that remain valid.
+`deconvolute_single_cell()`, which maximises by L-BFGS-B by default, can
+return an exact zero. There the ILR coordinates and the Wald covariances are
+undefined (`NA`). `confint_single_cell()` refits by Newton–Raphson, whose
+estimate stays inside the simplex, but its Wald and ILR intervals are
+uninformative next to a face; the profile interval and the boundary test are
+the procedures that remain valid.
 
 ## Several absent types {#sec-sc-tests-several}
 
@@ -677,9 +679,6 @@ Tuning $\lambda$ on the bulk samples that are then deconvolved is a form of
 unsupervised domain adaptation, not independent validation, and the
 interval widths do not correct for that selection.
 
-The reference-estimation experiment ([§2.4, reference estimation](R4-reference-estimation.html))
-measures these effects on known covariances: the error of each estimator
-against $C_j$ and $G$, and what it costs the composition.
 
 ## Parametric bootstrap at fixed parameters {#sec-sc-fixed-parameter-bootstrap}
 
@@ -1010,8 +1009,9 @@ singular on a face for the same reason.
 centred empirical covariance has rank at most $N_d-1=2$; pooled over two
 arms, at most $N-2=4$. An unrestricted $\boldsymbol{\Xi}_d$ is not
 estimable for $J-1>2$. Three structures are used, from one to $J-1$
-parameters: $\tau^2\mathbf{I}$, $\tau_d^2\mathbf{I}$ (one per arm), and a
-common diagonal. With $\tau^2\mathbf{I}$ the two nulls of
+parameters: $\tau^2\mathbf{I}$, $\tau_d^2\mathbf{I}$ (one per arm, the
+default of `fit_composition_groups()`, because nothing says that both arms
+vary equally), and a common diagonal. With $\tau^2\mathbf{I}$ the two nulls of
 @sec-sc-groups-estimands coincide; with $\tau_d^2\mathbf{I}$ they do not.
 
 **Reference laws.** The likelihood-ratio statistic
@@ -1180,7 +1180,7 @@ the law of the compositions; "multinomial" is kept for cell counts
 
 | Step | Function |
 |:--|:--|
-| per-bulk $\hat{\boldsymbol{\rho}}_i$, $\boldsymbol{U}_i$ | `deconvolute_single_cell()` (`rho`, `vcov_rho`) |
+| per-bulk $\hat{\boldsymbol{\rho}}_i$, $\boldsymbol{U}_i$ | `deconvolute_single_cell(optimiser = "newton")` (`rho`, `vcov_rho`) |
 | arm means @eq-sc-groups-mean | `mean_composition_logistic_normal()`, `standard_normal_nodes()` |
 | two-level fit, Gaussian or integrated marginal | `fit_composition_groups()`, `integration_nodes_single_cell()` |
 | omnibus test, $\chi^2$ or bootstrap | `test_composition_groups()` |
