@@ -10,6 +10,10 @@
 # none of them, so pak builds MEAD before those packages exist. This job
 # uses the same container image, installs those packages first, then runs
 # the image check script.
+#
+# pak maps R 4.6 to Bioconductor 3.23, whose BiocParallel 1.46.0 still
+# vendors Boost 1.87 headers and does not compile against BH 1.93.
+# Bioconductor 3.24 ships BiocParallel 1.48.1, which does.
 name: pkgcheck
 
 concurrency:
@@ -40,6 +44,12 @@ jobs:
       )
     permissions:
       issues: write
+    env:
+      # The container ships a stale GitHub PAT; remotes and pak need a
+      # live one for GitHub packages such as vashr and MEAD.
+      GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
+      GITHUB_TOKEN: ${{ github.token }}
+      R_BIOC_VERSION: "3.24"
     container:
       image: ghcr.io/ropensci-review-tools/pkgcheck-action:latest
       # The image entrypoint is the check script; override it so later
@@ -50,12 +60,10 @@ jobs:
         with:
           fetch-depth: 0
 
-      # Same undeclared MEAD imports as R-CMD-check.yaml.
+      # Same undeclared MEAD imports as R-CMD-check.yaml, plus
+      # BiocParallel from the Bioconductor 3.24 binary so pak does not
+      # rebuild 1.46.0 from source.
       - name: Install packages MEAD loads but does not declare
-        env:
-          # The container ships a stale GitHub PAT; remotes needs a live one
-          # to install vashr from GitHub.
-          GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
         shell: Rscript {0}
         run: |
           options(repos = c(CRAN = "https://cloud.r-project.org"))
@@ -64,15 +72,13 @@ jobs:
               "ashr", "SQUAREM", "BiocManager", "remotes")
           )
           BiocManager::install(
-            c("SingleCellExperiment", "qvalue"),
+            c("SingleCellExperiment", "qvalue", "BiocParallel"),
             update = FALSE,
             ask = FALSE
           )
           remotes::install_github("mengyin/vashr", upgrade = "never")
 
       - name: Run pkgcheck
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
         run: Rscript /check.R
 
       # /check.R records failures in its status output; the composite
