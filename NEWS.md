@@ -6,6 +6,23 @@
   reference into the intervals of the single-cell model: it redraws the
   reference moments, refits every bulk, adds the variance of the refits and
   corrects their mean shift.
+* `deconvolute_mead(intervals = TRUE)` returns the sandwich interval of MEAD
+  on the scale of cell proportions. `deconvolute_bayesprism(intervals = TRUE)`
+  returns credible intervals from the posterior draws of its final Gibbs
+  sampler, and its argument `mean_signature_matrix` converts transcript shares
+  to cell proportions. `deconvolute_rnasieve(interval = )` chooses between the
+  Godambe interval on all genes (default), the released one and the Fisher one.
+* `confint_profile_single_cell()` starts every restricted fit from the full
+  estimate and brackets each end point from the estimate outwards. The bounds
+  are unchanged; the function is about three times faster.
+
+## Bug fixes
+
+* `fixed_cell_counts()` keeps the names of its proportions.
+* `run_competitor_batch()` and `deconvolute_mead()` stop when the reference has
+  a single individual, since MEAD weights genes by their variance between
+  individuals. The batch runner returns MEAD estimates as cell proportions,
+  no longer as shares of panel transcripts.
 
 ## Breaking changes
 

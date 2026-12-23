@@ -113,6 +113,70 @@ test_that("MEAD returns proportions", {
   expect_type(attr(est, "note"), "character")
 })
 
+test_that("MEAD intervals are on the scale of the cell proportions", {
+  skip_on_cran()
+  skip_if_not_installed("MEAD")
+  skip_if_not_installed("vashr")
+  skip_if_not_installed("Rfast")
+  skip_if_not_installed("SingleCellExperiment")
+  fx <- competitor_fixture()
+  fit <- function(...) {
+    deconvolute_mead(
+      fx$bulk,
+      fx$counts,
+      fx$cell_type,
+      fx$individual,
+      fx$mu,
+      ...
+    )
+  }
+  est <- fit(intervals = TRUE)
+  expect_true(all(attr(est, "lower") <= est & est <= attr(est, "upper")))
+  expect_null(attr(fit(), "lower"))
+
+  # Independent route: transcript shares q of the released MEAD(), converted
+  # to p = (q / s) / sum(q / s). For two types dp_1/dq_1 = p_1 p_2 / (q_1 q_2),
+  # and the standard errors of q_1 and p_1 are related by that factor.
+  released <- .fit_mead(
+    fx$bulk,
+    t(fx$counts),
+    fx$cell_type,
+    fx$individual,
+    fx$types
+  )$fit
+  q <- released$p_hat[fx$types, ]
+  p <- .shares_to_cells(q, colSums(fx$mu))
+  expect_equal(unclass(est), p, ignore_attr = TRUE, tolerance = 1e-8)
+  se <- released$p_hat_se["A", ] * p["A", ] * p["B", ] / (q["A", ] * q["B", ])
+  upper <- pmin(p["A", ] + stats::qnorm(0.975) * se, 1)
+  expect_equal(attr(est, "upper")["A", ], upper, tolerance = 1e-8)
+
+  expect_error(
+    deconvolute_mead(fx$bulk, fx$counts, fx$cell_type, rep("one", 60), fx$mu),
+    "two reference individuals"
+  )
+})
+
+# deconvolute_bayesprism() itself stops when the draws do not average to the
+# posterior mean of BayesPrism, so one fit covers that check.
+test_that("BayesPrism returns credible intervals on cell proportions", {
+  skip_on_cran()
+  skip_if_not_installed("BayesPrism")
+  fx <- competitor_fixture()
+  utils::capture.output(
+    est <- suppressWarnings(suppressMessages(deconvolute_bayesprism(
+      fx$bulk,
+      fx$counts,
+      fx$cell_type,
+      seed = 7L,
+      intervals = TRUE,
+      mean_signature_matrix = fx$mu
+    )))
+  )
+  expect_proportions(est, fx$types, colnames(fx$bulk))
+  expect_true(all(attr(est, "lower") < est & est < attr(est, "upper")))
+})
+
 test_that("RNA-Sieve returns proportions and intervals", {
   skip_on_cran()
   skip_if(Sys.which("uv") == "", "uv is not installed")
@@ -120,6 +184,15 @@ test_that("RNA-Sieve returns proportions and intervals", {
   est <- deconvolute_rnasieve(fx$bulk, fx$counts, fx$cell_type)
   expect_proportions(est, fx$types, colnames(fx$bulk))
   expect_identical(dim(attr(est, "lower")), dim(est))
+  released <- deconvolute_rnasieve(
+    fx$bulk,
+    fx$counts,
+    fx$cell_type,
+    interval = "released"
+  )
+  # Well-conditioned Hessian: rnasieve does not subsample, so its released
+  # interval is the Godambe interval on all genes.
+  expect_equal(released, est, tolerance = 1e-6)
   expect_null(
     attr(
       deconvolute_rnasieve(fx$bulk, fx$counts, fx$cell_type, intervals = FALSE),

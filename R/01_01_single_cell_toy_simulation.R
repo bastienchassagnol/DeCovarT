@@ -260,6 +260,7 @@ fixed_cell_counts <- function(n, p) {
   if (length(n) != 1L || is.na(n) || n < 1L) {
     stop("`n` must be a positive integer.", call. = FALSE)
   }
+  types <- names(p)
   p <- as.numeric(p)
   if (any(!is.finite(p)) || any(p < 0) || abs(sum(p) - 1) > 1e-6) {
     stop("`p` must be a nonnegative composition summing to 1.", call. = FALSE)
@@ -272,5 +273,5 @@ fixed_cell_counts <- function(n, p) {
     take <- order_rest[seq_len(left)]
     counts[take] <- counts[take] + 1
   }
-  stats::setNames(as.integer(counts), names(p))
+  stats::setNames(as.integer(counts), types)
 }

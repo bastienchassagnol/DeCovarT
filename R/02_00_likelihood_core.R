@@ -256,7 +256,16 @@
 #'   `convergence` (`code`, `iterations`, `message`, `rdm`).
 #'
 #' @noRd
-.fit_on_face <- function(nms, fixed, loglik, score, hessian, epsilon, itmax) {
+.fit_on_face <- function(
+  nms,
+  fixed,
+  loglik,
+  score,
+  hessian,
+  epsilon,
+  itmax,
+  start = NULL
+) {
   n_celltypes <- length(nms)
   idx <- match(names(fixed), nms)
   if (length(fixed) > 0L && (is.null(names(fixed)) || anyNA(idx))) {
@@ -310,8 +319,15 @@
       )
     ))
   }
+  # Floor a warm start off the faces: the ILR score vanishes there.
+  z_start <- if (is.null(start)) {
+    rep(0, length(free) - 1L)
+  } else {
+    warm <- pmax(as.numeric(start)[free], 1e-3)
+    isometric_log_ratio(warm / sum(warm))
+  }
   fit <- .newton_ilr(
-    rep(0, length(free) - 1L),
+    z_start,
     objective = function(z) loglik(assemble(z)),
     gradient = function(z) {
       .ilr_gradient(z, remaining * score(assemble(z))[free])

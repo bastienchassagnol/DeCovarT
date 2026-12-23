@@ -318,11 +318,36 @@ confint_profile_population <- function(
   if (at_face < 0) {
     return(face)
   }
+  # Bracket outwards from the estimate: the end point is close to it, and the
+  # face is a poor end of the bracket (a steep, curved deviance).
+  inner <- estimate
+  f_inner <- at_estimate
+  step <- 0.01
+  repeat {
+    outer <- estimate + sign(face - estimate) * step
+    if (step >= abs(face - estimate)) {
+      outer <- face
+      f_outer <- at_face
+      break
+    }
+    f_outer <- value(outer)
+    if (is.na(f_outer)) {
+      return(NA_real_)
+    }
+    if (f_outer >= 0) {
+      break
+    }
+    inner <- outer
+    f_inner <- f_outer
+    step <- 2 * step
+  }
+  ends <- order(c(inner, outer))
   tryCatch(
     stats::uniroot(
       deviance,
-      lower = min(estimate, face),
-      upper = max(estimate, face),
+      interval = c(inner, outer)[ends],
+      f.lower = c(f_inner, f_outer)[ends][1L],
+      f.upper = c(f_inner, f_outer)[ends][2L],
       tol = 1e-8
     )$root,
     error = function(e) NA_real_

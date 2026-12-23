@@ -419,21 +419,21 @@ confint_profile_single_cell <- function(
   } else {
     stats::qchisq(level, df = 1L)
   }
+  checked <- .check_single_cell_inputs(
+    y,
+    mean_signature_matrix,
+    Sigma,
+    scales_known = !is.null(mean_scale) && !is.null(variance_scale)
+  )
+  objective <- .single_cell_objective(
+    checked$y,
+    checked$mean,
+    Sigma,
+    mean_scale,
+    variance_scale
+  )
+  nms <- names(full$coefficients)
   if (!is.null(contrast)) {
-    checked <- .check_single_cell_inputs(
-      y,
-      mean_signature_matrix,
-      Sigma,
-      scales_known = !is.null(mean_scale) && !is.null(variance_scale)
-    )
-    objective <- .single_cell_objective(
-      checked$y,
-      checked$mean,
-      Sigma,
-      mean_scale,
-      variance_scale
-    )
-    nms <- names(full$coefficients)
     intervals <- vapply(
       seq_len(nrow(contrast)),
       function(k) {
@@ -468,15 +468,16 @@ confint_profile_single_cell <- function(
     function(celltype) {
       p_hat <- full$coefficients[[celltype]]
       deviance <- function(value) {
-        restricted <- restricted_mle_single_cell(
-          y,
-          mean_signature_matrix,
-          Sigma,
+        # Start every restricted fit from the full estimate.
+        restricted <- .fit_on_face(
+          nms,
           fixed = stats::setNames(value, celltype),
+          loglik = objective$loglik,
+          score = objective$score,
+          hessian = objective$hessian,
           epsilon = epsilon,
           itmax = itmax,
-          mean_scale = mean_scale,
-          variance_scale = variance_scale
+          start = full$coefficients
         )
         2 * (full$loglik - restricted$loglik) - cutoff
       }
