@@ -1,5 +1,12 @@
 # Package conventions (DeCovarT)
 
+```yaml
+# read by agent-sync install-project
+packs:
+  - r-package-article
+project_rules: copy
+```
+
 ## Scope
 
 No unrelated tasks (docs, commits, refactors) unless asked; new non-trivial logic still gets one small test (`ponytail`), and exported functions their smoke tests. British English in prose. Repository-specific, rarely needed material is in `dev/package-dev-notes.md` (CRAN incoming lessons, CRAN Cookbook, GitHub Actions, pkgdown, load hooks, Roxygen, testing, plotting, bibliography streams, Nature Methods limits, scientific review). Read the relevant section on demand. Generic R, Python, Quarto and writing guidance comes from the bundle rules.
@@ -42,7 +49,7 @@ No unrelated tasks (docs, commits, refactors) unless asked; new non-trivial logi
 
 Say "omnibus test" for the per-gene test of the cell-type effect in gene selection, not "ANOVA" or "Welch". The reference law is a detail of that test: the one applied is a permutation test with Welch's heteroscedastic statistic, chosen over the asymptotic chi-square likelihood-ratio test, a one-way ANOVA and a quasi-likelihood F test; name one-way ANOVA only where a figure illustrates that specific test.
 
-### Lexicon (article, vignettes, slides)
+### Lexicon (article, vignettes, slides, roxygen documentation)
 
 One term per concept, used everywhere in new prose. `article/glossary.tex` defines each term and groups its synonyms; it is printed as the Lexicon appendix of `decovart-appendix.pdf` (label `app:lexicon`).
 

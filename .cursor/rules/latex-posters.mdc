@@ -49,6 +49,10 @@ A0 portrait is a default, not a rule.
 
 - Vector PDF for plots and schematics: R figures as SVG then PDF
   (`data-visualisation`), TikZ through the SVG-first workflow.
+- Composited raster→vector illustration panels: `scientific-figures` and
+  per-project `scripts/unlimited-svg/` (trace or semantic redraw). Do not
+  vectorise micrographs or other evidence photos without explicit reason and
+  honest caption wording.
 - Rasters (micrographs, photos): at least 300 PPI at placed size; check with
   `pdfimages -list`.
 - `\includegraphics[width=0.85\linewidth]` as a start, not a maximum.

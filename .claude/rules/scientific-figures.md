@@ -20,11 +20,19 @@ Try these in order. Stop at the first one that works.
    licence. For each candidate, give the page URL, the direct image URL, the
    licence, the author and a one-line attribution. Do not download anything
    until the user picks one.
-2. **Draw it in code**, following the repository's figure scripts and seeds:
+2. **Trace raster to SVG (optional).** When a compositing panel is a raster
+   (icon, diagram scan, illustration) and code redraw is impractical: flat
+   logos → per-project **VTracer** (`scripts/unlimited-svg/bootstrap-trace.sh`)
+   or Inkscape Trace Bitmap; harder layouts → semantic path from
+   `code-knowledge/templates/unlimited-svg` (local GPU Unlimited-SVG → Claude
+   multimodal prompt → HF Space, non-confidential only). Keep the source
+   image, `method.txt`, and reviewed SVG under `assets/figures/<stem>/`.
+   Never for data plots or measurement evidence.
+3. **Draw it in code**, following the repository's figure scripts and seeds:
    - data plots: R (`ggplot2`) or OJS/D3 in Quarto (`data-visualisation`;
      SVG first, the PDF for LaTeX is made from the SVG);
    - schematics, pipelines, outlines: see the next section.
-3. **Generate it, last resort, illustration only.** When neither works, the
+4. **Generate it, last resort, illustration only.** When neither works, the
    session's image generator may draw a decorative or conceptual
    illustration. Label it as generated in the caption and the alt text. Never
    generate data figures, micrographs, gels, structures, maps or anything
