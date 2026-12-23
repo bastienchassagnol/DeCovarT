@@ -10,7 +10,7 @@
 # covariance (divisor C_j) of the cells of type j, so the oracle scale factors
 # are c = phi = n.
 
-LAMBDA_GRID <- c(0.1, 0.25, 0.375, 0.5, 0.625, 0.75, 0.9, 1)
+LAMBDA_GRID <- c(0.01, 0.05, 0.1, 0.25, 0.375, 0.5, 0.625, 0.75, 0.9, 1)
 
 #' Panel: the genes that pass the omnibus test, ranked by the share of the
 #' deviance that the cell type explains, the first `size` kept.
@@ -103,9 +103,10 @@ compositions <- function(types, independent, sister, share = 0.7) {
   )
 }
 
-#' Panel size, the same at both resolutions: on the pilot the error of
-#' DeCovarT was the same at 500, 1,000 and 1,500 genes, and the time of one fit
-#' grew with the cube of the number of genes.
+#' Panel size, the same at both resolutions. In the pilot (9 fine scenarios,
+#' 5 pseudo-bulks each), 1,000 genes gave a root mean squared error up to 17%
+#' lower than 500, for a fit 6 times longer; the profile intervals of the full
+#' design are out of reach at that size.
 PANEL_SIZE <- 500L
 
 #' One DeCovarT fit as a plain list; an error gives `NA` proportions.

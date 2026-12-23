@@ -9,8 +9,8 @@
 %   - inst/REFERENCES.bib          (package / Quarto vignettes)
 % Software tools belong in packages.bib (see generate_packages_bib.R),
 % not in this file. Do not add vignette-local .bib files.
-% Enrich incomplete entries (default home environment): python3 scripts/curate_bibliography/bib_enrich.py
-% Clean / check with: python3 scripts/curate_bibliography/check_bibliography.py [--clean]
+% Enrich incomplete entries: uv run --project ~/.local/share/curate_bibliography python ~/.local/share/curate_bibliography/bib_enrich.py
+% Clean / check with: python3 ~/.local/share/curate_bibliography/check_bibliography.py --root . [--clean]
 
 @misc{aatbioTSAWorkFlowpng2974x12542020,
   title = {{{TSAWorkFlow}}.Png (2974\texttimes 1254)},
@@ -697,6 +697,17 @@
   doi = {10.1038/s41467-019-08746-5}
 }
 
+@article{brooksGlmmTMBBalancesSpeed2017,
+  title = {{{glmmTMB}} Balances Speed and Flexibility Among Packages for Zero-inflated Generalized Linear Mixed Modeling},
+  author = {Brooks, Mollie E. and Kristensen, Kasper and {van Benthem}, Koen J. and Magnusson, Arni and Berg, Casper W. and Nielsen, Anders and Skaug, Hans J. and M{\"a}chler, Martin and Bolker, Benjamin M.},
+  year = {2017},
+  journal = {The R Journal},
+  volume = {9},
+  number = {2},
+  pages = {378},
+  doi = {10.32614/rj-2017-066}
+}
+
 @article{brownGeneralBlendingModels2015,
   title = {General Blending Models for Data From Mixture Experiments},
   author = {Brown, L. and Donev, A. N. and Bissett, A. C.},
@@ -923,6 +934,17 @@
   journal = {Genome Biology},
   volume = {24},
   doi = {10.1186/s13059-023-02857-5}
+}
+
+@article{chenDeepAutoencoderInterpretable2022,
+  title = {Deep autoencoder for interpretable tissue-adaptive deconvolution and cell-type-specific gene analysis},
+  author = {Chen, Yanshuo and Wang, Yixuan and Chen, Yuelong and Cheng, Yuqi and Wei, Yumeng and Li, Yunxiang and Wang, Jiuming and Wei, Yingying and Chan, Ting-Fung and Li, Yu},
+  year = {2022},
+  journal = {Nature Communications},
+  volume = {13},
+  number = {1},
+  pages = {6735},
+  doi = {10.1038/s41467-022-34550-9}
 }
 
 @article{chenEdgerV4Powerful2025,
@@ -1296,6 +1318,17 @@
   doi = {10.3390/e24070995}
 }
 
+@article{daviesCancerTumorsMetazoa2011,
+  title = {Cancer tumors as Metazoa 1.0: tapping genes of ancient ancestors},
+  author = {Davies, P C W and Lineweaver, C H},
+  year = {2011},
+  journal = {Physical Biology},
+  volume = {8},
+  number = {1},
+  pages = {015001},
+  doi = {10.1088/1478-3975/8/1/015001}
+}
+
 @article{dempsterMaximumLikelihoodIncomplete1977,
   title = {Maximum {{Likelihood}} from {{Incomplete Data Via}} the {{{\emph{EM}}}} {{Algorithm}}},
   author = {Dempster, A. P. and Laird, N. M. and Rubin, D. B.},
@@ -1582,6 +1615,14 @@
   journal = {Bioinformatics},
   volume = {26},
   doi = {10.1093/bioinformatics/btq406}
+}
+
+@misc{etliogluSingleCellRNA2020,
+  title = {Single cell 3' {{RNA}} sequencing of 6 {{Belgian}} colorectal cancer patients},
+  author = {Etlioglu, Hakki Emre and Pomella, Valentina and {van den Bosch}, Ben and Vanhecke, Jasper and Tejpar, Sabine and Boeckx, Bram and Lambrechts, Diether},
+  year = {2020},
+  howpublished = {[dataset] Gene Expression Omnibus, accession GSE144735, \url{https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE144735}},
+  url = {https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE144735}
 }
 
 @article{faComprehensiveBenchmarkingComputational2020,
@@ -2105,6 +2146,17 @@
   pages = {2023.10.10.561733},
   issn = {2692-8205},
   doi = {10.1101/2023.10.10.561733}
+}
+
+@article{guoIDCFInterpretableDeconvolution2026,
+  title = {{{iDCF:}} Interpretable deconvolution of cell fractions via biologically-informed deep learning using {{scRNA-seq}} data},
+  author = {Guo, Hongjiang and Wu, Tingfang and Wang, Wenzheng and Jiang, Yelu and Li, Geng and Nie, Liangpeng and Jia, Yunhua and Quan, Lijun and Huang, Moli and Lyu, Qiang},
+  year = {2026},
+  journal = {PLOS Computational Biology},
+  volume = {22},
+  number = {8},
+  pages = {e1014727},
+  doi = {10.1371/journal.pcbi.1014727}
 }
 
 @article{guSimplifyenrichmentBioconductorPackage2023,
@@ -2665,6 +2717,17 @@
   doi = {10.1093/biomet/69.1.19}
 }
 
+@article{khatriDISSECTDeepSemisupervised2024,
+  title = {{{DISSECT:}} deep semi-supervised consistency regularization for accurate cell type fraction and gene expression estimation},
+  author = {Khatri, Robin and Machart, Pierre and Bonn, Stefan},
+  year = {2024},
+  journal = {Genome Biology},
+  volume = {25},
+  number = {1},
+  pages = {112},
+  doi = {10.1186/s13059-024-03251-5}
+}
+
 @article{kimCellTypespecificTranscriptomics2021,
   title = {Cell Type-Specific Transcriptomics Identifies Neddylation as a Novel Therapeutic Target in Multiple Sclerosis},
   author = {Kim, Kicheol and Pr{\"o}bstel, Anne-Katrin and Baumann, Ryan and Dyckow, Julia and Landefeld, James and Kogl, Elva and Madireddy, Lohith and Loudermilk, Rita and Eggers, Erica L. and Singh, Sneha and Caillier, Stacy J. and Hauser, Stephen L. and Cree, Bruce A. C. and {UCSF MS-EPIC Team} and Schirmer, Lucas and Wilson, Michael R. and Baranzini, Sergio E.},
@@ -2866,6 +2929,26 @@
   doi = {10.1049/iet-ipr.2018.6513}
 }
 
+@misc{laiDECIPHERIntegratesDisentangled2026,
+  title = {{{DECIPHER}} integrates disentangled representation learning and prototype-based cell-type deconvolution across molecular modalities},
+  author = {Lai, Wenpu and Li, Chenyang and Deng, Qin and Zhu, Yue and Liu, Chenyu and Li, Zhenhua and Luo, Oscar Junhong},
+  year = {2026},
+  publisher = {bioRxiv},
+  howpublished = {bioRxiv preprint},
+  doi = {10.64898/2026.09.24.753940}
+}
+
+@article{lamannoRNAVelocitySingle2018,
+  title = {{{RNA}} velocity of single cells},
+  author = {La Manno, Gioele and Soldatov, Ruslan and Zeisel, Amit and Braun, Emelie and Hochgerner, Hannah and Petukhov, Viktor and Lidschreiber, Katja and Kastriti, Maria E. and L{\"o}nnerberg, Peter and Furlan, Alessandro and Fan, Jean and Borm, Lars E. and Liu, Zehua and {van Bruggen}, David and Guo, Jimin and He, Xiaoling and Barker, Roger and Sundstr{\"o}m, Erik and Castelo-Branco, Gon{\c c}alo and Cramer, Patrick and Adameyko, Igor and Linnarsson, Sten and Kharchenko, Peter V.},
+  year = {2018},
+  journal = {Nature},
+  volume = {560},
+  number = {7719},
+  pages = {494--498},
+  doi = {10.1038/s41586-018-0414-6}
+}
+
 @article{lambertZeroInflatedPoisson1992,
   title = {Zero-{Inflated} {Poisson} {Regression}, with an {Application} to {Defects} in {Manufacturing}},
   author = {Lambert, Diane},
@@ -2937,6 +3020,25 @@
   pages = {603--621},
   issn = {0927-5398},
   doi = {10.1016/s0927-5398(03)00007-0}
+}
+
+@article{leeLineagedependentGeneExpression2020,
+  title = {Lineage-dependent gene expression programs influence the immune landscape of colorectal cancer},
+  author = {Lee, Hae-Ock and Hong, Yourae and Etlioglu, Hakki Emre and Cho, Yong Beom and Pomella, Valentina and {Van den Bosch}, Ben and Vanhecke, Jasper and Verbandt, Sara and Hong, Hyekyung and Min, Jae-Woong and Kim, Nayoung and Eum, Hye Hyeon and Qian, Junbin and Boeckx, Bram and Lambrechts, Diether and Tsantoulis, Petros and {De Hertogh}, Gert and Chung, Woosung and Lee, Taeseob and An, Minae and Shin, Hyun-Tae and Joung, Je-Gun and Jung, Min-Hyeok and Ko, Gunhwan and Wirapati, Pratyaksha and Kim, Seok Hyung and Kim, Hee Cheol and Yun, Seong Hyeon and Tan, Iain Bee Huat and Ranjan, Bobby and Lee, Woo Yong and Kim, Tae-You and Choi, Jung Kyoon and Kim, Young-Joon and Prabhakar, Shyam and Tejpar, Sabine and Park, Woong-Yang},
+  year = {2020},
+  journal = {Nature Genetics},
+  volume = {52},
+  number = {6},
+  pages = {594--603},
+  doi = {10.1038/s41588-020-0636-z}
+}
+
+@misc{leeSingleCellRNA2020,
+  title = {Single cell 3' {{RNA}} sequencing of 23 {{Korean}} colorectal cancer patients},
+  author = {Lee, Hae-Ock and Cho, Yong B. and Park, Woong-Yang},
+  year = {2020},
+  howpublished = {[dataset] Gene Expression Omnibus, accession GSE132465, \url{https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE132465}},
+  url = {https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE132465}
 }
 
 @article{li_xie13,
@@ -3190,6 +3292,16 @@
   doi = {10.1002/cyto.990110402}
 }
 
+@article{lomasredondoDeepLearningBased2025,
+  title = {Deep learning based deconvolution methods: A systematic review},
+  author = {Lomas Redondo, Alba and S{\'a}nchez Vel{\'a}zquez, Jose M. and Garc{\'\i}a Tejedor, {\'A}lvaro J. and S{\'a}nchez-Ar{\'e}valo Lobo, V{\'\i}ctor Javier},
+  year = {2025},
+  journal = {Computational and Structural Biotechnology Journal},
+  volume = {27},
+  pages = {2544--2565},
+  doi = {10.1016/j.csbj.2025.05.038}
+}
+
 @article{longUsingHeteroscedasticityConsistent2000,
   title = {Using {{Heteroscedasticity Consistent Standard Errors}} in the {{Linear Regression Model}}, {{HC3}}},
   author = {Long, J. Scott and Ervin, Laurie H.},
@@ -3268,6 +3380,15 @@
   url = {https://doi.org/10.48550/arxiv.1607.08826}
 }
 
+@misc{luTacklingCriticalIssues2025,
+  title = {Tackling Critical Issues in {{scRNA-seq}} Data Normalization and Bulk {{RNA-seq}} Data Cell Type Deconvolution},
+  author = {Lu, Songjian},
+  year = {2025},
+  publisher = {Preprints.org},
+  howpublished = {Preprints.org preprint},
+  doi = {10.20944/preprints202504.0142.v2}
+}
+
 @article{luTranscriptomeSizeMatters2025,
   title = {Transcriptome Size Matters for Single-Cell {{RNA-seq}} Normalization and Bulk Deconvolution},
   author = {Lu, Songjian and Yang, Jiyuan and Yan, Lei and Liu, Jingjing and Wang, Judy Jiaru and Jain, Rhea and Yu, Jiyang},
@@ -3321,6 +3442,17 @@
   doi = {10.1016/j.spl.2015.03.014}
 }
 
+@article{madenLuteEstimatingCell2025,
+  title = {lute: estimating the cell composition of heterogeneous tissue with varying cell sizes using gene expression},
+  author = {Maden, Sean K. and Huuki-Myers, Louise A. and Kwon, Sang Ho and Collado-Torres, Leonardo and Maynard, Kristen R. and Hicks, Stephanie C.},
+  year = {2025},
+  journal = {BMC Genomics},
+  volume = {26},
+  number = {1},
+  pages = {433},
+  doi = {10.1186/s12864-025-11508-x}
+}
+
 @article{maesFACSBasedProteomicsEnables2020,
   title = {{{FACS-Based Proteomics Enables Profiling}} of {{Proteins}} in {{Rare Cell Populations}}},
   author = {Maes, Evelyne and Cools, Nathalie and Willems, Hanny and Baggerman, Geert},
@@ -3367,6 +3499,16 @@
   pages = {150--162},
   isbn = {978-1-4503-3434-1},
   doi = {10.1145/2725494.2725510}
+}
+
+@article{malikBenchmarkingReferencebasedCellular2027,
+  title = {Benchmarking reference-based cellular deconvolution algorithms to predict cell proportions},
+  author = {Malik, Ayesha A. and Alif, Muhtasim Noor and Bratton, Ayla and Sun, Jiao and Li, Qian and Zhang, Wei},
+  year = {2027},
+  journal = {Computational Biology and Chemistry},
+  volume = {126},
+  pages = {109370},
+  doi = {10.1016/j.compbiolchem.2026.109370}
 }
 
 @article{mardiaMaximumLikelihoodEstimation1984,
@@ -3429,6 +3571,17 @@
   journal = {Nature},
   volume = {570},
   doi = {10.1038/s41586-019-1195-2}
+}
+
+@article{maugeCardamomOTMechanisticOptimal2026,
+  title = {{{CardamomOT:}} A mechanistic optimal transport-based framework for gene regulatory network inference, trajectory reconstruction and generative modeling},
+  author = {Maug{\'e}, Yann and Ventre, Elias},
+  year = {2026},
+  journal = {PLOS Computational Biology},
+  volume = {22},
+  number = {10},
+  pages = {e1014838},
+  doi = {10.1371/journal.pcbi.1014838}
 }
 
 @article{maurerExperimentalMicrodissectionEnables2019,
@@ -4459,6 +4612,17 @@
   doi = {10.3390/cancers14184532}
 }
 
+@article{saelensComparisonSinglecellTrajectory2019,
+  title = {A comparison of single-cell trajectory inference methods},
+  author = {Saelens, Wouter and Cannoodt, Robrecht and Todorov, Helena and Saeys, Yvan},
+  year = {2019},
+  journal = {Nature Biotechnology},
+  volume = {37},
+  number = {5},
+  pages = {547--554},
+  doi = {10.1038/s41587-019-0071-9}
+}
+
 @book{salmenMultidimensionalTranscriptomicsProvides2018,
   title = {Multidimensional Transcriptomics Provides Detailed Information about Immune Cell Distribution and Identity in {{HER2}}+ Breast Tumors},
   author = {Salm{\'e}n, Fredrik and Vickovic, Sanja and Larsson, Ludvig and Stenbeck, Linnea and {Vallon-Christersson}, Johan and Ehinger, Anna and Hakkinen, Jari and Borg, Ake and Frisen, Jonas and St{\aa}hl, Patrik and Lundeberg, Joakim},
@@ -4941,6 +5105,16 @@
   doi = {10.1080/01621459.2023.2297467}
 }
 
+@article{sukysCellcycleDependenceBursty2025,
+  title = {Cell-cycle dependence of bursty gene expression: insights from fitting mechanistic models to single-cell {{RNA-seq}} data},
+  author = {Sukys, Augustinas and Grima, Ramon},
+  year = {2025},
+  journal = {Nucleic Acids Research},
+  volume = {53},
+  number = {7},
+  doi = {10.1093/nar/gkaf295}
+}
+
 @article{sunMultiScaleTranscriptomicsRedefining2026,
   title = {Multi-Scale Transcriptomics Redefining the Tumor Immune Microenvironment},
   author = {Sun, Jing and Xiao, Yingxue and Xie, Lingling and Qin, Dan and Zou, Yue and Liu, Yingying and Zhai, Yitong and Zhang, Minyi and Li, Tong and Hao, Youjin and Li, Bo},
@@ -4959,6 +5133,17 @@
   journal = {The Lancet. Oncology},
   volume = {19},
   doi = {10.1016/s1470-2045(18)30413-3}
+}
+
+@article{sunScDesign2TransparentSimulator2021,
+  title = {{{scDesign2:}} a transparent simulator that generates high-fidelity single-cell gene expression count data with gene correlations captured},
+  author = {Sun, Tianyi and Song, Dongyuan and Li, Wei Vivian and Li, Jingyi Jessica},
+  year = {2021},
+  journal = {Genome Biology},
+  volume = {22},
+  number = {1},
+  pages = {163},
+  doi = {10.1186/s13059-021-02367-2}
 }
 
 @article{suppingerMultimodalCharacterizationMurine2023,
@@ -5067,6 +5252,16 @@
   doi = {10.1186/s13059-025-03847-5}
 }
 
+@article{tangModellingCaptureEfficiency2023,
+  title = {Modelling capture efficiency of single-cell {{RNA-sequencing}} data improves inference of transcriptome-wide burst kinetics},
+  author = {Tang, Wenhao and J{\o}rgensen, Andreas Christ S{\o}lvsten and Marguerat, Samuel and Thomas, Philipp and Shahrezaei, Vahid},
+  year = {2023},
+  journal = {Bioinformatics},
+  volume = {39},
+  number = {7},
+  doi = {10.1093/bioinformatics/btad395}
+}
+
 @article{tangNITUMIDNonnegativeMatrix2020,
   title = {{{NITUMID}}: {{Nonnegative}} Matrix Factorization-Based {{Immune-TUmor MIcroenvironment Deconvolution}}},
   author = {Tang, Daiwei and Park, Seyoung and Zhao, Hongyu},
@@ -5110,6 +5305,17 @@
   journal = {BMC Bioinformatics},
   volume = {18},
   doi = {10.1186/s12859-017-1511-5}
+}
+
+@article{teschendorffStatisticalMechanicsMeets2021,
+  title = {Statistical mechanics meets single-cell biology},
+  author = {Teschendorff, Andrew E. and Feinberg, Andrew P.},
+  year = {2021},
+  journal = {Nature Reviews Genetics},
+  volume = {22},
+  number = {7},
+  pages = {459--476},
+  doi = {10.1038/s41576-021-00341-z}
 }
 
 @misc{theottawahospitalHowCyToFOHRI2023,
@@ -5185,6 +5391,17 @@
   number = {3},
   pages = {611--622},
   doi = {10.1111/1467-9868.00196}
+}
+
+@article{trapnellDynamicsRegulatorsCell2014,
+  title = {The dynamics and regulators of cell fate decisions are revealed by pseudotemporal ordering of single cells},
+  author = {Trapnell, Cole and Cacchiarelli, Davide and Grimsby, Jonna and Pokharel, Prapti and Li, Shuqiang and Morse, Michael and Lennon, Niall J and Livak, Kenneth J and Mikkelsen, Tarjei S and Rinn, John L},
+  year = {2014},
+  journal = {Nature Biotechnology},
+  volume = {32},
+  number = {4},
+  pages = {381--386},
+  doi = {10.1038/nbt.2859}
 }
 
 @article{trastullaComputationalEstimationQuality2022,
@@ -5391,6 +5608,17 @@
   doi = {10.1038/s41467-018-08023-x}
 }
 
+@article{wangCategorizationAnalysis162026,
+  title = {Categorization and analysis of 16 computational methods for estimating cell potency from single-cell {{RNA-seq}} data},
+  author = {Wang, Qingyang and Zhai, Zhiqian and Lian, Qiuyu and Song, Dongyuan and Li, Jingyi Jessica},
+  year = {2026},
+  journal = {Cell Systems},
+  volume = {17},
+  number = {12},
+  pages = {101762},
+  doi = {10.1016/j.cels.2026.101762}
+}
+
 @article{wangCellSeparationDielectrophoretic2000,
   title = {Cell {{Separation}} by {{Dielectrophoretic Field-flow-fractionation}}},
   author = {Wang, Xiao-Bo and Yang, Jun and Huang, Ying and Vykoukal, Jody and Becker, Frederick F. and Gascoyne, Peter R. C.},
@@ -5418,6 +5646,17 @@
   pages = {875},
   issn = {1471-2164},
   doi = {10.1186/s12864-024-10728-x}
+}
+
+@article{wangDeepDomainAdversarial2023,
+  title = {Deep domain adversarial neural network for the deconvolution of cell type mixtures in tissue proteome profiling},
+  author = {Wang, Fang and Yang, Fan and Huang, Longkai and Li, Wei and Song, Jiangning and Gasser, Robin B. and Aebersold, Ruedi and Wang, Guohua and Yao, Jianhua},
+  year = {2023},
+  journal = {Nature Machine Intelligence},
+  volume = {5},
+  number = {11},
+  pages = {1236--1249},
+  doi = {10.1038/s42256-023-00737-y}
 }
 
 @article{wangMathematicalModellingTranscriptional2016,
@@ -5654,6 +5893,16 @@
   pages = {1449--1468},
   issn = {1369-7412},
   doi = {10.1093/jrsssb/qkag054}
+}
+
+@article{xiongDeSideUnifiedDeep2024,
+  title = {{{DeSide:}} A unified deep learning approach for cellular deconvolution of tumor microenvironment},
+  author = {Xiong, Xin and Liu, Yerong and Pu, Dandan and Yang, Zhu and Bi, Zedong and Tian, Liang and Li, Xuefei},
+  year = {2024},
+  journal = {Proceedings of the National Academy of Sciences},
+  volume = {121},
+  number = {46},
+  doi = {10.1073/pnas.2407096121}
 }
 
 @article{xuScdetectNovelStatisticalModel2025,

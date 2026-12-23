@@ -11,6 +11,8 @@
 #   methods     comparators to run (all by default, see `runners` below)
 #   resolution  broad, fine            composition  balanced, independent, sister
 #   n_cells     250,1000,4000          n_bulk       100
+#   panel_size  500                    lambda       the grid LAMBDA_GRID
+#   bulk_cells  smc or kul3, the cohort whose cells make the pseudo-bulks
 #   cores       60                     out          output/fig03_simbu_pseudobulk
 #
 # Design: 2 resolutions x 3 compositions x 3 numbers of cells = 18 scenarios,
@@ -40,6 +42,9 @@ out_dir <- arg_value("out", "output/fig03_simbu_pseudobulk")
 in_dir <- "output/fig03_simbu_pseudobulk"
 n_bulk <- as.integer(arg_value("n_bulk", "100"))
 cores <- as.integer(arg_value("cores", "60"))
+panel_size <- as.integer(arg_value("panel_size", PANEL_SIZE))
+bulk_cells <- match.arg(arg_value("bulk_cells", "smc"), c("smc", "kul3"))
+lambda_grid <- as.numeric(arg_value("lambda", LAMBDA_GRID))
 repro <- arg_value("repro", "../DeCovarT_reproducibility")
 dir.create(file.path(out_dir, "fits"), recursive = TRUE, showWarnings = FALSE)
 
@@ -88,7 +93,7 @@ inputs <- lapply(
   stats::setNames(nm = unique(design$resolution)),
   function(res) {
     panel <- readRDS(file.path(in_dir, paste0("panel_", res, ".rds")))
-    genes <- select_panel(panel, PANEL_SIZE)
+    genes <- select_panel(panel, panel_size)
     counts <- smc$counts[genes, ]
     type <- factor(smc$cells[[res]])
     list(
@@ -154,7 +159,7 @@ if ("decovart" %in% stages) {
     mu <- inputs[[res]]$moments$mu
     # One job per scenario, shrinkage intensity and pseudo-bulk.
     fits <- list()
-    for (lambda in LAMBDA_GRID) {
+    for (lambda in lambda_grid) {
       sigma <- shrink_moments(inputs[[res]]$moments, lambda)
       jobs <- expand.grid(
         b = seq_len(n_bulk),
@@ -488,7 +493,7 @@ if ("tables" %in% stages) {
       status = bind("status"),
       lambda = bind("lambda"),
       moments = lapply(inputs, function(x) x$moments),
-      panel_size = PANEL_SIZE,
+      panel_size = panel_size,
       n_bulk = n_bulk,
       session = utils::sessionInfo()
     ),

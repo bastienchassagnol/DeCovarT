@@ -3765,7 +3765,7 @@ design has neither aliased nor collinear columns, and a set of \(q\) contrasts
 \(\boldsymbol{K}\boldsymbol{p}=\mathbf{0}\) with \(\boldsymbol{K}\) of full row
 rank is tested with \(q\) degrees of freedom, as for a general linear
 hypothesis \citep{agrestiFoundationsLinearGeneralized2015}.
-% Agresti 2015, Sections 2.7.2 and 3.2.6-3.2.7 [CHECK: pages]
+% Agresti 2015, Sections 2.7 (from p. 67) and 3.2 (from p. 86)
 The choice of contrasts therefore changes neither the estimate, by the
 invariance of the maximum-likelihood estimator, nor the variance of any
 contrast, by Equation~\ref{eq:contrast-variance}.
@@ -4044,7 +4044,7 @@ on all the genes.
       & S, G \\
     \texttt{MuSiC} \cite{wangBulkTissueCell2019}
       & \texttt{MuSiC} 1.0.0 (\texttt{xuranw/MuSiC},
-        \textbf{[CHECK: commit]}) & cells, individuals
+        f21fe67) & cells, individuals
       & \texttt{music\_prop()}, weighted estimate; four pseudo-individuals
       & none & S \\
     \texttt{MEAD} \cite{xieStatisticalInferenceCell2026}
@@ -4110,8 +4110,6 @@ Supplementary Figure~\ref{fig:gastruloid-dropped} documents the genes and the
 cells of the reference.
 Supplementary Figure~\ref{fig:gastruloid-appendix} maps the gastruloid cell
 types onto the atlas labels and compares the intervals on the log fold changes.
-\todo[inline]{add the alluvial plot of the Pijuan-Sala atlas, now in Figure 4h,
-if it leaves the main figure}
 \todo[inline]{redraw panel b, and Figure 4j and k, with the results of
 \texttt{scripts/04\_08\_figure4\_refits.md} (reproducibility repository): the
 drawn versions still use one between-batch variance for both arms}
@@ -5065,10 +5063,10 @@ vignette}.
           into one NNLS per sample; the same
           samples build the reference and are deconvolved with it, and no
           interval is returned
-    \item our perspective: a negative-binomial mixed model with an identity link
+    \item our perspective: a negative-binomial mixed model
+    \cite{brooksGlmmTMBBalancesSpeed2017} with an identity link
     on the mixture mean would carry the
           same structure to counts
-          % TODO-cite: Brooks et al. 2017, glmmTMB, The R Journal 9(2):378-400, doi:10.32614/RJ-2017-066 (not in decovart_library.bib)
   \end{itemize}
   \item a \(J\times J\) covariance within a gene and \texttt{DeCovarT}'s
   \(G\times G\)
@@ -5332,8 +5330,7 @@ vignette}.
         mixture exact, deep networks drop the linearity of the projection
   \item a PRISMA systematic review retains 13 deep-learning tools out of 171
   records (searched February 2025)
-        (Lomas Redondo et al., 2025, pp.~2550--2551)
-        % TODO-cite: Lomas Redondo et al. 2025, Comput Struct Biotechnol J 27:2544-2565, doi:10.1016/j.csbj.2025.05.038
+        \cite[pp.~2550--2551]{lomasredondoDeepLearningBased2025}
   \begin{itemize}
     \item 11 of the 13 are multilayer perceptrons; \texttt{Autoptcr} is
     convolutional, \texttt{TAPE} an autoencoder,
@@ -5361,7 +5358,8 @@ vignette}.
         additivity is no longer modelled, and without a likelihood there is
         neither an interval nor a boundary test for an absent type
   \item level 2, non-linear projection and linear unmixing in the latent space:
-  \texttt{DECIPHER} (Lai et al., 2026) learns a
+  \texttt{DECIPHER}
+        \cite{laiDECIPHERIntegratesDisentangled2026} learns a
         domain-constant representation \(\boldsymbol{Z}_{c}\), aligned between
         simulated and real samples by maximum mean
         discrepancy, and a domain-specific representation
@@ -5371,7 +5369,6 @@ vignette}.
         and the weights are closed to sum to one (Methods, eqs~4--5); replacing
         this step by a perceptron lowered the
         concordance in its ablation
-        % TODO-cite: Lai et al. 2026, DECIPHER, bioRxiv, doi:10.64898/2026.09.24.753940
   \begin{itemize}
     \item our remark: linearity in \(\boldsymbol{Z}_{c}\) is imposed by training
     on simulated mixtures, not derived, since
@@ -5394,10 +5391,10 @@ vignette}.
           clean pseudo-bulk pairs separates
           noise features from tissue features before deconvolution
           \cite{zhaoDecodeDeepLearningBased2026}
-    \item \texttt{DISSECT} (Khatri et al., 2024) regularises two networks for
+    \item \texttt{DISSECT} \cite{khatriDISSECTDeepSemisupervised2024}
+    regularises two networks for
     consistency between the simulated training domain and the
           real target domain
-          % TODO-cite: Khatri, Machart & Bonn 2024, Genome Biol 25:112, doi:10.1186/s13059-024-03251-5
     \item our view: this is the level where non-linearity is justified; on
     counts, with technical bias accounted
           for, the cells add up and the mixture should stay linear
@@ -5416,36 +5413,37 @@ vignette}.
         donor or other biological axes (our remark); two methods constrain them
         with prior knowledge
   \begin{itemize}
-    \item \texttt{DeSide} (Xiong et al., 2024) integrates biological pathways
+    \item \texttt{DeSide} \cite{xiongDeSideUnifiedDeep2024} integrates
+    biological pathways
     and
     estimates the non-cancer cell types first, for 16 cell types
           and subtypes in solid tumours; by the account of \texttt{iDCF},
           pathways
           enter by element-wise multiplication
           of the expression with pathway annotations
-          % TODO-cite: Xiong et al. 2024, DeSide, PNAS 121:e2407096121, doi:10.1073/pnas.2407096121
-    \item \texttt{iDCF} (Guo et al., 2026) pairs a standard network with a
+    \item \texttt{iDCF} \cite{guoIDCFInterpretableDeconvolution2026} pairs a
+    standard network with a
     knowledge-based sparse network whose connections are masked by
           pathway definitions (MSigDB) and protein--protein interactions
           (STRING), and explains each proportion by
           SHAP attributions
-          % TODO-cite: Guo et al. 2026, iDCF, PLoS Comput Biol 22(8):e1014727, doi:10.1371/journal.pcbi.1014727
     \item our perspective: such masks are the closest deep-learning counterpart
     of a module-level likelihood, whose
           covariance would be block-structured by pathways
   \end{itemize}
   \item outside our scope
   \begin{itemize}
-    \item \texttt{TAPE} (Chen et al., 2022) and \texttt{BLUE} also estimate
+    \item \texttt{TAPE} \cite{chenDeepAutoencoderInterpretable2022} and
+    \texttt{BLUE} also estimate
     cell-type-specific expression; \texttt{DAISM-DNN} and other
           augmentation schemes enlarge the training set
-          % TODO-cite: Chen et al. 2022, TAPE, Nat Commun 13:6735, doi:10.1038/s41467-022-34550-9
-    \item \texttt{scpDeconv} aligns reference and target domains adversarially;
+    \item \texttt{scpDeconv}
+    \cite{wangDeepDomainAdversarial2023} aligns reference and target domains
+    adversarially;
     our remark: no alignment predicts how
           a disease changes expression or composition, so a reference matched to
           the condition of the bulk is
           preferable to a broad atlas of conditions
-          % TODO-cite: scpDeconv original paper (not retrieved)
     \item benchmarks disagree: with matched, mismatched and mixed lupus and
     healthy references, the choice of method
           mattered more than reference matching, \texttt{DISSECT} performed
@@ -5453,10 +5451,9 @@ vignette}.
           and matching mattered most for
           regression-based methods
           \cite{zhaoEvaluatingReferencemixtureMatching2026}; in a ten-method
-          benchmark (Malik et al., 2026),
+          benchmark \cite{malikBenchmarkingReferencebasedCellular2027},
           \texttt{MuSiC}, \texttt{DWLS} and \texttt{BayesPrism} were strongest
           at baseline, and deep-learning methods varied more
-          % TODO-cite: Malik et al. 2026, Comput Biol Chem 126:109370, doi:10.1016/j.compbiolchem.2026.109370
   \end{itemize}
 \end{itemize}
 
@@ -5488,10 +5485,6 @@ Table~\ref{tab:dynamic-notation} aligns them with those of the three main
 sources.
 The symbols of \texttt{DeCovarT} keep their meaning (Supplementary
 Table~\ref{tab:notation}).
-% TODO-cite: Gorin, Vastola, Fang & Pachter 2022, Nat Commun 13:7620, doi:10.1038/s41467-022-34857-7
-% TODO-cite: Maugé & Ventre 2026, CardamomOT, PLoS Comput Biol 22(10), doi:10.1371/journal.pcbi.1014838
-% TODO-cite: Tang, Jørgensen, Marguerat, Thomas & Shahrezaei 2023, Bioinformatics 39(7):btad395, doi:10.1093/bioinformatics/btad395
-% TODO-cite: Sukys & Grima 2025, Nucleic Acids Res 53(7), doi:10.1093/nar/gkaf295
 
 \begin{table*}[tbp]
   \centering
@@ -5539,7 +5532,8 @@ Table~\ref{tab:notation}).
         mechanistic models; telling them apart needs several time points and
         several independent replicates, the
         donors, which form the outer plate of Figure~\ref{fig:dyn-layers}
-  \item interpretable and tractable models (Gorin et al., 2022): a model is
+  \item interpretable and tractable models
+  \cite{gorinInterpretableTractableModels2022}: a model is
   \emph{tractable} when its count
         distribution, moments or generating function can be computed exactly or
         at a small numerical cost, and
@@ -5607,7 +5601,8 @@ Table~\ref{tab:notation}).
         mechanism; the limit does not concern composition, which
         \texttt{DeCovarT}
         estimates from these two moments
-  \item \texttt{CardamomOT} (Maugé and Ventre, 2026), a mechanistic model of a
+  \item \texttt{CardamomOT}
+  \cite{maugeCardamomOTMechanisticOptimal2026}, a mechanistic model of a
   regulatory network
   \begin{itemize}
     \item each gene has a two-state promoter in the bursty regime
@@ -5683,12 +5678,15 @@ Table~\ref{tab:notation}).
   white circles: latent variables;
     grey circles: observed counts; diamond: a deterministic function; dashed
     edge: the slow, deterministic protein
-    dynamics. (a) Gorin et al.\ (2022): for one gene, a stochastic transcription
+    dynamics. (a) Gorin et al.\
+    \cite{gorinInterpretableTractableModels2022}: for one gene, a stochastic
+    transcription
     rate \(k^{\mathrm{tx}}_{gc}(t)\)
     (\(\Gamma\)-OU or CIR) drives nascent and mature RNA, observed separately;
     genes are fitted one at a time, at steady
-    state, with no technical layer. (b) \texttt{CardamomOT} (Maugé and Ventre,
-    2026): the activation rate of each gene is a
+    state, with no technical layer. (b) \texttt{CardamomOT}
+    \cite{maugeCardamomOTMechanisticOptimal2026}: the activation rate of each
+    gene is a
     sigmoid of the proteins of the other genes, weighted by the network
     \(\boldsymbol{\Xi}\); only total mRNA is observed,
     at several snapshots linked by optimal transport (OT). Panel (a) resolves
@@ -5708,13 +5706,13 @@ Table~\ref{tab:notation}).
     \toprule
     Model & Driver of transcription & RNA species & Technical layer & Coupling of genes & Time \\
     \midrule
-    Gorin et al.\ 2022 & rate process, \(\Gamma\)-OU or CIR & nascent and mature & none (extensions discussed) & none, genes
+    Gorin et al.\ \cite{gorinInterpretableTractableModels2022} & rate process, \(\Gamma\)-OU or CIR & nascent and mature & none (extensions discussed) & none, genes
       fitted one by one & steady state \\
-    \texttt{CardamomOT} 2026 & bursts, activation set by proteins & total & none in the paper; per-cell depth in the
+    \texttt{CardamomOT} \cite{maugeCardamomOTMechanisticOptimal2026} & bursts, activation set by proteins & total & none in the paper; per-cell depth in the
       code & network \(\boldsymbol{\Xi}\) through proteins & snapshots, exact labels \\
-    Tang et al.\ 2023 & telegraph, rate proportional to cell size & total & binomial capture \(b_{c}\), cell size
+    Tang et al.\ \cite{tangModellingCaptureEfficiency2023} & telegraph, rate proportional to cell size & total & binomial capture \(b_{c}\), cell size
       \(\upsilon_{c}\) & none & steady state of a growing population \\
-    Sukys and Grima 2025 & bursts per allele, by cycle phase & total & binomial capture & none & G1 versus G2/M \\
+    Sukys and Grima \cite{sukysCellcycleDependenceBursty2025} & bursts per allele, by cycle phase & total & binomial capture & none & G1 versus G2/M \\
     \texttt{bayNorm} \cite{tangBayNormBayesianGene2020} & none: negative-binomial prior & total & binomial capture \(b_{c}\) &
       none & none \\
     \texttt{DeCovarT} & none: two moments per type & total & bulk scales \(c_{i}\), \(\phi_{i}\) & Gaussian covariance
@@ -5731,8 +5729,7 @@ Table~\ref{tab:notation}).
         need nascent and mature counts (Gorin et al.) and those that use total
         counts; nascent and mature counts need the
         reads (FASTQ or BAM files) and a spliced--unspliced quantification, as
-        for RNA velocity (La Manno et al., 2018)
-        % TODO-cite: La Manno et al. 2018, Nature 560:494-498, doi:10.1038/s41586-018-0414-6 (Zotero: lamannoRNAVelocitySingle2018)
+        for RNA velocity \cite{lamannoRNAVelocitySingle2018}
   \item intrinsic and extrinsic noise: promoter switching and bursting are not
   two mechanisms; the telegraph model,
         a promoter switching on and off, has a Beta--Poisson steady state, and
@@ -5932,8 +5929,9 @@ the states themselves: they model
 the between-state layer \(\zeta_{c}\) of Figure~\ref{fig:dyn-layers}, the term
 \(\operatorname{Var}_{\zeta}\mathbb{E}(\Lambda\mid\zeta)\) of
 Equation~\eqref{eq:dyn-variance-split}. The classification follows the review of
-Wang et al.\ (2026); the
-mathematical reading follows Teschendorff and Feinberg (2021). Local symbols:
+Wang et al.\ \cite{wangCategorizationAnalysis162026}; the mathematical reading
+follows Teschendorff and Feinberg
+\cite{teschendorffStatisticalMechanicsMeets2021}. Local symbols:
 \(x^{\log}_{gc}\) is the
 log-normalised expression of gene \(g\) in cell \(c\),
 \(\boldsymbol{A}^{\mathrm{PPI}}\) the binary adjacency of a
@@ -5944,16 +5942,15 @@ expression of \(g\) in \(c\) (the cell-level analogue of
 \(\nu_{t}\), \(\mathcal{F}\), \(\mathcal{V}\), \(\mathcal{U}\),
 \(D_{\mathrm{diff}}\) and \(k^{\mathrm{net}}\) are defined in
 Equation~\eqref{eq:dyn-fokker-planck}.
-% TODO-cite: Wang, Zhai, Lian, Song & Li 2026, Cell Syst 17:101762, doi:10.1016/j.cels.2026.101762
-% TODO-cite: Teschendorff & Feinberg 2021, Nat Rev Genet 22:459-476, doi:10.1038/s41576-021-00341-z
 
 \begin{table*}[tbp]
   \centering
   \footnotesize
   \caption{Three paradigms for reading dynamics from single-cell snapshots,
-  after Table~1 of Wang et al.\ (2026); the
-    last column is the model behind each paradigm (Teschendorff and Feinberg,
-    2021, and Appendix~\ref{app:dynamic}).}
+  after Table~1 of Wang et al.\ \cite{wangCategorizationAnalysis162026}; the
+    last column is the model behind each paradigm
+    \cite{teschendorffStatisticalMechanicsMeets2021} (see also
+    Appendix~\ref{app:dynamic}).}
   \label{tab:dyn-paradigms}
   \begin{tabularx}{\textwidth}{@{}lYYYlY@{}}
     \toprule
@@ -5976,15 +5973,15 @@ Equation~\eqref{eq:dyn-fokker-planck}.
   immune response, development); potency
         applies to differentiation only; the cores differ, a minimum spanning
         tree through clusters for most pseudotime
-        methods (Trapnell et al., 2014; Saelens et al., 2019), ordinary
+        methods \cite{trapnellDynamicsRegulatorsCell2014,
+        saelensComparisonSinglecellTrajectory2019}, ordinary
         differential equations fitted per gene for RNA velocity, and anything
         from a summary statistic
-        to a trained classifier for potency (Wang et al., 2026); the three
+        to a trained classifier for potency
+        \cite{wangCategorizationAnalysis162026}; the three
         outputs of Figure~\ref{fig:dyn-paradigms}
         can order the same cells differently, because only pseudotime is
         anchored by a root chosen by the user
-        % TODO-cite: Trapnell et al. 2014, Nat Biotechnol 32:381-386, doi:10.1038/nbt.2859 (Zotero: trapnellDynamicsRegulatorsCell2014)
-        % TODO-cite: Saelens et al. 2019, Nat Biotechnol 37:547-554, doi:10.1038/s41587-019-0071-9 (Zotero: saelensComparisonSinglecellTrajectory2019)
   \item three processes that a dynamic description must cover: differentiation,
   from immature to mature and functional
         cells; reprogramming, the conversion of one type into another by
@@ -5992,12 +5989,11 @@ Equation~\eqref{eq:dyn-fokker-planck}.
         changes, such as dedifferentiation in disease and the stem-like states
         of cancer cells; the atavistic theory
         reads the latter as the reactivation of an ancestral programme of
-        loosely differentiated cells (Davies and
-        Lineweaver, 2011), and Teschendorff and Feinberg describe cancer onset
+        loosely differentiated cells \cite{daviesCancerTumorsMetazoa2011}, and
+        Teschendorff and Feinberg describe cancer onset
         as a saddle-node bifurcation, in which
         differentiated attractors flatten and the diversity of epigenetic states
         rises before a clone is selected
-        % TODO-cite: Davies & Lineweaver 2011, Phys Biol 8:015001, doi:10.1088/1478-3975/8/1/015001
   \item RNA velocity in the notation of the kinetic models (our remark): for a
   constant transcription rate, the
         nascent--mature model of Gorin et al.\ has mean
@@ -6006,15 +6002,16 @@ Equation~\eqref{eq:dyn-fokker-planck}.
         x^{\mathrm{N}}_{gc}\rangle-k^{\mathrm{deg}}_{g}\langle
         x^{\mathrm{M}}_{gc}\rangle\),
         % chk: V35e
-        which is the velocity of La Manno et al.\ (2018); velocity thus uses the
+        which is the velocity of La Manno et
+        al.\ \cite{lamannoRNAVelocitySingle2018}; velocity thus uses the
         first moment of a model whose full
         distribution is needed to separate mechanisms (the two-moment limit
         above); its estimation needs a fraction of
         cells at steady state (relaxed by \texttt{scVelo}), a sampling matched
         to
         mRNA half-lives, and it can follow the
-        cell cycle rather than differentiation (Teschendorff and Feinberg, 2021)
-        % TODO-cite: La Manno et al. 2018, Nature 560:494-498, doi:10.1038/s41586-018-0414-6 (Zotero: lamannoRNAVelocitySingle2018)
+        cell cycle rather than differentiation
+        \cite{teschendorffStatisticalMechanicsMeets2021}
   \item pseudotime as a drift--diffusion process: the density
   \(\nu_{t}(\boldsymbol{\zeta})\) of cells in a continuous state space
         follows (their Box~1)
@@ -6182,8 +6179,8 @@ Equation~\eqref{eq:dyn-fokker-planck}.
       \node[panellabel] at (-0.6,0.45) {(c) potency};
     \end{scope}
   \end{tikzpicture}
-  \caption{Three outputs for the same cells, adapted from Wang et al.\ (2026),
-  Fig.~1B--D (CC BY-NC 4.0). (a)
+  \caption{Three outputs for the same cells, adapted from Wang et al.\
+  \cite{wangCategorizationAnalysis162026}, Fig.~1B--D (CC BY-NC 4.0). (a)
     Pseudotime: lineages from a root chosen by the user (CSC), with a value
     between 0 and 1 along each lineage; line
     colour and style mark the four lineages. (b) RNA velocity: arrows give the
@@ -6241,7 +6238,7 @@ Equation~\eqref{eq:dyn-fokker-planck}.
        a neural network on predefined gene sets returns a potency category and a score};
   \end{tikzpicture}
   \caption{Three families of potency estimators, adapted from Wang et
-  al.\ (2026), Fig.~2 (CC BY-NC 4.0), in the
+  al.\ \cite{wangCategorizationAnalysis162026}, Fig.~2 (CC BY-NC 4.0), in the
     notation of Appendix~\ref{app:dynamic-potency}. Each box gives the method,
     its inputs and the score of cell \(c\).
     All methods score single cells except \texttt{stemID}, which scores
@@ -6257,28 +6254,6 @@ Equation~\eqref{eq:dyn-fokker-planck}.
 \subsection{F2- Supplementary simulations}
 \label{app:supp-sim}
 
-\todo[inline]{run the four designs below, or remove this subsection before
-submission: none of them has results yet}
-
-\textbf{Starting composition.}
-The log-likelihood of one bulk sample is not concave
-(Appendix~\ref{app:mle}), so a solver certifies a local maximum only.
-The design has two cell types and two genes, with close mean signatures and a
-within-type correlation of \(-0.8\), 0 or 0.8.
-Each of 1000 bulk samples is fitted from the constrained least-squares start and
-from several starts drawn from the flat Dirichlet distribution.
-The metric is the share of starts that reach the highest log-likelihood found
-(\vignette{S1-identifiability.html}{identifiability vignette}).
-
-\textbf{Absent cell type.}
-The design has three cell types and 10 genes, and the third cell type is absent
-(\(p_{3}=0\)).
-Over 1000 bulk samples, the metrics are the coverage of the Wald, profile
-likelihood-ratio and bootstrap intervals near that face of the simplex, and the
-level of the boundary likelihood-ratio test, whose limit is
-\(\tfrac12\chi^{2}_{0}+\tfrac12\chi^{2}_{1}\)
-(Appendix~\ref{app:mle-boundary}).
-
 \textbf{Misspecified law.}
 \texttt{DeCovarT} fits its Gaussian law to bulk profiles drawn from four other
 laws: a multivariate \(t\) distribution with 3 degrees of freedom; a Gaussian
@@ -6288,14 +6263,10 @@ whose dependence follows a Gaussian or a Clayton copula, as in one scenario of
 the HADACA3 benchmark \cite{barbotPromisesLimitsMultimodal2026}.
 The metrics are the RMSE and the coverage, against those obtained when the law
 is right.
-
-\textbf{Imperfect reference.}
-Three defects are added to the reference, one at a time: a cell type that is
-missing from it and makes up 2 or 10\% of the bulk sample; 10 to 30\% of outlier
-genes; and dropout with a protocol shift between the reference and the bulk
-sample \cite{wangBulkTissueCell2019}.
-The metrics are the RMSE of the other cell types and the share of bulk samples
-in which an absent cell type receives a positive proportion.
+The within-type law of the simulated cells comes from \texttt{scDesign2}
+\cite{sunScDesign2TransparentSimulator2021}, which fits a count distribution to
+each gene and a Gaussian copula to each cell type of a reference.
+\todo[inline]{run this design with \texttt{scDesign2}: it has no results yet}
 
 % =========================================================================
 % === G ===

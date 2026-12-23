@@ -988,8 +988,9 @@ every method reaches the same error to within 0.001.
 When they are close, the proportion is weakly identified: every method has a
 root mean squared error of 0.24 to 0.31 on \(p_{1}\).
 The profile likelihood-ratio interval then spans on average three quarters of
-the simplex [CHECK: mean width 0.746 and coverage 0.969 over the 243 small-gap
-scenarios, \texttt{retour\_figure\_2.qmd}, Table~1].
+the simplex (mean width 0.746 and mean coverage 0.969 over the 243 scenarios
+with close means).
+% scripts/fig02_bivariate_single_cell_summary_numbers.R
 Among close means, the composition decides which descriptor predicts the error.
 At the balanced composition, the overlap of the two cell types predicts it
 (log--log fit, \(R^{2}=0.93\), against 0.40 when unbalanced).
@@ -1000,8 +1001,9 @@ one and hides it.
 Across all scenarios the error follows the Cramér--Rao standard deviation
 \(1/\sqrt{I}\) (log--log fits, \(R^{2}=0.89\) balanced and 0.85 unbalanced).
 At a fixed correlation of the dominant type, the interval narrows as the
-correlation of the other type rises [CHECK: \(R^{2}\) values from the Figure~2
-panel~d fits, \texttt{article/scripts/fig02\_bivariate\_single\_cell.R}].
+correlation of the other type rises (linear fits of the mean width, \(R^{2}\)
+from 0.92 to 0.99 when unbalanced and from 0.68 to 0.97 at balance).
+% scripts/fig02_bivariate_single_cell_summary_numbers.R
 The Fisher information therefore summarises the drivers.
 
 \textbf{Gain over least squares.}
