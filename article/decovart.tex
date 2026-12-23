@@ -899,24 +899,10 @@ towards the other one and increases their overlap.
 Each bulk sums \(n=1000\) cells, with 2000 bulks per scenario.
 We compare constrained least squares (\texttt{lsei}), non-negative least squares
 (NNLS) and \texttt{DeCovarT}, fitted by L-BFGS-B and by Newton--Raphson.
-The other methods do not apply to two genes, for three reasons.
-Robust regression, \texttt{DWLS} and \texttt{MuSiC} fit non-negative
-coefficients without the sum-to-one constraint.
-With as many genes as cell types, the fit interpolates both bulk values and
-every residual is zero.
-The quantities these methods estimate from residuals are then undefined: the
-robust scale of the M-estimator, the residual variance in the \texttt{MuSiC}
-weights, and the dampening constant that \texttt{DWLS} chooses on subsets of
-genes.
-The support vector regression of \texttt{CIBERSORT} fits an intercept and two
-coefficients to two observations.
-\texttt{DECALS} and \texttt{MEAD} justify their intervals as the number of genes
-grows, and \texttt{DECALS} estimates each cell-type covariance from many bulk
-samples of varying composition.
-\texttt{RNA-Sieve} and \texttt{ReDeconv} estimate the reference from a panel of
-cells.
-These methods are compared on designs with more genes than cell types, in
-Supplementary Appendix~\ref{SI-app:advanced} and on the gastruloids.
+The other methods need more genes than cell types (Supplementary
+Appendix~\ref{SI-app:fig2-books}); they are compared on the advanced simulation
+of Supplementary Appendix~\ref{SI-app:advanced}, on the pseudo-bulk samples
+below and on the gastruloids.
 Every cell is captured with the same ratio as in the reference, so the mean and
 covariance scale factors equal the number of cells, \(c_{i}=\phi_{i}=n\), and
 \texttt{DeCovarT} is fitted with both scale factors known.
@@ -924,19 +910,32 @@ Supplementary Appendix~\ref{SI-app:population-law} compares the single-cell
 law of this simulation with the population law, whose covariance is
 quadratic in the proportions.
 
-\textbf{Pseudo-bulk simulation with \texttt{SimBu}.}
-\texttt{SimBu} aggregates the profiles of annotated single cells into
-pseudo-bulk
-samples of known composition
-\cite{dietrichSimBuBiasawareSimulation2022,R-SimBu}.
-The compositions follow named scenarios (\texttt{even}, \texttt{random},
-\texttt{mirror\_db}, \texttt{weighted}, \texttt{pure} and \texttt{custom}), and
-an optional scaling factor gives each cell type its own mRNA content.
-Unlike the Gaussian simulator above, \texttt{SimBu} draws real cells, so the
+\textbf{Pseudo-bulk simulation: annotated cells of a tumour atlas.}
+Following the principle of \texttt{SimBu}
+\cite{dietrichSimBuBiasawareSimulation2022}, each bulk sample sums the raw
+counts of annotated single cells, drawn with replacement in known numbers.
+Unlike the Gaussian simulator above, this simulation draws real cells, so the
 counts keep the distribution of the reference.
-\todo[inline]{\texttt{SimBu} design to complete: reference dataset and
-annotation, composition scenarios, mRNA scaling factors, number of cells per
-pseudo-bulk, number of replicates, genes, and methods compared}
+The cells come from the tumours of 23 patients with colorectal cancer (44,162
+cells) \cite{leeLineagedependentGeneExpression2020,leeSingleCellRNA2020}.
+Their annotation is used at two resolutions: 8 broad cell types, or 16 fine ones
+that separate sister cell types, such as the CD4\(^{+}\) T, the regulatory T
+and the T helper 17 cells.
+The design crosses these resolutions with three compositions (balanced, tumour
+cells at 0.70, CD4 T cells at 0.70) and \(n\in\{250,1000,4000\}\) cells: 18
+scenarios of 100 bulk samples, on 500 genes that pass the omnibus test.
+The raw counts already carry the RNA content of each cell type, so we add no
+scaling factor.
+The bulk samples are drawn from the cells of the reference: the reference is
+exact, \(c_{i}=\phi_{i}=n\), and one global signature per cell type ignores the
+variability between patients (see \emph{Extensions} in
+Section~\ref{sec:discussion}).
+Each of the 18 methods runs under the conditions stated in its paper.
+\texttt{MuSiC} and \texttt{MEAD}, which need several donors, take the patients
+as donors, and \texttt{DECALS}, whose interval needs bulk samples of varying
+composition, gives estimates only.
+Supplementary Appendix~\ref{SI-app:simbu} details the design and repeats it with
+bulk samples drawn from patients absent from the reference.
 
 \subsection{Performance metrics}
 \label{sec:metrics}

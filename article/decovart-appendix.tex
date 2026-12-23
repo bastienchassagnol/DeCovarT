@@ -3416,6 +3416,27 @@ directory}; each multi-page PDF comes with the RDS file of the data that drew
 it, so that any page can be redrawn without the benchmark
 (\vignette{R1-bivariate-single-cell.html}{vignette R1}).
 
+\textbf{Methods that do not apply to two genes.}
+Figure~\ref{M-fig:bivariate} compares \texttt{lsei}, NNLS and
+\texttt{DeCovarT}.
+The other methods do not apply to two genes.
+Robust regression, \texttt{DWLS} and \texttt{MuSiC} fit non-negative
+coefficients without the sum-to-one constraint.
+With as many genes as cell types, the fit interpolates both bulk values and
+every residual is zero.
+The quantities these methods estimate from residuals are then undefined: the
+robust scale of the M-estimator, the residual variance in the \texttt{MuSiC}
+weights, and the dampening constant that \texttt{DWLS} chooses on subsets of
+genes.
+The support vector regression of \texttt{CIBERSORT} fits an intercept and two
+coefficients to two observations.
+\texttt{DECALS} and \texttt{MEAD} justify their intervals as the number of genes
+grows, and \texttt{DECALS} estimates each cell-type covariance from many bulk
+samples of varying composition.
+\texttt{RNA-Sieve} and \texttt{ReDeconv} estimate the reference from a panel of
+cells.
+
+\textbf{Plot books.}
 Density books draw the law of each cell type and of the bulk, the
 log-likelihood of one bulk and its expectation on \((p_{1},p_{2})\) and along
 the ILR coordinate, a mean-collision slice, in which the mean of cell type~1
