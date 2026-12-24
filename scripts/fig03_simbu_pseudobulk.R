@@ -502,6 +502,12 @@ if ("tables" %in% stages) {
         scenario = s$scenario,
         decovart$sweep,
         selected = decovart$sweep$lambda == decovart$lambda
+      ),
+      scales = data.frame(
+        scenario = s$scenario,
+        sample_id = rownames(decovart$p),
+        mean_scale = unname(decovart$mean_scale),
+        variance_scale = unname(decovart$variance_scale)
       )
     )
   })
@@ -538,6 +544,11 @@ if ("tables" %in% stages) {
       estimates = estimates,
       status = bind("status"),
       lambda = bind("lambda"),
+      scales = bind("scales"),
+      bulk = stats::setNames(
+        lapply(scenario_rows(), function(s) scenario_data(s)$bulk),
+        design$scenario
+      ),
       moments = lapply(inputs, function(x) x$moments),
       residual_correlation = residual_correlation,
       # Cells and patients per type, for the design panel.
