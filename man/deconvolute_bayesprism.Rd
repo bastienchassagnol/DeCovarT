@@ -9,7 +9,10 @@ deconvolute_bayesprism(
   reference_counts,
   cell_type,
   n_cores = 1L,
-  seed = NULL
+  seed = NULL,
+  intervals = FALSE,
+  level = 0.95,
+  mean_signature_matrix = NULL
 )
 }
 \arguments{
@@ -25,10 +28,25 @@ counts, with gene names as column names.}
 
 \item{seed}{Seed of the Gibbs sampler, or \code{NULL} (default) to keep the
 package default.}
+
+\item{intervals}{Logical. Attach equal-tailed credible intervals as the
+attributes \code{lower} and \code{upper}? Default \code{FALSE}. The fitted object of
+\code{BayesPrism} keeps the posterior mean and coefficient of variation only,
+so its final sampler is run a second time with the same seed and the
+retained draws are summarised by their quantiles.}
+
+\item{level}{Probability content of the intervals. Default \code{0.95}.}
+
+\item{mean_signature_matrix}{Optional genes x types matrix of mean counts
+per cell. \code{BayesPrism} estimates shares of the panel transcripts; when
+this matrix is given, its column sums \code{s_j} convert the estimate, and
+every posterior draw, to cell proportions as in \code{\link[=deconvolute_mead]{deconvolute_mead()}}.}
 }
 \value{
-A numeric types x samples matrix of cell proportions (rows are
-\code{sort(unique(cell_type))}). No interval is returned.
+A numeric types x samples matrix (rows are
+\code{sort(unique(cell_type))}): transcript shares, or cell proportions when
+\code{mean_signature_matrix} is given. With \code{intervals = TRUE}, the attributes
+\code{lower} and \code{upper}.
 }
 \description{
 Wrapper around \code{BayesPrism::new.prism()} and \code{BayesPrism::run.prism()}

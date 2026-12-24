@@ -31,7 +31,7 @@
 #' Factorises the \eqn{G\times G} mixture and returns the matrix, its
 #' upper Cholesky factor, the log-determinant and the precision. A
 #' mixture that is not numerically positive definite is first completed
-#' by the uniform spectral shift of [.ensure_spd()]. No result is cached:
+#' by the uniform spectral shift of `.ensure_spd()`. No result is cached:
 #' an identity check on the \eqn{G\times G\times J} array costs about as
 #' much as the factorisation itself.
 #'
@@ -264,7 +264,7 @@
 #' Coordinates in `fixed` are substituted, so an exact zero is
 #' representable; the free block is \eqn{(1-\sum\mathrm{fixed})
 #' \boldsymbol{\psi}(\boldsymbol{z})} on the ILR transformation of the free face.
-#' That block is fitted by [.newton_ilr()] from its barycentre, with the
+#' That block is fitted by `.newton_ilr()` from its barycentre, with the
 #' score and Hessian in the full composition pulled back by the chain
 #' rule. The trust region keeps the first step bounded: a quasi-Newton
 #' step scaled by a large pooled score can otherwise jump to a vertex,
@@ -275,8 +275,8 @@
 #' @param loglik,score,hessian Functions of the full composition
 #'   \eqn{\boldsymbol{p}} (length \eqn{J}) returning the log-likelihood,
 #'   its gradient and its Hessian.
-#' @param epsilon,itmax Passed to [.newton_ilr()].
-#' @param start `NULL`, or the full estimate, as in [.fit_near_estimate()].
+#' @param epsilon,itmax Passed to `.newton_ilr()`.
+#' @param start `NULL`, or the full estimate, as in `.fit_near_estimate()`.
 #'
 #' @return A list with `coefficients`, `loglik`, `fixed` and
 #'   `convergence` (`code`, `iterations`, `message`, `rdm`).
@@ -401,7 +401,7 @@
 #'   `hessian` there.
 #' @param free Indices of the free cell types, at least two.
 #' @param p0 Composition with the fixed proportions, and zero elsewhere.
-#' @param loglik,score,epsilon,itmax As in [.fit_on_face()].
+#' @param loglik,score,epsilon,itmax As in `.fit_on_face()`.
 #'
 #' @return A list with `p`, `loglik` and `convergence`, or `NULL` when PORT does
 #'   not converge or the closing type vanishes: the caller then fits from the
@@ -476,12 +476,12 @@
 #' a zero reduced score \eqn{N^\top\nabla\ell} is the Lagrange condition of
 #' the constrained problem (V63d). At \eqn{c=\min_j u_j} or
 #' \eqn{\max_j u_j} (V63c) only the coordinates with \eqn{u_j=c} can be
-#' positive, and the fit is [.fit_on_face()] with the others at zero.
+#' positive, and the fit is `.fit_on_face()` with the others at zero.
 #'
 #' @param nms Cell-type names, length \eqn{J}.
 #' @param u Contrast weights, length \eqn{J}, not all equal.
 #' @param value The fixed value \eqn{c} of \eqn{\boldsymbol{u}^\top\boldsymbol{p}}.
-#' @param loglik,score,hessian As in [.fit_on_face()].
+#' @param loglik,score,hessian As in `.fit_on_face()`.
 #' @param epsilon,itmax Convergence tolerance and iteration cap.
 #'
 #' @return A list with `coefficients`, `loglik`, `contrast` and

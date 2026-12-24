@@ -49,10 +49,8 @@ and for the use of \code{uv}). The scenarios are independent fits.
 \details{
 MEAD takes \code{R01} from \code{MEAD::get_R01(bulk, alpha = 0.1)} on the bulks of
 the scenario and falls back to \code{R01 = NULL}, recording the route in
-\code{status}. Its intervals come from \code{MEAD::get_ci()}. Because MEAD divides
-each reference cell by its total, its \code{estimate} is the share of panel
-transcripts, which equals the cell fraction only when the reference types
-have equal totals. RNA-Sieve additionally returns the Fisher and Godambe
+\code{status}. Its estimates and intervals (\code{MEAD::get_ci()}) are on the scale
+of cell proportions, as in \code{\link[=deconvolute_mead]{deconvolute_mead()}}. RNA-Sieve additionally returns the Fisher and Godambe
 intervals recomputed on all genes, because the released interval collapses
 to \verb{[0, 1]} when the averaged Hessian is ill-conditioned.
 }

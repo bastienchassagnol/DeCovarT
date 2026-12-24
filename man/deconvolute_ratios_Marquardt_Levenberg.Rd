@@ -170,7 +170,9 @@ coefficient is positive. This is the usual naive practice; unlike
 
 \item \code{deconvolute_ratios_deconrnaseq()}: Equality- and
 inequality-constrained least squares on the simplex
-(\code{\link[limSolve:lsei]{limSolve::lsei()}}), in the spirit of \code{deconRNASeq}.
+(\code{\link[limSolve:lsei]{limSolve::lsei()}}), in the spirit of \code{deconRNASeq}. When the default
+solver of \code{lsei()} reports an error, which happens with many cell types of
+close profiles, its quadratic-programming solver is used (\code{type = 2}).
 
 \item \code{deconvolute_ratios_simulated_annealing()}: Simulated annealing on
 ILR coordinates \eqn{\boldsymbol{z}} (\code{\link[stats:optim]{stats::optim()}} with

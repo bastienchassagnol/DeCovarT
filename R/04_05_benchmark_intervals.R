@@ -6,7 +6,7 @@
 #' Coverage and width of every interval method over the Monte Carlo samples
 #'
 #' @param intervals List over samples of the output of
-#'   [.likelihood_intervals()]: per sample, a named list of two-column
+#'   `.likelihood_intervals()`: per sample, a named list of two-column
 #'   matrices (lower, upper), one per method.
 #' @param p_hat,p_true \eqn{J\times N} estimates and targets.
 #' @param nuisance_hat,nuisance_true Optional \eqn{2\times N} matrices of
