@@ -7,7 +7,8 @@
 #     Rscript scripts/D_simbu_sensitivity.R
 #
 # Options: parts (all by default), cores (45), resolution (broad,fine),
-# partitions (1 to 5, for the nested part: run disjoint sets side by side), out.
+# partitions (1 to 5) and folds (1 to 4) for the nested part (run disjoint sets
+# side by side), out.
 # Panel c, the external cohort, comes from the main script, to run before with
 # bulk_cells=kul3 n_cells=1000 n_bulk=50 out=output/D_simbu_sensitivity/external
 # Parts:
@@ -443,7 +444,7 @@ if ("nested" %in% parts) {
     for (r in as.integer(arg_value("partitions", seq_len(N_PARTITIONS)))) {
       # The same partitions at both resolutions: the fine types decide.
       splits <- draw_partition(smc$cells$fine, smc$cells$patient, SEED + r)
-      for (k in seq_len(N_FOLDS)) {
+      for (k in as.integer(arg_value("folds", seq_len(N_FOLDS)))) {
         once(sprintf("nested_%s_%d_%d", res, r, k), function() {
           nested_split(res, r, k, splits[[k]], adapters, tests)
         })

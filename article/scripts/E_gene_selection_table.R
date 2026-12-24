@@ -58,9 +58,17 @@ gap <- vapply(
   function(d) abs(at("LSEI", d, "all") - at("DECALS", d, "all")),
   0
 )
+shared <- errors[errors$design != "own" & errors$time != "all", ]
+panels <- tapply(
+  shared$genes,
+  paste(shared$design, shared$time),
+  function(n) length(unique(n))
+)
 stopifnot(
   all(names(labels) %in% errors$method),
-  max(gap, na.rm = TRUE) < 0.005
+  max(gap, na.rm = TRUE) < 0.005,
+  # One version of each panel for all the methods.
+  panels == 1L
 )
 
 # One row per method; bold, the design of lowest error for that method.

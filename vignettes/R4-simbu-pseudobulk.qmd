@@ -751,7 +751,7 @@ combination is amplified (@sec-r4-swap).
 - The omnibus test ranks the genes within one cohort; the split of the patients
   covers this step, the main design does not.
 - The log-likelihood is not concave, and each fit starts from one composition. On
-  the test patients, three other starts reach a higher maximum in 11 of 840 fits,
+  the test patients, three other starts reach a higher maximum in 12 of 1,200 fits,
   and change the RMSE by at most 0.0001.
 - The bulk samples resample a finite set of cells. A count simulator fitted to the
   atlas, such as `scDesign2` [@sunScDesign2TransparentSimulator2021], would draw

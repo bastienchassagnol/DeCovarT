@@ -1,6 +1,6 @@
 {
   "meta": {
-    "date": "2026-12-23",
+    "date": "2026-12-24",
     "sympy": "1.14.0",
     "numpy": "2.5.4",
     "python": "3.13.12"
@@ -126,7 +126,7 @@
       "tex_line": "266, 1060",
       "script": "verification/sympy/check_V4_fisher_anova.py",
       "qmd_lines": [
-        "03-1:2648"
+        "03-1:2646"
       ]
     },
     {
@@ -149,7 +149,7 @@
       "tex_line": "268",
       "script": "verification/sympy/check_V4_fisher_anova.py",
       "qmd_lines": [
-        "03-1:2833"
+        "03-1:2831"
       ]
     },
     {
@@ -162,7 +162,7 @@
       "tex_line": "640, 1062",
       "script": "verification/sympy/check_V4_fisher_anova.py",
       "qmd_lines": [
-        "03-1:2648"
+        "03-1:2646"
       ]
     },
     {
@@ -175,7 +175,7 @@
       "tex_line": "1064",
       "script": "verification/sympy/check_V4_fisher_anova.py",
       "qmd_lines": [
-        "03-1:2648"
+        "03-1:2646"
       ]
     },
     {
@@ -373,12 +373,12 @@
       "claim": "With the mean estimated, $\\operatorname{rank}\\bm V=\\operatorname{rank}\\bm X_c\\le\\min(C-1,G)$, with equality for data in general position; $\\bm V\\succ0$ needs $C\\ge G+1$",
       "kind": "exact",
       "status": "pass",
-      "detail": "$G=3$, symbolic data: $\\det\\bm V\\equiv0$ at $C=3$; at $C=4$, $\\det\\bm V$ is a non-zero polynomial (value $\\frac{210163009}{9216}$ at a rational point); exact ranks at rational points for $C=2,\\dots,6$: 1, 2, 3, 3, 3",
-      "detail_full": "det V (G=3, C=3, symbolic) == 0: True; det V (G=3, C=4) at a rational point = 210163009/9216; rank(I - 11'/5) = 4: True; ranks of V (= ranks of X_c) for C=2..6: {2: 1, 3: 2, 4: 3, 5: 3, 6: 3}",
+      "detail": "$G=3$, symbolic data: $\\det\\bm V\\equiv0$ at $C=3$; at $C=4$, $\\det\\bm V$ is a non-zero polynomial (value $\\frac{172225}{1024}$ at a rational point); exact ranks at rational points for $C=2,\\dots,6$: 1, 2, 3, 3, 3",
+      "detail_full": "det V (G=3, C=3, symbolic) == 0: True; det V (G=3, C=4) at a rational point = 172225/1024; rank(I - 11'/5) = 4: True; ranks of V (= ranks of X_c) for C=2..6: {2: 1, 3: 2, 4: 3, 5: 3, 6: 3}",
       "tex_line": "298, 319, 642",
       "script": "verification/sympy/check_V10_empirical_covariance_rank.py",
       "qmd_lines": [
-        "03-1:614",
+        "03-1:612",
         "03-2:591",
         "03-2:630",
         "summary_side_comparison:263"
@@ -408,7 +408,7 @@
       "tex_line": "303, 319",
       "script": "verification/sympy/check_V10_empirical_covariance_rank.py",
       "qmd_lines": [
-        "03-1:614",
+        "03-1:612",
         "03-2:591",
         "03-2:630"
       ]
@@ -702,7 +702,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V17_presence_gate.py",
       "qmd_lines": [
-        "03-1:596"
+        "03-1:594"
       ]
     },
     {
@@ -715,7 +715,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V17_presence_gate.py",
       "qmd_lines": [
-        "03-1:596"
+        "03-1:594"
       ]
     },
     {
@@ -728,7 +728,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V17_presence_gate.py",
       "qmd_lines": [
-        "03-1:614"
+        "03-1:612"
       ]
     },
     {
@@ -741,7 +741,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V18_optimal_design.py",
       "qmd_lines": [
-        "03-1:2887"
+        "03-1:2885"
       ]
     },
     {
@@ -754,7 +754,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V18_optimal_design.py",
       "qmd_lines": [
-        "03-1:2887"
+        "03-1:2885"
       ]
     },
     {
@@ -767,7 +767,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V18_optimal_design.py",
       "qmd_lines": [
-        "03-1:2867"
+        "03-1:2865"
       ]
     },
     {
@@ -780,7 +780,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V18_optimal_design.py",
       "qmd_lines": [
-        "03-1:2896"
+        "03-1:2894"
       ]
     },
     {
@@ -793,7 +793,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V19_range_bound.py",
       "qmd_lines": [
-        "03-1:1521"
+        "03-1:1519"
       ]
     },
     {
@@ -806,7 +806,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V19_range_bound.py",
       "qmd_lines": [
-        "03-1:1521"
+        "03-1:1519"
       ]
     },
     {
@@ -819,7 +819,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V19_range_bound.py",
       "qmd_lines": [
-        "03-1:1521"
+        "03-1:1519"
       ]
     },
     {
@@ -832,7 +832,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V20_subexponential_nb.py",
       "qmd_lines": [
-        "03-1:1480"
+        "03-1:1478"
       ]
     },
     {
@@ -845,7 +845,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V20_subexponential_nb.py",
       "qmd_lines": [
-        "03-1:1448"
+        "03-1:1446"
       ]
     },
     {
@@ -858,10 +858,10 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V20_subexponential_nb.py",
       "qmd_lines": [
-        "03-1:1568",
-        "03-1:1593",
-        "03-1:1603",
-        "03-1:1619"
+        "03-1:1566",
+        "03-1:1591",
+        "03-1:1601",
+        "03-1:1617"
       ]
     },
     {
@@ -887,8 +887,8 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V21_unico.py",
       "qmd_lines": [
-        "03-1:2740",
-        "03-1:2764"
+        "03-1:2738",
+        "03-1:2762"
       ]
     },
     {
@@ -1141,7 +1141,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V28_leverage.py",
       "qmd_lines": [
-        "03-1:1307"
+        "03-1:1305"
       ]
     },
     {
@@ -1154,7 +1154,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V28_leverage.py",
       "qmd_lines": [
-        "03-1:1307"
+        "03-1:1305"
       ]
     },
     {
@@ -1167,7 +1167,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V28_leverage.py",
       "qmd_lines": [
-        "03-1:1337"
+        "03-1:1335"
       ]
     },
     {
@@ -1180,7 +1180,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V29_discrepancy_cgf.py",
       "qmd_lines": [
-        "03-1:1758"
+        "03-1:1756"
       ]
     },
     {
@@ -1193,7 +1193,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V29_discrepancy_cgf.py",
       "qmd_lines": [
-        "03-1:1771"
+        "03-1:1769"
       ]
     },
     {
@@ -1206,7 +1206,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V29_discrepancy_cgf.py",
       "qmd_lines": [
-        "03-1:1925"
+        "03-1:1923"
       ]
     },
     {
@@ -1219,7 +1219,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V29_discrepancy_cgf.py",
       "qmd_lines": [
-        "03-1:1937"
+        "03-1:1935"
       ]
     },
     {
@@ -1232,7 +1232,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V30_janson_colouring.py",
       "qmd_lines": [
-        "03-1:1989"
+        "03-1:1987"
       ]
     },
     {
@@ -1245,7 +1245,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V30_janson_colouring.py",
       "qmd_lines": [
-        "03-1:1977"
+        "03-1:1975"
       ]
     },
     {
@@ -1258,7 +1258,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V31_discrepancy_variance.py",
       "qmd_lines": [
-        "03-1:1747"
+        "03-1:1745"
       ]
     },
     {
@@ -1271,7 +1271,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V31_discrepancy_variance.py",
       "qmd_lines": [
-        "03-1:1820"
+        "03-1:1818"
       ]
     },
     {
@@ -1414,7 +1414,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V36_platform_ratio.py",
       "qmd_lines": [
-        "03-1:2163"
+        "03-1:2161"
       ]
     },
     {
@@ -1427,7 +1427,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V36_platform_ratio.py",
       "qmd_lines": [
-        "03-1:2169"
+        "03-1:2167"
       ]
     },
     {
@@ -1440,7 +1440,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V36_platform_ratio.py",
       "qmd_lines": [
-        "03-1:2189"
+        "03-1:2187"
       ]
     },
     {
@@ -1622,7 +1622,7 @@
       "detail_full": "z^2(n) - z^2(a) n / a simplified to 0; the median scales with every z^2, root from sympy.solve",
       "script": "verification/sympy/check_V46_tail_scale.py",
       "qmd_lines": [
-        "03-1:2302"
+        "03-1:2300"
       ]
     },
     {
@@ -1637,7 +1637,7 @@
       "qmd_lines": [
         "02-1:1231",
         "02-1:1398",
-        "03-1:2265",
+        "03-1:2263",
         "retour_figure_2:322"
       ]
     },
@@ -1651,7 +1651,7 @@
       "detail_full": "generic symmetric 3 x 3 W; Gaussianity of z_g follows from linearity, not checked here",
       "script": "verification/sympy/check_V46_tail_scale.py",
       "qmd_lines": [
-        "03-1:2354"
+        "03-1:2352"
       ]
     },
     {
@@ -1664,7 +1664,7 @@
       "detail_full": "generic symmetric 3 x 3 Sigma, gene 1 against genes 2 and 3",
       "script": "verification/sympy/check_V46_tail_scale.py",
       "qmd_lines": [
-        "03-1:2354"
+        "03-1:2352"
       ]
     },
     {
@@ -1677,7 +1677,7 @@
       "detail_full": "2 x 2: W_11 - 1/Sigma_11 = Sigma_12^2 / (Sigma_11 det Sigma) >= 0 (exact); 5 x 5: 25 random rational SPD matrices and their block-diagonal versions (rational-sampling)",
       "script": "verification/sympy/check_V46_tail_scale.py",
       "qmd_lines": [
-        "03-1:2396"
+        "03-1:2394"
       ]
     },
     {
@@ -1690,7 +1690,7 @@
       "detail_full": "generic symmetric 3 x 3 W, module {1, 2}; uses Var(W r) = W (V46c)",
       "script": "verification/sympy/check_V46_tail_scale.py",
       "qmd_lines": [
-        "03-1:2374"
+        "03-1:2372"
       ]
     },
     {
@@ -1703,7 +1703,7 @@
       "detail_full": "diagonal sum exact in rho; conditional forms at 25 rational rho in (0, 1) plus rho = 1/2 and 3/10",
       "script": "verification/sympy/check_V46_tail_scale.py",
       "qmd_lines": [
-        "03-1:2396"
+        "03-1:2394"
       ]
     },
     {
@@ -1768,7 +1768,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V47_elias_review.py",
       "qmd_lines": [
-        "03-1:1233",
+        "03-1:1231",
         "answer_elias:452"
       ]
     },
@@ -1782,7 +1782,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V47_elias_review.py",
       "qmd_lines": [
-        "03-1:654",
+        "03-1:652",
         "answer_elias:526"
       ]
     },
@@ -1796,7 +1796,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V47_elias_review.py",
       "qmd_lines": [
-        "03-1:738",
+        "03-1:736",
         "answer_elias:526"
       ]
     },
@@ -1912,7 +1912,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V48_elias_review.py",
       "qmd_lines": [
-        "03-1:1259",
+        "03-1:1257",
         "answer_elias:1358"
       ]
     },
@@ -1968,7 +1968,7 @@
       "detail_full": "symbolic in $p_1,n,\\varrho_1,\\varrho_2$; residual $\\boldsymbol 0$",
       "script": "verification/sympy/check_V49_bivariate_single_cell.py",
       "qmd_lines": [
-        "03-1:720",
+        "03-1:718",
         "R1-bivariate:94",
         "retour_figure_1:630"
       ]
@@ -1983,7 +1983,7 @@
       "detail_full": "25 random rational $2\\times2$ models, $c=\\phi=n$; largest residual $2.07 \\cdot 10^{-171}$ (mpmath, 40 digits)",
       "script": "verification/sympy/check_V49_bivariate_single_cell.py",
       "qmd_lines": [
-        "03-1:720",
+        "03-1:718",
         "retour_figure_1:630"
       ]
     },
@@ -2007,7 +2007,7 @@
       "detail_full": "first derivative in $p_1$ at $p_1^\\star$; 25 random rational models; largest value $0$",
       "script": "verification/sympy/check_V49_bivariate_single_cell.py",
       "qmd_lines": [
-        "03-1:937",
+        "03-1:935",
         "retour_figure_1:1074"
       ]
     },
@@ -2051,7 +2051,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V49_retour_fig1_fig4.py",
       "qmd_lines": [
-        "03-1:720",
+        "03-1:718",
         "R1-bivariate:94",
         "retour_figure_1:630"
       ]
@@ -2066,7 +2066,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V49_retour_fig1_fig4.py",
       "qmd_lines": [
-        "03-1:720",
+        "03-1:718",
         "retour_figure_1:630"
       ]
     },
@@ -2090,7 +2090,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V49_retour_fig1_fig4.py",
       "qmd_lines": [
-        "03-1:937",
+        "03-1:935",
         "retour_figure_1:1074"
       ]
     },
@@ -2160,7 +2160,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V49_retour_fig1_fig4.py",
       "qmd_lines": [
-        "03-1:644",
+        "03-1:642",
         "retour_figure_1:269"
       ]
     },
@@ -2174,7 +2174,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V49_retour_fig1_fig4.py",
       "qmd_lines": [
-        "03-1:687",
+        "03-1:685",
         "retour_figure_1:396"
       ]
     },
@@ -2212,7 +2212,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V50_deseq2_shrinkage.py",
       "qmd_lines": [
-        "03-1:3310",
+        "03-1:3307",
         "retour_figure_1:780"
       ]
     },
@@ -2226,7 +2226,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V50_deseq2_shrinkage.py",
       "qmd_lines": [
-        "03-1:3329",
+        "03-1:3326",
         "retour_figure_1:800"
       ]
     },
@@ -2240,7 +2240,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V50_deseq2_shrinkage.py",
       "qmd_lines": [
-        "03-1:3329",
+        "03-1:3326",
         "retour_figure_1:800"
       ]
     },
@@ -2254,7 +2254,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V50_deseq2_shrinkage.py",
       "qmd_lines": [
-        "03-1:3361",
+        "03-1:3358",
         "retour_figure_1:833"
       ]
     },
@@ -2730,7 +2730,7 @@
       "script": "verification/sympy/check_V55_hierarchical_core.py",
       "qmd_lines": [
         "02-3:291",
-        "03-1:1794",
+        "03-1:1792",
         "04-3:527",
         "05-1:717"
       ]
@@ -2797,7 +2797,7 @@
         "02-2:1151",
         "04-3:597",
         "R3-advanced:135",
-        "R3-advanced:515",
+        "R3-advanced:517",
         "retour_figure_3:185"
       ]
     },
@@ -2839,7 +2839,7 @@
       "detail_full": "D-metric values 1.000, 1.685, 3.082, 3.938",
       "script": "verification/sympy/check_V55_hierarchical_core.py",
       "qmd_lines": [
-        "03-1:3532",
+        "03-1:3529",
         "04-3:613",
         "05-1:1318"
       ]
@@ -2869,7 +2869,7 @@
       "script": "verification/sympy/check_V55_terminology.py",
       "qmd_lines": [
         "02-3:291",
-        "03-1:1794",
+        "03-1:1792",
         "04-3:527",
         "05-1:717"
       ]
@@ -2936,7 +2936,7 @@
         "02-2:1151",
         "04-3:597",
         "R3-advanced:135",
-        "R3-advanced:515",
+        "R3-advanced:517",
         "retour_figure_3:185"
       ]
     },
@@ -2978,7 +2978,7 @@
       "detail_full": "$J=3$, symbolic moments",
       "script": "verification/sympy/check_V55_terminology.py",
       "qmd_lines": [
-        "03-1:3532",
+        "03-1:3529",
         "04-3:613",
         "05-1:1318"
       ]
@@ -3007,7 +3007,7 @@
       "detail_full": "$\\Omega_{gg}=2$, $\\Omega_{g,g+1}=-1/2$; 13 non-zero entries in $\\boldsymbol\\Omega$",
       "script": "verification/sympy/check_V55_terminology.py",
       "qmd_lines": [
-        "03-1:1708"
+        "03-1:1706"
       ]
     },
     {
@@ -3526,7 +3526,7 @@
       "detail_full": "$G=8$, $a=p_1-p_2$, $b=p_3-p_4$, $\\delta,\\kappa,d_1,d_2$ symbolic",
       "script": "verification/sympy/check_V62_wls_gls_matched_core.py",
       "qmd_lines": [
-        "R3-advanced:329",
+        "R3-advanced:331",
         "retour_figure_3:503"
       ]
     },
@@ -3540,7 +3540,7 @@
       "detail_full": "$G=8$ symbolic residuals; $G=80$ relative residual of the parent column up to 0.353, children below 1e-12",
       "script": "verification/sympy/check_V62_wls_gls_matched_core.py",
       "qmd_lines": [
-        "R3-advanced:329",
+        "R3-advanced:331",
         "retour_figure_3:503"
       ]
     },
@@ -3554,7 +3554,7 @@
       "detail_full": "predicted (observed) parents: C1 rho 0.99: 1.000 (1.000), C2 rho 0.99: 1.009 (1.010), C3 rho 0.99: 1.022 (1.032), C4 rho 0.99: 1.051 (1.070), C1 rho 0.9: 1.000 (1.000), C2 rho 0.9: 1.009 (1.010), C3 rho 0.9: 1.022 (1.034), C4 rho 0.9: 1.051 (1.069)",
       "script": "verification/sympy/check_V62_wls_gls_matched_core.py",
       "qmd_lines": [
-        "R3-advanced:329",
+        "R3-advanced:331",
         "retour_figure_3:503"
       ]
     },
@@ -3568,7 +3568,7 @@
       "detail_full": "reported/true WLS SD, children: C1: 1.000, C2: 1.045, C3: 1.127, C4: 1.098; parents: C1: 1.000, C2: 1.005, C3: 0.978, C4: 1.037",
       "script": "verification/sympy/check_V62_wls_gls_matched_core.py",
       "qmd_lines": [
-        "R3-advanced:329",
+        "R3-advanced:331",
         "retour_figure_3:503"
       ]
     },
@@ -3582,7 +3582,7 @@
       "detail_full": "$f=0.3171$, gain $1.2101$, reduction $0.1736$",
       "script": "verification/sympy/check_V62_wls_gls_matched_core.py",
       "qmd_lines": [
-        "R3-advanced:401"
+        "R3-advanced:403"
       ]
     },
     {
@@ -4072,8 +4072,11 @@
       "status": "pass",
       "detail": "symbolic sizes, rational $4\\times3$ design: True",
       "detail_full": "symbolic sizes, rational $4\\times3$ design: True",
-      "tex_line": "not cited",
-      "script": "verification/sympy/check_V70_mead_cell_scale.py"
+      "tex_line": "qmd",
+      "script": "verification/sympy/check_V70_mead_cell_scale.py",
+      "qmd_lines": [
+        "R4-simbu:271"
+      ]
     },
     {
       "id": "V70b",
@@ -4082,8 +4085,11 @@
       "status": "pass",
       "detail": "symbolic coefficients and sizes, $J=3$: True",
       "detail_full": "symbolic coefficients and sizes, $J=3$: True",
-      "tex_line": "not cited",
-      "script": "verification/sympy/check_V70_mead_cell_scale.py"
+      "tex_line": "qmd",
+      "script": "verification/sympy/check_V70_mead_cell_scale.py",
+      "qmd_lines": [
+        "R4-simbu:271"
+      ]
     },
     {
       "id": "V71a",
@@ -4124,6 +4130,46 @@
       "detail_full": "two genes, symbolic lengths: True",
       "tex_line": "not cited",
       "script": "verification/sympy/check_V71_scaling_mismatch.py"
+    },
+    {
+      "id": "V72a",
+      "claim": "Permuting the cell types rotates the ILR coordinates, so a centred isotropic law makes each of the $J$ types the largest with probability $1/J$",
+      "kind": "exact",
+      "status": "pass",
+      "detail": "every permutation of $J=3$ and $J=4$: True",
+      "detail_full": "every permutation of $J=3$ and $J=4$: True",
+      "tex_line": "not cited",
+      "script": "verification/sympy/check_V72_vertex_batches.py"
+    },
+    {
+      "id": "V72b",
+      "claim": "For any location, the probability that one type is the largest tends to $1/J$ as $\\tau$ grows",
+      "kind": "numeric",
+      "status": "pass",
+      "detail": "$J=3$, $m=(3,-2)$, $\\tau=10,100,10^{4}$: 0.3824, 0.3388, 0.3334",
+      "detail_full": "$J=3$, $m=(3,-2)$, $\\tau=10,100,10^{4}$: 0.3824, 0.3388, 0.3334",
+      "tex_line": "not cited",
+      "script": "verification/sympy/check_V72_vertex_batches.py"
+    },
+    {
+      "id": "V72c",
+      "claim": "With $n$ batches at one vertex, the statistic of equal locations is at most $2n\\log J$ for a free variance of that arm; for $J=3$ and $n=3$ it is 6.59 and $P=1/27$",
+      "kind": "exact",
+      "status": "pass",
+      "detail": "statistic 6.5917, $P$ 0.0370: True",
+      "detail_full": "statistic 6.5917, $P$ 0.0370: True",
+      "tex_line": "not cited",
+      "script": "verification/sympy/check_V72_vertex_batches.py"
+    },
+    {
+      "id": "V72d",
+      "claim": "Three batches at a vertex do not exclude, at 95%, a law that sends up to 47% of the batches elsewhere",
+      "kind": "numeric",
+      "status": "pass",
+      "detail": "$q=1-e^{-3.841/6}$ = 0.4728",
+      "detail_full": "$q=1-e^{-3.841/6}$ = 0.4728",
+      "tex_line": "not cited",
+      "script": "verification/sympy/check_V72_vertex_batches.py"
     }
   ]
 }
