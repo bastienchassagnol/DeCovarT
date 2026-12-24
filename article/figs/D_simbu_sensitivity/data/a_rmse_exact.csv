@@ -1,0 +1,9 @@
+"resolution","method","rmse","missing"
+"broad","BayesPrism",0.008861,0
+"fine","BayesPrism",0.01061,0
+"broad","DeCovarT",0.006207,0
+"fine","DeCovarT",0.006156,0
+"broad","MEAD",0.02655,0
+"fine","MEAD",0.02658,0
+"broad","RNA-Sieve",0.00716,0
+"fine","RNA-Sieve",0.007363,0

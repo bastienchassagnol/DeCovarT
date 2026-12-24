@@ -506,10 +506,9 @@ A logarithm breaks the linear mixture, because a bulk profile is a sum of cells
 \cite{avilacobosBenchmarkingCellType2020}.
 % Avila Cobos et al. 2020, preprint, p. 5
 \texttt{DeCovarT} therefore reads the raw counts of both assays.
-Raw counts nonetheless leave a gene-specific factor, which Assumption A3
-excludes: the fragments of a full-length bulk library increase in number with
-the length of the transcript, whereas a UMI counts one molecule
-(Supplementary Appendix~\ref{SI-app:scaling-mismatch}).
+A gene-specific factor remains, which Assumption A3 excludes: a longer
+transcript gives more fragments in a bulk library, whereas a UMI counts one
+molecule (Supplementary Appendix~\ref{SI-app:scaling-mismatch}).
 
 \textbf{Existing corrections.}
 Other methods correct the gap with extra data or a transformation.
@@ -909,9 +908,7 @@ quadratic in the proportions.
 \textbf{Pseudo-bulk simulation: annotated cells of a tumour atlas.}
 Following the principle of \texttt{SimBu}
 \cite{dietrichSimBuBiasawareSimulation2022}, each bulk sample sums the raw
-counts of annotated single cells, drawn with replacement in known numbers.
-Unlike the Gaussian simulator above, this simulation draws real cells, so the
-counts keep the distribution of the reference.
+counts of real annotated cells, drawn with replacement in known numbers.
 The cells come from the tumours of 23 patients with colorectal cancer (44,162
 cells) \cite{leeLineagedependentGeneExpression2020,leeSingleCellRNA2020}.
 Their annotation is used at two resolutions: 8 broad cell types, or 16 fine ones
@@ -919,16 +916,15 @@ that separate sister cell types, such as CD4\(^{+}\) T and regulatory T cells.
 The design crosses these resolutions with three compositions (balanced, tumour
 cells at 0.70, CD4 T cells at 0.70) and \(n\in\{250,1000,4000\}\) cells: 18
 scenarios of 100 bulk samples, on 500 genes that pass the omnibus test.
-The bulk samples are drawn from the cells of the reference: the reference is
-exact, \(c_{i}=\phi_{i}=n\), and one global signature per cell type ignores the
+The bulk samples are drawn from the cells of the reference, which is thus exact
+(\(c_{i}=\phi_{i}=n\)), and one global signature per cell type ignores the
 variability between patients (see \emph{Extensions} in
 Section~\ref{sec:discussion}).
-Each of the 18 methods runs under the conditions stated in its paper:
-\texttt{MuSiC} and \texttt{MEAD}, which need several donors, take the patients
-as donors, and \texttt{DECALS}, whose interval needs bulk samples of varying
-composition, gives estimates only.
-Supplementary Appendix~\ref{SI-app:simbu} details the design and repeats it with
-bulk samples drawn from patients absent from the reference.
+Each of the 18 methods runs under the conditions of its paper: \texttt{MuSiC}
+and \texttt{MEAD} take the patients as donors, and \texttt{DECALS}, whose
+interval needs bulk samples of varying composition, gives estimates only.
+Supplementary Appendix~\ref{SI-app:simbu} details the design, and repeats it
+with patients absent from the reference.
 
 \subsection{Performance metrics}
 \label{sec:metrics}
@@ -1069,14 +1065,13 @@ Its RMSE falls from 0.011--0.016 at 250 cells to 0.002--0.004 at 4000, within
 % scripts/fig03_simbu_summary_numbers.R; scripts/check_fig03_simulation.R
 The weights of the genes matter most: least squares without weights (NNLS,
 \texttt{lsei} and \texttt{DECALS}) has an error seven times larger.
+With CD4\(^{+}\) T cells at 70\% and three sister types at 2\% each (regulatory
+T, T helper 17 and CD8\(^{+}\) T cells), \texttt{lsei} sets each of these three
+to zero in 46 to 60\% of the bulk samples, against at most 2\% for WLS, GLS and
+\texttt{DeCovarT} (Figure~\ref{fig:simbu}d).
 The gene--gene covariance matters more as the bulk sums more cells: the same
 likelihood with diagonal covariances has an error 2, 11 and 15\% larger at 250,
 1000 and 4000 cells.
-The weights also separate sister cell types.
-When CD4\(^{+}\) T cells hold 70\% of the sample and the regulatory T, T helper
-17 and CD8\(^{+}\) T cells 2\% each, \texttt{lsei} sets each of these three to
-zero in 46 to 60\% of the bulk samples, against at most 2\% for WLS, GLS and
-\texttt{DeCovarT} (Figure~\ref{fig:simbu}d).
 
 \textbf{Intervals.}
 The profile likelihood-ratio intervals of \texttt{DeCovarT} cover 80 to 88\% of
@@ -1091,7 +1086,21 @@ samples pool their cells, and the credible intervals of \texttt{BayesPrism},
 which measure the sampling of the reads only, cover 12 to 18\%.
 
 \textbf{Patients absent from the reference.}
-\todo[inline]{nested cross-validation over patients: runs in progress}
+When the 1000 cells of each bulk sample come from patients that the reference
+lacks (nested cross-validation, Supplementary
+Appendix~\ref{SI-app:simbu-sensitivity}), the RMSE of \texttt{DeCovarT} rises
+from 0.006 to 0.047 with eight cell types and 0.033 with 16, above that of
+\texttt{BayesPrism} (0.026 and 0.029), and its intervals cover 51 and 64\% of
+the true proportions.
+The mean signatures differ between patients, above all that of the tumour cells,
+and the small \(\lambda\) selected by the bulk likelihood amplifies this shift.
+With \(\lambda\) chosen on other held-out patients (0.625 to 1), the RMSE falls
+to 0.020 and 0.023, level with \texttt{RNA-Sieve} with eight types (0.020) and
+the lowest with 16.
+Stretched by one factor per method, learnt on the same patients, the intervals
+of \texttt{DeCovarT} cover 93 and 95\% of the true proportions and are the
+narrowest (mean width 0.087).
+% scripts/D_simbu_sensitivity_summary_numbers.R
 
 \begin{figure*}[p]
   \centering
@@ -1143,9 +1152,9 @@ The observed share of pre-somitic mesoderm inside the lineage is 0.77;
 \texttt{BayesPrism} 0.51, and NNLS and \texttt{DECALS} 0.
 At 72\,h \texttt{DeCovarT} is not the most accurate method (0.046, against 0.020
 for \texttt{ReDeconv} and 0.032 for \texttt{RNA-Sieve}).
-The gain of the covariance therefore appears between the cell types of one
-lineage, as in the simulation of Supplementary Appendix~\ref{SI-app:advanced},
-and not at every time.
+The gain of the covariance therefore appears within one lineage, as in the
+simulation of Supplementary Appendix~\ref{SI-app:advanced}, and not at every
+time.
 % DeCovarT_reproducibility: scripts/04_01_stats_deconvolution.R (RMSE per bulk
 % sample, averaged over the three batches) and
 % scripts/04_10_stats_frozen_covariance.R
@@ -1191,8 +1200,8 @@ at 96\,h.
 The lowest errors are then 0.18 at 72\,h (robust regression) and 0.29 at 96\,h
 (\texttt{ReDeconv}).
 No estimator therefore makes up for a reference that does not match the
-biological context of the bulk samples, not even \texttt{DICEPro}, which can
-estimate a component missing from the reference (0.70 and 0.36).
+biological context of the bulk samples, not even \texttt{DICEPro}, which can add
+a missing component (0.70 and 0.36).
 % DeCovarT_reproducibility: scripts/04_07_stats_reference_misspecification.R,
 % output/references/pijuan_sala/misspecification_summary.csv (*_wg references)
 Supplementary Appendices~\ref{SI-app:gastruloid-panels} and
@@ -1263,15 +1272,13 @@ correlations between bulk samples, and weights genes by their variance between
 donors.
 The gastruloid data meet neither condition: each arm has three bulk samples, and
 the reference has a single pool at 72 and 96\,h.
-On these data we therefore do not run \texttt{MEAD}, and we report no interval
-for \texttt{DECALS} (Supplementary Appendix~\ref{SI-app:competitors}).
+We therefore do not run \texttt{MEAD} on these data, and report no interval for
+\texttt{DECALS} (Supplementary Appendix~\ref{SI-app:competitors}).
 \texttt{DeCovarT} needs one reference and one bulk sample.
-Moreover, the dependence between genes enters only the intervals of both
-methods.
-It also moves the estimate of \texttt{DeCovarT}, because the covariance of the
-bulk changes with the composition.
-Between two sister cell types, using that change divides the RMSE of GLS at the
-true covariance by 2.3, 1.7 and 1.2 at 250, 1000 and 4000 cells per bulk
+Moreover, the dependence between genes moves its estimate, not only its
+intervals, because the covariance of the bulk changes with the composition:
+between two sister cell types, this change divides the RMSE of GLS at the true
+covariance by 2.3, 1.7 and 1.2 at 250, 1000 and 4000 cells per bulk
 (Supplementary Appendix~\ref{SI-app:res-lineages}).
 
 \textbf{Two-step inference.}
@@ -1330,16 +1337,13 @@ The two scale factors absorb a global shift between the reference protocol and
 the bulk protocol, but a gene-specific shift is not a parameter of the
 likelihood (Section~\ref{sec:model}).\footnote{Nor is a capture ratio that
 differs between cell types.
-RNA spiked in at the same amount in every cell measures this technical size, and
-in situ imaging of the transcripts (RNAscope) measures the RNA content of each
-cell type
-\cite{dietrichSimBuBiasawareSimulation2022,madenLuteEstimatingCell2025}; both
-correct the reference before the fit
-(\texttt{rescale\_single\_cell\_moments}, Supplementary
-Appendix~\ref{SI-sec:estimand}).}
-On the gastruloids, the length of the transcripts alone explains about a third
-of that shift between genes (Supplementary
-Appendix~\ref{SI-app:scaling-mismatch}).
+Spike-ins measure this technical size, and RNAscope imaging the RNA content of
+each cell type
+\cite{dietrichSimBuBiasawareSimulation2022,madenLuteEstimatingCell2025};
+\texttt{rescale\_single\_cell\_moments} then corrects the reference
+(Supplementary Appendix~\ref{SI-sec:estimand}).}
+On the gastruloids, transcript length explains about a third of that shift
+(Supplementary Appendix~\ref{SI-app:scaling-mismatch}).
 At 72 and 96\,h, the signatures come from one batch of pooled gastruloids, whose
 cells carry no gastruloid label: the variability between biological replicates
 cannot be estimated, and counting every cell as an independent replicate
@@ -1358,6 +1362,9 @@ The true compositions are never used, so no target information leaks; the
 selection of \(\lambda\) is nonetheless a form of unsupervised domain
 adaptation, not an independent validation, and it must be repeated on new
 data.
+When the reference lacks the patients of the bulk samples, the selected
+intensity is too small: patients held out of the reference should set
+\(\lambda\) and the width of the intervals (Section~\ref{sec:res-simbu}).
 
 \textbf{Extensions.}
 With several biological replicates in the reference, the variability of a cell
@@ -1365,6 +1372,8 @@ type splits into a within-replicate and a between-replicate part.
 \texttt{MuSiC} weights genes by the variance across subjects
 \cite{wangBulkTissueCell2019}, and a between-replicate covariance would add to
 the within-type covariance of \texttt{DeCovarT}.
+This covariance is the first step, because the shift between patients dominates
+the error on new patients (Section~\ref{sec:res-simbu}).
 A gene-wise correction would absorb gene-specific shifts between platforms, as
 the gene-wise moment matching of \texttt{Bisque} does
 \cite{jewAccurateEstimationCell2020}.

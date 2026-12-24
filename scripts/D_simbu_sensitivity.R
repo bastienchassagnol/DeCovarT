@@ -4,12 +4,13 @@
 #
 # Run from the repository root, after scripts/fig03_simbu_pseudobulk.R:
 #   OPENBLAS_CORETYPE=Haswell OPENBLAS_NUM_THREADS=1 \
-#     Rscript scripts/D_simbu_sensitivity.R parts=nested,cell_size,absent,scales
+#     Rscript scripts/D_simbu_sensitivity.R
 #
-# Options: parts, cores (45), resolution (broad,fine), partitions (1 to 5, for
-# the nested part: run disjoint sets side by side), out.
-# Parts (panel c, the external cohort, is the main script with
-# bulk_cells=kul3 n_cells=1000 n_bulk=50 out=output/D_simbu_sensitivity/external):
+# Options: parts (all by default), cores (45), resolution (broad,fine),
+# partitions (1 to 5, for the nested part: run disjoint sets side by side), out.
+# Panel c, the external cohort, comes from the main script, to run before with
+# bulk_cells=kul3 n_cells=1000 n_bulk=50 out=output/D_simbu_sensitivity/external
+# Parts:
 #   nested     a. nested cross-validation over the patients of SMC
 #   calibrated a. intervals of DeCovarT at the shrinkage intensity chosen on the
 #              calibration patients, for every split that `nested` has stored
@@ -251,28 +252,34 @@ add_truth <- function(x, sets) {
   x
 }
 
-nested_split <- function(res, partition, k, split, adapters, tests) {
-  type <- factor(smc$cells[[res]])
-  patient <- smc$cells$patient
-  build <- which(patient %in% split$build)
-  genes <- training_panel(build, type, patient, tests)
-  counts <- smc$counts[genes, ]
+# DeCovarT on the bulk samples of a split, at every shrinkage intensity: the
+# estimates and intervals at the intensity of the paper, and the estimates at
+# the intensity with the smallest error on the calibration patients. `stopped`
+# counts the fits that did not reach the maximum of the log-likelihood.
+nested_decovart <- function(res, moments, sets) {
   comps <- scenario_compositions(res)
-  d <- split_data(res, partition, k, split, genes)
-  moments <- d$moments
-  sets <- d$sets
   composition <- rep(names(comps), each = BULKS_PER_COMPOSITION)
-  # DeCovarT: every shrinkage intensity on every bulk.
-  estimates <- lapply(sets, function(d) {
-    lapply(LAMBDA_GRID, function(l) {
-      sigma <- shrink_moments(moments, l)
-      got <- pmap(ncol(d$bulk), function(b) {
-        fit <- deconvolute_single_cell(d$bulk[, b], moments$mu, sigma)
-        list(p = fit$p, loglik = fit$loglik)
-      })
+  sigmas <- lapply(LAMBDA_GRID, function(l) shrink_moments(moments, l))
+  jobs <- expand.grid(
+    b = seq_along(composition),
+    l = seq_along(LAMBDA_GRID),
+    set = names(sets),
+    stringsAsFactors = FALSE
+  )
+  got <- pmap(nrow(jobs), function(i) {
+    fit <- deconvolute_single_cell(
+      sets[[jobs$set[[i]]]]$bulk[, jobs$b[[i]]],
+      moments$mu,
+      sigmas[[jobs$l[[i]]]]
+    )
+    fit[c("p", "loglik", "convergence")]
+  })
+  estimates <- lapply(stats::setNames(nm = names(sets)), function(set) {
+    lapply(seq_along(LAMBDA_GRID), function(l) {
+      fits <- got[jobs$set == set & jobs$l == l]
       list(
-        p = vapply(got, `[[`, numeric(ncol(moments$mu)), "p"),
-        loglik = vapply(got, `[[`, numeric(1), "loglik")
+        p = vapply(fits, `[[`, numeric(ncol(moments$mu)), "p"),
+        loglik = vapply(fits, `[[`, numeric(1), "loglik")
       )
     })
   })
@@ -294,30 +301,50 @@ nested_split <- function(res, partition, k, split, adapters, tests) {
     numeric(1)
   )
   by_error <- which.min(rmse_cal)
-  sigmas <- lapply(LAMBDA_GRID, function(l) NULL)
-  for (i in unique(unlist(by_likelihood))) {
-    sigmas[[i]] <- shrink_moments(moments, LAMBDA_GRID[[i]])
-  }
-  out <- list()
-  for (set in names(sets)) {
+  rows <- lapply(stats::setNames(nm = names(sets)), function(set) {
     bulk <- sets[[set]]$bulk
     chosen <- by_likelihood[[set]][composition]
     ci <- lr_intervals(bulk, moments$mu, function(b) sigmas[[chosen[[b]]]])
-    out[[paste(set, "DeCovarT")]] <- data.frame(
-      set = set,
-      method = "DeCovarT",
-      ci
-    )
     p_error <- estimates[[set]][[by_error]]$p
-    out[[paste(set, "error")]] <- data.frame(
-      set = set,
-      method = CALIBRATED,
-      bulk = rep(colnames(bulk), each = nrow(p_error)),
-      cell_type = rep(colnames(moments$mu), ncol(bulk)),
-      estimate = as.vector(p_error),
-      lower = NA_real_,
-      upper = NA_real_
+    rbind(
+      data.frame(set = set, method = "DeCovarT", ci),
+      data.frame(
+        set = set,
+        method = CALIBRATED,
+        bulk = rep(colnames(bulk), each = nrow(p_error)),
+        cell_type = rep(colnames(moments$mu), ncol(bulk)),
+        estimate = as.vector(p_error),
+        lower = NA_real_,
+        upper = NA_real_
+      )
     )
+  })
+  list(
+    rows = rows,
+    lambda = data.frame(
+      set = rep(names(by_likelihood), each = length(comps)),
+      composition = names(comps),
+      by_likelihood = LAMBDA_GRID[unlist(by_likelihood)],
+      by_error = LAMBDA_GRID[[by_error]]
+    ),
+    stopped = sum(vapply(got, `[[`, numeric(1), "convergence") != 0)
+  )
+}
+
+nested_split <- function(res, partition, k, split, adapters, tests) {
+  type <- factor(smc$cells[[res]])
+  patient <- smc$cells$patient
+  build <- which(patient %in% split$build)
+  genes <- training_panel(build, type, patient, tests)
+  counts <- smc$counts[genes, ]
+  d <- split_data(res, partition, k, split, genes)
+  moments <- d$moments
+  sets <- d$sets
+  decovart <- nested_decovart(res, moments, sets)
+  out <- list()
+  for (set in names(sets)) {
+    bulk <- sets[[set]]$bulk
+    out[[paste(set, "DeCovarT")]] <- decovart$rows[[set]]
     complete <- build[
       patient[build] %in%
         complete_patients(type[build], patient[build], 5L)
@@ -392,11 +419,9 @@ nested_split <- function(res, partition, k, split, adapters, tests) {
       resolution = res,
       partition = partition,
       fold = k,
-      set = rep(names(by_likelihood), each = length(comps)),
-      composition = names(comps),
-      by_likelihood = LAMBDA_GRID[unlist(by_likelihood)],
-      by_error = LAMBDA_GRID[[by_error]]
+      decovart$lambda
     ),
+    stopped = decovart$stopped,
     split = split,
     genes = genes
   )
@@ -427,84 +452,85 @@ if ("nested" %in% parts) {
   }
 }
 
-if ("calibrated" %in% parts) {
-  for (path in Sys.glob(file.path(fits_dir, "nested_*.rds"))) {
-    name <- sub("^nested", "calibrated", sub("[.]rds$", "", basename(path)))
-    once(name, function() {
-      x <- readRDS(path)
-      id <- x$lambda[1L, ]
-      d <- split_data(id$resolution, id$partition, id$fold, x$split, x$genes)
-      sigma <- shrink_moments(d$moments, id$by_error)
-      out <- lapply(names(d$sets), function(set) {
-        data.frame(
-          id[c("resolution", "partition", "fold")],
-          set = set,
-          method = CALIBRATED,
-          lr_intervals(d$sets[[set]]$bulk, d$moments$mu, function(b) sigma),
-          row.names = NULL
-        )
-      })
-      add_truth(do.call(rbind, out), d$sets)
-    })
-  }
+# Bulk samples and signatures of a stored split.
+stored_split <- function(x) {
+  id <- x$lambda[1L, ]
+  split_data(id$resolution, id$partition, id$fold, x$split, x$genes)
 }
 
-if ("swap" %in% parts) {
-  # Do the means or the covariances of the training patients cause the loss?
-  # Each comes from the training or from the test patients, at both ends of the
-  # grid of shrinkage intensities.
+# Intervals of DeCovarT at the intensity chosen on the calibration patients.
+calibrated_split <- function(x) {
+  id <- x$lambda[1L, ]
+  d <- stored_split(x)
+  sigma <- shrink_moments(d$moments, id$by_error)
+  out <- lapply(names(d$sets), function(set) {
+    data.frame(
+      id[c("resolution", "partition", "fold")],
+      set = set,
+      method = CALIBRATED,
+      lr_intervals(d$sets[[set]]$bulk, d$moments$mu, function(b) sigma),
+      row.names = NULL
+    )
+  })
+  add_truth(do.call(rbind, out), d$sets)
+}
+
+# Do the means or the covariances of the training patients cause the loss? Each
+# comes from the training or from the test patients, at both ends of the grid of
+# shrinkage intensities.
+swap_split <- function(x) {
+  id <- x$lambda[1L, ]
+  d <- stored_split(x)
+  from <- which(smc$cells$patient %in% x$split$test)
+  moments <- list(
+    training = d$moments,
+    test = cell_moments(
+      smc$counts[x$genes, from],
+      factor(smc$cells[[id$resolution]])[from]
+    )
+  )
+  designs <- expand.grid(
+    means = names(moments),
+    covariances = names(moments),
+    lambda = range(LAMBDA_GRID),
+    stringsAsFactors = FALSE
+  )
+  sigmas <- lapply(seq_len(nrow(designs)), function(i) {
+    shrink_moments(moments[[designs$covariances[[i]]]], designs$lambda[[i]])
+  })
+  test <- d$sets$test
+  jobs <- expand.grid(
+    design = seq_len(nrow(designs)),
+    b = seq_len(ncol(test$bulk))
+  )
+  got <- pmap(nrow(jobs), function(k) {
+    i <- jobs$design[[k]]
+    b <- jobs$b[[k]]
+    fit <- deconvolute_single_cell(
+      test$bulk[, b],
+      moments[[designs$means[[i]]]]$mu,
+      sigmas[[i]]
+    )
+    c(
+      squared_error = mean((fit$p - test$truth[, b])^2),
+      effective_cells = fit$mean_scale^2 / fit$variance_scale,
+      convergence = fit$convergence
+    )
+  })
+  data.frame(
+    id[c("resolution", "partition", "fold")],
+    designs[jobs$design, ],
+    bulk = colnames(test$bulk)[jobs$b],
+    do.call(rbind, got),
+    row.names = NULL
+  )
+}
+
+for (part in intersect(c("calibrated", "swap"), parts)) {
+  analyse <- list(calibrated = calibrated_split, swap = swap_split)[[part]]
   for (path in sort(Sys.glob(file.path(fits_dir, "nested_*.rds")))) {
-    name <- sub("^nested", "swap", sub("[.]rds$", "", basename(path)))
-    once(name, function() {
-      x <- readRDS(path)
-      id <- x$lambda[1L, ]
-      d <- split_data(id$resolution, id$partition, id$fold, x$split, x$genes)
-      from <- which(smc$cells$patient %in% x$split$test)
-      moments <- list(
-        training = d$moments,
-        test = cell_moments(
-          smc$counts[x$genes, from],
-          factor(smc$cells[[id$resolution]])[from]
-        )
-      )
-      designs <- expand.grid(
-        means = names(moments),
-        covariances = names(moments),
-        lambda = range(LAMBDA_GRID),
-        stringsAsFactors = FALSE
-      )
-      sigmas <- lapply(seq_len(nrow(designs)), function(i) {
-        shrink_moments(
-          moments[[designs$covariances[[i]]]],
-          designs$lambda[[i]]
-        )
-      })
-      test <- d$sets$test
-      jobs <- expand.grid(
-        design = seq_len(nrow(designs)),
-        b = seq_len(ncol(test$bulk))
-      )
-      got <- pmap(nrow(jobs), function(k) {
-        i <- jobs$design[[k]]
-        b <- jobs$b[[k]]
-        fit <- deconvolute_single_cell(
-          test$bulk[, b],
-          moments[[designs$means[[i]]]]$mu,
-          sigmas[[i]]
-        )
-        c(
-          squared_error = mean((fit$p - test$truth[, b])^2),
-          effective_cells = fit$mean_scale^2 / fit$variance_scale
-        )
-      })
-      data.frame(
-        id[c("resolution", "partition", "fold")],
-        designs[jobs$design, ],
-        bulk = colnames(test$bulk)[jobs$b],
-        do.call(rbind, got),
-        row.names = NULL
-      )
-    })
+    name <- sub("^nested", part, sub("[.]rds$", "", basename(path)))
+    once(name, function() analyse(readRDS(path)))
   }
 }
 
@@ -686,8 +712,15 @@ if ("tables" %in% parts) {
     )
   }
   nested <- read_all("nested")
+  swap <- do.call(rbind, read_all("swap"))
+  # A fit stopped at the iteration limit is below the maximum (code 1).
+  say(
+    "fits stopped before the maximum: ",
+    sum(vapply(nested, `[[`, integer(1L), "stopped"), swap$convergence != 0)
+  )
   # The intervals at the calibrated intensity replace the estimates without
-  # bounds; both hold the same estimates.
+  # bounds. Both fit the same samples, but the interval function stops later:
+  # along a flat direction the two estimates differ by a few thousandths.
   calibrated <- do.call(rbind, read_all("calibrated"))
   nested_estimates <- do.call(rbind, lapply(nested, `[[`, "estimates"))
   bare <- nested_estimates$method == CALIBRATED
@@ -700,7 +733,7 @@ if ("tables" %in% parts) {
   stopifnot(
     nrow(both) == sum(bare),
     nrow(calibrated) == sum(bare),
-    max(abs(both$estimate.x - both$estimate.y)) < 1e-3
+    max(abs(both$estimate.x - both$estimate.y)) < 0.02
   )
   nested_estimates <- rbind(
     nested_estimates[!bare, ],
@@ -734,7 +767,7 @@ if ("tables" %in% parts) {
       nested = nested_estimates,
       nested_lambda = do.call(rbind, lapply(nested, `[[`, "lambda")),
       nested_splits = lapply(nested, `[[`, "split"),
-      swap = do.call(rbind, read_all("swap")),
+      swap = swap,
       cell_size = do.call(rbind, lapply(read_all("cell_size"), add_rna_share)),
       absent = do.call(rbind, read_all("absent")),
       scales = do.call(rbind, read_all("scales")),

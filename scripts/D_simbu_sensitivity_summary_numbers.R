@@ -132,6 +132,36 @@ show(
   })
 )
 
+# Same test samples, with the means and the covariances of the training or of
+# the test patients.
+swapped <- merge(
+  stats::aggregate(
+    squared_error ~ lambda + covariances + means + resolution,
+    b$swap,
+    mean
+  ),
+  stats::aggregate(
+    effective_cells ~ lambda + covariances + means + resolution,
+    b$swap,
+    stats::median
+  )
+)
+swapped$rmse <- sqrt(swapped$squared_error)
+show(
+  "origin of the means and of the covariances: RMSE, median effective cells",
+  swapped[
+    order(swapped$resolution, swapped$means, swapped$covariances),
+    c(
+      "resolution",
+      "means",
+      "covariances",
+      "lambda",
+      "rmse",
+      "effective_cells"
+    )
+  ]
+)
+
 # b. Cell size -------------------------------------------------------------------
 
 size <- b$cell_size
@@ -195,6 +225,10 @@ ci$width <- ci$upper - ci$lower
 show(
   "intervals on the other cohort: coverage and mean width",
   stats::aggregate(cbind(covered, width) ~ method + resolution, ci, mean)
+)
+show(
+  "the same by scenario",
+  stats::aggregate(cbind(covered, width) ~ scenario + method, ci, mean)
 )
 show(
   "intensity selected on the other cohort",

@@ -1,0 +1,141 @@
+"resolution","partition","fold","method","rmse"
+"broad",1,1,"BayesPrism",0.0271
+"fine",1,1,"BayesPrism",0.02646
+"broad",2,1,"BayesPrism",0.01986
+"fine",2,1,"BayesPrism",0.03084
+"broad",3,1,"BayesPrism",0.02016
+"broad",4,1,"BayesPrism",0.01967
+"broad",5,1,"BayesPrism",0.01612
+"broad",1,2,"BayesPrism",0.04116
+"fine",1,2,"BayesPrism",0.0275
+"broad",2,2,"BayesPrism",0.02361
+"fine",2,2,"BayesPrism",0.02265
+"broad",3,2,"BayesPrism",0.01518
+"broad",4,2,"BayesPrism",0.0219
+"broad",5,2,"BayesPrism",0.01988
+"broad",1,3,"BayesPrism",0.0188
+"fine",1,3,"BayesPrism",0.03493
+"broad",2,3,"BayesPrism",0.02498
+"fine",2,3,"BayesPrism",0.02518
+"broad",3,3,"BayesPrism",0.02741
+"broad",4,3,"BayesPrism",0.04025
+"broad",5,3,"BayesPrism",0.02135
+"broad",1,4,"BayesPrism",0.02279
+"fine",1,4,"BayesPrism",0.02665
+"broad",2,4,"BayesPrism",0.02213
+"fine",2,4,"BayesPrism",0.03347
+"broad",3,4,"BayesPrism",0.0483
+"broad",4,4,"BayesPrism",0.02308
+"broad",5,4,"BayesPrism",0.01554
+"broad",1,1,"DeCovarT",0.03561
+"fine",1,1,"DeCovarT",0.02367
+"broad",2,1,"DeCovarT",0.03876
+"fine",2,1,"DeCovarT",0.03465
+"broad",3,1,"DeCovarT",0.0516
+"broad",4,1,"DeCovarT",0.04358
+"broad",5,1,"DeCovarT",0.04457
+"broad",1,2,"DeCovarT",0.03105
+"fine",1,2,"DeCovarT",0.0226
+"broad",2,2,"DeCovarT",0.03026
+"fine",2,2,"DeCovarT",0.03187
+"broad",3,2,"DeCovarT",0.04392
+"broad",4,2,"DeCovarT",0.03646
+"broad",5,2,"DeCovarT",0.04052
+"broad",1,3,"DeCovarT",0.05974
+"fine",1,3,"DeCovarT",0.04135
+"broad",2,3,"DeCovarT",0.04559
+"fine",2,3,"DeCovarT",0.03102
+"broad",3,3,"DeCovarT",0.049
+"broad",4,3,"DeCovarT",0.04677
+"broad",5,3,"DeCovarT",0.04529
+"broad",1,4,"DeCovarT",0.06932
+"fine",1,4,"DeCovarT",0.0411
+"broad",2,4,"DeCovarT",0.06271
+"fine",2,4,"DeCovarT",0.03249
+"broad",3,4,"DeCovarT",0.0356
+"broad",4,4,"DeCovarT",0.05538
+"broad",5,4,"DeCovarT",0.04282
+"broad",1,1,"DeCovarT, intensity from the calibration patients",0.02268
+"fine",1,1,"DeCovarT, intensity from the calibration patients",0.02143
+"broad",2,1,"DeCovarT, intensity from the calibration patients",0.02734
+"fine",2,1,"DeCovarT, intensity from the calibration patients",0.02879
+"broad",3,1,"DeCovarT, intensity from the calibration patients",0.01749
+"broad",4,1,"DeCovarT, intensity from the calibration patients",0.01466
+"broad",5,1,"DeCovarT, intensity from the calibration patients",0.01494
+"broad",1,2,"DeCovarT, intensity from the calibration patients",0.02233
+"fine",1,2,"DeCovarT, intensity from the calibration patients",0.02201
+"broad",2,2,"DeCovarT, intensity from the calibration patients",0.0172
+"fine",2,2,"DeCovarT, intensity from the calibration patients",0.02336
+"broad",3,2,"DeCovarT, intensity from the calibration patients",0.01324
+"broad",4,2,"DeCovarT, intensity from the calibration patients",0.01897
+"broad",5,2,"DeCovarT, intensity from the calibration patients",0.01541
+"broad",1,3,"DeCovarT, intensity from the calibration patients",0.02778
+"fine",1,3,"DeCovarT, intensity from the calibration patients",0.0215
+"broad",2,3,"DeCovarT, intensity from the calibration patients",0.01914
+"fine",2,3,"DeCovarT, intensity from the calibration patients",0.02132
+"broad",3,3,"DeCovarT, intensity from the calibration patients",0.02378
+"broad",4,3,"DeCovarT, intensity from the calibration patients",0.02205
+"broad",5,3,"DeCovarT, intensity from the calibration patients",0.01789
+"broad",1,4,"DeCovarT, intensity from the calibration patients",0.01928
+"fine",1,4,"DeCovarT, intensity from the calibration patients",0.02618
+"broad",2,4,"DeCovarT, intensity from the calibration patients",0.01863
+"fine",2,4,"DeCovarT, intensity from the calibration patients",0.02145
+"broad",3,4,"DeCovarT, intensity from the calibration patients",0.02689
+"broad",4,4,"DeCovarT, intensity from the calibration patients",0.02153
+"broad",5,4,"DeCovarT, intensity from the calibration patients",0.01959
+"broad",1,1,"MEAD",0.0339
+"fine",1,1,"MEAD",0.1099
+"broad",2,1,"MEAD",0.02772
+"fine",2,1,"MEAD",0.0422
+"broad",3,1,"MEAD",0.04361
+"broad",4,1,"MEAD",0.0246
+"broad",5,1,"MEAD",0.03074
+"broad",1,2,"MEAD",0.01865
+"fine",1,2,"MEAD",0.06902
+"broad",2,2,"MEAD",0.0263
+"fine",2,2,"MEAD",0.04038
+"broad",3,2,"MEAD",0.03082
+"broad",4,2,"MEAD",0.03827
+"broad",5,2,"MEAD",0.02229
+"broad",1,3,"MEAD",0.03195
+"fine",1,3,"MEAD",0.02593
+"broad",2,3,"MEAD",0.04163
+"fine",2,3,"MEAD",0.0978
+"broad",3,3,"MEAD",0.04005
+"broad",4,3,"MEAD",0.03881
+"broad",5,3,"MEAD",0.0308
+"broad",1,4,"MEAD",0.04075
+"fine",1,4,"MEAD",0.05282
+"broad",2,4,"MEAD",0.03134
+"fine",2,4,"MEAD",0.06413
+"broad",3,4,"MEAD",0.02806
+"broad",4,4,"MEAD",0.0293
+"broad",5,4,"MEAD",0.03632
+"broad",1,1,"RNA-Sieve",0.01983
+"fine",1,1,"RNA-Sieve",0.02782
+"broad",2,1,"RNA-Sieve",0.01568
+"fine",2,1,"RNA-Sieve",0.14
+"broad",3,1,"RNA-Sieve",0.0172
+"broad",4,1,"RNA-Sieve",0.01638
+"broad",5,1,"RNA-Sieve",0.01514
+"broad",1,2,"RNA-Sieve",0.02862
+"fine",1,2,"RNA-Sieve",0.02522
+"broad",2,2,"RNA-Sieve",0.02063
+"fine",2,2,"RNA-Sieve",0.02679
+"broad",3,2,"RNA-Sieve",0.01233
+"broad",4,2,"RNA-Sieve",0.01994
+"broad",5,2,"RNA-Sieve",0.01571
+"broad",1,3,"RNA-Sieve",0.01497
+"fine",1,3,"RNA-Sieve",0.1013
+"broad",2,3,"RNA-Sieve",0.02252
+"fine",2,3,"RNA-Sieve",0.1112
+"broad",3,3,"RNA-Sieve",0.02803
+"broad",4,3,"RNA-Sieve",0.02283
+"broad",5,3,"RNA-Sieve",0.01872
+"broad",1,4,"RNA-Sieve",0.01552
+"fine",1,4,"RNA-Sieve",0.1007
+"broad",2,4,"RNA-Sieve",0.01983
+"fine",2,4,"RNA-Sieve",0.1361
+"broad",3,4,"RNA-Sieve",0.03206
+"broad",4,4,"RNA-Sieve",0.02581
+"broad",5,4,"RNA-Sieve",0.01258

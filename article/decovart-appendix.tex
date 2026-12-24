@@ -1413,7 +1413,12 @@ At a maximum, \(U_{j}=\bar U\) when \(p_{j}>0\) and \(U_{j}\le\bar U\) when
 (Appendix~\ref{app:kkt}).
 An absent cell type is therefore estimated at exactly zero, on its bound.
 The fit stops when the relative increase of \(\ell_{p}\) falls below
-\(\varepsilon\), \(10^{-8}\) by default.
+\(\varepsilon\), \(10^{-8}\) by default, or after 1000 iterations; it then warns
+that the estimate lies below the maximum.
+A reference that does not match the bulk sample lengthens the fit.
+With 16 cell types and \(\lambda=0.01\), the solver evaluates \(\ell_{p}\) 16 to
+45 times when the bulk sample sums cells of the reference, and 31 to 922 times
+when its cells come from another cohort (Appendix~\ref{app:simbu-sensitivity}).
 A trial point where the factorisation fails or a scale factor is not positive
 receives a large penalty, so the solver rejects it.
 
@@ -1428,8 +1433,9 @@ We solve it exactly, by enumerating the \(2^{J}-1\) active sets up to
 \(J=12\) cell types and by the Lawson--Hanson algorithm beyond.
 Division by \(\mathbf{1}^{\top}\boldsymbol{w}\) then gives the starting
 composition \(\boldsymbol{p}^{(0)}\), floored at \(10^{-3}\) so that no cell
-type
-starts on a face; the fitted total is not used.
+type starts on a face; the fitted total is not used.
+If the mean scale factor is not positive at \(\boldsymbol{p}^{(0)}\), the fit
+starts from equal proportions instead.
 Since \(\ell_{p}\) is not concave, further starts drawn from a Dirichlet law
 remain advisable.
 
@@ -3975,8 +3981,9 @@ The preprocessing of each package (gene selection, trimming of cells, outlier
 filter, library-size normalisation) is therefore switched off; the other
 arguments keep the defaults of the authors, except where Supplementary
 Table~\ref{tab:competitors} says otherwise.
-A method may do better with its own gene selection, which the ablation study of
-Appendix~\ref{app:gene-selection} will measure.
+Six of these methods publish a gene selection; on the gastruloids, each of them
+has a lower mean error with the omnibus panel than with its own genes
+(Appendix~\ref{app:gene-selection}).
 
 \textbf{What each method reads.}
 The methods of the first two groups of Supplementary Table~\ref{tab:competitors}
@@ -4508,11 +4515,88 @@ proportions.
 The test patients then give the error and the coverage, before and after this
 stretching.
 
+\textbf{The error with new patients.}
+With eight cell types, the RMSE of \texttt{DeCovarT} is 0.047 on the test
+patients, against 0.006 with the exact reference.
+This error exceeds that of \texttt{RNA-Sieve} (0.020), \texttt{BayesPrism}
+(0.026) and \texttt{MEAD} (0.033).
+With 16 types, the four errors are 0.033, 0.096, 0.029 and 0.068, in the same
+order (Supplementary Figure~\ref{fig:simbu-sensitivity}a).
+The tumour cells carry most of the loss of \texttt{DeCovarT}: the RMSE of their
+proportion is 0.114 with eight types and 0.107 with 16, and those of the other
+types lie between 0.010 and 0.043.
+The bulk likelihood still selects a small \(\lambda\), from 0.01 to 0.375.
+In contrast, the calibration patients choose \(\lambda=1\) in 16 of the 28
+splits, and at least 0.625 in the others.
+The RMSE then falls to 0.020 with eight types and 0.023 with 16.
+
+\textbf{The means cause the loss, not the covariances.}
+To locate the loss, the test samples are fitted again with the means, the
+covariances or both taken from the cells of the test patients themselves, at
+\(\lambda=0.01\) and \(\lambda=1\).
+With the means of the test patients, the RMSE returns to 0.005--0.008, whatever
+the covariances and \(\lambda\).
+With the means of the training patients, it is 0.050 at \(\lambda=0.01\) and
+0.019 at \(\lambda=1\) with eight types, and 0.039 and 0.024 with 16.
+The covariances of the test patients do not restore it: 0.046 and 0.023 with
+eight types, 0.031 and 0.027 with 16.
+The mean profile therefore shifts between patients, above all that of the tumour
+cells.
+A small \(\lambda\) amplifies this shift, because the inverse covariance then
+gives a high weight to the combinations of genes that vary little in the
+reference.
+Across patients, the correlations between genes thus bring little:
+\(\lambda=1\), which ignores them, has nearly the error of the calibrated
+\(\lambda\).
+
+The fit signals the mismatch without the true composition.
+For bulk samples of 1000 cells fitted at \(\lambda=0.01\), the median of the
+effective number of cells \(\hat c_{i}^{2}/\hat\phi_{i}\) falls from 1,047 with
+the moments of the test patients to 161 with those of the training patients
+(eight types), and from 1,051 to 109 with 16 types.
+
+\textbf{Intervals for new patients.}
+Every interval conditions on the reference and ignores this shift.
+On the test patients, the nominal 95\% intervals of \texttt{DeCovarT} cover 51
+and 64\% of the true proportions with 8 and 16 types, those of
+\texttt{RNA-Sieve} 81 and 58\%, of \texttt{MEAD} 53 and 79\%, and of
+\texttt{BayesPrism} 7 and 5\%.
+One stretching factor per method and split, learnt on the calibration patients,
+brings the mean coverage of each method to 93--96\%, with 77 to 100\% in a
+single split.
+For \texttt{DeCovarT} with the \(\lambda\) of these patients, the factor lies
+between 1.9 and 4.9, and the stretched intervals are the narrowest: their mean
+width is 0.087 at both resolutions, against 0.105 and 0.49 for
+\texttt{RNA-Sieve}, 0.16 and 0.15 for \texttt{BayesPrism}, and 0.37 and 0.39 for
+\texttt{MEAD}.
+When the bulk samples come from other patients than the reference, we therefore
+advise holding some patients out of the reference, to choose both \(\lambda\)
+and the width of the intervals.
+% scripts/D_simbu_sensitivity_summary_numbers.R
+
 \textbf{Another cohort.}
 The signatures of the 23 patients are applied to bulk samples made of the cells
 of six other patients (GSE144735)
 \cite{leeLineagedependentGeneExpression2020,etliogluSingleCellRNA2020}, 50 per
 composition.
+The error of every method rises, except that of \texttt{DICEPro} with 16 types
+(Supplementary Figure~\ref{fig:simbu-sensitivity}c).
+The lowest error of a scenario lies between 0.020 and 0.044, against 0.005 to
+0.007 with the exact reference.
+No method has the lowest error throughout.
+With tumour cells at 0.70, \texttt{DeCovarT} has the lowest one (0.027 with
+eight types, 0.037 with 16).
+With CD4 T cells at 0.70, its error is 0.080 and 0.055, against 0.020 for the
+best method, \texttt{DWLS} with eight types and \texttt{DeMixSC} with 16.
+The bulk likelihood selects \(\lambda=0.01\) in the six scenarios, but no single
+intensity would do better in all of them.
+With \(\lambda=1\), the error is lower when CD4 T cells dominate (0.033 and
+0.034) and higher when tumour cells do (0.076 and 0.046).
+The intervals of \texttt{DeCovarT} cover 15 to 56\% of the true proportions,
+those of \texttt{RNA-Sieve} 35 to 61\%, of \texttt{MEAD} 51 to 96\% and of
+\texttt{BayesPrism} 2 to 6\%.
+The effective number of cells falls again: for bulk samples of 1000 cells, its
+median lies between 16 and 61.
 
 \textbf{Cell size.}
 When the cells of the reference are divided by their library sizes, the
@@ -4551,9 +4635,47 @@ CD4 T cells at 0.70, at \(n=250\), 1000 and 4000.
 To add dispersion, a bulk sample repeats four times the sum of \(n/4\) cells: it
 has the mean of \(n\) cells and four times their variance, so \(c_{i}=n\) and
 \(\phi_{i}=4n\).
+Estimating both scale factors widens the mean interval by at most 2\% when
+\(\phi_{i}=n\), and by 1 to 6\% when \(\phi_{i}=4n\) (Supplementary
+Figure~\ref{fig:simbu-sensitivity}e).
+Knowing them does not raise the coverage: 0.78, 0.89 and 0.94 at the three
+sizes, against 0.80, 0.89 and 0.94 when they are estimated.
+The width follows the effective number of cells \(c_{i}^{2}/\phi_{i}\), here
+\(n/4\) when \(\phi_{i}=4n\): bulk samples of 1000 and 4000 cells then have the
+widths (0.034 and 0.019) and the coverage (0.79 and 0.88) of 250 and 1000 cells
+without added dispersion.
 
-\todo[inline]{results and Supplementary Figure~\ref{fig:simbu-sensitivity}:
-runs in progress}
+\begin{figure*}[tbp]
+  \centering
+  \includegraphics[width=\textwidth]{figs/D_simbu_sensitivity.pdf}
+  \caption{\textbf{Pseudo-bulk simulation with a reference that is not exact.}
+    (a) Nested cross-validation over the 23 patients of the reference cohort:
+    roles of the patients in one split; RMSE on the test patients (dot, one
+    split; bar, all splits; diamond, exact reference of
+    Figure~\ref{M-fig:simbu} at \(n=1000\)); coverage against mean width of the
+    95\% intervals on the test patients, as returned (circle) and stretched by
+    the factor that makes them cover 95\% of the proportions of the calibration
+    patients (arrow head; dashed, \(\lambda\) chosen on the calibration
+    patients).
+    (b) Mean estimate of \texttt{DeCovarT} over 100 bulk samples of the balanced
+    composition, with the signatures of the raw counts, of cells normalised to
+    one library size, and of the latter rescaled by the mean library size of
+    each cell type; thick mark, share of the RNA; dashed line, true proportion.
+    (c) RMSE over the three compositions, for bulk samples made of the cells of
+    the reference (diamond, 100 per composition) or of the cells of six patients
+    of another cohort (disc, 50 per composition).
+    (d) Share of the bulk samples in which the boundary likelihood-ratio test
+    rejects at the 5\% level the absence of one cell type (disc) or of two
+    (circle), with its Wilson score interval; 400 bulk samples at a true
+    proportion of zero, 100 at the others.
+    (e) Mean width (log scale) and coverage of the profile likelihood-ratio
+    intervals with both scale factors profiled out (disc) or known (circle),
+    when a bulk sample sums \(n\) cells (\(\phi=n\)) or four copies of
+    \(n/4\) cells (\(\phi=4n\)); 50 bulk samples, CD4 T cells at 0.70 among
+    the eight broad types; bars, 1.96 standard errors clustered by bulk sample.
+    \(n=1000\) cells in panels a to d.}
+  \label{fig:simbu-sensitivity}
+\end{figure*}
 
 % =========================================================================
 
@@ -4910,14 +5032,91 @@ Nor do we know how stable the panel is: resampling the cells within each type
 would measure how often each gene stays in it
 \cite{meinshausenStabilitySelection2010}.
 
-\todo[inline]{Ablation study of the gene selection, on the gastruloid data.
-(i) Each method with its own selection, as in \texttt{omnideconv}: \texttt{DWLS}
-with \texttt{MAST}, \texttt{RNA-Sieve} with its trimming and its gene filter.
-(ii) Every method with our omnibus test.
-(iii) Highly variable genes as a baseline
+\textbf{Ablation of the gene selection.}
+In Figure~\ref{M-fig:gastruloid} every method receives the panel of the omnibus
+test, a choice that could favour \texttt{DeCovarT}.
+We therefore repeat the deconvolution of the control samples with four other
+panels (Supplementary Table~\ref{tab:gene-selection}).
+
+The first panel is the selection published with the method, applied to every
+gene that the reference and the bulk share.
+\texttt{DWLS} keeps the markers of \texttt{MAST} with a false discovery rate
+below 0.01 and a \(\log_{2}\) fold change above 0.5
+\cite{tsoucasAccurateEstimationCelltype2019}, and \texttt{CIBERSORT} those of a
+\(t\) test with a false discovery rate below 0.3
+\cite{newmanRobustEnumerationCell2015}; both then take the 50 to 200 genes per
+cell type that give the signature matrix its smallest condition number.
+% Tsoucas et al. 2019, p. 7; Newman et al. 2015, LM22 rule (Online Methods)
+\texttt{ReDeconv} keeps the genes with a fold change of at least 2 against every
+other cell type, then the 100 per cell type with the smallest ratio of the
+standard deviation to the mean \cite{luTacklingCriticalIssues2025}.
+% Lu et al. 2025, p. 14
+\texttt{RNA-Sieve} trims 2\% of the cells and keeps the genes expressed in at
+least 20\% of the cells of one type
+\cite{erdmann-phamLikelihoodbasedDeconvolutionBulk2021}.
+% Erdmann-Pham et al. 2021, supplement, p. 3
+\texttt{BayesPrism} leaves out the ribosomal, mitochondrial and sex-chromosome
+genes \cite{chuCellTypeGeneExpression2022}, and \texttt{SCDC} keeps every gene
+\cite{dongSCDCBulkGene2021}.
+% Chu et al. 2022, supplement, pp. 14 and 19; Dong et al. 2021, pp. 9-10
+The other methods take the signature as given, or select genes with a paired
+benchmark (\texttt{DeMixSC}) or with closed code (\texttt{DECALS}).
+
+The second panel ignores the cell types: among the genes that pass the same
+expression gate, it holds as many genes as the omnibus panel, those of largest
+residual variance under \texttt{sctransform}
 \cite{hafemeisterNormalizationVarianceStabilization2019}.
-(iv) Nested panels of increasing size.
-Compare the errors of the methods between the four designs.}
+The last two are parts of the omnibus panel, the genes whose cell type explains
+at least 1\% or 5\% of the deviance.
+
+\textbf{The best panel depends on the method.}
+Over the three times, each of the six methods that publish a selection has a
+lower mean error with the omnibus panel than with its own genes.
+One time can reverse this order: at 96\,h, \texttt{CIBERSORT} has an error of
+0.068 with its own 1,000 genes and 0.211 with the omnibus panel.
+Among the five panels, the omnibus panel gives the lowest mean error for six of
+the 14 rows of the table, the genes above 1\% of the deviance for six others,
+and the variable genes for \texttt{DeMixSC} and WLS.
+When each method takes its best panel, \texttt{DeCovarT} keeps the lowest mean
+error, 0.036 against 0.041 for \texttt{DeMixSC}.
+At 96\,h alone, however, \texttt{DeMixSC} with the genes above 1\% of the
+deviance has the lowest error of the table: 0.030, against 0.040 for
+\texttt{DeCovarT}.
+The error therefore depends on the panel as well as on the method: at 96\,h,
+that of \texttt{DeCovarT} goes from 0.040 to 0.281 across the panels, and those
+of the 14 rows go from 0.040 to 0.479 with the omnibus panel.
+
+\texttt{DeCovarT} fails at 48\,h with the variable genes (error 0.76).
+The fit puts 94 to 95\% of the mass on na\"ive pluripotency, a cell type that
+holds 0.3\% of the cells and whose covariance rests on 36 cells.
+On the same genes, WLS, whose covariance is fixed before the fit, has an error
+of 0.02.
+A likelihood that follows the covariance thus needs genes chosen for the cell
+types, and enough reference cells in each of them.
+Three control samples per time do not allow a test of these differences.
+% DeCovarT_reproducibility, scripts/04_09_stats_gene_selection.R:
+% output/deconvolution/gene_selection/gene_selection_errors.csv;
+% output/references/suppinger_hvg/deconvolution/proportions_long.csv
+
+\begin{table*}[tp]
+  \centering\scriptsize
+  \setlength{\tabcolsep}{3.2pt}
+  \caption{Error of the methods on the gastruloids with five gene panels: RMSE
+    of the proportions, mean over the three control samples of a time.
+    \emph{Own}, the selection published with the method, with its number of
+    genes at the three times; \emph{omnibus}, the panel of the article (1,360,
+    3,617 and 5,893 genes); \emph{variable}, as many genes, ranked by the
+    residual variance of \texttt{sctransform}; \(\ge.01\) and \(\ge.05\), the
+    genes of the omnibus panel whose cell type explains at least 1\% and 5\% of
+    the deviance (151, 864, 2,856 and 17, 140, 635 genes).
+    \texttt{DeCovarT} selects \(\lambda\) by the bulk likelihood for each panel.
+    Left block, mean of the three times; right block, 96\,h.
+    Bold, the panel of lowest error of each method, per block.
+    Dash, no published selection.
+    Methods are ordered by their mean error with the omnibus panel.}
+  \label{tab:gene-selection}
+  \input{figs/figS_gastruloid_appendix/tab_gene_selection}
+\end{table*}
 
 % === E3 ===
 \subsection{E3- Controlled omission and spillover}

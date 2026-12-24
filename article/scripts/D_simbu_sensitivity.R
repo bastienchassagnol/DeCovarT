@@ -250,7 +250,7 @@ a_exact <- read_table("a_rmse_exact")
 a$method <- factor(a$method, rev(names(row_labels)))
 a_exact$method <- factor(a_exact$method, levels(a$method))
 a_mean <- by_group(a, c("resolution", "method"), function(x) {
-  data.frame(rmse = exp(mean(log(x$rmse))))
+  data.frame(rmse = sqrt(mean(x$rmse^2)))
 })
 panel_a <- ggplot(a, aes(rmse, method, colour = method)) +
   geom_point(
@@ -309,9 +309,34 @@ wide <- merge(
 )
 wide$label <- ifelse(
   wide$method == by_calibration,
-  "DeCovarT, \u03bb calibrated",
+  "\u03bb calibrated",
   wide$method
 )
+# Side of the open circle on which each name leaves the arrows free.
+name_side <- list(
+  broad = list(
+    DeCovarT = c(0.3, 1.35),
+    calibrated = c(1.06, -0.1),
+    `RNA-Sieve` = c(1.15, 0.4),
+    BayesPrism = c(0.35, 1.35)
+  ),
+  fine = list(
+    DeCovarT = c(1.3, 1),
+    calibrated = c(1.06, -0.1),
+    `RNA-Sieve` = c(-0.05, 1.2),
+    BayesPrism = c(0.35, 1.35)
+  )
+)
+side <- Map(
+  function(resolution, method) {
+    key <- if (method == by_calibration) "calibrated" else method
+    name_side[[resolution]][[key]] %||% c(0.5, 1.35)
+  },
+  wide$resolution,
+  wide$method
+)
+wide$hjust <- vapply(side, `[[`, 0, 1L)
+wide$vjust <- vapply(side, `[[`, 0, 2L)
 panel_calib <- ggplot(wide, aes(colour = method)) +
   geom_hline(
     yintercept = 0.95,
@@ -333,10 +358,9 @@ panel_calib <- ggplot(wide, aes(colour = method)) +
     stroke = 0.45
   ) +
   marquee::geom_marquee(
-    aes(width, coverage, label = label),
+    aes(width, coverage, label = label, hjust = hjust, vjust = vjust),
     size = mm_text(small),
-    family = font_family,
-    vjust = 1.35
+    family = font_family
   ) +
   scale_colour_manual(values = row_colours) +
   log_scale(expand = expansion(mult = c(0.18, 0.12))) +
@@ -458,7 +482,7 @@ panel_b <- ggplot(size, aes(estimate, as.integer(cell_type))) +
   theme(
     axis.text.y = marquee_text(margin = margin(0, 0.8, 0, 0, "mm")),
     panel.grid.major.y = element_blank(),
-    plot.margin = margin(0.5, 1, 0.5, 0.5, "mm")
+    plot.margin = margin(0.5, 2, 0.5, 0.5, "mm")
   )
 save_panel(panel_b, "b", 76, 44)
 
