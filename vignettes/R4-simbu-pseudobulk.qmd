@@ -299,7 +299,7 @@ with new patients (@tbl-r4-sensitivity).
 
 | Analysis | Question | Design |
 |:---|:---|:---|
-| Nested cross-validation | What if the bulk samples come from other patients? | Outer loop: 4 folds, 5 or 6 test patients each. Inner loop: 12 training patients give the panel and the signatures, 5 or 6 others the calibration. Five random partitions at the broad resolution, two at the fine one |
+| Nested cross-validation | What if the bulk samples come from other patients? | Outer loop: 4 folds, 5 or 6 test patients each. Inner loop: 12 training patients give the panel and the signatures, 5 or 6 others the calibration. Five random partitions, the same at both resolutions |
 | Means against covariances | Which part of the reference causes the loss with new patients? | Same splits; the means, the covariances or both come from the test patients; $\lambda=0.01$ and 1 |
 | Second cohort | What if they come from another cohort? | Reference of the main design; bulk samples from the 6 patients of GSE144735, 50 per scenario, $n=1000$ |
 | Cell size | What if the reference loses the RNA content of the cells? | Signatures from raw counts, from cells normalised to one library size, and from normalised cells rescaled by `rescale_single_cell_moments()` |
@@ -509,29 +509,28 @@ variance at the median, and up to 6,900 times.
 
 ## Patients absent from the reference {#sec-r4-patients}
 
-The nested cross-validation gives 28 splits, 20 at the broad resolution and 8 at
-the fine one. Each test sample sums 1,000 cells of patients that the reference
-lacks.
+The nested cross-validation gives 40 splits, 20 at each resolution. Each test
+sample sums 1,000 cells of patients that the reference lacks.
 
 | Method | 8 types, exact | 8 types, new patients | 16 types, exact | 16 types, new patients |
 |:---|---:|---:|---:|---:|
-| DeCovarT, $\lambda$ from the calibration patients | 0.006 | 0.020 | 0.006 | 0.023 |
+| DeCovarT, $\lambda$ from the calibration patients | 0.006 | 0.020 | 0.006 | 0.024 |
 | BayesPrism | 0.009 | 0.026 | 0.011 | 0.029 |
-| DeCovarT, $\lambda$ from the bulk samples | 0.006 | 0.047 | 0.006 | 0.033 |
-| RNA-Sieve | 0.007 | 0.020 | 0.007 | 0.096 |
-| MEAD | 0.027 | 0.033 | 0.027 | 0.068 |
+| DeCovarT, $\lambda$ from the bulk samples | 0.006 | 0.047 | 0.006 | 0.034 |
+| RNA-Sieve | 0.007 | 0.020 | 0.007 | 0.084 |
+| MEAD | 0.027 | 0.033 | 0.027 | 0.072 |
 
 : RMSE with the exact reference of the main design, and on the test patients of the nested cross-validation. {#tbl-r4-nested}
 
 DeCovarT loses its rank with new patients. Its RMSE is multiplied by 7.5 with
-eight types and 5.4 with 16, against 2.9 and 2.7 for BayesPrism. The tumour cells
-carry most of the loss: the RMSE of their proportion is 0.114 and 0.107, those of
-the other types lie between 0.010 and 0.043.
+eight types and 5.5 with 16, against 2.9 and 2.8 for BayesPrism. The tumour cells
+carry most of the loss: the RMSE of their proportion is 0.114 and 0.110, those of
+the other types lie between 0.011 and 0.050.
 
 The bulk likelihood does not correct this loss: it selects $\lambda$ between 0.01
-and 0.375, whereas the calibration patients choose 1 in 16 of the 28 splits, and
-at least 0.625 in the others. With their choice the RMSE falls to 0.020 and
-0.023: level with RNA-Sieve with eight types, and the lowest with 16.
+and 0.375, whereas the calibration patients choose 1 in 21 of the 40 splits, and
+at least 0.5 in the others. With their choice the RMSE falls to 0.020 and
+0.024: level with RNA-Sieve with eight types, and the lowest with 16.
 
 ### Means or covariances? {#sec-r4-swap}
 
@@ -540,40 +539,40 @@ taken from the cells of the test patients themselves (@tbl-r4-swap).
 
 | Means from | Covariances from | 8 types, $\lambda=0.01$ | 8 types, $\lambda=1$ | 16 types, $\lambda=0.01$ | 16 types, $\lambda=1$ |
 |:---|:---|---:|---:|---:|---:|
-| training patients | training patients | 0.050 | 0.019 | 0.039 | 0.024 |
-| training patients | test patients | 0.046 | 0.023 | 0.031 | 0.027 |
+| training patients | training patients | 0.050 | 0.019 | 0.040 | 0.025 |
+| training patients | test patients | 0.046 | 0.023 | 0.034 | 0.031 |
 | test patients | training patients | 0.008 | 0.007 | 0.008 | 0.008 |
-| test patients | test patients | 0.006 | 0.007 | 0.005 | 0.007 |
+| test patients | test patients | 0.006 | 0.007 | 0.006 | 0.007 |
 
 : RMSE of DeCovarT when the means and the covariances come from the training or from the test patients. {#tbl-r4-swap}
 
 The means cause the loss. With those of the test patients the RMSE returns to
-0.005–0.008, whatever the covariances; with those of the training patients the
+0.006–0.008, whatever the covariances; with those of the training patients the
 right covariances do not restore it. A small $\lambda$ amplifies the shift of the
 means, because the inverse covariance then gives a high weight to the
 combinations of genes that vary little in the reference.
 
 The fit signals this mismatch without the true composition. The effective number
 of cells $\hat c_i^2/\hat\phi_i$ of a bulk sample of 1,000 cells has a median of
-1,047 (8 types) and 1,051 (16 types) with the moments of the test patients, and
-161 and 109 with those of the training patients, at $\lambda=0.01$.
+1,047 (8 types) and 1,059 (16 types) with the moments of the test patients, and
+161 and 120 with those of the training patients, at $\lambda=0.01$.
 
 ### Intervals {#sec-r4-stretch}
 
 | Method | 8 types, before | Factor | 8 types, after | 16 types, before | Factor | 16 types, after |
 |:---|---:|---:|---:|---:|---:|---:|
-| DeCovarT, $\lambda$ from the bulk samples | 0.51, 0.038 | 7.6 (4.1–18.2) | 0.93, 0.244 | 0.64, 0.039 | 5.0 (2.2–10.0) | 0.94, 0.149 |
-| DeCovarT, $\lambda$ from the calibration patients | 0.55, 0.028 | 3.1 (2.3–4.9) | 0.93, 0.087 | 0.66, 0.038 | 2.5 (1.9–3.8) | 0.95, 0.087 |
-| RNA-Sieve | 0.81, 0.054 | 1.9 (0.9–3.4) | 0.95, 0.105 | 0.58, 0.072 | 16.9 (3.5–63.3) | 0.96, 0.494 |
-| MEAD | 0.53, 0.259 | 7.2 (3.0–14.5) | 0.93, 0.371 | 0.79, 0.294 | 2.2 (1.9–3.8) | 0.93, 0.392 |
-| BayesPrism | 0.07, 0.003 | 57.2 (26.6–113.7) | 0.96, 0.160 | 0.05, 0.004 | 54.0 (41.5–81.9) | 0.94, 0.148 |
+| DeCovarT, $\lambda$ from the bulk samples | 0.51, 0.038 | 7.6 (4.1–18.2) | 0.93, 0.244 | 0.64, 0.038 | 4.9 (2.2–10.0) | 0.94, 0.149 |
+| DeCovarT, $\lambda$ from the calibration patients | 0.55, 0.028 | 3.1 (2.3–4.9) | 0.93, 0.087 | 0.67, 0.037 | 2.5 (1.7–3.8) | 0.94, 0.084 |
+| RNA-Sieve | 0.81, 0.054 | 1.9 (0.9–3.4) | 0.95, 0.105 | 0.63, 0.071 | 21.5 (1.8–63.3) | 0.95, 0.528 |
+| MEAD | 0.53, 0.259 | 7.2 (3.0–14.5) | 0.93, 0.371 | 0.80, 0.321 | 2.6 (0.9–5.1) | 0.95, 0.426 |
+| BayesPrism | 0.07, 0.003 | 57.2 (26.6–113.7) | 0.96, 0.160 | 0.06, 0.004 | 55.0 (32.0–107.0) | 0.95, 0.152 |
 
 : Coverage and mean width of the 95% intervals on the test patients, before and after stretching, with the factor learnt on the calibration patients (median and range over the splits). {#tbl-r4-stretch}
 
 Every interval conditions on the reference, so none includes the shift between
-patients: the nominal 95% intervals contain 5 to 81% of the true proportions. One
+patients: the nominal 95% intervals contain 6 to 81% of the true proportions. One
 factor per method, learnt on the calibration patients, brings the mean coverage
-to 93–96%, with 77 to 100% in a single split. The stretched intervals of DeCovarT
+to 93–96%, with 69 to 100% in a single split. The stretched intervals of DeCovarT
 at the calibrated $\lambda$ are the narrowest at both resolutions.
 
 ## Another cohort {#sec-r4-cohort}
