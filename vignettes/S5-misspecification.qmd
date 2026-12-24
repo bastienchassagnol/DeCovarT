@@ -979,9 +979,8 @@ cells from it [@songScDesign3GeneratesRealistic2024]. Each gene has
 its own margin, a generalised additive model for location, scale and
 shape (GAMLSS) in the cell covariates, and a copula joins the genes.
 With cell type as the only covariate the model reduces to `scDesign2`:
-one margin per gene and type, one Gaussian copula per type (Sun et al.
-2021).
-[TODO-cite: Sun et al. 2021, scDesign2, Genome Biol. 22:163, doi:10.1186/s13059-021-02367-2; key sunScDesign2TransparentSimulator2021 is in the book bib only]{.highlight}
+one margin per gene and type, one Gaussian copula per type
+[@sunScDesign2TransparentSimulator2021].
 The trajectory, spatial and multi-omic options of `scDesign3` are not
 used: the DeCovarT reference is a static set of labelled types.
 

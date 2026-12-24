@@ -2014,8 +2014,7 @@ mean,
 $\mathbb{E}(y_{g,ni}\mid u)=s_{ni}\sum_j(m_{gj}+\beta_{gj}z_n+u_{gjn})\hat\theta_{j,ni}$
 and $\operatorname{Var}(y_{g,ni}\mid u)=\mathbb{E}+\mathbb{E}^{2}/\phi_g$, with
 $s_{ni}$ a library size, fitted by Laplace approximation as in
-`glmmTMB`-type software.
-[TODO-cite: Brooks et al. 2017, glmmTMB balances speed and flexibility among packages for zero-inflated generalized linear mixed modeling, The R Journal 9(2):378-400, doi:10.32614/RJ-2017-066; not in inst/REFERENCES.bib or inst/packages.bib.]{.highlight}
+`glmmTMB`-type software [@brooksGlmmTMBBalancesSpeed2017].
 The identity link keeps the physical sum of cells; a log link would mix
 logarithms (caveat 1 of @sec-synthesis). The mean must then stay
 positive, a constraint the solver has to enforce.

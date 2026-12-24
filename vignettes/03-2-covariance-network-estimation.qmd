@@ -1771,8 +1771,8 @@ CardamomOT estimates a directed self-interaction $\theta_{ii}$ for each
 gene and gives it no specific penalty beyond its common $\ell_1$ term
 towards a prior network; a positive auto-activation with a negative
 basal term is "the most parsimonious way to produce bistability for an
-isolated gene" (Maugé & Ventre 2026, p. 28, citing Ferrell 2002).
-[TODO-cite: Maugé & Ventre 2026, doi:10.1371/journal.pcbi.1014838]{.highlight}
+isolated gene" [@maugeCardamomOTMechanisticOptimal2026, p. 28, citing
+Ferrell 2002].
 [TODO-cite: Ferrell 2002, doi:10.1016/S0955-0674(02)00314-9 (journal line on p. 1 disagrees with the DOI; verify on Crossref)]{.highlight}
 Such a parameter is linked to a precision only through the stationary
 covariance of a linearised model. For
@@ -1829,8 +1829,8 @@ DeCovarT counterpart is to split the type into subtypes.
   when the margins are continuous; for counts it is unique only on the
   ranges of the margins, so `scDesign2`/`scDesign3` randomise the
   quantile, $u_{gc}=(1-v_{gc})F_{gc}(x_{gc}-1)+v_{gc}F_{gc}(x_{gc})$
-  with $v_{gc}\sim\mathcal{U}(0,1)$ (Sun et al. 2021).
-  [TODO-cite: Sun et al. 2021, scDesign2, doi:10.1186/s13059-021-02367-2]{.highlight}
+  with $v_{gc}\sim\mathcal{U}(0,1)$
+  [@sunScDesign2TransparentSimulator2021].
   The likelihood splits into a marginal and a copula part, so the two
   can be selected separately. The copula correlation is not
   $\boldsymbol{\Sigma}_{W,j}$: linear-scale moments of a copula model
