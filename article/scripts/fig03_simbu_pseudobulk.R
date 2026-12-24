@@ -1,6 +1,7 @@
 #!/usr/bin/env Rscript
-# Figure 3 of article/decovart.tex: pseudo-bulk samples that sum real tumour
-# cells (scripts/fig03_simbu_pseudobulk.R, vignettes/R4-simbu-pseudobulk.qmd).
+# Figure 3 of article/decovart.tex: pseudo-bulk samples that sum annotated cells
+# of tumours (scripts/fig03_simbu_pseudobulk.R,
+# vignettes/R4-simbu-pseudobulk.qmd).
 # This script draws the ggplot2 glyphs only; the design (panel a), the headers
 # and the layout are drawn by article/scripts/fig03_simbu_pseudobulk.tex.
 #
@@ -26,6 +27,8 @@
 #   cd article/scripts && latexmk -lualatex -outdir=../figs fig03_simbu_pseudobulk.tex
 #   latexmk -c -outdir=../figs fig03_simbu_pseudobulk.tex
 #   cd ../figs && pdftocairo -svg fig03_simbu_pseudobulk.pdf fig03_simbu_pseudobulk.svg
+#   # two decimals are enough, and keep the SVG under the 2 MB limit of the hook
+#   sed -E -i 's/(\.[0-9]{2})[0-9]+/\1/g' fig03_simbu_pseudobulk.svg
 
 source(file.path("article", "scripts", "fig03_simbu_style.R"))
 steps <- arg_value("step", c("data", "draw"))
@@ -486,7 +489,7 @@ panel_c <- ggplot(rmse, aes(rmse, method)) +
       angle = 0,
       hjust = 0,
       size = small,
-      lineheight = 0.8
+      lineheight = 0.95
     ),
     strip.clip = "off",
     strip.text.x = element_text(face = "plain"),
@@ -595,7 +598,9 @@ panel_d <- ggplot(
     scale = 0.9,
     linewidth = 0,
     binwidth = unit(0.8, "mm"),
-    overflow = "compress"
+    overflow = "compress",
+    # The dots rise from their row: lower them to face its label.
+    position = position_nudge(y = -0.25)
   ) +
   scale_fill_manual(values = method_colours) +
   scale_y_discrete(labels = method_label) +
@@ -673,6 +678,9 @@ panel_de <- patchwork::wrap_plots(
     theme = theme(plot.background = element_rect(fill = NA, colour = NA))
   ) &
   theme(plot.margin = margin(0.6, 1, 0.3, 2, "mm"))
+# Room for the title of panel e, typeset by TikZ.
+panel_de[[2L]] <- panel_de[[2L]] +
+  theme(plot.margin = margin(4, 1, 0.3, 2, "mm"))
 save_panel(panel_de, "de", 142, 76)
 
 # --- f: coverage against mean width ---------------------------------------------

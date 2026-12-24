@@ -25,6 +25,8 @@
 #   cd article/scripts && latexmk -lualatex -outdir=../figs D_simbu_sensitivity.tex
 #   latexmk -c -outdir=../figs D_simbu_sensitivity.tex
 #   cd ../figs && pdftocairo -svg D_simbu_sensitivity.pdf D_simbu_sensitivity.svg
+#   # two decimals are enough, and keep the SVG under the 2 MB limit of the hook
+#   sed -E -i 's/(\.[0-9]{2})[0-9]+/\1/g' D_simbu_sensitivity.svg
 
 source(file.path("article", "scripts", "fig03_simbu_style.R"))
 steps <- arg_value("step", c("data", "draw"))

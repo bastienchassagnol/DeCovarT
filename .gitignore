@@ -14,6 +14,7 @@ output/**
 !output/**/*.pdf
 !output/**/*.png
 !output/**/*.dvc
+!output/**/checks/*.csv
 output/**/*_large.pdf
 # Generated RDS artefacts from simulation scripts
 data/synthetic_networks/*.rds

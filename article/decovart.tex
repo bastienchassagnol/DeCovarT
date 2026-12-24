@@ -70,36 +70,32 @@ composition of bulk transcriptomes}
 
 \abstract{%
 \textbf{Motivation:}
-Transcriptomics measures RNA expression genome-wide to study how cells develop
-and respond to disease.
-Bulk RNA-seq is cheap but confounds changes of composition with changes of
-expression; single-cell RNA-seq resolves cell types, but its cost restricts it
-to a few samples.
+Bulk RNA-seq measures RNA expression genome-wide cheaply, but confounds changes
+of composition with changes of expression; single-cell RNA-seq resolves cell
+types, but its cost restricts it to few samples.
 Deconvolution bridges the two, estimating the cell-type proportions of a bulk
 profile from signatures learnt on a single-cell reference.
 However, no method separates closely related cell types, whose mean
 signatures are nearly collinear, while returning informative uncertainty.
-Mean-based methods give no standard error, and \texttt{DECALS} and
-\texttt{MEAD}, which use the gene--gene covariance, rely on asymptotic intervals
-that can be uninformatively wide [CHECK: interval width of
-\texttt{DECALS} and \texttt{MEAD}].
+Mean-based methods give no standard error; \texttt{DECALS} and \texttt{MEAD} use
+the gene--gene covariance in their asymptotic intervals only, and need many bulk
+samples or several reference donors.
 \textbf{Results:}
 \texttt{DeCovarT} models a bulk profile as a sum of independent cells, each
 multivariate Gaussian with the mean and gene--gene covariance of its cell type.
 Covariance shrinkage copes with more genes than cells, and the profile
-likelihood separates the technical scale factors from the proportions; users
-may instead supply these factors, for example from spike-ins.
-Beyond intervals for each proportion, the likelihood gives tests that the
-compared methods lack: a boundary test for absent cell types and an omnibus
-test for a change of composition between conditions.
-In gastruloids, stem-cell aggregates modelling early development,
-\texttt{DeCovarT} had the lowest error at 96\,h (0.040, against 0.049 for
-\texttt{MEAD}) and showed that an earlier Wnt-agonist pulse raised the share of
-ectopic pluripotent cells by 55.2 percentage points (95\% interval 51.8 to
-58.5).
-[CHECK: \texttt{SimBu}/TCGA analysis not yet in the paper] On tumour bulk
-profiles from The Cancer Genome Atlas, with pseudo-bulk mixtures simulated by
-\texttt{SimBu} as ground truth, \ldots
+likelihood separates technical scale factors from proportions.
+The likelihood also gives a boundary test for absent cell types and an omnibus
+test of composition changes between conditions, which the compared methods lack.
+On 1,800 pseudo-bulk samples that sum real cells of colorectal tumours,
+\texttt{DeCovarT} had the lowest error of 18 methods in 14 of 18 scenarios, and
+its 95\% intervals covered 80 to 96\% of the true proportions (\texttt{MEAD}, 28
+to 89\%).
+In gastruloids, stem-cell aggregates modelling early development, it had the
+lowest error at 96\,h (0.040; \texttt{DeMixSC}, 0.065), and an earlier
+Wnt-agonist pulse raised the share of ectopic pluripotent cells by 55.2
+percentage points (95\% interval 51.8 to 58.5).
+This advantage needs a reference that matches the bulk samples.
 \textbf{Availability and Implementation:}
 The code is freely available as a GitHub R package at
 \url{https://github.com/bastienchassagnol/DeCovarT}, and the scripts for the
@@ -314,7 +310,10 @@ interval nor a test.
 Likelihood approaches return confidence intervals, or credible intervals for the
 Bayesian ones.
 \texttt{DECALS} and \texttt{MEAD} justify theirs only asymptotically, which
-needs many genes or many bulk samples of varying composition.
+needs many genes or many bulk samples of varying composition, and \texttt{MEAD}
+also needs several donors in its reference.
+Even then, the nominal 95\% intervals of \texttt{MEAD} covered only 60\% of the
+true proportions in our simulation (Section~\ref{sec:res-simbu}).
 Both also learn the dependence between genes from the bulk samples, together
 with the composition and the technical noise.
 When samples are few, these quantities are only weakly identified.
@@ -390,19 +389,18 @@ Across groups of samples, it gives an omnibus test of a change of composition
 and per-type contrasts for any design matrix (Section~\ref{sec:inference}).
 Genes are selected by a permutation omnibus test of the cell-type effect on a
 count model (Section~\ref{sec:gastruloid-data}).
-The test keeps the genes that vary more between cell types than within them, and
-it accounts for the dispersion of each gene and for the design of the reference.
 We assess \texttt{DeCovarT} on a simple simulation, which identifies the drivers
-of the error (Section~\ref{sec:res-bivariate}), on pseudo-bulk samples simulated
-with \texttt{SimBu} (Section~\ref{sec:res-simbu}), and on mouse gastruloids,
+of the error (Section~\ref{sec:res-bivariate}), on pseudo-bulk samples that sum
+annotated cells of tumours (Section~\ref{sec:res-simbu}), and on mouse
+gastruloids,
 stem-cell aggregates whose cell types follow early embryonic differentiation
 (Section~\ref{sec:res-gastruloid}).
 A further simulation, with four cell types, shows along which contrasts the
 covariance helps (Supplementary Appendix~\ref{SI-app:advanced}).
 On the gastruloids, \texttt{DeCovarT} separates the three cell types of the
 paraxial mesoderm at 96\,h with the lowest error among the methods compared.
-A reference from mouse embryos, related to gastruloids but not matched to them,
-shows how much the result depends on the reference.
+With a reference from mouse embryos, which does not match the bulk samples, its
+error at 72 and 96\,h rises about ninefold.
 
 \section{Methods}
 \label{sec:methods}
@@ -502,7 +500,6 @@ ratio may absorb them less well.}
 % pp. 612-613
 
 \textbf{Units of the two inputs.}
-The units of the counts can widen this gap.
 Dividing each reference cell by its library size removes the RNA content of its
 cell type, so a fit returns shares of RNA instead of shares of cells.
 A logarithm breaks the linear mixture, because a bulk profile is a sum of cells
@@ -900,9 +897,8 @@ Each bulk sums \(n=1000\) cells, with 2000 bulks per scenario.
 We compare constrained least squares (\texttt{lsei}), non-negative least squares
 (NNLS) and \texttt{DeCovarT}, fitted by L-BFGS-B and by Newton--Raphson.
 The other methods need more genes than cell types (Supplementary
-Appendix~\ref{SI-app:fig2-books}); they are compared on the advanced simulation
-of Supplementary Appendix~\ref{SI-app:advanced}, on the pseudo-bulk samples
-below and on the gastruloids.
+Appendix~\ref{SI-app:fig2-books}) and are compared in the other two simulations
+and on the gastruloids.
 Every cell is captured with the same ratio as in the reference, so the mean and
 covariance scale factors equal the number of cells, \(c_{i}=\phi_{i}=n\), and
 \texttt{DeCovarT} is fitted with both scale factors known.
@@ -919,18 +915,15 @@ counts keep the distribution of the reference.
 The cells come from the tumours of 23 patients with colorectal cancer (44,162
 cells) \cite{leeLineagedependentGeneExpression2020,leeSingleCellRNA2020}.
 Their annotation is used at two resolutions: 8 broad cell types, or 16 fine ones
-that separate sister cell types, such as the CD4\(^{+}\) T, the regulatory T
-and the T helper 17 cells.
+that separate sister cell types, such as CD4\(^{+}\) T and regulatory T cells.
 The design crosses these resolutions with three compositions (balanced, tumour
 cells at 0.70, CD4 T cells at 0.70) and \(n\in\{250,1000,4000\}\) cells: 18
 scenarios of 100 bulk samples, on 500 genes that pass the omnibus test.
-The raw counts already carry the RNA content of each cell type, so we add no
-scaling factor.
 The bulk samples are drawn from the cells of the reference: the reference is
 exact, \(c_{i}=\phi_{i}=n\), and one global signature per cell type ignores the
 variability between patients (see \emph{Extensions} in
 Section~\ref{sec:discussion}).
-Each of the 18 methods runs under the conditions stated in its paper.
+Each of the 18 methods runs under the conditions stated in its paper:
 \texttt{MuSiC} and \texttt{MEAD}, which need several donors, take the patients
 as donors, and \texttt{DECALS}, whose interval needs bulk samples of varying
 composition, gives estimates only.
@@ -961,7 +954,9 @@ reported with a Wilson 95\% interval for its Monte Carlo error
 A Wald interval exists only when the estimate lies inside the simplex, so its
 coverage and width are reported with the number of bulks on which it exists.
 Methods are compared through the ratio of their RMSE to a reference fitted on
-the same bulks: \texttt{lsei} in the simple simulation.
+the same bulks: \texttt{lsei} in the simple simulation, \texttt{DeCovarT} in the
+pseudo-bulk one, where the paired differences of the squared errors tell whether
+a ranking exceeds the Monte Carlo error.
 
 \section{Results}
 \label{sec:results}
@@ -975,9 +970,8 @@ explicit likelihood that uses the gene--gene covariance of each cell type, and
 returns an interval for every proportion.
 It is a free R package under the MIT licence
 (\url{https://github.com/bastienchassagnol/DeCovarT}).
-The same likelihood supports the analyses that follow deconvolution: an omnibus
-test of a change of composition between conditions, cell-type-specific
-contrasts, and tests for the absence of one or several cell types
+The same likelihood supports the tests that follow deconvolution, on changes of
+composition between conditions and on absent cell types
 (Section~\ref{sec:inference}).
 Figure~\ref{fig:overview} shows the path from a single-cell reference to
 compositions compared between conditions.
@@ -995,10 +989,9 @@ compositions compared between conditions.
 \label{sec:res-bivariate}
 
 \textbf{Drivers of the error.}
-The simple simulation identifies the drivers of the error and of the interval
-width, and checks whether \texttt{DeCovarT} gains from the covariance
-(Section~\ref{sec:simulation}; Figure~\ref{fig:bivariate}).
-The distance between the mean signatures comes first.
+In the simple simulation (Section~\ref{sec:simulation};
+Figure~\ref{fig:bivariate}), the distance between the mean signatures comes
+first.
 When the means are far apart, the Mahalanobis term carries more than 94\% of
 the information, and
 every method reaches the same error to within 0.001.
@@ -1063,17 +1056,47 @@ detectable when the two co-express their genes differently.
   \par\smallskip
   {\footnotesize Alt text: \altBivariate\par}
 \end{figure*}
-\subsection{Pseudo-bulk simulation with \texttt{SimBu}}
+\subsection{Pseudo-bulk simulation: annotated cells of a tumour atlas}
 \label{sec:res-simbu}
 
-\todo[inline]{results of the \texttt{SimBu} simulation
-(Figure~\ref{fig:simbu}, Section~\ref{sec:simulation}): not run yet, so no
-number is reported here}
+\textbf{Error of the estimates.}
+On sums of real cells, with an exact reference, \texttt{DeCovarT} has the
+lowest error in 14 of the 18 scenarios, and no method beats it in the other four
+beyond the Monte Carlo error (Figure~\ref{fig:simbu}c; Supplementary
+Table~\ref{SI-tab:simbu-rmse}).
+Its RMSE falls from 0.011--0.016 at 250 cells to 0.002--0.004 at 4000, within
+4\% of the Cram\'er--Rao bound of its model.
+% scripts/fig03_simbu_summary_numbers.R; scripts/check_fig03_simulation.R
+The weights of the genes matter most: least squares without weights (NNLS,
+\texttt{lsei} and \texttt{DECALS}) has an error seven times larger.
+The gene--gene covariance matters more as the bulk sums more cells: the same
+likelihood with diagonal covariances has an error 2, 11 and 15\% larger at 250,
+1000 and 4000 cells.
+The weights also separate sister cell types.
+When CD4\(^{+}\) T cells hold 70\% of the sample and the regulatory T, T helper
+17 and CD8\(^{+}\) T cells 2\% each, \texttt{lsei} sets each of these three to
+zero in 46 to 60\% of the bulk samples, against at most 2\% for WLS, GLS and
+\texttt{DeCovarT} (Figure~\ref{fig:simbu}d).
 
-\begin{figure*}[tp]
+\textbf{Intervals.}
+The profile likelihood-ratio intervals of \texttt{DeCovarT} cover 80 to 88\% of
+the true proportions at 250 cells, because a sum of ten cells of a type is not
+Gaussian, 88 to 94\% at 1000 and 93 to 96\% at 4000 (Figure~\ref{fig:simbu}e, f;
+Supplementary Table~\ref{SI-tab:simbu-intervals}).
+\texttt{RNA-Sieve} covers 75 to 100\%, but its intervals include the noise of
+the estimated signatures, so more cells do not narrow them; at 4000 cells they
+are five times wider.
+\texttt{MEAD} covers 28 to 89\%, because it averages the patients whereas the
+samples pool their cells, and the credible intervals of \texttt{BayesPrism},
+which measure the sampling of the reads only, cover 12 to 18\%.
+
+\textbf{Patients absent from the reference.}
+\todo[inline]{nested cross-validation over patients: runs in progress}
+
+\begin{figure*}[p]
   \centering
-  \fbox{\parbox[c][45mm][c]{0.9\textwidth}{\centering
-    Placeholder: pseudo-bulk simulation with \texttt{SimBu}}}
+  \includegraphics[width=\textwidth,height=0.78\textheight,%
+    keepaspectratio]{figs/fig03_simbu_pseudobulk.pdf}
   \caption{\capSimbu}
   \label{fig:simbu}
   \par\smallskip
@@ -1106,22 +1129,26 @@ Pre-somitic mesoderm, caudal mesoderm and the somite differentiation front have
 nearly collinear mean signatures, as the sister cell types of Supplementary
 Appendix~\ref{SI-app:advanced}.
 \texttt{DeCovarT} has the lowest error over the five scored cell types (0.040),
-ahead of \texttt{MEAD} (0.049, with pseudo-individuals) and \texttt{DeMixSC}
-(0.065), and well ahead of
-\texttt{ReDeconv} (0.105), \texttt{RNA-Sieve} (0.128 [CHECK: value with its cell
-and gene filters; refit without them, and feasible WLS and GLS, pending]),
-\texttt{DWLS} (0.143),
-\texttt{BayesPrism} (0.161), \texttt{SCDC} (0.315), NNLS and \texttt{DECALS}
-(0.479).
-Once the three paraxial cell types are summed, every method is at or below
-0.037: the methods differ in how they split that lineage.
+ahead of \texttt{DeMixSC} (0.065), \texttt{ReDeconv} (0.105), \texttt{RNA-Sieve}
+(0.119), WLS (0.120), \texttt{DWLS} (0.143), \texttt{BayesPrism} (0.158),
+\texttt{SCDC} (0.315), NNLS and \texttt{DECALS} (0.479).
+The same likelihood with diagonal covariances has an error of 0.179, and GLS,
+whose covariance is frozen at one composition, of 0.195: the covariance helps
+through its change with the composition (Supplementary
+Appendix~\ref{SI-app:gastruloid-panels}).
+Once the three paraxial cell types are summed, every method but \texttt{DICEPro}
+(0.138) is at or below 0.037: the methods differ in how they split that lineage.
 The observed share of pre-somitic mesoderm inside the lineage is 0.77;
-\texttt{DeCovarT} and \texttt{MEAD} estimate 0.71, \texttt{DWLS} 0.53,
-\texttt{BayesPrism} 0.50, and NNLS and \texttt{DECALS} 0.
-At 72\,h \texttt{DeCovarT} is not the most accurate method (0.046, against 0.019
-for \texttt{ReDeconv} and 0.038 for \texttt{SCDC}).
-The gain of the covariance therefore appears where the simulations place it,
-between sister cell types of one lineage, and not at every time.
+\texttt{DeCovarT} estimates 0.71, \texttt{DeMixSC} 0.85, \texttt{DWLS} 0.53,
+\texttt{BayesPrism} 0.51, and NNLS and \texttt{DECALS} 0.
+At 72\,h \texttt{DeCovarT} is not the most accurate method (0.046, against 0.020
+for \texttt{ReDeconv} and 0.032 for \texttt{RNA-Sieve}).
+The gain of the covariance therefore appears between the cell types of one
+lineage, as in the simulation of Supplementary Appendix~\ref{SI-app:advanced},
+and not at every time.
+% DeCovarT_reproducibility: scripts/04_01_stats_deconvolution.R (RMSE per bulk
+% sample, averaged over the three batches) and
+% scripts/04_10_stats_frozen_covariance.R
 
 \textbf{Early pulse against control.}
 The early pulse (Chir pulse at 24\,h) changes the composition at every time.
@@ -1157,37 +1184,20 @@ data, the same bulks show how far a reference from a related but unpaired
 biological context carries (Figure~\ref{fig:gastruloid}j)
 \cite{pijuan-salaSingleCellMolecularMap2019,%
   imaz-rosshandlerTrackingEarlyMammalian2024}.
-No atlas class matches the pluripotent states of the gastruloids, which hold 2
-to
-7\% of the scored cells.
-The error of this comparison therefore merges these states into one class, and
-all the atlas classes with no scored gastruloid cell into another; its values
-differ slightly from those above.
-With the atlas classes that match gastruloid cell types, \texttt{DeCovarT} keeps
-the error of the gastruloid reference at 48\,h (0.023).
-At 72 and 96\,h every method degrades.
-The error of \texttt{DeCovarT} rises from 0.051 to 0.48 at 72\,h and from 0.036
-to 0.31 at 96\,h.
-The lowest errors are then 0.18 at 72\,h (robust regression) and 0.28 at 96\,h
-(\texttt{MEAD}).
-The mass that gastruloids hold in primitive streak at 72\,h moves to epiblast
-and
-caudal epiblast, and that of pre-somitic mesoderm at 96\,h to neuromesodermal
-progenitors and gut.
-With every class of the atlas at those stages, \texttt{DeCovarT} places 49, 94
-and 77\% of the mass at 48, 72 and 96\,h on classes with no scored gastruloid
-cell.
-These classes are mainly extra-embryonic endoderm at 48 and 72\,h and neural
-ectoderm at 96\,h.
-\texttt{DICEPro} is the only compared method that can estimate a component
-missing from the reference, here the pluripotent states.
-Its error with the matched classes is nonetheless 0.12, 0.70 and 0.36 at the
-three times.
-At 72 and 96\,h, no estimator therefore makes up for a reference that does not
-match the biological context of the bulk samples.
-Supplementary Appendix~\ref{SI-app:spillover} follows where the mass of an
-omitted cell type goes, and couples the atlas estimate with the gastruloid one
-by optimal transport.
+With the atlas classes that match gastruloid cell types, the error of
+\texttt{DeCovarT}, computed on one set of classes for the two references, stays
+at 0.023 at 48\,h, but rises from 0.051 to 0.48 at 72\,h and from 0.036 to 0.31
+at 96\,h.
+The lowest errors are then 0.18 at 72\,h (robust regression) and 0.29 at 96\,h
+(\texttt{ReDeconv}).
+No estimator therefore makes up for a reference that does not match the
+biological context of the bulk samples, not even \texttt{DICEPro}, which can
+estimate a component missing from the reference (0.70 and 0.36).
+% DeCovarT_reproducibility: scripts/04_07_stats_reference_misspecification.R,
+% output/references/pijuan_sala/misspecification_summary.csv (*_wg references)
+Supplementary Appendices~\ref{SI-app:gastruloid-panels} and
+\ref{SI-app:spillover} follow the misplaced mass, there and after the omission
+of a cell type.
 
 \begin{figure*}[p]
   \centering
@@ -1247,20 +1257,17 @@ Our two-level model passes the variance \(\boldsymbol{U}_{i}\) of each
 same caution applies when \(N\) is large.
 
 \textbf{When samples are scarce.}
-\texttt{DECALS} and \texttt{MEAD} use the bulk samples to learn how genes depend
-on each other.
 \texttt{DECALS} regresses its covariances on many bulk samples of varying
 composition; \texttt{MEAD} selects its pairs of dependent genes from the
-correlations between bulk samples.
-\texttt{MEAD} also weights genes by their variance between individuals, so its
-single-cell reference must hold several.
+correlations between bulk samples, and weights genes by their variance between
+donors.
 The gastruloid data meet neither condition: each arm has three bulk samples, and
 the reference has a single pool at 72 and 96\,h.
 On these data we therefore do not run \texttt{MEAD}, and we report no interval
 for \texttt{DECALS} (Supplementary Appendix~\ref{SI-app:competitors}).
 \texttt{DeCovarT} needs one reference and one bulk sample.
-Moreover, both methods estimate the composition by least squares, without the
-dependence between genes, which enters their intervals only.
+Moreover, the dependence between genes enters only the intervals of both
+methods.
 It also moves the estimate of \texttt{DeCovarT}, because the covariance of the
 bulk changes with the composition.
 Between two sister cell types, using that change divides the RMSE of GLS at the
@@ -1284,8 +1291,8 @@ likelihood would estimate the signatures and the compositions jointly.
 It is costly, the reason Blanchard gave for a two-step procedure
 \cite{blanchardProductionInventoryBehavior1983}, and it needs a joint law of
 the cell-type profiles and of the measurement errors of both steps
-\cite{murphyEstimationInferenceTwoStep1985}.
-That law is harder to write across platforms.}
+\cite{murphyEstimationInferenceTwoStep1985}, which is harder to write across
+platforms, and at least a rough number of cells in the bulk.}
 % Murphy and Topel 1985, reprint pp. 88-89 (Blanchard 1983, p. 307, quoted);
 % Theorem 1, eq. 15, p. 92; Section 5.1, eqs. 33-34 with R4 = 0, p. 95
 The added term is positive semi-definite, so ignoring it narrows the
@@ -1296,9 +1303,6 @@ cases of that setting \cite{murphyEstimationInferenceTwoStep1985}.}
 The term shrinks with the number \(C_{j}\) of reference cells of each type,
 whereas \(\mathbf{I}^{-1}\) shrinks with the number \(n_{i}\) of cells summed
 in the bulk.
-In a toy model with two cell types, the reference term exceeds the bulk term
-as soon as
-\(n_{i}(p_{1}^{2}/C_{1}+p_{2}^{2}/C_{2})>1\).
 % chk: V65c
 When a bulk sums more cells than a reference holds for one type, the
 uncertainty of the signatures may therefore set the precision of a
@@ -1312,12 +1316,6 @@ refits adds to the variance, and their mean shift estimates the bias
 (\texttt{propagate\_reference\_single\_cell}).
 On a toy design with 60 reference cells per type, the coverage of nominal 95\%
 intervals rose from 0.63 to 0.93 (Supplementary Appendix~\ref{SI-app:two-step}).
-A joint likelihood of the reference and of the bulk, or its Bayesian version,
-would go further, but both need the number of cells in the bulk, at least
-roughly.
-Per-sample intervals are asymptotic in cells and genes, whereas the comparison
-of the two arms rests on three bulks per arm, which no asymptotic argument
-covers.
 
 \textbf{Limits.}
 The model treats each cell-type signature as fixed once it has been estimated.
@@ -1489,8 +1487,14 @@ produced by \cite{imaz-rosshandlerTrackingEarlyMammalian2024}, with raw data
 under accession E-MTAB-11763 \cite{marioniTrackingEarlyMammalian2023} and
 complementary data under E-MTAB-13645; the processed counts and cell metadata
 are at \url{https://marionilab.github.io/ExtendedMouseAtlas/}.
+The cells of the pseudo-bulk simulation were produced by
+\cite{leeLineagedependentGeneExpression2020} and are in the Gene Expression
+Omnibus: 23 patients under accession GSE132465 \cite{leeSingleCellRNA2020} and
+the 6 patients of the second cohort under accession GSE144735
+\cite{etliogluSingleCellRNA2020}.
 The synthetic data are regenerated by the figure scripts listed under Code
-availability.
+availability, and the values drawn in each panel are in
+\texttt{article/figs/} of the same repository.
 
 \section{Author contributions}
 

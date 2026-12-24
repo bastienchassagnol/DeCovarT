@@ -19,6 +19,8 @@
 # 5. multinomial.csv: the width of the credible intervals of BayesPrism against
 #    the width that a multinomial law of the reads gives, and the variance of a
 #    gene between bulk samples over its multinomial variance.
+# 6. sandwich.csv: the excess of the RMSE over the bound of part 4 that the
+#    fourth moments of the counts predict.
 # Tables in output/fig03_simbu_pseudobulk/checks/, quoted in SI D2.
 
 suppressPackageStartupMessages({
@@ -346,4 +348,71 @@ utils::write.csv(
   row.names = FALSE
 )
 print(multinomial, digits = 3, row.names = FALSE)
+
+# 6. Fourth moments of the counts ---------------------------------------------
+
+# The bound holds for Gaussian samples. In the sandwich variance, the variance
+# of the efficient score over new bulk samples replaces its Gaussian value.
+# predicted, observed: standard deviation of the estimates over the bound;
+# tail: variance of the squared Mahalanobis norm of the residuals, over its
+# Gaussian value 2 G.
+sandwich <- parallel::mclapply(
+  seq_len(nrow(design)),
+  function(i) {
+    s <- design[i, ]
+    n <- s$n_cells
+    m <- benchmark$moments[[s$resolution]]
+    l <- benchmark$lambda
+    sigma <- shrink_moments(m, l$lambda[l$scenario == s$scenario & l$selected])
+    p <- data_of(s$scenario)$p[colnames(m$mu)]
+    centre <- drop(n * m$mu %*% p)
+    inverse <- solve(n * apply(sigma, 1:2, function(x) sum(x * p)))
+    r <- draw_pseudobulks(
+      smc$counts[panel_of(s$resolution), ],
+      smc$cells[[s$resolution]],
+      p,
+      n,
+      1000L,
+      9000L + i
+    )$bulk -
+      centre
+    u <- inverse %*% r
+    norm <- colSums(r * u)
+    traces <- n * apply(sigma, 3L, function(x) sum(inverse * x))
+    score <- vapply(
+      seq_along(p),
+      function(j) {
+        n *
+          drop(m$mu[, j] %*% u) +
+          (n * colSums(u * (sigma[,, j] %*% u)) - traces[[j]]) / 2
+      },
+      norm
+    )
+    # Efficient score: the scores of the two scale factors projected out.
+    to_mean <- n * drop(crossprod(m$mu, inverse %*% centre))
+    score <- score -
+      outer(drop(centre %*% u) / sum(centre * (inverse %*% centre)), to_mean) -
+      outer((norm - length(centre)) / (2 * length(centre)), traces)
+    v <- helmert_basis(length(p))
+    bound <- solve(
+      fisher_split(p, m$mu, sigma, "single_cell", n_cells = n)$efficient
+    )
+    variance <- bound %*% stats::cov(score %*% v) %*% bound
+    data.frame(
+      s[c("scenario", "resolution", "composition", "n_cells")],
+      predicted = sqrt(sum(diag(variance)) / sum(diag(bound))),
+      observed = cramer_rao$ratio[cramer_rao$scenario == s$scenario],
+      tail = mean((norm - length(centre))^2) / (2 * length(centre))
+    )
+  },
+  mc.cores = cores,
+  mc.preschedule = FALSE
+)
+sandwich <- do.call(rbind, sandwich)
+utils::write.csv(
+  sandwich,
+  file.path(out_dir, "sandwich.csv"),
+  row.names = FALSE
+)
+print(sandwich, digits = 3, row.names = FALSE)
 cat("all checks passed\n")

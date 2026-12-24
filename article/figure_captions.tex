@@ -70,12 +70,42 @@ plotted against the overlap, the correlation of cell type 1 and the Fisher
 information.}
 
 \newcommand{\capSimbu}{%
-\textbf{Pseudo-bulk simulation with \texttt{SimBu} (placeholder).}
-The figure will be drawn once the design of Section~\ref{sec:simulation} is
-fixed and the simulation is run.}
+\textbf{Pseudo-bulk samples that sum real cells of tumours: simulation design,
+error and intervals.}
+\textbf{a},~\textbf{Simulation design.}
+Each bulk sample sums the raw counts of \(n\) annotated cells of colorectal
+tumours, \(m_{j}=np_{j}\) of each cell type, drawn with replacement.
+The design crosses 2 resolutions of the annotation, 3 compositions and
+\(n\in\{250,1000,4000\}\) cells: 18 scenarios of 100 bulk samples, each fitted
+by 18 methods with the same 500 genes and with signatures estimated on the same
+cells.
+\textbf{b},~\textbf{Similarity of the mean profiles.}
+Pearson correlation between the mean profiles of the 8 broad and of the 16 fine
+cell types, computed on the Pearson residuals of a negative-binomial model, with
+the hierarchical clustering of the cell types; the colour of a label gives the
+broad type, and frames enclose the fine types of one broad type.
+\textbf{c},~\textbf{Error of the estimates.}
+RMSE of the proportions estimated by each method in the 18 scenarios, with one
+symbol per number of cells; dashed line, \texttt{DeCovarT} at \(n=1000\).
+\textbf{d},~\textbf{Estimates in one scenario.}
+Monte Carlo distribution of the estimates of four T cell types, among 16 fine
+types, with CD4\(^{+}\) T cells at 0.70 and \(n=1000\); dashed line, true
+proportion.
+\textbf{e},~\textbf{Intervals in the same scenario.}
+Mean estimate and mean bounds of the 95\% intervals of four methods, with the
+coverage printed at right.
+\textbf{f},~\textbf{Calibration of the intervals.}
+Coverage against mean width of the 95\% intervals of the same four methods, one
+point per scenario; filled symbols, 16 fine types; open symbols, 8 broad types;
+dashed line, nominal coverage.
+Detailed legend in \figlegendref.}
 
 \newcommand{\altSimbu}{%
-Empty frame that holds the place of the \texttt{SimBu} figure.}
+Design of a simulation whose bulk samples sum annotated cells of tumours, the
+correlations between the mean profiles of the cell types, the error of the
+deconvolution methods in 18 scenarios, the estimates and 95\% intervals of four
+T cell types in one scenario, and the coverage of the intervals against their
+width.}
 
 \newcommand{\capMatched}{%
 \textbf{Four cell types in two lineages: simulation design, Fisher

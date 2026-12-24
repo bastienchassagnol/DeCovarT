@@ -1,0 +1,25 @@
+"resolution","cell_type","cells","patients"
+"broad","Tumour epithelial",17469,23
+"broad","Fibroblast / mural",1854,23
+"broad","Endothelial",696,22
+"broad","Myeloid",5774,23
+"broad","B",2049,23
+"broad","Plasma",1841,23
+"broad","CD4 T",8884,23
+"broad","CD8 T / NK",5595,23
+"fine","Tumour",17469,23
+"fine","Fibroblast",355,23
+"fine","Myofibroblast",1146,23
+"fine","Pericyte",353,21
+"fine","Tip-like EC",354,21
+"fine","Stalk-like EC",342,22
+"fine","SPP1+ macrophage",3096,23
+"fine","Pro-inflammatory",2325,23
+"fine","cDC",353,23
+"fine","B",2049,23
+"fine","Plasma",1841,23
+"fine","CD4+ T",3980,23
+"fine","Regulatory T",2943,23
+"fine","T helper 17",1961,23
+"fine","CD8+ T",4647,23
+"fine","NK",948,23

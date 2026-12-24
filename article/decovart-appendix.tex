@@ -4165,7 +4165,8 @@ one.
 \label{app:simbu}
 
 This appendix gives the design of the pseudo-bulk simulation of
-Section~\ref{M-sec:res-simbu}.
+Section~\ref{M-sec:res-simbu} (D1), its results in numbers (D2) and five
+analyses in which the reference is no longer exact (D3).
 
 % === D1 ===
 \subsection{D1- From annotated cells to pseudo-bulk samples}
@@ -4322,6 +4323,238 @@ between bulk samples, by the delta method.
 The coverage is averaged in the same way, and its standard error is clustered by
 bulk sample, because the intervals of one bulk sample are dependent.
 
+% === D2 ===
+\subsection{D2- Results in numbers}
+\label{app:simbu-results}
+
+% Every number of D2 is printed by scripts/fig03_simbu_summary_numbers.R or by
+% scripts/check_fig03_simulation.R (tables in
+% output/fig03_simbu_pseudobulk/checks/).
+\textbf{Error of the estimates.}
+Supplementary Table~\ref{tab:simbu-rmse} gives the errors of
+Figure~\ref{M-fig:simbu}c.
+\texttt{DeCovarT} has the lowest error in 14 of the 18 scenarios, and an error 1
+to 4\% above the lowest in the other four.
+We compare it with each method through the paired differences of the squared
+errors over the 100 bulk samples of a scenario, and their \(z\) statistic.
+No method has a lower error than \texttt{DeCovarT} at \(|z|>2\) in any scenario.
+At 1,000 and 4,000 cells, every method has a higher error at \(z>2\) in the 12
+scenarios, with one exception: GLS on the broad cell types, with CD4 T cells at
+0.70 and \(n=1000\).
+At 250 cells the methods that weight the genes are close: \texttt{ReDeconv} is
+not separated from \texttt{DeCovarT} in any of the six scenarios, nor GLS and
+the diagonal likelihood in four of them.
+
+\begin{table*}[tbp]
+  \centering
+  \footnotesize
+  \caption{RMSE of the proportions, multiplied by 1000, in the 18 scenarios of
+    the pseudo-bulk simulation, by composition (columns) and number of cells
+    \(n\). Each value is taken over the cell types and the 100 bulk samples of
+    a scenario; its Monte Carlo standard error is at most 9\% of the value
+    (median 3\%). Methods are ordered by the mean logarithm of their error.
+    Bold, the lowest error of a scenario.}
+  \label{tab:simbu-rmse}
+  \input{figs/fig03_simbu_pseudobulk/tab_rmse}
+\end{table*}
+
+\textbf{What lowers the error.}
+Pairs of methods that differ by one ingredient tell what each ingredient
+brings (geometric means of the ratio of their RMSE over the 18 scenarios).
+The weights of the genes come first: without them, the error of \texttt{lsei} is
+6.4 times that of WLS.
+The gene--gene covariance comes next: the error of WLS is 1.08 times that of
+GLS, and the diagonal likelihood has 1.09 times the error of \texttt{DeCovarT}.
+Last, GLS freezes the covariance at the \texttt{lsei} estimate, whereas the
+likelihood follows the composition; the error of GLS is 1.06 times that of
+\texttt{DeCovarT}.
+The gain of the covariance grows with the number of cells: leaving the
+covariance out of the likelihood multiplies the error by 1.02, 1.11 and 1.15 at
+250, 1,000 and 4,000 cells.
+Part of this trend comes from the weights.
+With the covariance of the true composition, WLS has 1.14, 1.16 and 1.16 times
+the error of GLS, almost the same ratio at the three sizes.
+At 250 cells the composition at which the covariance is evaluated is too
+uncertain to give that gain.
+At 4,000 cells \texttt{DeCovarT} has the error of GLS with the weights of the
+true composition (ratio 1.00).
+The gain is not specific to sister cell types: on the 16 fine types at 4,000
+cells, leaving the covariance out multiplies the error by 1.18 within the broad
+types and by 1.14 on their sums.
+
+\textbf{Distance to the Cram\'er--Rao bound.}
+The bound is computed under the Gaussian law of \texttt{DeCovarT}, at the true
+composition, with both scale factors estimated.
+The RMSE of \texttt{DeCovarT} is 0.98 to 1.04 times this bound at 4,000 cells,
+1.02 to 1.16 times at 1,000 and 1.19 to 1.41 times at 250.
+The excess at 250 cells comes from the fourth moments of the counts, which the
+Gaussian law understates when the sum holds few cells.
+A sandwich variance that takes these moments from 1,000 new bulk samples per
+scenario predicts 1.00 to 1.04 times the bound at 4,000 cells, 1.05 to 1.12
+times at 1,000 and 1.19 to 1.38 times at 250.
+The covariance-derivative term does not depend on \(n\), whereas the Mahalanobis
+term grows with it, so its share \(f_{\mathrm{cov}}\) falls from 16--42\% at 250
+cells to 5--16\% at 1,000 and 1--5\% at 4,000.
+Here the covariance therefore acts mainly through the weights of the genes, and
+not through its change with the composition as between the sister cell types of
+Appendix~\ref{app:advanced}.
+
+\textbf{Errors that more cells do not reduce.}
+From 1,000 to 4,000 cells the error of \texttt{DeCovarT} is divided by 2.1, but
+that of \texttt{MuSiC} by 1.2, and those of \texttt{MEAD}, \texttt{SCDC} and
+\texttt{DICEPro} by 1.1 at most: a bias remains.
+At 4,000 cells it makes up 96\% of the squared error of \texttt{SCDC}, 95\% for
+\texttt{MEAD}, 81\% for \texttt{MuSiC} and 51\% for \texttt{DICEPro}, against
+less than 1\% for \texttt{DeCovarT}.
+\texttt{SCDC} by default divides each gene of the reference by a standard
+deviation, but not the bulk; without this option (first 20 bulk samples of each
+scenario) its error falls from 0.032--0.105 to 0.007--0.012.
+\texttt{MuSiC} and \texttt{MEAD} average the profiles of the patients, whereas
+the bulk samples are drawn from the pooled cells, so the reference is not exact
+for them.
+WLS shows the size of this effect: with the mean of the profiles of the
+patients, its error rises from 0.003--0.004 to 0.004--0.018, against
+0.006--0.024 for \texttt{MuSiC} and 0.013--0.037 for \texttt{MEAD}.
+The design therefore favours the methods that pool the cells.
+\texttt{CIBERSORT} keeps an error of 0.11 to 0.13 when CD4 T cells hold 70\% of
+the sample: it gives them 28 to 40\%, and most of the missing share goes to the
+other T cells and to the B cells.
+
+\textbf{Shrinkage intensity and scale factors.}
+The bulk likelihood selects \(\lambda=0.01\), the lowest value of the grid, in
+the 18 scenarios.
+The covariance of the reference is here that of the cells that make the bulk
+samples, so no estimation error calls for shrinkage.
+Appendix~\ref{app:simbu-sensitivity} shows the opposite case, with patients
+absent from the reference.
+The median of \(\hat c_{i}/n\) lies between 0.99 and 1.005, and that of
+\(\hat\phi_{i}/n\) between 0.93 and 0.98.
+The maximum-likelihood estimator of \(\phi_{i}\) divides by \(G\) and not by
+\(G-J\), which explains a shortfall of 1.6\% (8 cell types) and 3.2\% (16).
+
+\textbf{Intervals.}
+Supplementary Table~\ref{tab:simbu-intervals} gives the coverage and the mean
+width of Figure~\ref{M-fig:simbu}f.
+The intervals of \texttt{DeCovarT} cover 80 to 88\% of the true proportions at
+250 cells, 88 to 94\% at 1,000 and 93 to 96\% at 4,000.
+Their coverage depends on the number of cells of the type in the bulk sample:
+80\% with at most 12 cells, 90\% with 13 to 50, and 93 to 94\% with more.
+The true proportion lies below the interval as often as above it, so a bias does
+not explain these misses.
+Their widths are 0.93 to 0.99 times that of a Gaussian interval at the
+Cram\'er--Rao bound, so they are too narrow where the RMSE exceeds this bound.
+The sandwich variance above would widen them there.
+
+The other three methods depart from the nominal coverage for other reasons.
+The intervals of \texttt{RNA-Sieve} cover 75 to 93\% at 250 cells and 93 to
+100\% beyond, but their width does not depend on \(n\), because it includes the
+sampling error of the signatures, which more cells in the bulk sample do not
+reduce.
+They are 1.4, 2.5 and 5.0 times wider than those of \texttt{DeCovarT} at 250,
+1,000 and 4,000 cells.
+Those of \texttt{MEAD} are 2.2, 3.8 and 7.6 times wider and cover 28 to 89\%,
+because they are centred on the biased estimate described above.
+The credible intervals of \texttt{BayesPrism} cover 12 to 18\%.
+Their width is 0.95 to 0.97 times that of a multinomial law of the reads with
+known profiles for 8 cell types, and 0.72 to 0.84 times for 16.
+They therefore measure the sampling of the reads, but not that of the cells: the
+variance of a gene between bulk samples is 4.3 to 4.8 times its multinomial
+value at the median, and up to 6,900 times.
+
+\begin{table*}[tbp]
+  \centering
+  \footnotesize
+  \caption{Coverage of the 95\% intervals in the 18 scenarios of the
+    pseudo-bulk simulation, by composition (columns) and number of cells \(n\),
+    with their mean width in parentheses. Each value is taken over the cell
+    types and the 100 bulk samples of a scenario; the Monte Carlo standard error
+    of a coverage, clustered by bulk sample, is at most 0.018. The intervals are
+    those of Appendix~\ref{app:simbu-design}: profile likelihood-ratio
+    (\texttt{DeCovarT}), Godambe (\texttt{RNA-Sieve}), sandwich
+    (\texttt{MEAD}) and credible (\texttt{BayesPrism}).}
+  \label{tab:simbu-intervals}
+  \input{figs/fig03_simbu_pseudobulk/tab_intervals}
+\end{table*}
+
+% === D3 ===
+\subsection{D3- Other patients, another cohort, cell sizes and absent cell types}
+\label{app:simbu-sensitivity}
+
+\textbf{Five departures from the exact reference.}
+Figure~\ref{M-fig:simbu} measures the error that remains when the reference is
+exact.
+Supplementary Figure~\ref{fig:simbu-sensitivity} relaxes this condition in five
+ways, with \(n=1000\) cells per bulk sample unless stated otherwise.
+% scripts/D_simbu_sensitivity.R; article/scripts/D_simbu_sensitivity.R
+
+\textbf{Patients absent from the reference.}
+A nested cross-validation separates the patients whose cells give the
+signatures from those whose cells give the bulk samples.
+Its outer loop sets one quarter of the 23 patients aside for testing.
+Among the others, 12 patients give the gene panel, the means and the
+covariances, and the 5 or 6 left serve for calibration.
+The loop runs over the four folds of five random partitions of the patients at
+the broad resolution, and of two at the fine one.
+A partition is drawn again when one of these parts holds fewer than 20 cells of
+a fine cell type.
+The calibration and the test patients each give 15 bulk samples per split, five
+per composition.
+Each split selects its own gene panel, with the asymptotic \(\chi^{2}\) law of
+the omnibus statistic, because 2,000 permutations per split would take too long.
+The calibration patients answer two questions: which \(\lambda\) of
+\texttt{DeCovarT} has the lowest RMSE, and by which factor the intervals of a
+method must be stretched around the estimate to cover 95\% of the known
+proportions.
+The test patients then give the error and the coverage, before and after this
+stretching.
+
+\textbf{Another cohort.}
+The signatures of the 23 patients are applied to bulk samples made of the cells
+of six other patients (GSE144735)
+\cite{leeLineagedependentGeneExpression2020,etliogluSingleCellRNA2020}, 50 per
+composition.
+
+\textbf{Cell size.}
+When the cells of the reference are divided by their library sizes, the
+signatures lose the RNA content of the cell types, and the estimates become
+shares of RNA instead of shares of cells.
+We compare the signatures of the raw counts, those of the normalised cells, and
+the latter multiplied by the mean library size of each cell type
+(\texttt{rescale\_single\_cell\_moments}).
+With normalised signatures the RMSE of \texttt{DeCovarT} rises from 0.005--0.007
+to 0.045--0.127 over the six scenarios.
+Its estimates are then the shares of the RNA, within an RMSE of 0.003 to 0.011:
+with eight balanced cell types, tumour cells receive 0.29 and CD4 T cells 0.04
+instead of 0.125 each (Supplementary Figure~\ref{fig:simbu-sensitivity}b).
+The rescaled signatures bring the RMSE back to 0.006--0.009.
+
+\textbf{Absent cell types.}
+The bulk samples lack one or two cell types that the reference holds: CD8 T and
+NK cells, then also endothelial cells, at the broad resolution; regulatory T
+cells, then also cDC, at the fine one.
+The boundary likelihood-ratio test of Appendix~\ref{app:mle-boundary} tests
+their absence at the 5\% level.
+Its level is estimated on 400 bulk samples, and its power on 100 bulk samples at
+a true proportion of 0.005, 0.01, 0.02 and 0.05.
+With one absent cell type, the test rejects in 6.8\% of the bulk samples (95\%
+interval 4.7 to 9.6) among 8 cell types, and in 5.2\% (3.5 to 7.9) among 16;
+with two, in 8.3\% (5.9 to 11.4) and 7.5\% (5.3 to 10.5), slightly above the
+nominal level (Supplementary Figure~\ref{fig:simbu-sensitivity}d).
+A cell type at 0.5\% of the cells, five cells out of 1000, is detected in 49\%
+of the bulk samples among 8 types and 35\% among 16; at 1\%, in 90 and 58\%;
+from 2\% on, in at least 99\%.
+
+\textbf{Scale factors estimated or known.}
+The profile likelihood-ratio intervals with both scale factors estimated are
+compared with those that receive their true values, on the broad cell types with
+CD4 T cells at 0.70, at \(n=250\), 1000 and 4000.
+To add dispersion, a bulk sample repeats four times the sum of \(n/4\) cells: it
+has the mean of \(n\) cells and four times their variance, so \(c_{i}=n\) and
+\(\phi_{i}=4n\).
+
+\todo[inline]{results and Supplementary Figure~\ref{fig:simbu-sensitivity}:
+runs in progress}
+
 % =========================================================================
 
 \section{E- Figure 4: the gastruloid data}
@@ -4353,12 +4586,60 @@ The matched classes keep 2, 7 and 9 cell types at the three times, with 1,281,
 At 96\,h, caudal mesoderm is scored with the matched classes (96 cells) but not
 with every class (19 cells).
 
+\textbf{Errors with the atlas reference.}
+No atlas class matches the pluripotent states of the gastruloids, which hold 2
+to 7\% of the scored cells.
+The errors of Figure~\ref{M-fig:gastruloid}j therefore merge these states into
+one class, and all the atlas classes with no scored gastruloid cell into
+another.
+With the gastruloid reference, they thus differ slightly from the errors that
+Section~\ref{M-sec:res-gastruloid} gives over the five scored cell types.
+With the matched classes, the mass that gastruloids hold in primitive streak at
+72\,h moves to epiblast and caudal epiblast, and that of pre-somitic mesoderm at
+96\,h to neuromesodermal progenitors and gut.
+With every class of the atlas at those stages, \texttt{DeCovarT} places 49, 94
+and 77\% of the mass at 48, 72 and 96\,h on classes with no scored gastruloid
+cell, mainly extra-embryonic endoderm at 48 and 72\,h and neural ectoderm at
+96\,h.
+At 48\,h, WLS, GLS and the diagonal likelihood avoid these classes: their error
+stays at 0.023, against 0.39 for \texttt{DeCovarT}.
+\texttt{DICEPro} is the only compared method that can estimate a component
+missing from the reference, here the pluripotent states.
+Its error with the matched classes is nonetheless 0.12, 0.70 and 0.36 at the
+three times.
+% DeCovarT_reproducibility, output/references/pijuan_sala/
+% misspecification_{summary,classes}.csv
+
 \textbf{Cell types compared between the two arms.}
 For each reference, Figure~\ref{M-fig:gastruloid}k compares the cell types whose
 estimated proportion exceeds \(10^{-6}\) in all six bulk samples of a time.
 At 48\,h, fewer than two cell types meet this condition with the gastruloid
 reference and with the matched atlas classes, so no interval is drawn for them.
 % output/early_wnt_inference/references/<reference>/status.csv
+
+\textbf{What the covariance brings at 96\,h.}
+On the control gastruloids at 96\,h, the diagonal likelihood has an RMSE of
+0.179, against 0.040 for \texttt{DeCovarT} at the selected intensity,
+\(\lambda=0.5\) (mean over the three batches).
+WLS and GLS take their covariance at the \texttt{lsei} estimate, and their
+errors are 0.120 and 0.195.
+A poor starting composition does not explain the error of GLS: with the
+covariance of the \texttt{DeCovarT} estimate or of the observed composition,
+its error rises to 0.306 and 0.319, and that of WLS to 0.215 and 0.244.
+The covariance therefore helps through its change with the composition, which
+the likelihood follows and a frozen covariance does not.
+The Fisher information at the estimates of \texttt{DeCovarT} gives the same
+answer: the covariance-derivative term carries 95 to 99.8\% of the information
+on the contrasts of pre-somitic mesoderm with caudal mesoderm, the somite
+differentiation front and gut.
+This share is high because the fitted noise is large: the ratio
+\(\hat c_{i}^{2}/\hat\phi_{i}\), which equals the number of cells when every
+cell is captured as in the reference, lies between 1.5 and 2.
+At 96\,h the estimates thus rest on the covariances of the cell types more than
+on their mean signatures, and a covariance unlike that of the bulk samples would
+bias them.
+% DeCovarT_reproducibility, scripts/04_10_stats_frozen_covariance.R:
+% output/deconvolution/frozen_covariance/{errors,fisher_split}.csv
 
 \textbf{Panels left out of the main figure.}
 Supplementary Figure~\ref{fig:gastruloid-dropped} documents the genes and the
@@ -4669,12 +4950,19 @@ A method that only renormalised its estimate would give
 \(E_{kj}=A_{kj}-A^{0}_{kj}\) sums to zero over \(j\) (check V60k).
 With the panel of the full reference, \texttt{DeCovarT} with shrinkage keeps
 an RMSE of 0.040, 0.044 and 0.053 over the three rare-type steps, against
-0.040 with the full reference, whereas the error of \texttt{MEAD} triples.
-Without caudal mesoderm, \texttt{DeCovarT} with shrinkage, \texttt{DeCovarT}
-diagonal and \texttt{MEAD} give gut 0.34, 0.39 and 0.52 more than the closure,
-whereas \texttt{CIBERSORT}, \texttt{lsei} and \texttt{DeMixSC} give the excess
-to pre-somitic mesoderm (Supplementary Figures~\ref{fig:omission-chords}
+0.040 with the full reference; the next method, \texttt{DeMixSC}, stays at
+0.065.
+With a panel selected again on each reduced reference, the error of
+\texttt{DeCovarT} rises to 0.111, 0.150 and 0.231, and the lowest errors, 0.053
+to 0.059, are those of \texttt{CIBERSORT} and \texttt{DICEPro}: the change of
+panel costs \texttt{DeCovarT} more than the missing cell types.
+Without caudal mesoderm and with these re-selected panels, \texttt{DeCovarT}
+with and without the covariance gives gut 0.34 and 0.39 more than the closure,
+whereas \texttt{CIBERSORT} and \texttt{DeMixSC} give the excess to pre-somitic
+mesoderm, 0.80 and 0.37 (Supplementary Figures~\ref{fig:omission-chords}
 and~\ref{fig:omission-closure}).
+The closure of \texttt{lsei} is undefined there, because \texttt{lsei} puts the
+whole mass on caudal mesoderm with the full reference.
 
 \begin{figure*}[tp]
   \centering
@@ -4696,8 +4984,9 @@ and~\ref{fig:omission-closure}).
   \includegraphics[width=\textwidth,height=0.4\textheight,
     keepaspectratio]{figs/figS_omission_closure.pdf}
   \caption{Excess \(E_{kj}\) of the observed share over the proportional
-    closure, mean over the six bulks at 96\,h, per method; blank cells: the
-    removed type had less than 1\% before the step.}
+    closure, mean over the six bulks at 96\,h, per method. Re-selected panels.
+    Blank cells: the removed type had less than 1\% before the step, or the
+    whole mass.}
   \label{fig:omission-closure}
 \end{figure*}
 
