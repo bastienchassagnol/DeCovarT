@@ -27,6 +27,16 @@
   call it, no longer stop when the default solver of `limSolve::lsei()` fails:
   the quadratic-programming solver takes over. The failure concerned 1 to 3% of
   the bulks with 16 cell types.
+* `deconvolute_single_cell()` no longer stops with "The GLS mean scale is not
+  positive" because of its least-squares start: a profiled fit does not use the
+  scales at that start, and begins at equal proportions when they are not
+  positive. The failure needs a reference that does not match the bulk sample;
+  every other fit is unchanged.
+* The single-cell fits, tests and intervals allow 1,000 iterations instead of
+  100, and `deconvolute_single_cell()` gives a warning when L-BFGS-B stops at
+  the limit. With 16 cell types and a reference that does not match the bulk
+  samples, the former limit stopped L-BFGS-B up to 40 log-likelihood units below
+  the maximum, without a warning; every fit that converged is unchanged.
 * `run_competitor_batch()` and `deconvolute_mead()` stop when the reference has
   a single individual, since MEAD weights genes by their variance between
   individuals. The batch runner returns MEAD estimates as cell proportions,

@@ -45,7 +45,7 @@ restricted_mle_single_cell <- function(
   Sigma,
   fixed = NULL,
   epsilon = 1e-8,
-  itmax = 100L,
+  itmax = 1000L,
   mean_scale = NULL,
   variance_scale = NULL
 ) {
@@ -369,7 +369,7 @@ confint_profile_single_cell <- function(
   celltypes = colnames(mean_signature_matrix),
   variance = c("ml", "reml"),
   epsilon = 1e-8,
-  itmax = 100L,
+  itmax = 1000L,
   mean_scale = NULL,
   variance_scale = NULL,
   contrast = NULL
@@ -550,7 +550,7 @@ lrt_single_cell <- function(
   n_boundary = NULL,
   boundary_tol = 1e-6,
   epsilon = 1e-8,
-  itmax = 100L,
+  itmax = 1000L,
   mean_scale = NULL,
   variance_scale = NULL
 ) {
@@ -829,7 +829,7 @@ bootstrap_single_cell <- function(
   n_boot = 200L,
   level = 0.95,
   epsilon = 1e-6,
-  itmax = 100L,
+  itmax = 1000L,
   optimiser = c("lbfgsb", "newton", "marquardt"),
   mean_scale = NULL,
   variance_scale = NULL,
@@ -969,7 +969,7 @@ reference_bootstrap_single_cell <- function(
   regenerate_bulk = NULL,
   ridge = 1e-6,
   epsilon = 1e-6,
-  itmax = 100L
+  itmax = 1000L
 ) {
   level <- .check_level(level)
   plan <- .reference_resample_plan(donor_ids)
@@ -1145,7 +1145,7 @@ propagate_reference_single_cell <- function(
   level = 0.95,
   bias_correct = TRUE,
   epsilon = 1e-6,
-  itmax = 100L,
+  itmax = 1000L,
   optimiser = c("lbfgsb", "newton", "marquardt")
 ) {
   optimiser <- match.arg(optimiser)

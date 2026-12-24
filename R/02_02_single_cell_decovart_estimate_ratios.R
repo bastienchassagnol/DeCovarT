@@ -1045,7 +1045,10 @@ vcov_single_cell <- function(
 #' @inheritParams loglik_single_cell
 #' @param epsilon Relative tolerance on the log-likelihood (L-BFGS-B), or on
 #'   the log-likelihood and the step (Newton, Marquardt-Levenberg).
-#' @param itmax Maximum number of iterations.
+#' @param itmax Maximum number of iterations, an upper bound that a fit seldom
+#'   reaches. L-BFGS-B can need several hundred iterations when the reference
+#'   does not match the bulk sample; a fit that stops at the limit lies below
+#'   the maximum, returns `convergence = 1` and gives a warning.
 #' @param optimiser `"lbfgsb"` (default; L-BFGS-B on the closed simplex),
 #'   `"newton"` (trust-region Newton in ILR coordinates) or `"marquardt"`
 #'   (Marquardt-Levenberg in ILR coordinates).
@@ -1054,8 +1057,9 @@ vcov_single_cell <- function(
 #' @param initial_p Optional start. `NULL` uses, with known scales, the
 #'   `lsei` estimate on the bulk per cell \eqn{\boldsymbol y/c} (as the
 #'   population solvers, [starting_simplex()]) and otherwise the free-scale
-#'   least-squares start, both floored at `1e-3` off the faces; a
-#'   length-\eqn{J} numeric vector is moved into
+#'   least-squares start, both floored at `1e-3` off the faces (a profiled
+#'   fit starts at equal proportions when the mean scale is not positive
+#'   there); a length-\eqn{J} numeric vector is moved into
 #'   the open simplex with [repair_simplex()]; `"lbfgsb"`, for the two
 #'   solvers in ILR coordinates, first fits the
 #'   model with `optimiser = "lbfgsb"` (same scales and tolerances) and
@@ -1116,7 +1120,7 @@ deconvolute_single_cell <- function(
   mean_signature_matrix,
   Sigma,
   epsilon = 1e-8,
-  itmax = 100L,
+  itmax = 1000L,
   profile = TRUE,
   initial_p = NULL,
   mean_scale = NULL,
@@ -1176,19 +1180,11 @@ deconvolute_single_cell <- function(
       mean_signature_matrix
     )
   } else if (is.null(initial_p)) {
-    start <- single_cell_nuisance_scales(y, mean_signature_matrix, Sigma)
-    # Floor the free-scale NNLS start off the faces, as starting_simplex().
-    p_start <- pmax(start$p, 1e-3)
-    p_start <- p_start / sum(p_start)
+    start <- .nnls_free_scale(mean_signature_matrix, y)
     ols_scale <- start$ols_scale
-    start_scales <- start[c("mean_scale", "variance_scale")]
+    p_start <- repair_simplex(start$p, open = TRUE, nms = nms)
   } else {
     p_start <- repair_simplex(initial_p, open = TRUE, nms = nms)
-    start_scales <- if (fixed) {
-      NULL
-    } else {
-      .single_cell_scales_at_p(y, mean_signature_matrix, Sigma, p_start)
-    }
   }
   fit_type <- if (fixed) {
     "fixed_scales"
@@ -1200,9 +1196,34 @@ deconvolute_single_cell <- function(
   if (fixed) {
     mean_scale <- .positive_scalar(mean_scale, "mean_scale")
     variance_scale <- .positive_scalar(variance_scale, "variance_scale")
-  } else {
-    mean_scale <- start_scales$mean_scale
-    variance_scale <- start_scales$variance_scale
+  } else if (identical(fit_type, "two_stage")) {
+    scales <- .single_cell_scales_at_p(
+      y,
+      mean_signature_matrix,
+      Sigma,
+      p_start
+    )
+    mean_scale <- scales$mean_scale
+    variance_scale <- scales$variance_scale
+  }
+  if (!fixed && is.null(initial_p)) {
+    # Floor the free-scale NNLS start off the faces, as starting_simplex().
+    p_start <- pmax(p_start, 1e-3)
+    p_start <- p_start / sum(p_start)
+    # With a reference that does not match the bulk sample, the mean scale can
+    # be negative at this start, which a profiled fit cannot leave.
+    if (
+      identical(fit_type, "profile") &&
+        is.null(.single_cell_scales_at_p(
+          y,
+          mean_signature_matrix,
+          Sigma,
+          p_start,
+          strict = FALSE
+        ))
+    ) {
+      p_start[] <- 1 / length(p_start)
+    }
   }
 
   z_start <- isometric_log_ratio(p_start)
@@ -1223,6 +1244,14 @@ deconvolute_single_cell <- function(
       epsilon = epsilon,
       itmax = as.integer(itmax)
     )
+    if (identical(fit$convergence, 1L)) {
+      warning(
+        "L-BFGS-B stopped at its limit of ",
+        itmax,
+        " iterations, below the maximum of the log-likelihood: raise `itmax`.",
+        call. = FALSE
+      )
+    }
   } else {
     ilr <- if (identical(fit_type, "profile")) {
       list(

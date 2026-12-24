@@ -209,6 +209,51 @@ test_that("stage i recovers a noise-free composition and its GLS scale", {
   expect_equal(stage$platform_scale, stage$variance_scale / stage$mean_scale)
 })
 
+test_that("a profiled fit does not need positive scales at its start", {
+  # The means of the bulk sample differ from those of the reference.
+  withr::local_seed(32L)
+  mu <- matrix(stats::rexp(18, 1 / 3), nrow = 6)
+  mu_bulk <- mu * matrix(exp(stats::rnorm(18, 0, 0.8)), nrow = 6)
+  sigma <- vapply(
+    1:3,
+    function(j) tcrossprod(matrix(stats::rnorm(12), nrow = 6)) + diag(0.01, 6),
+    matrix(0, 6, 6)
+  )
+  y <- 100 * drop(mu_bulk %*% c(0.6, 0.3, 0.1))
+  expect_error(
+    single_cell_nuisance_scales(y, mu, sigma),
+    "mean scale is not positive"
+  )
+  fit <- deconvolute_single_cell(y, mu, sigma)
+  centre <- deconvolute_single_cell(y, mu, sigma, initial_p = rep(1 / 3, 3))
+  expect_identical(fit$convergence, 0L)
+  expect_gt(fit$mean_scale, 0)
+  expect_equal(fit$loglik, centre$loglik, tolerance = 1e-6)
+})
+
+test_that("L-BFGS-B runs to the maximum when the reference does not match", {
+  withr::local_seed(7L)
+  mu <- matrix(stats::rexp(400, 1 / 3), nrow = 40)
+  mu_bulk <- mu * matrix(exp(stats::rnorm(400, 0, 0.8)), nrow = 40)
+  sigma <- vapply(
+    1:10,
+    function(j) {
+      tcrossprod(matrix(stats::rnorm(120), nrow = 40)) + diag(0.01, 40)
+    },
+    matrix(0, 40, 40)
+  )
+  y <- 100 * drop(mu_bulk %*% rep(0.1, 10))
+  fit <- expect_no_warning(deconvolute_single_cell(y, mu, sigma))
+  expect_identical(fit$convergence, 0L)
+  expect_warning(
+    short <- deconvolute_single_cell(y, mu, sigma, itmax = 100L),
+    "stopped at its limit of 100 iterations"
+  )
+  expect_identical(short$convergence, 1L)
+  # The former limit left the fit 8 log-likelihood units below the maximum.
+  expect_gt(fit$loglik, short$loglik + 5)
+})
+
 .single_cell_grn <- function() {
   withr::with_seed(20261022L, {
     simulate_hierarchical_grn_moments(
