@@ -76,7 +76,9 @@ theme_slide <- function(base_size = pt) {
     )
 }
 
+source(file.path("article", "scripts", "panel_data.R"))
 save_panel <- function(plot, name, width_mm, height_mm) {
+  write_panel_data(plot, name, file.path(out_dir, "data"))
   svg <- file.path(out_dir, paste0("panel_", name, ".svg"))
   pdf <- sub("\\.svg$", ".pdf", svg)
   ggplot2::ggsave(

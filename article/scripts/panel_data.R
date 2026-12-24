@@ -1,8 +1,9 @@
 # Minimal data of a panel, tracked by Git beside its SVG (AGENTS.md, Figures):
 # for each table that a ggplot (or a patchwork of ggplots) or one of its layers
 # maps, the columns named in the mappings and the facets, as <dir>/<name>.csv,
-# then <name>_2.csv, ... Sourced by the compositors of Figures 2 and 4; Figure 3
-# draws from its own tables (article/scripts/fig03_simbu_pseudobulk.R).
+# then <name>_2.csv, ... Sourced by the compositors of Figures 2 and 4 and of the
+# figure of Appendix C; Figure 3 and the figure of Appendix D draw from their own
+# tables.
 write_panel_data <- function(plot, name, dir) {
   # Names of an expression, with the strings of .data[["column"]].
   columns <- function(e) {
