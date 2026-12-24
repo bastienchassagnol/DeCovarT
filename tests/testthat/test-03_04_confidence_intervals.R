@@ -358,8 +358,8 @@ test_that("profile endpoints sit where the deviance meets the cut-off", {
 })
 
 test_that("single-cell profile endpoints meet the cut-off for four cell types", {
-  # The intervals fit the free types by a quasi-Newton method from the full
-  # estimate; restricted_mle_single_cell() by Newton from the barycentre.
+  # The intervals fit the free types from the full estimate, with its Hessian;
+  # restricted_mle_single_cell() starts from the barycentre.
   types <- paste0("ct", 1:4)
   withr::with_seed(11L, {
     mu <- matrix(stats::rexp(48L, 0.2), 12L, dimnames = list(NULL, types))
@@ -367,30 +367,41 @@ test_that("single-cell profile endpoints meet the cut-off for four cell types", 
       4L,
       crossprod(matrix(stats::rnorm(144L), 12L)) / 12 + diag(0.5, 12L)
     )
-    y <- simulate_bulk_from_cells(
-      mu,
-      sigma,
-      p = c(0.4, 0.3, 0.2, 0.1),
-      n_cells = 200L
-    )$Y[, 1L]
   })
-  interval <- confint_profile_single_cell(y, mu, sigma)
-  full <- restricted_mle_single_cell(y, mu, sigma)
-  for (type in types) {
-    for (bound in c("lower", "upper")) {
-      value <- interval[type, bound]
-      restricted <- restricted_mle_single_cell(
-        y,
+  # The fourth type is present, then absent with an estimate of zero.
+  for (absent in c(FALSE, TRUE)) {
+    y <- withr::with_seed(
+      if (absent) 4L else 11L,
+      simulate_bulk_from_cells(
         mu,
         sigma,
-        fixed = stats::setNames(value, type)
-      )
-      expect_gt(value, 0)
-      expect_equal(
-        2 * (full$loglik - restricted$loglik),
-        stats::qchisq(0.95, df = 1L),
-        tolerance = 1e-5
-      )
+        p = if (absent) c(0.5, 0.3, 0.2, 0) else c(0.4, 0.3, 0.2, 0.1),
+        n_cells = 200L
+      )$Y[, 1L]
+    )
+    interval <- confint_profile_single_cell(y, mu, sigma)
+    full <- restricted_mle_single_cell(y, mu, sigma)
+    expect_equal(full$coefficients[["ct4"]] < 1e-6, absent)
+    for (type in types) {
+      for (bound in c("lower", "upper")) {
+        value <- interval[type, bound]
+        if (absent && type == "ct4" && bound == "lower") {
+          expect_identical(value, 0)
+          next
+        }
+        restricted <- restricted_mle_single_cell(
+          y,
+          mu,
+          sigma,
+          fixed = stats::setNames(value, type)
+        )
+        expect_gt(value, 0)
+        expect_equal(
+          2 * (full$loglik - restricted$loglik),
+          stats::qchisq(0.95, df = 1L),
+          tolerance = 1e-5
+        )
+      }
     }
   }
 })

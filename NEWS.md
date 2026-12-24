@@ -13,11 +13,12 @@
   to cell proportions. `deconvolute_rnasieve(interval = )` chooses between the
   Godambe interval on all genes (default), the released one and the Fisher one.
 * `confint_profile_single_cell()` starts every restricted fit from the full
-  estimate, with the curvature of the log-likelihood there, and searches each
-  end point outwards from the estimate. The bounds are unchanged to 1e-8, and
-  an interval with 500 genes and 8 cell types takes seconds instead of
-  minutes. `deconvolute_single_cell()` and the Hessians are also faster, with
-  the same results.
+  estimate, with the curvature of the log-likelihood there, keeps absent cell
+  types at exactly zero, and searches each end point outwards from the
+  estimate. The bounds are unchanged (differences below 1e-6), and an interval
+  with 500 genes takes seconds instead of minutes.
+  `deconvolute_single_cell()` and the Hessians are also faster, with the same
+  results.
 
 ## Bug fixes
 

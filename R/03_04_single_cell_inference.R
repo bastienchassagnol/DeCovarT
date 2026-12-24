@@ -452,7 +452,6 @@ confint_profile_single_cell <- function(
   # Every restricted fit starts from the full estimate, with its curvature.
   start <- list(
     p = full$coefficients,
-    score = objective$score(full$coefficients),
     hessian = objective$hessian(full$coefficients)
   )
   basis <- helmert_basis(length(nms))

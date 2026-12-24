@@ -65,22 +65,30 @@
 #'
 #' @param z0 Start in ILR coordinates.
 #' @param objective,gradient,hessian Functions of `z` returning the
-#'   log-likelihood, its score and its Hessian (to be maximised). Without
-#'   `hessian` (`NULL`), PORT updates a secant approximation that starts from
-#'   the identity.
+#'   log-likelihood, its score and its Hessian (to be maximised).
 #' @param epsilon Relative function and step tolerances.
 #' @param itmax Maximum number of Newton iterations.
+#' @param lower Lower bounds of `z`.
 #'
 #' @return List with `par`, `loglik`, `convergence` (0 means one of the
 #'   PORT convergence tests was met), `iterations` and `message`.
 #'
 #' @noRd
-.newton_ilr <- function(z0, objective, gradient, hessian, epsilon, itmax) {
+.newton_ilr <- function(
+  z0,
+  objective,
+  gradient,
+  hessian,
+  epsilon,
+  itmax,
+  lower = -Inf
+) {
   fit <- stats::nlminb(
     start = z0,
     objective = function(z) -objective(z),
     gradient = function(z) -gradient(z),
-    hessian = if (!is.null(hessian)) function(z) -hessian(z),
+    hessian = function(z) -hessian(z),
+    lower = lower,
     control = list(
       iter.max = itmax,
       rel.tol = epsilon,
@@ -253,8 +261,7 @@
 #'   \eqn{\boldsymbol{p}} (length \eqn{J}) returning the log-likelihood,
 #'   its gradient and its Hessian.
 #' @param epsilon,itmax Passed to [.newton_ilr()].
-#' @param start `NULL`, or a list with a composition `p` close to the
-#'   maximum, and the `score` and `hessian` there.
+#' @param start `NULL`, or the full estimate, as in [.fit_near_estimate()].
 #'
 #' @return A list with `coefficients`, `loglik`, `fixed` and
 #'   `convergence` (`code`, `iterations`, `message`, `rdm`).
@@ -323,63 +330,116 @@
       )
     ))
   }
-  # Floor a warm start off the faces: the ILR score vanishes there.
-  z_start <- if (is.null(start)) {
-    rep(0, length(free) - 1L)
-  } else {
-    warm <- pmax(as.numeric(start$p)[free], 1e-3)
-    isometric_log_ratio(warm / sum(warm))
-  }
-  objective <- function(z) loglik(assemble(z))
-  gradient <- function(z) {
-    .ilr_gradient(z, remaining * score(assemble(z))[free])
-  }
-  curvature <- function(z, at) {
-    .ilr_hessian(
-      z,
-      remaining * at$score[free],
-      remaining^2 * at$hessian[free, free, drop = FALSE]
+  if (!is.null(start)) {
+    fit <- .fit_near_estimate(
+      start,
+      free,
+      stats::setNames(replace(numeric(n_celltypes), idx, fixed_value), nms),
+      loglik,
+      score,
+      epsilon,
+      itmax
     )
+    if (!is.null(fit)) {
+      return(result(fit$p, fit$loglik, fit$convergence))
+    }
   }
-  # Where the curvature of a warm start is the identity, a quasi-Newton fit
-  # needs no Hessian, the costly part of an iteration. Newton is the fallback.
-  whitening <- if (!is.null(start)) {
-    tryCatch(
-      backsolve(chol(-curvature(z_start, start)), diag(length(z_start))),
-      error = function(e) NULL
-    )
-  }
-  fit <- NULL
-  if (!is.null(whitening)) {
-    to_z <- function(u) z_start + drop(whitening %*% u)
-    fit <- .newton_ilr(
-      numeric(length(z_start)),
-      objective = function(u) objective(to_z(u)),
-      gradient = function(u) drop(crossprod(whitening, gradient(to_z(u)))),
-      hessian = NULL,
-      epsilon = epsilon / 100,
-      itmax = itmax
-    )
-    fit$par <- to_z(fit$par)
-  }
-  if (is.null(fit) || fit$convergence != 0L) {
-    fit <- .newton_ilr(
-      z_start,
-      objective = objective,
-      gradient = gradient,
-      hessian = function(z) {
-        p <- assemble(z)
-        curvature(z, list(score = score(p), hessian = hessian(p)))
-      },
-      epsilon = epsilon,
-      itmax = itmax
-    )
-  }
+  fit <- .newton_ilr(
+    rep(0, length(free) - 1L),
+    objective = function(z) loglik(assemble(z)),
+    gradient = function(z) {
+      .ilr_gradient(z, remaining * score(assemble(z))[free])
+    },
+    hessian = function(z) {
+      p <- assemble(z)
+      .ilr_hessian(
+        z,
+        remaining * score(p)[free],
+        remaining^2 * hessian(p)[free, free, drop = FALSE]
+      )
+    },
+    epsilon = epsilon,
+    itmax = itmax
+  )
   result(
     assemble(fit$par),
     fit$loglik,
     list(
       code = fit$convergence,
+      iterations = fit$iterations,
+      message = fit$message,
+      rdm = NA_real_
+    )
+  )
+}
+
+#' Restricted maximum likelihood next to the full estimate
+#'
+#' An interval refits the free cell types many times, always next to the full
+#' estimate. The log-likelihood is close to a quadratic of the proportions
+#' there, so Newton steps with the Hessian of the full estimate converge
+#' without another one, the costly part of an iteration. The proportions are
+#' their own coordinates, with the bound zero, which the ILR transformation puts
+#' at infinity; the largest free one closes the sum.
+#'
+#' @param start List with a composition `p` close to the maximum and the
+#'   `hessian` there.
+#' @param free Indices of the free cell types, at least two.
+#' @param p0 Composition with the fixed proportions, and zero elsewhere.
+#' @param loglik,score,epsilon,itmax As in [.fit_on_face()].
+#'
+#' @return A list with `p`, `loglik` and `convergence`, or `NULL` when PORT does
+#'   not converge or the closing type vanishes: the caller then fits from the
+#'   barycentre.
+#'
+#' @noRd
+.fit_near_estimate <- function(
+  start,
+  free,
+  p0,
+  loglik,
+  score,
+  epsilon,
+  itmax
+) {
+  remaining <- 1 - sum(p0)
+  warm <- as.numeric(start$p)[free]
+  if (remaining <= 0 || sum(warm) <= 0) {
+    return(NULL)
+  }
+  warm <- remaining * warm / sum(warm)
+  closing <- free[[which.max(warm)]]
+  moving <- setdiff(free, closing)
+  contrast <- matrix(0, length(p0), length(moving))
+  contrast[cbind(moving, seq_along(moving))] <- 1
+  contrast[closing, ] <- -1
+  p0[closing] <- remaining
+  assemble <- function(w) p0 + drop(contrast %*% w)
+  curvature <- crossprod(contrast, start$hessian %*% contrast)
+  fit <- .newton_ilr(
+    warm[match(moving, free)],
+    objective = function(w) {
+      p <- assemble(w)
+      if (p[[closing]] > 0) loglik(p) else -Inf
+    },
+    gradient = function(w) drop(crossprod(contrast, score(assemble(w)))),
+    hessian = function(w) curvature,
+    epsilon = epsilon / 100,
+    itmax = itmax,
+    lower = 0
+  )
+  p <- assemble(fit$par)
+  # PORT calls "singular" a convergence from a start that is already the
+  # maximum. A maximum with the closing type at zero is out of reach here.
+  converged <- fit$convergence == 0L || grepl("singular", fit$message)
+  if (!converged || p[[closing]] < 1e-6) {
+    return(NULL)
+  }
+  list(
+    p = p,
+    loglik = fit$loglik,
+    convergence = list(
+      code = 0L,
       iterations = fit$iterations,
       message = fit$message,
       rdm = NA_real_
