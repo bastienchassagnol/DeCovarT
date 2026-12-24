@@ -131,7 +131,10 @@ if ("data" %in% steps) {
     pooled(exact[exact$method %in% interval_methods, ]),
     "a_rmse_exact"
   )
-  ci <- nested[!is.na(nested$lower) & nested$method %in% interval_methods, ]
+  ci <- nested[
+    !is.na(nested$lower) &
+      nested$method %in% c(interval_methods, by_calibration),
+  ]
   per_split <- by_group(ci, split_keys, function(x) {
     factor <- stretch_factor(x[x$set == "calibration", ])
     test <- x[x$set == "test", ]
@@ -302,6 +305,11 @@ wide <- merge(
   by = c("resolution", "method"),
   suffixes = c("", "_after")
 )
+wide$label <- ifelse(
+  wide$method == by_calibration,
+  "DeCovarT, \u03bb calibrated",
+  wide$method
+)
 panel_calib <- ggplot(wide, aes(colour = method)) +
   geom_hline(
     yintercept = 0.95,
@@ -312,6 +320,7 @@ panel_calib <- ggplot(wide, aes(colour = method)) +
   geom_segment(
     aes(x = width, y = coverage, xend = width_after, yend = coverage_after),
     linewidth = 0.4,
+    linetype = ifelse(wide$method == by_calibration, "32", "solid"),
     arrow = grid::arrow(length = unit(1.1, "mm"), type = "closed")
   ) +
   geom_point(
@@ -322,12 +331,12 @@ panel_calib <- ggplot(wide, aes(colour = method)) +
     stroke = 0.45
   ) +
   marquee::geom_marquee(
-    aes(width, coverage, label = method),
+    aes(width, coverage, label = label),
     size = mm_text(small),
     family = font_family,
     vjust = 1.35
   ) +
-  scale_colour_manual(values = method_colours) +
+  scale_colour_manual(values = row_colours) +
   log_scale(expand = expansion(mult = c(0.18, 0.12))) +
   scale_y_continuous(
     limits = c(-0.08, 1),

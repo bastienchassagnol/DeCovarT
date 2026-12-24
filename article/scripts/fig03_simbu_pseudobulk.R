@@ -11,6 +11,7 @@
 #   de            fine types, sister composition, n = 1000: 50 quantile dots of
 #                 the estimates (d) above the mean 95% intervals (e)
 #   f             coverage against mean width, one point per scenario
+#   tab_*.tex     the tables of SI Appendix D2: RMSE, coverage and mean width
 #
 # Two steps, both run by default (step=data,draw):
 #   data  reads the global results of the figure,
@@ -294,7 +295,8 @@ correlation_panel <- function(res, tile_mm, digits_size) {
     scale_y_reverse(limits = c(top * 1.02, 0), expand = c(0, 0)) +
     coord_flip(clip = "off") +
     theme_void() +
-    theme(plot.margin = margin(0, 0, 0, 1, "mm"))
+    # The right margin keeps the tree off the longest label.
+    theme(plot.margin = margin(0, 1.5, 0, 1, "mm"))
   d <- data.frame(
     a = factor(rep(rownames(r), n), levels = ord),
     b = factor(rep(colnames(r), each = n), levels = ord),
@@ -342,7 +344,7 @@ correlation_panel <- function(res, tile_mm, digits_size) {
     theme(
       panel.grid = element_blank(),
       axis.text.y = marquee_text(margin = margin(0, 0.8, 0, 0, "mm")),
-      plot.margin = margin(0, 0.5, 0, 0, "mm")
+      plot.margin = margin(0, 0.5, 0, 1, "mm")
     )
   if (!is.null(box)) {
     heat <- heat +
@@ -369,7 +371,7 @@ correlation_panel <- function(res, tile_mm, digits_size) {
         plot.margin = margin(0, 0, 0, 0)
       )
     )
-  save_panel(panel, paste0("b_", res), side + 11 + 26, side + 1)
+  save_panel(panel, paste0("b_", res), side + 11 + 27.5, side + 1)
   cat(sprintf(
     "b %s: order %s; highest off-diagonal r = %.2f\n",
     res,
@@ -592,7 +594,7 @@ panel_d <- ggplot(
     side = "top",
     scale = 0.9,
     linewidth = 0,
-    binwidth = unit(0.55, "mm"),
+    binwidth = unit(0.8, "mm"),
     overflow = "compress"
   ) +
   scale_fill_manual(values = method_colours) +
@@ -736,7 +738,7 @@ panel_f <- ggplot(cal, aes(width, coverage)) +
     panel.spacing = unit(2, "mm"),
     plot.margin = margin(0.5, 1, 0.5, 0.5, "mm")
   )
-save_panel(panel_f, "f", 60, 76)
+save_panel(panel_f, "f", 60, 72)
 key_f <- data.frame(shape = c(16, 1), x = c(0, 1.25))
 save_panel(
   ggplot(key_f, aes(x, 0)) +
@@ -755,3 +757,84 @@ save_panel(
   44,
   4
 )
+
+# --- SI Appendix D2: the numbers behind panels c and f ---------------------------
+
+# One row per method, one column per composition and number of cells, one block
+# per resolution. `cell` holds the printed entries, `method` is ordered.
+write_tabular <- function(x, name) {
+  columns <- expand.grid(
+    n = c(250, 1000, 4000),
+    composition = names(composition_labels),
+    stringsAsFactors = FALSE
+  )
+  block <- function(res, title) {
+    y <- x[x$resolution == res, ]
+    rows <- vapply(
+      levels(x$method),
+      function(m) {
+        z <- y[y$method == m, ]
+        at <- match(
+          paste(columns$composition, columns$n),
+          paste(z$composition, z$n_cells)
+        )
+        name <- if (m %in% c("NNLS", "WLS", "GLS", "Diagonal likelihood")) {
+          m
+        } else if (m == "RLM") {
+          "Robust regression"
+        } else if (m == "lsei, DECALS") {
+          "\\texttt{lsei}, \\texttt{DECALS}"
+        } else {
+          sprintf("\\texttt{%s}", m)
+        }
+        paste0("    ", paste(c(name, z$cell[at]), collapse = " & "), "\\\\")
+      },
+      ""
+    )
+    c(sprintf("    \\multicolumn{10}{@{}l}{\\emph{%s}}\\\\", title), rows)
+  }
+  writeLines(
+    c(
+      "% Written by article/scripts/fig03_simbu_pseudobulk.R; do not edit.",
+      "\\begin{tabular}{@{}l*{9}{r}@{}}",
+      "    \\toprule",
+      sprintf(
+        "    & %s\\\\",
+        paste(
+          sprintf(
+            "\\multicolumn{3}{c}{%s}",
+            c("Balanced", "Tumour at 0.70", "CD4 T at 0.70")
+          ),
+          collapse = " & "
+        )
+      ),
+      "    \\cmidrule(lr){2-4}\\cmidrule(lr){5-7}\\cmidrule(l){8-10}",
+      sprintf(
+        "    Method & %s\\\\",
+        paste(paste0("\\(", columns$n, "\\)"), collapse = " & ")
+      ),
+      "    \\midrule",
+      block("broad", "8 broad cell types"),
+      "    \\addlinespace",
+      block("fine", "16 fine cell types"),
+      "    \\bottomrule",
+      "\\end{tabular}"
+    ),
+    file.path(out_dir, paste0("tab_", name, ".tex"))
+  )
+}
+tab_rmse <- read_table("c_rmse")
+tab_rmse$method <- factor(tab_rmse$method, rev(method_order))
+lowest <- stats::ave(tab_rmse$rmse, tab_rmse$scenario, FUN = min)
+x1000 <- 1000 * tab_rmse$rmse
+tab_rmse$cell <- sprintf(ifelse(x1000 < 10, "%.2f", "%.1f"), x1000)
+is_lowest <- tab_rmse$rmse == lowest
+tab_rmse$cell[is_lowest] <- sprintf("\\textbf{%s}", tab_rmse$cell[is_lowest])
+write_tabular(tab_rmse, "rmse")
+tab_intervals <- cal
+tab_intervals$cell <- sprintf(
+  "%.2f (%s)",
+  cal$coverage,
+  sub("^0", "", sprintf("%.3f", cal$width))
+)
+write_tabular(tab_intervals, "intervals")

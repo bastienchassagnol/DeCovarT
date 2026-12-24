@@ -1,7 +1,7 @@
 % Figure 3 of article/decovart.tex: pseudo-bulk samples that sum real tumour
 % cells (vignettes/R4-simbu-pseudobulk.qmd), on one portrait A4 page.
 %
-%   a    simulation design: annotated tumour cells, three compositions, sum of
+%   a    simulation design: annotated cells of tumours, three compositions, sum of
 %        the raw counts, deconvolution with the signatures of the same cells;
 %        one disc per cell, coloured by broad type (a_pools.tex)
 %   b    tree and Pearson correlation of the mean residual profiles, 8 broad
@@ -79,11 +79,11 @@
 % ===================== a. simulation design ================================
 \node[letter] at (3,295) {a};
 \node[title] at (8,295)
-  {Pseudo-bulk samples of known composition: each sums real tumour cells};
+  {Pseudo-bulk samples of known composition: each sums real cells of colorectal tumours};
 % reference
 \pool{22}{267}{13.5}{\poolreference}
 \node[small, anchor=north] at (22,252.3)
-  {\textbf{annotated tumour cells}\\ \nCells{} cells, 23 patients\\
+  {\textbf{annotated cells of tumours}\\ \nCells{} cells, 23 patients\\
    raw UMI counts (GSE132465)};
 \node[small, anchor=south] at (22,282.2) {8 broad or 16 fine types};
 % three compositions
@@ -160,6 +160,8 @@
 % ===================== f. calibration ======================================
 \node[letter] at (149,79.5) {f};
 \node[title] at (154,79.5) {Coverage and width of the intervals};
+\node[anchor=north west, inner sep=0pt] at (153,76.4)
+  {\includegraphics{panel_f_key.pdf}};
 \node[anchor=south west, inner sep=0pt] at (149,0.5)
   {\includegraphics{panel_f.pdf}};
 \end{tikzpicture}

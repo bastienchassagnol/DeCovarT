@@ -8,12 +8,14 @@
 #
 # Options: parts, cores (45), resolution (broad,fine), partitions (1 to 5, for
 # the nested part: run disjoint sets side by side), out.
-# Parts (panel b, the external cohort, is the main script with
+# Parts (panel c, the external cohort, is the main script with
 # bulk_cells=kul3 n_cells=1000 n_bulk=50 out=output/D_simbu_sensitivity/external):
-#   nested     nested cross-validation over the patients of SMC
-#   cell_size  signatures from raw, library-size-normalised and corrected cells
-#   absent     boundary test for one and two absent types: level and power
-#   scales     interval width with profiled and with oracle scale factors
+#   nested     a. nested cross-validation over the patients of SMC
+#   calibrated a. intervals of DeCovarT at the shrinkage intensity chosen on the
+#              calibration patients, for every split that `nested` has stored
+#   cell_size  b. signatures from raw, library-size-normalised, corrected cells
+#   absent     d. boundary test for one and two absent types: level and power
+#   scales     e. interval width with profiled and with oracle scale factors
 # Each unit of work is stored in out/fits and is not run again once stored.
 
 suppressPackageStartupMessages({
@@ -31,7 +33,7 @@ arg_value <- function(name, default) {
 }
 parts <- arg_value(
   "parts",
-  c("nested", "cell_size", "absent", "scales", "tables")
+  c("nested", "calibrated", "cell_size", "absent", "scales", "tables")
 )
 resolutions <- arg_value("resolution", c("broad", "fine"))
 cores <- as.integer(arg_value("cores", "45"))
@@ -130,6 +132,7 @@ N_FOLDS <- 4L
 N_BUILD <- 12L
 BULKS_PER_COMPOSITION <- 5L
 MIN_CELLS <- 20L
+CALIBRATED <- "DeCovarT, intensity from the calibration patients"
 
 # One partition: four outer folds of patients; in each, the patients outside
 # the test fold are split into N_BUILD that give the panel and the signatures
@@ -181,13 +184,13 @@ training_panel <- function(cells, type, patient, tests) {
   select_panel(out, PANEL_SIZE)
 }
 
-nested_split <- function(res, partition, k, split, adapters, tests) {
+# Signatures of the building patients, and bulk samples of the calibration and
+# of the test patients (columns named by composition).
+split_data <- function(res, partition, k, split, genes) {
   type <- factor(smc$cells[[res]])
   patient <- smc$cells$patient
   build <- which(patient %in% split$build)
-  genes <- training_panel(build, type, patient, tests)
   counts <- smc$counts[genes, ]
-  moments <- cell_moments(counts[, build], type[build])
   comps <- scenario_compositions(res)
   sets <- lapply(c(calibration = "calibration", test = "test"), function(set) {
     from <- which(patient %in% split[[set]])
@@ -218,6 +221,44 @@ nested_split <- function(res, partition, k, split, adapters, tests) {
       )
     )
   })
+  list(moments = cell_moments(counts[, build], type[build]), sets = sets)
+}
+
+# True proportions of the bulk samples of a split, one row per cell type.
+split_truth <- function(sets) {
+  do.call(
+    rbind,
+    lapply(names(sets), function(set) {
+      d <- sets[[set]]
+      data.frame(
+        set = set,
+        bulk = rep(colnames(d$bulk), each = nrow(d$truth)),
+        cell_type = rep(rownames(d$truth), ncol(d$bulk)),
+        truth = as.vector(d$truth)
+      )
+    })
+  )
+}
+add_truth <- function(x, sets) {
+  truth <- split_truth(sets)
+  x$truth <- truth$truth[match(
+    paste(x$set, x$bulk, x$cell_type),
+    paste(truth$set, truth$bulk, truth$cell_type)
+  )]
+  rownames(x) <- NULL
+  x
+}
+
+nested_split <- function(res, partition, k, split, adapters, tests) {
+  type <- factor(smc$cells[[res]])
+  patient <- smc$cells$patient
+  build <- which(patient %in% split$build)
+  genes <- training_panel(build, type, patient, tests)
+  counts <- smc$counts[genes, ]
+  comps <- scenario_compositions(res)
+  d <- split_data(res, partition, k, split, genes)
+  moments <- d$moments
+  sets <- d$sets
   composition <- rep(names(comps), each = BULKS_PER_COMPOSITION)
   # DeCovarT: every shrinkage intensity on every bulk.
   estimates <- lapply(sets, function(d) {
@@ -268,7 +309,7 @@ nested_split <- function(res, partition, k, split, adapters, tests) {
     p_error <- estimates[[set]][[by_error]]$p
     out[[paste(set, "error")]] <- data.frame(
       set = set,
-      method = "DeCovarT, intensity from the calibration patients",
+      method = CALIBRATED,
       bulk = rep(colnames(bulk), each = nrow(p_error)),
       cell_type = rep(colnames(moments$mu), ncol(bulk)),
       estimate = as.vector(p_error),
@@ -337,24 +378,7 @@ nested_split <- function(res, partition, k, split, adapters, tests) {
       )
     }
   }
-  out <- do.call(rbind, out)
-  truth <- do.call(
-    rbind,
-    lapply(names(sets), function(set) {
-      d <- sets[[set]]
-      data.frame(
-        set = set,
-        bulk = rep(colnames(d$bulk), each = nrow(d$truth)),
-        cell_type = rep(rownames(d$truth), ncol(d$bulk)),
-        truth = as.vector(d$truth)
-      )
-    })
-  )
-  out$truth <- truth$truth[match(
-    paste(out$set, out$bulk, out$cell_type),
-    paste(truth$set, truth$bulk, truth$cell_type)
-  )]
-  rownames(out) <- NULL
+  out <- add_truth(do.call(rbind, out), sets)
   list(
     estimates = data.frame(
       resolution = res,
@@ -401,7 +425,29 @@ if ("nested" %in% parts) {
   }
 }
 
-# c. Cell-size factor ----------------------------------------------------------
+if ("calibrated" %in% parts) {
+  for (path in Sys.glob(file.path(fits_dir, "nested_*.rds"))) {
+    name <- sub("^nested", "calibrated", sub("[.]rds$", "", basename(path)))
+    once(name, function() {
+      x <- readRDS(path)
+      id <- x$lambda[1L, ]
+      d <- split_data(id$resolution, id$partition, id$fold, x$split, x$genes)
+      sigma <- shrink_moments(d$moments, id$by_error)
+      out <- lapply(names(d$sets), function(set) {
+        data.frame(
+          id[c("resolution", "partition", "fold")],
+          set = set,
+          method = CALIBRATED,
+          lr_intervals(d$sets[[set]]$bulk, d$moments$mu, function(b) sigma),
+          row.names = NULL
+        )
+      })
+      add_truth(do.call(rbind, out), d$sets)
+    })
+  }
+}
+
+# b. Cell-size factor ----------------------------------------------------------
 
 if ("cell_size" %in% parts) {
   for (res in resolutions) {
@@ -431,7 +477,6 @@ if ("cell_size" %in% parts) {
       once(paste0("cell_size_", scenario), function() {
         d <- main_fit(scenario, "data")
         lambda <- main_fit(scenario)$lambda
-        share <- d$p * colSums(raw$mu)[names(d$p)]
         out <- lapply(names(signatures), function(s) {
           mu <- signatures[[s]]$mu
           sigma <- shrink_moments(signatures[[s]], lambda)
@@ -452,7 +497,6 @@ if ("cell_size" %in% parts) {
           scenario = scenario,
           out,
           truth = d$p[out$cell_type],
-          rna_share = (share / sum(share))[out$cell_type],
           row.names = NULL
         )
       })
@@ -581,7 +625,36 @@ if ("tables" %in% parts) {
     )
   }
   nested <- read_all("nested")
-  # Panel b: the same scenarios with the bulk samples of the external cohort,
+  # The intervals at the calibrated intensity replace the estimates without
+  # bounds; both hold the same estimates.
+  calibrated <- do.call(rbind, read_all("calibrated"))
+  nested_estimates <- do.call(rbind, lapply(nested, `[[`, "estimates"))
+  bare <- nested_estimates$method == CALIBRATED
+  keys <- c("resolution", "partition", "fold", "set", "bulk", "cell_type")
+  both <- merge(
+    nested_estimates[bare, c(keys, "estimate")],
+    calibrated[c(keys, "estimate")],
+    by = keys
+  )
+  stopifnot(
+    nrow(both) == sum(bare),
+    nrow(calibrated) == sum(bare),
+    max(abs(both$estimate.x - both$estimate.y)) < 1e-3
+  )
+  nested_estimates <- rbind(
+    nested_estimates[!bare, ],
+    calibrated[names(nested_estimates)]
+  )
+  # What signatures from size-normalised cells estimate: the share of each type
+  # in the RNA, its proportion times its mean library size, closed to one.
+  add_rna_share <- function(x) {
+    res <- sub("_.*", "", x$scenario[[1L]])
+    size <- tapply(smc$cells$library_size, smc$cells[[res]], mean)
+    rna <- x$truth * size[as.character(x$cell_type)]
+    x$rna_share <- rna / stats::ave(rna, x$signature, x$bulk, FUN = sum)
+    x
+  }
+  # Panel c: the same scenarios with the bulk samples of the external cohort,
   # and with those of the main simulation (exact reference).
   at_n <- function(path) {
     x <- readRDS(path)
@@ -597,10 +670,10 @@ if ("tables" %in% parts) {
     list(
       external = at_n(file.path(out_dir, "external", "fig03_benchmark.rds")),
       exact = at_n(file.path(main_dir, "fig03_benchmark.rds")),
-      nested = do.call(rbind, lapply(nested, `[[`, "estimates")),
+      nested = nested_estimates,
       nested_lambda = do.call(rbind, lapply(nested, `[[`, "lambda")),
       nested_splits = lapply(nested, `[[`, "split"),
-      cell_size = do.call(rbind, read_all("cell_size")),
+      cell_size = do.call(rbind, lapply(read_all("cell_size"), add_rna_share)),
       absent = do.call(rbind, read_all("absent")),
       scales = do.call(rbind, read_all("scales")),
       session = utils::sessionInfo()
