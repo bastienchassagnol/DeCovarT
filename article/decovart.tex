@@ -93,8 +93,8 @@ its 95\% intervals covered 80 to 96\% of the true proportions (\texttt{MEAD}, 28
 to 89\%).
 In gastruloids, stem-cell aggregates modelling early development, it had the
 lowest error at 96\,h (0.040; \texttt{DeMixSC}, 0.065), and an earlier
-Wnt-agonist pulse raised the share of ectopic pluripotent cells by 55.2
-percentage points (95\% interval 51.8 to 58.5).
+Wnt-agonist pulse raised the share of ectopic pluripotent cells by 51.0
+percentage points (95\% interval 47.8 to 54.2).
 This advantage needs a reference that matches the bulk samples.
 \textbf{Availability and Implementation:}
 The code is freely available as a GitHub R package at
@@ -827,13 +827,14 @@ single-cell data at the same time; it exists for the control (Chir pulse at
 48\,h) only, and it
 is an annotation, not a flow-cytometry count.
 The methods are compared on the L-BFGS-B estimates.
-The comparison of the two arms needs the ILR coordinates of each composition and
-their covariance, so it starts from a Newton--Raphson refit of each bulk sample
-at the same shrinkage intensity.
-The two-level logistic-normal model then has a
-heteroscedastic between-batch variance \(\tau_{d}^{2}\mathbf{I}\), one
-for each arm \(d\) (Section~\ref{sec:inference}); the omnibus test takes as
-null hypothesis equal mean ILR coordinates in the two arms.
+The two arms are compared by the two-level logistic-normal model
+(Section~\ref{sec:inference}) on all the cell types, with one between-batch
+variance \(\tau_{d}^{2}\mathbf{I}\) for each arm \(d\).
+The likelihood of each bulk sample is integrated over this law, with a numerical
+error checked at every fit (Supplementary
+Appendix~\ref{SI-app:three-intervals});
+the omnibus test takes as null hypothesis equal mean ILR coordinates in the two
+arms.
 The results are in Section~\ref{sec:res-gastruloid}.
 
 \subsection{Simulation design}
@@ -1063,7 +1064,7 @@ Table~\ref{SI-tab:simbu-rmse}).
 Its RMSE falls from 0.011--0.016 at 250 cells to 0.002--0.004 at 4000, within
 4\% of the Cram\'er--Rao bound of its model.
 % scripts/fig03_simbu_summary_numbers.R; scripts/check_fig03_simulation.R
-The weights of the genes matter most: least squares without weights (NNLS,
+Gene weights matter most: least squares without weights (NNLS,
 \texttt{lsei} and \texttt{DECALS}) has an error seven times larger.
 With CD4\(^{+}\) T cells at 70\% and three sister types at 2\% each (regulatory
 T, T helper 17 and CD8\(^{+}\) T cells), \texttt{lsei} sets each of these three
@@ -1089,17 +1090,16 @@ which measure the sampling of the reads only, cover 12 to 18\%.
 When the 1000 cells of each bulk sample come from patients that the reference
 lacks (nested cross-validation, Supplementary
 Appendix~\ref{SI-app:simbu-sensitivity}), the RMSE of \texttt{DeCovarT} rises
-from 0.006 to 0.047 with eight cell types and 0.033 with 16, above that of
-\texttt{BayesPrism} (0.026 and 0.029), and its intervals cover 51 and 64\% of
-the true proportions.
-The mean signatures differ between patients, above all that of the tumour cells,
+from 0.006 to 0.047 with eight cell types and 0.034 with 16, above that of
+\texttt{BayesPrism} (0.026 and 0.029), and its intervals cover 51 and 64\%.
+The mean signatures differ between patients, above all for the tumour cells,
 and the small \(\lambda\) selected by the bulk likelihood amplifies this shift.
-With \(\lambda\) chosen on other held-out patients (0.625 to 1), the RMSE falls
-to 0.020 and 0.023, level with \texttt{RNA-Sieve} with eight types (0.020) and
+With \(\lambda\) chosen on other held-out patients (0.5 to 1), the RMSE falls
+to 0.020 and 0.024, level with \texttt{RNA-Sieve} with eight types (0.020) and
 the lowest with 16.
-Stretched by one factor per method, learnt on the same patients, the intervals
-of \texttt{DeCovarT} cover 93 and 95\% of the true proportions and are the
-narrowest (mean width 0.087).
+Stretched by one factor per method, learnt on the same patients, the
+\texttt{DeCovarT} intervals cover 93 and 94\% and are the narrowest (mean width
+0.087 and 0.084).
 % scripts/D_simbu_sensitivity_summary_numbers.R
 
 \begin{figure*}[p]
@@ -1160,32 +1160,31 @@ time.
 % scripts/04_10_stats_frozen_covariance.R
 
 \textbf{Early pulse against control.}
-The early pulse (Chir pulse at 24\,h) changes the composition at every time.
-Supplementary Appendix~\ref{SI-app:three-intervals} compares three interval
-constructions for these changes; the profile likelihood-ratio intervals are
-reported here.
-The omnibus test of equal composition between arms gives \(\chi^{2}=58.4\) on 2
-degrees of freedom at 48\,h (\(P=2\times10^{-13}\)), 25.6 on 2 at 72\,h
-(\(P=3\times10^{-6}\)) and 45.0 on 4 at 96\,h (\(P=4\times10^{-9}\)).
+The early pulse (Chir pulse at 24\,h) changes the composition, with the
+strongest evidence at 96\,h (Supplementary
+Table~\ref{SI-tab:arm-comparison}).
+The omnibus test gives \(\chi^{2}=6.6\) on 2 degrees of freedom at 48\,h
+(\(P=0.04\)), 10.8 on 2 at 72\,h (\(P=0.004\)) and 37.5 on 4 at 96\,h
+(\(P=1\times10^{-7}\)).
 At 72\,h the early-pulse arm holds 17.1 percentage points more ectopic
-pluripotent
-cells (95\% interval 16.4 to 18.0) and 24.9 points less primitive streak
-(24.0 to 26.0).
-At 96\,h it holds 55.2 points more ectopic pluripotent cells (51.8 to 58.5),
-38.9 points less pre-somitic mesoderm (32.1 to 45.3) and 17.0 points less caudal
-mesoderm (15.8 to 24.2), while the gut does not change (\(+0.8\), interval
-\(-0.3\) to 2.2).
-At 48\,h the control is pure epiblast, so no per-type interval is drawn,
-and a cell state at zero in one arm is assessed by the boundary likelihood-ratio
-test instead.
-Biologically, a premature Chir pulse keeps cells in an ectopic pluripotent
-state
+pluripotent cells (95\% profile likelihood-ratio interval 11.7 to 20.7), 7.9
+points more na\"{\i}ve pluripotent cells (5.6 to 10.8) and 24.9 points less
+primitive streak (19.7 to 28.4).
+At 96\,h it holds 51.0 points more ectopic pluripotent cells (47.8 to 54.2),
+41.8 points less pre-somitic mesoderm (33.0 to 49.2) and 10.2 points less caudal
+mesoderm (3.3 to 18.8), while the interval of the gut contains zero
+(\(+1.1\), \(-0.7\) to 2.8).
+At 48\,h the three control batches are pure epiblast, which bounds neither the
+variance nor the mean composition of that arm, so no interval is given; a cell
+state at zero in one sample is assessed by the boundary likelihood-ratio test.
+Biologically, a premature Chir pulse keeps cells in an ectopic pluripotent state
 and diverts them from the primitive streak at 72\,h and from paraxial mesoderm
 at 96\,h.
-Two limits apply: each arm holds three batches, so the between-batch
-variance rests on few degrees of freedom, and the reference holds no
-early-pulse cells, so a state specific to that arm is assigned to the nearest
-reference cell type.
+With three batches per arm, the \(P\)-values are approximate, and a test of
+equal mean compositions gives weaker evidence before 96\,h (\(P=0.7\) and
+0.05).
+The reference holds no early-pulse cells, so a state specific to that arm is
+assigned to the nearest reference cell type.
 
 \textbf{An unpaired reference.}
 With a mouse embryo atlas as reference instead of the gastruloid single-cell

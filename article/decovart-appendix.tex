@@ -1436,8 +1436,23 @@ composition \(\boldsymbol{p}^{(0)}\), floored at \(10^{-3}\) so that no cell
 type starts on a face; the fitted total is not used.
 If the mean scale factor is not positive at \(\boldsymbol{p}^{(0)}\), the fit
 starts from equal proportions instead.
-Since \(\ell_{p}\) is not concave, further starts drawn from a Dirichlet law
-remain advisable.
+
+Since \(\ell_{p}\) is not concave, we compared this start with three others on
+the held-out patients of Appendix~\ref{app:simbu-sensitivity}: equal
+proportions, the estimate of \texttt{RNA-Sieve} and the true composition.
+In 12 of 1,200 fits, one of them reaches a maximum higher by more than 0.1\,nat,
+and by 17\,nats at most; the RMSE changes by \(10^{-4}\) at most.
+Equal proportions miss the highest maximum in one fit.
+On the gastruloids with their own reference and the genes of the omnibus test,
+neither equal proportions, nor the estimates of WLS, \texttt{RNA-Sieve} and
+\texttt{DeMixSC}, nor those of
+\texttt{DeCovarT} at the other values of \(\lambda\) reach a higher maximum.
+With a reference that does not match the bulk samples, one start is not enough:
+the maxima can lie hundreds of nats apart
+(Appendix~\ref{app:gastruloid-panels}).
+The fit should then be repeated from several compositions, such as the estimates
+at neighbouring values of \(\lambda\) (argument \texttt{initial\_p} of
+\texttt{deconvolute\_single\_cell()}), and the highest maximum kept.
 
 \textbf{Newton--Raphson in ILR coordinates, the alternative.}
 Newton--Raphson works on the ILR coordinates, which remove the constraint and
@@ -2395,15 +2410,17 @@ The upper limit of the interval answers that of a rounded zero, because it gives
 the largest proportion compatible with the bulk.
 
 \textbf{Zeros between groups.}
-The zero problem returns when compositions become data, in the two-level model
-that compares arms.
-A cell type at zero in one arm has no ILR coordinate, so the comparison drops it
-and works on the remaining cell types.
-Balances within those cell types are unchanged by the omission
-(Appendix~\ref{app:coda}), but the change of the omitted type is reported by
-the boundary test only.
-A hurdle layer on the second level would keep it, and would need more than three
-bulk samples per arm.
+The zero problem returns when compositions become data, in the comparison of two
+arms.
+A cell type at zero in one bulk sample has no ILR coordinate, so a comparison of
+the estimated compositions drops it and works on the remaining cell types, whose
+balances are unchanged by the omission (Appendix~\ref{app:coda}).
+The two-level model integrates the likelihood of each bulk sample instead, and
+this likelihood stays finite as a proportion tends to zero: the cell type stays
+in the comparison (Appendix~\ref{app:three-intervals}).
+A cell type at zero in every batch of an arm still leaves the variance of its
+coordinate undetermined; a hurdle layer on the second level would model the
+absence itself, and would need more than three bulk samples per arm.
 
 \begin{figure*}[tbp]
   \centering
@@ -4500,8 +4517,8 @@ signatures from those whose cells give the bulk samples.
 Its outer loop sets one quarter of the 23 patients aside for testing.
 Among the others, 12 patients give the gene panel, the means and the
 covariances, and the 5 or 6 left serve for calibration.
-The loop runs over the four folds of five random partitions of the patients at
-the broad resolution, and of two at the fine one.
+The loop runs over the four folds of five random partitions of the patients, the
+same at both resolutions.
 A partition is drawn again when one of these parts holds fewer than 20 cells of
 a fine cell type.
 The calibration and the test patients each give 15 bulk samples per split, five
@@ -4520,26 +4537,26 @@ With eight cell types, the RMSE of \texttt{DeCovarT} is 0.047 on the test
 patients, against 0.006 with the exact reference.
 This error exceeds that of \texttt{RNA-Sieve} (0.020), \texttt{BayesPrism}
 (0.026) and \texttt{MEAD} (0.033).
-With 16 types, the four errors are 0.033, 0.096, 0.029 and 0.068, in the same
+With 16 types, the four errors are 0.034, 0.084, 0.029 and 0.072, in the same
 order (Supplementary Figure~\ref{fig:simbu-sensitivity}a).
 The tumour cells carry most of the loss of \texttt{DeCovarT}: the RMSE of their
-proportion is 0.114 with eight types and 0.107 with 16, and those of the other
-types lie between 0.010 and 0.043.
+proportion is 0.114 with eight types and 0.110 with 16, and those of the other
+types lie between 0.011 and 0.050.
 The bulk likelihood still selects a small \(\lambda\), from 0.01 to 0.375.
-In contrast, the calibration patients choose \(\lambda=1\) in 16 of the 28
-splits, and at least 0.625 in the others.
-The RMSE then falls to 0.020 with eight types and 0.023 with 16.
+In contrast, the calibration patients choose \(\lambda=1\) in 21 of the 40
+splits, and at least 0.5 in the others.
+The RMSE then falls to 0.020 with eight types and 0.024 with 16.
 
 \textbf{The means cause the loss, not the covariances.}
 To locate the loss, the test samples are fitted again with the means, the
 covariances or both taken from the cells of the test patients themselves, at
 \(\lambda=0.01\) and \(\lambda=1\).
-With the means of the test patients, the RMSE returns to 0.005--0.008, whatever
+With the means of the test patients, the RMSE returns to 0.006--0.008, whatever
 the covariances and \(\lambda\).
 With the means of the training patients, it is 0.050 at \(\lambda=0.01\) and
-0.019 at \(\lambda=1\) with eight types, and 0.039 and 0.024 with 16.
+0.019 at \(\lambda=1\) with eight types, and 0.040 and 0.025 with 16.
 The covariances of the test patients do not restore it: 0.046 and 0.023 with
-eight types, 0.031 and 0.027 with 16.
+eight types, 0.034 and 0.031 with 16.
 The mean profile therefore shifts between patients, above all that of the tumour
 cells.
 A small \(\lambda\) amplifies this shift, because the inverse covariance then
@@ -4553,21 +4570,21 @@ The fit signals the mismatch without the true composition.
 For bulk samples of 1000 cells fitted at \(\lambda=0.01\), the median of the
 effective number of cells \(\hat c_{i}^{2}/\hat\phi_{i}\) falls from 1,047 with
 the moments of the test patients to 161 with those of the training patients
-(eight types), and from 1,051 to 109 with 16 types.
+(eight types), and from 1,059 to 120 with 16 types.
 
 \textbf{Intervals for new patients.}
 Every interval conditions on the reference and ignores this shift.
 On the test patients, the nominal 95\% intervals of \texttt{DeCovarT} cover 51
 and 64\% of the true proportions with 8 and 16 types, those of
-\texttt{RNA-Sieve} 81 and 58\%, of \texttt{MEAD} 53 and 79\%, and of
-\texttt{BayesPrism} 7 and 5\%.
+\texttt{RNA-Sieve} 81 and 63\%, of \texttt{MEAD} 53 and 80\%, and of
+\texttt{BayesPrism} 7 and 6\%.
 One stretching factor per method and split, learnt on the calibration patients,
-brings the mean coverage of each method to 93--96\%, with 77 to 100\% in a
+brings the mean coverage of each method to 93--96\%, with 69 to 100\% in a
 single split.
 For \texttt{DeCovarT} with the \(\lambda\) of these patients, the factor lies
-between 1.9 and 4.9, and the stretched intervals are the narrowest: their mean
-width is 0.087 at both resolutions, against 0.105 and 0.49 for
-\texttt{RNA-Sieve}, 0.16 and 0.15 for \texttt{BayesPrism}, and 0.37 and 0.39 for
+between 1.7 and 4.9, and the stretched intervals are the narrowest: their mean
+width is 0.087 with eight types and 0.084 with 16, against 0.105 and 0.53 for
+\texttt{RNA-Sieve}, 0.16 and 0.15 for \texttt{BayesPrism}, and 0.37 and 0.43 for
 \texttt{MEAD}.
 When the bulk samples come from other patients than the reference, we therefore
 advise holding some patients out of the reference, to choose both \(\lambda\)
@@ -4719,18 +4736,38 @@ Section~\ref{M-sec:res-gastruloid} gives over the five scored cell types.
 With the matched classes, the mass that gastruloids hold in primitive streak at
 72\,h moves to epiblast and caudal epiblast, and that of pre-somitic mesoderm at
 96\,h to neuromesodermal progenitors and gut.
-With every class of the atlas at those stages, \texttt{DeCovarT} places 49, 94
-and 77\% of the mass at 48, 72 and 96\,h on classes with no scored gastruloid
-cell, mainly extra-embryonic endoderm at 48 and 72\,h and neural ectoderm at
+With every class of the atlas at those stages, \texttt{DeCovarT} places 46, 88
+and 83\% of the mass at 48, 72 and 96\,h on classes with no scored gastruloid
+cell, mainly extra-embryonic endoderm at 48 and 72\,h, and neural ectoderm and
+neuromesodermal progenitors at
 96\,h.
-At 48\,h, WLS, GLS and the diagonal likelihood avoid these classes: their error
-stays at 0.023, against 0.39 for \texttt{DeCovarT}.
+At 48\,h, WLS and GLS avoid these classes and keep an error of 0.023, against
+0.26 for the diagonal likelihood and 0.36 for \texttt{DeCovarT}.
 \texttt{DICEPro} is the only compared method that can estimate a component
 missing from the reference, here the pluripotent states.
 Its error with the matched classes is nonetheless 0.12, 0.70 and 0.36 at the
 three times.
 % DeCovarT_reproducibility, output/references/pijuan_sala/
 % misspecification_{summary,classes}.csv
+
+\textbf{Several maxima with every atlas class.}
+With every class of the atlas, the log-likelihood has several local maxima, and
+fits from different starts end up to 747\,nats apart.
+Whenever the estimate at another value of \(\lambda\) had the higher likelihood
+for the same bulk sample, we restarted the fit from it, until no fit improved.
+With the starts below, these restarts improved 19, 24 and 22 of the 48 fits at
+48, 72 and 96\,h.
+Both arms then select the same intensity: 0.625, 0.5 and 0.625 at the three
+times.
+At these intensities, four other starts (equal proportions and the estimates of
+WLS, \texttt{RNA-Sieve} and \texttt{DeMixSC}) improve one of the six fits at
+48\,h, by 0.7\,nat, none at 72\,h and three at 96\,h, by 0.03, 0.2 and
+15.6\,nats.
+With the gastruloid reference and with the matched classes, no start reaches a
+higher maximum at the selected intensity.
+% DeCovarT_reproducibility, scripts/04_01_stats_deconvolution.R
+% (stages=restarts, extra_starts=); column message of
+% output/references/ps2024_spillover_wg/deconvolution/sweep_diagnostics.csv
 
 \textbf{Cell types compared between the two arms.}
 For each reference, Figure~\ref{M-fig:gastruloid}k compares the cell types whose
@@ -4768,9 +4805,6 @@ Supplementary Figure~\ref{fig:gastruloid-dropped} documents the genes and the
 cells of the reference.
 Supplementary Figure~\ref{fig:gastruloid-appendix} maps the gastruloid cell
 types onto the atlas labels and compares the intervals on the log fold changes.
-\todo[inline]{redraw panel b, and Figure 4j and k, with the results of
-\texttt{scripts/04\_08\_figure4\_refits.md} (reproducibility repository): the
-drawn versions still use one between-batch variance for both arms}
 
 \begin{figure*}[tp]
   \centering
@@ -4824,8 +4858,9 @@ drawn versions still use one between-batch variance for both arms}
     with one between-batch variance per arm
     (Appendix~\ref{app:three-intervals}), and Welch \(t\) on the per-bulk
     centred log-ratios (three bulk samples per arm). Glyphs mark the cell types
-    without an interval: below 1\% in both arms (skull), or present in one arm
-    only (half disc, the filled half giving that arm).}
+    without an interval: below 1\% in both arms (skull); present in one arm
+    only, or the only cell type of an arm, as the epiblast in the control at
+    48\,h (half disc, the filled half giving that arm).}
   \label{fig:gastruloid-appendix}
 \end{figure*}
 
@@ -5080,10 +5115,10 @@ and the variable genes for \texttt{DeMixSC} and WLS.
 When each method takes its best panel, \texttt{DeCovarT} keeps the lowest mean
 error, 0.036 against 0.041 for \texttt{DeMixSC}.
 At 96\,h alone, however, \texttt{DeMixSC} with the genes above 1\% of the
-deviance has the lowest error of the table: 0.030, against 0.040 for
+deviance has the lowest error of the table: 0.035, against 0.040 for
 \texttt{DeCovarT}.
 The error therefore depends on the panel as well as on the method: at 96\,h,
-that of \texttt{DeCovarT} goes from 0.040 to 0.281 across the panels, and those
+that of \texttt{DeCovarT} goes from 0.040 to 0.331 across the panels, and those
 of the 14 rows go from 0.040 to 0.479 with the omnibus panel.
 
 \texttt{DeCovarT} fails at 48\,h with the variable genes (error 0.76).
@@ -5108,7 +5143,7 @@ Three control samples per time do not allow a test of these differences.
     3,617 and 5,893 genes); \emph{variable}, as many genes, ranked by the
     residual variance of \texttt{sctransform}; \(\ge.01\) and \(\ge.05\), the
     genes of the omnibus panel whose cell type explains at least 1\% and 5\% of
-    the deviance (151, 864, 2,856 and 17, 140, 635 genes).
+    the deviance (150, 978, 2,991 and 17, 148, 685 genes).
     \texttt{DeCovarT} selects \(\lambda\) by the bulk likelihood for each panel.
     Left block, mean of the three times; right block, 96\,h.
     Bold, the panel of lowest error of each method, per block.
@@ -5135,6 +5170,9 @@ differentiation front (0.6\% of the scored cells), then ectopic pluripotency
 Each reduced reference either re-selects its gene panel or keeps the
 5,893-gene panel of the full reference, which separates the missing cell type
 from the change of panel.
+For each reference and arm, the bulk likelihood selects \(\lambda\) among 0.375,
+0.5, 0.625, 0.75, 0.9 and 1, and every fit restarts from the estimates at the
+other intensities.
 Errors are scored on the three control-arm bulks against the scored-cell
 fractions of the 96\,h reference, on five cell types
 (\repro{blob/main/docs/07-sensitivity-misspecification.qmd}{reproducibility
@@ -5152,9 +5190,14 @@ an RMSE of 0.040, 0.044 and 0.053 over the three rare-type steps, against
 0.040 with the full reference; the next method, \texttt{DeMixSC}, stays at
 0.065.
 With a panel selected again on each reduced reference, the error of
-\texttt{DeCovarT} rises to 0.111, 0.150 and 0.231, and the lowest errors, 0.053
+\texttt{DeCovarT} rises to 0.110, 0.150 and 0.257, and the lowest errors, 0.053
 to 0.059, are those of \texttt{CIBERSORT} and \texttt{DICEPro}: the change of
 panel costs \texttt{DeCovarT} more than the missing cell types.
+On these panels, the bulk likelihood selects a stronger shrinkage as cell types
+are removed: from 0.5 with the full reference, \(\lambda\) rises to 0.625, 0.625
+and 0.75 over the three steps in the control arm, and to 0.625, 0.75 and 0.9 in
+the early-pulse arm.
+With the panel of the full reference, it stays at 0.5 in the control arm.
 Without caudal mesoderm and with these re-selected panels, \texttt{DeCovarT}
 with and without the covariance gives gut 0.34 and 0.39 more than the closure,
 whereas \texttt{CIBERSORT} and \texttt{DeMixSC} give the excess to pre-somitic
@@ -5171,9 +5214,7 @@ whole mass on caudal mesoderm with the full reference.
     Link width is the mean share \(A_{kj}\) over the six bulks, from the
     removed cell type to the cell type that gains; negative shares are
     omitted, and a step is missing when the removed type had less than 1\%
-    before it. Re-selected panels. Labels ``standard Wnt'' and ``early Wnt''
-    are the data values of the control and early-pulse arms. Figure from the
-    reproducibility repository,
+    before it. Re-selected panels. Figure from the reproducibility repository,
     \texttt{output/sensitivity/omission/figures}.}
   \label{fig:omission-chords}
 \end{figure*}
@@ -5206,10 +5247,10 @@ On the early-pulse bulks the shares do not follow the distances.
 \textbf{The atlas reference.}
 With every class of the extended embryo atlas at 96\,h
 \cite{imaz-rosshandlerTrackingEarlyMammalian2024}, 15 classes,
-\texttt{DeCovarT} with shrinkage places 51.6\% of the mass of the control-arm
-bulks on classes that gastruloids lack, mainly neural ectoderm (24.9\%), and
-25.6\% on classes named after gastruloid cell types of other times, mainly
-neuromesodermal progenitors (18.3\%).
+\texttt{DeCovarT} with shrinkage places 59.7\% of the mass of the control-arm
+bulks on classes that gastruloids lack, mainly neural ectoderm (21.1\%), and
+23.0\% on classes named after gastruloid cell types of other times, mainly
+neuromesodermal progenitors (19.8\%).
 Panel~a of Supplementary Figure~\ref{fig:gastruloid-appendix} gives the mapping
 between atlas labels and gastruloid cell types.
 
@@ -5253,28 +5294,127 @@ It is a model of the correspondence, not a measurement.
 \end{figure*}
 
 % === E4 ===
-\subsection{E4- Three interval constructions}
+\subsection{E4- Comparison of the two arms}
 \label{app:three-intervals}
 
 \textbf{Model.}
 In ILR coordinates, the composition of bulk sample \(i\) of arm \(d\) follows
 \(\boldsymbol{\rho}_{i}\sim\mathcal{N}(\boldsymbol{\beta}_{d},\tau_{d}^{2}
 \mathbf{I})\), and the likelihood of that sample is integrated over this law.
-% fit_composition_groups(covariance = "spherical_group", marginal = "nodes",
-% null = "ilr")
 Each arm has its own between-batch variance, because batches may vary more under
 one protocol than under the other.
 Three batches per arm determine \(\tau_{d}\) poorly, however, and its estimate
 can be zero.
+A cell type absent from a bulk sample stays in the model, because the likelihood
+of that sample is finite, and constant, as \(p_{ij}\) tends to zero.
 
-\textbf{Intervals.}
+\textbf{Integration.}
+With thousands of genes, the likelihood of one bulk sample concentrates on a
+small region of the simplex, and fixed nodes can miss its overlap with the law
+of the arm.
+On the full gene panel at 72\,h, Gauss--Hermite nodes of order 5, centred at the
+estimate of each sample, are off by up to 21 nats.
+% DeCovarT_reproducibility: output/early_wnt_inference/sandbox_adaptive.csv
+We therefore evaluate the exact profile log-likelihood on a design of
+compositions, with proportions down to \(10^{-7}\), and interpolate it, as a
+function of the proportions, by cubic radial basis functions.
+The integral uses at least 4,096 quasi-random draws.
+Three quarters come from a Student law with five degrees of freedom, centred at
+the mode of the integrand, and the others from the law of the arm.
+A null hypothesis can widen this law, so new compositions first join the design
+until the integrals under nine wide laws are off by less than 0.025 nats.
+We then check the integral of every bulk sample at each reported fit, that is
+the
+unrestricted model, the null hypotheses and both ends of each interval.
+New draws receive the exact likelihood and join the design, and the fit is
+repeated, with more draws where their number limits the accuracy, until the
+error
+is below 0.05 nats.
+Finally, we scan each change from \(-0.9\) to 0.9, from other starting points,
+and extend the interval to the outermost value that the data do not reject.
+Two runs with different quasi-random draws agree within 0.1 percentage points at
+72 and 96\,h.
+% DeCovarT_reproducibility: scripts/05_07_stats_arms_full_composition.R
+
+\textbf{Two null hypotheses.}
+The omnibus test of the main text takes equal mean ILR coordinates,
+\(\boldsymbol{\beta}_{0}=\boldsymbol{\beta}_{1}\), as null hypothesis.
+The mean composition also depends on the between-batch variance, so equal mean
+compositions are another null hypothesis, with the same number of degrees of
+freedom.
+Table~\ref{tab:arm-comparison} gives both tests, the mean composition of each
+arm and its change.
+
+\begin{table}[tbp]
+  \centering
+  \caption{\textbf{Early pulse against control, all the cell types.} Mean
+    composition of each arm (\%) of the two-level logistic-normal model, and its
+    change in percentage points with the 95\% profile likelihood-ratio interval;
+    three batches and one between-batch variance per arm. Above each block, the
+    likelihood-ratio tests of the two null hypotheses, with the \(\chi^{2}\)
+    reference law. At 48 and 72\,h, the first statistic is the limit for a very
+    wide law of the control arm, explained in the text. No interval is given at
+    48\,h.}
+  \label{tab:arm-comparison}
+  \input{figs/figS_gastruloid_appendix/tab_arm_comparison}
+\end{table}
+
+\textbf{A control arm at a vertex.}
+At 48\,h the three control batches are pure epiblast, a vertex of the simplex,
+whereas the early-pulse batches hold 88 to 89\% of epiblast and 11 to 12\% of
+exiting na\"{\i}ve pluripotency.
+Under the null hypothesis of equal mean ILR coordinates, the variance of the
+control arm can grow without limit.
+In that limit, each control batch falls at any of the \(J=3\) vertices with the
+same probability.
+% chk: V72a, V72b
+The likelihood ratio therefore stays above \((1/3)^{3}\): the statistic is at
+most \(6\log 3=6.6\), and its \(P\)-value at least \(1/27=0.04\), however
+precise the bulk samples are.
+% chk: V72c
+The mean composition of the control is not bounded either: three batches at a
+vertex do not exclude, at the 95\% level, a law that sends 47\% of the batches
+elsewhere.
+% chk: V72d
+We therefore draw no interval at 48\,h.
+
+At 72\,h, the log-likelihood of another vertex, the pure primitive streak, is
+only 0.4, 0.1 and 2.1 nats below the maximum of the three control batches.
+The same limit then bounds the statistic by 10.8, which the fit reaches: with
+three batches, this test cannot give a \(P\)-value below 0.004.
+% DeCovarT_reproducibility: vertices_72h_1.csv and omnibus_72h_1.csv of
+% output/early_wnt_inference/full_composition/
+The evidence on each single change is weaker still.
+Beyond its interval, the deviance rises slowly, and the data reject a zero
+change
+of each cell type with \(P=0.01\) to 0.03 only.
+At 96\,h, no control batch lies near a vertex.
+
+\textbf{Reference law.}
+The \(\chi^{2}\) law of the statistics is an approximation for many batches.
+We calibrated the test of equal mean proportions by a parametric bootstrap with
+1,000 replicates, on the cell types present in every bulk sample and with a
+Gaussian approximation of each likelihood.
+The bootstrap gives \(P=0.035\) at 72\,h, against 0.009 for the \(\chi^{2}\)
+law, and \(P<0.001\) at 96\,h.
+With three batches per arm, the \(P\)-values of Table~\ref{tab:arm-comparison}
+are therefore likely too small.
+% DeCovarT_reproducibility: output/early_wnt_inference/omnibus_bootstrap.csv,
+% rows gaussian_sub | spherical_group
+
+\textbf{Intervals of the figures.}
 Panel~b of Supplementary Figure~\ref{fig:gastruloid-appendix} compares three
 95\% intervals for the change of each cell type between the two arms, on the
 scale of the centred log-ratio.
-The Wald and the profile likelihood-ratio intervals come from the model above.
+This scale needs a positive proportion in every bulk sample, so the panel keeps
+the cell types present in all of them.
+The Wald and the profile likelihood-ratio intervals come from the model above,
+with a Gaussian approximation of each likelihood.
+This approximation is taken again at the mode of the integrand when that mode is
+far from the estimate.
+% DeCovarT_reproducibility: scripts/04_07_stats_reference_ilr.R
 The Welch \(t\) interval uses the centred log-ratios of the three bulk samples
-of
-each arm, and ignores the precision of each estimate.
+of each arm, and ignores the precision of each estimate.
 Figure~\ref{M-fig:gastruloid}k keeps the profile likelihood-ratio interval.
 
 % =========================================================================
