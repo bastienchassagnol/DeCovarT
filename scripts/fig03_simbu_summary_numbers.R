@@ -264,3 +264,32 @@ show(
     mean
   )
 )
+show(
+  "coverage and width, mean over the six scenarios of a number of cells",
+  list(
+    coverage = apply(coverage, 2L, function(x) tapply(x, cells, mean)),
+    width = apply(width, 2L, function(x) tapply(x, cells, mean))
+  )
+)
+# Sampled cells of the type in the bulk sample, and the side of the misses.
+ci$cells <- round(
+  ci$truth * design$n_cells[match(ci$scenario, design$scenario)]
+)
+ci$missed_low <- ci$truth < ci$lower
+ci$missed_high <- ci$truth > ci$upper
+show(
+  "DeCovarT: coverage by number of cells of the type",
+  stats::aggregate(
+    cbind(covered, missed_low, missed_high) ~ cells + scenario,
+    ci[ci$method == "DeCovarT", ],
+    mean
+  )
+)
+show(
+  "coverage by class of the number of cells of the type, all scenarios",
+  tapply(
+    ci$covered,
+    list(ci$method, cut(ci$cells, c(0, 12, 50, 100, 200, 500, Inf))),
+    mean
+  )
+)

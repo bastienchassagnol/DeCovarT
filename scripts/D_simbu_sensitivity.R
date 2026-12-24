@@ -13,6 +13,8 @@
 #   nested     a. nested cross-validation over the patients of SMC
 #   calibrated a. intervals of DeCovarT at the shrinkage intensity chosen on the
 #              calibration patients, for every split that `nested` has stored
+#   swap       a. DeCovarT on the test samples with the means, the covariances or
+#              both taken from the test patients, for the same splits
 #   cell_size  b. signatures from raw, library-size-normalised, corrected cells
 #   absent     d. boundary test for one and two absent types: level and power
 #   scales     e. interval width with profiled and with oracle scale factors
@@ -33,7 +35,7 @@ arg_value <- function(name, default) {
 }
 parts <- arg_value(
   "parts",
-  c("nested", "calibrated", "cell_size", "absent", "scales", "tables")
+  c("nested", "calibrated", "swap", "cell_size", "absent", "scales", "tables")
 )
 resolutions <- arg_value("resolution", c("broad", "fine"))
 cores <- as.integer(arg_value("cores", "45"))
@@ -447,6 +449,65 @@ if ("calibrated" %in% parts) {
   }
 }
 
+if ("swap" %in% parts) {
+  # Do the means or the covariances of the training patients cause the loss?
+  # Each comes from the training or from the test patients, at both ends of the
+  # grid of shrinkage intensities.
+  for (path in sort(Sys.glob(file.path(fits_dir, "nested_*.rds")))) {
+    name <- sub("^nested", "swap", sub("[.]rds$", "", basename(path)))
+    once(name, function() {
+      x <- readRDS(path)
+      id <- x$lambda[1L, ]
+      d <- split_data(id$resolution, id$partition, id$fold, x$split, x$genes)
+      from <- which(smc$cells$patient %in% x$split$test)
+      moments <- list(
+        training = d$moments,
+        test = cell_moments(
+          smc$counts[x$genes, from],
+          factor(smc$cells[[id$resolution]])[from]
+        )
+      )
+      designs <- expand.grid(
+        means = names(moments),
+        covariances = names(moments),
+        lambda = range(LAMBDA_GRID),
+        stringsAsFactors = FALSE
+      )
+      sigmas <- lapply(seq_len(nrow(designs)), function(i) {
+        shrink_moments(
+          moments[[designs$covariances[[i]]]],
+          designs$lambda[[i]]
+        )
+      })
+      test <- d$sets$test
+      jobs <- expand.grid(
+        design = seq_len(nrow(designs)),
+        b = seq_len(ncol(test$bulk))
+      )
+      got <- pmap(nrow(jobs), function(k) {
+        i <- jobs$design[[k]]
+        b <- jobs$b[[k]]
+        fit <- deconvolute_single_cell(
+          test$bulk[, b],
+          moments[[designs$means[[i]]]]$mu,
+          sigmas[[i]]
+        )
+        c(
+          squared_error = mean((fit$p - test$truth[, b])^2),
+          effective_cells = fit$mean_scale^2 / fit$variance_scale
+        )
+      })
+      data.frame(
+        id[c("resolution", "partition", "fold")],
+        designs[jobs$design, ],
+        bulk = colnames(test$bulk)[jobs$b],
+        do.call(rbind, got),
+        row.names = NULL
+      )
+    })
+  }
+}
+
 # b. Cell-size factor ----------------------------------------------------------
 
 if ("cell_size" %in% parts) {
@@ -673,6 +734,7 @@ if ("tables" %in% parts) {
       nested = nested_estimates,
       nested_lambda = do.call(rbind, lapply(nested, `[[`, "lambda")),
       nested_splits = lapply(nested, `[[`, "split"),
+      swap = do.call(rbind, read_all("swap")),
       cell_size = do.call(rbind, lapply(read_all("cell_size"), add_rna_share)),
       absent = do.call(rbind, read_all("absent")),
       scales = do.call(rbind, read_all("scales")),
