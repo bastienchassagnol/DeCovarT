@@ -72,9 +72,10 @@
     <li><a class="dropdown-item" href="../articles/05-4-mixture-experiments.html"><span class="fa fa-flask-vial"></span> 5.4 · DeCovarT as a mixture model: designed mixture experiments</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Simulation study</h6></li>
-    <li><a class="dropdown-item" href="../articles/R1-bivariate-toy.html"><span class="fa fa-chart-bar"></span> R1-bivariate-toy</a></li>
-    <li><a class="dropdown-item" href="../articles/R3-bivariate-single-cell.html"><span class="fa fa-chart-column"></span> R3-bivariate-single-cell</a></li>
-    <li><a class="dropdown-item" href="../articles/R2-advanced-simulation.html"><span class="fa fa-scale-balanced"></span> R2-advanced-simulation</a></li>
+    <li><a class="dropdown-item" href="../articles/R1-bivariate-single-cell.html"><span class="fa fa-chart-column"></span> R1-bivariate-single-cell</a></li>
+    <li><a class="dropdown-item" href="../articles/R2-bivariate-population.html"><span class="fa fa-chart-bar"></span> R2-bivariate-population</a></li>
+    <li><a class="dropdown-item" href="../articles/R3-advanced-simulation.html"><span class="fa fa-scale-balanced"></span> R3-advanced-simulation</a></li>
+    <li><a class="dropdown-item" href="../articles/R4-simbu-pseudobulk.html"><span class="fa fa-vials"></span> R4-simbu-pseudobulk</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Supplementary appendix</h6></li>
     <li><a class="dropdown-item" href="../articles/S1-identifiability.html"><span class="fa fa-vial"></span> S1 · Identifiability (ch. 1)</a></li>
@@ -113,7 +114,7 @@
       <img src="../logo.svg" class="logo" alt=""><h1>Appendix S7: single-cell scenario with gene networks and technical factors (perspective)</h1>
 
       <p class="author">Bastien Chassagnol</p>
-      <p class="date">23 Dec 2026</p>
+      <p class="date">24 Dec 2026</p>
 
       <small class="dont-index">Source: <a href="https://github.com/bastienchassagnol/DeCovarT/blob/main/vignettes/S7-single-cell-network-driven.qmd" class="external-link"><code>vignettes/S7-single-cell-network-driven.qmd</code></a></small>
       <div class="d-none name"><code></code></div>
@@ -139,7 +140,7 @@
 <li>its bulks were mean-information dominated: with <span class="math inline">10^3</span> to <span class="math inline">10^5</span> cells the mean part of the information grows with <span class="math inline">n_i</span> and the covariance part does not (<a href="02-3-population-single-cell-bridge.html#sec-bridge-fisher">2.3</a>);</li>
 <li>the package no longer draws cell counts: <code><a href="../reference/simulate_bulk_from_cells.html">simulate_bulk_from_cells()</a></code> now sets <span class="math inline">m_{ji}=n_ip_{ji}</span> by the largest-remainder rule (<code><a href="../reference/fixed_cell_counts.html">fixed_cell_counts()</a></code>).</li>
 </ul>
-<p>The questions it asked are now split. The advanced simulation (<a href="R2-advanced-simulation.html">R2-advanced-simulation</a>) measures, at fixed composition, known scales and a designed covariance share of the information, what each estimator gains from the covariance; the technical factors become the stress test planned in <a href="#sec-s7-stress" class="quarto-xref">Sec. 5</a>, on top of the core.</p>
+<p>The questions it asked are now split. The advanced simulation (<a href="R3-advanced-simulation.html">R3-advanced-simulation</a>) measures, at fixed composition, known scales and a designed covariance share of the information, what each estimator gains from the covariance; the technical factors become the stress test planned in <a href="#sec-s7-stress" class="quarto-xref">Sec. 5</a>, on top of the core.</p>
 </blockquote>
 </div>
 </div>
@@ -540,7 +541,7 @@ Table 5: Run-size constants of the archived four-type run.
 <span><span class="fu">render_figure_from_data</span><span class="op">(</span><span class="st">"ci_width_forest"</span>, <span class="va">plot_data</span>, <span class="st">"output/fig06"</span><span class="op">)</span></span></code></pre></div>
 </details>
 </div>
-<p>The books follow those of the <a href="R1-bivariate-toy.html#sec-bivariate-viz">bivariate toy</a>, with these changes:</p>
+<p>The books follow those of the <a href="R2-bivariate-population.html#sec-bivariate-viz">bivariate toy</a>, with these changes:</p>
 <ul>
 <li>five density books describe the reference instead of the two-gene densities: the signature heatmap (<code>mean_signature.pdf</code>), the graph skeletons (<code>network_topologies.pdf</code>), the scenario descriptors (<code>scenario_metrics.pdf</code>, and as numbers in <code>scenario_metrics_table.pdf</code>), the principal components and the supervised <code>MclustDR</code> plane of the purified profiles (<code>latent_projections.pdf</code>), and the pairwise distances between the purified laws (<code>pairwise_network_aware_distances.pdf</code>);</li>
 <li>pages follow <a href="#fig-single-cell-hierarchy" class="quarto-xref">Fig. 2</a>: <span class="math inline">G</span>, then <span class="math inline">n_i</span>, the composition and the sibling overlap; each page is a <span class="math inline">2\times2</span> panel with the platform scale in rows and the cell sizes in columns;</li>
@@ -661,7 +662,7 @@ Table 6: Median per-bulk RMSE of the composition.
 </ul></section><section class="level2"><h3 id="sec-fig06-discussion">Discussion and interpretation of relative deconvolution performance<a class="anchor" aria-label="anchor" href="#sec-fig06-discussion"></a>
 </h3>
 <ul>
-<li>With 20 or 200 genes the mean part of the Fisher information dominates, so the covariance-aware fits beat NNLS by a few per cent only (the bivariate toy, <a href="R3-bivariate-single-cell.html">R3-bivariate-single-cell</a>, isolates the regime where the covariance part matters). The value of the likelihood here is the interval: a variance scale estimated from <span class="math inline">G=20</span> genes is biased by <span class="math inline">(G-J)/G=0.8</span>, and only the REML-calibrated intervals reach nominal coverage (<a href="02-2-single-cell-inference.html#sec-sc-reml">REML</a>).</li>
+<li>With 20 or 200 genes the mean part of the Fisher information dominates, so the covariance-aware fits beat NNLS by a few per cent only (the bivariate toy, <a href="R1-bivariate-single-cell.html">R1-bivariate-single-cell</a>, isolates the regime where the covariance part matters). The value of the likelihood here is the interval: a variance scale estimated from <span class="math inline">G=20</span> genes is biased by <span class="math inline">(G-J)/G=0.8</span>, and only the REML-calibrated intervals reach nominal coverage (<a href="02-2-single-cell-inference.html#sec-sc-reml">REML</a>).</li>
 <li>Newton–Raphson, L-BFGS-B and Firth reach the same interior maximum, so the choice of optimiser does not matter here: the profile log-likelihood is close to quadratic with <span class="math inline">10^3</span> cells or more.</li>
 <li>
 <code>lsei</code> is wrong by construction when the bulk scale <span class="math inline">c=a\,n_i</span> is not 1; NNLS, with a free scale, is the fair mean-only baseline. MEAD is not wrong but answers another question (transcript fractions).</li>
@@ -679,7 +680,7 @@ Table 6: Median per-bulk RMSE of the composition.
 <strong>Per-cell overlap and bulk precision.</strong> The sibling overlap describes the reference; the precision of a bulk also grows with <span class="math inline">n_i</span>, which the expected Wald standard error reported with each scenario captures.</li>
 </ul></section><section class="section level2"><h2 id="sec-s7-stress">Technical stress test on top of the advanced simulation (perspective)<a class="anchor" aria-label="anchor" href="#sec-s7-stress"></a>
 </h2>
-<p>Not run. The stress test reuses the design of the advanced simulation (<a href="R2-advanced-simulation.html">R2-advanced-simulation</a>): its genes, types, mean profiles, compositions and covariances, bulks at fixed composition, and common random numbers between arms. It switches the technical factors back on one at a time, so that each loss can be read against the core.</p>
+<p>Not run. The stress test reuses the design of the advanced simulation (<a href="R3-advanced-simulation.html">R3-advanced-simulation</a>): its genes, types, mean profiles, compositions and covariances, bulks at fixed composition, and common random numbers between arms. It switches the technical factors back on one at a time, so that each loss can be read against the core.</p>
 <div id="tbl-s7-stress" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-s7-stress-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table 7: Technical factors of the stress test, varied one at a time.
@@ -753,8 +754,8 @@ Table 7: Technical factors of the stress test, varied one at a time.
 <section class="level2"><h3 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a>
 </h3>
 <ul>
-<li><a href="R2-advanced-simulation.html">Advanced simulation experiment</a></li>
-<li><a href="R3-bivariate-single-cell.html">Bivariate toy on the single-cell model</a></li>
+<li><a href="R3-advanced-simulation.html">Advanced simulation experiment</a></li>
+<li><a href="R1-bivariate-single-cell.html">Bivariate toy on the single-cell model</a></li>
 <li>Single-cell model and its fit: <a href="02-1-single-cell-generative-optimisation.html">generative model and optimisation</a>
 </li>
 <li>Single-cell intervals and tests: <a href="02-2-single-cell-inference.html">inference</a>

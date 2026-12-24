@@ -72,9 +72,10 @@
     <li><a class="dropdown-item" href="../articles/05-4-mixture-experiments.html"><span class="fa fa-flask-vial"></span> 5.4 · DeCovarT as a mixture model: designed mixture experiments</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Simulation study</h6></li>
-    <li><a class="dropdown-item" href="../articles/R1-bivariate-toy.html"><span class="fa fa-chart-bar"></span> R1-bivariate-toy</a></li>
-    <li><a class="dropdown-item" href="../articles/R3-bivariate-single-cell.html"><span class="fa fa-chart-column"></span> R3-bivariate-single-cell</a></li>
-    <li><a class="dropdown-item" href="../articles/R2-advanced-simulation.html"><span class="fa fa-scale-balanced"></span> R2-advanced-simulation</a></li>
+    <li><a class="dropdown-item" href="../articles/R1-bivariate-single-cell.html"><span class="fa fa-chart-column"></span> R1-bivariate-single-cell</a></li>
+    <li><a class="dropdown-item" href="../articles/R2-bivariate-population.html"><span class="fa fa-chart-bar"></span> R2-bivariate-population</a></li>
+    <li><a class="dropdown-item" href="../articles/R3-advanced-simulation.html"><span class="fa fa-scale-balanced"></span> R3-advanced-simulation</a></li>
+    <li><a class="dropdown-item" href="../articles/R4-simbu-pseudobulk.html"><span class="fa fa-vials"></span> R4-simbu-pseudobulk</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Supplementary appendix</h6></li>
     <li><a class="dropdown-item" href="../articles/S1-identifiability.html"><span class="fa fa-vial"></span> S1 · Identifiability (ch. 1)</a></li>
@@ -113,7 +114,7 @@
       <img src="../logo.svg" class="logo" alt=""><h1>3.2 Cell-type covariance for the DeCovarT plug-in</h1>
 
       <p class="author">Bastien Chassagnol</p>
-      <p class="date">23 Dec 2026</p>
+      <p class="date">24 Dec 2026</p>
 
       <small class="dont-index">Source: <a href="https://github.com/bastienchassagnol/DeCovarT/blob/main/vignettes/03-2-covariance-network-estimation.qmd" class="external-link"><code>vignettes/03-2-covariance-network-estimation.qmd</code></a></small>
       <div class="d-none name"><code></code></div>
@@ -129,8 +130,8 @@
 <blockquote>
 <p><strong>Notation used in this vignette</strong></p>
 <p>A symbol absent from these groups is defined in this vignette, with one meaning. The full table is the <a href="notation.html">notation article</a>.</p>
-<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="4ccb44dc-0de4-4377-85e2-6e42231b605b">
-<div id="4ccb44dc-0de4-4377-85e2-6e42231b605b" class="cell" data-tags="[&quot;notation-indices&quot;,&quot;embed&quot;]">
+<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="190a943e-95f8-4a10-b483-647f8051bffe">
+<div id="190a943e-95f8-4a10-b483-647f8051bffe" class="cell" data-tags="[&quot;notation-indices&quot;,&quot;embed&quot;]">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="table caption-top">
 <caption>Indices. The scalar <span class="math inline">R</span> is the number of reference donors.</caption>
@@ -175,8 +176,8 @@
 </div>
 </div>
 </div>
-<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="4755429d-2689-4a07-891a-0732593c337f">
-<div id="4755429d-2689-4a07-891a-0732593c337f" class="cell" data-tags="[&quot;notation-means&quot;,&quot;embed&quot;]">
+<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="baad9195-0659-4ff1-bff2-091ae65b713b">
+<div id="baad9195-0659-4ff1-bff2-091ae65b713b" class="cell" data-tags="[&quot;notation-means&quot;,&quot;embed&quot;]">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="table caption-top">
 <caption>Purified profiles and per-cell means of raw counts.</caption>
@@ -227,8 +228,8 @@
 </div>
 </div>
 </div>
-<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="735fbf5f-3da2-4ac6-b3bf-928f0d715f8c">
-<div id="735fbf5f-3da2-4ac6-b3bf-928f0d715f8c" class="cell" data-tags="[&quot;notation-biological&quot;,&quot;embed&quot;]">
+<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="c5c0c983-fc3d-4434-87fe-02006a79b3d3">
+<div id="c5c0c983-fc3d-4434-87fe-02006a79b3d3" class="cell" data-tags="[&quot;notation-biological&quot;,&quot;embed&quot;]">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="table caption-top">
 <caption>Gene–gene covariance within a type, and variation across donors or types.</caption>
@@ -315,8 +316,8 @@
 </div>
 </div>
 </div>
-<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="b0ec04fa-a40e-42d1-9083-a94d1db4e241">
-<div id="b0ec04fa-a40e-42d1-9083-a94d1db4e241" class="cell" data-tags="[&quot;notation-technical&quot;,&quot;embed&quot;]">
+<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="b17d9cf3-7b59-457b-81af-f85eec5d253d">
+<div id="b17d9cf3-7b59-457b-81af-f85eec5d253d" class="cell" data-tags="[&quot;notation-technical&quot;,&quot;embed&quot;]">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="table caption-top">
 <caption>Size factors, capture efficiencies, and measurement noise.</caption>
@@ -383,8 +384,8 @@
 </div>
 </div>
 </div>
-<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="d4da2acb-36ce-4864-8992-8ee354ebb4e5">
-<div id="d4da2acb-36ce-4864-8992-8ee354ebb4e5" class="cell" data-tags="[&quot;notation-bulk&quot;,&quot;embed&quot;]">
+<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="817dc91b-7c10-4b4f-9561-dddc27fc2fa9">
+<div id="817dc91b-7c10-4b4f-9561-dddc27fc2fa9" class="cell" data-tags="[&quot;notation-bulk&quot;,&quot;embed&quot;]">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="table caption-top">
 <caption>The bulk profile and the two reference paradigms. Neither is a gold-standard reference.</caption>
@@ -1337,7 +1338,7 @@ D_{\mathrm{KL}}(P_{j}\parallel P_{\ell})
 <div class="decovart-callout callout-note">
 <blockquote>
 <p><strong>Note 3: Self-regulation belongs to directed dynamic models</strong></p>
-<p>CardamomOT estimates a directed self-interaction <span class="math inline">\theta_{ii}</span> for each gene and gives it no specific penalty beyond its common <span class="math inline">\ell_1</span> term towards a prior network; a positive auto-activation with a negative basal term is “the most parsimonious way to produce bistability for an isolated gene” (Maugé &amp; Ventre 2026, p. 28, citing Ferrell 2002). <span class="light-content" style="color: #7a1f1f;border-radius: 0.2rem; padding: 0 0.2rem 0 0.2rem;background-color: #f4c7c3;">TODO-cite: Maugé &amp; Ventre 2026, doi:10.1371/journal.pcbi.1014838</span> <span class="light-content" style="color: #7a1f1f;border-radius: 0.2rem; padding: 0 0.2rem 0 0.2rem;background-color: #f4c7c3;">TODO-cite: Ferrell 2002, doi:10.1016/S0955-0674(02)00314-9 (journal line on p. 1 disagrees with the DOI; verify on Crossref)</span> Such a parameter is linked to a precision only through the stationary covariance of a linearised model. For <span class="math inline">\mathrm{d}\boldsymbol{x}=\boldsymbol{A}(\boldsymbol{x}-\boldsymbol{\mu})\,\mathrm{d}t+\mathrm{d}\boldsymbol{w}</span> with noise covariance <span class="math inline">\boldsymbol{Q}</span>, the stationary covariance solves the Lyapunov equation <span class="math inline">\boldsymbol{A}\boldsymbol{\Sigma}+\boldsymbol{\Sigma}\boldsymbol{A}^{\top}+\boldsymbol{Q}=\boldsymbol{0}</span>. For two genes with self-loops <span class="math inline">-\tau_1,-\tau_2</span>, an edge <span class="math inline">1\to2</span> of weight <span class="math inline">k</span> and <span class="math inline">\boldsymbol{Q}=\operatorname{diag}(q_1,q_2)</span>, writing <span class="math inline">\chi=(\tau_1+\tau_2)^{2}q_2+k^{2}q_1</span>,</p>
+<p>CardamomOT estimates a directed self-interaction <span class="math inline">\theta_{ii}</span> for each gene and gives it no specific penalty beyond its common <span class="math inline">\ell_1</span> term towards a prior network; a positive auto-activation with a negative basal term is “the most parsimonious way to produce bistability for an isolated gene” <span class="citation" data-cites="maugeCardamomOTMechanisticOptimal2026">(<a href="#ref-maugeCardamomOTMechanisticOptimal2026" role="doc-biblioref">Maugé and Ventre 2026, 28</a>, citing Ferrell 2002)</span>. <span class="light-content" style="color: #7a1f1f;border-radius: 0.2rem; padding: 0 0.2rem 0 0.2rem;background-color: #f4c7c3;">TODO-cite: Ferrell 2002, doi:10.1016/S0955-0674(02)00314-9 (journal line on p. 1 disagrees with the DOI; verify on Crossref)</span> Such a parameter is linked to a precision only through the stationary covariance of a linearised model. For <span class="math inline">\mathrm{d}\boldsymbol{x}=\boldsymbol{A}(\boldsymbol{x}-\boldsymbol{\mu})\,\mathrm{d}t+\mathrm{d}\boldsymbol{w}</span> with noise covariance <span class="math inline">\boldsymbol{Q}</span>, the stationary covariance solves the Lyapunov equation <span class="math inline">\boldsymbol{A}\boldsymbol{\Sigma}+\boldsymbol{\Sigma}\boldsymbol{A}^{\top}+\boldsymbol{Q}=\boldsymbol{0}</span>. For two genes with self-loops <span class="math inline">-\tau_1,-\tau_2</span>, an edge <span class="math inline">1\to2</span> of weight <span class="math inline">k</span> and <span class="math inline">\boldsymbol{Q}=\operatorname{diag}(q_1,q_2)</span>, writing <span class="math inline">\chi=(\tau_1+\tau_2)^{2}q_2+k^{2}q_1</span>,</p>
 <p><span id="eq-lyapunov-two-gene"><span class="math display">
 \omega_{11}=\frac{2(\tau_1+\tau_2)\{\tau_1(\tau_1+\tau_2)q_2+k^{2}q_1\}}{q_1\,\chi},
 \qquad
@@ -1359,7 +1360,7 @@ D_{\mathrm{KL}}(P_{j}\parallel P_{\ell})
 </h3>
 <ul>
 <li>
-<strong>Copulas with GAMLSS margins.</strong> <code>scDesign3</code> fits each gene by a generalised additive model for location, scale and shape (GAMLSS), for example a negative binomial whose mean and dispersion depend on the type with the library size as offset, and joins the genes by a copula <span class="citation" data-cites="songScDesign3GeneratesRealistic2024">(<a href="#ref-songScDesign3GeneratesRealistic2024" role="doc-biblioref">Song et al. 2024</a>)</span>. A GAMLSS relaxes the exponential family and models every distribution parameter, but assumes independent observations (Stasinopoulos &amp; Rigby 2007, p. 2), so dependence needs the copula. <span class="light-content" style="color: #7a1f1f;border-radius: 0.2rem; padding: 0 0.2rem 0 0.2rem;background-color: #f4c7c3;">TODO-cite: Stasinopoulos &amp; Rigby 2007, J. Stat. Softw. 23(7); DOI not printed in the PDF, take it from JSS/Zotero</span> By Sklar’s theorem <span class="math inline">F(\boldsymbol{x})=C\{F_1(x_1),\ldots,F_G(x_G)\}</span>, with <span class="math inline">C</span> unique when the margins are continuous; for counts it is unique only on the ranges of the margins, so <code>scDesign2</code>/<code>scDesign3</code> randomise the quantile, <span class="math inline">u_{gc}=(1-v_{gc})F_{gc}(x_{gc}-1)+v_{gc}F_{gc}(x_{gc})</span> with <span class="math inline">v_{gc}\sim\mathcal{U}(0,1)</span> (Sun et al. 2021). <span class="light-content" style="color: #7a1f1f;border-radius: 0.2rem; padding: 0 0.2rem 0 0.2rem;background-color: #f4c7c3;">TODO-cite: Sun et al. 2021, scDesign2, doi:10.1186/s13059-021-02367-2</span> The likelihood splits into a marginal and a copula part, so the two can be selected separately. The copula correlation is not <span class="math inline">\boldsymbol{\Sigma}_{W,j}</span>: linear-scale moments of a copula model need Monte Carlo or a moment map like <a href="#eq-pln-linear" class="quarto-xref">Eq. 22</a>. The empirical Gaussian copula is singular when <span class="math inline">C_j&lt;G</span>; a sparse precision or a vine copula is then needed. Appendix S5 uses this model as a calibration simulator (<a href="S5-misspecification.html#sec-s5-simulator">S5, simulator</a>).</li>
+<strong>Copulas with GAMLSS margins.</strong> <code>scDesign3</code> fits each gene by a generalised additive model for location, scale and shape (GAMLSS), for example a negative binomial whose mean and dispersion depend on the type with the library size as offset, and joins the genes by a copula <span class="citation" data-cites="songScDesign3GeneratesRealistic2024">(<a href="#ref-songScDesign3GeneratesRealistic2024" role="doc-biblioref">Song et al. 2024</a>)</span>. A GAMLSS relaxes the exponential family and models every distribution parameter, but assumes independent observations (Stasinopoulos &amp; Rigby 2007, p. 2), so dependence needs the copula. <span class="light-content" style="color: #7a1f1f;border-radius: 0.2rem; padding: 0 0.2rem 0 0.2rem;background-color: #f4c7c3;">TODO-cite: Stasinopoulos &amp; Rigby 2007, J. Stat. Softw. 23(7); DOI not printed in the PDF, take it from JSS/Zotero</span> By Sklar’s theorem <span class="math inline">F(\boldsymbol{x})=C\{F_1(x_1),\ldots,F_G(x_G)\}</span>, with <span class="math inline">C</span> unique when the margins are continuous; for counts it is unique only on the ranges of the margins, so <code>scDesign2</code>/<code>scDesign3</code> randomise the quantile, <span class="math inline">u_{gc}=(1-v_{gc})F_{gc}(x_{gc}-1)+v_{gc}F_{gc}(x_{gc})</span> with <span class="math inline">v_{gc}\sim\mathcal{U}(0,1)</span> <span class="citation" data-cites="sunScDesign2TransparentSimulator2021">(<a href="#ref-sunScDesign2TransparentSimulator2021" role="doc-biblioref">Sun et al. 2021</a>)</span>. The likelihood splits into a marginal and a copula part, so the two can be selected separately. The copula correlation is not <span class="math inline">\boldsymbol{\Sigma}_{W,j}</span>: linear-scale moments of a copula model need Monte Carlo or a moment map like <a href="#eq-pln-linear" class="quarto-xref">Eq. 22</a>. The empirical Gaussian copula is singular when <span class="math inline">C_j&lt;G</span>; a sparse precision or a vine copula is then needed. Appendix S5 uses this model as a calibration simulator (<a href="S5-misspecification.html#sec-s5-simulator">S5, simulator</a>).</li>
 <li>
 <strong>Factor and sparse-plus-low-rank models.</strong> A few unmeasured programmes make the marginal precision dense. Writing <span class="math inline">\boldsymbol{\Omega}_{\mathrm{marg}}=\boldsymbol{\Omega}_{\mathrm{sparse}}-\boldsymbol{L}</span>, <span class="math inline">\boldsymbol{L}\succeq0</span> of low rank (Chandrasekaran et al. 2012), <span class="light-content" style="color: #7a1f1f;border-radius: 0.2rem; padding: 0 0.2rem 0 0.2rem;background-color: #f4c7c3;">TODO-cite: Chandrasekaran, Parrilo &amp; Willsky 2012, doi:10.1214/11-AOS949</span> or a factor-plus-diagonal covariance, gives a dense plug-in with few parameters. Depth variation is one such rank-one factor (<a href="#eq-pln-linear-avg" class="quarto-xref">Eq. 23</a>).</li>
 <li>
@@ -1621,6 +1622,9 @@ Liu, Han, Kathryn Roeder, and Larry Wasserman. 2010. <span>‘Stability Approach
 <div id="ref-luTranscriptomeSizeMatters2025" class="csl-entry" role="listitem">
 Lu, Songjian, Jiyuan Yang, Lei Yan, et al. 2025. <span>‘Transcriptome Size Matters for Single-Cell <span class="nocase">RNA-seq</span> Normalization and Bulk Deconvolution’</span>. <em>Nature Communications</em> 16 (1). <a href="https://doi.org/10.1038/s41467-025-56623-1" class="external-link">https://doi.org/10.1038/s41467-025-56623-1</a>.
 </div>
+<div id="ref-maugeCardamomOTMechanisticOptimal2026" class="csl-entry" role="listitem">
+Maugé, Yann, and Elias Ventre. 2026. <span>‘<span>CardamomOT:</span> A Mechanistic Optimal Transport-Based Framework for Gene Regulatory Network Inference, Trajectory Reconstruction and Generative Modeling’</span>. <em>PLOS Computational Biology</em> 22 (10): e1014838. <a href="https://doi.org/10.1371/journal.pcbi.1014838" class="external-link">https://doi.org/10.1371/journal.pcbi.1014838</a>.
+</div>
 <div id="ref-meinshausenStabilitySelection2010" class="csl-entry" role="listitem">
 Meinshausen, Nicolai, and Peter Bühlmann. 2010. <span>‘Stability Selection’</span>. <em>Journal of the Royal Statistical Society. Series B (Statistical Methodology)</em> 72: 417–73. <a href="https://doi.org/10.1111/j.1467-9868.2010.00740.x" class="external-link">https://doi.org/10.1111/j.1467-9868.2010.00740.x</a>.
 </div>
@@ -1662,6 +1666,9 @@ Song, Dongyuan, Qingyang Wang, Guanao Yan, Tianyang Liu, Tianyi Sun, and Jingyi 
 </div>
 <div id="ref-suEstimatingCellTypeSpecificGene2024" class="csl-entry" role="listitem">
 Su, Chang, Jingfei Zhang, and Hongyu Zhao. 2024. <span>‘Estimating <span>Cell-Type-Specific Gene Co-Expression Networks</span> from <span>Bulk Gene Expression Data</span> with an <span>Application</span> to <span>Alzheimer</span>’s <span>Disease</span>’</span>. <em>Journal of the American Statistical Association</em> 119 (546): 811–24. <a href="https://doi.org/10.1080/01621459.2023.2297467" class="external-link">https://doi.org/10.1080/01621459.2023.2297467</a>.
+</div>
+<div id="ref-sunScDesign2TransparentSimulator2021" class="csl-entry" role="listitem">
+Sun, Tianyi, Dongyuan Song, Wei Vivian Li, and Jingyi Jessica Li. 2021. <span>‘<span class="nocase">scDesign2:</span> A Transparent Simulator That Generates High-Fidelity Single-Cell Gene Expression Count Data with Gene Correlations Captured’</span>. <em>Genome Biology</em> 22 (1): 163. <a href="https://doi.org/10.1186/s13059-021-02367-2" class="external-link">https://doi.org/10.1186/s13059-021-02367-2</a>.
 </div>
 <div id="ref-svininCausalNetworkAnalysis2025" class="csl-entry" role="listitem">
 Svinin, Gleb, and Enrico Glaab. 2025. <span>‘Causal Network Analysis of Omics Data Using Prior Knowledge Databases’</span>. <em>Briefings in Bioinformatics</em> 26. <a href="https://doi.org/10.1093/bib/bbaf654" class="external-link">https://doi.org/10.1093/bib/bbaf654</a>.

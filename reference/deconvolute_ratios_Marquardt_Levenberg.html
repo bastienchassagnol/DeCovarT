@@ -82,9 +82,10 @@ population generative model)."><meta property="og:image" content="https://bastie
     <li><a class="dropdown-item" href="../articles/05-4-mixture-experiments.html"><span class="fa fa-flask-vial"></span> 5.4 · DeCovarT as a mixture model: designed mixture experiments</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Simulation study</h6></li>
-    <li><a class="dropdown-item" href="../articles/R1-bivariate-toy.html"><span class="fa fa-chart-bar"></span> R1-bivariate-toy</a></li>
-    <li><a class="dropdown-item" href="../articles/R3-bivariate-single-cell.html"><span class="fa fa-chart-column"></span> R3-bivariate-single-cell</a></li>
-    <li><a class="dropdown-item" href="../articles/R2-advanced-simulation.html"><span class="fa fa-scale-balanced"></span> R2-advanced-simulation</a></li>
+    <li><a class="dropdown-item" href="../articles/R1-bivariate-single-cell.html"><span class="fa fa-chart-column"></span> R1-bivariate-single-cell</a></li>
+    <li><a class="dropdown-item" href="../articles/R2-bivariate-population.html"><span class="fa fa-chart-bar"></span> R2-bivariate-population</a></li>
+    <li><a class="dropdown-item" href="../articles/R3-advanced-simulation.html"><span class="fa fa-scale-balanced"></span> R3-advanced-simulation</a></li>
+    <li><a class="dropdown-item" href="../articles/R4-simbu-pseudobulk.html"><span class="fa fa-vials"></span> R4-simbu-pseudobulk</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Supplementary appendix</h6></li>
     <li><a class="dropdown-item" href="../articles/S1-identifiability.html"><span class="fa fa-vial"></span> S1 · Identifiability (ch. 1)</a></li>
@@ -296,7 +297,9 @@ coefficient is positive. This is the usual naive practice; unlike
 <code>deconvolute_ratios_deconrnaseq()</code>, the simplex is imposed after the fit.</p></li>
 <li><p><code>deconvolute_ratios_deconrnaseq()</code>: Equality- and
 inequality-constrained least squares on the simplex
-(<code><a href="https://rdrr.io/pkg/limSolve/man/lsei.html" class="external-link">limSolve::lsei()</a></code>), in the spirit of <code>deconRNASeq</code>.</p></li>
+(<code><a href="https://rdrr.io/pkg/limSolve/man/lsei.html" class="external-link">limSolve::lsei()</a></code>), in the spirit of <code>deconRNASeq</code>. When the default
+solver of <code>lsei()</code> reports an error, which happens with many cell types of
+close profiles, its quadratic-programming solver is used (<code>type = 2</code>).</p></li>
 <li><p><code>deconvolute_ratios_simulated_annealing()</code>: Simulated annealing on
 ILR coordinates \(\boldsymbol{z}\) (<code><a href="https://rdrr.io/r/stats/optim.html" class="external-link">stats::optim()</a></code> with
 <code>method = "SANN"</code>).</p></li>

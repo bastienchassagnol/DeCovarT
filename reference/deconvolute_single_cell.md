@@ -61,7 +61,7 @@ deconvolute_single_cell(
   mean_signature_matrix,
   Sigma,
   epsilon = 1e-08,
-  itmax = 100L,
+  itmax = 1000L,
   profile = TRUE,
   initial_p = NULL,
   mean_scale = NULL,
@@ -93,7 +93,11 @@ deconvolute_single_cell(
 
 - itmax:
 
-  Maximum number of iterations.
+  Maximum number of iterations, an upper bound that a fit seldom
+  reaches. L-BFGS-B can need several hundred iterations when the
+  reference does not match the bulk sample; a fit that stops at the
+  limit lies below the maximum, returns `convergence = 1` and gives a
+  warning.
 
 - profile:
 
@@ -106,8 +110,9 @@ deconvolute_single_cell(
   the bulk per cell \\\boldsymbol y/c\\ (as the population solvers,
   [`starting_simplex()`](https://bastienchassagnol.github.io/DeCovarT/reference/starting_simplex.md))
   and otherwise the free-scale least-squares start, both floored at
-  `1e-3` off the faces; a length-\\J\\ numeric vector is moved into the
-  open simplex with
+  `1e-3` off the faces (a profiled fit starts at equal proportions when
+  the mean scale is not positive there); a length-\\J\\ numeric vector
+  is moved into the open simplex with
   [`repair_simplex()`](https://bastienchassagnol.github.io/DeCovarT/reference/repair_simplex.md);
   `"lbfgsb"`, for the two solvers in ILR coordinates, first fits the
   model with `optimiser = "lbfgsb"` (same scales and tolerances) and

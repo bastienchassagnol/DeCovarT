@@ -689,7 +689,7 @@ scenarios](https://bastienchassagnol.github.io/DeCovarT/articles/04-1-synthetic-
 
 Every planned experiment below is run on the frame of the first matched
 core (G=20 genes, J=3 types; replaced in
-[R2-advanced-simulation](https://bastienchassagnol.github.io/DeCovarT/articles/R2-advanced-simulation.md)
+[R3-advanced-simulation](https://bastienchassagnol.github.io/DeCovarT/articles/R3-advanced-simulation.md)
 by a four-type design): the same mean profiles and covariances, and
 B=500 to 1000 independent bulks at exactly the same composition
 \boldsymbol p. Repeated bulks at one \boldsymbol p estimate the
@@ -949,12 +949,10 @@ cells from it ([Song et al.
 margin, a generalised additive model for location, scale and shape
 (GAMLSS) in the cell covariates, and a copula joins the genes. With cell
 type as the only covariate the model reduces to `scDesign2`: one margin
-per gene and type, one Gaussian copula per type (Sun et al. 2021).
-TODO-cite: Sun et al. 2021, scDesign2, Genome Biol. 22:163,
-doi:10.1186/s13059-021-02367-2; key sunScDesign2TransparentSimulator2021
-is in the book bib only The trajectory, spatial and multi-omic options
-of `scDesign3` are not used: the DeCovarT reference is a static set of
-labelled types.
+per gene and type, one Gaussian copula per type ([Sun et al.
+2021](#ref-sunScDesign2TransparentSimulator2021)). The trajectory,
+spatial and multi-omic options of `scDesign3` are not used: the DeCovarT
+reference is a static set of labelled types.
 
 ### What the simulator is for
 
@@ -1194,6 +1192,12 @@ Cell-Type-Specific Gene Co-Expression Networks from Bulk Gene Expression
 Data with an Application to Alzheimer’s Disease’. *Journal of the
 American Statistical Association* 119 (546): 811–24.
 <https://doi.org/10.1080/01621459.2023.2297467>.
+
+Sun, Tianyi, Dongyuan Song, Wei Vivian Li, and Jingyi Jessica Li. 2021.
+‘scDesign2: A Transparent Simulator That Generates High-Fidelity
+Single-Cell Gene Expression Count Data with Gene Correlations Captured’.
+*Genome Biology* 22 (1): 163.
+<https://doi.org/10.1186/s13059-021-02367-2>.
 
 Tsoucas, Daphne, Rui Dong, Haide Chen, Qian Zhu, Guoji Guo, and
 Guo-Cheng Yuan. 2019. ‘Accurate Estimation of Cell-Type Composition from

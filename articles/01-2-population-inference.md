@@ -540,7 +540,7 @@ zero, as the information identity requires. Finite-sample bias of
 \mathbb{E}(\nabla\ell)=0; it is the nonlinearity of the maximiser,
 amplified when [Eq. 1](#eq-loglik) is nearly flat along a simplex face.
 The [bivariate
-toy](https://bastienchassagnol.github.io/DeCovarT/articles/R1-bivariate-toy.html#sec-bivariate-findings)
+toy](https://bastienchassagnol.github.io/DeCovarT/articles/R2-bivariate-population.html#sec-bivariate-findings)
 quantifies that geometry for N=1. A Jeffreys / Firth adjustment of \ell
 ([Firth 1993](#ref-firthBiasReductionMaximum1993)) shrinks the O(N^{-1})
 term when replicates are scarce ([Sec. 3.8](#sec-firth)).
@@ -1862,7 +1862,7 @@ ref_boot <- reference_bootstrap_population(
 )
 ref_boot$interval
 #>          2.5%     97.5%
-#> ct1 0.4368080 0.4605851
+#> ct1 0.4368080 0.4605850
 #> ct2 0.3336731 0.3614464
 #> ct3 0.1866613 0.2235220
 ```
@@ -1989,7 +1989,7 @@ c(
   multimodal = restarts$multimodal
 )
 #> loglik_range   multimodal 
-#>  2.37166e-09  0.00000e+00
+#> 2.371659e-09 0.000000e+00
 ```
 
 A small range is reassuring but not a proof: a converged code, a tiny

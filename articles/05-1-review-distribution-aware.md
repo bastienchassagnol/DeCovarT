@@ -1310,7 +1310,7 @@ holds asymptotically for \hat{\boldsymbol p}, because the Mahalanobis
 term dominates the information ([small-dispersion
 theorem](https://bastienchassagnol.github.io/DeCovarT/articles/02-2-single-cell-inference.html#thm-sc-small-dispersion)).
 The advanced simulation of
-[R2](https://bastienchassagnol.github.io/DeCovarT/articles/R2-advanced-simulation.html#sec-mc-ladder)
+[R3](https://bastienchassagnol.github.io/DeCovarT/articles/R3-advanced-simulation.html#sec-mc-ladder)
 is the second case: on the child contrasts, whose markers move in
 opposite directions, the independent-gene WLS announces an SD 4.5% to
 13% larger than its true spread, the 1-\rho direction.
@@ -1912,14 +1912,11 @@ negative-binomial mixed model with an identity link on the mixture mean,
 u)=s\_{ni}\sum_j(m\_{gj}+\beta\_{gj}z_n+u\_{gjn})\hat\theta\_{j,ni} and
 \operatorname{Var}(y\_{g,ni}\mid u)=\mathbb{E}+\mathbb{E}^{2}/\phi_g,
 with s\_{ni} a library size, fitted by Laplace approximation as in
-`glmmTMB`-type software. TODO-cite: Brooks et al. 2017, glmmTMB balances
-speed and flexibility among packages for zero-inflated generalized
-linear mixed modeling, The R Journal 9(2):378-400,
-doi:10.32614/RJ-2017-066; not in inst/REFERENCES.bib or
-inst/packages.bib. The identity link keeps the physical sum of cells; a
-log link would mix logarithms (caveat 1 of [Sec. 7](#sec-synthesis)).
-The mean must then stay positive, a constraint the solver has to
-enforce.
+`glmmTMB`-type software ([Brooks et al.
+2017](#ref-brooksGlmmTMBBalancesSpeed2017)). The identity link keeps the
+physical sum of cells; a log link would mix logarithms (caveat 1 of
+[Sec. 7](#sec-synthesis)). The mean must then stay positive, a
+constraint the solver has to enforce.
 
 *Ladder and errors in variables ([Sec. 2.3](#sec-ladder),
 [Sec. 2.2](#sec-eiv)):* rung 7 for the subject references (a Gaussian
@@ -2463,6 +2460,11 @@ Batardière, Bastien, Julien Chiquet, François Gindraud, and Mahendra
 Mariadassou. 2025. ‘Zero-Inflation in the Multivariate Poisson Lognormal
 Family’. *Statistics and Computing* 35 (6).
 <https://doi.org/10.1007/s11222-025-10729-0>.
+
+Brooks, Mollie E., Kasper Kristensen, Koen J. van Benthem, et al. 2017.
+‘glmmTMB Balances Speed and Flexibility Among Packages for Zero-Inflated
+Generalized Linear Mixed Modeling’. *The R Journal* 9 (2): 378.
+<https://doi.org/10.32614/rj-2017-066>.
 
 Cable, Dylan M., Evan Murray, Luli S. Zou, et al. 2022. ‘Robust
 Decomposition of Cell Type Mixtures in Spatial Transcriptomics’. *Nature

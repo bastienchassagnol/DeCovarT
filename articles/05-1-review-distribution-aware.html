@@ -73,9 +73,10 @@
     <li><a class="dropdown-item" href="../articles/05-4-mixture-experiments.html"><span class="fa fa-flask-vial"></span> 5.4 · DeCovarT as a mixture model: designed mixture experiments</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Simulation study</h6></li>
-    <li><a class="dropdown-item" href="../articles/R1-bivariate-toy.html"><span class="fa fa-chart-bar"></span> R1-bivariate-toy</a></li>
-    <li><a class="dropdown-item" href="../articles/R3-bivariate-single-cell.html"><span class="fa fa-chart-column"></span> R3-bivariate-single-cell</a></li>
-    <li><a class="dropdown-item" href="../articles/R2-advanced-simulation.html"><span class="fa fa-scale-balanced"></span> R2-advanced-simulation</a></li>
+    <li><a class="dropdown-item" href="../articles/R1-bivariate-single-cell.html"><span class="fa fa-chart-column"></span> R1-bivariate-single-cell</a></li>
+    <li><a class="dropdown-item" href="../articles/R2-bivariate-population.html"><span class="fa fa-chart-bar"></span> R2-bivariate-population</a></li>
+    <li><a class="dropdown-item" href="../articles/R3-advanced-simulation.html"><span class="fa fa-scale-balanced"></span> R3-advanced-simulation</a></li>
+    <li><a class="dropdown-item" href="../articles/R4-simbu-pseudobulk.html"><span class="fa fa-vials"></span> R4-simbu-pseudobulk</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Supplementary appendix</h6></li>
     <li><a class="dropdown-item" href="../articles/S1-identifiability.html"><span class="fa fa-vial"></span> S1 · Identifiability (ch. 1)</a></li>
@@ -114,7 +115,7 @@
       <img src="../logo.svg" class="logo" alt=""><h1>5.1 Deconvolution with reference distributions: a review of methods that use more than the mean</h1>
 
       <p class="author">Bastien Chassagnol</p>
-      <p class="date">23 Dec 2026</p>
+      <p class="date">24 Dec 2026</p>
 
       <small class="dont-index">Source: <a href="https://github.com/bastienchassagnol/DeCovarT/blob/main/vignettes/05-1-review-distribution-aware.qmd" class="external-link"><code>vignettes/05-1-review-distribution-aware.qmd</code></a></small>
       <div class="d-none name"><code></code></div>
@@ -178,8 +179,8 @@ Figure 1: Deconvolution methods that use more than the reference mean, grouped 
 <blockquote>
 <p><strong>Notation used in this vignette</strong></p>
 <p>A symbol absent from these groups is defined in this vignette, with one meaning. The full table is the <a href="notation.html">notation article</a>.</p>
-<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="4ccb44dc-0de4-4377-85e2-6e42231b605b">
-<div id="4ccb44dc-0de4-4377-85e2-6e42231b605b" class="cell" data-tags="[&quot;notation-indices&quot;,&quot;embed&quot;]">
+<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="190a943e-95f8-4a10-b483-647f8051bffe">
+<div id="190a943e-95f8-4a10-b483-647f8051bffe" class="cell" data-tags="[&quot;notation-indices&quot;,&quot;embed&quot;]">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="table caption-top">
 <caption>Indices. The scalar <span class="math inline">R</span> is the number of reference donors.</caption>
@@ -224,8 +225,8 @@ Figure 1: Deconvolution methods that use more than the reference mean, grouped 
 </div>
 </div>
 </div>
-<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="d62897f8-6593-4f27-b39e-43f23cab5fe3">
-<div id="d62897f8-6593-4f27-b39e-43f23cab5fe3" class="cell" data-tags="[&quot;notation-ratios&quot;,&quot;embed&quot;]">
+<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="54795ef2-1d22-483e-ab63-2da123c9a3c9">
+<div id="54795ef2-1d22-483e-ab63-2da123c9a3c9" class="cell" data-tags="[&quot;notation-ratios&quot;,&quot;embed&quot;]">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="table caption-top">
 <caption>Cell fractions and transcript fractions.</caption>
@@ -279,8 +280,8 @@ Figure 1: Deconvolution methods that use more than the reference mean, grouped 
 </div>
 </div>
 </div>
-<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="4755429d-2689-4a07-891a-0732593c337f">
-<div id="4755429d-2689-4a07-891a-0732593c337f" class="cell" data-tags="[&quot;notation-means&quot;,&quot;embed&quot;]">
+<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="baad9195-0659-4ff1-bff2-091ae65b713b">
+<div id="baad9195-0659-4ff1-bff2-091ae65b713b" class="cell" data-tags="[&quot;notation-means&quot;,&quot;embed&quot;]">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="table caption-top">
 <caption>Purified profiles and per-cell means of raw counts.</caption>
@@ -331,8 +332,8 @@ Figure 1: Deconvolution methods that use more than the reference mean, grouped 
 </div>
 </div>
 </div>
-<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="735fbf5f-3da2-4ac6-b3bf-928f0d715f8c">
-<div id="735fbf5f-3da2-4ac6-b3bf-928f0d715f8c" class="cell" data-tags="[&quot;notation-biological&quot;,&quot;embed&quot;]">
+<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="c5c0c983-fc3d-4434-87fe-02006a79b3d3">
+<div id="c5c0c983-fc3d-4434-87fe-02006a79b3d3" class="cell" data-tags="[&quot;notation-biological&quot;,&quot;embed&quot;]">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="table caption-top">
 <caption>Gene–gene covariance within a type, and variation across donors or types.</caption>
@@ -419,8 +420,8 @@ Figure 1: Deconvolution methods that use more than the reference mean, grouped 
 </div>
 </div>
 </div>
-<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="b0ec04fa-a40e-42d1-9083-a94d1db4e241">
-<div id="b0ec04fa-a40e-42d1-9083-a94d1db4e241" class="cell" data-tags="[&quot;notation-technical&quot;,&quot;embed&quot;]">
+<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="b17d9cf3-7b59-457b-81af-f85eec5d253d">
+<div id="b17d9cf3-7b59-457b-81af-f85eec5d253d" class="cell" data-tags="[&quot;notation-technical&quot;,&quot;embed&quot;]">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="table caption-top">
 <caption>Size factors, capture efficiencies, and measurement noise.</caption>
@@ -487,8 +488,8 @@ Figure 1: Deconvolution methods that use more than the reference mean, grouped 
 </div>
 </div>
 </div>
-<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="d4da2acb-36ce-4864-8992-8ee354ebb4e5">
-<div id="d4da2acb-36ce-4864-8992-8ee354ebb4e5" class="cell" data-tags="[&quot;notation-bulk&quot;,&quot;embed&quot;]">
+<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="817dc91b-7c10-4b4f-9561-dddc27fc2fa9">
+<div id="817dc91b-7c10-4b4f-9561-dddc27fc2fa9" class="cell" data-tags="[&quot;notation-bulk&quot;,&quot;embed&quot;]">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="table caption-top">
 <caption>The bulk profile and the two reference paradigms. Neither is a gold-standard reference.</caption>
@@ -1222,7 +1223,7 @@ y_{gi}\sim\mathcal{N}\Bigl(\sum_jf_{ji}\tilde\mu_{gj},\ c\sum_jf_{ji}\sigma^{2}_
 <li>For two genes of variance <span class="math inline">\sigma^2</span> and correlation <span class="math inline">\rho</span>, <span class="math inline">R=1+\rho</span> if <span class="math inline">\boldsymbol x=(1,1)</span> and <span class="math inline">R=1-\rho</span> if <span class="math inline">\boldsymbol x=(1,-1)</span> (ledger V48f). <!-- chk: V48f V47g V25c -->
 </li>
 </ol>
-<p>Positively correlated markers that move together with the cell type (<span class="math inline">R=1+\rho</span>) make the independent-gene interval too narrow. Markers that move in opposite directions (<span class="math inline">R=1-\rho</span>) make it too wide. The same ratio holds asymptotically for <span class="math inline">\hat{\boldsymbol p}</span>, because the Mahalanobis term dominates the information (<a href="02-2-single-cell-inference.html#thm-sc-small-dispersion">small-dispersion theorem</a>). The advanced simulation of <a href="R2-advanced-simulation.html#sec-mc-ladder">R2</a> is the second case: on the child contrasts, whose markers move in opposite directions, the independent-gene WLS announces an SD 4.5% to 13% larger than its true spread, the <span class="math inline">1-\rho</span> direction.</p>
+<p>Positively correlated markers that move together with the cell type (<span class="math inline">R=1+\rho</span>) make the independent-gene interval too narrow. Markers that move in opposite directions (<span class="math inline">R=1-\rho</span>) make it too wide. The same ratio holds asymptotically for <span class="math inline">\hat{\boldsymbol p}</span>, because the Mahalanobis term dominates the information (<a href="02-2-single-cell-inference.html#thm-sc-small-dispersion">small-dispersion theorem</a>). The advanced simulation of <a href="R3-advanced-simulation.html#sec-mc-ladder">R3</a> is the second case: on the child contrasts, whose markers move in opposite directions, the independent-gene WLS announces an SD 4.5% to 13% larger than its true spread, the <span class="math inline">1-\rho</span> direction.</p>
 </section></section><section class="level2"><h3 id="sec-multivariate">Multivariate methods: gene–gene covariance<a class="anchor" aria-label="anchor" href="#sec-multivariate"></a>
 </h3>
 <section class="level3"><h4 id="sec-decals">DECALS<a class="anchor" aria-label="anchor" href="#sec-decals"></a>
@@ -1527,7 +1528,7 @@ Figure 15: Stage II of <code>imply</code> <span class="citation" data-cites="me
 <li><p><strong>Stage III</strong> (p. 5). Non-negative least squares jointly over the samples of subject <span class="math inline">n</span>, <span class="math inline">\min_{\boldsymbol{\Theta}_n\ge0}\lVert(\boldsymbol{R}_n\otimes\mathbf{I}_{t_n})\operatorname{vec}(\boldsymbol{\Theta}_n^{\top})-\operatorname{vec}(\boldsymbol{y}_n^{\top})\rVert_2</span>, by quadratic programming.</p></li>
 </ol>
 <p><strong>Reading.</strong> Stage II is the reverse problem of <a href="#sec-cts-given-p" class="quarto-xref">Sec. 3</a> at the subject level: the composition is known, the profiles are random, and the BLUP returns them. It is the gene-wise analogue of DeCovarT’s Wiener filter read as a linear mixed model (<a href="05-2-bayesian-wiener.html#sec-bw-lmm">LMM reading</a>), with one random effect shared by the <span class="math inline">t_n</span> repeated samples of a subject instead of one profile per bulk sample, and no gene–gene covariance. The stage-III objective equals <span class="math inline">\sum_i\lVert\boldsymbol{R}_n\boldsymbol{\theta}_{\cdot ni}-\boldsymbol{y}_{\cdot ni}\rVert^{2}</span> under element-wise non-negativity, so the joint fit separates into one NNLS per sample with a shared <span class="math inline">\boldsymbol{R}_n</span> (our remark). The same samples build <span class="math inline">\boldsymbol{R}_n</span> and are deconvolved with it, and the stage-I proportions enter stage II as exact covariates: the data are used twice, and no interval is returned (our remark).</p>
-<p><strong>Perspective: a count mixed model (ours).</strong> The linear mixed model is the Gaussian member of rung 7. On counts, the natural extension is a negative-binomial mixed model with an identity link on the mixture mean, <span class="math inline">\mathbb{E}(y_{g,ni}\mid u)=s_{ni}\sum_j(m_{gj}+\beta_{gj}z_n+u_{gjn})\hat\theta_{j,ni}</span> and <span class="math inline">\operatorname{Var}(y_{g,ni}\mid u)=\mathbb{E}+\mathbb{E}^{2}/\phi_g</span>, with <span class="math inline">s_{ni}</span> a library size, fitted by Laplace approximation as in <code>glmmTMB</code>-type software. <span class="light-content" style="color: #7a1f1f;border-radius: 0.2rem; padding: 0 0.2rem 0 0.2rem;background-color: #f4c7c3;">TODO-cite: Brooks et al. 2017, glmmTMB balances speed and flexibility among packages for zero-inflated generalized linear mixed modeling, The R Journal 9(2):378-400, doi:10.32614/RJ-2017-066; not in inst/REFERENCES.bib or inst/packages.bib.</span> The identity link keeps the physical sum of cells; a log link would mix logarithms (caveat 1 of <a href="#sec-synthesis" class="quarto-xref">Sec. 7</a>). The mean must then stay positive, a constraint the solver has to enforce.</p>
+<p><strong>Perspective: a count mixed model (ours).</strong> The linear mixed model is the Gaussian member of rung 7. On counts, the natural extension is a negative-binomial mixed model with an identity link on the mixture mean, <span class="math inline">\mathbb{E}(y_{g,ni}\mid u)=s_{ni}\sum_j(m_{gj}+\beta_{gj}z_n+u_{gjn})\hat\theta_{j,ni}</span> and <span class="math inline">\operatorname{Var}(y_{g,ni}\mid u)=\mathbb{E}+\mathbb{E}^{2}/\phi_g</span>, with <span class="math inline">s_{ni}</span> a library size, fitted by Laplace approximation as in <code>glmmTMB</code>-type software <span class="citation" data-cites="brooksGlmmTMBBalancesSpeed2017">(<a href="#ref-brooksGlmmTMBBalancesSpeed2017" role="doc-biblioref"><span class="nocase">Brooks et al.</span> 2017</a>)</span>. The identity link keeps the physical sum of cells; a log link would mix logarithms (caveat 1 of <a href="#sec-synthesis" class="quarto-xref">Sec. 7</a>). The mean must then stay positive, a constraint the solver has to enforce.</p>
 <p><em>Ladder and errors in variables (<a href="#sec-ladder" class="quarto-xref">Sec. 2.3</a>, <a href="#sec-eiv" class="quarto-xref">Sec. 2.2</a>):</em> rung 7 for the subject references (a Gaussian linear mixed model), rung 1 for the final proportions (NNLS with <span class="math inline">\boldsymbol{R}_n</span> plugged in); the stage-I proportions are treated as exact; no interval.</p>
 <div style="page-break-after: always;"></div>
 </section></section><section class="section level2"><h2 id="sec-bayesian">Bayesian reference-based deconvolution<a class="anchor" aria-label="anchor" href="#sec-bayesian"></a>
@@ -2139,6 +2140,9 @@ Anghel, Catalina V, Gerald Quon, Syed Haider, et al. 2015. <span>‘<span>ISOpur
 </div>
 <div id="ref-batardiereZeroInflationMultivariatePoisson2025" class="csl-entry" role="listitem">
 Batardière, Bastien, Julien Chiquet, François Gindraud, and Mahendra Mariadassou. 2025. <span>‘Zero-Inflation in the Multivariate Poisson Lognormal Family’</span>. <em>Statistics and Computing</em> 35 (6). <a href="https://doi.org/10.1007/s11222-025-10729-0" class="external-link">https://doi.org/10.1007/s11222-025-10729-0</a>.
+</div>
+<div id="ref-brooksGlmmTMBBalancesSpeed2017" class="csl-entry" role="listitem">
+<span class="nocase">Brooks, Mollie E., Kasper Kristensen, Koen J. van Benthem, et al.</span> 2017. <span>‘<span class="nocase">glmmTMB</span> Balances Speed and Flexibility Among Packages for Zero-Inflated Generalized Linear Mixed Modeling’</span>. <em>The R Journal</em> 9 (2): 378. <a href="https://doi.org/10.32614/rj-2017-066" class="external-link">https://doi.org/10.32614/rj-2017-066</a>.
 </div>
 <div id="ref-cableRobustDecompositionCell2022a" class="csl-entry" role="listitem">
 Cable, Dylan M., Evan Murray, Luli S. Zou, et al. 2022. <span>‘Robust Decomposition of Cell Type Mixtures in Spatial Transcriptomics’</span>. <em>Nature Biotechnology</em> 40 (4): 517–26. <a href="https://doi.org/10.1038/s41587-021-00830-w" class="external-link">https://doi.org/10.1038/s41587-021-00830-w</a>.

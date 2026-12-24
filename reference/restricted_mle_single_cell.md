@@ -2,11 +2,11 @@
 
 Profiles the two technical scales out. Without `fixed`, this is
 [`deconvolute_single_cell()`](https://bastienchassagnol.github.io/DeCovarT/reference/deconvolute_single_cell.md)
-with `optimiser = "newton"`, so that both fits of a likelihood ratio use
-the same solver. With `fixed`, the free block is an ILR transformation
-of the remaining face, so a coordinate can be held at zero, and it is
-fitted by Newton-Raphson on the profile log-likelihood with the PORT
-trust region of
+with `optimiser = "newton"`, started from the L-BFGS-B estimate, so that
+both fits of a likelihood ratio use the same solver. With `fixed`, the
+free block is an ILR transformation of the remaining face, so a
+coordinate can be held at zero, and it is fitted by Newton-Raphson on
+the profile log-likelihood with the PORT trust region of
 [`stats::nlminb()`](https://rdrr.io/r/stats/nlminb.html), as
 [`restricted_mle_population()`](https://bastienchassagnol.github.io/DeCovarT/reference/restricted_mle_population.md).
 
@@ -23,7 +23,7 @@ restricted_mle_single_cell(
   Sigma,
   fixed = NULL,
   epsilon = 1e-08,
-  itmax = 100L,
+  itmax = 1000L,
   mean_scale = NULL,
   variance_scale = NULL
 )
@@ -55,7 +55,11 @@ restricted_mle_single_cell(
 
 - itmax:
 
-  Maximum number of iterations.
+  Maximum number of iterations, an upper bound that a fit seldom
+  reaches. L-BFGS-B can need several hundred iterations when the
+  reference does not match the bulk sample; a fit that stops at the
+  limit lies below the maximum, returns `convergence = 1` and gives a
+  warning.
 
 - mean_scale, variance_scale:
 

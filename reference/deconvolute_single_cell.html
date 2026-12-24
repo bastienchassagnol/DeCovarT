@@ -118,9 +118,10 @@ confint_single_cell()."><meta property="og:image" content="https://bastienchassa
     <li><a class="dropdown-item" href="../articles/05-4-mixture-experiments.html"><span class="fa fa-flask-vial"></span> 5.4 · DeCovarT as a mixture model: designed mixture experiments</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Simulation study</h6></li>
-    <li><a class="dropdown-item" href="../articles/R1-bivariate-toy.html"><span class="fa fa-chart-bar"></span> R1-bivariate-toy</a></li>
-    <li><a class="dropdown-item" href="../articles/R3-bivariate-single-cell.html"><span class="fa fa-chart-column"></span> R3-bivariate-single-cell</a></li>
-    <li><a class="dropdown-item" href="../articles/R2-advanced-simulation.html"><span class="fa fa-scale-balanced"></span> R2-advanced-simulation</a></li>
+    <li><a class="dropdown-item" href="../articles/R1-bivariate-single-cell.html"><span class="fa fa-chart-column"></span> R1-bivariate-single-cell</a></li>
+    <li><a class="dropdown-item" href="../articles/R2-bivariate-population.html"><span class="fa fa-chart-bar"></span> R2-bivariate-population</a></li>
+    <li><a class="dropdown-item" href="../articles/R3-advanced-simulation.html"><span class="fa fa-scale-balanced"></span> R3-advanced-simulation</a></li>
+    <li><a class="dropdown-item" href="../articles/R4-simbu-pseudobulk.html"><span class="fa fa-vials"></span> R4-simbu-pseudobulk</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Supplementary appendix</h6></li>
     <li><a class="dropdown-item" href="../articles/S1-identifiability.html"><span class="fa fa-vial"></span> S1 · Identifiability (ch. 1)</a></li>
@@ -201,7 +202,7 @@ delta-method image of the inverse negative profile Hessian; intervals are
 <span>  <span class="va">mean_signature_matrix</span>,</span>
 <span>  <span class="va">Sigma</span>,</span>
 <span>  epsilon <span class="op">=</span> <span class="fl">1e-08</span>,</span>
-<span>  itmax <span class="op">=</span> <span class="fl">100L</span>,</span>
+<span>  itmax <span class="op">=</span> <span class="fl">1000L</span>,</span>
 <span>  profile <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  initial_p <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  mean_scale <span class="op">=</span> <span class="cn">NULL</span>,</span>
@@ -234,7 +235,10 @@ the log-likelihood and the step (Newton, Marquardt-Levenberg).</p></dd>
 
 
 <dt id="arg-itmax">itmax<a class="anchor" aria-label="anchor" href="#arg-itmax"></a></dt>
-<dd><p>Maximum number of iterations.</p></dd>
+<dd><p>Maximum number of iterations, an upper bound that a fit seldom
+reaches. L-BFGS-B can need several hundred iterations when the reference
+does not match the bulk sample; a fit that stops at the limit lies below
+the maximum, returns <code>convergence = 1</code> and gives a warning.</p></dd>
 
 
 <dt id="arg-profile">profile<a class="anchor" aria-label="anchor" href="#arg-profile"></a></dt>
@@ -246,8 +250,9 @@ them at their start values.</p></dd>
 <dd><p>Optional start. <code>NULL</code> uses, with known scales, the
 <code>lsei</code> estimate on the bulk per cell \(\boldsymbol y/c\) (as the
 population solvers, <code><a href="starting_simplex.html">starting_simplex()</a></code>) and otherwise the free-scale
-least-squares start, both floored at <code>1e-3</code> off the faces; a
-length-\(J\) numeric vector is moved into
+least-squares start, both floored at <code>1e-3</code> off the faces (a profiled
+fit starts at equal proportions when the mean scale is not positive
+there); a length-\(J\) numeric vector is moved into
 the open simplex with <code><a href="repair_simplex.html">repair_simplex()</a></code>; <code>"lbfgsb"</code>, for the two
 solvers in ILR coordinates, first fits the
 model with <code>optimiser = "lbfgsb"</code> (same scales and tolerances) and

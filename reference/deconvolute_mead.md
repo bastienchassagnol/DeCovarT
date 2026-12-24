@@ -23,7 +23,9 @@ deconvolute_mead(
   reference_counts,
   cell_type,
   individual,
-  mean_signature_matrix
+  mean_signature_matrix,
+  intervals = FALSE,
+  level = 0.95
 )
 
 pseudo_individuals(
@@ -60,6 +62,15 @@ pseudo_individuals(
   give the conversion from transcript shares to cell proportions, and
   its column names fix the types.
 
+- intervals:
+
+  Logical. Attach the intervals of MEAD as the attributes `lower` and
+  `upper`? Default `FALSE`.
+
+- level:
+
+  Confidence level of the intervals. Default `0.95`.
+
 - n_pseudo:
 
   Number of pseudo-individuals. Default `4L`.
@@ -78,10 +89,8 @@ pseudo_individuals(
 ## Value
 
 A numeric types x samples matrix of cell proportions (rows in the order
-of `colnames(mean_signature_matrix)`) with the attribute `note`. The
-intervals of MEAD refer to transcript shares and are not returned here;
-[`run_competitor_batch()`](https://bastienchassagnol.github.io/DeCovarT/reference/run_competitor_batch.md)
-returns them.
+of `colnames(mean_signature_matrix)`) with the attribute `note`, and
+`lower` and `upper` when `intervals = TRUE`.
 
 `pseudo_individuals()` returns an integer vector in `seq_len(n_pseudo)`,
 one label per cell; pass it, pasted to a prefix, as `individual`. A cell
@@ -95,9 +104,15 @@ to cell proportions with the panel total per cell `s_j`, the column sums
 of `mean_signature_matrix`: `p_j = (q_j / s_j) / sum_k (q_k / s_k)`.
 Cells with no count on the panel are dropped by MEAD and counted in the
 note. MEAD weights genes by their variance between individuals, so it
-needs several individuals per type; when the reference has a single
-donor, split the cells at random into pseudo-individuals first (they
-differ by sampling noise only).
+needs several individuals per type and stops when the reference has a
+single one.
+
+With `intervals = TRUE`, the interval is the one of
+[`MEAD::get_ci()`](https://rdrr.io/pkg/MEAD/man/get_ci.html): normal
+quantiles around the estimate with the sandwich standard error of
+Theorem 3 of the paper, clipped to `[0, 1]`. It is computed on the scale
+of cell proportions, by scaling the estimated signature by `s_j` before
+the estimation step, so that the delta method of MEAD applies to `p`.
 
 ## See also
 

@@ -72,9 +72,10 @@
     <li><a class="dropdown-item" href="../articles/05-4-mixture-experiments.html"><span class="fa fa-flask-vial"></span> 5.4 · DeCovarT as a mixture model: designed mixture experiments</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Simulation study</h6></li>
-    <li><a class="dropdown-item" href="../articles/R1-bivariate-toy.html"><span class="fa fa-chart-bar"></span> R1-bivariate-toy</a></li>
-    <li><a class="dropdown-item" href="../articles/R3-bivariate-single-cell.html"><span class="fa fa-chart-column"></span> R3-bivariate-single-cell</a></li>
-    <li><a class="dropdown-item" href="../articles/R2-advanced-simulation.html"><span class="fa fa-scale-balanced"></span> R2-advanced-simulation</a></li>
+    <li><a class="dropdown-item" href="../articles/R1-bivariate-single-cell.html"><span class="fa fa-chart-column"></span> R1-bivariate-single-cell</a></li>
+    <li><a class="dropdown-item" href="../articles/R2-bivariate-population.html"><span class="fa fa-chart-bar"></span> R2-bivariate-population</a></li>
+    <li><a class="dropdown-item" href="../articles/R3-advanced-simulation.html"><span class="fa fa-scale-balanced"></span> R3-advanced-simulation</a></li>
+    <li><a class="dropdown-item" href="../articles/R4-simbu-pseudobulk.html"><span class="fa fa-vials"></span> R4-simbu-pseudobulk</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Supplementary appendix</h6></li>
     <li><a class="dropdown-item" href="../articles/S1-identifiability.html"><span class="fa fa-vial"></span> S1 · Identifiability (ch. 1)</a></li>
@@ -113,7 +114,7 @@
       <img src="../logo.svg" class="logo" alt=""><h1>2.2 Single-cell DeCovarT inference: profile information, intervals and the REML calibration</h1>
 
       <p class="author">Bastien Chassagnol</p>
-      <p class="date">23 Dec 2026</p>
+      <p class="date">24 Dec 2026</p>
 
       <small class="dont-index">Source: <a href="https://github.com/bastienchassagnol/DeCovarT/blob/main/vignettes/02-2-single-cell-inference.qmd" class="external-link"><code>vignettes/02-2-single-cell-inference.qmd</code></a></small>
       <div class="d-none name"><code></code></div>
@@ -151,8 +152,8 @@
 <blockquote>
 <p><strong>Notation used in this vignette</strong></p>
 <p>A symbol absent from these groups is defined in this vignette, with one meaning. The full table is the <a href="notation.html">notation article</a>.</p>
-<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="4ccb44dc-0de4-4377-85e2-6e42231b605b">
-<div id="4ccb44dc-0de4-4377-85e2-6e42231b605b" class="cell" data-tags="[&quot;notation-indices&quot;,&quot;embed&quot;]">
+<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="190a943e-95f8-4a10-b483-647f8051bffe">
+<div id="190a943e-95f8-4a10-b483-647f8051bffe" class="cell" data-tags="[&quot;notation-indices&quot;,&quot;embed&quot;]">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="table caption-top">
 <caption>Indices. The scalar <span class="math inline">R</span> is the number of reference donors.</caption>
@@ -197,8 +198,8 @@
 </div>
 </div>
 </div>
-<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="d62897f8-6593-4f27-b39e-43f23cab5fe3">
-<div id="d62897f8-6593-4f27-b39e-43f23cab5fe3" class="cell" data-tags="[&quot;notation-ratios&quot;,&quot;embed&quot;]">
+<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="54795ef2-1d22-483e-ab63-2da123c9a3c9">
+<div id="54795ef2-1d22-483e-ab63-2da123c9a3c9" class="cell" data-tags="[&quot;notation-ratios&quot;,&quot;embed&quot;]">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="table caption-top">
 <caption>Cell fractions and transcript fractions.</caption>
@@ -252,8 +253,8 @@
 </div>
 </div>
 </div>
-<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="4755429d-2689-4a07-891a-0732593c337f">
-<div id="4755429d-2689-4a07-891a-0732593c337f" class="cell" data-tags="[&quot;notation-means&quot;,&quot;embed&quot;]">
+<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="baad9195-0659-4ff1-bff2-091ae65b713b">
+<div id="baad9195-0659-4ff1-bff2-091ae65b713b" class="cell" data-tags="[&quot;notation-means&quot;,&quot;embed&quot;]">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="table caption-top">
 <caption>Purified profiles and per-cell means of raw counts.</caption>
@@ -304,8 +305,8 @@
 </div>
 </div>
 </div>
-<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="735fbf5f-3da2-4ac6-b3bf-928f0d715f8c">
-<div id="735fbf5f-3da2-4ac6-b3bf-928f0d715f8c" class="cell" data-tags="[&quot;notation-biological&quot;,&quot;embed&quot;]">
+<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="c5c0c983-fc3d-4434-87fe-02006a79b3d3">
+<div id="c5c0c983-fc3d-4434-87fe-02006a79b3d3" class="cell" data-tags="[&quot;notation-biological&quot;,&quot;embed&quot;]">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="table caption-top">
 <caption>Gene–gene covariance within a type, and variation across donors or types.</caption>
@@ -392,8 +393,8 @@
 </div>
 </div>
 </div>
-<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="b0ec04fa-a40e-42d1-9083-a94d1db4e241">
-<div id="b0ec04fa-a40e-42d1-9083-a94d1db4e241" class="cell" data-tags="[&quot;notation-technical&quot;,&quot;embed&quot;]">
+<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="b17d9cf3-7b59-457b-81af-f85eec5d253d">
+<div id="b17d9cf3-7b59-457b-81af-f85eec5d253d" class="cell" data-tags="[&quot;notation-technical&quot;,&quot;embed&quot;]">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="table caption-top">
 <caption>Size factors, capture efficiencies, and measurement noise.</caption>
@@ -460,8 +461,8 @@
 </div>
 </div>
 </div>
-<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="d4da2acb-36ce-4864-8992-8ee354ebb4e5">
-<div id="d4da2acb-36ce-4864-8992-8ee354ebb4e5" class="cell" data-tags="[&quot;notation-bulk&quot;,&quot;embed&quot;]">
+<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="817dc91b-7c10-4b4f-9561-dddc27fc2fa9">
+<div id="817dc91b-7c10-4b4f-9561-dddc27fc2fa9" class="cell" data-tags="[&quot;notation-bulk&quot;,&quot;embed&quot;]">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="table caption-top">
 <caption>The bulk profile and the two reference paradigms. Neither is a gold-standard reference.</caption>
@@ -807,7 +808,7 @@ D_{\alpha}=G\log\Bigl(1+\frac{F_{1,\nu;1-\alpha}}{\nu}\Bigr),
 <li>refit both the full and the restricted model on each draw and record the statistic <span class="math inline">T_b</span>;</li>
 <li>report <span class="math inline">(1+\#\{T_b\ge T\})/(B+1)</span> <span class="citation" data-cites="northNoteCalculationEmpirical2002">(<a href="#ref-northNoteCalculationEmpirical2002" role="doc-biblioref">North et al. 2002</a>)</span>.</li>
 </ol>
-<p>When the scales are known and the null fixes every free coordinate (for instance <span class="math inline">J=2</span> and <span class="math inline">p_2=0</span>), the null law has no nuisance parameter and the test is exact up to its Monte Carlo error. Otherwise the restricted fit supplies the nuisance values, and the test is asymptotically valid because it simulates under a law that satisfies the null; resampling the unrestricted estimate instead is not consistent at the boundary <span class="citation" data-cites="andrewsInconsistencyBootstrapWhen2000">(<a href="#ref-andrewsInconsistencyBootstrapWhen2000" role="doc-biblioref">Andrews 2000</a>)</span>. The full fit inside each replicate must start in the interior of the simplex: a solver started on the null face can stop there, return <span class="math inline">T_b=0</span> and make the test conservative. In the bivariate single-cell benchmark, a start at the vertex chosen by non-negative least squares produced exactly that on 5% of the null bulks (<a href="R3-bivariate-single-cell.html#sec-scb-boundary-results">R3</a>).</p>
+<p>When the scales are known and the null fixes every free coordinate (for instance <span class="math inline">J=2</span> and <span class="math inline">p_2=0</span>), the null law has no nuisance parameter and the test is exact up to its Monte Carlo error. Otherwise the restricted fit supplies the nuisance values, and the test is asymptotically valid because it simulates under a law that satisfies the null; resampling the unrestricted estimate instead is not consistent at the boundary <span class="citation" data-cites="andrewsInconsistencyBootstrapWhen2000">(<a href="#ref-andrewsInconsistencyBootstrapWhen2000" role="doc-biblioref">Andrews 2000</a>)</span>. The full fit inside each replicate must start in the interior of the simplex: a solver started on the null face can stop there, return <span class="math inline">T_b=0</span> and make the test conservative. In the bivariate single-cell benchmark, a start at the vertex chosen by non-negative least squares produced exactly that on 5% of the null bulks (<a href="R1-bivariate-single-cell.html#sec-scb-boundary-results">R1</a>).</p>
 <div style="page-break-after: always;"></div>
 </section></section><section class="section level2"><h2 id="sec-sc-estimated-reference">An estimated, regularised reference covariance<a class="anchor" aria-label="anchor" href="#sec-sc-estimated-reference"></a>
 </h2>

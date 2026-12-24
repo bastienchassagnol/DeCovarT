@@ -73,9 +73,10 @@
     <li><a class="dropdown-item" href="../articles/05-4-mixture-experiments.html"><span class="fa fa-flask-vial"></span> 5.4 · DeCovarT as a mixture model: designed mixture experiments</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Simulation study</h6></li>
-    <li><a class="dropdown-item" href="../articles/R1-bivariate-toy.html"><span class="fa fa-chart-bar"></span> R1-bivariate-toy</a></li>
-    <li><a class="dropdown-item" href="../articles/R3-bivariate-single-cell.html"><span class="fa fa-chart-column"></span> R3-bivariate-single-cell</a></li>
-    <li><a class="dropdown-item" href="../articles/R2-advanced-simulation.html"><span class="fa fa-scale-balanced"></span> R2-advanced-simulation</a></li>
+    <li><a class="dropdown-item" href="../articles/R1-bivariate-single-cell.html"><span class="fa fa-chart-column"></span> R1-bivariate-single-cell</a></li>
+    <li><a class="dropdown-item" href="../articles/R2-bivariate-population.html"><span class="fa fa-chart-bar"></span> R2-bivariate-population</a></li>
+    <li><a class="dropdown-item" href="../articles/R3-advanced-simulation.html"><span class="fa fa-scale-balanced"></span> R3-advanced-simulation</a></li>
+    <li><a class="dropdown-item" href="../articles/R4-simbu-pseudobulk.html"><span class="fa fa-vials"></span> R4-simbu-pseudobulk</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Supplementary appendix</h6></li>
     <li><a class="dropdown-item" href="../articles/S1-identifiability.html"><span class="fa fa-vial"></span> S1 · Identifiability (ch. 1)</a></li>
@@ -114,7 +115,7 @@
       <img src="../logo.svg" class="logo" alt=""><h1>5.3 DeCovarT extensions roadmap: lineages, covariates, modalities and beyond</h1>
 
       <p class="author">Bastien Chassagnol</p>
-      <p class="date">23 Dec 2026</p>
+      <p class="date">24 Dec 2026</p>
 
       <small class="dont-index">Source: <a href="https://github.com/bastienchassagnol/DeCovarT/blob/main/vignettes/05-3-extensions-roadmap.qmd" class="external-link"><code>vignettes/05-3-extensions-roadmap.qmd</code></a></small>
       <div class="d-none name"><code></code></div>
@@ -319,19 +320,19 @@ Table 2: Lineage-aware bulk mRNA deconvolution: constraint regime, enforcing eq
 <script src="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@e1962c53e1a4580d52476ab6b6c5336504022eec/inst/assets/tinytable.js"></script><script>
       // The table is complete without scripts. Only adapt rules to live theme changes.
       if (window.TinyTableRules) {
-        window.TinyTableRules.tables.add("tinytable_ud72u2owbymmb21htey9");
+        window.TinyTableRules.tables.add("tinytable_om4e0jgqv9imbzn991sh");
         window.addEventListener("load", window.TinyTableRules.watch, { once: true });
       }
     </script><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@e1962c53e1a4580d52476ab6b6c5336504022eec/inst/assets/tinytable.css">
 <style>
-    #tinytable_ud72u2owbymmb21htey9 td.tinytable_css_1, #tinytable_ud72u2owbymmb21htey9 th.tinytable_css_1 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
-    #tinytable_ud72u2owbymmb21htey9 td.tt-s2, #tinytable_ud72u2owbymmb21htey9 th.tt-s2 { position: relative; text-align: left }
-    #tinytable_ud72u2owbymmb21htey9 td.tinytable_css_3, #tinytable_ud72u2owbymmb21htey9 th.tinytable_css_3 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
-    #tinytable_ud72u2owbymmb21htey9 td.tinytable_css_4, #tinytable_ud72u2owbymmb21htey9 th.tinytable_css_4 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
-    #tinytable_ud72u2owbymmb21htey9 td.tinytable_css_5, #tinytable_ud72u2owbymmb21htey9 th.tinytable_css_5 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
+    #tinytable_om4e0jgqv9imbzn991sh td.tinytable_css_1, #tinytable_om4e0jgqv9imbzn991sh th.tinytable_css_1 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
+    #tinytable_om4e0jgqv9imbzn991sh td.tt-s2, #tinytable_om4e0jgqv9imbzn991sh th.tt-s2 { position: relative; text-align: left }
+    #tinytable_om4e0jgqv9imbzn991sh td.tinytable_css_3, #tinytable_om4e0jgqv9imbzn991sh th.tinytable_css_3 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
+    #tinytable_om4e0jgqv9imbzn991sh td.tinytable_css_4, #tinytable_om4e0jgqv9imbzn991sh th.tinytable_css_4 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
+    #tinytable_om4e0jgqv9imbzn991sh td.tinytable_css_5, #tinytable_om4e0jgqv9imbzn991sh th.tinytable_css_5 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
     </style>
 <div class="container">
-      <table class="table tinytable" id="tinytable_ud72u2owbymmb21htey9" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
+      <table class="table tinytable" id="tinytable_om4e0jgqv9imbzn991sh" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
 <thead><tr>
 <th scope="col" data-row="0" data-col="1" class="tinytable_css_5">method</th>
                 <th scope="col" data-row="0" data-col="2" class="tinytable_css_3">constraint</th>
@@ -475,12 +476,11 @@ W(\boldsymbol{y}_{\cdot i}-\boldsymbol{\mu}\boldsymbol{p}_{\cdot i})</span> <spa
 <div style="page-break-after: always;"></div>
 </section><section class="section level2"><h2 id="sec-sim-perspectives">Perspectives for the simulations<a class="anchor" aria-label="anchor" href="#sec-sim-perspectives"></a>
 </h2>
-<p>The synthetic scenarios do not yet cover several sources of error. In order of priority:</p>
+<p><a href="R4-simbu-pseudobulk.html">R4</a> sums the counts of real cells, estimates the reference on 12 patients and takes the bulk samples from other patients. Three sources of error remain, in order of priority:</p>
 <ol type="1">
+<li>a between-donor layer <span class="math inline">\boldsymbol\Sigma_{B,j}</span> in the model itself. No fit includes it yet, and <a href="R4-simbu-pseudobulk.html#sec-r4-patients">R4</a> measures what its absence costs;</li>
 <li>a per-gene multiplicative bias <span class="math inline">\tilde b_g</span> on the bulk, which also tests the presence gate of <code>MEAD</code>;</li>
-<li>a between-donor layer <span class="math inline">\boldsymbol\Sigma_{B,j}</span> with a reference that does not see it, and pseudo-bulks built from disjoint donors;</li>
-<li>a count layer, to test the central-limit approximation and the extrinsic-noise correction of <span class="citation" data-cites="fangExtrinsicBiologicalStochasticity2025">Fang and Pachter (<a href="#ref-fangExtrinsicBiologicalStochasticity2025" role="doc-biblioref">2025</a>)</span>;</li>
-<li>an estimated reference instead of the true moments.</li>
+<li>a count simulator fitted to a reference, to separate the central-limit approximation from the other errors on small sums, and to test the extrinsic-noise correction of <span class="citation" data-cites="fangExtrinsicBiologicalStochasticity2025">Fang and Pachter (<a href="#ref-fangExtrinsicBiologicalStochasticity2025" role="doc-biblioref">2025</a>)</span>.</li>
 </ol>
 <p>The nested estimators of <a href="02-3-population-single-cell-bridge.html#sec-bridge-baselines">2.3</a>, from the mean-only fit to the likelihood, isolate the weighting from the covariance score. The share <span class="math inline">f_{\mathrm{cov}}</span> of the covariance-derivative term, rather than the overlap, is the design variable (<a href="04-3-covariance-structures.html#sec-cs-fcov">4.3</a>).</p>
 <section class="level2"><h3 id="sec-between-sample-variability">Between-sample variability<a class="anchor" aria-label="anchor" href="#sec-between-sample-variability"></a>

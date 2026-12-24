@@ -23,7 +23,7 @@ bootstrap_single_cell(
   n_boot = 200L,
   level = 0.95,
   epsilon = 1e-06,
-  itmax = 100L,
+  itmax = 1000L,
   optimiser = c("lbfgsb", "newton", "marquardt"),
   mean_scale = NULL,
   variance_scale = NULL,
@@ -60,7 +60,11 @@ bootstrap_single_cell(
 
 - itmax:
 
-  Maximum number of iterations.
+  Maximum number of iterations, an upper bound that a fit seldom
+  reaches. L-BFGS-B can need several hundred iterations when the
+  reference does not match the bulk sample; a fit that stops at the
+  limit lies below the maximum, returns `convergence = 1` and gives a
+  warning.
 
 - optimiser:
 

@@ -66,14 +66,13 @@ its number of bulk samples) and `status`; RNA-Sieve rows add
 
 MEAD takes `R01` from `MEAD::get_R01(bulk, alpha = 0.1)` on the bulks of
 the scenario and falls back to `R01 = NULL`, recording the route in
-`status`. Its intervals come from
-[`MEAD::get_ci()`](https://rdrr.io/pkg/MEAD/man/get_ci.html). Because
-MEAD divides each reference cell by its total, its `estimate` is the
-share of panel transcripts, which equals the cell fraction only when the
-reference types have equal totals. RNA-Sieve additionally returns the
-Fisher and Godambe intervals recomputed on all genes, because the
-released interval collapses to `[0, 1]` when the averaged Hessian is
-ill-conditioned.
+`status`. Its estimates and intervals
+([`MEAD::get_ci()`](https://rdrr.io/pkg/MEAD/man/get_ci.html)) are on
+the scale of cell proportions, as in
+[`deconvolute_mead()`](https://bastienchassagnol.github.io/DeCovarT/reference/deconvolute_mead.md).
+RNA-Sieve additionally returns the Fisher and Godambe intervals
+recomputed on all genes, because the released interval collapses to
+`[0, 1]` when the averaged Hessian is ill-conditioned.
 
 ## See also
 

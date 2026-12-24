@@ -523,15 +523,12 @@ are in Appendix C of the CardamomOT comparison note.
 | SCDC ([Dong et al. 2021](#ref-dongSCDCBulkGene2021)) | cells with a questionable type or low quality removed (p. 9) | genes with zero counts in every sample (p. 9) | none | ENSEMBLE over references (p. 3) | W-NNLS, maximal-variance weights clipped at the 15th/85th percentiles (p. 10) |
 | RCTD ([Cable et al. 2022](#ref-cableRobustDecompositionCell2022a)) | spots ≥ 100 UMI (p. 9) | mean above 0.0625 counts per 500 (p. 7) | log-fold change ≥ 0.5 against the other types, no test (p. 7) | gene-wise platform random effect (pp. 3, 6) | Poisson–lognormal GLMM (p. 6) |
 | cellGeometry ([Lau et al. 2026](#ref-lauCellGeometryUltrafastSinglecell2026)) | — | low-expression filter on the reference means (p. 5) | smallest angle between the sphere-scaled gene vector and the axis of its type (p. 5) | genes with extreme Studentised residuals removed over several passes (pp. 11, 30–31) | equal gene weights after sphere scaling; spillover compensation (pp. 6, 22–24) |
-| CardamomOT 2.0.0 (Maugé & Ventre 2026) | paper: —; code: per-cell depth factor, no cell removed | paper: gene sets of earlier studies (p. 32); code: no mitochondrial, ribosomal or non-coding genes | code: W_1 and entropy terminals, round robin of per-type Wilcoxon tests, NB separability, Steiner closure | not applicable (no bulk) | NB-mixture likelihood, \ell_1 towards a prior network (Eq. 10, p. 9) |
+| CardamomOT 2.0.0 ([Maugé and Ventre 2026](#ref-maugeCardamomOTMechanisticOptimal2026)) | paper: —; code: per-cell depth factor, no cell removed | paper: gene sets of earlier studies (p. 32); code: no mitochondrial, ribosomal or non-coding genes | code: W_1 and entropy terminals, round robin of per-type Wilcoxon tests, NB separability, Steiner closure | not applicable (no bulk) | NB-mixture likelihood, \ell_1 towards a prior network (Eq. 10, p. 9) |
 
 Table 2: Gene selection in second-generation deconvolution methods, by
 tier. CardamomOT is a network-inference method, included for its gene
 selection; its code facts are from release 2.0.0
 (<https://github.com/eliasventre/CardamomOT>).
-
-TODO-cite: Maugé & Ventre 2026, CardamomOT, PLoS Comput. Biol.
-22(10):e1014838, doi:10.1371/journal.pcbi.1014838
 
 DeCovarT builds on these methods in three ways.
 
@@ -2291,15 +2288,12 @@ drive the fit (our remark, not checked by simulation).
 Every statement above tests D\_{gi} against the spread allowed by A3:
 the same per-cell mean on both platforms. A full-length bulk library
 yields reads in proportion to the number of molecules times the
-transcript length, whereas a 3′ UMI library counts molecules TODO-cite:
-Oshlack & Wakefield 2009, Transcript length bias in RNA-seq data
-confounds systems biology, Biology Direct 4:14,
-doi:10.1186/1745-6150-4-14. Full-length single-cell protocols show the
-same length bias as bulk RNA-seq, and UMI protocols do not TODO-cite:
-Phipson, Zappia & Oshlack 2017, Gene length and detection bias in single
-cell RNA sequencing protocols, F1000Research 6:595,
-doi:10.12688/f1000research.11290.1. Between such a bulk and a 3′
-reference, A3 therefore fails gene by gene, and so do the tail
+transcript length, whereas a 3′ UMI library counts molecules ([Oshlack
+and Wakefield 2009](#ref-oshlackTranscriptLengthBias2009)). Full-length
+single-cell protocols show the same length bias as bulk RNA-seq, and UMI
+protocols do not ([Phipson et al.
+2017](#ref-phipsonGeneLengthDetection2017)). Between such a bulk and a
+3′ reference, A3 therefore fails gene by gene, and so do the tail
 statements. The relaxed mean is
 
 \operatorname{E}\Bigl(\frac{\tilde y\_{gi}}{a_i}\Bigr) =\tilde
@@ -3141,7 +3135,8 @@ et al. 2025](#ref-rodriguezMierUnifyingMultisample2025)). Their outputs
 depend on the prior network and are hypotheses; they do not replace the
 criteria of [Section 7.4](#sec-fs-multivariate). CardamomOT makes the
 same point about its own input: the selected gene set acts as prior
-information (Maugé & Ventre 2026, p. 27).
+information ([Maugé and Ventre 2026,
+27](#ref-maugeCardamomOTMechanisticOptimal2026)).
 
 ### 7.7 Validation agenda
 
@@ -3929,6 +3924,12 @@ Mathys, Hansruedi, Jose Davila-Velderrain, Zhuyu Peng, et al. 2019.
 ‘Single-Cell Transcriptomic Analysis of Alzheimer’s Disease’. *Nature*
 570. <https://doi.org/10.1038/s41586-019-1195-2>.
 
+Maugé, Yann, and Elias Ventre. 2026. ‘CardamomOT: A Mechanistic Optimal
+Transport-Based Framework for Gene Regulatory Network Inference,
+Trajectory Reconstruction and Generative Modeling’. *PLOS Computational
+Biology* 22 (10): e1014838.
+<https://doi.org/10.1371/journal.pcbi.1014838>.
+
 Melnykov, Volodymyr, Wei-Chen Chen, and Ranjan Maitra. 2012. ‘MixSim: An
 R Package for Simulating Data to Study Performance of Clustering
 Algorithms’. *Journal of Statistical Software* 51.
@@ -3953,8 +3954,17 @@ Novoa-del-Toro, Elva María, Efrén Mezura-Montes, Matthieu Vignes, et al.
 Multiplex Biological Networks’. *PLOS Computational Biology* 17 (8):
 e1009263. <https://doi.org/10.1371/journal.pcbi.1009263>.
 
+Oshlack, Alicia, and Matthew J Wakefield. 2009. ‘Transcript Length Bias
+in RNA-seq Data Confounds Systems Biology’. *Biology Direct* 4 (1): 14.
+<https://doi.org/10.1186/1745-6150-4-14>.
+
 Pearl, Judea. 1988. *Probabilistic Reasoning in Intelligent Systems:
 Networks of Plausible Inference*. Morgan Kaufmann.
+
+Phipson, Belinda, Luke Zappia, and Alicia Oshlack. 2017. ‘Gene Length
+and Detection Bias in Single Cell RNA Sequencing Protocols’.
+*F1000Research* 6: 595.
+<https://doi.org/10.12688/f1000research.11290.1>.
 
 Pukelsheim, Friedrich. 2006. *Optimal Design of Experiments*. Society
 for Industrial; Applied Mathematics.

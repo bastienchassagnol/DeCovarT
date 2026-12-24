@@ -139,31 +139,41 @@ a target overlap.
 
 ### Simulation study
 
-The simulation scenarios of the DeCovarT article. **R1-bivariate-toy**
-(J = 2, G = 2): factorial sweep of gene–gene correlation, mean distance,
-and composition. **R3-bivariate-single-cell** (J = 2, G = 2): known
-technical scales (oracle or nominal cell count), three cell counts per
-bulk, the same correlation sweep, three optimisers.
-**R2-advanced-simulation** (J = 4, G = 40 to 160): population and
-single-cell laws on the same means, compositions and covariances. The
+The simulations of the DeCovarT article, in the order of the paper and
+of its supplement. **R1-bivariate-single-cell** (J = 2, G = 2): the
+single-cell law, known scale factors (oracle or nominal cell count),
+three cell counts per bulk, a sweep of gene–gene correlations, three
+optimisers. **R2-bivariate-population** (J = 2, G = 2): the same sweep
+of correlation, mean distance and composition under the population law.
+**R3-advanced-simulation** (J = 4, G = 40 to 160): two pairs of sister
+cell types, and a ladder of estimators from least squares to the full
+single-cell likelihood, fitted on the same bulks.
+**R4-simbu-pseudobulk** (J = 8 and 16, G = 500): pseudo-bulks drawn from
+the annotated cells of a colorectal cancer atlas, 18 methods. The
 numbers are those of the article’s Results subsections.
 
-- [R1-bivariate-toy](https://bastienchassagnol.github.io/DeCovarT/articles/R1-bivariate-toy.md):
+- [R1-bivariate-single-cell](https://bastienchassagnol.github.io/DeCovarT/articles/R1-bivariate-single-cell.md):
 
-  A two-gene, two-type simulation used as a toy benchmark.
-
-- [R3-bivariate-single-cell](https://bastienchassagnol.github.io/DeCovarT/articles/R3-bivariate-single-cell.md):
-
-  The two-gene, two-type toy of R1-bivariate-toy rebuilt on the
+  The two-gene, two-type toy of R2-bivariate-population rebuilt on the
   single-cell model: same means, compositions and correlations, fixed
   cell counts, known technical scales.
 
-- [R2-advanced-simulation](https://bastienchassagnol.github.io/DeCovarT/articles/R2-advanced-simulation.md):
+- [R2-bivariate-population](https://bastienchassagnol.github.io/DeCovarT/articles/R2-bivariate-population.md):
+
+  A two-gene, two-type simulation used as a toy benchmark.
+
+- [R3-advanced-simulation](https://bastienchassagnol.github.io/DeCovarT/articles/R3-advanced-simulation.md):
 
   Four cell types in two pairs, one contrast informed mostly by the
   covariance, one mostly by the means, one by the means alone: a ladder
   of estimators from least squares to the full single-cell likelihood,
   fitted on the same bulks.
+
+- [R4-simbu-pseudobulk](https://bastienchassagnol.github.io/DeCovarT/articles/R4-simbu-pseudobulk.md):
+
+  Bulk samples of known composition, summed from the annotated cells of
+  a colorectal cancer atlas: 18 scenarios, 18 methods, and what remains
+  of the accuracy when the reference comes from other patients.
 
 ### Supplementary appendix
 

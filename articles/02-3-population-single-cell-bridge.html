@@ -73,9 +73,10 @@
     <li><a class="dropdown-item" href="../articles/05-4-mixture-experiments.html"><span class="fa fa-flask-vial"></span> 5.4 · DeCovarT as a mixture model: designed mixture experiments</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Simulation study</h6></li>
-    <li><a class="dropdown-item" href="../articles/R1-bivariate-toy.html"><span class="fa fa-chart-bar"></span> R1-bivariate-toy</a></li>
-    <li><a class="dropdown-item" href="../articles/R3-bivariate-single-cell.html"><span class="fa fa-chart-column"></span> R3-bivariate-single-cell</a></li>
-    <li><a class="dropdown-item" href="../articles/R2-advanced-simulation.html"><span class="fa fa-scale-balanced"></span> R2-advanced-simulation</a></li>
+    <li><a class="dropdown-item" href="../articles/R1-bivariate-single-cell.html"><span class="fa fa-chart-column"></span> R1-bivariate-single-cell</a></li>
+    <li><a class="dropdown-item" href="../articles/R2-bivariate-population.html"><span class="fa fa-chart-bar"></span> R2-bivariate-population</a></li>
+    <li><a class="dropdown-item" href="../articles/R3-advanced-simulation.html"><span class="fa fa-scale-balanced"></span> R3-advanced-simulation</a></li>
+    <li><a class="dropdown-item" href="../articles/R4-simbu-pseudobulk.html"><span class="fa fa-vials"></span> R4-simbu-pseudobulk</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Supplementary appendix</h6></li>
     <li><a class="dropdown-item" href="../articles/S1-identifiability.html"><span class="fa fa-vial"></span> S1 · Identifiability (ch. 1)</a></li>
@@ -114,7 +115,7 @@
       <img src="../logo.svg" class="logo" alt=""><h1>2.3 Population and single-cell DeCovarT: one model class, two generative mechanisms</h1>
 
       <p class="author">Bastien Chassagnol</p>
-      <p class="date">23 Dec 2026</p>
+      <p class="date">24 Dec 2026</p>
 
       <small class="dont-index">Source: <a href="https://github.com/bastienchassagnol/DeCovarT/blob/main/vignettes/02-3-population-single-cell-bridge.qmd" class="external-link"><code>vignettes/02-3-population-single-cell-bridge.qmd</code></a></small>
       <div class="d-none name"><code></code></div>
@@ -146,8 +147,8 @@
 <blockquote>
 <p><strong>Notation used in this vignette</strong></p>
 <p>A symbol absent from these groups is defined in this vignette, with one meaning. The full table is the <a href="notation.html">notation article</a>.</p>
-<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="4ccb44dc-0de4-4377-85e2-6e42231b605b">
-<div id="4ccb44dc-0de4-4377-85e2-6e42231b605b" class="cell" data-tags="[&quot;notation-indices&quot;,&quot;embed&quot;]">
+<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="190a943e-95f8-4a10-b483-647f8051bffe">
+<div id="190a943e-95f8-4a10-b483-647f8051bffe" class="cell" data-tags="[&quot;notation-indices&quot;,&quot;embed&quot;]">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="table caption-top">
 <caption>Indices. The scalar <span class="math inline">R</span> is the number of reference donors.</caption>
@@ -192,8 +193,8 @@
 </div>
 </div>
 </div>
-<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="d62897f8-6593-4f27-b39e-43f23cab5fe3">
-<div id="d62897f8-6593-4f27-b39e-43f23cab5fe3" class="cell" data-tags="[&quot;notation-ratios&quot;,&quot;embed&quot;]">
+<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="54795ef2-1d22-483e-ab63-2da123c9a3c9">
+<div id="54795ef2-1d22-483e-ab63-2da123c9a3c9" class="cell" data-tags="[&quot;notation-ratios&quot;,&quot;embed&quot;]">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="table caption-top">
 <caption>Cell fractions and transcript fractions.</caption>
@@ -247,8 +248,8 @@
 </div>
 </div>
 </div>
-<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="4755429d-2689-4a07-891a-0732593c337f">
-<div id="4755429d-2689-4a07-891a-0732593c337f" class="cell" data-tags="[&quot;notation-means&quot;,&quot;embed&quot;]">
+<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="baad9195-0659-4ff1-bff2-091ae65b713b">
+<div id="baad9195-0659-4ff1-bff2-091ae65b713b" class="cell" data-tags="[&quot;notation-means&quot;,&quot;embed&quot;]">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="table caption-top">
 <caption>Purified profiles and per-cell means of raw counts.</caption>
@@ -299,8 +300,8 @@
 </div>
 </div>
 </div>
-<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="735fbf5f-3da2-4ac6-b3bf-928f0d715f8c">
-<div id="735fbf5f-3da2-4ac6-b3bf-928f0d715f8c" class="cell" data-tags="[&quot;notation-biological&quot;,&quot;embed&quot;]">
+<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="c5c0c983-fc3d-4434-87fe-02006a79b3d3">
+<div id="c5c0c983-fc3d-4434-87fe-02006a79b3d3" class="cell" data-tags="[&quot;notation-biological&quot;,&quot;embed&quot;]">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="table caption-top">
 <caption>Gene–gene covariance within a type, and variation across donors or types.</caption>
@@ -387,8 +388,8 @@
 </div>
 </div>
 </div>
-<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="d4da2acb-36ce-4864-8992-8ee354ebb4e5">
-<div id="d4da2acb-36ce-4864-8992-8ee354ebb4e5" class="cell" data-tags="[&quot;notation-bulk&quot;,&quot;embed&quot;]">
+<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="817dc91b-7c10-4b4f-9561-dddc27fc2fa9">
+<div id="817dc91b-7c10-4b4f-9561-dddc27fc2fa9" class="cell" data-tags="[&quot;notation-bulk&quot;,&quot;embed&quot;]">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="table caption-top">
 <caption>The bulk profile and the two reference paradigms. Neither is a gold-standard reference.</caption>
@@ -577,7 +578,7 @@ Figure 1: The two DeCovarT laws as members of one class. Solid arrows read “i
 \boldsymbol V_{\mathrm{hier}}(\boldsymbol p;n)=\boldsymbol S_B(\boldsymbol p)+\frac1n\boldsymbol S_W(\boldsymbol p)
 \longrightarrow\boldsymbol V_{\mathrm{pop}}(\boldsymbol p)\qquad(n\to\infty)
 \tag{4}</span></span></p>
-<p>at every composition, not only at an anchor (<!-- chk: V52b -->ledger V52b). The population model is the large-<span class="math inline">n</span> limit of the hierarchical one, and the single-cell model is its <span class="math inline">\boldsymbol\Sigma_{B,j}=\boldsymbol 0</span> case. The advanced simulation experiment (<a href="R2-advanced-simulation.html">R2-advanced-simulation</a>) fits the single-cell law only; the hierarchical bridge is a perspective (<a href="S9-hierarchical-bridge-scenario.html">S9</a>).</p>
+<p>at every composition, not only at an anchor (<!-- chk: V52b -->ledger V52b). The population model is the large-<span class="math inline">n</span> limit of the hierarchical one, and the single-cell model is its <span class="math inline">\boldsymbol\Sigma_{B,j}=\boldsymbol 0</span> case. The advanced simulation experiment (<a href="R3-advanced-simulation.html">R3-advanced-simulation</a>) fits the single-cell law only; the hierarchical bridge is a perspective (<a href="S9-hierarchical-bridge-scenario.html">S9</a>).</p>
 <div id="fig-variance-bridge" class="quarto-float quarto-figure quarto-figure-center" alt="Diagram. A top box, the hierarchical law with covariance S_B of p plus S_W of p over n, leads by solid arrows to two boxes: the population law, sum of p_j squared Sigma_B j, with derivative 2 p_j Sigma_B j, reached as n tends to infinity; and the single-cell law, sum of p_j Sigma_W j over n, with derivative Sigma_W j over n, reached when Sigma_B is zero. Dashed arrows from both lead to a bottom box: the anchor Sigma_W j equals n p0 j Sigma_B j gives equal covariances at p0 with derivatives in the ratio one to two.">
 <figure class="quarto-float quarto-float-fig"><div aria-describedby="fig-variance-bridge-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="figures/tikz/fig-variance-bridge.svg" alt="Diagram. A top box, the hierarchical law with covariance S_B of p plus S_W of p over n, leads by solid arrows to two boxes: the population law, sum of p_j squared Sigma_B j, with derivative 2 p_j Sigma_B j, reached as n tends to infinity; and the single-cell law, sum of p_j Sigma_W j over n, with derivative Sigma_W j over n, reached when Sigma_B is zero. Dashed arrows from both lead to a bottom box: the anchor Sigma_W j equals n p0 j Sigma_B j gives equal covariances at p0 with derivatives in the ratio one to two.">

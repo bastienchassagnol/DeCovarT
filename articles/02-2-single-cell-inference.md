@@ -754,7 +754,7 @@ solver started on the null face can stop there, return T_b=0 and make
 the test conservative. In the bivariate single-cell benchmark, a start
 at the vertex chosen by non-negative least squares produced exactly that
 on 5% of the null bulks
-([R3](https://bastienchassagnol.github.io/DeCovarT/articles/R3-bivariate-single-cell.html#sec-scb-boundary-results)).
+([R1](https://bastienchassagnol.github.io/DeCovarT/articles/R1-bivariate-single-cell.html#sec-scb-boundary-results)).
 
 ## An estimated, regularised reference covariance
 

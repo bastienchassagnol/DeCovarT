@@ -175,7 +175,9 @@ recovering sample-specific latents is a Bayesian / MAP problem
 - `deconvolute_ratios_deconrnaseq()`: Equality- and
   inequality-constrained least squares on the simplex
   ([`limSolve::lsei()`](https://rdrr.io/pkg/limSolve/man/lsei.html)), in
-  the spirit of `deconRNASeq`.
+  the spirit of `deconRNASeq`. When the default solver of `lsei()`
+  reports an error, which happens with many cell types of close
+  profiles, its quadratic-programming solver is used (`type = 2`).
 
 - `deconvolute_ratios_simulated_annealing()`: Simulated annealing on ILR
   coordinates \\\boldsymbol{z}\\

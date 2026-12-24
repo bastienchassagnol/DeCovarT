@@ -17,7 +17,8 @@ deconvolute_rnasieve(
   intervals = TRUE,
   level = 0.95,
   trim_percent = 0,
-  gene_thresh = 0
+  gene_thresh = 0,
+  interval = c("godambe", "released", "fisher")
 )
 ```
 
@@ -39,8 +40,8 @@ deconvolute_rnasieve(
 
 - intervals:
 
-  Logical. Attach the released marginal intervals as the attributes
-  `lower` and `upper`? Default `TRUE`.
+  Logical. Attach marginal intervals as the attributes `lower` and
+  `upper`? Default `TRUE`.
 
 - level:
 
@@ -58,6 +59,11 @@ deconvolute_rnasieve(
   is kept when it is detected in more than this fraction of the cells of
   at least one type. Default `0` (no filter); `0.2` is the default of
   `rnasieve`. The proportions then rest on the kept genes only.
+
+- interval:
+
+  Variance of the intervals: `"godambe"` (default), `"released"` or
+  `"fisher"`, see Details.
 
 ## Value
 
@@ -79,9 +85,11 @@ proportion update of `rnasieve` 0.1.4, whose constraints are passed to
 raises an error the package swallows, so the proportions never leave
 their start. When the averaged Hessian is ill-conditioned (condition
 number of 1e6 or more), `rnasieve` subsamples genes and the released
-interval can collapse to `[0, 1]`; use
-[`run_competitor_batch()`](https://bastienchassagnol.github.io/DeCovarT/reference/run_competitor_batch.md)
-for the Fisher and Godambe intervals recomputed on all genes.
+interval can collapse to `[0, 1]`. The default interval is therefore the
+asymptotic Gaussian interval of the paper, with the Godambe (sandwich)
+variance computed on all genes; `interval = "released"` returns the one
+of the package, and `"fisher"` the one of the inverse empirical Fisher
+information.
 
 ## See also
 

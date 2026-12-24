@@ -46,9 +46,10 @@
     <li><a class="dropdown-item" href="../articles/05-4-mixture-experiments.html"><span class="fa fa-flask-vial"></span> 5.4 · DeCovarT as a mixture model: designed mixture experiments</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Simulation study</h6></li>
-    <li><a class="dropdown-item" href="../articles/R1-bivariate-toy.html"><span class="fa fa-chart-bar"></span> R1-bivariate-toy</a></li>
-    <li><a class="dropdown-item" href="../articles/R3-bivariate-single-cell.html"><span class="fa fa-chart-column"></span> R3-bivariate-single-cell</a></li>
-    <li><a class="dropdown-item" href="../articles/R2-advanced-simulation.html"><span class="fa fa-scale-balanced"></span> R2-advanced-simulation</a></li>
+    <li><a class="dropdown-item" href="../articles/R1-bivariate-single-cell.html"><span class="fa fa-chart-column"></span> R1-bivariate-single-cell</a></li>
+    <li><a class="dropdown-item" href="../articles/R2-bivariate-population.html"><span class="fa fa-chart-bar"></span> R2-bivariate-population</a></li>
+    <li><a class="dropdown-item" href="../articles/R3-advanced-simulation.html"><span class="fa fa-scale-balanced"></span> R3-advanced-simulation</a></li>
+    <li><a class="dropdown-item" href="../articles/R4-simbu-pseudobulk.html"><span class="fa fa-vials"></span> R4-simbu-pseudobulk</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Supplementary appendix</h6></li>
     <li><a class="dropdown-item" href="../articles/S1-identifiability.html"><span class="fa fa-vial"></span> S1 · Identifiability (ch. 1)</a></li>
@@ -153,14 +154,16 @@
       </dd></dl></div>
     <div class="section ">
       <h3>Simulation study</h3>
-      <div class="section-desc"><p>The simulation scenarios of the DeCovarT article. <strong>R1-bivariate-toy</strong> (J = 2, G = 2): factorial sweep of gene–gene correlation, mean distance, and composition. <strong>R3-bivariate-single-cell</strong> (J = 2, G = 2): known technical scales (oracle or nominal cell count), three cell counts per bulk, the same correlation sweep, three optimisers. <strong>R2-advanced-simulation</strong> (J = 4, G = 40 to 160): population and single-cell laws on the same means, compositions and covariances. The numbers are those of the article’s Results subsections.</p></div>
+      <div class="section-desc"><p>The simulations of the DeCovarT article, in the order of the paper and of its supplement. <strong>R1-bivariate-single-cell</strong> (J = 2, G = 2): the single-cell law, known scale factors (oracle or nominal cell count), three cell counts per bulk, a sweep of gene–gene correlations, three optimisers. <strong>R2-bivariate-population</strong> (J = 2, G = 2): the same sweep of correlation, mean distance and composition under the population law. <strong>R3-advanced-simulation</strong> (J = 4, G = 40 to 160): two pairs of sister cell types, and a ladder of estimators from least squares to the full single-cell likelihood, fitted on the same bulks. <strong>R4-simbu-pseudobulk</strong> (J = 8 and 16, G = 500): pseudo-bulks drawn from the annotated cells of a colorectal cancer atlas, 18 methods. The numbers are those of the article’s Results subsections.</p></div>
 
-      <dl><dt><a href="R1-bivariate-toy.html">R1-bivariate-toy</a></dt>
+      <dl><dt><a href="R1-bivariate-single-cell.html">R1-bivariate-single-cell</a></dt>
+        <dd><p>The two-gene, two-type toy of R2-bivariate-population rebuilt on the single-cell model: same means, compositions and correlations, fixed cell counts, known technical scales.</p>
+        </dd><dt><a href="R2-bivariate-population.html">R2-bivariate-population</a></dt>
         <dd><p>A two-gene, two-type simulation used as a toy benchmark.</p>
-        </dd><dt><a href="R3-bivariate-single-cell.html">R3-bivariate-single-cell</a></dt>
-        <dd><p>The two-gene, two-type toy of R1-bivariate-toy rebuilt on the single-cell model: same means, compositions and correlations, fixed cell counts, known technical scales.</p>
-        </dd><dt><a href="R2-advanced-simulation.html">R2-advanced-simulation</a></dt>
+        </dd><dt><a href="R3-advanced-simulation.html">R3-advanced-simulation</a></dt>
         <dd><p>Four cell types in two pairs, one contrast informed mostly by the covariance, one mostly by the means, one by the means alone: a ladder of estimators from least squares to the full single-cell likelihood, fitted on the same bulks.</p>
+        </dd><dt><a href="R4-simbu-pseudobulk.html">R4-simbu-pseudobulk</a></dt>
+        <dd><p>Bulk samples of known composition, summed from the annotated cells of a colorectal cancer atlas: 18 scenarios, 18 methods, and what remains of the accuracy when the reference comes from other patients.</p>
       </dd></dl></div>
     <div class="section ">
       <h3>Supplementary appendix</h3>

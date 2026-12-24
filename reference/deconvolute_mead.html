@@ -70,9 +70,10 @@ measure the precision of the mean, not donor variation."><meta property="og:imag
     <li><a class="dropdown-item" href="../articles/05-4-mixture-experiments.html"><span class="fa fa-flask-vial"></span> 5.4 · DeCovarT as a mixture model: designed mixture experiments</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Simulation study</h6></li>
-    <li><a class="dropdown-item" href="../articles/R1-bivariate-toy.html"><span class="fa fa-chart-bar"></span> R1-bivariate-toy</a></li>
-    <li><a class="dropdown-item" href="../articles/R3-bivariate-single-cell.html"><span class="fa fa-chart-column"></span> R3-bivariate-single-cell</a></li>
-    <li><a class="dropdown-item" href="../articles/R2-advanced-simulation.html"><span class="fa fa-scale-balanced"></span> R2-advanced-simulation</a></li>
+    <li><a class="dropdown-item" href="../articles/R1-bivariate-single-cell.html"><span class="fa fa-chart-column"></span> R1-bivariate-single-cell</a></li>
+    <li><a class="dropdown-item" href="../articles/R2-bivariate-population.html"><span class="fa fa-chart-bar"></span> R2-bivariate-population</a></li>
+    <li><a class="dropdown-item" href="../articles/R3-advanced-simulation.html"><span class="fa fa-scale-balanced"></span> R3-advanced-simulation</a></li>
+    <li><a class="dropdown-item" href="../articles/R4-simbu-pseudobulk.html"><span class="fa fa-vials"></span> R4-simbu-pseudobulk</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Supplementary appendix</h6></li>
     <li><a class="dropdown-item" href="../articles/S1-identifiability.html"><span class="fa fa-vial"></span> S1 · Identifiability (ch. 1)</a></li>
@@ -129,7 +130,9 @@ measure the precision of the mean, not donor variation.</p>
 <span>  <span class="va">reference_counts</span>,</span>
 <span>  <span class="va">cell_type</span>,</span>
 <span>  <span class="va">individual</span>,</span>
-<span>  <span class="va">mean_signature_matrix</span></span>
+<span>  <span class="va">mean_signature_matrix</span>,</span>
+<span>  intervals <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  level <span class="op">=</span> <span class="fl">0.95</span></span>
 <span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu">pseudo_individuals</span><span class="op">(</span></span>
@@ -168,6 +171,15 @@ per cell; its column sums give the conversion from transcript shares
 to cell proportions, and its column names fix the types.</p></dd>
 
 
+<dt id="arg-intervals">intervals<a class="anchor" aria-label="anchor" href="#arg-intervals"></a></dt>
+<dd><p>Logical. Attach the intervals of MEAD as the attributes
+<code>lower</code> and <code>upper</code>? Default <code>FALSE</code>.</p></dd>
+
+
+<dt id="arg-level">level<a class="anchor" aria-label="anchor" href="#arg-level"></a></dt>
+<dd><p>Confidence level of the intervals. Default <code>0.95</code>.</p></dd>
+
+
 <dt id="arg-n-pseudo">n_pseudo<a class="anchor" aria-label="anchor" href="#arg-n-pseudo"></a></dt>
 <dd><p>Number of pseudo-individuals. Default <code>4L</code>.</p></dd>
 
@@ -187,8 +199,7 @@ draws. Default <code>sort(unique(cell_type))</code>.</p></dd>
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>A numeric types x samples matrix of cell proportions (rows in
 the order of <code>colnames(mean_signature_matrix)</code>) with the attribute
-<code>note</code>. The intervals of MEAD refer to transcript shares and are not
-returned here; <code><a href="run_competitor_batch.html">run_competitor_batch()</a></code> returns them.</p>
+<code>note</code>, and <code>lower</code> and <code>upper</code> when <code>intervals = TRUE</code>.</p>
 <p><code>pseudo_individuals()</code> returns an integer vector in
 <code>seq_len(n_pseudo)</code>, one label per cell; pass it, pasted to a prefix,
 as <code>individual</code>. A cell whose type is not in <code>types</code> gets <code>0</code>.</p>
@@ -202,8 +213,12 @@ of <code>mean_signature_matrix</code>:
 <code>p_j = (q_j / s_j) / sum_k (q_k / s_k)</code>. Cells with no count on the
 panel are dropped by MEAD and counted in the note. MEAD weights genes by
 their variance between individuals, so it needs several individuals per
-type; when the reference has a single donor, split the cells at random
-into pseudo-individuals first (they differ by sampling noise only).</p>
+type and stops when the reference has a single one.</p>
+<p>With <code>intervals = TRUE</code>, the interval is the one of <code><a href="https://rdrr.io/pkg/MEAD/man/get_ci.html" class="external-link">MEAD::get_ci()</a></code>:
+normal quantiles around the estimate with the sandwich standard error of
+Theorem 3 of the paper, clipped to <code>[0, 1]</code>. It is computed on the scale
+of cell proportions, by scaling the estimated signature by <code>s_j</code> before
+the estimation step, so that the delta method of MEAD applies to <code>p</code>.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>

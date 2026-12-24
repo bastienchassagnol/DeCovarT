@@ -30,7 +30,7 @@ library(DeCovarT)
 >   ([`fixed_cell_counts()`](https://bastienchassagnol.github.io/DeCovarT/reference/fixed_cell_counts.md)).
 >
 > The questions it asked are now split. The advanced simulation
-> ([R2-advanced-simulation](https://bastienchassagnol.github.io/DeCovarT/articles/R2-advanced-simulation.md))
+> ([R3-advanced-simulation](https://bastienchassagnol.github.io/DeCovarT/articles/R3-advanced-simulation.md))
 > measures, at fixed composition, known scales and a designed covariance
 > share of the information, what each estimator gains from the
 > covariance; the technical factors become the stress test planned in
@@ -342,7 +342,7 @@ render_figure_from_data("ci_width_forest", plot_data, "output/fig06")
 ```
 
 The books follow those of the [bivariate
-toy](https://bastienchassagnol.github.io/DeCovarT/articles/R1-bivariate-toy.html#sec-bivariate-viz),
+toy](https://bastienchassagnol.github.io/DeCovarT/articles/R2-bivariate-population.html#sec-bivariate-viz),
 with these changes:
 
 - five density books describe the reference instead of the two-gene
@@ -413,7 +413,7 @@ Table 6: Median per-bulk RMSE of the composition.
 - With 20 or 200 genes the mean part of the Fisher information
   dominates, so the covariance-aware fits beat NNLS by a few per cent
   only (the bivariate toy,
-  [R3-bivariate-single-cell](https://bastienchassagnol.github.io/DeCovarT/articles/R3-bivariate-single-cell.md),
+  [R1-bivariate-single-cell](https://bastienchassagnol.github.io/DeCovarT/articles/R1-bivariate-single-cell.md),
   isolates the regime where the covariance part matters). The value of
   the likelihood here is the interval: a variance scale estimated from
   G=20 genes is biased by (G-J)/G=0.8, and only the REML-calibrated
@@ -448,7 +448,7 @@ Table 6: Median per-bulk RMSE of the composition.
 ## Technical stress test on top of the advanced simulation (perspective)
 
 Not run. The stress test reuses the design of the advanced simulation
-([R2-advanced-simulation](https://bastienchassagnol.github.io/DeCovarT/articles/R2-advanced-simulation.md)):
+([R3-advanced-simulation](https://bastienchassagnol.github.io/DeCovarT/articles/R3-advanced-simulation.md)):
 its genes, types, mean profiles, compositions and covariances, bulks at
 fixed composition, and common random numbers between arms. It switches
 the technical factors back on one at a time, so that each loss can be
@@ -504,9 +504,9 @@ information in
 ### See also
 
 - [Advanced simulation
-  experiment](https://bastienchassagnol.github.io/DeCovarT/articles/R2-advanced-simulation.md)
+  experiment](https://bastienchassagnol.github.io/DeCovarT/articles/R3-advanced-simulation.md)
 - [Bivariate toy on the single-cell
-  model](https://bastienchassagnol.github.io/DeCovarT/articles/R3-bivariate-single-cell.md)
+  model](https://bastienchassagnol.github.io/DeCovarT/articles/R1-bivariate-single-cell.md)
 - Single-cell model and its fit: [generative model and
   optimisation](https://bastienchassagnol.github.io/DeCovarT/articles/02-1-single-cell-generative-optimisation.md)
 - Single-cell intervals and tests:

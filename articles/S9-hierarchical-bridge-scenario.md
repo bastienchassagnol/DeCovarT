@@ -4,7 +4,7 @@
 >
 > A design, not a run: no result is reported. The first advanced
 > simulation (version 3 of
-> [R2-advanced-simulation](https://bastienchassagnol.github.io/DeCovarT/articles/R2-advanced-simulation.md))
+> [R3-advanced-simulation](https://bastienchassagnol.github.io/DeCovarT/articles/R3-advanced-simulation.md))
 > compared the population and single-cell laws by making their
 > covariances equal at one anchor composition; the current one fits the
 > single-cell law alone. This appendix plans the second comparison: a

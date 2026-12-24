@@ -56,9 +56,10 @@ updated reference is used; the final cell-type fractions are returned."><meta pr
     <li><a class="dropdown-item" href="../articles/05-4-mixture-experiments.html"><span class="fa fa-flask-vial"></span> 5.4 · DeCovarT as a mixture model: designed mixture experiments</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Simulation study</h6></li>
-    <li><a class="dropdown-item" href="../articles/R1-bivariate-toy.html"><span class="fa fa-chart-bar"></span> R1-bivariate-toy</a></li>
-    <li><a class="dropdown-item" href="../articles/R3-bivariate-single-cell.html"><span class="fa fa-chart-column"></span> R3-bivariate-single-cell</a></li>
-    <li><a class="dropdown-item" href="../articles/R2-advanced-simulation.html"><span class="fa fa-scale-balanced"></span> R2-advanced-simulation</a></li>
+    <li><a class="dropdown-item" href="../articles/R1-bivariate-single-cell.html"><span class="fa fa-chart-column"></span> R1-bivariate-single-cell</a></li>
+    <li><a class="dropdown-item" href="../articles/R2-bivariate-population.html"><span class="fa fa-chart-bar"></span> R2-bivariate-population</a></li>
+    <li><a class="dropdown-item" href="../articles/R3-advanced-simulation.html"><span class="fa fa-scale-balanced"></span> R3-advanced-simulation</a></li>
+    <li><a class="dropdown-item" href="../articles/R4-simbu-pseudobulk.html"><span class="fa fa-vials"></span> R4-simbu-pseudobulk</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Supplementary appendix</h6></li>
     <li><a class="dropdown-item" href="../articles/S1-identifiability.html"><span class="fa fa-vial"></span> S1 · Identifiability (ch. 1)</a></li>
@@ -108,7 +109,10 @@ updated reference is used; the final cell-type fractions are returned.</p>
 <span>  <span class="va">reference_counts</span>,</span>
 <span>  <span class="va">cell_type</span>,</span>
 <span>  n_cores <span class="op">=</span> <span class="fl">1L</span>,</span>
-<span>  seed <span class="op">=</span> <span class="cn">NULL</span></span>
+<span>  seed <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  intervals <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  level <span class="op">=</span> <span class="fl">0.95</span>,</span>
+<span>  mean_signature_matrix <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -138,11 +142,32 @@ counts, with gene names as column names.</p></dd>
 <dd><p>Seed of the Gibbs sampler, or <code>NULL</code> (default) to keep the
 package default.</p></dd>
 
+
+<dt id="arg-intervals">intervals<a class="anchor" aria-label="anchor" href="#arg-intervals"></a></dt>
+<dd><p>Logical. Attach equal-tailed credible intervals as the
+attributes <code>lower</code> and <code>upper</code>? Default <code>FALSE</code>. The fitted object of
+<code>BayesPrism</code> keeps the posterior mean and coefficient of variation only,
+so its final sampler is run a second time with the same seed and the
+retained draws are summarised by their quantiles.</p></dd>
+
+
+<dt id="arg-level">level<a class="anchor" aria-label="anchor" href="#arg-level"></a></dt>
+<dd><p>Probability content of the intervals. Default <code>0.95</code>.</p></dd>
+
+
+<dt id="arg-mean-signature-matrix">mean_signature_matrix<a class="anchor" aria-label="anchor" href="#arg-mean-signature-matrix"></a></dt>
+<dd><p>Optional genes x types matrix of mean counts
+per cell. <code>BayesPrism</code> estimates shares of the panel transcripts; when
+this matrix is given, its column sums <code>s_j</code> convert the estimate, and
+every posterior draw, to cell proportions as in <code><a href="deconvolute_mead.html">deconvolute_mead()</a></code>.</p></dd>
+
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>A numeric types x samples matrix of cell proportions (rows are
-<code>sort(unique(cell_type))</code>). No interval is returned.</p>
+    <p>A numeric types x samples matrix (rows are
+<code>sort(unique(cell_type))</code>): transcript shares, or cell proportions when
+<code>mean_signature_matrix</code> is given. With <code>intervals = TRUE</code>, the attributes
+<code>lower</code> and <code>upper</code>.</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>

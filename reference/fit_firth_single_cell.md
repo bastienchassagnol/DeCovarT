@@ -42,7 +42,11 @@ fit_firth_single_cell(
 
 - itmax:
 
-  Maximum number of iterations.
+  Maximum number of iterations, an upper bound that a fit seldom
+  reaches. L-BFGS-B can need several hundred iterations when the
+  reference does not match the bulk sample; a fit that stops at the
+  limit lies below the maximum, returns `convergence = 1` and gives a
+  warning.
 
 - mean_scale, variance_scale:
 

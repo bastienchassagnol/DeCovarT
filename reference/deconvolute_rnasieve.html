@@ -56,9 +56,10 @@ intervals come from the Godambe sandwich of the package
     <li><a class="dropdown-item" href="../articles/05-4-mixture-experiments.html"><span class="fa fa-flask-vial"></span> 5.4 · DeCovarT as a mixture model: designed mixture experiments</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Simulation study</h6></li>
-    <li><a class="dropdown-item" href="../articles/R1-bivariate-toy.html"><span class="fa fa-chart-bar"></span> R1-bivariate-toy</a></li>
-    <li><a class="dropdown-item" href="../articles/R3-bivariate-single-cell.html"><span class="fa fa-chart-column"></span> R3-bivariate-single-cell</a></li>
-    <li><a class="dropdown-item" href="../articles/R2-advanced-simulation.html"><span class="fa fa-scale-balanced"></span> R2-advanced-simulation</a></li>
+    <li><a class="dropdown-item" href="../articles/R1-bivariate-single-cell.html"><span class="fa fa-chart-column"></span> R1-bivariate-single-cell</a></li>
+    <li><a class="dropdown-item" href="../articles/R2-bivariate-population.html"><span class="fa fa-chart-bar"></span> R2-bivariate-population</a></li>
+    <li><a class="dropdown-item" href="../articles/R3-advanced-simulation.html"><span class="fa fa-scale-balanced"></span> R3-advanced-simulation</a></li>
+    <li><a class="dropdown-item" href="../articles/R4-simbu-pseudobulk.html"><span class="fa fa-vials"></span> R4-simbu-pseudobulk</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Supplementary appendix</h6></li>
     <li><a class="dropdown-item" href="../articles/S1-identifiability.html"><span class="fa fa-vial"></span> S1 · Identifiability (ch. 1)</a></li>
@@ -110,7 +111,8 @@ intervals come from the Godambe sandwich of the package
 <span>  intervals <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  level <span class="op">=</span> <span class="fl">0.95</span>,</span>
 <span>  trim_percent <span class="op">=</span> <span class="fl">0</span>,</span>
-<span>  gene_thresh <span class="op">=</span> <span class="fl">0</span></span>
+<span>  gene_thresh <span class="op">=</span> <span class="fl">0</span>,</span>
+<span>  interval <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"godambe"</span>, <span class="st">"released"</span>, <span class="st">"fisher"</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -133,8 +135,8 @@ counts, with gene names as column names.</p></dd>
 
 
 <dt id="arg-intervals">intervals<a class="anchor" aria-label="anchor" href="#arg-intervals"></a></dt>
-<dd><p>Logical. Attach the released marginal intervals as the
-attributes <code>lower</code> and <code>upper</code>? Default <code>TRUE</code>.</p></dd>
+<dd><p>Logical. Attach marginal intervals as the attributes
+<code>lower</code> and <code>upper</code>? Default <code>TRUE</code>.</p></dd>
 
 
 <dt id="arg-level">level<a class="anchor" aria-label="anchor" href="#arg-level"></a></dt>
@@ -152,6 +154,11 @@ the default of <code>rnasieve</code>.</p></dd>
 <code>[0, 1)</code>: a gene is kept when it is detected in more than this fraction
 of the cells of at least one type. Default <code>0</code> (no filter); <code>0.2</code> is the
 default of <code>rnasieve</code>. The proportions then rest on the kept genes only.</p></dd>
+
+
+<dt id="arg-interval">interval<a class="anchor" aria-label="anchor" href="#arg-interval"></a></dt>
+<dd><p>Variance of the intervals: <code>"godambe"</code> (default),
+<code>"released"</code> or <code>"fisher"</code>, see Details.</p></dd>
 
 </dl></div>
     <div class="section level2">
@@ -174,8 +181,10 @@ whose constraints are passed to <code>cp.Minimize()</code> instead of
 package swallows, so the proportions never leave their start. When the
 averaged Hessian is ill-conditioned (condition number of 1e6 or more),
 <code>rnasieve</code> subsamples genes and the released interval can collapse to
-<code>[0, 1]</code>; use <code><a href="run_competitor_batch.html">run_competitor_batch()</a></code> for the Fisher and Godambe
-intervals recomputed on all genes.</p>
+<code>[0, 1]</code>. The default interval is therefore the asymptotic Gaussian
+interval of the paper, with the Godambe (sandwich) variance computed on
+all genes; <code>interval = "released"</code> returns the one of the package, and
+<code>"fisher"</code> the one of the inverse empirical Fisher information.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>

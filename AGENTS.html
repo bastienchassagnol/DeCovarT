@@ -46,9 +46,10 @@
     <li><a class="dropdown-item" href="articles/05-4-mixture-experiments.html"><span class="fa fa-flask-vial"></span> 5.4 · DeCovarT as a mixture model: designed mixture experiments</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Simulation study</h6></li>
-    <li><a class="dropdown-item" href="articles/R1-bivariate-toy.html"><span class="fa fa-chart-bar"></span> R1-bivariate-toy</a></li>
-    <li><a class="dropdown-item" href="articles/R3-bivariate-single-cell.html"><span class="fa fa-chart-column"></span> R3-bivariate-single-cell</a></li>
-    <li><a class="dropdown-item" href="articles/R2-advanced-simulation.html"><span class="fa fa-scale-balanced"></span> R2-advanced-simulation</a></li>
+    <li><a class="dropdown-item" href="articles/R1-bivariate-single-cell.html"><span class="fa fa-chart-column"></span> R1-bivariate-single-cell</a></li>
+    <li><a class="dropdown-item" href="articles/R2-bivariate-population.html"><span class="fa fa-chart-bar"></span> R2-bivariate-population</a></li>
+    <li><a class="dropdown-item" href="articles/R3-advanced-simulation.html"><span class="fa fa-scale-balanced"></span> R3-advanced-simulation</a></li>
+    <li><a class="dropdown-item" href="articles/R4-simbu-pseudobulk.html"><span class="fa fa-vials"></span> R4-simbu-pseudobulk</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Supplementary appendix</h6></li>
     <li><a class="dropdown-item" href="articles/S1-identifiability.html"><span class="fa fa-vial"></span> S1 · Identifiability (ch. 1)</a></li>
@@ -83,9 +84,13 @@
 
 <div id="package-conventions-decovart" class="section level1">
 
+<div class="sourceCode" id="cb1"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="co"># read by agent-sync install-project</span></span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a><span class="fu">packs</span><span class="kw">:</span></span>
+<span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> r-package-article</span></span>
+<span id="cb1-4"><a href="#cb1-4" tabindex="-1"></a><span class="fu">project_rules</span><span class="kw">:</span><span class="at"> copy</span></span></code></pre></div>
 <div class="section level2">
 <h2 id="scope">Scope<a class="anchor" aria-label="anchor" href="#scope"></a></h2>
-<p>No unrelated tasks (docs, commits, refactors) unless asked; new non-trivial logic still gets one small test (<code>ponytail</code>), and exported functions their smoke tests. British English in prose. Repository-specific, rarely needed material is in <code>dev/package-dev-notes.md</code> (CRAN incoming lessons, CRAN Cookbook, GitHub Actions, pkgdown, load hooks, Roxygen, testing, plotting, bibliography streams, Nature Methods limits, scientific review). Read the relevant section on demand. Generic R, Python, Quarto and writing guidance comes from the bundle rules.</p>
+<p>No unrelated tasks (docs, commits, refactors) unless asked; new non-trivial logic still gets one small test (<code>ponytail</code>), and exported functions their smoke tests. British English in prose. Generic R, Python, Quarto and writing guidance comes from the bundle rules.</p>
 </div>
 <div class="section level2">
 <h2 id="repository-layout">Repository layout<a class="anchor" aria-label="anchor" href="#repository-layout"></a></h2>
@@ -96,7 +101,7 @@
 <ul><li>
 <strong>Package code.</strong> R only in <code>R/</code>; Python only in <code>scripts/</code>. <code>R/</code> and <code>NAMESPACE</code> stay ASCII. Document with roxygen2 (<code>devtools::document()</code>); a documented function carries <code>@export</code>, and <code>@noRd</code> only on undocumented helpers.</li>
 <li>
-<strong>Checks before a push</strong> touching package code: <code>devtools::check()</code> and <code>pkgcheck::pkgcheck()</code>, warnings included; a local <code><a href="https://pkgdown.r-lib.org/reference/build_site.html" class="external-link">pkgdown::build_site()</a></code> when exports, <code>_pkgdown.yml</code>, vignettes or docs workflows change. Before a CRAN submission follow <code>dev/package-dev-notes.md</code> (CRAN incoming section).</li>
+<strong>Checks before a push</strong> touching package code: <code>devtools::check()</code> and <code>pkgcheck::pkgcheck()</code>, warnings included; a local <code><a href="https://pkgdown.r-lib.org/reference/build_site.html" class="external-link">pkgdown::build_site()</a></code> when exports, <code>_pkgdown.yml</code>, vignettes or docs workflows change.</li>
 <li>
 <strong>Package checks go to Cursor; simulations stay in Claude Code.</strong> <code><a href="https://pkgdown.r-lib.org/reference/build_site.html" class="external-link">pkgdown::build_site()</a></code>, <code>quarto render</code> (vignettes, article, slides), <code>devtools::document()</code>, <code>devtools::test()</code>, <code>devtools::check()</code> and <code>pkgcheck::pkgcheck()</code> are run by the Cursor native agent (Grok). Claude Code runs narrow checks (one test file with <code><a href="https://testthat.r-lib.org/reference/test_file.html" class="external-link">testthat::test_file()</a></code>, smoke runs, the verification ledger) and the long simulations themselves (<code>scripts/fig*.R</code>, <code>scripts/run_figure_benchmarks.sh</code>), as background bash jobs with a log under <code>logs/</code> and a monitor. A stage that includes simulations reaches its checkpoint only after its full runs have finished; Claude Code then hands over the exact package-check commands to run in Cursor.</li>
 <li>
@@ -129,10 +134,19 @@
 <td><code>output/fig02_bivariate_single_cell/</code></td>
 <td><code>article/scripts/fig02_bivariate_single_cell.R</code></td>
 <td><code>article/figs/fig02_bivariate_single_cell.pdf</code></td>
+</tr><tr><td>Figure 3</td>
+<td>
+<code>scripts/fig03_simbu_prepare.R</code>, <code>scripts/fig03_simbu_pseudobulk.R</code> (functions in <code>scripts/fig03_simbu_functions.R</code>), <code>scripts/fig03_simbu_summary_numbers.R</code>, <code>scripts/check_fig03_simulation.R</code>
+</td>
+<td><code>output/fig03_simbu_pseudobulk/</code></td>
+<td>
+<code>article/scripts/fig03_simbu_pseudobulk.{R,tex}</code>, style in <code>article/scripts/fig03_simbu_style.R</code>
+</td>
+<td><code>article/figs/fig03_simbu_pseudobulk.pdf</code></td>
 </tr><tr><td>Figure 4</td>
-<td>—</td>
-<td>—</td>
-<td>—</td>
+<td><code>DeCovarT_reproducibility/scripts/04_*</code></td>
+<td><code>output/fig04_suppinger/</code></td>
+<td><code>article/scripts/fig04_suppinger.{R,tex}</code></td>
 <td><code>article/figs/fig04_suppinger.pdf</code></td>
 </tr><tr><td>Appendix B3</td>
 <td><code>scripts/B3_bivariate_population.R</code></td>
@@ -148,13 +162,37 @@
 <td>
 <code>article/figs/C_advanced_simulation.pdf</code>, <code>article/figs/C_advanced_simulation_appendix.pdf</code>
 </td>
-</tr></tbody></table></div>
+</tr><tr><td>Appendix D</td>
+<td>
+<code>scripts/D_simbu_sensitivity.R</code>, <code>scripts/D_simbu_sensitivity_summary_numbers.R</code>
+</td>
+<td><code>output/D_simbu_sensitivity/</code></td>
+<td><code>article/scripts/D_simbu_sensitivity.{R,tex}</code></td>
+<td><code>article/figs/D_simbu_sensitivity.pdf</code></td>
+</tr><tr><td>Appendix E</td>
+<td>
+<code>DeCovarT_reproducibility/scripts/04_*</code>, <code>scripts/05_07_stats_arms_full_composition.R</code> and <code>scripts/07_*</code>
+</td>
+<td><code>output/fig04_suppinger/</code></td>
+<td>
+<code>article/scripts/fig04_suppinger.R</code>, <code>article/scripts/figS_gastruloid_appendix.tex</code>, <code>article/scripts/E_gene_selection_table.R</code>, <code>article/scripts/E_arm_comparison_table.R</code>
+</td>
+<td><code>article/figs/figS_gastruloid_appendix.pdf</code></td>
+</tr></tbody></table><ul><li>
+<p><strong>Reproducible figures (Figures 2 to 4 and the appendix figures).</strong> Each figure is stored in three layers, so that one panel can be redrawn without a new run.</p>
+<ol style="list-style-type: decimal"><li>One global RDS per figure, a list of everything its panels need, tracked with DVC (<code>dvc add</code>, <code>dvc push</code>; remote <code>mmg_cluster</code>): <code>output/fig02_bivariate_single_cell/</code>, <code>output/fig03_simbu_pseudobulk/fig03_benchmark.rds</code>, <code>output/fig04_suppinger/fig04_inputs.rds</code>, <code>output/D_simbu_sensitivity/D_benchmark.rds</code>.</li>
+<li>One minimal dataset per panel, the table mapped to the aesthetics (<code>article/figs/&lt;figure&gt;/data/&lt;panel&gt;.csv</code>, and <code>&lt;panel&gt;_2.csv</code>, … for the further layers; written by <code>write_panel_data()</code> of <code>article/scripts/panel_data.R</code> or by the <code>data</code> step of the compositor), with the R or TikZ source (<code>article/scripts/&lt;figure&gt;.{R,tex}</code>) and the SVG or <code>.tex</code> of the panel, all in Git. A table over 2 MB stays in the RDS.</li>
+<li>The published PDF and SVG, in Git.</li>
+</ol><p>An appendix figure needs at least its global RDS, its script and its published PDF and SVG.</p>
+<p>Logs (<code>logs/</code>) are never tracked. A PDF over the GitHub limit is kept as <code>&lt;name&gt;_large.pdf</code> in DVC, and a compressed <code>&lt;name&gt;.pdf</code> goes to Git after a visual check (<code>scripts/dev/compress_pdf.sh FILE.pdf</code> writes both). Compositors that write coloured labels with <code>marquee</code> need that package, and Inkscape 1.4 for the PDF of a panel.</p>
+</li>
+</ul></div>
 <div class="section level2">
 <h2 id="manuscript">Manuscript<a class="anchor" aria-label="anchor" href="#manuscript"></a></h2>
 <ul><li>
-<strong>Papers (<code>article/</code>).</strong> Bioinformatics Original Paper, Gene expression category. <code>article/decovart.tex</code> is the submitted manuscript, single-cell model only (at most 8,500 words for now, excluding figure captions and back matter, structured abstract of at most 250 words for Motivation and Results, Oxford class). <code>article/decovart-appendix.tex</code> is its supplementary information (sections lettered A to H, cited with the <code>SI-</code> prefix). The main text describes one solver, L-BFGS-B in closure coordinates (the package default); the ILR parametrisation of the fit and Newton–Raphson are in SI A4 and A6. Venue structure is the <code>bioinformatics-article</code> skill; phrase-level cleanup is deslop.</li>
+<strong>Papers (<code>article/</code>).</strong> Bioinformatics Original Paper, Gene expression category. <code>article/decovart.tex</code> is the submitted manuscript, single-cell model only (at most 8,500 words for now, excluding figure captions and back matter, structured abstract of at most 250 words for Motivation and Results, Oxford class). <code>article/decovart-appendix.tex</code> is its supplementary information (sections lettered A to I, cited with the <code>SI-</code> prefix). The main text describes one solver, L-BFGS-B in closure coordinates (the package default); the ILR parametrisation of the fit and Newton–Raphson are in SI A4 and A6. Venue structure is the <code>bioinformatics-article</code> skill; phrase-level cleanup is deslop.</li>
 <li>
-<strong>Method names in <code>\texttt</code>.</strong> In the article body, abstract and captions (not the title, running head or keywords), every deconvolution method or tool is set in <code>\texttt</code>: DeCovarT, DWLS, SCDC, DeMixSC, BayesPrism, RNA-Sieve, ReDeconv, MEAD, DECALS, CIBERSORT, CIBERSORTx, SQUID, DeconRNASeq, BLADE, BLEND, MuSiC, Bisque, CellRank, AutoGeneS, MixSim, Scaden, DICEPro, Kassandra, SimBu, CAFT, the imputation tools kNN-smoothing, scImpute and ALRA, and R functions such as <code>lsei</code>. Estimators (OLS, WLS, GLS, NNLS) stay roman.</li>
+<strong>Method names in <code>\texttt</code>.</strong> In the article body, abstract and captions (not the title, running head or keywords), every deconvolution method or tool is set in <code>\texttt</code>: DeCovarT, DWLS, SCDC, DeMixSC, BayesPrism, RNA-Sieve, ReDeconv, MEAD, DECALS, CIBERSORT, CIBERSORTx, SQUID, DeconRNASeq, BLADE, BLEND, MuSiC, Bisque, CellRank, AutoGeneS, MixSim, Scaden, DICEPro, Kassandra, SimBu, scDesign2, lute, CAFT, the imputation tools kNN-smoothing, scImpute and ALRA, and R functions such as <code>lsei</code>. Estimators (OLS, WLS, GLS, NNLS) stay roman.</li>
 <li>
 <strong>Two citation streams, never mixed.</strong> Literature: Zotero export into <code>inst/REFERENCES.bib</code> and <code>article/decovart_library.bib</code>, checked with <code>scripts/dev/check_bibliography.sh --clean</code> (user-level <code>~/.local/share/curate_bibliography/check_bibliography.py --root .</code>). Software: <code>packages.bib</code> from <code>Rscript ~/.local/share/curate_bibliography/generate_packages_bib.R --root .</code>. Never invent citekeys, DOIs or BibTeX. The bibliography check stays local and is skipped on GitHub Actions.</li>
 </ul></div>
@@ -165,7 +203,7 @@
 <p>Say “omnibus test” for the per-gene test of the cell-type effect in gene selection, not “ANOVA” or “Welch”. The reference law is a detail of that test: the one applied is a permutation test with Welch’s heteroscedastic statistic, chosen over the asymptotic chi-square likelihood-ratio test, a one-way ANOVA and a quasi-likelihood F test; name one-way ANOVA only where a figure illustrates that specific test.</p>
 </div>
 <div class="section level3">
-<h3 id="lexicon-article-vignettes-slides">Lexicon (article, vignettes, slides)<a class="anchor" aria-label="anchor" href="#lexicon-article-vignettes-slides"></a></h3>
+<h3 id="lexicon-article-vignettes-slides-roxygen-documentation">Lexicon (article, vignettes, slides, roxygen documentation)<a class="anchor" aria-label="anchor" href="#lexicon-article-vignettes-slides-roxygen-documentation"></a></h3>
 <p>One term per concept, used everywhere in new prose. <code>article/glossary.tex</code> defines each term and groups its synonyms; it is printed as the Lexicon appendix of <code>decovart-appendix.pdf</code> (label <code>app:lexicon</code>).</p>
 <table class="table"><colgroup><col width="33%"><col width="33%"><col width="33%"></colgroup><thead><tr><th>Use</th>
 <th>Not</th>
@@ -258,7 +296,7 @@
 <td>the score-test inversion for a binomial proportion: bounds <code>{c + z^2/(2R) ± z sqrt(c(1-c)/R + z^2/(4R^2))} / (1 + z^2/R)</code> for a share <code>c</code> of <code>R</code> Monte Carlo replicates (V66d); stays in [0, 1] and keeps its level near 0.95, where Wald under-covers and Clopper–Pearson over-covers (Agresti and Coull 1998); the Monte Carlo error band of every estimated coverage</td>
 </tr><tr><td>Zyskind–Kruskal condition</td>
 <td>—</td>
-<td>OLS equals GLS for every <code>y</code> iff <code>S X = X Q</code> (columns of <code>X</code> spanned by eigenvectors of <code>S</code>); for one function <code>g</code>: <code>S X (X^T X)^-1 g</code> in <code>col X</code> (Kruskal 1968; McAleer 1992; V66a–b). Holds exactly in the simple simulation (Figure 2: the mean difference is an eigenvector of every bulk covariance; V66g, <code>scripts/check_zyskind_anchor.R</code>), so <code>lsei</code> equals GLS there; fails at the anchor of the advanced simulation (SI Appendix C) (relative residual 0.43–0.59, OLS/GLS variance 1.45–1.66), so no such claim is made there</td>
+<td>OLS equals GLS for every <code>y</code> iff <code>S X = X Q</code> (columns of <code>X</code> spanned by eigenvectors of <code>S</code>); for one function <code>g</code>: <code>S X (X^T X)^-1 g</code> in <code>col X</code> (Kruskal 1968; McAleer 1992; V66a–b). Holds exactly in the simple simulation (Figure 2: the mean difference is an eigenvector of every bulk covariance; V66g), so <code>lsei</code> equals GLS there; fails at the anchor of the advanced simulation (SI Appendix C) (relative residual 0.43–0.59, OLS/GLS variance 1.45–1.66), so no such claim is made there</td>
 </tr><tr><td>Stein’s paradox, maximum-likelihood summary and the bias–variance trade-off (one entry, label <code>stein</code>)</td>
 <td>—</td>
 <td>the MLE of a Gaussian mean is dominated in three or more dimensions (Efron and Morris 1973); maximum likelihood is the best summary of the data, not always the best estimating procedure (Efron 1982); MSE = bias² + variance, minimised at an interior shrinkage intensity (V66e), the trade-off machine learning tunes by regularisation; the bias of the composition is non-monotone in <code>lambda</code> (V65k)</td>
@@ -291,7 +329,7 @@
 </tr><tr><td>orbit</td>
 <td>orbit for a trajectory or a cycle</td>
 <td>the set of genes that the two commuting involutions exchange, here four genes; variances that are constant on every orbit keep the spectrum of the sister cell types equal (SI C.1)</td>
-</tr><tr><td>simulation (a framework: the simple simulation of the main text, the <code>SimBu</code> pseudo-bulk simulation planned as Figure 3, and the advanced simulation of SI Appendix C); scenario (one configuration of its design parameters)</td>
+</tr><tr><td>simulation (a framework: the simple simulation of the main text, the <code>SimBu</code> pseudo-bulk simulation of Figure 3, and the advanced simulation of SI Appendix C); scenario (one configuration of its design parameters)</td>
 <td>scenario for a whole simulation; experiment, toy model, setting</td>
 <td>simulation = generator plus factorial design; scenario = one cell of that design</td>
 </tr></tbody></table><p>The paper says “cell type” for all three of cell type, cell state and archetype, after defining them once in the Introduction.</p>

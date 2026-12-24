@@ -72,9 +72,10 @@
     <li><a class="dropdown-item" href="../articles/05-4-mixture-experiments.html"><span class="fa fa-flask-vial"></span> 5.4 · DeCovarT as a mixture model: designed mixture experiments</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Simulation study</h6></li>
-    <li><a class="dropdown-item" href="../articles/R1-bivariate-toy.html"><span class="fa fa-chart-bar"></span> R1-bivariate-toy</a></li>
-    <li><a class="dropdown-item" href="../articles/R3-bivariate-single-cell.html"><span class="fa fa-chart-column"></span> R3-bivariate-single-cell</a></li>
-    <li><a class="dropdown-item" href="../articles/R2-advanced-simulation.html"><span class="fa fa-scale-balanced"></span> R2-advanced-simulation</a></li>
+    <li><a class="dropdown-item" href="../articles/R1-bivariate-single-cell.html"><span class="fa fa-chart-column"></span> R1-bivariate-single-cell</a></li>
+    <li><a class="dropdown-item" href="../articles/R2-bivariate-population.html"><span class="fa fa-chart-bar"></span> R2-bivariate-population</a></li>
+    <li><a class="dropdown-item" href="../articles/R3-advanced-simulation.html"><span class="fa fa-scale-balanced"></span> R3-advanced-simulation</a></li>
+    <li><a class="dropdown-item" href="../articles/R4-simbu-pseudobulk.html"><span class="fa fa-vials"></span> R4-simbu-pseudobulk</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Supplementary appendix</h6></li>
     <li><a class="dropdown-item" href="../articles/S1-identifiability.html"><span class="fa fa-vial"></span> S1 · Identifiability (ch. 1)</a></li>
@@ -113,7 +114,7 @@
       <img src="../logo.svg" class="logo" alt=""><h1>3.1 Gene selection for the reference</h1>
 
       <p class="author">Bastien Chassagnol</p>
-      <p class="date">23 Dec 2026</p>
+      <p class="date">24 Dec 2026</p>
 
       <small class="dont-index">Source: <a href="https://github.com/bastienchassagnol/DeCovarT/blob/main/vignettes/03-1-feature-selection.qmd" class="external-link"><code>vignettes/03-1-feature-selection.qmd</code></a></small>
       <div class="d-none name"><code></code></div>
@@ -129,8 +130,8 @@
 <blockquote>
 <p><strong>Notation used in this vignette</strong></p>
 <p>A symbol absent from these groups is defined in this vignette, with one meaning. The full table is the <a href="notation.html">notation article</a>.</p>
-<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="4ccb44dc-0de4-4377-85e2-6e42231b605b">
-<div id="4ccb44dc-0de4-4377-85e2-6e42231b605b" class="cell" data-tags="[&quot;notation-indices&quot;,&quot;embed&quot;]">
+<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="190a943e-95f8-4a10-b483-647f8051bffe">
+<div id="190a943e-95f8-4a10-b483-647f8051bffe" class="cell" data-tags="[&quot;notation-indices&quot;,&quot;embed&quot;]">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="table caption-top">
 <caption>Indices. The scalar <span class="math inline">R</span> is the number of reference donors.</caption>
@@ -175,8 +176,8 @@
 </div>
 </div>
 </div>
-<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="d62897f8-6593-4f27-b39e-43f23cab5fe3">
-<div id="d62897f8-6593-4f27-b39e-43f23cab5fe3" class="cell" data-tags="[&quot;notation-ratios&quot;,&quot;embed&quot;]">
+<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="54795ef2-1d22-483e-ab63-2da123c9a3c9">
+<div id="54795ef2-1d22-483e-ab63-2da123c9a3c9" class="cell" data-tags="[&quot;notation-ratios&quot;,&quot;embed&quot;]">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="table caption-top">
 <caption>Cell fractions and transcript fractions.</caption>
@@ -230,8 +231,8 @@
 </div>
 </div>
 </div>
-<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="4755429d-2689-4a07-891a-0732593c337f">
-<div id="4755429d-2689-4a07-891a-0732593c337f" class="cell" data-tags="[&quot;notation-means&quot;,&quot;embed&quot;]">
+<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="baad9195-0659-4ff1-bff2-091ae65b713b">
+<div id="baad9195-0659-4ff1-bff2-091ae65b713b" class="cell" data-tags="[&quot;notation-means&quot;,&quot;embed&quot;]">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="table caption-top">
 <caption>Purified profiles and per-cell means of raw counts.</caption>
@@ -282,8 +283,8 @@
 </div>
 </div>
 </div>
-<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="735fbf5f-3da2-4ac6-b3bf-928f0d715f8c">
-<div id="735fbf5f-3da2-4ac6-b3bf-928f0d715f8c" class="cell" data-tags="[&quot;notation-biological&quot;,&quot;embed&quot;]">
+<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="c5c0c983-fc3d-4434-87fe-02006a79b3d3">
+<div id="c5c0c983-fc3d-4434-87fe-02006a79b3d3" class="cell" data-tags="[&quot;notation-biological&quot;,&quot;embed&quot;]">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="table caption-top">
 <caption>Gene–gene covariance within a type, and variation across donors or types.</caption>
@@ -370,8 +371,8 @@
 </div>
 </div>
 </div>
-<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="b0ec04fa-a40e-42d1-9083-a94d1db4e241">
-<div id="b0ec04fa-a40e-42d1-9083-a94d1db4e241" class="cell" data-tags="[&quot;notation-technical&quot;,&quot;embed&quot;]">
+<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="b17d9cf3-7b59-457b-81af-f85eec5d253d">
+<div id="b17d9cf3-7b59-457b-81af-f85eec5d253d" class="cell" data-tags="[&quot;notation-technical&quot;,&quot;embed&quot;]">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="table caption-top">
 <caption>Size factors, capture efficiencies, and measurement noise.</caption>
@@ -438,8 +439,8 @@
 </div>
 </div>
 </div>
-<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="d4da2acb-36ce-4864-8992-8ee354ebb4e5">
-<div id="d4da2acb-36ce-4864-8992-8ee354ebb4e5" class="cell" data-tags="[&quot;notation-bulk&quot;,&quot;embed&quot;]">
+<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="817dc91b-7c10-4b4f-9561-dddc27fc2fa9">
+<div id="817dc91b-7c10-4b4f-9561-dddc27fc2fa9" class="cell" data-tags="[&quot;notation-bulk&quot;,&quot;embed&quot;]">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="table caption-top">
 <caption>The bulk profile and the two reference paradigms. Neither is a gold-standard reference.</caption>
@@ -506,8 +507,8 @@
 </div>
 </div>
 </div>
-<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="871870d0-f516-4231-ab38-33961032c1f8">
-<div id="871870d0-f516-4231-ab38-33961032c1f8" class="cell" data-tags="[&quot;notation-feature&quot;,&quot;embed&quot;]">
+<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="e6a4f2c0-202a-47bd-a987-3d0933b2a078">
+<div id="e6a4f2c0-202a-47bd-a987-3d0933b2a078" class="cell" data-tags="[&quot;notation-feature&quot;,&quot;embed&quot;]">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="table caption-top">
 <caption>Dispersion, deviance, and detection rate.</caption>
@@ -540,8 +541,8 @@
 </div>
 </div>
 </div>
-<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="cc2b32d8-fde7-4576-a206-ad5d0755d8fb">
-<div id="cc2b32d8-fde7-4576-a206-ad5d0755d8fb" class="cell" data-tags="[&quot;notation-overlap&quot;,&quot;embed&quot;]">
+<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="2c6d23ee-e3d2-49e4-9c07-7f159d875dc1">
+<div id="2c6d23ee-e3d2-49e4-9c07-7f159d875dc1" class="cell" data-tags="[&quot;notation-overlap&quot;,&quot;embed&quot;]">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="table caption-top">
 <caption>MixSim overlap between cell types.</caption>
@@ -864,7 +865,8 @@ Table 2: Gene selection in second-generation deconvolution methods, by tier. Ca
 <td>equal gene weights after sphere scaling; spillover compensation (pp. 6, 22–24)</td>
 </tr>
 <tr class="even">
-<td>CardamomOT 2.0.0 (Maugé &amp; Ventre 2026)</td>
+<td>CardamomOT 2.0.0 <span class="citation" data-cites="maugeCardamomOTMechanisticOptimal2026">(<a href="#ref-maugeCardamomOTMechanisticOptimal2026" role="doc-biblioref">Maugé and Ventre 2026</a>)</span>
+</td>
 <td>paper: —; code: per-cell depth factor, no cell removed</td>
 <td>paper: gene sets of earlier studies (p. 32); code: no mitochondrial, ribosomal or non-coding genes</td>
 <td>code: <span class="math inline">W_1</span> and entropy terminals, round robin of per-type Wilcoxon tests, NB separability, Steiner closure</td>
@@ -876,7 +878,6 @@ Table 2: Gene selection in second-generation deconvolution methods, by tier. Ca
 </div>
 </figure>
 </div>
-<p><span class="light-content" style="color: #7a1f1f;border-radius: 0.2rem; padding: 0 0.2rem 0 0.2rem;background-color: #f4c7c3;">TODO-cite: Maugé &amp; Ventre 2026, CardamomOT, PLoS Comput. Biol. 22(10):e1014838, doi:10.1371/journal.pcbi.1014838</span></p>
 <p>DeCovarT builds on these methods in three ways.</p>
 <ul>
 <li>
@@ -1852,7 +1853,7 @@ Table 6: Thresholds <span class="math inline">t_{0.01}</span> of the tail state
 </section><section class="level3" data-number="4.2.5"><h4 data-number="4.2.5" id="sec-fs-platform-ratio">
 <span class="header-section-number">4.2.5</span> Plug-in gene-wise platform ratio<a class="anchor" aria-label="anchor" href="#sec-fs-platform-ratio"></a>
 </h4>
-<p>Every statement above tests <span class="math inline">D_{gi}</span> against the spread allowed by A3: the same per-cell mean on both platforms. A full-length bulk library yields reads in proportion to the number of molecules times the transcript length, whereas a 3′ UMI library counts molecules <span class="light-content" style="color: #7a1f1f;border-radius: 0.2rem; padding: 0 0.2rem 0 0.2rem;background-color: #f4c7c3;">TODO-cite: Oshlack &amp; Wakefield 2009, Transcript length bias in RNA-seq data confounds systems biology, Biology Direct 4:14, doi:10.1186/1745-6150-4-14</span>. Full-length single-cell protocols show the same length bias as bulk RNA-seq, and UMI protocols do not <span class="light-content" style="color: #7a1f1f;border-radius: 0.2rem; padding: 0 0.2rem 0 0.2rem;background-color: #f4c7c3;">TODO-cite: Phipson, Zappia &amp; Oshlack 2017, Gene length and detection bias in single cell RNA sequencing protocols, F1000Research 6:595, doi:10.12688/f1000research.11290.1</span>. Between such a bulk and a 3′ reference, A3 therefore fails gene by gene, and so do the tail statements. The relaxed mean is</p>
+<p>Every statement above tests <span class="math inline">D_{gi}</span> against the spread allowed by A3: the same per-cell mean on both platforms. A full-length bulk library yields reads in proportion to the number of molecules times the transcript length, whereas a 3′ UMI library counts molecules <span class="citation" data-cites="oshlackTranscriptLengthBias2009">(<a href="#ref-oshlackTranscriptLengthBias2009" role="doc-biblioref">Oshlack and Wakefield 2009</a>)</span>. Full-length single-cell protocols show the same length bias as bulk RNA-seq, and UMI protocols do not <span class="citation" data-cites="phipsonGeneLengthDetection2017">(<a href="#ref-phipsonGeneLengthDetection2017" role="doc-biblioref">Phipson et al. 2017</a>)</span>. Between such a bulk and a 3′ reference, A3 therefore fails gene by gene, and so do the tail statements. The relaxed mean is</p>
 <p><span id="eq-fs-platform-mean"><span class="math display">
 \operatorname{E}\Bigl(\frac{\tilde y_{gi}}{a_i}\Bigr)
 =\tilde b_g\sum_{j=1}^{J}p_{ji}\tilde\mu_{gj},
@@ -2258,7 +2259,7 @@ Figure 11: Undirected Markov boundary versus directed Markov blanket: left, nei
 </section><section class="level2" data-number="7.6"><h3 data-number="7.6" id="sec-mechanistic">
 <span class="header-section-number">7.6</span> Mechanistic priors<a class="anchor" aria-label="anchor" href="#sec-mechanistic"></a>
 </h3>
-<p>Prior-knowledge networks can annotate a statistically chosen panel or add soft coverage constraints. <code>CARNIVAL</code> contextualises a prior network from expression footprints by integer programming <span class="citation" data-cites="liuFromExpressionFootprints2019">(<a href="#ref-liuFromExpressionFootprints2019" role="doc-biblioref">Liu et al. 2019</a>)</span>; <code>CORNETO</code> estimates a shared backbone plus type-specific edges across samples <span class="citation" data-cites="rodriguezMierUnifyingMultisample2025">(<a href="#ref-rodriguezMierUnifyingMultisample2025" role="doc-biblioref">Rodriguez-Mier et al. 2025</a>)</span>. Their outputs depend on the prior network and are hypotheses; they do not replace the criteria of <a href="#sec-fs-multivariate" class="quarto-xref">Section 7.4</a>. CardamomOT makes the same point about its own input: the selected gene set acts as prior information (Maugé &amp; Ventre 2026, p. 27).</p>
+<p>Prior-knowledge networks can annotate a statistically chosen panel or add soft coverage constraints. <code>CARNIVAL</code> contextualises a prior network from expression footprints by integer programming <span class="citation" data-cites="liuFromExpressionFootprints2019">(<a href="#ref-liuFromExpressionFootprints2019" role="doc-biblioref">Liu et al. 2019</a>)</span>; <code>CORNETO</code> estimates a shared backbone plus type-specific edges across samples <span class="citation" data-cites="rodriguezMierUnifyingMultisample2025">(<a href="#ref-rodriguezMierUnifyingMultisample2025" role="doc-biblioref">Rodriguez-Mier et al. 2025</a>)</span>. Their outputs depend on the prior network and are hypotheses; they do not replace the criteria of <a href="#sec-fs-multivariate" class="quarto-xref">Section 7.4</a>. CardamomOT makes the same point about its own input: the selected gene set acts as prior information <span class="citation" data-cites="maugeCardamomOTMechanisticOptimal2026">(<a href="#ref-maugeCardamomOTMechanisticOptimal2026" role="doc-biblioref">Maugé and Ventre 2026, 27</a>)</span>.</p>
 </section><section class="level2" data-number="7.7"><h3 data-number="7.7" id="sec-fs-validation-agenda">
 <span class="header-section-number">7.7</span> Validation agenda<a class="anchor" aria-label="anchor" href="#sec-fs-validation-agenda"></a>
 </h3>
@@ -2764,6 +2765,9 @@ Lund, Steven P., Dan Nettleton, Davis J. McCarthy, and Gordon K. Smyth. 2012. <s
 <div id="ref-mathysSinglecellTranscriptomicAnalysis2019" class="csl-entry" role="listitem">
 Mathys, Hansruedi, Jose Davila-Velderrain, Zhuyu Peng, et al. 2019. <span>‘Single-Cell Transcriptomic Analysis of <span>Alzheimer</span>’s Disease’</span>. <em>Nature</em> 570. <a href="https://doi.org/10.1038/s41586-019-1195-2" class="external-link">https://doi.org/10.1038/s41586-019-1195-2</a>.
 </div>
+<div id="ref-maugeCardamomOTMechanisticOptimal2026" class="csl-entry" role="listitem">
+Maugé, Yann, and Elias Ventre. 2026. <span>‘<span>CardamomOT:</span> A Mechanistic Optimal Transport-Based Framework for Gene Regulatory Network Inference, Trajectory Reconstruction and Generative Modeling’</span>. <em>PLOS Computational Biology</em> 22 (10): e1014838. <a href="https://doi.org/10.1371/journal.pcbi.1014838" class="external-link">https://doi.org/10.1371/journal.pcbi.1014838</a>.
+</div>
 <div id="ref-melnykovMixSimPackageSimulating2012" class="csl-entry" role="listitem">
 Melnykov, Volodymyr, Wei-Chen Chen, and Ranjan Maitra. 2012. <span>‘<span>MixSim</span>: <span>An R Package</span> for <span>Simulating Data</span> to <span>Study Performance</span> of <span>Clustering Algorithms</span>’</span>. <em>Journal of Statistical Software</em> 51. <a href="https://doi.org/10.18637/jss.v051.i12" class="external-link">https://doi.org/10.18637/jss.v051.i12</a>.
 </div>
@@ -2782,8 +2786,14 @@ Newman, Aaron, Chih Liu, Michael Green, et al. 2015. <span>‘Robust Enumeration
 <div id="ref-novoa-del-toroMultiobjectiveGeneticAlgorithm2021" class="csl-entry" role="listitem">
 Novoa-del-Toro, Elva María, Efrén Mezura-Montes, Matthieu Vignes, et al. 2021. <span>‘A Multi-Objective Genetic Algorithm to Find Active Modules in Multiplex Biological Networks’</span>. <em>PLOS Computational Biology</em> 17 (8): e1009263. <a href="https://doi.org/10.1371/journal.pcbi.1009263" class="external-link">https://doi.org/10.1371/journal.pcbi.1009263</a>.
 </div>
+<div id="ref-oshlackTranscriptLengthBias2009" class="csl-entry" role="listitem">
+Oshlack, Alicia, and Matthew J Wakefield. 2009. <span>‘Transcript Length Bias in <span class="nocase">RNA-seq</span> Data Confounds Systems Biology’</span>. <em>Biology Direct</em> 4 (1): 14. <a href="https://doi.org/10.1186/1745-6150-4-14" class="external-link">https://doi.org/10.1186/1745-6150-4-14</a>.
+</div>
 <div id="ref-pearlProbabilisticReasoningIntelligent1988" class="csl-entry" role="listitem">
 Pearl, Judea. 1988. <em>Probabilistic Reasoning in Intelligent Systems: Networks of Plausible Inference</em>. Morgan Kaufmann.
+</div>
+<div id="ref-phipsonGeneLengthDetection2017" class="csl-entry" role="listitem">
+Phipson, Belinda, Luke Zappia, and Alicia Oshlack. 2017. <span>‘Gene Length and Detection Bias in Single Cell <span>RNA</span> Sequencing Protocols’</span>. <em>F1000Research</em> 6: 595. <a href="https://doi.org/10.12688/f1000research.11290.1" class="external-link">https://doi.org/10.12688/f1000research.11290.1</a>.
 </div>
 <div id="ref-pukelsheimOptimalDesignExperiments2006" class="csl-entry" role="listitem">
 Pukelsheim, Friedrich. 2006. <em>Optimal Design of Experiments</em>. Society for Industrial; Applied Mathematics. <a href="https://doi.org/10.1137/1.9780898719109" class="external-link">https://doi.org/10.1137/1.9780898719109</a>.

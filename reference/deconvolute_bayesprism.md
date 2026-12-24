@@ -18,7 +18,10 @@ deconvolute_bayesprism(
   reference_counts,
   cell_type,
   n_cores = 1L,
-  seed = NULL
+  seed = NULL,
+  intervals = FALSE,
+  level = 0.95,
+  mean_signature_matrix = NULL
 )
 ```
 
@@ -47,10 +50,31 @@ deconvolute_bayesprism(
   Seed of the Gibbs sampler, or `NULL` (default) to keep the package
   default.
 
+- intervals:
+
+  Logical. Attach equal-tailed credible intervals as the attributes
+  `lower` and `upper`? Default `FALSE`. The fitted object of
+  `BayesPrism` keeps the posterior mean and coefficient of variation
+  only, so its final sampler is run a second time with the same seed and
+  the retained draws are summarised by their quantiles.
+
+- level:
+
+  Probability content of the intervals. Default `0.95`.
+
+- mean_signature_matrix:
+
+  Optional genes x types matrix of mean counts per cell. `BayesPrism`
+  estimates shares of the panel transcripts; when this matrix is given,
+  its column sums `s_j` convert the estimate, and every posterior draw,
+  to cell proportions as in
+  [`deconvolute_mead()`](https://bastienchassagnol.github.io/DeCovarT/reference/deconvolute_mead.md).
+
 ## Value
 
-A numeric types x samples matrix of cell proportions (rows are
-`sort(unique(cell_type))`). No interval is returned.
+A numeric types x samples matrix (rows are `sort(unique(cell_type))`):
+transcript shares, or cell proportions when `mean_signature_matrix` is
+given. With `intervals = TRUE`, the attributes `lower` and `upper`.
 
 ## Details
 

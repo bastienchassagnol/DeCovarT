@@ -72,9 +72,10 @@
     <li><a class="dropdown-item" href="../articles/05-4-mixture-experiments.html"><span class="fa fa-flask-vial"></span> 5.4 · DeCovarT as a mixture model: designed mixture experiments</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Simulation study</h6></li>
-    <li><a class="dropdown-item" href="../articles/R1-bivariate-toy.html"><span class="fa fa-chart-bar"></span> R1-bivariate-toy</a></li>
-    <li><a class="dropdown-item" href="../articles/R3-bivariate-single-cell.html"><span class="fa fa-chart-column"></span> R3-bivariate-single-cell</a></li>
-    <li><a class="dropdown-item" href="../articles/R2-advanced-simulation.html"><span class="fa fa-scale-balanced"></span> R2-advanced-simulation</a></li>
+    <li><a class="dropdown-item" href="../articles/R1-bivariate-single-cell.html"><span class="fa fa-chart-column"></span> R1-bivariate-single-cell</a></li>
+    <li><a class="dropdown-item" href="../articles/R2-bivariate-population.html"><span class="fa fa-chart-bar"></span> R2-bivariate-population</a></li>
+    <li><a class="dropdown-item" href="../articles/R3-advanced-simulation.html"><span class="fa fa-scale-balanced"></span> R3-advanced-simulation</a></li>
+    <li><a class="dropdown-item" href="../articles/R4-simbu-pseudobulk.html"><span class="fa fa-vials"></span> R4-simbu-pseudobulk</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Supplementary appendix</h6></li>
     <li><a class="dropdown-item" href="../articles/S1-identifiability.html"><span class="fa fa-vial"></span> S1 · Identifiability (ch. 1)</a></li>
@@ -113,7 +114,7 @@
       <img src="../logo.svg" class="logo" alt=""><h1>Appendix S5 — Model Mis-specification (Description Only)</h1>
       <p class="subtitle">Planned experiments — not yet implemented</p>
 
-      <p class="date">23 Dec 2026</p>
+      <p class="date">24 Dec 2026</p>
 
       <small class="dont-index">Source: <a href="https://github.com/bastienchassagnol/DeCovarT/blob/main/vignettes/S5-misspecification.qmd" class="external-link"><code>vignettes/S5-misspecification.qmd</code></a></small>
       <div class="d-none name"><code></code></div>
@@ -531,7 +532,7 @@ Table 2: How five methods stress-test deconvolution, two simulation designs (<c
 </h2>
 <section class="level3"><h3 id="sec-s5-fixed-profiles">Repeated profiles at a fixed composition<a class="anchor" aria-label="anchor" href="#sec-s5-fixed-profiles"></a>
 </h3>
-<p>Every planned experiment below is run on the frame of the first matched core (<span class="math inline">G=20</span> genes, <span class="math inline">J=3</span> types; replaced in <a href="R2-advanced-simulation.html">R2-advanced-simulation</a> by a four-type design): the same mean profiles and covariances, and <span class="math inline">B=500</span> to <span class="math inline">1000</span> independent bulks at exactly the same composition <span class="math inline">\boldsymbol p</span>. Repeated bulks at one <span class="math inline">\boldsymbol p</span> estimate the conditional bias, root mean square error and interval coverage,</p>
+<p>Every planned experiment below is run on the frame of the first matched core (<span class="math inline">G=20</span> genes, <span class="math inline">J=3</span> types; replaced in <a href="R3-advanced-simulation.html">R3-advanced-simulation</a> by a four-type design): the same mean profiles and covariances, and <span class="math inline">B=500</span> to <span class="math inline">1000</span> independent bulks at exactly the same composition <span class="math inline">\boldsymbol p</span>. Repeated bulks at one <span class="math inline">\boldsymbol p</span> estimate the conditional bias, root mean square error and interval coverage,</p>
 <p><span class="math display">
 \mathbb E(\hat{\boldsymbol p}-\boldsymbol p\mid\boldsymbol p,\boldsymbol\theta),
 \qquad
@@ -920,7 +921,7 @@ Table 2: How five methods stress-test deconvolution, two simulation designs (<c
 <p><strong>Hypothesis:</strong> a dense noise that does not scale with <span class="math inline">\boldsymbol{p}_{\cdot i}</span> biases the covariance term of DeCovarT more than the mean term of NNLS; adding the nugget <span class="math inline">\boldsymbol{D}</span> of <a href="05-2-bayesian-wiener.html#sec-bw-model">5.2</a> absorbs its diagonal only. Noise built from Pearson residuals should carry less of the Poisson mean–variance relation than noise built from ordinary residuals.</p>
 <hr></section></section><section class="level2"><h2 id="sec-s5-simulator">A fitted count simulator for calibration<a class="anchor" aria-label="anchor" href="#sec-s5-simulator"></a>
 </h2>
-<p><code>scDesign3</code> fits a joint count model to labelled cells and draws new cells from it <span class="citation" data-cites="songScDesign3GeneratesRealistic2024">(<a href="#ref-songScDesign3GeneratesRealistic2024" role="doc-biblioref">Song et al. 2024</a>)</span>. Each gene has its own margin, a generalised additive model for location, scale and shape (GAMLSS) in the cell covariates, and a copula joins the genes. With cell type as the only covariate the model reduces to <code>scDesign2</code>: one margin per gene and type, one Gaussian copula per type (Sun et al. 2021). <span class="light-content" style="color: #7a1f1f;border-radius: 0.2rem; padding: 0 0.2rem 0 0.2rem;background-color: #f4c7c3;">TODO-cite: Sun et al. 2021, scDesign2, Genome Biol. 22:163, doi:10.1186/s13059-021-02367-2; key sunScDesign2TransparentSimulator2021 is in the book bib only</span> The trajectory, spatial and multi-omic options of <code>scDesign3</code> are not used: the DeCovarT reference is a static set of labelled types.</p>
+<p><code>scDesign3</code> fits a joint count model to labelled cells and draws new cells from it <span class="citation" data-cites="songScDesign3GeneratesRealistic2024">(<a href="#ref-songScDesign3GeneratesRealistic2024" role="doc-biblioref">Song et al. 2024</a>)</span>. Each gene has its own margin, a generalised additive model for location, scale and shape (GAMLSS) in the cell covariates, and a copula joins the genes. With cell type as the only covariate the model reduces to <code>scDesign2</code>: one margin per gene and type, one Gaussian copula per type <span class="citation" data-cites="sunScDesign2TransparentSimulator2021">(<a href="#ref-sunScDesign2TransparentSimulator2021" role="doc-biblioref">Sun et al. 2021</a>)</span>. The trajectory, spatial and multi-omic options of <code>scDesign3</code> are not used: the DeCovarT reference is a static set of labelled types.</p>
 <section class="level3"><h3 id="sec-s5-role">What the simulator is for<a class="anchor" aria-label="anchor" href="#sec-s5-role"></a>
 </h3>
 <p>The simulator draws reference-like cells whose type-level law is <strong>known</strong>. The gene panel, the covariance estimator and the deconvolution can then be scored against that truth: interval coverage, bias of <span class="math inline">\hat{\boldsymbol{p}}</span>, and the change in both under each factor of the overview. Each piece has one role:</p>
@@ -1086,6 +1087,9 @@ Song, Dongyuan, Qingyang Wang, Guanao Yan, Tianyang Liu, Tianyi Sun, and Jingyi 
 </div>
 <div id="ref-suEstimatingCellTypeSpecificGene2024" class="csl-entry" role="listitem">
 Su, Chang, Jingfei Zhang, and Hongyu Zhao. 2024. <span>‘Estimating <span>Cell-Type-Specific Gene Co-Expression Networks</span> from <span>Bulk Gene Expression Data</span> with an <span>Application</span> to <span>Alzheimer</span>’s <span>Disease</span>’</span>. <em>Journal of the American Statistical Association</em> 119 (546): 811–24. <a href="https://doi.org/10.1080/01621459.2023.2297467" class="external-link">https://doi.org/10.1080/01621459.2023.2297467</a>.
+</div>
+<div id="ref-sunScDesign2TransparentSimulator2021" class="csl-entry" role="listitem">
+Sun, Tianyi, Dongyuan Song, Wei Vivian Li, and Jingyi Jessica Li. 2021. <span>‘<span class="nocase">scDesign2:</span> A Transparent Simulator That Generates High-Fidelity Single-Cell Gene Expression Count Data with Gene Correlations Captured’</span>. <em>Genome Biology</em> 22 (1): 163. <a href="https://doi.org/10.1186/s13059-021-02367-2" class="external-link">https://doi.org/10.1186/s13059-021-02367-2</a>.
 </div>
 <div id="ref-tsoucasAccurateEstimationCelltype2019" class="csl-entry" role="listitem">
 Tsoucas, Daphne, Rui Dong, Haide Chen, Qian Zhu, Guoji Guo, and Guo-Cheng Yuan. 2019. <span>‘Accurate Estimation of Cell-Type Composition from Gene Expression Data’</span>. <em>Nature Communications</em> 10. <a href="https://doi.org/10.1038/s41467-019-10802-z" class="external-link">https://doi.org/10.1038/s41467-019-10802-z</a>.

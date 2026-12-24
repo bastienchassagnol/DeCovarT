@@ -127,9 +127,9 @@ The exported entry point orchestrates internal helpers and returns
 moments that can be passed to
 [`simulate_bulk_mixture()`](https://bastienchassagnol.github.io/DeCovarT/reference/simulate_bulk_mixture.md).
 For end-to-end benchmarking, see the [bivariate
-toy](https://bastienchassagnol.github.io/DeCovarT/articles/R1-bivariate-toy.md)
+toy](https://bastienchassagnol.github.io/DeCovarT/articles/R2-bivariate-population.md)
 and the [advanced
-simulation](https://bastienchassagnol.github.io/DeCovarT/articles/R2-advanced-simulation.md);
+simulation](https://bastienchassagnol.github.io/DeCovarT/articles/R3-advanced-simulation.md);
 scenario grids live in `scripts/B3_bivariate_population.R`. Direct
 solver calls use
 [`deconvolute_ratios()`](https://bastienchassagnol.github.io/DeCovarT/reference/deconvolute_ratios.md).

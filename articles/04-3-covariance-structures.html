@@ -73,9 +73,10 @@
     <li><a class="dropdown-item" href="../articles/05-4-mixture-experiments.html"><span class="fa fa-flask-vial"></span> 5.4 · DeCovarT as a mixture model: designed mixture experiments</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Simulation study</h6></li>
-    <li><a class="dropdown-item" href="../articles/R1-bivariate-toy.html"><span class="fa fa-chart-bar"></span> R1-bivariate-toy</a></li>
-    <li><a class="dropdown-item" href="../articles/R3-bivariate-single-cell.html"><span class="fa fa-chart-column"></span> R3-bivariate-single-cell</a></li>
-    <li><a class="dropdown-item" href="../articles/R2-advanced-simulation.html"><span class="fa fa-scale-balanced"></span> R2-advanced-simulation</a></li>
+    <li><a class="dropdown-item" href="../articles/R1-bivariate-single-cell.html"><span class="fa fa-chart-column"></span> R1-bivariate-single-cell</a></li>
+    <li><a class="dropdown-item" href="../articles/R2-bivariate-population.html"><span class="fa fa-chart-bar"></span> R2-bivariate-population</a></li>
+    <li><a class="dropdown-item" href="../articles/R3-advanced-simulation.html"><span class="fa fa-scale-balanced"></span> R3-advanced-simulation</a></li>
+    <li><a class="dropdown-item" href="../articles/R4-simbu-pseudobulk.html"><span class="fa fa-vials"></span> R4-simbu-pseudobulk</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Supplementary appendix</h6></li>
     <li><a class="dropdown-item" href="../articles/S1-identifiability.html"><span class="fa fa-vial"></span> S1 · Identifiability (ch. 1)</a></li>
@@ -114,7 +115,7 @@
       <img src="../logo.svg" class="logo" alt=""><h1>4.3 Covariance structures and the covariance share of the Fisher information</h1>
 
       <p class="author">Bastien Chassagnol</p>
-      <p class="date">23 Dec 2026</p>
+      <p class="date">24 Dec 2026</p>
 
       <small class="dont-index">Source: <a href="https://github.com/bastienchassagnol/DeCovarT/blob/main/vignettes/04-3-covariance-structures.qmd" class="external-link"><code>vignettes/04-3-covariance-structures.qmd</code></a></small>
       <div class="d-none name"><code></code></div>
@@ -129,7 +130,7 @@
 <div class="decovart-callout callout-note">
 <blockquote>
 <p><strong>Scope</strong></p>
-<p>The simulations of this package need cell-type covariances whose geometry is set by design, not inherited from a random graph. This vignette gives the generators of the advanced simulation experiment (<a href="R2-advanced-simulation.html">R2-advanced-simulation</a>):</p>
+<p>The simulations of this package need cell-type covariances whose geometry is set by design, not inherited from a random graph. This vignette gives the generators of the advanced simulation experiment (<a href="R3-advanced-simulation.html">R3-advanced-simulation</a>):</p>
 <ol type="1">
 <li>
 <a href="#sec-cs-laws" class="quarto-xref">Sec. 1</a> states the two bulk laws the covariances enter;</li>
@@ -151,8 +152,8 @@
 <blockquote>
 <p><strong>Notation used in this vignette</strong></p>
 <p>A symbol absent from these groups is defined in this vignette, with one meaning. The full table is the <a href="notation.html">notation article</a>.</p>
-<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="4ccb44dc-0de4-4377-85e2-6e42231b605b">
-<div id="4ccb44dc-0de4-4377-85e2-6e42231b605b" class="cell" data-tags="[&quot;notation-indices&quot;,&quot;embed&quot;]">
+<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="190a943e-95f8-4a10-b483-647f8051bffe">
+<div id="190a943e-95f8-4a10-b483-647f8051bffe" class="cell" data-tags="[&quot;notation-indices&quot;,&quot;embed&quot;]">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="table caption-top">
 <caption>Indices. The scalar <span class="math inline">R</span> is the number of reference donors.</caption>
@@ -197,8 +198,8 @@
 </div>
 </div>
 </div>
-<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="d62897f8-6593-4f27-b39e-43f23cab5fe3">
-<div id="d62897f8-6593-4f27-b39e-43f23cab5fe3" class="cell" data-tags="[&quot;notation-ratios&quot;,&quot;embed&quot;]">
+<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="54795ef2-1d22-483e-ab63-2da123c9a3c9">
+<div id="54795ef2-1d22-483e-ab63-2da123c9a3c9" class="cell" data-tags="[&quot;notation-ratios&quot;,&quot;embed&quot;]">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="table caption-top">
 <caption>Cell fractions and transcript fractions.</caption>
@@ -252,8 +253,8 @@
 </div>
 </div>
 </div>
-<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="735fbf5f-3da2-4ac6-b3bf-928f0d715f8c">
-<div id="735fbf5f-3da2-4ac6-b3bf-928f0d715f8c" class="cell" data-tags="[&quot;notation-biological&quot;,&quot;embed&quot;]">
+<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="c5c0c983-fc3d-4434-87fe-02006a79b3d3">
+<div id="c5c0c983-fc3d-4434-87fe-02006a79b3d3" class="cell" data-tags="[&quot;notation-biological&quot;,&quot;embed&quot;]">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="table caption-top">
 <caption>Gene–gene covariance within a type, and variation across donors or types.</caption>
@@ -340,8 +341,8 @@
 </div>
 </div>
 </div>
-<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="b0ec04fa-a40e-42d1-9083-a94d1db4e241">
-<div id="b0ec04fa-a40e-42d1-9083-a94d1db4e241" class="cell" data-tags="[&quot;notation-technical&quot;,&quot;embed&quot;]">
+<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="b17d9cf3-7b59-457b-81af-f85eec5d253d">
+<div id="b17d9cf3-7b59-457b-81af-f85eec5d253d" class="cell" data-tags="[&quot;notation-technical&quot;,&quot;embed&quot;]">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="table caption-top">
 <caption>Size factors, capture efficiencies, and measurement noise.</caption>
@@ -661,7 +662,7 @@ t(f)=\sqrt{\frac{f\,n_0M_1}{(1-f)\,\kappa}},
 <p>(<!-- chk: V53d -->ledger V53d). The last identity matters for the design: at the calibration point, the total information is set by <span class="math inline">f_{\max}</span> and <span class="math inline">t_l</span> alone, whatever the scale of the means. The mean Gram only decides how that information is shared between contrasts. A smaller <span class="math inline">f_{\max}</span> therefore buys more absolute information, at the price of a smaller covariance share; the widget of <a href="02-3-population-single-cell-bridge.html#sec-bridge-interactive">2.3</a> shows the trade-off.</p>
 </section><section class="level2"><h3 id="sec-cs-hierarchical">Two pairs of cell types: a hierarchical EEV design<a class="anchor" aria-label="anchor" href="#sec-cs-hierarchical"></a>
 </h3>
-<p>The advanced simulation (<a href="R2-advanced-simulation.html">R2-advanced-simulation</a>) asks a narrower question than <a href="#eq-cs-fcov" class="quarto-xref">Eq. 4</a>: along which contrast does the covariance add information, and which estimator uses it? It needs one contrast whose information comes mostly from the covariance, one where the means dominate, and one the covariance does not touch. <code><a href="../reference/hierarchical_eev_design.html">hierarchical_eev_design()</a></code> builds such a design with four types in two pairs. The tangent basis is made of the <button class="glossary"><span class="def">A contrast of the isometric log-ratio geometry built from a sequential binary partition of the cell types: the balance of {1, 2 | 3, 4} is (1, 1, -1, -1)/2. A full set of balances is an orthonormal basis of the contrasts (columns sum to zero).</span>balances</button> of the partition <span class="math inline">\{12\,|\,34\}</span>, <span class="math inline">\{1|2\}</span>, <span class="math inline">\{3|4\}</span>,</p>
+<p>The advanced simulation (<a href="R3-advanced-simulation.html">R3-advanced-simulation</a>) asks a narrower question than <a href="#eq-cs-fcov" class="quarto-xref">Eq. 4</a>: along which contrast does the covariance add information, and which estimator uses it? It needs one contrast whose information comes mostly from the covariance, one where the means dominate, and one the covariance does not touch. <code><a href="../reference/hierarchical_eev_design.html">hierarchical_eev_design()</a></code> builds such a design with four types in two pairs. The tangent basis is made of the <button class="glossary"><span class="def">A contrast of the isometric log-ratio geometry built from a sequential binary partition of the cell types: the balance of {1, 2 | 3, 4} is (1, 1, -1, -1)/2. A full set of balances is an orthonormal basis of the contrasts (columns sum to zero).</span>balances</button> of the partition <span class="math inline">\{12\,|\,34\}</span>, <span class="math inline">\{1|2\}</span>, <span class="math inline">\{3|4\}</span>,</p>
 <p><span id="eq-cs-balances"><span class="math display">
 \boldsymbol b_1=\tfrac1{\sqrt2}(1,-1,0,0)^{\top},\qquad
 \boldsymbol b_2=\tfrac1{\sqrt2}(0,0,1,-1)^{\top},\qquad

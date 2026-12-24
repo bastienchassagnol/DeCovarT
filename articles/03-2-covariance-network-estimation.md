@@ -1742,8 +1742,8 @@ round(
 > gene and gives it no specific penalty beyond its common \ell_1 term
 > towards a prior network; a positive auto-activation with a negative
 > basal term is “the most parsimonious way to produce bistability for an
-> isolated gene” (Maugé & Ventre 2026, p. 28, citing Ferrell 2002).
-> TODO-cite: Maugé & Ventre 2026, doi:10.1371/journal.pcbi.1014838
+> isolated gene” ([Maugé and Ventre 2026,
+> 28](#ref-maugeCardamomOTMechanisticOptimal2026), citing Ferrell 2002).
 > TODO-cite: Ferrell 2002, doi:10.1016/S0955-0674(02)00314-9 (journal
 > line on p. 1 disagrees with the DOI; verify on Crossref) Such a
 > parameter is linked to a precision only through the stationary
@@ -1790,8 +1790,8 @@ round(
   the margins are continuous; for counts it is unique only on the ranges
   of the margins, so `scDesign2`/`scDesign3` randomise the quantile,
   u\_{gc}=(1-v\_{gc})F\_{gc}(x\_{gc}-1)+v\_{gc}F\_{gc}(x\_{gc}) with
-  v\_{gc}\sim\mathcal{U}(0,1) (Sun et al. 2021). TODO-cite: Sun et
-  al. 2021, scDesign2, doi:10.1186/s13059-021-02367-2 The likelihood
+  v\_{gc}\sim\mathcal{U}(0,1) ([Sun et al.
+  2021](#ref-sunScDesign2TransparentSimulator2021)). The likelihood
   splits into a marginal and a copula part, so the two can be selected
   separately. The copula correlation is not \boldsymbol{\Sigma}\_{W,j}:
   linear-scale moments of a copula model need Monte Carlo or a moment
@@ -2360,6 +2360,12 @@ Matters for Single-Cell RNA-seq Normalization and Bulk Deconvolution’.
 *Nature Communications* 16 (1).
 <https://doi.org/10.1038/s41467-025-56623-1>.
 
+Maugé, Yann, and Elias Ventre. 2026. ‘CardamomOT: A Mechanistic Optimal
+Transport-Based Framework for Gene Regulatory Network Inference,
+Trajectory Reconstruction and Generative Modeling’. *PLOS Computational
+Biology* 22 (10): e1014838.
+<https://doi.org/10.1371/journal.pcbi.1014838>.
+
 Meinshausen, Nicolai, and Peter Bühlmann. 2010. ‘Stability Selection’.
 *Journal of the Royal Statistical Society. Series B (Statistical
 Methodology)* 72: 417–73.
@@ -2424,6 +2430,12 @@ Cell-Type-Specific Gene Co-Expression Networks from Bulk Gene Expression
 Data with an Application to Alzheimer’s Disease’. *Journal of the
 American Statistical Association* 119 (546): 811–24.
 <https://doi.org/10.1080/01621459.2023.2297467>.
+
+Sun, Tianyi, Dongyuan Song, Wei Vivian Li, and Jingyi Jessica Li. 2021.
+‘scDesign2: A Transparent Simulator That Generates High-Fidelity
+Single-Cell Gene Expression Count Data with Gene Correlations Captured’.
+*Genome Biology* 22 (1): 163.
+<https://doi.org/10.1186/s13059-021-02367-2>.
 
 Svinin, Gleb, and Enrico Glaab. 2025. ‘Causal Network Analysis of Omics
 Data Using Prior Knowledge Databases’. *Briefings in Bioinformatics* 26.

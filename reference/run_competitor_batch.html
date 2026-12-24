@@ -60,9 +60,10 @@ and for the use of uv). The scenarios are independent fits."><meta property="og:
     <li><a class="dropdown-item" href="../articles/05-4-mixture-experiments.html"><span class="fa fa-flask-vial"></span> 5.4 · DeCovarT as a mixture model: designed mixture experiments</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Simulation study</h6></li>
-    <li><a class="dropdown-item" href="../articles/R1-bivariate-toy.html"><span class="fa fa-chart-bar"></span> R1-bivariate-toy</a></li>
-    <li><a class="dropdown-item" href="../articles/R3-bivariate-single-cell.html"><span class="fa fa-chart-column"></span> R3-bivariate-single-cell</a></li>
-    <li><a class="dropdown-item" href="../articles/R2-advanced-simulation.html"><span class="fa fa-scale-balanced"></span> R2-advanced-simulation</a></li>
+    <li><a class="dropdown-item" href="../articles/R1-bivariate-single-cell.html"><span class="fa fa-chart-column"></span> R1-bivariate-single-cell</a></li>
+    <li><a class="dropdown-item" href="../articles/R2-bivariate-population.html"><span class="fa fa-chart-bar"></span> R2-bivariate-population</a></li>
+    <li><a class="dropdown-item" href="../articles/R3-advanced-simulation.html"><span class="fa fa-scale-balanced"></span> R3-advanced-simulation</a></li>
+    <li><a class="dropdown-item" href="../articles/R4-simbu-pseudobulk.html"><span class="fa fa-vials"></span> R4-simbu-pseudobulk</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Supplementary appendix</h6></li>
     <li><a class="dropdown-item" href="../articles/S1-identifiability.html"><span class="fa fa-vial"></span> S1 · Identifiability (ch. 1)</a></li>
@@ -160,10 +161,8 @@ divided by its number of bulk samples) and <code>status</code>; RNA-Sieve rows a
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p>MEAD takes <code>R01</code> from <code>MEAD::get_R01(bulk, alpha = 0.1)</code> on the bulks of
 the scenario and falls back to <code>R01 = NULL</code>, recording the route in
-<code>status</code>. Its intervals come from <code><a href="https://rdrr.io/pkg/MEAD/man/get_ci.html" class="external-link">MEAD::get_ci()</a></code>. Because MEAD divides
-each reference cell by its total, its <code>estimate</code> is the share of panel
-transcripts, which equals the cell fraction only when the reference types
-have equal totals. RNA-Sieve additionally returns the Fisher and Godambe
+<code>status</code>. Its estimates and intervals (<code><a href="https://rdrr.io/pkg/MEAD/man/get_ci.html" class="external-link">MEAD::get_ci()</a></code>) are on the scale
+of cell proportions, as in <code><a href="deconvolute_mead.html">deconvolute_mead()</a></code>. RNA-Sieve additionally returns the Fisher and Godambe
 intervals recomputed on all genes, because the released interval collapses
 to <code>[0, 1]</code> when the averaged Hessian is ill-conditioned.</p>
     </div>

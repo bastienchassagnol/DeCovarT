@@ -528,17 +528,21 @@ the discrepancy to an optimal-transport loss ([Liu et al.
 
 ## Perspectives for the simulations
 
-The synthetic scenarios do not yet cover several sources of error. In
-order of priority:
+[R4](https://bastienchassagnol.github.io/DeCovarT/articles/R4-simbu-pseudobulk.md)
+sums the counts of real cells, estimates the reference on 12 patients
+and takes the bulk samples from other patients. Three sources of error
+remain, in order of priority:
 
-1.  a per-gene multiplicative bias \tilde b_g on the bulk, which also
+1.  a between-donor layer \boldsymbol\Sigma\_{B,j} in the model itself.
+    No fit includes it yet, and
+    [R4](https://bastienchassagnol.github.io/DeCovarT/articles/R4-simbu-pseudobulk.html#sec-r4-patients)
+    measures what its absence costs;
+2.  a per-gene multiplicative bias \tilde b_g on the bulk, which also
     tests the presence gate of `MEAD`;
-2.  a between-donor layer \boldsymbol\Sigma\_{B,j} with a reference that
-    does not see it, and pseudo-bulks built from disjoint donors;
-3.  a count layer, to test the central-limit approximation and the
-    extrinsic-noise correction of Fang and Pachter
-    ([2025](#ref-fangExtrinsicBiologicalStochasticity2025));
-4.  an estimated reference instead of the true moments.
+3.  a count simulator fitted to a reference, to separate the
+    central-limit approximation from the other errors on small sums, and
+    to test the extrinsic-noise correction of Fang and Pachter
+    ([2025](#ref-fangExtrinsicBiologicalStochasticity2025)).
 
 The nested estimators of
 [2.3](https://bastienchassagnol.github.io/DeCovarT/articles/02-3-population-single-cell-bridge.html#sec-bridge-baselines),

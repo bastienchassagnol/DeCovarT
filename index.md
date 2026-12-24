@@ -574,8 +574,10 @@ Package website: <https://bastienchassagnol.github.io/DeCovarT/>
 
 - [How to build synthetic
   scenarios](https://bastienchassagnol.github.io/DeCovarT/articles/04-1-synthetic-scenarios.html)
-- [R1-bivariate-toy](https://bastienchassagnol.github.io/DeCovarT/articles/R1-bivariate-toy.html)
-- [R2-advanced-simulation](https://bastienchassagnol.github.io/DeCovarT/articles/R2-advanced-simulation.html)
+- [R1-bivariate-single-cell](https://bastienchassagnol.github.io/DeCovarT/articles/R1-bivariate-single-cell.html)
+- [R2-bivariate-population](https://bastienchassagnol.github.io/DeCovarT/articles/R2-bivariate-population.html)
+- [R3-advanced-simulation](https://bastienchassagnol.github.io/DeCovarT/articles/R3-advanced-simulation.html)
+- [R4-simbu-pseudobulk](https://bastienchassagnol.github.io/DeCovarT/articles/R4-simbu-pseudobulk.html)
 - [Population references: generative model and
   optimisation](https://bastienchassagnol.github.io/DeCovarT/articles/01-1-population-generative-optimisation.html)
 - [Population references: MLE properties and confidence

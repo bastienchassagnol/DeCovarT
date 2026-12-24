@@ -46,9 +46,10 @@
     <li><a class="dropdown-item" href="../articles/05-4-mixture-experiments.html"><span class="fa fa-flask-vial"></span> 5.4 · DeCovarT as a mixture model: designed mixture experiments</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Simulation study</h6></li>
-    <li><a class="dropdown-item" href="../articles/R1-bivariate-toy.html"><span class="fa fa-chart-bar"></span> R1-bivariate-toy</a></li>
-    <li><a class="dropdown-item" href="../articles/R3-bivariate-single-cell.html"><span class="fa fa-chart-column"></span> R3-bivariate-single-cell</a></li>
-    <li><a class="dropdown-item" href="../articles/R2-advanced-simulation.html"><span class="fa fa-scale-balanced"></span> R2-advanced-simulation</a></li>
+    <li><a class="dropdown-item" href="../articles/R1-bivariate-single-cell.html"><span class="fa fa-chart-column"></span> R1-bivariate-single-cell</a></li>
+    <li><a class="dropdown-item" href="../articles/R2-bivariate-population.html"><span class="fa fa-chart-bar"></span> R2-bivariate-population</a></li>
+    <li><a class="dropdown-item" href="../articles/R3-advanced-simulation.html"><span class="fa fa-scale-balanced"></span> R3-advanced-simulation</a></li>
+    <li><a class="dropdown-item" href="../articles/R4-simbu-pseudobulk.html"><span class="fa fa-vials"></span> R4-simbu-pseudobulk</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Supplementary appendix</h6></li>
     <li><a class="dropdown-item" href="../articles/S1-identifiability.html"><span class="fa fa-vial"></span> S1 · Identifiability (ch. 1)</a></li>
@@ -87,6 +88,24 @@
 <h3 id="new-features-3-0-0">New features<a class="anchor" aria-label="anchor" href="#new-features-3-0-0"></a></h3>
 <ul><li>
 <code><a href="../reference/propagate_reference_single_cell.html">propagate_reference_single_cell()</a></code> propagates the error of an estimated reference into the intervals of the single-cell model: it redraws the reference moments, refits every bulk, adds the variance of the refits and corrects their mean shift.</li>
+<li>
+<code>deconvolute_mead(intervals = TRUE)</code> returns the sandwich interval of MEAD on the scale of cell proportions. <code>deconvolute_bayesprism(intervals = TRUE)</code> returns credible intervals from the posterior draws of its final Gibbs sampler, and its argument <code>mean_signature_matrix</code> converts transcript shares to cell proportions. <code>deconvolute_rnasieve(interval = )</code> chooses between the Godambe interval on all genes (default), the released one and the Fisher one.</li>
+<li>
+<code><a href="../reference/confint_profile_single_cell.html">confint_profile_single_cell()</a></code> starts every restricted fit from the full estimate, with the curvature of the log-likelihood there, keeps absent cell types at exactly zero, and searches each end point outwards from the estimate. The bounds are unchanged (differences below 1e-6), and an interval with 500 genes takes seconds instead of minutes. <code><a href="../reference/deconvolute_single_cell.html">deconvolute_single_cell()</a></code> and the Hessians are also faster, with the same results.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="bug-fixes-3-0-0">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-3-0-0"></a></h3>
+<ul><li>
+<code><a href="../reference/fixed_cell_counts.html">fixed_cell_counts()</a></code> keeps the names of its proportions.</li>
+<li>
+<code><a href="../reference/deconvolute_ratios_Marquardt_Levenberg.html">deconvolute_ratios_deconrnaseq()</a></code>, and the WLS, GLS and default starts that call it, no longer stop when the default solver of <code><a href="https://rdrr.io/pkg/limSolve/man/lsei.html" class="external-link">limSolve::lsei()</a></code> fails: the quadratic-programming solver takes over. The failure concerned 1 to 3% of the bulks with 16 cell types.</li>
+<li>
+<code><a href="../reference/deconvolute_single_cell.html">deconvolute_single_cell()</a></code> no longer stops with “The GLS mean scale is not positive” because of its least-squares start: a profiled fit does not use the scales at that start, and begins at equal proportions when they are not positive. The failure needs a reference that does not match the bulk sample; every other fit is unchanged.</li>
+<li>The single-cell fits, tests and intervals allow 1,000 iterations instead of 100, and <code><a href="../reference/deconvolute_single_cell.html">deconvolute_single_cell()</a></code> gives a warning when L-BFGS-B stops at the limit. With 16 cell types and a reference that does not match the bulk samples, the former limit stopped L-BFGS-B up to 40 log-likelihood units below the maximum, without a warning; every fit that converged is unchanged.</li>
+<li>
+<code><a href="../reference/deconvolute_single_cell.html">deconvolute_single_cell()</a></code> returns <code>convergence = 0</code> when the line search of L-BFGS-B fails on rounding errors at the maximum: a second run checks that nothing is left to gain. About 1% of the fits returned the code 52 of <code><a href="https://rdrr.io/r/stats/optim.html" class="external-link">optim()</a></code> with the right estimate.</li>
+<li>
+<code><a href="../reference/run_competitor_batch.html">run_competitor_batch()</a></code> and <code><a href="../reference/deconvolute_mead.html">deconvolute_mead()</a></code> stop when the reference has a single individual, since MEAD weights genes by their variance between individuals. The batch runner returns MEAD estimates as cell proportions, no longer as shares of panel transcripts.</li>
 </ul></div>
 <div class="section level3">
 <h3 id="breaking-changes-3-0-0">Breaking changes<a class="anchor" aria-label="anchor" href="#breaking-changes-3-0-0"></a></h3>
@@ -140,7 +159,9 @@
 </ul></div>
 <div class="section level3">
 <h3 id="vignettes-3-0-0">Vignettes<a class="anchor" aria-label="anchor" href="#vignettes-3-0-0"></a></h3>
-<ul><li>The covariance-driven scenario (§2.3: article R2-covariance-driven, <code>scripts/fig03_variance_covariance_driven.R</code> and its plot books) is removed: the matched core (§2.4) replaces it. The former URLs redirect to the matched core.</li>
+<ul><li>The simulation vignettes follow the order of the paper: <code>R3-bivariate-single-cell</code> is now <code>R1-bivariate-single-cell</code>, <code>R1-bivariate-toy</code> is <code>R2-bivariate-population</code>, and <code>R2-advanced-simulation</code> is <code>R3-advanced-simulation</code>. The former addresses of these pages are not redirected.</li>
+<li>New <code>R4-simbu-pseudobulk</code> (Figure 3 of the article): bulk samples summed from the annotated cells of colorectal tumours, 18 scenarios and 18 methods, 95% intervals of four of them, and five sensitivity analyses (patients or a cohort absent from the reference, cell size, absent cell types, scale factors).</li>
+<li>The covariance-driven scenario (§2.3: article R2-covariance-driven, <code>scripts/fig03_variance_covariance_driven.R</code> and its plot books) is removed: the matched core (§2.4) replaces it. The former URLs redirect to the matched core.</li>
 <li>The single-cell scenario with two lineages (former §2.5) is archived as appendix S7, with the technical stress test planned on top of the matched core; appendix S9 plans the hierarchical bridge.</li>
 <li>New 03-3 (measurement and expression models, moved from 05-1), 04-3 (covariance structures and the covariance share of the information) and 04-4 (gene networks with a target overlap, moved from 04-1).</li>
 <li>02-2 gains several absent types, calibration by simulation under the null, an estimated regularised reference, and the parametric bootstrap at fixed parameters; 03-2 drops the graphical lasso and the nonparanormal route.</li>

@@ -84,9 +84,10 @@ inverting that interval, \(\min\{1,2\min(\#\{\vartheta^\ast_b\le0\}+1,
     <li><a class="dropdown-item" href="../articles/05-4-mixture-experiments.html"><span class="fa fa-flask-vial"></span> 5.4 · DeCovarT as a mixture model: designed mixture experiments</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Simulation study</h6></li>
-    <li><a class="dropdown-item" href="../articles/R1-bivariate-toy.html"><span class="fa fa-chart-bar"></span> R1-bivariate-toy</a></li>
-    <li><a class="dropdown-item" href="../articles/R3-bivariate-single-cell.html"><span class="fa fa-chart-column"></span> R3-bivariate-single-cell</a></li>
-    <li><a class="dropdown-item" href="../articles/R2-advanced-simulation.html"><span class="fa fa-scale-balanced"></span> R2-advanced-simulation</a></li>
+    <li><a class="dropdown-item" href="../articles/R1-bivariate-single-cell.html"><span class="fa fa-chart-column"></span> R1-bivariate-single-cell</a></li>
+    <li><a class="dropdown-item" href="../articles/R2-bivariate-population.html"><span class="fa fa-chart-bar"></span> R2-bivariate-population</a></li>
+    <li><a class="dropdown-item" href="../articles/R3-advanced-simulation.html"><span class="fa fa-scale-balanced"></span> R3-advanced-simulation</a></li>
+    <li><a class="dropdown-item" href="../articles/R4-simbu-pseudobulk.html"><span class="fa fa-vials"></span> R4-simbu-pseudobulk</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Supplementary appendix</h6></li>
     <li><a class="dropdown-item" href="../articles/S1-identifiability.html"><span class="fa fa-vial"></span> S1 · Identifiability (ch. 1)</a></li>
@@ -207,12 +208,12 @@ is flat towards a face of the simplex, and the end is the limit reached.</p>
 <span class="r-in"><span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="fit_composition_groups.html">fit_composition_groups</a></span><span class="op">(</span><span class="va">rho</span>, <span class="va">U</span>, group <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fl">0</span><span class="op">:</span><span class="fl">1</span>, each <span class="op">=</span> <span class="fl">3</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">contrast_composition_groups</span><span class="op">(</span><span class="va">fit</span>, <span class="st">"wald"</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   cell_type   estimand   estimate      lower       upper      p_value method</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1     type1 proportion  0.2256168  0.1792252  0.27200839 1.543999e-21   wald</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2     type2 proportion -0.1220614 -0.1588749 -0.08524798 8.106948e-11   wald</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3     type3 proportion -0.1035554 -0.1435616 -0.06354912 3.909205e-07   wald</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4     type1  ilr_pivot  0.7562188  0.5961884  0.91624922 2.011061e-20   wald</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5     type2  ilr_pivot -0.4562182 -0.6162486 -0.29618778 2.303503e-08   wald</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6     type3  ilr_pivot -0.3000007 -0.4600310 -0.13997027 2.385559e-04   wald</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1     type1 proportion  0.2256165  0.1792250  0.27200810 1.544173e-21   wald</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2     type2 proportion -0.1220615 -0.1588750 -0.08524795 8.107361e-11   wald</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3     type3 proportion -0.1035551 -0.1435613 -0.06354881 3.909531e-07   wald</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4     type1  ilr_pivot  0.7562179  0.5961876  0.91624834 2.011265e-20   wald</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5     type2  ilr_pivot -0.4562179 -0.6162483 -0.29618750 2.303549e-08   wald</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6     type3  ilr_pivot -0.3000001 -0.4600304 -0.13996967 2.385628e-04   wald</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   lower_type upper_type</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 1       wald       wald</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 2       wald       wald</span>

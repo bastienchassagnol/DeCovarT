@@ -409,7 +409,7 @@ at every composition, not only at an anchor (ledger V52b). The
 population model is the large-n limit of the hierarchical one, and the
 single-cell model is its \boldsymbol\Sigma\_{B,j}=\boldsymbol 0 case.
 The advanced simulation experiment
-([R2-advanced-simulation](https://bastienchassagnol.github.io/DeCovarT/articles/R2-advanced-simulation.md))
+([R3-advanced-simulation](https://bastienchassagnol.github.io/DeCovarT/articles/R3-advanced-simulation.md))
 fits the single-cell law only; the hierarchical bridge is a perspective
 ([S9](https://bastienchassagnol.github.io/DeCovarT/articles/S9-hierarchical-bridge-scenario.md)).
 

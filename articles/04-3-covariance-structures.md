@@ -5,7 +5,7 @@
 > The simulations of this package need cell-type covariances whose
 > geometry is set by design, not inherited from a random graph. This
 > vignette gives the generators of the advanced simulation experiment
-> ([R2-advanced-simulation](https://bastienchassagnol.github.io/DeCovarT/articles/R2-advanced-simulation.md)):
+> ([R3-advanced-simulation](https://bastienchassagnol.github.io/DeCovarT/articles/R3-advanced-simulation.md)):
 >
 > 1.  [Sec. 1](#sec-cs-laws) states the two bulk laws the covariances
 >     enter;
@@ -562,7 +562,7 @@ shows the trade-off.
 ### Two pairs of cell types: a hierarchical EEV design
 
 The advanced simulation
-([R2-advanced-simulation](https://bastienchassagnol.github.io/DeCovarT/articles/R2-advanced-simulation.md))
+([R3-advanced-simulation](https://bastienchassagnol.github.io/DeCovarT/articles/R3-advanced-simulation.md))
 asks a narrower question than [Eq. 4](#eq-cs-fcov): along which contrast
 does the covariance add information, and which estimator uses it? It
 needs one contrast whose information comes mostly from the covariance,
