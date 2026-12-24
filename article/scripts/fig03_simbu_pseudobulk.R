@@ -27,8 +27,8 @@
 #   cd article/scripts && latexmk -lualatex -outdir=../figs fig03_simbu_pseudobulk.tex
 #   latexmk -c -outdir=../figs fig03_simbu_pseudobulk.tex
 #   cd ../figs && pdftocairo -svg fig03_simbu_pseudobulk.pdf fig03_simbu_pseudobulk.svg
-#   # two decimals are enough, and keep the SVG under the 2 MB limit of the hook
-#   sed -E -i 's/(\.[0-9]{2})[0-9]+/\1/g' fig03_simbu_pseudobulk.svg
+#   # Two decimals, except in the transforms: under the 2 MB limit of the hook.
+#   perl -pi -e 's/(matrix\([^)]*\))|(\.\d\d)\d+/$1 \/\/ $2/ge' fig03_simbu_pseudobulk.svg
 
 source(file.path("article", "scripts", "fig03_simbu_style.R"))
 steps <- arg_value("step", c("data", "draw"))
