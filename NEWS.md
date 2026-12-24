@@ -37,6 +37,10 @@
   the limit. With 16 cell types and a reference that does not match the bulk
   samples, the former limit stopped L-BFGS-B up to 40 log-likelihood units below
   the maximum, without a warning; every fit that converged is unchanged.
+* `deconvolute_single_cell()` returns `convergence = 0` when the line search of
+  L-BFGS-B fails on rounding errors at the maximum: a second run checks that
+  nothing is left to gain. About 1% of the fits returned the code 52 of
+  `optim()` with the right estimate.
 * `run_competitor_batch()` and `deconvolute_mead()` stop when the reference has
   a single individual, since MEAD weights genes by their variance between
   individuals. The batch runner returns MEAD estimates as cell proportions,

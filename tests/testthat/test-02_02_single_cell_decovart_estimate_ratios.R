@@ -269,6 +269,45 @@ test_that("L-BFGS-B runs to the maximum when the reference does not match", {
   })
 }
 
+test_that("a line search that fails at the maximum is a convergence", {
+  moments <- .single_cell_grn()
+  ref <- rescale_single_cell_moments(moments, c(1, 1))
+  y <- simulate_bulk_from_cells(
+    ref$generative_mean,
+    ref$generative_sigma,
+    p = c(0.5, 0.5),
+    n_cells = 500L,
+    n_samples = 1L,
+    seed = 1010L
+  )$Y[, 1L]
+  evaluator <- .single_cell_evaluator(
+    y,
+    ref$mean_signature_matrix,
+    ref$Sigma
+  )
+  # Rounding errors of the score, exaggerated: without the second run, several
+  # of these fits return the code 52 of optim(), at the maximum.
+  fits <- withr::with_seed(1L, {
+    lapply(1:200, function(k) {
+      .lbfgsb_closure(
+        c(0.5, 0.5) + c(1, -1) * stats::runif(1L, -0.4, 0.4),
+        loglik = evaluator$loglik,
+        score = function(p) {
+          evaluator$score(p) * (1 + 1e-13 * stats::rnorm(2L))
+        },
+        epsilon = 1e-8,
+        itmax = 1000L
+      )
+    })
+  })
+  expect_identical(
+    unique(vapply(fits, function(f) f$convergence, integer(1))),
+    0L
+  )
+  p_hat <- vapply(fits, function(f) f$par[[1L]], numeric(1))
+  expect_lt(diff(range(p_hat)), 1e-5)
+})
+
 test_that("cellular fits recover p and c on the four scenarios", {
   moments <- .single_cell_grn()
   design <- single_cell_scenario_design()

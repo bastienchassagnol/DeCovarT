@@ -222,19 +222,34 @@
     u <- tryCatch(score(p), error = function(e) rep(0, length(p)))
     (u - sum(u * p)) / total
   }
-  fit <- stats::optim(
-    par = p0,
-    fn = objective,
-    gr = gradient,
-    method = "L-BFGS-B",
-    lower = 0,
-    upper = Inf,
-    control = list(
-      fnscale = -1,
-      maxit = itmax,
-      factr = epsilon / .Machine$double.eps
+  maximise <- function(start) {
+    stats::optim(
+      par = start,
+      fn = objective,
+      gr = gradient,
+      method = "L-BFGS-B",
+      lower = 0,
+      upper = Inf,
+      control = list(
+        fnscale = -1,
+        maxit = itmax,
+        factr = epsilon / .Machine$double.eps
+      )
     )
-  )
+  }
+  fit <- maximise(p0)
+  if (fit$convergence == 52L) {
+    # At the maximum, rounding errors can make the line search fail (code 52).
+    # A second run, which forgets the curvature of the first, tells: it then
+    # gains less than the tolerance.
+    first <- fit
+    fit <- maximise(first$par / sum(first$par))
+    fit$counts <- fit$counts + first$counts
+    if (fit$value - first$value <= epsilon * max(1, abs(first$value))) {
+      fit$convergence <- 0L
+      fit$message <- "CONVERGENCE: NO GAIN AFTER A FAILED LINE SEARCH"
+    }
+  }
   list(
     par = fit$par / sum(fit$par),
     loglik = fit$value,
