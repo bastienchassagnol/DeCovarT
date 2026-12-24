@@ -97,32 +97,32 @@ lr_intervals <- function(
   mean_scale = NULL,
   variance_scale = NULL
 ) {
-  jobs <- expand.grid(
-    cell_type = colnames(mu),
-    b = seq_len(ncol(bulk)),
-    stringsAsFactors = FALSE
-  )
-  got <- pmap(nrow(jobs), function(i) {
-    b <- jobs$b[[i]]
-    tryCatch(
+  got <- pmap(ncol(bulk), function(b) {
+    ci <- tryCatch(
       confint_profile_single_cell(
         bulk[, b],
         mu,
         sigma_of(b),
-        celltypes = jobs$cell_type[[i]],
         mean_scale = mean_scale,
         variance_scale = variance_scale
-      )[1L, ],
+      ),
       error = function(e) {
-        c(estimate = NA_real_, lower = NA_real_, upper = NA_real_)
+        matrix(
+          NA_real_,
+          ncol(mu),
+          3L,
+          dimnames = list(colnames(mu), c("estimate", "lower", "upper"))
+        )
       }
     )
+    data.frame(
+      bulk = colnames(bulk)[b],
+      cell_type = rownames(ci),
+      ci,
+      row.names = NULL
+    )
   })
-  data.frame(
-    bulk = colnames(bulk)[jobs$b],
-    cell_type = jobs$cell_type,
-    do.call(rbind, got)
-  )
+  do.call(rbind, got)
 }
 
 # a. Nested cross-validation over patients -------------------------------------

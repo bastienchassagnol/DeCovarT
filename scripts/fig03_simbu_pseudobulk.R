@@ -217,7 +217,7 @@ if ("decovart" %in% stages) {
 
 if ("intervals" %in% stages) {
   # Profile likelihood-ratio intervals at the selected shrinkage intensity,
-  # one job per pseudo-bulk and cell type, stored scenario by scenario.
+  # one job per pseudo-bulk, stored scenario by scenario.
   for (s in scenario_rows()) {
     path <- fit_path(s, "DeCovarT intervals")
     if (file.exists(path)) {
@@ -227,30 +227,27 @@ if ("intervals" %in% stages) {
     lambda <- readRDS(fit_path(s, "DeCovarT"))$lambda
     sigma <- shrink_moments(inputs[[s$resolution]]$moments, lambda)
     bulk <- scenario_data(s)$bulk
-    jobs <- expand.grid(
-      cell_type = colnames(mu),
-      b = seq_len(ncol(bulk)),
-      stringsAsFactors = FALSE
-    )
     got <- parallel::mclapply(
-      seq_len(nrow(jobs)),
-      function(i) {
+      seq_len(ncol(bulk)),
+      function(b) {
         started <- proc.time()[["elapsed"]]
         ci <- tryCatch(
-          confint_profile_single_cell(
-            bulk[, jobs$b[[i]]],
-            mu,
-            sigma,
-            celltypes = jobs$cell_type[[i]]
-          )[1L, ],
+          confint_profile_single_cell(bulk[, b], mu, sigma),
           error = function(e) {
-            c(estimate = NA_real_, lower = NA_real_, upper = NA_real_)
+            matrix(
+              NA_real_,
+              ncol(mu),
+              3L,
+              dimnames = list(colnames(mu), c("estimate", "lower", "upper"))
+            )
           }
         )
         data.frame(
-          jobs[i, ],
-          t(ci),
-          elapsed = proc.time()[["elapsed"]] - started
+          cell_type = rownames(ci),
+          b = b,
+          ci,
+          elapsed = (proc.time()[["elapsed"]] - started) / nrow(ci),
+          row.names = NULL
         )
       },
       mc.cores = cores,

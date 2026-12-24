@@ -10,11 +10,11 @@
 #'
 #' @noRd
 .mixture_covariance <- function(weights, Sigma) {
-  .symmetrise(tensor::tensor(
-    as.numeric(weights),
-    Sigma,
-    alongA = 1L,
-    alongB = 3L
+  stacked <- matrix(Sigma, ncol = length(weights))
+  .symmetrise(matrix(
+    stacked %*% as.numeric(weights),
+    nrow(Sigma),
+    dimnames = dimnames(Sigma)[1:2]
   ))
 }
 
@@ -65,7 +65,9 @@
 #'
 #' @param z0 Start in ILR coordinates.
 #' @param objective,gradient,hessian Functions of `z` returning the
-#'   log-likelihood, its score and its Hessian (to be maximised).
+#'   log-likelihood, its score and its Hessian (to be maximised). Without
+#'   `hessian` (`NULL`), PORT updates a secant approximation that starts from
+#'   the identity.
 #' @param epsilon Relative function and step tolerances.
 #' @param itmax Maximum number of Newton iterations.
 #'
@@ -78,7 +80,7 @@
     start = z0,
     objective = function(z) -objective(z),
     gradient = function(z) -gradient(z),
-    hessian = function(z) -hessian(z),
+    hessian = if (!is.null(hessian)) function(z) -hessian(z),
     control = list(
       iter.max = itmax,
       rel.tol = epsilon,
@@ -251,6 +253,8 @@
 #'   \eqn{\boldsymbol{p}} (length \eqn{J}) returning the log-likelihood,
 #'   its gradient and its Hessian.
 #' @param epsilon,itmax Passed to [.newton_ilr()].
+#' @param start `NULL`, or a list with a composition `p` close to the
+#'   maximum, and the `score` and `hessian` there.
 #'
 #' @return A list with `coefficients`, `loglik`, `fixed` and
 #'   `convergence` (`code`, `iterations`, `message`, `rdm`).
@@ -323,26 +327,54 @@
   z_start <- if (is.null(start)) {
     rep(0, length(free) - 1L)
   } else {
-    warm <- pmax(as.numeric(start)[free], 1e-3)
+    warm <- pmax(as.numeric(start$p)[free], 1e-3)
     isometric_log_ratio(warm / sum(warm))
   }
-  fit <- .newton_ilr(
-    z_start,
-    objective = function(z) loglik(assemble(z)),
-    gradient = function(z) {
-      .ilr_gradient(z, remaining * score(assemble(z))[free])
-    },
-    hessian = function(z) {
-      p <- assemble(z)
-      .ilr_hessian(
-        z,
-        remaining * score(p)[free],
-        remaining^2 * hessian(p)[free, free, drop = FALSE]
-      )
-    },
-    epsilon = epsilon,
-    itmax = itmax
-  )
+  objective <- function(z) loglik(assemble(z))
+  gradient <- function(z) {
+    .ilr_gradient(z, remaining * score(assemble(z))[free])
+  }
+  curvature <- function(z, at) {
+    .ilr_hessian(
+      z,
+      remaining * at$score[free],
+      remaining^2 * at$hessian[free, free, drop = FALSE]
+    )
+  }
+  # Where the curvature of a warm start is the identity, a quasi-Newton fit
+  # needs no Hessian, the costly part of an iteration. Newton is the fallback.
+  whitening <- if (!is.null(start)) {
+    tryCatch(
+      backsolve(chol(-curvature(z_start, start)), diag(length(z_start))),
+      error = function(e) NULL
+    )
+  }
+  fit <- NULL
+  if (!is.null(whitening)) {
+    to_z <- function(u) z_start + drop(whitening %*% u)
+    fit <- .newton_ilr(
+      numeric(length(z_start)),
+      objective = function(u) objective(to_z(u)),
+      gradient = function(u) drop(crossprod(whitening, gradient(to_z(u)))),
+      hessian = NULL,
+      epsilon = epsilon / 100,
+      itmax = itmax
+    )
+    fit$par <- to_z(fit$par)
+  }
+  if (is.null(fit) || fit$convergence != 0L) {
+    fit <- .newton_ilr(
+      z_start,
+      objective = objective,
+      gradient = gradient,
+      hessian = function(z) {
+        p <- assemble(z)
+        curvature(z, list(score = score(p), hessian = hessian(p)))
+      },
+      epsilon = epsilon,
+      itmax = itmax
+    )
+  }
   result(
     assemble(fit$par),
     fit$loglik,

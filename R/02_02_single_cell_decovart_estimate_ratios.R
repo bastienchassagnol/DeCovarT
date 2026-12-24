@@ -186,6 +186,101 @@
   list(mean_scale = mean_scale, variance_scale = variance_scale)
 }
 
+#' Log-likelihood and score of one bulk sample, for an optimiser
+#'
+#' Same values as [loglik_single_cell()] and [gradient_loglik_single_cell()],
+#' at the given scales, or at the closed-form scales of each composition when
+#' they are `NULL`. An optimiser calls both hundreds of times on one bulk
+#' sample: the upper triangles of the covariances are therefore stacked once as
+#' the \eqn{J} columns of a matrix, so that the mixture and the \eqn{J} traces
+#' are one matrix-vector product each, and the factorisation of the last
+#' composition is kept, which the value and the score share.
+#'
+#' @return A list of two functions of the composition: `loglik`, equal to
+#'   `-Inf` where a closed-form scale is not positive, and `score`, which
+#'   stops there.
+#'
+#' @noRd
+.single_cell_evaluator <- function(
+  y,
+  mean_signature_matrix,
+  Sigma,
+  mean_scale = NULL,
+  variance_scale = NULL
+) {
+  n_genes <- length(y)
+  upper <- which(upper.tri(diag(n_genes), diag = TRUE))
+  # An entry above the diagonal stands for two in a trace.
+  multiplicity <- (2 - diag(n_genes))[upper]
+  stacked <- vapply(
+    seq_len(ncol(mean_signature_matrix)),
+    function(j) .symmetrise(Sigma[,, j])[upper],
+    numeric(length(upper))
+  )
+  last <- list()
+  at <- function(p) {
+    p <- as.numeric(p)
+    if (identical(p, last$p)) {
+      return(last)
+    }
+    mixture <- matrix(0, n_genes, n_genes)
+    mixture[upper] <- stacked %*% p
+    # chol() reads the upper triangle only.
+    root <- tryCatch(base::chol(mixture), error = function(e) {
+      base::chol(.ensure_spd(mixture + t(mixture) - diag(diag(mixture))))
+    })
+    white <- backsolve(
+      root,
+      cbind(y, mean_signature_matrix %*% p),
+      transpose = TRUE
+    )
+    c_hat <- mean_scale
+    if (is.null(c_hat)) {
+      c_hat <- sum(white[, 1L] * white[, 2L]) / sum(white[, 2L]^2)
+    }
+    residual <- white[, 1L] - c_hat * white[, 2L]
+    phi_hat <- variance_scale
+    if (is.null(phi_hat)) {
+      phi_hat <- sum(residual^2) / n_genes
+    }
+    last <<- list(
+      p = p,
+      root = root,
+      residual = residual,
+      mean_scale = c_hat,
+      variance_scale = phi_hat,
+      valid = is.finite(c_hat) && c_hat > 0 && is.finite(phi_hat) && phi_hat > 0
+    )
+    last
+  }
+  list(
+    loglik = function(p) {
+      x <- at(p)
+      if (!x$valid) {
+        return(-Inf)
+      }
+      -0.5 *
+        n_genes *
+        log(x$variance_scale) -
+        sum(log(diag(x$root))) -
+        0.5 * sum(x$residual^2) / x$variance_scale
+    },
+    score = function(p) {
+      x <- at(p)
+      if (!x$valid) {
+        stop("A closed-form scale is not positive.", call. = FALSE)
+      }
+      whitened <- drop(backsolve(x$root, x$residual))
+      # d/dp_j = <Sigma_j, w w' / phi - W> / 2 + (c / phi) mu_j' w
+      metric <- 0.5 *
+        (tcrossprod(whitened) / x$variance_scale - chol2inv(x$root))
+      drop(crossprod(stacked, metric[upper] * multiplicity)) +
+        (x$mean_scale / x$variance_scale) *
+          drop(crossprod(mean_signature_matrix, whitened))
+    }
+  )
+}
+
 #' Log-likelihood of one single-cell bulk sample
 #'
 #' @description
@@ -351,18 +446,15 @@ hessian_loglik_single_cell <- function(
   }
   weighted_sigma_w <- weight %*% sigma_w
   weighted_mean <- weight %*% mean_signature_matrix
+  # tr(W Sigma_j W Sigma_k) = vec(W Sigma_j)' vec((W Sigma_k)')
   weighted_sigma <- lapply(
     seq_len(n_types),
     function(j) weight %*% Sigma[,, j]
   )
-  trace_prod <- matrix(0, n_types, n_types)
-  for (j in seq_len(n_types)) {
-    for (k in j:n_types) {
-      tr <- sum(weighted_sigma[[j]] * t(weighted_sigma[[k]]))
-      trace_prod[j, k] <- tr
-      trace_prod[k, j] <- tr
-    }
-  }
+  trace_prod <- crossprod(
+    vapply(weighted_sigma, as.vector, numeric(n_genes^2)),
+    vapply(weighted_sigma, function(x) as.vector(t(x)), numeric(n_genes^2))
+  )
   mean_block <- crossprod(mean_signature_matrix, weighted_mean)
   quad <- crossprod(sigma_w, weighted_sigma_w)
   cross_mean <- crossprod(mean_signature_matrix, weighted_sigma_w)
@@ -1115,46 +1207,19 @@ deconvolute_single_cell <- function(
 
   z_start <- isometric_log_ratio(p_start)
   if (identical(optimiser, "lbfgsb")) {
-    scales_at <- function(p) {
-      if (identical(fit_type, "profile")) {
-        .single_cell_scales_at_p(
-          y,
-          mean_signature_matrix,
-          Sigma,
-          p,
-          strict = FALSE
-        )
-      } else {
-        list(mean_scale = mean_scale, variance_scale = variance_scale)
-      }
-    }
+    # NULL scales are concentrated out at every composition.
+    profiled <- identical(fit_type, "profile")
+    evaluator <- .single_cell_evaluator(
+      y,
+      mean_signature_matrix,
+      Sigma,
+      mean_scale = if (!profiled) mean_scale,
+      variance_scale = if (!profiled) variance_scale
+    )
     fit <- .lbfgsb_closure(
       as.numeric(p_start),
-      loglik = function(p) {
-        scales <- scales_at(p)
-        if (is.null(scales)) {
-          return(-Inf)
-        }
-        loglik_single_cell(
-          p,
-          y,
-          mean_signature_matrix,
-          Sigma,
-          scales$mean_scale,
-          scales$variance_scale
-        )
-      },
-      score = function(p) {
-        scales <- scales_at(p)
-        gradient_loglik_single_cell(
-          p,
-          y,
-          mean_signature_matrix,
-          Sigma,
-          scales$mean_scale,
-          scales$variance_scale
-        )
-      },
+      loglik = evaluator$loglik,
+      score = evaluator$score,
       epsilon = epsilon,
       itmax = as.integer(itmax)
     )

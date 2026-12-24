@@ -82,6 +82,31 @@ test_that("single-cell score and Hessian match numDeriv", {
   expect_equal(hessian_theoretical, hessian_numerical, tolerance = 1e-4)
 })
 
+test_that("the evaluator of the optimisers equals the exported functions", {
+  setup <- .single_cell_deriv_setup()
+  data <- unname(setup[c("y", "mean_signature_matrix", "Sigma")])
+  # The second composition, off the simplex, replaces the stored factorisation.
+  for (p in list(setup$p, c(0.3, 0.45, 0.27))) {
+    profiled <- do.call(
+      .single_cell_scales_at_p,
+      c(data, list(p))
+    )
+    for (scales in list(setup[c("mean_scale", "variance_scale")], NULL)) {
+      evaluator <- do.call(.single_cell_evaluator, c(data, scales))
+      args <- c(
+        list(p),
+        data,
+        unname(if (is.null(scales)) profiled else scales)
+      )
+      expect_equal(evaluator$loglik(p), do.call(loglik_single_cell, args))
+      expect_equal(
+        unname(evaluator$score(p)),
+        do.call(gradient_loglik_single_cell, args)
+      )
+    }
+  }
+})
+
 test_that("ILR score and Hessian of the single-cell model match numDeriv", {
   setup <- .single_cell_deriv_setup()
   args <- list(

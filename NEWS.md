@@ -13,8 +13,11 @@
   to cell proportions. `deconvolute_rnasieve(interval = )` chooses between the
   Godambe interval on all genes (default), the released one and the Fisher one.
 * `confint_profile_single_cell()` starts every restricted fit from the full
-  estimate and brackets each end point from the estimate outwards. The bounds
-  are unchanged; the function is about three times faster.
+  estimate, with the curvature of the log-likelihood there, and searches each
+  end point outwards from the estimate. The bounds are unchanged to 1e-8, and
+  an interval with 500 genes and 8 cell types takes seconds instead of
+  minutes. `deconvolute_single_cell()` and the Hessians are also faster, with
+  the same results.
 
 ## Bug fixes
 
@@ -158,6 +161,11 @@
   `R1-bivariate-toy` is `R2-bivariate-population`, and
   `R2-advanced-simulation` is `R3-advanced-simulation`. The former addresses
   of these pages are not redirected.
+* New `R4-simbu-pseudobulk` (Figure 3 of the article): bulk samples summed
+  from the annotated cells of colorectal tumours, 18 scenarios and 18 methods,
+  95% intervals of four of them, and five sensitivity analyses (patients or a
+  cohort absent from the reference, cell size, absent cell types, scale
+  factors).
 * The covariance-driven scenario (§2.3: article R2-covariance-driven,
   `scripts/fig03_variance_covariance_driven.R` and its plot books) is
   removed: the matched core (§2.4) replaces it. The former URLs redirect to

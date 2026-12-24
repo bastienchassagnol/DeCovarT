@@ -287,24 +287,27 @@ confint_profile_population <- function(
 #' Bracket-and-solve one profile-likelihood endpoint
 #'
 #' Searches between the estimate, where the shifted deviance is
-#' \eqn{-\chi^2_{1,1-\alpha}<0}, and a face of the simplex (`0` or `1`).
-#' When the deviance stays below the cut-off up to the face, the interval
-#' is one-sided and the face is returned. A non-negative deviance at the
+#' \eqn{-\chi^2_{1,1-\alpha}<0}, and a face of the simplex (`0` or `1`),
+#' first at the distance `step` from the estimate, then at twice this distance,
+#' and so on. When the deviance stays below the cut-off up to the face, the
+#' interval is one-sided and the face is returned. The root is that of the
+#' square root of the deviance, which is close to linear in the proportion, so
+#' that a few restricted fits locate it. A non-negative deviance at the
 #' estimate means the restricted refit failed there, and `NA` is returned
 #' with a warning.
 #'
 #' @noRd
-.profile_root <- function(deviance, estimate, face) {
+.profile_root <- function(deviance, estimate, face, step = 0.01) {
   if (!is.finite(estimate)) {
     return(NA_real_)
   }
-  if (abs(face - estimate) < 1e-10) {
+  distance <- abs(face - estimate)
+  if (distance < 1e-10) {
     return(face)
   }
   value <- function(x) tryCatch(deviance(x), error = function(e) NA_real_)
   at_estimate <- value(estimate)
-  at_face <- value(face)
-  if (anyNA(c(at_estimate, at_face))) {
+  if (is.na(at_estimate)) {
     return(NA_real_)
   }
   if (at_estimate >= 0) {
@@ -315,27 +318,29 @@ confint_profile_population <- function(
     )
     return(NA_real_)
   }
-  if (at_face < 0) {
-    return(face)
+  root <- function(x) {
+    sqrt(max(value(x) - at_estimate, 0)) - sqrt(-at_estimate)
   }
-  # Bracket outwards from the estimate: the end point is close to it, and the
-  # face is a poor end of the bracket (a steep, curved deviance).
+  if (!is.finite(step) || step <= 0) {
+    step <- 0.01
+  }
   inner <- estimate
-  f_inner <- at_estimate
-  step <- 0.01
+  f_inner <- -sqrt(-at_estimate)
   repeat {
-    outer <- estimate + sign(face - estimate) * step
-    if (step >= abs(face - estimate)) {
-      outer <- face
-      f_outer <- at_face
-      break
+    outer <- if (step < distance) {
+      estimate + sign(face - estimate) * step
+    } else {
+      face
     }
-    f_outer <- value(outer)
+    f_outer <- root(outer)
     if (is.na(f_outer)) {
       return(NA_real_)
     }
     if (f_outer >= 0) {
       break
+    }
+    if (step >= distance) {
+      return(face)
     }
     inner <- outer
     f_inner <- f_outer
@@ -344,7 +349,7 @@ confint_profile_population <- function(
   ends <- order(c(inner, outer))
   tryCatch(
     stats::uniroot(
-      deviance,
+      root,
       interval = c(inner, outer)[ends],
       f.lower = c(f_inner, f_outer)[ends][1L],
       f.upper = c(f_inner, f_outer)[ends][2L],

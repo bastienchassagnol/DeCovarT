@@ -357,6 +357,44 @@ test_that("profile endpoints sit where the deviance meets the cut-off", {
   }
 })
 
+test_that("single-cell profile endpoints meet the cut-off for four cell types", {
+  # The intervals fit the free types by a quasi-Newton method from the full
+  # estimate; restricted_mle_single_cell() by Newton from the barycentre.
+  types <- paste0("ct", 1:4)
+  withr::with_seed(11L, {
+    mu <- matrix(stats::rexp(48L, 0.2), 12L, dimnames = list(NULL, types))
+    sigma <- replicate(
+      4L,
+      crossprod(matrix(stats::rnorm(144L), 12L)) / 12 + diag(0.5, 12L)
+    )
+    y <- simulate_bulk_from_cells(
+      mu,
+      sigma,
+      p = c(0.4, 0.3, 0.2, 0.1),
+      n_cells = 200L
+    )$Y[, 1L]
+  })
+  interval <- confint_profile_single_cell(y, mu, sigma)
+  full <- restricted_mle_single_cell(y, mu, sigma)
+  for (type in types) {
+    for (bound in c("lower", "upper")) {
+      value <- interval[type, bound]
+      restricted <- restricted_mle_single_cell(
+        y,
+        mu,
+        sigma,
+        fixed = stats::setNames(value, type)
+      )
+      expect_gt(value, 0)
+      expect_equal(
+        2 * (full$loglik - restricted$loglik),
+        stats::qchisq(0.95, df = 1L),
+        tolerance = 1e-5
+      )
+    }
+  }
+})
+
 test_that("profile roots return the face or NA, never the estimate", {
   expect_identical(
     .profile_root(function(x) -1, estimate = 0.4, face = 1),
