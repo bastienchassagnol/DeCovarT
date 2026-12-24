@@ -16,6 +16,9 @@
 #    that MuSiC uses, the mean of the patients' profiles.
 # 4. cramer_rao.csv: the Cramer-Rao bound of the model of DeCovarT at the true
 #    composition, with both scale factors estimated, against its RMSE.
+# 5. multinomial.csv: the width of the credible intervals of BayesPrism against
+#    the width that a multinomial law of the reads gives, and the variance of a
+#    gene between bulk samples over its multinomial variance.
 # Tables in output/fig03_simbu_pseudobulk/checks/, quoted in SI D2.
 
 suppressPackageStartupMessages({
@@ -258,7 +261,10 @@ print(plateaus, digits = 3, row.names = FALSE)
 
 # Root mean, over the cell types, of the diagonal of the inverse efficient
 # information (both scale factors profiled out); f_cov, the share of the
-# covariance-derivative term in the information.
+# covariance-derivative term in the information; width_ratio, the width of the
+# profile likelihood-ratio intervals over that of a Gaussian interval at the
+# bound.
+likelihood <- benchmark$estimates[benchmark$estimates$method == "DeCovarT", ]
 cramer_rao <- parallel::mclapply(
   seq_len(nrow(design)),
   function(i) {
@@ -274,10 +280,15 @@ cramer_rao <- parallel::mclapply(
     )
     v <- helmert_basis(ncol(m$mu))
     bound <- v %*% solve(information$efficient, t(v))
+    ci <- likelihood[likelihood$scenario == s$scenario, ]
+    width <- tapply(ci$upper - ci$lower, ci$cell_type, mean)[colnames(m$mu)]
     data.frame(
       s[c("scenario", "resolution", "composition", "n_cells")],
       f_cov = information$f_cov,
       bound = sqrt(mean(diag(bound))),
+      width_ratio = exp(mean(log(
+        width / (2 * stats::qnorm(0.975) * sqrt(diag(bound)))
+      ))),
       decovart = rmse_of(s$scenario, "DeCovarT")
     )
   },
@@ -292,4 +303,47 @@ utils::write.csv(
   row.names = FALSE
 )
 print(cramer_rao, digits = 3, row.names = FALSE)
+
+# 5. Credible intervals and the sampling of the reads -------------------------
+
+# With known profiles, a bulk sample of N reads has the information
+# N phi' diag(1 / phi q) phi on the shares q of the RNA. The delta method
+# carries its inverse, on the tangent space of the simplex, to the proportions.
+credible <- benchmark$estimates[benchmark$estimates$method == "BayesPrism", ]
+multinomial <- lapply(seq_len(nrow(design)), function(i) {
+  s <- design[i, ]
+  m <- benchmark$moments[[s$resolution]]
+  size <- colSums(m$mu)
+  profile <- sweep(m$mu, 2L, size, "/")
+  p <- data_of(s$scenario)$p[colnames(m$mu)]
+  share <- p * size / sum(p * size)
+  read <- drop(profile %*% share)
+  n_reads <- s$n_cells * sum(p * size)
+  v <- helmert_basis(length(p))
+  information <- n_reads * crossprod(profile, profile / read)
+  shares <- v %*% solve(t(v) %*% information %*% v, t(v))
+  to_cells <- (diag(1 / size) - outer(p, 1 / size)) / sum(share / size)
+  width <- 2 *
+    stats::qnorm(0.975) *
+    sqrt(diag(to_cells %*% shares %*% t(to_cells)))
+  ci <- credible[credible$scenario == s$scenario, ]
+  observed <- tapply(ci$upper - ci$lower, ci$cell_type, mean)[colnames(m$mu)]
+  gene_variance <- apply(m$sigma, 3L, diag)
+  variance <- s$n_cells * drop(gene_variance %*% p)
+  data.frame(
+    s[c("scenario", "resolution", "composition", "n_cells")],
+    posterior = mean(observed),
+    multinomial = mean(width),
+    ratio = exp(mean(log(observed / width))),
+    median_dispersion = stats::median(variance / (n_reads * read)),
+    max_dispersion = max(variance / (n_reads * read))
+  )
+})
+multinomial <- do.call(rbind, multinomial)
+utils::write.csv(
+  multinomial,
+  file.path(out_dir, "multinomial.csv"),
+  row.names = FALSE
+)
+print(multinomial, digits = 3, row.names = FALSE)
 cat("all checks passed\n")

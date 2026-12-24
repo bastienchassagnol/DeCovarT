@@ -4,6 +4,7 @@
 # export. The caller defines `out_dir` and `data_dir`.
 
 suppressPackageStartupMessages(library(ggplot2))
+source(file.path("article", "scripts", "panel_data.R"))
 
 arg_value <- function(name, default) {
   hit <- grep(paste0("^", name, "="), commandArgs(TRUE), value = TRUE)
@@ -169,15 +170,7 @@ marquee_text <- function(size = pt, ...) {
 save_panel <- function(plot, name, width_mm, height_mm) {
   svg <- file.path(out_dir, paste0("panel_", name, ".svg"))
   pdf <- sub("\\.svg$", ".pdf", svg)
-  ggplot2::ggsave(
-    svg,
-    plot,
-    device = svglite::svglite,
-    width = width_mm,
-    height = height_mm,
-    units = "mm",
-    bg = "transparent"
-  )
+  save_svg(svg, plot, width_mm, height_mm)
   status <- system2(
     Sys.which("inkscape"),
     c(
