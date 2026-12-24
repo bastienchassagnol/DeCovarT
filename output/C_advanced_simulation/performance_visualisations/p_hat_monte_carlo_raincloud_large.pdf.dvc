@@ -1,0 +1,5 @@
+outs:
+- md5: 72022e871dff6ff44b14cf7735dbb1eb
+  size: 95407113
+  hash: md5
+  path: p_hat_monte_carlo_raincloud_large.pdf
