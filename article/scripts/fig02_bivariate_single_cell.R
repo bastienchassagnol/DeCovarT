@@ -23,7 +23,9 @@
 #
 # Data: output/fig02_bivariate_single_cell/fig02_bivariate_single_cell_benchmark.rds written by
 # scripts/fig02_bivariate_single_cell.R (N = 2000 bulks per scenario).
-# FIG02_BENCHMARK overrides the path; FIG02_DEV=1 accepts a smaller run.
+# FIG02_BENCHMARK overrides the path; FIG02_DEV=1 accepts a smaller run. The
+# table behind each glyph is written to
+# article/figs/fig02_bivariate_single_cell/data/<glyph>.csv.
 #
 # Build, from the DeCovarT repository root:
 #   Rscript --no-save --no-restore article/scripts/fig02_bivariate_single_cell.R
@@ -33,6 +35,7 @@
 
 library(ggplot2)
 source(file.path("scripts", "visualisation", "load_visualisation.R"))
+source(file.path("article", "scripts", "panel_data.R"))
 
 out_dir <- file.path("article", "figs", "fig02_bivariate_single_cell")
 dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
@@ -69,6 +72,7 @@ theme_slide <- function(base_size = pt) {
 }
 
 save_panel <- function(plot, name, width_mm, height_mm) {
+  write_panel_data(plot, name, file.path(out_dir, "data"))
   svg <- file.path(out_dir, paste0("panel_", name, ".svg"))
   pdf <- sub("\\.svg$", ".pdf", svg)
   ggplot2::ggsave(
@@ -78,7 +82,9 @@ save_panel <- function(plot, name, width_mm, height_mm) {
     width = width_mm,
     height = height_mm,
     units = "mm",
-    bg = "transparent"
+    bg = "transparent",
+    # The plotmath symbols otherwise follow the default font of the system.
+    system_fonts = list(symbol = "DejaVu Sans")
   )
   inkscape <- Sys.which("inkscape")
   if (!nzchar(inkscape)) {

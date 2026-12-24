@@ -5,15 +5,16 @@
 *.gz
 /build/
 simulations/*
-# Script simulation outputs: track PDF / PNG figures; ignore SVG, RDS and other
-# bulky artefacts. Directories must be un-ignored first or Git will not
-# see the files inside `output/`.
+# Script simulation outputs: track PDF / PNG figures and DVC pointers; ignore
+# SVG, RDS and other bulky artefacts. Directories must be un-ignored first or
+# Git will not see the files inside `output/`. A PDF over the GitHub limit is
+# kept as <name>_large.pdf (DVC) beside its compressed <name>.pdf (Git).
 output/**
 !output/**/
 !output/**/*.pdf
 !output/**/*.png
-# DVC pointer of the round-3 matched-core benchmark (data in .dvc/cache)
-!output/old_fig07_benchmark.rds.dvc
+!output/**/*.dvc
+output/**/*_large.pdf
 # Generated RDS artefacts from simulation scripts
 data/synthetic_networks/*.rds
 
