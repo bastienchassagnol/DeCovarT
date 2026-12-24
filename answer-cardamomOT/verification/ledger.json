@@ -3,7 +3,7 @@
     "date": "2026-12-23",
     "sympy": "1.14.0",
     "numpy": "2.5.4",
-    "python": "3.14.3"
+    "python": "3.13.12"
   },
   "records": [
     {
@@ -373,8 +373,8 @@
       "claim": "With the mean estimated, $\\operatorname{rank}\\bm V=\\operatorname{rank}\\bm X_c\\le\\min(C-1,G)$, with equality for data in general position; $\\bm V\\succ0$ needs $C\\ge G+1$",
       "kind": "exact",
       "status": "pass",
-      "detail": "$G=3$, symbolic data: $\\det\\bm V\\equiv0$ at $C=3$; at $C=4$, $\\det\\bm V$ is a non-zero polynomial (value $\\frac{157678249}{331776}$ at a rational point); exact ranks at rational points for $C=2,\\dots,6$: 1, 2, 3, 3, 3",
-      "detail_full": "det V (G=3, C=3, symbolic) == 0: True; det V (G=3, C=4) at a rational point = 157678249/331776; rank(I - 11'/5) = 4: True; ranks of V (= ranks of X_c) for C=2..6: {2: 1, 3: 2, 4: 3, 5: 3, 6: 3}",
+      "detail": "$G=3$, symbolic data: $\\det\\bm V\\equiv0$ at $C=3$; at $C=4$, $\\det\\bm V$ is a non-zero polynomial (value $\\frac{210163009}{9216}$ at a rational point); exact ranks at rational points for $C=2,\\dots,6$: 1, 2, 3, 3, 3",
+      "detail_full": "det V (G=3, C=3, symbolic) == 0: True; det V (G=3, C=4) at a rational point = 210163009/9216; rank(I - 11'/5) = 4: True; ranks of V (= ranks of X_c) for C=2..6: {2: 1, 3: 2, 4: 3, 5: 3, 6: 3}",
       "tex_line": "298, 319, 642",
       "script": "verification/sympy/check_V10_empirical_covariance_rank.py",
       "qmd_lines": [
@@ -854,7 +854,7 @@
       "kind": "numeric",
       "status": "pass",
       "detail": "Stationary point and closed form symbolic; MC seed 20261101: mean of $n=50$ NB($\\mu=3,r=2$), $2\\times10^5$ replicates, at $u=1$ tail 0.0080 vs bound 0.0584; range filter $K=3$, $\\mu_k=(1,3,6)$, $r=2$, $\\bm\\alpha=(0.98,0.01,0.01)$, $n=c_k=100$, $2\\times10^4$ replicates; first bound below 1 at $t=1.3$: 0.950 vs 0.0000",
-      "detail_full": "stationary True; value True; I(mu)=0 True; I(0) True; Poisson True; mc mean True; mc range True; rows1 [(np.float64(0.25), np.float64(0.250755), 0.8191222798121917), (np.float64(0.5), np.float64(0.104585), 0.46483651141055676), (np.float64(0.75), np.float64(0.031525), 0.19054680128421148), (np.float64(1.0), np.float64(0.008), 0.058428736187140666), (np.float64(1.25), np.float64(0.001495), 0.013803780896935488), (np.float64(1.5), np.float64(0.00023), 0.0025766546404857892), (np.float64(1.75), np.float64(1.5e-05), 0.00038834040310004795), (np.float64(2.0), np.float64(5e-06), 4.815319224121735e-05)]; rows2 [(np.float64(0.1), np.float64(0.1841), 7.679298686113857), (np.float64(0.2), np.float64(0.0742), 6.832060069075939), (np.float64(0.3), np.float64(0.02225), 5.732183646870965), (np.float64(0.4), np.float64(0.00515), 4.658039569254736), (np.float64(0.5), np.float64(0.0011), 3.771385390272215), (np.float64(0.6), np.float64(0.0001), 3.0993283428761904), (np.float64(0.7), np.float64(0.0), 2.5932749625084637), (np.float64(0.7999999999999999), np.float64(0.0), 2.1942241653636816), (np.float64(0.8999999999999999), np.float64(0.0), 1.8630035956471986), (np.float64(0.9999999999999999), np.float64(0.0), 1.580289412662661), (np.float64(1.0999999999999999), np.float64(0.0), 1.3372227524636773), (np.float64(1.2), np.float64(0.0), 1.1285832532401443), (np.float64(1.3), np.float64(0.0), 0.9500266175550489), (np.float64(1.4), np.float64(0.0), 0.797470414266428), (np.float64(1.5), np.float64(0.0), 0.66715993174676), (np.float64(1.5999999999999999), np.float64(0.0), 0.5558157697059918), (np.float64(1.7), np.float64(0.0), 0.4606969080901964), (np.float64(1.8), np.float64(0.0), 0.37956817477025473), (np.float64(1.9), np.float64(0.0), 0.310608812975563), (np.float64(2.0), np.float64(0.0), 0.25230407293654583), (np.float64(2.0999999999999996), np.float64(0.0), 0.20334961727953843), (np.float64(2.1999999999999997), np.float64(0.0), 0.16258260245300055), (np.float64(2.3), np.float64(0.0), 0.128940700529097), (np.float64(2.4), np.float64(0.0), 0.10144328196760943), (np.float64(2.5), np.float64(0.0), 0.07918677133646959)]",
+      "detail_full": "stationary True; value True; I(mu)=0 True; I(0) True; Poisson True; mc mean True; mc range True; rows1 [(np.float64(0.25), np.float64(0.250755), 0.8191222798121917), (np.float64(0.5), np.float64(0.104585), 0.46483651141055676), (np.float64(0.75), np.float64(0.031525), 0.19054680128421148), (np.float64(1.0), np.float64(0.008), 0.058428736187140666), (np.float64(1.25), np.float64(0.001495), 0.013803780896935488), (np.float64(1.5), np.float64(0.00023), 0.0025766546404857892), (np.float64(1.75), np.float64(1.5e-05), 0.00038834040310004795), (np.float64(2.0), np.float64(5e-06), 4.815319224121735e-05)]; rows2 [(np.float64(0.1), np.float64(0.1841), 7.6792986861138575), (np.float64(0.2), np.float64(0.0742), 6.832060069075939), (np.float64(0.3), np.float64(0.02225), 5.732183646870965), (np.float64(0.4), np.float64(0.00515), 4.658039569254735), (np.float64(0.5), np.float64(0.0011), 3.771385390272215), (np.float64(0.6), np.float64(0.0001), 3.099328342876186), (np.float64(0.7), np.float64(0.0), 2.5932749625084637), (np.float64(0.7999999999999999), np.float64(0.0), 2.1942241653636816), (np.float64(0.8999999999999999), np.float64(0.0), 1.8630035956471986), (np.float64(0.9999999999999999), np.float64(0.0), 1.580289412662661), (np.float64(1.0999999999999999), np.float64(0.0), 1.3372227524636773), (np.float64(1.2), np.float64(0.0), 1.1285832532401443), (np.float64(1.3), np.float64(0.0), 0.9500266175550489), (np.float64(1.4), np.float64(0.0), 0.797470414266428), (np.float64(1.5), np.float64(0.0), 0.66715993174676), (np.float64(1.5999999999999999), np.float64(0.0), 0.5558157697059918), (np.float64(1.7), np.float64(0.0), 0.4606969080901964), (np.float64(1.8), np.float64(0.0), 0.37956817477025473), (np.float64(1.9), np.float64(0.0), 0.3106088129755633), (np.float64(2.0), np.float64(0.0), 0.25230407293654583), (np.float64(2.0999999999999996), np.float64(0.0), 0.20334961727953843), (np.float64(2.1999999999999997), np.float64(0.0), 0.16258260245300055), (np.float64(2.3), np.float64(0.0), 0.128940700529097), (np.float64(2.4), np.float64(0.0), 0.10144328196760943), (np.float64(2.5), np.float64(0.0), 0.07918677133646959)]",
       "tex_line": "qmd",
       "script": "verification/sympy/check_V20_subexponential_nb.py",
       "qmd_lines": [
@@ -1754,7 +1754,7 @@
       "script": "verification/sympy/check_V47_elias_review.py",
       "qmd_lines": [
         "02-1:1362",
-        "04-1:1899",
+        "04-1:1898",
         "answer_elias:1293"
       ]
     },
@@ -1926,7 +1926,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V48_elias_review.py",
       "qmd_lines": [
-        "04-3:364",
+        "04-3:363",
         "answer_elias:1138"
       ]
     },
@@ -1940,7 +1940,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V48_elias_review.py",
       "qmd_lines": [
-        "04-3:388",
+        "04-3:387",
         "answer_elias:1603"
       ]
     },
@@ -1954,7 +1954,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V48_elias_review.py",
       "qmd_lines": [
-        "04-3:376",
+        "04-3:375",
         "answer_elias:1603"
       ]
     },
@@ -1969,7 +1969,7 @@
       "script": "verification/sympy/check_V49_bivariate_single_cell.py",
       "qmd_lines": [
         "03-1:720",
-        "R3-bivariate:94",
+        "R1-bivariate:94",
         "retour_figure_1:630"
       ]
     },
@@ -2021,8 +2021,8 @@
       "detail_full": "minus the second derivative of the expected log-likelihood at $p_1^\\star$; 10 random rational models per law; largest residual $0$",
       "script": "verification/sympy/check_V49_bivariate_single_cell.py",
       "qmd_lines": [
-        "02-2:1068",
-        "R3-bivariate:144"
+        "02-2:1065",
+        "R1-bivariate:144"
       ]
     },
     {
@@ -2035,9 +2035,9 @@
       "detail_full": "symbolic in $p_1,\\varrho$; residuals $0$",
       "script": "verification/sympy/check_V49_bivariate_single_cell.py",
       "qmd_lines": [
-        "02-2:1129",
+        "02-2:1126",
         "02-3:473",
-        "R3-bivariate:160",
+        "R1-bivariate:160",
         "retour_figure_2:738"
       ]
     },
@@ -2052,7 +2052,7 @@
       "script": "verification/sympy/check_V49_retour_fig1_fig4.py",
       "qmd_lines": [
         "03-1:720",
-        "R3-bivariate:94",
+        "R1-bivariate:94",
         "retour_figure_1:630"
       ]
     },
@@ -2268,8 +2268,8 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V51_group_inference.py",
       "qmd_lines": [
-        "02-2:1068",
-        "R3-bivariate:144"
+        "02-2:1065",
+        "R1-bivariate:144"
       ]
     },
     {
@@ -2282,9 +2282,9 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V51_group_inference.py",
       "qmd_lines": [
-        "02-2:1129",
+        "02-2:1126",
         "02-3:473",
-        "R3-bivariate:160",
+        "R1-bivariate:160",
         "retour_figure_2:738"
       ]
     },
@@ -2298,7 +2298,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V51_group_inference.py",
       "qmd_lines": [
-        "02-2:1125",
+        "02-2:1122",
         "retour_figure_2:727"
       ]
     },
@@ -2313,7 +2313,7 @@
       "script": "verification/sympy/check_V51_group_inference.py",
       "qmd_lines": [
         "02-1:1960",
-        "02-2:1129"
+        "02-2:1126"
       ]
     },
     {
@@ -2326,7 +2326,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V51_group_inference.py",
       "qmd_lines": [
-        "02-2:864"
+        "02-2:861"
       ]
     },
     {
@@ -2339,7 +2339,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V51_group_inference.py",
       "qmd_lines": [
-        "02-2:1043"
+        "02-2:1040"
       ]
     },
     {
@@ -2352,7 +2352,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V51_group_inference.py",
       "qmd_lines": [
-        "02-2:799"
+        "02-2:796"
       ]
     },
     {
@@ -2365,7 +2365,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V51_group_inference.py",
       "qmd_lines": [
-        "02-2:1100"
+        "02-2:1097"
       ]
     },
     {
@@ -2378,7 +2378,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V51_group_inference.py",
       "qmd_lines": [
-        "02-2:1107"
+        "02-2:1104"
       ]
     },
     {
@@ -2391,7 +2391,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V51_group_inference.py",
       "qmd_lines": [
-        "02-2:818"
+        "02-2:815"
       ]
     },
     {
@@ -2404,7 +2404,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V51_group_inference.py",
       "qmd_lines": [
-        "02-2:1259"
+        "02-2:1256"
       ]
     },
     {
@@ -2417,7 +2417,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V51_group_inference.py",
       "qmd_lines": [
-        "02-2:1250"
+        "02-2:1247"
       ]
     },
     {
@@ -2430,7 +2430,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V51_group_inference.py",
       "qmd_lines": [
-        "02-2:1301"
+        "02-2:1298"
       ]
     },
     {
@@ -2443,7 +2443,7 @@
       "tex_line": "qmd",
       "script": "verification/sympy/check_V51_group_inference.py",
       "qmd_lines": [
-        "02-2:998"
+        "02-2:995"
       ]
     },
     {
@@ -2535,8 +2535,8 @@
       "detail_full": "block construction, $G\\in\\{4,20\\}$; residuals $0$",
       "script": "verification/sympy/check_V53_eev_bridge.py",
       "qmd_lines": [
-        "04-3:264",
-        "04-3:469",
+        "04-3:263",
+        "04-3:468",
         "answer_elias:1577",
         "retour_figure_3:606"
       ]
@@ -2551,7 +2551,7 @@
       "detail_full": "orthonormal Helmert loadings, $G\\in\\{4,20\\}$, symbolic $t$, $G$, $x$",
       "script": "verification/sympy/check_V53_eev_bridge.py",
       "qmd_lines": [
-        "04-3:481",
+        "04-3:480",
         "answer_elias:1577",
         "retour_figure_3:606"
       ]
@@ -2567,7 +2567,7 @@
       "script": "verification/sympy/check_V53_eev_bridge.py",
       "qmd_lines": [
         "02-3:544",
-        "04-3:491",
+        "04-3:490",
         "answer_elias:1577",
         "retour_figure_3:606"
       ]
@@ -2583,7 +2583,7 @@
       "script": "verification/sympy/check_V53_eev_bridge.py",
       "qmd_lines": [
         "02-3:544",
-        "04-3:502",
+        "04-3:501",
         "answer_elias:1577"
       ]
     },
@@ -2613,7 +2613,7 @@
       "script": "verification/sympy/check_V53_eev_bridge.py",
       "qmd_lines": [
         "02-3:503",
-        "04-1:1069",
+        "04-1:1068",
         "answer_elias:1577"
       ]
     },
@@ -2642,7 +2642,7 @@
       "script": "verification/sympy/check_V54_round3.py",
       "qmd_lines": [
         "03-2:779",
-        "04-3:273"
+        "04-3:272"
       ]
     },
     {
@@ -2656,8 +2656,7 @@
       "script": "verification/sympy/check_V54_round3.py",
       "qmd_lines": [
         "03-2:782",
-        "04-3:152",
-        "R4-reference:195"
+        "04-3:151"
       ]
     },
     {
@@ -2671,8 +2670,7 @@
       "script": "verification/sympy/check_V54_round3.py",
       "qmd_lines": [
         "03-2:782",
-        "04-3:153",
-        "R4-reference:178"
+        "04-3:152"
       ]
     },
     {
@@ -2685,7 +2683,7 @@
       "detail_full": "at $p_0$: $- \\frac{G \\epsilon^{4} n_{d}^{2}}{4 s_{0}^{2}}$; away: $\\epsilon^2$ coefficient $- \\frac{G a^{2}}{s_{0}^{2}}$",
       "script": "verification/sympy/check_V54_round3.py",
       "qmd_lines": [
-        "04-1:1069"
+        "04-1:1068"
       ]
     },
     {
@@ -2698,7 +2696,7 @@
       "detail_full": "$\\mathbf I=\\mathrm{diag}(100,1)$, $c=101/2$: trace share $\\frac{1}{3}$, drop 0.00332 (along $e_1$) and 0.971 (along $e_2$)",
       "script": "verification/sympy/check_V54_round3.py",
       "qmd_lines": [
-        "04-1:1066"
+        "04-1:1065"
       ]
     },
     {
@@ -2707,12 +2705,9 @@
       "kind": "exact",
       "status": "pass",
       "detail": "l=7,g=1/10: 0.981; l=4,g=1: 0.667; l=4,g=20: -0.159; l=7,g=20: 0.103 (non-positive below the threshold: no alignment)",
-      "tex_line": "qmd",
+      "tex_line": "not cited",
       "detail_full": "l=7,g=1/10: 0.981; l=4,g=1: 0.667; l=4,g=20: -0.159; l=7,g=20: 0.103 (non-positive below the threshold: no alignment)",
-      "script": "verification/sympy/check_V54_round3.py",
-      "qmd_lines": [
-        "R4-reference:311"
-      ]
+      "script": "verification/sympy/check_V54_round3.py"
     },
     {
       "id": "V54g",
@@ -2736,7 +2731,7 @@
       "qmd_lines": [
         "02-3:291",
         "03-1:1794",
-        "04-3:528",
+        "04-3:527",
         "05-1:717"
       ]
     },
@@ -2754,7 +2749,7 @@
         "01-2:184",
         "02-2:156",
         "02-3:786",
-        "04-3:540"
+        "04-3:539"
       ]
     },
     {
@@ -2771,7 +2766,7 @@
         "02-2:250",
         "02-3:761",
         "02-3:786",
-        "04-3:558",
+        "04-3:557",
         "retour_figure_2:818"
       ]
     },
@@ -2786,7 +2781,7 @@
       "script": "verification/sympy/check_V55_hierarchical_core.py",
       "qmd_lines": [
         "02-3:153",
-        "04-3:581"
+        "04-3:580"
       ]
     },
     {
@@ -2799,10 +2794,10 @@
       "detail_full": "exact at G=8 (a, b, delta symbolic): True; brute force G x G, 144 cells, max rel. error 2.2e-15; G=80, n0: gain b1 1.690, width p1 0.294, gain b2 1.085, width p3 0.141; G=160 width p1 0.208; ranges over cells: p1-p2 [0.227, 2.811]; p3-p4 [0.087, 0.866]; p1 [0.114, 1.406]; p3 [0.044, 0.436]; gain_b1 [1.000, 3.814]; framework tables to 3 decimals",
       "script": "verification/sympy/check_V55_hierarchical_core.py",
       "qmd_lines": [
-        "02-2:1154",
-        "04-3:598",
-        "R2-matched:137",
-        "R2-matched:517",
+        "02-2:1151",
+        "04-3:597",
+        "R3-advanced:135",
+        "R3-advanced:515",
         "retour_figure_3:185"
       ]
     },
@@ -2831,7 +2826,7 @@
       "qmd_lines": [
         "01-2:2011",
         "02-3:179",
-        "04-3:586"
+        "04-3:585"
       ]
     },
     {
@@ -2845,7 +2840,7 @@
       "script": "verification/sympy/check_V55_hierarchical_core.py",
       "qmd_lines": [
         "03-1:3532",
-        "04-3:614",
+        "04-3:613",
         "05-1:1318"
       ]
     },
@@ -2860,7 +2855,7 @@
       "script": "verification/sympy/check_V55_hierarchical_core.py",
       "qmd_lines": [
         "02-3:279",
-        "R2-matched:210"
+        "R3-advanced:208"
       ]
     },
     {
@@ -2875,7 +2870,7 @@
       "qmd_lines": [
         "02-3:291",
         "03-1:1794",
-        "04-3:528",
+        "04-3:527",
         "05-1:717"
       ]
     },
@@ -2893,7 +2888,7 @@
         "01-2:184",
         "02-2:156",
         "02-3:786",
-        "04-3:540"
+        "04-3:539"
       ]
     },
     {
@@ -2910,7 +2905,7 @@
         "02-2:250",
         "02-3:761",
         "02-3:786",
-        "04-3:558",
+        "04-3:557",
         "retour_figure_2:818"
       ]
     },
@@ -2925,7 +2920,7 @@
       "script": "verification/sympy/check_V55_terminology.py",
       "qmd_lines": [
         "02-3:153",
-        "04-3:581"
+        "04-3:580"
       ]
     },
     {
@@ -2938,10 +2933,10 @@
       "detail_full": "$N_0=N_1=3$, symbolic data; $K=3$ for the link",
       "script": "verification/sympy/check_V55_terminology.py",
       "qmd_lines": [
-        "02-2:1154",
-        "04-3:598",
-        "R2-matched:137",
-        "R2-matched:517",
+        "02-2:1151",
+        "04-3:597",
+        "R3-advanced:135",
+        "R3-advanced:515",
         "retour_figure_3:185"
       ]
     },
@@ -2970,7 +2965,7 @@
       "qmd_lines": [
         "01-2:2011",
         "02-3:179",
-        "04-3:586"
+        "04-3:585"
       ]
     },
     {
@@ -2984,7 +2979,7 @@
       "script": "verification/sympy/check_V55_terminology.py",
       "qmd_lines": [
         "03-1:3532",
-        "04-3:614",
+        "04-3:613",
         "05-1:1318"
       ]
     },
@@ -2999,7 +2994,7 @@
       "script": "verification/sympy/check_V55_terminology.py",
       "qmd_lines": [
         "02-3:279",
-        "R2-matched:210"
+        "R3-advanced:208"
       ]
     },
     {
@@ -3123,7 +3118,7 @@
       "detail_full": "trace ratio $\\frac{4}{9}$, after the Jacobian $\\frac{7}{15}$, after a rotation $\\frac{4}{9}$; directional $\\frac{13}{17}$ in both",
       "script": "verification/sympy/check_V57_complement_fig23.py",
       "qmd_lines": [
-        "04-3:658",
+        "04-3:657",
         "retour_figure_2:766"
       ]
     },
@@ -3137,7 +3132,7 @@
       "detail_full": "$\\gamma=\\bm v^\\top\\mathbf I^{\\mathrm{cov}}\\bm v/\\bm v^\\top(\\mathbf I^{\\mathrm{mean}}+\\mathbf I^{\\mathrm{cov}})\\bm v$; 25 rational pairs, $J-1=2$",
       "script": "verification/sympy/check_V57_complement_fig23.py",
       "qmd_lines": [
-        "04-3:668"
+        "04-3:667"
       ]
     },
     {
@@ -3177,7 +3172,7 @@
       "detail_full": "independent unit-variance $t_c,\\bm z_c$; $G=3$, $d_{\\mathrm{lat}}=2$",
       "script": "verification/sympy/check_V57_complement_fig23.py",
       "qmd_lines": [
-        "04-3:269",
+        "04-3:268",
         "retour_figure_3:631"
       ]
     },
@@ -3191,7 +3186,7 @@
       "detail_full": "symbolic $2\\times2$ covariances and means, $\\bm p=(1/3,2/3)$",
       "script": "verification/sympy/check_V57_complement_fig23.py",
       "qmd_lines": [
-        "04-1:1062",
+        "04-1:1061",
         "retour_figure_2:990"
       ]
     },
@@ -3206,7 +3201,7 @@
       "script": "verification/sympy/check_V57_complement_fig23.py",
       "qmd_lines": [
         "02-3:362",
-        "04-3:271",
+        "04-3:270",
         "retour_figure_2:889"
       ]
     },
@@ -3220,7 +3215,7 @@
       "detail_full": "$(\\mathrm{diag}\\,\\bm p_0-\\bm p_0\\bm p_0^\\top)\\mathbf V=\\mathbf V/3$ since $\\mathbf 1^\\top\\mathbf V=\\mathbf 0$; trace ratios equal for a rational pair, $J=3$",
       "script": "verification/sympy/check_V57_complement_fig23.py",
       "qmd_lines": [
-        "04-3:665",
+        "04-3:664",
         "retour_figure_2:783"
       ]
     },
@@ -3234,7 +3229,7 @@
       "detail_full": "symbolic $p_1,\\varrho_1,\\varrho_2,\\delta$; $\\boldsymbol d=(-\\delta,\\delta)$, unit variances",
       "script": "verification/sympy/check_V58_bivariate_fisher.py",
       "qmd_lines": [
-        "R3-bivariate:185"
+        "R1-bivariate:185"
       ]
     },
     {
@@ -3247,7 +3242,7 @@
       "detail_full": "symbolic $p_1,\\varrho_1,\\varrho_2$",
       "script": "verification/sympy/check_V58_bivariate_fisher.py",
       "qmd_lines": [
-        "R3-bivariate:185"
+        "R1-bivariate:185"
       ]
     },
     {
@@ -3260,7 +3255,7 @@
       "detail_full": "$p_1=1/2$: $I_{\\mathrm{mean}}=8$, $I_{\\mathrm{cov}}=\\frac{64}{25}$, $f=0.2424$; $p_1=17/20$: $I_{\\mathrm{mean}}=\\frac{200}{39}$, $I_{\\mathrm{cov}}=\\frac{1313600}{184041}$, $f=0.5819$",
       "script": "verification/sympy/check_V58_bivariate_fisher.py",
       "qmd_lines": [
-        "R3-bivariate:206"
+        "R1-bivariate:206"
       ]
     },
     {
@@ -3461,7 +3456,7 @@
       "detail_full": "square completed in r (exponent identity exact), Gaussian kernel integrated by sympy; u, xi > 0",
       "script": "verification/sympy/check_V61_integration_routes.py",
       "qmd_lines": [
-        "02-2:910",
+        "02-2:907",
         "retour_figure_4:870"
       ]
     },
@@ -3475,7 +3470,7 @@
       "detail_full": "full U and Xi, mpmath quad at 20 digits, log error 1.69e-21",
       "script": "verification/sympy/check_V61_integration_routes.py",
       "qmd_lines": [
-        "02-2:910",
+        "02-2:907",
         "retour_figure_4:871"
       ]
     },
@@ -3489,7 +3484,7 @@
       "detail_full": "mode and curvature $A=1/u+1/\\xi$ recomputed from $f$",
       "script": "verification/sympy/check_V61_integration_routes.py",
       "qmd_lines": [
-        "02-2:925",
+        "02-2:922",
         "retour_figure_4:889"
       ]
     },
@@ -3503,7 +3498,7 @@
       "detail_full": "nodes from the roots of He_k, sums at 40 digits; k=1: rule 0 vs E z^2 = 1; k=3: rule 9 vs E z^6 = 15; k=5: rule 825 vs E z^10 = 945",
       "script": "verification/sympy/check_V61_integration_routes.py",
       "qmd_lines": [
-        "02-2:933",
+        "02-2:930",
         "retour_figure_4:896"
       ]
     },
@@ -3517,7 +3512,7 @@
       "detail_full": "360.94 GiB; d with 3^d <= 300: [1, 2, 3, 4, 5]",
       "script": "verification/sympy/check_V61_integration_routes.py",
       "qmd_lines": [
-        "02-2:985",
+        "02-2:982",
         "retour_figure_4:1053"
       ]
     },
@@ -3531,7 +3526,7 @@
       "detail_full": "$G=8$, $a=p_1-p_2$, $b=p_3-p_4$, $\\delta,\\kappa,d_1,d_2$ symbolic",
       "script": "verification/sympy/check_V62_wls_gls_matched_core.py",
       "qmd_lines": [
-        "R2-matched:331",
+        "R3-advanced:329",
         "retour_figure_3:503"
       ]
     },
@@ -3545,7 +3540,7 @@
       "detail_full": "$G=8$ symbolic residuals; $G=80$ relative residual of the parent column up to 0.353, children below 1e-12",
       "script": "verification/sympy/check_V62_wls_gls_matched_core.py",
       "qmd_lines": [
-        "R2-matched:331",
+        "R3-advanced:329",
         "retour_figure_3:503"
       ]
     },
@@ -3559,7 +3554,7 @@
       "detail_full": "predicted (observed) parents: C1 rho 0.99: 1.000 (1.000), C2 rho 0.99: 1.009 (1.010), C3 rho 0.99: 1.022 (1.032), C4 rho 0.99: 1.051 (1.070), C1 rho 0.9: 1.000 (1.000), C2 rho 0.9: 1.009 (1.010), C3 rho 0.9: 1.022 (1.034), C4 rho 0.9: 1.051 (1.069)",
       "script": "verification/sympy/check_V62_wls_gls_matched_core.py",
       "qmd_lines": [
-        "R2-matched:331",
+        "R3-advanced:329",
         "retour_figure_3:503"
       ]
     },
@@ -3573,7 +3568,7 @@
       "detail_full": "reported/true WLS SD, children: C1: 1.000, C2: 1.045, C3: 1.127, C4: 1.098; parents: C1: 1.000, C2: 1.005, C3: 0.978, C4: 1.037",
       "script": "verification/sympy/check_V62_wls_gls_matched_core.py",
       "qmd_lines": [
-        "R2-matched:331",
+        "R3-advanced:329",
         "retour_figure_3:503"
       ]
     },
@@ -3587,7 +3582,7 @@
       "detail_full": "$f=0.3171$, gain $1.2101$, reduction $0.1736$",
       "script": "verification/sympy/check_V62_wls_gls_matched_core.py",
       "qmd_lines": [
-        "R2-matched:403"
+        "R3-advanced:401"
       ]
     },
     {
@@ -4069,6 +4064,66 @@
       "detail_full": "G = 4, J = 2, symbolic Psi, one factor in the null space",
       "tex_line": "not cited",
       "script": "verification/sympy/check_V69_latent_factor.py"
+    },
+    {
+      "id": "V70a",
+      "claim": "Scaling the signature columns by the cell sizes $s_j$, and the noise correction by $s_js_k$, turns the MEAD coefficient $b$ into $b_j/s_j$",
+      "kind": "exact",
+      "status": "pass",
+      "detail": "symbolic sizes, rational $4\\times3$ design: True",
+      "detail_full": "symbolic sizes, rational $4\\times3$ design: True",
+      "tex_line": "not cited",
+      "script": "verification/sympy/check_V70_mead_cell_scale.py"
+    },
+    {
+      "id": "V70b",
+      "claim": "The sandwich covariance of the closed estimate on the scaled signature is the delta method of $p_j=(q_j/s_j)/\\sum_k(q_k/s_k)$",
+      "kind": "exact",
+      "status": "pass",
+      "detail": "symbolic coefficients and sizes, $J=3$: True",
+      "detail_full": "symbolic coefficients and sizes, $J=3$: True",
+      "tex_line": "not cited",
+      "script": "verification/sympy/check_V70_mead_cell_scale.py"
+    },
+    {
+      "id": "V71a",
+      "claim": "Signatures scaled by $h_j$ per cell type return $p_j/h_j$ up to closure, whatever the scale $c$",
+      "kind": "exact",
+      "status": "pass",
+      "detail": "symbolic $p$, $h$, $c$ on a $4\\times3$ design: True",
+      "detail_full": "symbolic $p$, $h$, $c$ on a $4\\times3$ design: True",
+      "tex_line": "not cited",
+      "script": "verification/sympy/check_V71_scaling_mismatch.py"
+    },
+    {
+      "id": "V71b",
+      "claim": "A gene factor leaves an exact composition only when it is constant; if the markers of type 1 carry the large factor, least squares over-estimates type 1",
+      "kind": "exact",
+      "status": "pass",
+      "detail": "factor (3, 1, 1), $p=(1/2,1/2)$: least-squares share 97/104 for type 1",
+      "detail_full": "factor (3, 1, 1), $p=(1/2,1/2)$: least-squares share 97/104 for type 1",
+      "tex_line": "not cited",
+      "script": "verification/sympy/check_V71_scaling_mismatch.py"
+    },
+    {
+      "id": "V71c",
+      "claim": "The gene share $x/(x+s)$ of the reads of a cell understates every ratio $x_1/x_2>1$ of RNA contents",
+      "kind": "exact",
+      "status": "pass",
+      "detail": "$x_1/x_2$ minus the ratio of shares is $\\frac{d \\left(d + x_{2}\\right)}{x_{2} \\left(d + s + x_{2}\\right)}>0$",
+      "detail_full": "$x_1/x_2$ minus the ratio of shares is $\\frac{d \\left(d + x_{2}\\right)}{x_{2} \\left(d + s + x_{2}\\right)}>0$",
+      "tex_line": "not cited",
+      "script": "verification/sympy/check_V71_scaling_mismatch.py"
+    },
+    {
+      "id": "V71d",
+      "claim": "Library-size units keep the length factor of a full-length library; TPM removes it",
+      "kind": "exact",
+      "status": "pass",
+      "detail": "two genes, symbolic lengths: True",
+      "detail_full": "two genes, symbolic lengths: True",
+      "tex_line": "not cited",
+      "script": "verification/sympy/check_V71_scaling_mismatch.py"
     }
   ]
 }

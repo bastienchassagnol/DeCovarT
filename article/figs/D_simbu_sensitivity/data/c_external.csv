@@ -1,0 +1,69 @@
+"bulk","resolution","method","rmse","missing"
+"same cells","broad","BayesPrism",0.008861,0
+"same cells","fine","BayesPrism",0.01061,0
+"same cells","broad","CIBERSORT",0.07409,0
+"same cells","fine","CIBERSORT",0.06453,0
+"same cells","broad","DeCovarT",0.006207,0
+"same cells","fine","DeCovarT",0.006156,0
+"same cells","broad","DeMixSC",0.007606,0
+"same cells","fine","DeMixSC",0.008314,0
+"same cells","broad","Diagonal likelihood",0.006865,0
+"same cells","fine","Diagonal likelihood",0.006964,0
+"same cells","broad","DICEPro",0.1044,0
+"same cells","fine","DICEPro",0.1091,0
+"same cells","broad","DWLS",0.007617,0
+"same cells","fine","DWLS",0.008918,0
+"same cells","broad","GLS",0.006508,0
+"same cells","fine","GLS",0.006696,0
+"same cells","broad","lsei, DECALS",0.06224,0
+"same cells","fine","lsei, DECALS",0.04082,0
+"same cells","broad","MEAD",0.02655,0
+"same cells","fine","MEAD",0.02658,0
+"same cells","broad","MuSiC",0.01354,0
+"same cells","fine","MuSiC",0.01947,0
+"same cells","broad","NNLS",0.06013,0
+"same cells","fine","NNLS",0.03537,0
+"same cells","broad","ReDeconv",0.006852,0
+"same cells","fine","ReDeconv",0.006935,0
+"same cells","broad","RLM",0.01242,0
+"same cells","fine","RLM",0.01463,0
+"same cells","broad","RNA-Sieve",0.00716,0
+"same cells","fine","RNA-Sieve",0.007363,0
+"same cells","broad","SCDC",0.07145,0
+"same cells","fine","SCDC",0.07569,0
+"same cells","broad","WLS",0.007181,0
+"same cells","fine","WLS",0.007313,0
+"other cohort","broad","BayesPrism",0.06574,0
+"other cohort","fine","BayesPrism",0.06758,0
+"other cohort","broad","CIBERSORT",0.1048,0
+"other cohort","fine","CIBERSORT",0.09525,0
+"other cohort","broad","DeCovarT",0.05798,0
+"other cohort","fine","DeCovarT",0.04822,0
+"other cohort","broad","DeMixSC",0.05932,0
+"other cohort","fine","DeMixSC",0.04335,0
+"other cohort","broad","Diagonal likelihood",0.05676,0
+"other cohort","fine","Diagonal likelihood",0.0459,0
+"other cohort","broad","DICEPro",0.1112,0
+"other cohort","fine","DICEPro",0.09629,0
+"other cohort","broad","DWLS",0.05381,0
+"other cohort","fine","DWLS",0.04007,0
+"other cohort","broad","GLS",0.05126,0
+"other cohort","fine","GLS",0.0442,0
+"other cohort","broad","lsei, DECALS",0.1883,0
+"other cohort","fine","lsei, DECALS",0.1258,0
+"other cohort","broad","MEAD",0.03757,0
+"other cohort","fine","MEAD",0.06464,0
+"other cohort","broad","MuSiC",0.06769,0
+"other cohort","fine","MuSiC",0.07268,0
+"other cohort","broad","NNLS",0.1678,0
+"other cohort","fine","NNLS",0.1229,0
+"other cohort","broad","ReDeconv",0.05833,0
+"other cohort","fine","ReDeconv",0.05515,0
+"other cohort","broad","RLM",0.08729,0
+"other cohort","fine","RLM",0.06708,0
+"other cohort","broad","RNA-Sieve",0.06169,0
+"other cohort","fine","RNA-Sieve",0.07044,0
+"other cohort","broad","SCDC",0.1008,0
+"other cohort","fine","SCDC",0.1049,0
+"other cohort","broad","WLS",0.0573,0
+"other cohort","fine","WLS",0.05524,0

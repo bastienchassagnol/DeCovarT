@@ -1,0 +1,212 @@
+% Supplementary figure: sources of mismatch between a single-cell reference and
+% a bulk sample.
+%   a  the RNA of one sample followed through the two assays; our own drawing
+%   b  counts of a short and of a long gene under four library types, adapted
+%      from Figure 7 of Lu (2025, Preprints.org, doi:10.20944/
+%      preprints202504.0142.v2, CC BY 4.0, not peer-reviewed). The stranded
+%      mRNA column and the shares in CPM and TPM units are ours; checks V71a-d.
+% Used in article/decovart-appendix.tex (Appendix F2).
+% Build, from article/scripts:
+%   latexmk -lualatex -outdir=../figs figS_platform_mismatch.tex
+%   latexmk -c -outdir=../figs figS_platform_mismatch.tex
+%   cd ../figs && pdftocairo -svg figS_platform_mismatch.pdf \
+%     figS_platform_mismatch.svg
+\documentclass[border=0pt]{standalone}
+\usepackage{iftex}
+\ifPDFTeX
+  \PackageError{figS}{Use LuaLaTeX}{}
+\fi
+\usepackage{fontspec}
+\setmainfont{Noto Sans}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{ink}{HTML}{1C2B24}
+\definecolor{muted}{HTML}{6B7280}
+\definecolor{frame}{HTML}{C9CDD3}
+\definecolor{ctone}{HTML}{0072B2}
+\definecolor{cttwo}{HTML}{E69F00}
+\definecolor{good}{HTML}{009E73}
+\definecolor{bad}{HTML}{D55E00}
+\begin{document}
+\begin{tikzpicture}[x=1mm, y=1mm, font=\fontsize{6.5}{7.8}\selectfont,
+  text=ink]
+\useasboundingbox (0,0) rectangle (174,121.5);
+\tikzset{
+  letter/.style={font=\bfseries\fontsize{8}{9.6}\selectfont,
+    anchor=north west, inner sep=0pt},
+  title/.style={font=\bfseries\fontsize{7}{8.4}\selectfont,
+    anchor=north west, inner sep=0pt},
+  head/.style={font=\bfseries\fontsize{6.5}{7.8}\selectfont,
+    anchor=base west, inner sep=0pt},
+  txt/.style={anchor=west, inner sep=0pt, align=left},
+  note/.style={font=\fontsize{6}{7.2}\selectfont, text=muted, inner sep=0pt},
+  rule/.style={draw=frame, line width=0.4pt},
+}
+% one cell with #4 molecules: centre, radius, colour, molecules
+\newcommand{\cell}[4]{%
+  \fill[#3!25!white, draw=#3!80!black, line width=0.3pt] #1 circle (#2);
+  \begin{scope}[shift={#1}]
+    \foreach \m in {1,...,#4} {
+      \fill[#3!80!black] ({\m*137.5}:{#2*0.78*sqrt((\m-0.5)/#4)})
+        circle (0.33);
+    }
+  \end{scope}}
+% #2 of #3 molecules captured, from #1
+\newcommand{\capture}[3]{%
+  \foreach \m in {1,...,#3} {
+    \pgfmathtruncatemacro{\row}{mod(\m-1,2)}
+    \pgfmathtruncatemacro{\colm}{(\m-1)/2}
+    \ifnum\m>#2
+      \draw[muted, line width=0.35pt] ($#1+(2.1*\colm,-2.1*\row)$)
+        circle (0.6);
+    \else
+      \fill[ink] ($#1+(2.1*\colm,-2.1*\row)$) circle (0.65);
+    \fi
+  }}
+\newcommand{\yes}[1]{\draw[good, line width=0.9pt, line cap=round]
+  ($#1+(-0.9,0)$) -- ($#1+(-0.2,-0.8)$) -- ($#1+(1.1,1)$);}
+\newcommand{\no}[1]{\draw[bad, line width=0.9pt, line cap=round]
+  ($#1+(-0.8,-0.8)$) -- ($#1+(0.8,0.8)$)
+  ($#1+(-0.8,0.8)$) -- ($#1+(0.8,-0.8)$);}
+
+% ---------------------------------------------------------------- panel a
+\node[letter] at (0,120.5) {a};
+\node[title] at (5,120.5) {From one sample to two count tables};
+\node[head] at (33,113) {Single-cell reference};
+\node[head] at (74,113) {Bulk sample};
+\node[head] at (109,113) {Factor left};
+\node[head] at (134,113) {In DeCovarT};
+\draw[rule] (0,111) -- (174,111);
+
+% 1 RNA content
+\node[txt] at (0,104.5) {\textbf{RNA content}\\of the cells};
+\cell{(37,104.5)}{4.2}{ctone}{14}
+\cell{(46.5,104.5)}{2.6}{cttwo}{4}
+\cell{(54,104.5)}{2.6}{cttwo}{4}
+\node[note, anchor=west, align=left] at (59,104.5) {one cell\\at a time};
+\draw[frame, rounded corners=2mm, fill=black!3, line width=0.4pt]
+  (74,99.8) rectangle (92,109.2);
+\foreach \m in {1,...,22} {
+  \pgfmathsetmacro{\u}{83+7.6*cos(\m*137.5)*sqrt((\m-0.5)/22)}
+  \pgfmathsetmacro{\v}{104.5+3.7*sin(\m*137.5)*sqrt((\m-0.5)/22)}
+  \ifnum\m>14 \fill[cttwo!80!black] (\u,\v) circle (0.4);
+  \else \fill[ctone!80!black] (\u,\v) circle (0.4); \fi
+}
+\node[note, anchor=west, align=left] at (95.5,104.5) {all cells\\pooled};
+\node[txt] at (109,104.5) {\(S_{j}\), per cell type};
+\yes{(135,104.5)}
+\node[txt] at (138,104.5) {kept in the signatures,\\which are raw counts};
+\draw[rule] (0,98.5) -- (174,98.5);
+
+% 2 capture
+\node[txt] at (0,92) {\textbf{Capture}\\of the molecules};
+\capture{(34,93)}{4}{16}
+\node[note, anchor=west, align=left] at (54.5,92) {a small\\share};
+\capture{(75,93)}{12}{16}
+\node[note, anchor=west, align=left] at (95.5,92) {a larger\\share};
+\node[txt] at (109,92) {\(a_{i}\), common\\\(t_{j}\), per cell type};
+\yes{(135,93.6)}
+\node[txt] at (138,93.6) {\(a_{i}\) absorbed by \(c_{i}\) and \(\phi_{i}\)};
+\no{(135,90.2)}
+\node[txt] at (138,90.2) {\(t_{j}\) needs external controls};
+\draw[rule] (0,85.5) -- (174,85.5);
+
+% 3 unit
+\node[txt] at (0,79) {\textbf{Unit}\\that a read counts};
+\draw[ink, line width=1.6pt] (34,80.2) -- (48,80.2);
+\node[note, anchor=west] at (48.4,80.2) {AAA};
+\fill[bad] (44,77) rectangle (48,78.2);
+\node[note, anchor=west, align=left] at (54.5,79) {a molecule\\(UMI)};
+\draw[ink, line width=1.6pt] (75,80.2) -- (89,80.2);
+\node[note, anchor=west] at (89.4,80.2) {AAA};
+\foreach \x in {75,80,85} {
+  \fill[bad] (\x,77) rectangle (\x+4,78.2);
+}
+\node[note, anchor=west, align=left] at (95.5,79) {a fragment\\of cDNA};
+\node[txt] at (109,79) {\(\tilde b_{g}\propto\) length,\\per gene};
+\no{(135,79)}
+\node[txt] at (138,79) {not corrected\\(Assumption A3)};
+\draw[rule] (0,72.5) -- (174,72.5);
+
+% 4 depth
+\node[txt] at (0,66) {\textbf{Depth}\\of sequencing};
+\foreach \k in {0,...,2} {
+  \fill[muted] (34,{64+1.7*\k}) rectangle (39.4,{65+1.7*\k});}
+\node[note, anchor=west, align=left] at (54.5,66) {reads per\\cell};
+\foreach \k in {0,...,4} { \foreach \x in {75,81,87} {
+  \fill[muted] (\x,{62.3+1.7*\k}) rectangle (\x+5.4,{63.3+1.7*\k});}}
+\node[note, anchor=west, align=left] at (95.5,66) {reads per\\sample};
+\node[txt] at (109,66) {in \(a_{i}\)};
+\yes{(135,66)}
+\node[txt] at (138,66) {absorbed by \(c_{i}\) and \(\phi_{i}\)};
+\draw[rule] (0,59.5) -- (174,59.5);
+
+% 5 units chosen by the user
+\node[txt] at (0,53.5) {\textbf{Normalisation}\\by the user};
+\node[txt] at (33,53.5) {CP10K, CPM: divided\\by the library size};
+\node[txt] at (74,53.5) {CPM, TPM: closed\\to a constant sum};
+\node[txt] at (109,53.5) {\(1/S_{j}\), or a\\non-linear scale (log)};
+\yes{(135,53.5)}
+\node[txt] at (138,53.5) {avoided: raw counts\\in both inputs};
+\draw[rule] (0,48) -- (174,48);
+
+% ---------------------------------------------------------------- panel b
+\node[letter] at (0,44.5) {b};
+\node[title] at (5,44.5)
+  {Counts of a short and of a long gene, one molecule of each};
+\newcommand{\frag}[3]{\fill[#3] #1 rectangle ($#1+(#2,1.2)$);}
+% the two molecules
+\node[head] at (0,33.5) {Molecules};
+\frag{(0,27.5)}{8}{ctone}
+\node[note, anchor=west] at (8.4,28.1) {AAA};
+\node[note, anchor=west] at (0,30.6) {gene 1, length 2};
+\frag{(0,20)}{24}{cttwo}
+\node[note, anchor=west] at (24.4,20.6) {AAA};
+\node[note, anchor=west] at (0,23.1) {gene 2, length 6};
+\node[note, anchor=west] at (0,10.3) {raw counts};
+\node[note, anchor=west] at (0,6.3) {CPM, as shares};
+\node[note, anchor=west] at (0,16) {shaded: share of the molecules};
+\node[note, anchor=west] at (0,2.3) {TPM, as shares};
+\draw[rule] (0,13) -- (174,13);
+% one library: x, title, raw 1, raw 2, cpm 1, cpm 2, tpm 1, tpm 2
+\newcommand{\library}[8]{%
+  \node[head, align=left] at (#1,33.5) {#2};
+  \draw[frame, rounded corners=2mm, fill=black!3, line width=0.4pt]
+    (#1,15) rectangle (#1+30,32);
+  \node[ctone!80!black] at (#1+9,10.3) {#3};
+  \node[cttwo!70!black] at (#1+21,10.3) {#4};
+  \node[ctone!80!black] at (#1+9,6.3) {#5};
+  \node[cttwo!70!black] at (#1+21,6.3) {#6};
+  \node[ctone!80!black] at (#1+9,2.3) {#7};
+  \node[cttwo!70!black] at (#1+21,2.3) {#8};}
+\foreach \x/\y in {44/4.3, 77/4.3, 110/0.3, 143/0.3} {
+  \fill[good!18, rounded corners=1mm] (\x+3,\y) rectangle (\x+27,\y+4);}
+\library{44}{3\({}^{\prime}\) UMI counts}{1}{1}{1/2}{1/2}{3/4}{1/4}
+\library{77}{mRNA, selected\\after fragmentation}{1}{1}{1/2}{1/2}{3/4}{1/4}
+\library{110}{Stranded mRNA, selected\\before fragmentation}
+  {2}{6}{1/4}{3/4}{1/2}{1/2}
+\library{143}{Total RNA}{2}{6}{1/4}{3/4}{1/2}{1/2}
+% fragments
+\foreach \x in {50,83} {
+  \frag{(\x,26)}{4}{ctone}
+  \node[note, anchor=west] at (\x+4.3,26.6) {AAA};
+  \frag{(\x,20)}{4}{cttwo}
+  \node[note, anchor=west] at (\x+4.3,20.6) {AAA};}
+\foreach \x in {50} {
+  \fill[ink] (\x-1.6,26) rectangle (\x-0.4,27.2);
+  \fill[ink] (\x-1.6,20) rectangle (\x-0.4,21.2);}
+\node[note, anchor=west, align=left] at (62,23.6) {one tag\\each};
+\foreach \x in {112,145} {
+  \frag{(\x,28.5)}{4}{ctone}
+  \frag{(\x+6,28.5)}{4}{ctone}
+  \node[note, anchor=west] at (\x+10.3,29.1) {AAA};
+  \foreach \k in {0,1,2} {
+    \frag{(\x+6*\k,24)}{4}{cttwo}
+    \frag{(\x+6*\k,19.5)}{4}{cttwo}}
+  \node[note, anchor=west] at (\x+16.3,20.1) {AAA};}
+\foreach \x/\y in {162/29, 166/25.5, 164/22} {
+  \draw[muted, line width=0.35pt] (\x,\y) rectangle (\x+4,\y+1.2);}
+\end{tikzpicture}
+\end{document}

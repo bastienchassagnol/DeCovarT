@@ -3,7 +3,7 @@
 # dependencies = ["sympy==1.14.0"]
 # ///
 """V58: closed form of the single-cell Fisher information of p_1 in the
-bivariate toy (vignettes/R3-bivariate-single-cell.qmd, after tbl-scb-fcov).
+bivariate toy (vignettes/R1-bivariate-single-cell.qmd, after tbl-scb-fcov).
 
 Derivation route: build V(p_1) = p_1 R_1 + (1 - p_1) R_2 with unit variances
 and correlations rho_1, rho_2, take d = (-delta, delta), and compute the two

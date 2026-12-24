@@ -8,34 +8,13 @@
 # vignette("02-1-single-cell-generative-optimisation") and
 # vignette("02-2-single-cell-inference").
 
-#' @noRd
-.single_cell_profile_value <- function(p, y, mean_signature_matrix, Sigma) {
-  scales <- .single_cell_scales_at_p(
-    y,
-    mean_signature_matrix,
-    Sigma,
-    p,
-    strict = FALSE
-  )
-  if (is.null(scales)) {
-    return(-Inf)
-  }
-  loglik_single_cell(
-    p,
-    y,
-    mean_signature_matrix,
-    Sigma,
-    scales$mean_scale,
-    scales$variance_scale
-  )
-}
-
 #' Maximum likelihood on a face of the single-cell model
 #'
 #' @description
 #' Profiles the two technical scales out. Without `fixed`, this is
-#' [deconvolute_single_cell()] with `optimiser = "newton"`, so that both
-#' fits of a likelihood ratio use the same solver. With `fixed`, the free
+#' [deconvolute_single_cell()] with `optimiser = "newton"`, started from the
+#' L-BFGS-B estimate, so that both fits of a likelihood ratio use the same
+#' solver. With `fixed`, the free
 #' block is an ILR transformation of the remaining face, so a coordinate can
 #' be held at zero, and it is fitted by Newton-Raphson on the profile
 #' log-likelihood with the PORT trust region of [stats::nlminb()], as
@@ -66,7 +45,7 @@ restricted_mle_single_cell <- function(
   Sigma,
   fixed = NULL,
   epsilon = 1e-8,
-  itmax = 100L,
+  itmax = 1000L,
   mean_scale = NULL,
   variance_scale = NULL
 ) {
@@ -92,6 +71,7 @@ restricted_mle_single_cell <- function(
       epsilon = epsilon,
       itmax = itmax,
       profile = TRUE,
+      initial_p = "lbfgsb",
       mean_scale = mean_scale,
       variance_scale = variance_scale,
       optimiser = "newton"
@@ -139,19 +119,31 @@ restricted_mle_single_cell <- function(
   mean_scale = NULL,
   variance_scale = NULL
 ) {
-  if (!is.null(mean_scale) && !is.null(variance_scale)) {
-    at_scales <- function(p, fun) {
-      fun(p, y, mean_signature_matrix, Sigma, mean_scale, variance_scale)
-    }
-    return(list(
-      loglik = function(p) at_scales(p, loglik_single_cell),
-      score = function(p) at_scales(p, gradient_loglik_single_cell),
-      hessian = function(p) at_scales(p, hessian_loglik_single_cell)
-    ))
+  known <- !is.null(mean_scale) && !is.null(variance_scale)
+  if (known) {
+    mean_scale <- .positive_scalar(mean_scale, "mean_scale")
+    variance_scale <- .positive_scalar(variance_scale, "variance_scale")
   }
-  at_scales <- function(p, fun) {
+  evaluator <- .single_cell_evaluator(
+    y,
+    mean_signature_matrix,
+    Sigma,
+    mean_scale = if (known) mean_scale,
+    variance_scale = if (known) variance_scale
+  )
+  hessian <- function(p) {
+    if (known) {
+      return(hessian_loglik_single_cell(
+        p,
+        y,
+        mean_signature_matrix,
+        Sigma,
+        mean_scale,
+        variance_scale
+      ))
+    }
     scales <- .single_cell_scales_at_p(y, mean_signature_matrix, Sigma, p)
-    fun(
+    .profile_hessian_single_cell(
       p,
       y,
       mean_signature_matrix,
@@ -160,13 +152,7 @@ restricted_mle_single_cell <- function(
       scales$variance_scale
     )
   }
-  list(
-    loglik = function(p) {
-      .single_cell_profile_value(p, y, mean_signature_matrix, Sigma)
-    },
-    score = function(p) at_scales(p, gradient_loglik_single_cell),
-    hessian = function(p) at_scales(p, .profile_hessian_single_cell)
-  )
+  c(evaluator, list(hessian = hessian))
 }
 
 #' Small-sample calibration of the single-cell intervals
@@ -383,7 +369,7 @@ confint_profile_single_cell <- function(
   celltypes = colnames(mean_signature_matrix),
   variance = c("ml", "reml"),
   epsilon = 1e-8,
-  itmax = 100L,
+  itmax = 1000L,
   mean_scale = NULL,
   variance_scale = NULL,
   contrast = NULL
@@ -419,21 +405,21 @@ confint_profile_single_cell <- function(
   } else {
     stats::qchisq(level, df = 1L)
   }
+  checked <- .check_single_cell_inputs(
+    y,
+    mean_signature_matrix,
+    Sigma,
+    scales_known = !is.null(mean_scale) && !is.null(variance_scale)
+  )
+  objective <- .single_cell_objective(
+    checked$y,
+    checked$mean,
+    Sigma,
+    mean_scale,
+    variance_scale
+  )
+  nms <- names(full$coefficients)
   if (!is.null(contrast)) {
-    checked <- .check_single_cell_inputs(
-      y,
-      mean_signature_matrix,
-      Sigma,
-      scales_known = !is.null(mean_scale) && !is.null(variance_scale)
-    )
-    objective <- .single_cell_objective(
-      checked$y,
-      checked$mean,
-      Sigma,
-      mean_scale,
-      variance_scale
-    )
-    nms <- names(full$coefficients)
     intervals <- vapply(
       seq_len(nrow(contrast)),
       function(k) {
@@ -463,27 +449,40 @@ confint_profile_single_cell <- function(
     colnames(intervals) <- rownames(contrast)
     return(t(intervals))
   }
+  # Every restricted fit starts from the full estimate, with its curvature.
+  start <- list(
+    p = full$coefficients,
+    hessian = objective$hessian(full$coefficients)
+  )
+  basis <- helmert_basis(length(nms))
+  variance_p <- tryCatch(
+    basis %*% solve(-crossprod(basis, start$hessian %*% basis), t(basis)),
+    error = function(e) diag(NA_real_, length(nms))
+  )
+  half_width <- sqrt(cutoff * pmax(diag(variance_p), 0))
+  names(half_width) <- nms
   intervals <- vapply(
     celltypes,
     function(celltype) {
       p_hat <- full$coefficients[[celltype]]
       deviance <- function(value) {
-        restricted <- restricted_mle_single_cell(
-          y,
-          mean_signature_matrix,
-          Sigma,
+        restricted <- .fit_on_face(
+          nms,
           fixed = stats::setNames(value, celltype),
+          loglik = objective$loglik,
+          score = objective$score,
+          hessian = objective$hessian,
           epsilon = epsilon,
           itmax = itmax,
-          mean_scale = mean_scale,
-          variance_scale = variance_scale
+          start = start
         )
         2 * (full$loglik - restricted$loglik) - cutoff
       }
+      step <- half_width[[celltype]]
       c(
         estimate = p_hat,
-        lower = .profile_root(deviance, estimate = p_hat, face = 0),
-        upper = .profile_root(deviance, estimate = p_hat, face = 1)
+        lower = .profile_root(deviance, p_hat, face = 0, step = step),
+        upper = .profile_root(deviance, p_hat, face = 1, step = step)
       )
     },
     numeric(3)
@@ -551,7 +550,7 @@ lrt_single_cell <- function(
   n_boundary = NULL,
   boundary_tol = 1e-6,
   epsilon = 1e-8,
-  itmax = 100L,
+  itmax = 1000L,
   mean_scale = NULL,
   variance_scale = NULL
 ) {
@@ -830,7 +829,7 @@ bootstrap_single_cell <- function(
   n_boot = 200L,
   level = 0.95,
   epsilon = 1e-6,
-  itmax = 100L,
+  itmax = 1000L,
   optimiser = c("lbfgsb", "newton", "marquardt"),
   mean_scale = NULL,
   variance_scale = NULL,
@@ -970,7 +969,7 @@ reference_bootstrap_single_cell <- function(
   regenerate_bulk = NULL,
   ridge = 1e-6,
   epsilon = 1e-6,
-  itmax = 100L
+  itmax = 1000L
 ) {
   level <- .check_level(level)
   plan <- .reference_resample_plan(donor_ids)
@@ -1146,7 +1145,7 @@ propagate_reference_single_cell <- function(
   level = 0.95,
   bias_correct = TRUE,
   epsilon = 1e-6,
-  itmax = 100L,
+  itmax = 1000L,
   optimiser = c("lbfgsb", "newton", "marquardt")
 ) {
   optimiser <- match.arg(optimiser)

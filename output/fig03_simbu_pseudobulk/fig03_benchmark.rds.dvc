@@ -1,0 +1,5 @@
+outs:
+- md5: bc383497877b32055384b915284fd823
+  size: 41779567
+  hash: md5
+  path: fig03_benchmark.rds

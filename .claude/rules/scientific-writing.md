@@ -93,17 +93,6 @@ intervals, benchmarks or software behaviour. Distinguish published evidence,
 this repo's results, assumptions and speculation. Surface weak baselines and
 leakage rather than hiding them.
 
-## LaTeX build products
-
-After `pdflatex` or `latexmk` succeeds, keep the `.tex` source and the `.pdf`.
-Delete the intermediates in that directory before finishing. The set is
-`.aux`, `.bbl`, `.blg`, `.fdb_latexmk`, `.fls`, `.log`, `.out`, `.toc`,
-`.lof`, `.lot`, `.synctex`, `.synctex.gz`, and a `*.synctex(busy)` lock.
-`latexmk -c` removes most of that set and leaves the PDF. If a `.bbl`
-remains, delete it too. Do not delete the PDF,
-the `.bib` files, or figure sources. These extensions are already listed in
-`.gitignore`; deleting them is still required so the working tree stays clear.
-
 ## Prose revision
 
 For manuscripts (`.tex`, `.qmd`), responses to reviewers and package

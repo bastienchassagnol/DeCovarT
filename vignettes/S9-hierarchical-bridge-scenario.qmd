@@ -31,7 +31,7 @@ crossref:
 ## Scope
 
 A design, not a run: no result is reported. The first advanced simulation
-(version 3 of [R2-advanced-simulation](R2-advanced-simulation.html)) compared the population and
+(version 3 of [R3-advanced-simulation](R3-advanced-simulation.html)) compared the population and
 single-cell laws by making their covariances equal at one anchor
 composition; the current one fits the single-cell law alone. This
 appendix plans the second comparison: a reference with $R\ge2$ biological

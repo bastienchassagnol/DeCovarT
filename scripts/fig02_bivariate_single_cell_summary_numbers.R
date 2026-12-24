@@ -1,4 +1,4 @@
-# Numbers quoted in the Results of vignettes/R3-bivariate-single-cell.qmd.
+# Numbers quoted in the Results of vignettes/R1-bivariate-single-cell.qmd.
 # Usage: Rscript scripts/fig02_bivariate_single_cell_summary_numbers.R [output/fig02_bivariate_single_cell/fig02_bivariate_single_cell_benchmark.rds]
 #
 # Monte Carlo standard errors: RMSE by the delta method,
@@ -215,6 +215,35 @@ show(
       .by = c(centroids, proportions, ci_method)
     ) |>
     pivot_wider(names_from = ci_method, values_from = value)
+)
+# Quoted in article/decovart.tex, "Drivers of the error": the average interval
+# with close mean signatures, and the effect of the other type's correlation on
+# the width at a fixed correlation of the dominant type (cell type 1).
+width <- iv |>
+  filter(algorithm == "Newton-Raphson", ci_method == "profile")
+cat("\nlikelihood-ratio interval, close means, all compositions:\n")
+show(
+  width |>
+    filter(centroids == "small_CLD") |>
+    summarise(width = mean(mean_width), coverage = mean(coverage), n = n())
+)
+cat("\nmean width ~ rho2 at each fixed rho1, close means: range over rho1\n")
+show(
+  width |>
+    filter(centroids == "small_CLD") |>
+    summarise(
+      slope = cov(mean_width, correlation_celltype2) /
+        var(correlation_celltype2),
+      r2 = cor(mean_width, correlation_celltype2)^2,
+      .by = c(proportions, correlation_celltype1)
+    ) |>
+    summarise(
+      slope_min = min(slope),
+      slope_max = max(slope),
+      r2_min = min(r2),
+      r2_max = max(r2),
+      .by = proportions
+    )
 )
 cat("\nWald and ILR under the other solvers (mean coverage):\n")
 show(

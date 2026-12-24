@@ -1,0 +1,5 @@
+outs:
+- md5: 60a43705bcf44d9f60c636cb348b3c15
+  size: 3892728
+  hash: md5
+  path: D_benchmark.rds

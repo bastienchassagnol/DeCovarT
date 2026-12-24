@@ -121,6 +121,11 @@ TikZ, pgfplots, and `curve2e`. Do not use PSTricks. Its pictures need
   that must live in TeX.
 - Data plots from R: SVG from `svglite`, converted to PDF, then
   `\includegraphics` (`data-visualisation`).
+- **Imported raster panels** (illustration only): optional raster→vector path
+  in `scientific-figures` — VTracer or Unlimited-SVG per
+  `code-knowledge/templates/unlimited-svg`. Validate SVG XML, prefer outlining
+  text in Inkscape (`--export-text-to-path`), then PDF before
+  `\includegraphics`. Not for evidence images that must stay raster.
 - **`curve2e`** (Beccari; extends `pict2e`; `texdoc curve2e-manual`) for
   stroked or filled outlines and Bézier curves in the same LuaLaTeX run.
   Load **`xcolor` before `curve2e`**.

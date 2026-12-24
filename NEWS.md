@@ -6,6 +6,41 @@
   reference into the intervals of the single-cell model: it redraws the
   reference moments, refits every bulk, adds the variance of the refits and
   corrects their mean shift.
+* `deconvolute_mead(intervals = TRUE)` returns the sandwich interval of MEAD
+  on the scale of cell proportions. `deconvolute_bayesprism(intervals = TRUE)`
+  returns credible intervals from the posterior draws of its final Gibbs
+  sampler, and its argument `mean_signature_matrix` converts transcript shares
+  to cell proportions. `deconvolute_rnasieve(interval = )` chooses between the
+  Godambe interval on all genes (default), the released one and the Fisher one.
+* `confint_profile_single_cell()` starts every restricted fit from the full
+  estimate, with the curvature of the log-likelihood there, keeps absent cell
+  types at exactly zero, and searches each end point outwards from the
+  estimate. The bounds are unchanged (differences below 1e-6), and an interval
+  with 500 genes takes seconds instead of minutes.
+  `deconvolute_single_cell()` and the Hessians are also faster, with the same
+  results.
+
+## Bug fixes
+
+* `fixed_cell_counts()` keeps the names of its proportions.
+* `deconvolute_ratios_deconrnaseq()`, and the WLS, GLS and default starts that
+  call it, no longer stop when the default solver of `limSolve::lsei()` fails:
+  the quadratic-programming solver takes over. The failure concerned 1 to 3% of
+  the bulks with 16 cell types.
+* `deconvolute_single_cell()` no longer stops with "The GLS mean scale is not
+  positive" because of its least-squares start: a profiled fit does not use the
+  scales at that start, and begins at equal proportions when they are not
+  positive. The failure needs a reference that does not match the bulk sample;
+  every other fit is unchanged.
+* The single-cell fits, tests and intervals allow 1,000 iterations instead of
+  100, and `deconvolute_single_cell()` gives a warning when L-BFGS-B stops at
+  the limit. With 16 cell types and a reference that does not match the bulk
+  samples, the former limit stopped L-BFGS-B up to 40 log-likelihood units below
+  the maximum, without a warning; every fit that converged is unchanged.
+* `run_competitor_batch()` and `deconvolute_mead()` stop when the reference has
+  a single individual, since MEAD weights genes by their variance between
+  individuals. The batch runner returns MEAD estimates as cell proportions,
+  no longer as shares of panel transcripts.
 
 ## Breaking changes
 
@@ -132,6 +167,16 @@
 
 ## Vignettes
 
+* The simulation vignettes follow the order of the paper:
+  `R3-bivariate-single-cell` is now `R1-bivariate-single-cell`,
+  `R1-bivariate-toy` is `R2-bivariate-population`, and
+  `R2-advanced-simulation` is `R3-advanced-simulation`. The former addresses
+  of these pages are not redirected.
+* New `R4-simbu-pseudobulk` (Figure 3 of the article): bulk samples summed
+  from the annotated cells of colorectal tumours, 18 scenarios and 18 methods,
+  95% intervals of four of them, and five sensitivity analyses (patients or a
+  cohort absent from the reference, cell size, absent cell types, scale
+  factors).
 * The covariance-driven scenario (§2.3: article R2-covariance-driven,
   `scripts/fig03_variance_covariance_driven.R` and its plot books) is
   removed: the matched core (§2.4) replaces it. The former URLs redirect to

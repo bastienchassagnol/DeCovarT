@@ -1,5 +1,5 @@
 % Detailed legends of the main figures and of the figure of the advanced
-% simulation, printed in decovart-appendix.tex (Appendix G). Each legend says
+% simulation, printed in decovart-appendix.tex (Appendix H). Each legend says
 % how the panels were made: design, encodings, axes, fits and intervals.
 % Findings belong to Results and Discussion.
 
@@ -121,6 +121,48 @@ linear fits on log--log axes; dashed, identity.
 Estimates are kept in \([0,1]\), so the RMSE can fall below this bound.
 
 \medskip
+\noindent\textbf{Figure~\legfigref{fig:simbu}.}
+(a)~Solid arrows show the flow of data, and the dashed arrow the signatures.
+Discs: one per cell, coloured by broad cell type in the proportions of the
+reference (left) and of the three compositions at the broad resolution (centre).
+Reference: 44,162 annotated cells from the tumour samples of 23 patients
+(GSE132465)
+\cite{leeLineagedependentGeneExpression2020,leeSingleCellRNA2020}, in 8 broad or
+16 fine cell types (Supplementary Table~\ref{tab:simbu-types}).
+A cell type has the proportion \(1/J\) in the balanced composition; in the other
+two, one cell type has the proportion 0.70 (tumour cells, or CD4 T cells, which
+are the CD4\(^{+}\) T cells at the fine resolution) and the rest is shared
+equally.
+The numbers of cells \(m_{j}\) are rounded so that they sum to \(n\), and the
+true proportion is \(m_{j}/n\).
+(b)~Pearson correlation, over the 500 genes of the panel, between the cell types
+of their mean negative-binomial Pearson residuals; tree, average linkage on one
+minus the correlation.
+(c)~RMSE over the cell types and the 100 bulk samples of a scenario, log scale;
+symbols and shades, number of cells; grey segment, range over the three numbers
+of cells.
+Methods are grouped by error model (labels at right) and ordered in each group
+by their mean log RMSE.
+\texttt{lsei} and \texttt{DECALS} share a row, because their estimates are
+equal.
+The unknown component of \texttt{DICEPro} counts as a cell type whose true
+proportion is zero.
+(d)~50 quantile dots of the 100 estimates of each method, coloured by the error
+model of (c); the axis of a cell type covers the central 98\% of the estimates
+of all methods, and the dots beyond it are not drawn.
+(e)~Segment, mean lower and mean upper bound over the 100 bulk samples; open
+circle, mean estimate; number, share of the intervals that hold the true
+proportion; arrow, interval cut at the panel edge.
+The interval is the profile likelihood-ratio interval for \texttt{DeCovarT}, the
+Godambe interval for \texttt{RNA-Sieve}, the sandwich interval for
+\texttt{MEAD}, and the 95\% credible interval, from the quantiles of the
+posterior draws, for \texttt{BayesPrism}.
+(f)~Coverage and width are averaged over the cell types and the bulk samples of
+a scenario; symbols and shades as in (c); vertical bar, 1.96 standard errors of
+the coverage on each side, clustered by bulk sample; grey points, the other
+three methods.
+
+\medskip
 \noindent\textbf{\legfigadvanced.}
 (a)~Arrows show the flow of data.
 Tree: centred Pearson correlation \(r\) of the mean profiles at \(G=80\),
@@ -174,8 +216,6 @@ whose estimate is interior; arrows, interval cut at the panel edge.
 The competitors report no interval for a contrast.
 (d)~RMSE of each method divided by that of \texttt{DeCovarT}, log scale, for
 compositions C1, C3 and C4; lines join \(G=80\).
-C1 is the barycentre of the simplex, towards which \texttt{MEAD} shrinks its
-estimates.
 (e)~RMSE of the two within-lineage contrasts against their Cram\'er--Rao
 standard deviation, for \texttt{DeCovarT} against the bound of the full model
 and for GLS against the bound of the Mahalanobis term alone; dashed, identity.
@@ -237,8 +277,11 @@ is
 zero.
 Dashed grey, the lower bound of the atlas (LB): the smallest RMSE of a
 composition that gives nothing to the pluripotent class.
-Methods are grouped by error model; the pseudo-individuals of \texttt{MEAD} are
-described in Appendix~\ref{app:competitors}.
+Methods are grouped by error model, with the colours of
+Figure~\legfigref{fig:simbu}c; \texttt{lsei} and \texttt{DECALS}, whose
+estimates are the same, share one row.
+\texttt{MEAD} needs several donors in the reference, which holds one pool at 72
+and 96\,h, so it is not run (Appendix~\ref{app:competitors}).
 (k)~Log fold change of each cell type, early pulse against control, on the
 scale of \(\log(p_{j}/\text{geometric mean of the parts})\), with its 95\%
 profile likelihood-ratio interval, from the two-level logistic-normal model with

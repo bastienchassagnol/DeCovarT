@@ -849,9 +849,21 @@ deconvolute_scdc <- function(bulk, reference_counts, cell_type) {
 #' @param n_cores Number of cores passed to `run.prism()`. Default `1L`.
 #' @param seed Seed of the Gibbs sampler, or `NULL` (default) to keep the
 #'   package default.
+#' @param intervals Logical. Attach equal-tailed credible intervals as the
+#'   attributes `lower` and `upper`? Default `FALSE`. The fitted object of
+#'   `BayesPrism` keeps the posterior mean and coefficient of variation only,
+#'   so its final sampler is run a second time with the same seed and the
+#'   retained draws are summarised by their quantiles.
+#' @param level Probability content of the intervals. Default `0.95`.
+#' @param mean_signature_matrix Optional genes x types matrix of mean counts
+#'   per cell. `BayesPrism` estimates shares of the panel transcripts; when
+#'   this matrix is given, its column sums `s_j` convert the estimate, and
+#'   every posterior draw, to cell proportions as in [deconvolute_mead()].
 #'
-#' @return A numeric types x samples matrix of cell proportions (rows are
-#'   `sort(unique(cell_type))`). No interval is returned.
+#' @return A numeric types x samples matrix (rows are
+#'   `sort(unique(cell_type))`): transcript shares, or cell proportions when
+#'   `mean_signature_matrix` is given. With `intervals = TRUE`, the attributes
+#'   `lower` and `upper`.
 #'
 #' @examples
 #' \dontrun{
@@ -865,9 +877,16 @@ deconvolute_bayesprism <- function(
   reference_counts,
   cell_type,
   n_cores = 1L,
-  seed = NULL
+  seed = NULL,
+  intervals = FALSE,
+  level = 0.95,
+  mean_signature_matrix = NULL
 ) {
   .check_competitor_package("BayesPrism", "deconvolute_bayesprism")
+  if (!is.logical(intervals) || length(intervals) != 1L || is.na(intervals)) {
+    cli::cli_abort("{.arg intervals} must be {.code TRUE} or {.code FALSE}.")
+  }
+  level <- .check_level(level)
   bulk <- .competitor_bulk(bulk)
   ref <- .competitor_reference(bulk, reference_counts, cell_type)
   mixture <- t(ref$bulk)
@@ -892,8 +911,124 @@ deconvolute_bayesprism <- function(
     which.theta = "final",
     state.or.type = "type"
   )
-  theta <- theta[rownames(mixture), ref$types, drop = FALSE]
-  .competitor_output(t(theta), ref$types, rownames(mixture))
+  theta <- t(theta[rownames(mixture), ref$types, drop = FALSE])
+  size <- if (is.null(mean_signature_matrix)) {
+    stats::setNames(rep(1, length(ref$types)), ref$types)
+  } else {
+    .panel_cell_size(mean_signature_matrix, colnames(ref$counts), ref$types)
+  }
+  if (!intervals) {
+    return(.competitor_output(
+      .shares_to_cells(theta, size),
+      ref$types,
+      rownames(mixture)
+    ))
+  }
+  control <- fit@control_param$gibbs.control
+  kept <- seq_len(control$chain.length)[-seq_len(control$burn.in)]
+  kept <- kept[seq(1L, length(kept), by = control$thinning)]
+  # The sampler draws the types in the order of the fitted object, so that
+  # order is kept until the draws have been checked.
+  phi <- fit@reference.update@phi
+  tail <- (1 - level) / 2
+  summaries <- parallel::mclapply(
+    seq_len(nrow(mixture)),
+    function(n) {
+      draws <- .bayesprism_draws(
+        fit@prism@mixture[n, ],
+        phi,
+        control$alpha,
+        kept,
+        control$seed
+      )
+      draws <- draws[ref$types, , drop = FALSE]
+      # Same sampler, same seed: the draws must average to the posterior mean
+      # that BayesPrism returned.
+      stopifnot(all(abs(rowMeans(draws) - theta[, n]) < 1e-8))
+      draws <- .shares_to_cells(draws, size)
+      rbind(
+        rowMeans(draws),
+        apply(draws, 1L, stats::quantile, probs = c(tail, 1 - tail))
+      )
+    },
+    mc.cores = if (.Platform$OS.type == "windows") 1L else n_cores
+  )
+  failed <- vapply(summaries, inherits, logical(1), "try-error")
+  if (any(failed)) {
+    cli::cli_abort("The posterior draws of {sum(failed)} sample{?s} failed.")
+  }
+  pick <- function(k) {
+    x <- vapply(summaries, function(x) x[k, ], numeric(length(ref$types)))
+    matrix(
+      x,
+      nrow = length(ref$types),
+      dimnames = list(ref$types, rownames(mixture))
+    )
+  }
+  .competitor_output(
+    pick(1L),
+    ref$types,
+    rownames(mixture),
+    lower = pick(2L),
+    upper = pick(3L)
+  )
+}
+
+# Final Gibbs sampler of BayesPrism (`sample.theta_n()`, Chu et al. 2022) for
+# one bulk sample, with the retained draws of the fractions kept instead of
+# their first two moments. With the seed of the fit, the row means equal the
+# posterior mean of `run.prism()`. Returns types x draws.
+#' @noRd
+.bayesprism_draws <- function(x, phi, alpha, kept, seed = NULL) {
+  n_types <- nrow(phi)
+  n_genes <- ncol(phi)
+  run <- function() {
+    theta <- rep(1 / n_types, n_types)
+    out <- matrix(
+      0,
+      n_types,
+      length(kept),
+      dimnames = list(rownames(phi), NULL)
+    )
+    for (i in seq_len(max(kept))) {
+      prob <- phi * theta
+      z <- numeric(n_types)
+      for (g in seq_len(n_genes)) {
+        z <- z + stats::rmultinom(1L, x[[g]], prob[, g])[, 1L]
+      }
+      draw <- stats::rgamma(n_types, z + alpha)
+      theta <- draw / sum(draw)
+      column <- match(i, kept)
+      if (!is.na(column)) {
+        out[, column] <- theta
+      }
+    }
+    out
+  }
+  if (is.null(seed)) run() else withr::with_seed(seed, run())
+}
+
+# Mean panel total of a cell of each type, from the mean signature.
+#' @noRd
+.panel_cell_size <- function(mean_signature_matrix, genes, types) {
+  mu <- as.matrix(mean_signature_matrix)
+  if (!all(genes %in% rownames(mu)) || !all(types %in% colnames(mu))) {
+    cli::cli_abort(
+      "{.arg mean_signature_matrix} must hold every gene and every cell type of the reference."
+    )
+  }
+  size <- colSums(mu[genes, types, drop = FALSE])
+  if (any(!is.finite(size)) || any(size <= 0)) {
+    cli::cli_abort("Every cell type needs a positive total on the panel.")
+  }
+  size
+}
+
+# Transcript shares (types x samples) to cell proportions.
+#' @noRd
+.shares_to_cells <- function(shares, size) {
+  cells <- shares / size[rownames(shares)]
+  sweep(cells, 2L, colSums(cells), "/")
 }
 
 #' MuSiC: multi-subject single-cell deconvolution
@@ -972,7 +1107,17 @@ deconvolute_music <- function(
 # Fits MEAD on a genes x cells count matrix; returns the fit and the route
 # taken for the gene-gene dependence set R01.
 #' @noRd
-.fit_mead <- function(bulk, counts, cell_type, individual, types) {
+# With `size`, the columns of the estimated signature are multiplied by the
+# panel total per cell of each type (and the between-individual covariances
+# accordingly). The coefficients are then cell numbers instead of transcript
+# numbers, and `p_hat` and its delta-method standard errors refer to cell
+# proportions. The gene weights are left as MEAD computed them.
+.fit_mead <- function(bulk, counts, cell_type, individual, types, size = NULL) {
+  if (length(unique(individual)) < 2L) {
+    cli::cli_abort(
+      "MEAD needs at least two reference individuals: it weights genes by their variance between individuals."
+    )
+  }
   .check_competitor_packages(
     c("MEAD", "SingleCellExperiment", "S4Vectors", "vashr", "Rfast"),
     "deconvolute_mead"
@@ -995,13 +1140,25 @@ deconvolute_music <- function(
   }
   # filter.gene = FALSE prints "Filtering ref genes recommended"; the filter
   # stays off so that every method sees the same panel.
-  fit <- suppressMessages(MEAD::MEAD(
+  data <- suppressMessages(MEAD::MEAD_preprocessing(
     bulk,
     ref,
     cell_types = types,
-    preprocessing_control = list(filter.gene = FALSE),
+    filter.gene = FALSE,
     R01 = r01
   ))
+  signature <- MEAD::MEAD_getX(data$ref, data$cell_types, data$individuals)
+  if (is.null(size)) {
+    size <- stats::setNames(rep(1, length(types)), types)
+  }
+  size <- size[colnames(signature$X)]
+  fit <- MEAD::MEAD_est(
+    data$bulk,
+    sweep(signature$X, 2L, size, "*"),
+    sweep(signature$V, 2L, as.numeric(tcrossprod(size)), "*"),
+    signature$w,
+    R01 = data$R01
+  )
   list(fit = fit, route = route)
 }
 
@@ -1024,8 +1181,13 @@ deconvolute_music <- function(
 #' `p_j = (q_j / s_j) / sum_k (q_k / s_k)`. Cells with no count on the
 #' panel are dropped by MEAD and counted in the note. MEAD weights genes by
 #' their variance between individuals, so it needs several individuals per
-#' type; when the reference has a single donor, split the cells at random
-#' into pseudo-individuals first (they differ by sampling noise only).
+#' type and stops when the reference has a single one.
+#'
+#' With `intervals = TRUE`, the interval is the one of `MEAD::get_ci()`:
+#' normal quantiles around the estimate with the sandwich standard error of
+#' Theorem 3 of the paper, clipped to `[0, 1]`. It is computed on the scale
+#' of cell proportions, by scaling the estimated signature by `s_j` before
+#' the estimation step, so that the delta method of MEAD applies to `p`.
 #'
 #' @param bulk Numeric genes x samples matrix of bulk counts, with gene
 #'   names as row names.
@@ -1036,11 +1198,13 @@ deconvolute_music <- function(
 #' @param mean_signature_matrix Numeric genes x types matrix of mean counts
 #'   per cell; its column sums give the conversion from transcript shares
 #'   to cell proportions, and its column names fix the types.
+#' @param intervals Logical. Attach the intervals of MEAD as the attributes
+#'   `lower` and `upper`? Default `FALSE`.
+#' @param level Confidence level of the intervals. Default `0.95`.
 #'
 #' @return A numeric types x samples matrix of cell proportions (rows in
 #'   the order of `colnames(mean_signature_matrix)`) with the attribute
-#'   `note`. The intervals of MEAD refer to transcript shares and are not
-#'   returned here; [run_competitor_batch()] returns them.
+#'   `note`, and `lower` and `upper` when `intervals = TRUE`.
 #'
 #' @examples
 #' \dontrun{
@@ -1060,9 +1224,15 @@ deconvolute_mead <- function(
   reference_counts,
   cell_type,
   individual,
-  mean_signature_matrix
+  mean_signature_matrix,
+  intervals = FALSE,
+  level = 0.95
 ) {
   .check_competitor_package("MEAD", "deconvolute_mead")
+  if (!is.logical(intervals) || length(intervals) != 1L || is.na(intervals)) {
+    cli::cli_abort("{.arg intervals} must be {.code TRUE} or {.code FALSE}.")
+  }
+  level <- .check_level(level)
   bulk <- .competitor_bulk(bulk)
   ref <- .competitor_reference(bulk, reference_counts, cell_type, individual)
   mu <- as.matrix(mean_signature_matrix)
@@ -1084,15 +1254,16 @@ deconvolute_mead <- function(
     t(ref$counts),
     ref$cell_type,
     ref$individual,
-    types
+    types,
+    size = .panel_cell_size(mu, rownames(mu), types)
   )
-  transcript <- fitted$fit$p_hat[types, colnames(ref$bulk), drop = FALSE]
-  cellular <- transcript / colSums(mu)[types]
-  cellular <- sweep(cellular, 2L, colSums(cellular), "/")
+  ci <- if (intervals) MEAD::get_ci(fitted$fit, alpha = 1 - level)
   .competitor_output(
-    cellular,
+    fitted$fit$p_hat,
     types,
     colnames(ref$bulk),
+    lower = if (intervals) t(ci$ci_l),
+    upper = if (intervals) t(ci$ci_r),
     note = paste0(
       "R01 from ",
       fitted$route,
@@ -1174,17 +1345,21 @@ pseudo_individuals <- function(
 #' package swallows, so the proportions never leave their start. When the
 #' averaged Hessian is ill-conditioned (condition number of 1e6 or more),
 #' `rnasieve` subsamples genes and the released interval can collapse to
-#' `[0, 1]`; use [run_competitor_batch()] for the Fisher and Godambe
-#' intervals recomputed on all genes.
+#' `[0, 1]`. The default interval is therefore the asymptotic Gaussian
+#' interval of the paper, with the Godambe (sandwich) variance computed on
+#' all genes; `interval = "released"` returns the one of the package, and
+#' `"fisher"` the one of the inverse empirical Fisher information.
 #'
 #' @param bulk Numeric genes x samples matrix of bulk counts, with gene
 #'   names as row names.
 #' @param reference_counts Numeric cells x genes matrix of raw single-cell
 #'   counts, with gene names as column names.
 #' @param cell_type Cell-type label of each row of `reference_counts`.
-#' @param intervals Logical. Attach the released marginal intervals as the
-#'   attributes `lower` and `upper`? Default `TRUE`.
+#' @param intervals Logical. Attach marginal intervals as the attributes
+#'   `lower` and `upper`? Default `TRUE`.
 #' @param level Confidence level of the intervals. Default `0.95`.
+#' @param interval Variance of the intervals: `"godambe"` (default),
+#'   `"released"` or `"fisher"`, see Details.
 #' @param trim_percent Fraction of the cells trimmed per type by `rnasieve`
 #'   (its `trim_percent`), in `[0, 1)`. Default `0` (no trimming); `0.02` is
 #'   the default of `rnasieve`.
@@ -1211,8 +1386,10 @@ deconvolute_rnasieve <- function(
   intervals = TRUE,
   level = 0.95,
   trim_percent = 0,
-  gene_thresh = 0
+  gene_thresh = 0,
+  interval = c("godambe", "released", "fisher")
 ) {
+  interval <- match.arg(interval)
   .competitor_uv("RNA-Sieve")
   bulk <- .competitor_bulk(bulk)
   ref <- .competitor_reference(bulk, reference_counts, cell_type)
@@ -1224,7 +1401,9 @@ deconvolute_rnasieve <- function(
   }
   for (arg in c("trim_percent", "gene_thresh")) {
     value <- get(arg)
-    if (!is.numeric(value) || length(value) != 1L || !(value >= 0 && value < 1)) {
+    if (
+      !is.numeric(value) || length(value) != 1L || !(value >= 0 && value < 1)
+    ) {
       cli::cli_abort("{.arg {arg}} must be a number in [0, 1).")
     }
   }
@@ -1255,6 +1434,7 @@ deconvolute_rnasieve <- function(
       format(gene_thresh, digits = 15)
     )
   )
+  suffix <- if (interval == "released") "" else paste0("_", interval)
   relabel <- function(x) {
     if (is.null(x)) {
       return(NULL)
@@ -1266,8 +1446,8 @@ deconvolute_rnasieve <- function(
     relabel(tables$estimates),
     types,
     samples,
-    lower = if (intervals) relabel(tables$lower),
-    upper = if (intervals) relabel(tables$upper)
+    lower = if (intervals) relabel(tables[[paste0("lower", suffix)]]),
+    upper = if (intervals) relabel(tables[[paste0("upper", suffix)]])
   )
 }
 
@@ -1290,10 +1470,8 @@ deconvolute_rnasieve <- function(
 #'
 #' MEAD takes `R01` from `MEAD::get_R01(bulk, alpha = 0.1)` on the bulks of
 #' the scenario and falls back to `R01 = NULL`, recording the route in
-#' `status`. Its intervals come from `MEAD::get_ci()`. Because MEAD divides
-#' each reference cell by its total, its `estimate` is the share of panel
-#' transcripts, which equals the cell fraction only when the reference types
-#' have equal totals. RNA-Sieve additionally returns the Fisher and Godambe
+#' `status`. Its estimates and intervals (`MEAD::get_ci()`) are on the scale
+#' of cell proportions, as in [deconvolute_mead()]. RNA-Sieve additionally returns the Fisher and Godambe
 #' intervals recomputed on all genes, because the released interval collapses
 #' to `[0, 1]` when the averaged Hessian is ill-conditioned.
 #'
@@ -1563,7 +1741,18 @@ run_competitor_batch <- function(
 
   started <- proc.time()[["elapsed"]]
   fitted <- tryCatch(
-    .fit_mead(scenario$bulk, counts, cell_type, individual, celltypes),
+    .fit_mead(
+      scenario$bulk,
+      counts,
+      cell_type,
+      individual,
+      celltypes,
+      size = .panel_cell_size(
+        scenario$mean_signature_matrix,
+        rownames(scenario$bulk),
+        celltypes
+      )
+    ),
     error = function(e) e
   )
   elapsed <- proc.time()[["elapsed"]] - started
