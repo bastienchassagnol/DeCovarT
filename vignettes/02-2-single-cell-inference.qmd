@@ -666,7 +666,7 @@ $\boldsymbol\vartheta$ the reference moments and
 $\mathbf C=\mathbb E[-\partial^2\ell/\partial\boldsymbol\rho\,\partial\boldsymbol\vartheta^{\top}]$,
 the first-order two-step variance is
 $\mathbf I^{-1}+\mathbf I^{-1}\mathbf C\operatorname{Var}(\hat{\boldsymbol\vartheta})\mathbf C^{\top}\mathbf I^{-1}$.
-[TODO-cite: Murphy & Topel 1985, J. Bus. Econ. Stat. 3(4):370–379, doi:10.1080/07350015.1985.10509471, for two-step estimators; not in inst/REFERENCES.bib.]{.highlight}
+[@murphyEstimationInferenceTwoStep1985]
 The second term shrinks as $1/C_j$, so it matters for rare types and for
 $C_j$ of the order of $G$. The reference bootstrap
 (`reference_bootstrap_single_cell()`, @sec-sc-intervals) estimates it by
@@ -925,20 +925,20 @@ Gaussian route stays at $\hat{\boldsymbol{\rho}}_i$.
 *Adaptive Gauss–Hermite quadrature (AGHQ).* Place a Gauss–Hermite grid of
 $k$ nodes per dimension at $\boldsymbol{\rho}_i^{\ast}$, scaled by
 $\boldsymbol{A}_i^{-1/2}$
-[TODO-cite: Liu and Pierce 1994, A note on Gauss–Hermite quadrature, Biometrika 81(3):624-629; not in inst/REFERENCES.bib]{.highlight}.
+[@liuNoteGaussHermite1994].
 The rule is exact for a Gaussian times a polynomial of degree at most $2k-1$
 (V61d), <!-- chk: V61d --> and $k=1$ is Laplace. It costs $k^{d}$ evaluations
 of $\ell^{\ast}_i$. @pinheiroApproximationsLogLikelihoodFunction1995 compare it
 with Laplace, non-adaptive quadrature and importance sampling in nonlinear
 mixed-effects models.
-[TODO-cite: Jin and Andersson 2020, A note on the accuracy of adaptive Gauss–Hermite quadrature, Biometrika 107(3):737-744; not in inst/REFERENCES.bib]{.highlight}
+[@jinNoteAccuracyAdaptive2020]
 correct the error rate stated by Liu and Pierce and relate the AGHQ error to
 that of Laplace.
-[TODO-cite: Bilodeau, Stringer and Tang 2024, Stochastic convergence rates and applications of adaptive quadrature in Bayesian inference, JASA 119(545):690-700; not in inst/REFERENCES.bib]{.highlight}
+[@bilodeauStochasticConvergenceRates2024]
 give stochastic convergence rates for a family of adaptive rules that
 includes AGHQ, and recover the Laplace rate at $k=1$. A reference
 implementation is the R package `aghq`
-[TODO-cite: Stringer 2021, aghq package, arXiv:2101.04468; not in inst/REFERENCES.bib]{.highlight}.
+[@stringerImplementingApproximateBayesian2021].
 
 *Non-adaptive grids.* Gauss–Hermite or quasi-Monte-Carlo points centred at
 $\hat{\boldsymbol{\rho}}_i$ and scaled by $\boldsymbol{U}_i$, without a mode
@@ -966,7 +966,7 @@ the package: `fit_groups_hybrid()` belongs to the companion book code.
 The accuracy of Laplace depends on $d$ relative to the information available.
 Recent bounds require in general $d^{2}\ll n$ and propose a skewness
 correction
-[TODO-cite: Katsevich, The Laplace approximation accuracy in high dimensions: a refined analysis and new skew adjustment, arXiv:2306.07262, preprint; not in inst/REFERENCES.bib]{.highlight}.
+[@katsevichLaplaceApproximationAccuracy2023].
 Here $n$ plays roughly the role of the number of genes. This comparison is
 heuristic, since the profile of a misspecified reference can be far from
 quadratic.

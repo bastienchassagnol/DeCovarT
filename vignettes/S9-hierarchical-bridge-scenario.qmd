@@ -127,6 +127,6 @@ hierarchical fits as a function of $n$.
 A real test needs a design with one single-cell library per biological
 replicate, for instance per-structure pseudo-bulks of gastruloids
 labelled by MULTI-seq (Villaronga-Luque et al. 2025).
-[TODO-cite: Villaronga-Luque et al. 2025, Cell Stem Cell, doi:10.1016/j.stem.2025.03.012; not in inst/REFERENCES.bib.]{.highlight}
+[@villaronga-luqueIntegratedMolecularphenotypicProfiling2025]
 
 # References

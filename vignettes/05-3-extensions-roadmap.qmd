@@ -610,11 +610,11 @@ The nested estimators of
 ## Between-sample variability {#sec-between-sample-variability}
 
 Composition varies between gastruloids and organoids for reasons that a bulk model should not absorb into $n_i$. Part of the variability is inherited from the founding cell, as fluctuation tests on monoclonal gastruloids suggest
-[TODO-cite: Regalado et al. 2026, fluctuation test of gastruloid variability (key regaladoFluctuationTestGastruloid2026); not in inst/REFERENCES.bib]{.highlight}.
+[@regaladoFluctuationTestGastruloid2026].
 Part comes from culture conditions, such as the batch and quality of the starting cells and the undefined matrices
-[TODO-cite: Zhao et al. 2022, Organoids (key zhaoOrganoids2022); not in inst/REFERENCES.bib]{.highlight},
+[@zhaoOrganoids2022],
 and part from developmental timing, which can be reduced by adapting the protocol to each gastruloid
-[TODO-cite: Farag et al. 2024, Developmental Cell, doi:10.1016/j.devcel.2024.05.017; not in inst/REFERENCES.bib]{.highlight}.
+[@faragCoordinationBetweenEndoderm2024].
 Reporting guidance for organoids asks for independent experiments, biological replicates reported per replicate, and a comparison with the tissue of origin. The model implication is our reading, not the authors': a model that separates within- and between-sample variability ($\boldsymbol\Sigma_{W,j}$ and $\boldsymbol\Sigma_{B,j}$, @eq-av-four-layer of [2.1](02-1-single-cell-generative-optimisation.html#sec-av-replicates)), with the library depth treated as a technical factor.
 
 # Two simplices without convolution {#sec-logit-normal-compositional}

@@ -393,7 +393,7 @@ Each removes a different quantity, on a different unit.
   in an empirical-Bayes framework (Johnson, Li and Rabinovic 2007, as
   summarised by Zhang 2025, p. 1): a location and a scale per gene and
   batch, shrunk across genes.
-  [TODO-cite: Johnson, Li & Rabinovic 2007, Biostatistics 8(1):118-127, doi:10.1093/biostatistics/kxj037; Zhang, Parmigiani & Johnson 2020, ComBat-seq, NAR Genom Bioinform 2(3), doi:10.1093/nargab/lqaa078; Zhang 2025, ComBat-ref, Comput Struct Biotechnol J 27:58-64, doi:10.1016/j.csbj.2024.12.010. None is in inst/REFERENCES.bib.]{.highlight}
+  [@johnsonAdjustingBatchEffects2007; @zhangCombatSeqBatch2020; @zhangHighlyEffectiveBatch2025]
   Its count version, ComBat-ref, fits
   $\log\mu_{gij}=\alpha_g+\gamma_{gi}+\beta_{g,\mathrm{cond}(j)}+\log N_j$ for gene $g$,
   batch $i$ and sample $j$ with a pooled negative binomial dispersion per
@@ -416,14 +416,14 @@ Each removes a different quantity, on a different unit.
   the percentage of transcripts" (p. 3). Genes are independent given
   $(\boldsymbol{z}_n,\ell_n)$ (p. 8), so gene–gene covariance passes through
   the 10-dimensional $\boldsymbol{z}_n$ only (p. 3). No reference is used.
-  [TODO-cite: Lopez, Regier, Cole, Jordan & Yosef 2018, Nat Methods 15(12):1053-1058, doi:10.1038/s41592-018-0229-2; not in inst/REFERENCES.bib.]{.highlight}
+  [@lopezDeepGenerativeModeling2018]
 - **scANVI** adds a cell-type label $c_n$ with a uniform prior, a
   within-type latent $\boldsymbol{u}_n$ and
   $\boldsymbol{z}_n\sim\mathcal{N}(f_\mu(\boldsymbol{u}_n,c_n),f_\sigma(\boldsymbol{u}_n,c_n))$,
   with the scVI library factor and count model unchanged (Xu et al.
   2021, equations 1--8, p. 15). Labels of an annotated reference are
   transferred to the cells of other datasets (pp. 2--3).
-  [TODO-cite: Xu, Lopez, Mehlman, Regier, Jordan & Yosef 2021, Mol Syst Biol 17:e9620, doi:10.15252/msb.20209620; not in inst/REFERENCES.bib.]{.highlight}
+  [@xuProbabilisticHarmonizationAnnotation2021]
 
 Our setting differs on three points (our reading).
 

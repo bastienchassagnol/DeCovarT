@@ -227,7 +227,7 @@ $\tau=0$, $\mathbf U_j\boldsymbol\Lambda\mathbf U_j^{\top}=\mathbf W\mathbf W^{\
 with a spherical residual; factor analysis replaces $\sigma^2\mathbf I$ by
 a diagonal of uniquenesses (Murphy 2022, sect. 20.2.1–20.2.2;
 @tippingProbabilisticPrincipalComponent1999).
-[TODO-cite: Murphy 2022, Probabilistic Machine Learning: An Introduction, MIT Press, ISBN 9780262046824; not in inst/REFERENCES.bib.]{.highlight}
+[@murphyProbabilisticMachineLearning2022]
 
 ## Identifiability of the factors {#sec-cs-identifiability}
 
@@ -392,11 +392,11 @@ negative eigenvalue. A target is used only when $t^\star\le0.85\,t_{\max}$,
 because the conditioning of the covariances degrades near the boundary.
 
 A non-singular $\mathbf I_T$ is the classical criterion of local identifiability
-[TODO-cite: Rothenberg 1971, Identification in parametric models, Econometrica; not in inst/REFERENCES.bib]{.highlight}.
+[@rothenbergIdentificationParametricModels1971].
 Anderson and Bahadur treat the discrimination between normal laws with different covariances
-[TODO-cite: Anderson and Bahadur 1962, Classification into two multivariate normal distributions with different covariance matrices, Annals of Mathematical Statistics; not in inst/REFERENCES.bib]{.highlight}.
+[@andersonClassificationTwoMultivariate1962].
 Generators with a prescribed separation or overlap fix one global difficulty index and do not distinguish the mean from the covariance
-[TODO-cite: Qiu and Joe 2006, Generation of random clusters with specified degree of separation, Journal of Classification; not in inst/REFERENCES.bib]{.highlight}
+[@qiuGenerationRandomClusters2006]
 [@maitraSimulatingDataStudy2010]: they are methodological analogues of this construction, not precedents.
 The term $n_i(\tilde{\boldsymbol\mu}\boldsymbol d)^{\top}\boldsymbol S_W^{-1}(\tilde{\boldsymbol\mu}\boldsymbol d)$ is an infinitesimal Mahalanobis displacement of the bulk. It is not the Mahalanobis distance between two purified mean profiles, which is a different quantity.
 

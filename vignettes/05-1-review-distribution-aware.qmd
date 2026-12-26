@@ -362,7 +362,7 @@ interval [@agrestiFoundationsLinearGeneralized2015, ch. 2, 4, 8 and 9].
    fitted under a working covariance (identity or diagonal), and the
    dependence the working model omits enters only the sandwich variance
    (Liang and Zeger 1986
-   [TODO-cite: Liang and Zeger 1986, doi:10.1093/biomet/73.1.13]{.highlight}).
+   [@liangLongitudinalDataAnalysis1986]).
    The point estimate stays consistent when the mean is right; the
    interval is valid only when the units summed in the "meat" of the
    sandwich are numerous and nearly independent. Classical GEE takes
@@ -472,7 +472,7 @@ one [@agrestiFoundationsLinearGeneralized2015, sec. 9.1].
   canonical, and the number of parameters grows quickly: a trivariate
   Poisson built from sums of independent Poisson variables already needs
   seven of them (Olkin 1994, pp. 37 and 42–43
-  [TODO-cite: Olkin 1994, IMS Lecture Notes-Monograph Series 24, pp. 37-53, no DOI (JSTOR 4355792)]{.highlight}).
+  [@olkinMultivariateNonNormal1994]).
   A marginal model of bulk expression therefore takes one of three
   routes: an asymptotic Gaussian (`RNA-Sieve`, `ReDeconv`, DeCovarT
   single-cell); moments only, through quasi-likelihood or GEE
@@ -805,7 +805,7 @@ estimator with no interval.
 `DWLS` and adds a small **benchmark** data set: bulk and single-nucleus
 libraries prepared from the same nucleus aliquot, so that the real bulk
 and the pseudo-bulk share the composition (Guo et al. 2025, p. 149
-[TODO-cite: Guo et al. 2025, Genome Research, doi:10.1101/gr.278822.123; page numbers below refer to it]{.highlight};
+[@guoDeconvolutionFrameworkThat2025];
 preprint @guoDeMixSCDeconvolutionFramework2023). In
 the 24 benchmark retinas, more than 5000 genes differ between the two
 platforms in each batch, and TPM normalisation does not remove the
@@ -956,7 +956,7 @@ with cost
 $W_2^2=\lVert\boldsymbol{m}_1-\boldsymbol{m}_2\rVert^2+\operatorname{tr}\{\boldsymbol{\Sigma}_1+\boldsymbol{\Sigma}_2-2(\boldsymbol{\Sigma}_1^{1/2}\boldsymbol{\Sigma}_2\boldsymbol{\Sigma}_1^{1/2})^{1/2}\}$
 (Knott and Smith 1984; Dowson and Landau 1982).
 <!-- chk: V15a, V15b -->
-[TODO-cite: Knott & Smith 1984, On the optimal mapping of distributions, J. Optim. Theory Appl. 43:39-49; Dowson & Landau 1982, The Frechet distance between multivariate normal distributions, J. Multivariate Anal. 12:450-455. Neither is in inst/REFERENCES.bib.]{.highlight}
+[@knottOptimalMappingDistributions1984; @dowsonFrechetDistanceBetween1982]
 For diagonal covariances $\boldsymbol{A}$ is diagonal with entries
 $\sigma_{2g}/\sigma_{1g}$, which is `Bisque`'s map.
 <!-- chk: V15c -->
