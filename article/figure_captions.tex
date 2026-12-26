@@ -115,20 +115,27 @@ Four cell types (CT) in two lineages of two sister cell types, which differ in
 their within-type covariance.
 The design crosses 4 compositions, \(G\in\{40,80,160\}\) genes and
 \(n\in\{250,1000,4000\}\) cells, at a correlation of 0.90 between sister mean
-signatures: 36 scenarios of 1000 bulk samples, each fitted by six methods.
+signatures: 36 scenarios of 1000 bulk samples, each fitted by 14 methods.
 \textbf{b},~\textbf{Information along each contrast.}
 At one scenario (\(G=80\), \(n=250\), composition C3), the expected Fisher
 information along each contrast, split into its Mahalanobis term and its
 covariance-derivative term, and the expected profile log-likelihood along the
-contrast for \texttt{DeCovarT} and generalised least squares (GLS).
+contrast for \texttt{DeCovarT} and for generalised least squares (GLS) at the
+true covariance.
 \textbf{c},~\textbf{Estimates and intervals at one scenario.}
 At the same scenario, Monte Carlo distribution of the estimates of the three
-contrasts for each method, and the three 95\% intervals of \texttt{DeCovarT}.
+contrasts for 14 methods, and the three 95\% intervals of \texttt{DeCovarT}.
+Four methods of Figure~\ref{M-fig:simbu} are left out: \texttt{MuSiC} and
+\texttt{MEAD} need several donors, \texttt{BayesPrism} models counts, and
+\texttt{DICEPro} adds a component that is missing from the reference, whereas
+this
+design has none.
 \textbf{d},~\textbf{Error relative to \texttt{DeCovarT}.}
-RMSE of each method divided by that of \texttt{DeCovarT} on each contrast, at
-compositions C1, C3 and C4.
+RMSE of each method divided by that of \texttt{DeCovarT} on each contrast, one
+symbol per number of cells.
 \textbf{e},~\textbf{Error against the Cram\'er--Rao bound.}
-RMSE of \texttt{DeCovarT} and of GLS against the Cram\'er--Rao standard
+RMSE of \texttt{DeCovarT} and of GLS at the true covariance against the
+Cram\'er--Rao standard
 deviation of their model, on the two within-lineage contrasts.
 \textbf{f},~\textbf{Calibration of the intervals.}
 Coverage of the three 95\% intervals of \texttt{DeCovarT} against their mean
@@ -162,7 +169,8 @@ height is the share of that cell type.
 \textbf{d},~Dumbbell plot of the number of genes at each bulk time: the
 \textcolor{figPresence}{grey point} counts the genes left by Gate~2 (expressed,
 with a non-zero variance, in every cell type), the
-\textcolor{figWelch}{blue point} the genes kept by the omnibus test, and the bar
+\textcolor{figWelch}{blue point} the genes kept by the omnibus test (Welch
+statistic), and the bar
 between them the genes that the test removes.
 \textbf{e},~Heat map of the Pearson correlation between the mean profiles of
 the cell types at each bulk time, computed on the Pearson residuals of a
@@ -174,15 +182,18 @@ biological replicate, coloured by arm (\textcolor{figControl}{control},
 \textbf{g},~Lineage-route graph of the two arms: nodes are cell types at 48, 72
 and 96\,h, and arrows the routes between them.
 \textbf{h},~Stacked alluvial plot of the cell-type composition of the 2024
-mouse embryo atlas of Imaz-Rosshandler et al.\ at each embryonic stage.
-\textbf{j},~Dot plot of the RMSE of the estimated proportions of the control
+mouse embryo atlas of Imaz-Rosshandler et al.\ at each embryonic stage; the key
+at its right also gives the colours of c.
+\textbf{i},~Dot plot of the RMSE of the estimated proportions of the control
 bulk samples, one row per method and one symbol per reference: the matched
 gastruloid single-cell reference; the 2024 embryo atlas restricted to the
 classes that match gastruloid cell types; and the same atlas with every class
 present at the matching stages.
-\textbf{k},~Forest plot of the log-ratio change of each cell type between the
+\texttt{MuSiC} and \texttt{MEAD}, shown in Figure~\ref{fig:simbu}, need
+several donors and are left out.
+\textbf{j},~Forest plot of the log-ratio change of each cell type between the
 early-pulse and the control arm, with its 95\% profile likelihood-ratio
-interval, for each of the three references of j; a cell type present in all
+interval, for each of the three references of i; a cell type present in all
 three references is underlined.
 Detailed legend in \figlegendref.}
 

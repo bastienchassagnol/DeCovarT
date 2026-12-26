@@ -1,0 +1,787 @@
+"dataset","time","time_value","class","cells"
+"ps2024","E6.5",6.5,"Epiblast",2236
+"ps2024","E6.5",6.5,"Extra-embryonic ectoderm",633
+"ps2024","E6.5",6.5,"Primitive streak",419
+"ps2024","E6.5",6.5,"Extra-embryonic endoderm",117
+"ps2024","E6.5",6.5,"Extra-embryonic endoderm",61
+"ps2024","E6.5",6.5,"Extra-embryonic endoderm",10
+"ps2024","E6.5",6.5,"Nascent and mixed mesoderm",3
+"ps2024","E6.5",6.5,"Surface ectoderm",2
+"ps2024","E6.5",6.5,"Surface ectoderm",2
+"ps2024","E6.5",6.5,"Anterior primitive streak/Def. endoderm",1
+"ps2024","E6.75",6.75,"Epiblast",729
+"ps2024","E6.75",6.75,"Primitive streak",457
+"ps2024","E6.75",6.75,"Extra-embryonic ectoderm",403
+"ps2024","E6.75",6.75,"Extra-embryonic endoderm",159
+"ps2024","E6.75",6.75,"Nascent and mixed mesoderm",150
+"ps2024","E6.75",6.75,"Extra-embryonic endoderm",147
+"ps2024","E6.75",6.75,"Anterior primitive streak/Def. endoderm",17
+"ps2024","E6.75",6.75,"Hemogenic endothelium",3
+"ps2024","E6.75",6.75,"Lateral, intermediate and cardiac mesoderm",3
+"ps2024","E6.75",6.75,"Primordial germ cells",3
+"ps2024","E6.75",6.75,"Surface ectoderm",3
+"ps2024","E6.75",6.75,"Surface ectoderm",1
+"ps2024","E7",7,"Epiblast",4601
+"ps2024","E7",7,"Primitive streak",3416
+"ps2024","E7",7,"Extra-embryonic ectoderm",2027
+"ps2024","E7",7,"Nascent and mixed mesoderm",1746
+"ps2024","E7",7,"Extra-embryonic endoderm",1168
+"ps2024","E7",7,"Anterior primitive streak/Def. endoderm",688
+"ps2024","E7",7,"Extra-embryonic endoderm",515
+"ps2024","E7",7,"Hemogenic endothelium",245
+"ps2024","E7",7,"Extra-embryonic endoderm",109
+"ps2024","E7",7,"Lateral, intermediate and cardiac mesoderm",91
+"ps2024","E7",7,"Surface ectoderm",41
+"ps2024","E7",7,"Primordial germ cells",35
+"ps2024","E7",7,"Blood and endothelium",25
+"ps2024","E7",7,"Axial mesoderm",20
+"ps2024","E7",7,"Surface ectoderm",14
+"ps2024","E7",7,"Gut",4
+"ps2024","E7",7,"Lateral, intermediate and cardiac mesoderm",2
+"ps2024","E7",7,"Blood and endothelium",1
+"ps2024","E7",7,"Lateral, intermediate and cardiac mesoderm",1
+"ps2024","E7.25",7.25,"Epiblast",3694
+"ps2024","E7.25",7.25,"Primitive streak",2647
+"ps2024","E7.25",7.25,"Nascent and mixed mesoderm",2181
+"ps2024","E7.25",7.25,"Extra-embryonic ectoderm",1631
+"ps2024","E7.25",7.25,"Extra-embryonic endoderm",1176
+"ps2024","E7.25",7.25,"Anterior primitive streak/Def. endoderm",822
+"ps2024","E7.25",7.25,"Extra-embryonic endoderm",364
+"ps2024","E7.25",7.25,"Hemogenic endothelium",335
+"ps2024","E7.25",7.25,"Lateral, intermediate and cardiac mesoderm",265
+"ps2024","E7.25",7.25,"Axial mesoderm",95
+"ps2024","E7.25",7.25,"Extra-embryonic endoderm",86
+"ps2024","E7.25",7.25,"Surface ectoderm",68
+"ps2024","E7.25",7.25,"Surface ectoderm",55
+"ps2024","E7.25",7.25,"Primordial germ cells",54
+"ps2024","E7.25",7.25,"Gut",22
+"ps2024","E7.25",7.25,"Caudal epiblast",17
+"ps2024","E7.25",7.25,"Paraxial mesoderm",10
+"ps2024","E7.25",7.25,"Lateral, intermediate and cardiac mesoderm",6
+"ps2024","E7.25",7.25,"Blood and endothelium",3
+"ps2024","E7.25",7.25,"Blood and endothelium",2
+"ps2024","E7.25",7.25,"Blood and endothelium",2
+"ps2024","E7.25",7.25,"Blood and endothelium",1
+"ps2024","E7.25",7.25,"Pre-somitic mesoderm",1
+"ps2024","E7.5",7.5,"Extra-embryonic ectoderm",2121
+"ps2024","E7.5",7.5,"Extra-embryonic endoderm",1481
+"ps2024","E7.5",7.5,"Surface ectoderm",1000
+"ps2024","E7.5",7.5,"Epiblast",778
+"ps2024","E7.5",7.5,"Caudal epiblast",691
+"ps2024","E7.5",7.5,"Nascent and mixed mesoderm",672
+"ps2024","E7.5",7.5,"Primitive streak",574
+"ps2024","E7.5",7.5,"Lateral, intermediate and cardiac mesoderm",550
+"ps2024","E7.5",7.5,"Paraxial mesoderm",446
+"ps2024","E7.5",7.5,"Hemogenic endothelium",410
+"ps2024","E7.5",7.5,"Extra-embryonic endoderm",394
+"ps2024","E7.5",7.5,"Lateral, intermediate and cardiac mesoderm",358
+"ps2024","E7.5",7.5,"Blood and endothelium",286
+"ps2024","E7.5",7.5,"Lateral, intermediate and cardiac mesoderm",235
+"ps2024","E7.5",7.5,"Anterior primitive streak/Def. endoderm",224
+"ps2024","E7.5",7.5,"Gut",223
+"ps2024","E7.5",7.5,"Surface ectoderm",154
+"ps2024","E7.5",7.5,"Axial mesoderm",150
+"ps2024","E7.5",7.5,"Primordial germ cells",68
+"ps2024","E7.5",7.5,"Lateral, intermediate and cardiac mesoderm",37
+"ps2024","E7.5",7.5,"Blood and endothelium",32
+"ps2024","E7.5",7.5,"Extra-embryonic endoderm",31
+"ps2024","E7.5",7.5,"Lateral, intermediate and cardiac mesoderm",31
+"ps2024","E7.5",7.5,"Somite",11
+"ps2024","E7.5",7.5,"Extra-embryonic mesoderm",9
+"ps2024","E7.5",7.5,"Pre-somitic mesoderm",7
+"ps2024","E7.5",7.5,"Extra-embryonic ectoderm",6
+"ps2024","E7.5",7.5,"Somite",3
+"ps2024","E7.5",7.5,"Axial mesoderm",2
+"ps2024","E7.5",7.5,"Blood and endothelium",2
+"ps2024","E7.5",7.5,"Blood and endothelium",2
+"ps2024","E7.5",7.5,"Gut",2
+"ps2024","E7.5",7.5,"Blood and endothelium",1
+"ps2024","E7.5",7.5,"Blood and endothelium",1
+"ps2024","E7.5",7.5,"Lateral, intermediate and cardiac mesoderm",1
+"ps2024","E7.5",7.5,"Lateral, intermediate and cardiac mesoderm",1
+"ps2024","E7.75",7.75,"Extra-embryonic ectoderm",2323
+"ps2024","E7.75",7.75,"Extra-embryonic endoderm",1911
+"ps2024","E7.75",7.75,"Surface ectoderm",1764
+"ps2024","E7.75",7.75,"Blood and endothelium",999
+"ps2024","E7.75",7.75,"Caudal epiblast",916
+"ps2024","E7.75",7.75,"Lateral, intermediate and cardiac mesoderm",702
+"ps2024","E7.75",7.75,"Lateral, intermediate and cardiac mesoderm",644
+"ps2024","E7.75",7.75,"Blood and endothelium",558
+"ps2024","E7.75",7.75,"Lateral, intermediate and cardiac mesoderm",534
+"ps2024","E7.75",7.75,"Surface ectoderm",423
+"ps2024","E7.75",7.75,"Paraxial mesoderm",414
+"ps2024","E7.75",7.75,"Gut",321
+"ps2024","E7.75",7.75,"Extra-embryonic mesoderm",301
+"ps2024","E7.75",7.75,"Hemogenic endothelium",295
+"ps2024","E7.75",7.75,"Extra-embryonic endoderm",240
+"ps2024","E7.75",7.75,"Lateral, intermediate and cardiac mesoderm",180
+"ps2024","E7.75",7.75,"Axial mesoderm",164
+"ps2024","E7.75",7.75,"Somite",154
+"ps2024","E7.75",7.75,"Blood and endothelium",139
+"ps2024","E7.75",7.75,"Lateral, intermediate and cardiac mesoderm",139
+"ps2024","E7.75",7.75,"Somite",122
+"ps2024","E7.75",7.75,"Nascent and mixed mesoderm",113
+"ps2024","E7.75",7.75,"Blood and endothelium",98
+"ps2024","E7.75",7.75,"Primordial germ cells",87
+"ps2024","E7.75",7.75,"Neural ectoderm",84
+"ps2024","E7.75",7.75,"Lateral, intermediate and cardiac mesoderm",76
+"ps2024","E7.75",7.75,"Blood and endothelium",67
+"ps2024","E7.75",7.75,"Neuromesodermal progenitors",55
+"ps2024","E7.75",7.75,"Extra-embryonic ectoderm",54
+"ps2024","E7.75",7.75,"Pre-somitic mesoderm",53
+"ps2024","E7.75",7.75,"Epiblast",50
+"ps2024","E7.75",7.75,"Primitive streak",34
+"ps2024","E7.75",7.75,"Anterior primitive streak/Def. endoderm",32
+"ps2024","E7.75",7.75,"Surface ectoderm",31
+"ps2024","E7.75",7.75,"Gut",30
+"ps2024","E7.75",7.75,"Neural ectoderm",27
+"ps2024","E7.75",7.75,"Lateral, intermediate and cardiac mesoderm",24
+"ps2024","E7.75",7.75,"Blood and endothelium",23
+"ps2024","E7.75",7.75,"Lateral, intermediate and cardiac mesoderm",23
+"ps2024","E7.75",7.75,"Somite differentiation front",22
+"ps2024","E7.75",7.75,"Gut",21
+"ps2024","E7.75",7.75,"Gut",21
+"ps2024","E7.75",7.75,"Somite",21
+"ps2024","E7.75",7.75,"Neural ectoderm",19
+"ps2024","E7.75",7.75,"Neural ectoderm",17
+"ps2024","E7.75",7.75,"Axial mesoderm",15
+"ps2024","E7.75",7.75,"Pre-somitic mesoderm",14
+"ps2024","E7.75",7.75,"Extra-embryonic endoderm",13
+"ps2024","E7.75",7.75,"Neural ectoderm",13
+"ps2024","E7.75",7.75,"Neural ectoderm",13
+"ps2024","E7.75",7.75,"Caudal mesoderm",11
+"ps2024","E7.75",7.75,"Gut",9
+"ps2024","E7.75",7.75,"Lateral, intermediate and cardiac mesoderm",8
+"ps2024","E7.75",7.75,"Neural ectoderm",8
+"ps2024","E7.75",7.75,"Surface ectoderm",8
+"ps2024","E7.75",7.75,"Extra-embryonic mesoderm",6
+"ps2024","E7.75",7.75,"Lateral, intermediate and cardiac mesoderm",6
+"ps2024","E7.75",7.75,"Lateral, intermediate and cardiac mesoderm",5
+"ps2024","E7.75",7.75,"Neural ectoderm",5
+"ps2024","E7.75",7.75,"Gut",4
+"ps2024","E7.75",7.75,"Neural ectoderm",4
+"ps2024","E7.75",7.75,"Surface ectoderm",4
+"ps2024","E7.75",7.75,"Blood and endothelium",3
+"ps2024","E7.75",7.75,"Neural ectoderm",3
+"ps2024","E7.75",7.75,"Neuromesodermal progenitors",3
+"ps2024","E7.75",7.75,"Lateral, intermediate and cardiac mesoderm",2
+"ps2024","E7.75",7.75,"Neural ectoderm",2
+"ps2024","E7.75",7.75,"Surface ectoderm",2
+"ps2024","E7.75",7.75,"Blood and endothelium",1
+"ps2024","E7.75",7.75,"Lateral, intermediate and cardiac mesoderm",1
+"ps2024","E7.75",7.75,"Lateral, intermediate and cardiac mesoderm",1
+"ps2024","E7.75",7.75,"Lateral, intermediate and cardiac mesoderm",1
+"ps2024","E7.75",7.75,"Neural ectoderm",1
+"ps2024","E7.75",7.75,"Neural ectoderm",1
+"ps2024","E7.75",7.75,"Somite",1
+"ps2024","E8",8,"Surface ectoderm",2096
+"ps2024","E8",8,"Caudal epiblast",1691
+"ps2024","E8",8,"Blood and endothelium",1608
+"ps2024","E8",8,"Lateral, intermediate and cardiac mesoderm",1481
+"ps2024","E8",8,"Extra-embryonic endoderm",1133
+"ps2024","E8",8,"Blood and endothelium",1079
+"ps2024","E8",8,"Extra-embryonic ectoderm",960
+"ps2024","E8",8,"Lateral, intermediate and cardiac mesoderm",682
+"ps2024","E8",8,"Paraxial mesoderm",653
+"ps2024","E8",8,"Lateral, intermediate and cardiac mesoderm",628
+"ps2024","E8",8,"Surface ectoderm",605
+"ps2024","E8",8,"Extra-embryonic mesoderm",467
+"ps2024","E8",8,"Lateral, intermediate and cardiac mesoderm",373
+"ps2024","E8",8,"Gut",330
+"ps2024","E8",8,"Blood and endothelium",304
+"ps2024","E8",8,"Lateral, intermediate and cardiac mesoderm",299
+"ps2024","E8",8,"Somite",275
+"ps2024","E8",8,"Blood and endothelium",224
+"ps2024","E8",8,"Axial mesoderm",186
+"ps2024","E8",8,"Somite",181
+"ps2024","E8",8,"Pre-somitic mesoderm",175
+"ps2024","E8",8,"Lateral, intermediate and cardiac mesoderm",121
+"ps2024","E8",8,"Blood and endothelium",120
+"ps2024","E8",8,"Hemogenic endothelium",115
+"ps2024","E8",8,"Extra-embryonic ectoderm",102
+"ps2024","E8",8,"Extra-embryonic endoderm",94
+"ps2024","E8",8,"Blood and endothelium",85
+"ps2024","E8",8,"Somite differentiation front",70
+"ps2024","E8",8,"Primordial germ cells",54
+"ps2024","E8",8,"Somite",53
+"ps2024","E8",8,"Pre-somitic mesoderm",46
+"ps2024","E8",8,"Lateral, intermediate and cardiac mesoderm",43
+"ps2024","E8",8,"Lateral, intermediate and cardiac mesoderm",39
+"ps2024","E8",8,"Gut",32
+"ps2024","E8",8,"Lateral, intermediate and cardiac mesoderm",32
+"ps2024","E8",8,"Surface ectoderm",29
+"ps2024","E8",8,"Caudal mesoderm",26
+"ps2024","E8",8,"Lateral, intermediate and cardiac mesoderm",26
+"ps2024","E8",8,"Axial mesoderm",25
+"ps2024","E8",8,"Neuromesodermal progenitors",25
+"ps2024","E8",8,"Extra-embryonic endoderm",22
+"ps2024","E8",8,"Lateral, intermediate and cardiac mesoderm",10
+"ps2024","E8",8,"Blood and endothelium",8
+"ps2024","E8",8,"Gut",8
+"ps2024","E8",8,"Lateral, intermediate and cardiac mesoderm",8
+"ps2024","E8",8,"Somite",8
+"ps2024","E8",8,"Gut",6
+"ps2024","E8",8,"Blood and endothelium",5
+"ps2024","E8",8,"Gut",5
+"ps2024","E8",8,"Surface ectoderm",5
+"ps2024","E8",8,"Blood and endothelium",4
+"ps2024","E8",8,"Extra-embryonic mesoderm",4
+"ps2024","E8",8,"Gut",4
+"ps2024","E8",8,"Neural ectoderm",3
+"ps2024","E8",8,"Anterior primitive streak/Def. endoderm",2
+"ps2024","E8",8,"Neural ectoderm",2
+"ps2024","E8",8,"Neural ectoderm",2
+"ps2024","E8",8,"Neuromesodermal progenitors",2
+"ps2024","E8",8,"Surface ectoderm",2
+"ps2024","E8",8,"Lateral, intermediate and cardiac mesoderm",1
+"ps2024","E8",8,"Lateral, intermediate and cardiac mesoderm",1
+"ps2024","E8",8,"Neural ectoderm",1
+"ps2024","E8",8,"Neural ectoderm",1
+"ps2024","E8.25",8.25,"Surface ectoderm",1533
+"ps2024","E8.25",8.25,"Blood and endothelium",1355
+"ps2024","E8.25",8.25,"Lateral, intermediate and cardiac mesoderm",667
+"ps2024","E8.25",8.25,"Pre-somitic mesoderm",618
+"ps2024","E8.25",8.25,"Neuromesodermal progenitors",609
+"ps2024","E8.25",8.25,"Extra-embryonic endoderm",592
+"ps2024","E8.25",8.25,"Lateral, intermediate and cardiac mesoderm",581
+"ps2024","E8.25",8.25,"Extra-embryonic mesoderm",571
+"ps2024","E8.25",8.25,"Surface ectoderm",495
+"ps2024","E8.25",8.25,"Lateral, intermediate and cardiac mesoderm",371
+"ps2024","E8.25",8.25,"Caudal epiblast",346
+"ps2024","E8.25",8.25,"Neural ectoderm",344
+"ps2024","E8.25",8.25,"Somite",342
+"ps2024","E8.25",8.25,"Neural ectoderm",311
+"ps2024","E8.25",8.25,"Lateral, intermediate and cardiac mesoderm",307
+"ps2024","E8.25",8.25,"Neural ectoderm",304
+"ps2024","E8.25",8.25,"Neural ectoderm",294
+"ps2024","E8.25",8.25,"Extra-embryonic ectoderm",289
+"ps2024","E8.25",8.25,"Lateral, intermediate and cardiac mesoderm",275
+"ps2024","E8.25",8.25,"Somite differentiation front",265
+"ps2024","E8.25",8.25,"Pre-somitic mesoderm",261
+"ps2024","E8.25",8.25,"Lateral, intermediate and cardiac mesoderm",252
+"ps2024","E8.25",8.25,"Somite",244
+"ps2024","E8.25",8.25,"Blood and endothelium",231
+"ps2024","E8.25",8.25,"Blood and endothelium",227
+"ps2024","E8.25",8.25,"Blood and endothelium",224
+"ps2024","E8.25",8.25,"Somite",219
+"ps2024","E8.25",8.25,"Paraxial mesoderm",214
+"ps2024","E8.25",8.25,"Blood and endothelium",186
+"ps2024","E8.25",8.25,"Lateral, intermediate and cardiac mesoderm",177
+"ps2024","E8.25",8.25,"Lateral, intermediate and cardiac mesoderm",167
+"ps2024","E8.25",8.25,"Neuromesodermal progenitors",158
+"ps2024","E8.25",8.25,"Surface ectoderm",158
+"ps2024","E8.25",8.25,"Surface ectoderm",153
+"ps2024","E8.25",8.25,"Neural ectoderm",144
+"ps2024","E8.25",8.25,"Gut",131
+"ps2024","E8.25",8.25,"Gut",129
+"ps2024","E8.25",8.25,"Lateral, intermediate and cardiac mesoderm",126
+"ps2024","E8.25",8.25,"Neural ectoderm",125
+"ps2024","E8.25",8.25,"Extra-embryonic mesoderm",120
+"ps2024","E8.25",8.25,"Extra-embryonic ectoderm",119
+"ps2024","E8.25",8.25,"Gut",119
+"ps2024","E8.25",8.25,"Caudal mesoderm",115
+"ps2024","E8.25",8.25,"Neural ectoderm",105
+"ps2024","E8.25",8.25,"Somite",104
+"ps2024","E8.25",8.25,"Blood and endothelium",98
+"ps2024","E8.25",8.25,"Lateral, intermediate and cardiac mesoderm",91
+"ps2024","E8.25",8.25,"Lateral, intermediate and cardiac mesoderm",91
+"ps2024","E8.25",8.25,"Lateral, intermediate and cardiac mesoderm",78
+"ps2024","E8.25",8.25,"Blood and endothelium",75
+"ps2024","E8.25",8.25,"Surface ectoderm",75
+"ps2024","E8.25",8.25,"Neural ectoderm",70
+"ps2024","E8.25",8.25,"Gut",68
+"ps2024","E8.25",8.25,"Neural ectoderm",56
+"ps2024","E8.25",8.25,"Axial mesoderm",54
+"ps2024","E8.25",8.25,"Blood and endothelium",53
+"ps2024","E8.25",8.25,"Lateral, intermediate and cardiac mesoderm",45
+"ps2024","E8.25",8.25,"Neural ectoderm",44
+"ps2024","E8.25",8.25,"Blood and endothelium",39
+"ps2024","E8.25",8.25,"Axial mesoderm",38
+"ps2024","E8.25",8.25,"Lateral, intermediate and cardiac mesoderm",38
+"ps2024","E8.25",8.25,"Neural ectoderm",36
+"ps2024","E8.25",8.25,"Primordial germ cells",34
+"ps2024","E8.25",8.25,"Extra-embryonic endoderm",32
+"ps2024","E8.25",8.25,"Gut",32
+"ps2024","E8.25",8.25,"Gut",18
+"ps2024","E8.25",8.25,"Hemogenic endothelium",18
+"ps2024","E8.25",8.25,"Neural ectoderm",15
+"ps2024","E8.25",8.25,"Lateral, intermediate and cardiac mesoderm",13
+"ps2024","E8.25",8.25,"Surface ectoderm",13
+"ps2024","E8.25",8.25,"Surface ectoderm",11
+"ps2024","E8.25",8.25,"Lateral, intermediate and cardiac mesoderm",9
+"ps2024","E8.25",8.25,"Extra-embryonic endoderm",5
+"ps2024","E8.25",8.25,"Lateral, intermediate and cardiac mesoderm",3
+"ps2024","E8.25",8.25,"Neural ectoderm",2
+"ps2024","E8.25",8.25,"Anterior primitive streak/Def. endoderm",1
+"ps2024","E8.25",8.25,"Blood and endothelium",1
+"ps2024","E8.25",8.25,"Blood and endothelium",1
+"ps2024","E8.25",8.25,"Lateral, intermediate and cardiac mesoderm",1
+"ps2024","E8.5",8.5,"Blood and endothelium",8361
+"ps2024","E8.5",8.5,"Extra-embryonic mesoderm",2814
+"ps2024","E8.5",8.5,"Neural ectoderm",2006
+"ps2024","E8.5",8.5,"Neural ectoderm",1972
+"ps2024","E8.5",8.5,"Neural ectoderm",1871
+"ps2024","E8.5",8.5,"Neural ectoderm",1849
+"ps2024","E8.5",8.5,"Extra-embryonic endoderm",1792
+"ps2024","E8.5",8.5,"Neural ectoderm",1767
+"ps2024","E8.5",8.5,"Lateral, intermediate and cardiac mesoderm",1762
+"ps2024","E8.5",8.5,"Neural ectoderm",1729
+"ps2024","E8.5",8.5,"Lateral, intermediate and cardiac mesoderm",1700
+"ps2024","E8.5",8.5,"Neuromesodermal progenitors",1666
+"ps2024","E8.5",8.5,"Pre-somitic mesoderm",1343
+"ps2024","E8.5",8.5,"Somite",1323
+"ps2024","E8.5",8.5,"Gut",1207
+"ps2024","E8.5",8.5,"Lateral, intermediate and cardiac mesoderm",1074
+"ps2024","E8.5",8.5,"Pre-somitic mesoderm",1047
+"ps2024","E8.5",8.5,"Blood and endothelium",967
+"ps2024","E8.5",8.5,"Neural ectoderm",912
+"ps2024","E8.5",8.5,"Lateral, intermediate and cardiac mesoderm",889
+"ps2024","E8.5",8.5,"Surface ectoderm",872
+"ps2024","E8.5",8.5,"Neuromesodermal progenitors",862
+"ps2024","E8.5",8.5,"Extra-embryonic mesoderm",826
+"ps2024","E8.5",8.5,"Somite",719
+"ps2024","E8.5",8.5,"Blood and endothelium",712
+"ps2024","E8.5",8.5,"Surface ectoderm",710
+"ps2024","E8.5",8.5,"Blood and endothelium",708
+"ps2024","E8.5",8.5,"Lateral, intermediate and cardiac mesoderm",702
+"ps2024","E8.5",8.5,"Somite",694
+"ps2024","E8.5",8.5,"Somite differentiation front",664
+"ps2024","E8.5",8.5,"Lateral, intermediate and cardiac mesoderm",660
+"ps2024","E8.5",8.5,"Blood and endothelium",656
+"ps2024","E8.5",8.5,"Gut",603
+"ps2024","E8.5",8.5,"Lateral, intermediate and cardiac mesoderm",593
+"ps2024","E8.5",8.5,"Lateral, intermediate and cardiac mesoderm",533
+"ps2024","E8.5",8.5,"Neural ectoderm",532
+"ps2024","E8.5",8.5,"Somite",520
+"ps2024","E8.5",8.5,"Lateral, intermediate and cardiac mesoderm",487
+"ps2024","E8.5",8.5,"Neural ectoderm",483
+"ps2024","E8.5",8.5,"Surface ectoderm",470
+"ps2024","E8.5",8.5,"Lateral, intermediate and cardiac mesoderm",453
+"ps2024","E8.5",8.5,"Lateral, intermediate and cardiac mesoderm",426
+"ps2024","E8.5",8.5,"Lateral, intermediate and cardiac mesoderm",370
+"ps2024","E8.5",8.5,"Lateral, intermediate and cardiac mesoderm",366
+"ps2024","E8.5",8.5,"Blood and endothelium",355
+"ps2024","E8.5",8.5,"Gut",353
+"ps2024","E8.5",8.5,"Blood and endothelium",352
+"ps2024","E8.5",8.5,"Neural ectoderm",345
+"ps2024","E8.5",8.5,"Gut",340
+"ps2024","E8.5",8.5,"Gut",326
+"ps2024","E8.5",8.5,"Extra-embryonic ectoderm",306
+"ps2024","E8.5",8.5,"Surface ectoderm",296
+"ps2024","E8.5",8.5,"Neural ectoderm",281
+"ps2024","E8.5",8.5,"Axial mesoderm",279
+"ps2024","E8.5",8.5,"Caudal mesoderm",246
+"ps2024","E8.5",8.5,"Lateral, intermediate and cardiac mesoderm",223
+"ps2024","E8.5",8.5,"Surface ectoderm",214
+"ps2024","E8.5",8.5,"Lateral, intermediate and cardiac mesoderm",212
+"ps2024","E8.5",8.5,"Primordial germ cells",183
+"ps2024","E8.5",8.5,"Blood and endothelium",168
+"ps2024","E8.5",8.5,"Neural ectoderm",166
+"ps2024","E8.5",8.5,"Lateral, intermediate and cardiac mesoderm",158
+"ps2024","E8.5",8.5,"Surface ectoderm",135
+"ps2024","E8.5",8.5,"Neural ectoderm",119
+"ps2024","E8.5",8.5,"Extra-embryonic endoderm",70
+"ps2024","E8.5",8.5,"Blood and endothelium",54
+"ps2024","E8.5",8.5,"Neural ectoderm",43
+"ps2024","E8.5",8.5,"Blood and endothelium",41
+"ps2024","E8.5",8.5,"Blood and endothelium",24
+"ps2024","E8.5",8.5,"Axial mesoderm",20
+"ps2024","E8.5",8.5,"Blood and endothelium",18
+"ps2024","E8.5",8.5,"Gut",17
+"ps2024","E8.5",8.5,"Neural ectoderm",13
+"ps2024","E8.5",8.5,"Paraxial mesoderm",13
+"ps2024","E8.5",8.5,"Surface ectoderm",10
+"ps2024","E8.5",8.5,"Neural ectoderm",6
+"ps2024","E8.5",8.5,"Hemogenic endothelium",4
+"ps2024","E8.5",8.5,"Lateral, intermediate and cardiac mesoderm",3
+"ps2024","E8.5",8.5,"Extra-embryonic endoderm",2
+"ps2024","E8.5",8.5,"Lateral, intermediate and cardiac mesoderm",2
+"ps2024","E8.5",8.5,"Neural ectoderm",2
+"ps2024","E8.5",8.5,"Neural ectoderm",1
+"ps2024","E8.75",8.75,"Blood and endothelium",6442
+"ps2024","E8.75",8.75,"Lateral, intermediate and cardiac mesoderm",2887
+"ps2024","E8.75",8.75,"Extra-embryonic endoderm",2565
+"ps2024","E8.75",8.75,"Neural ectoderm",2475
+"ps2024","E8.75",8.75,"Neural ectoderm",2385
+"ps2024","E8.75",8.75,"Neural ectoderm",2172
+"ps2024","E8.75",8.75,"Neural ectoderm",2143
+"ps2024","E8.75",8.75,"Somite",1950
+"ps2024","E8.75",8.75,"Neural ectoderm",1894
+"ps2024","E8.75",8.75,"Lateral, intermediate and cardiac mesoderm",1882
+"ps2024","E8.75",8.75,"Neural ectoderm",1826
+"ps2024","E8.75",8.75,"Gut",1721
+"ps2024","E8.75",8.75,"Pre-somitic mesoderm",1719
+"ps2024","E8.75",8.75,"Extra-embryonic mesoderm",1609
+"ps2024","E8.75",8.75,"Extra-embryonic mesoderm",1425
+"ps2024","E8.75",8.75,"Somite differentiation front",1402
+"ps2024","E8.75",8.75,"Neural ectoderm",1265
+"ps2024","E8.75",8.75,"Lateral, intermediate and cardiac mesoderm",1244
+"ps2024","E8.75",8.75,"Lateral, intermediate and cardiac mesoderm",1215
+"ps2024","E8.75",8.75,"Blood and endothelium",1211
+"ps2024","E8.75",8.75,"Neural ectoderm",1170
+"ps2024","E8.75",8.75,"Somite",1119
+"ps2024","E8.75",8.75,"Somite",1023
+"ps2024","E8.75",8.75,"Pre-somitic mesoderm",987
+"ps2024","E8.75",8.75,"Neural ectoderm",943
+"ps2024","E8.75",8.75,"Neural ectoderm",892
+"ps2024","E8.75",8.75,"Neuromesodermal progenitors",884
+"ps2024","E8.75",8.75,"Caudal mesoderm",869
+"ps2024","E8.75",8.75,"Surface ectoderm",869
+"ps2024","E8.75",8.75,"Somite",860
+"ps2024","E8.75",8.75,"Surface ectoderm",830
+"ps2024","E8.75",8.75,"Blood and endothelium",819
+"ps2024","E8.75",8.75,"Neuromesodermal progenitors",819
+"ps2024","E8.75",8.75,"Lateral, intermediate and cardiac mesoderm",794
+"ps2024","E8.75",8.75,"Blood and endothelium",726
+"ps2024","E8.75",8.75,"Lateral, intermediate and cardiac mesoderm",707
+"ps2024","E8.75",8.75,"Surface ectoderm",707
+"ps2024","E8.75",8.75,"Extra-embryonic ectoderm",697
+"ps2024","E8.75",8.75,"Lateral, intermediate and cardiac mesoderm",684
+"ps2024","E8.75",8.75,"Lateral, intermediate and cardiac mesoderm",668
+"ps2024","E8.75",8.75,"Gut",631
+"ps2024","E8.75",8.75,"Surface ectoderm",631
+"ps2024","E8.75",8.75,"Lateral, intermediate and cardiac mesoderm",573
+"ps2024","E8.75",8.75,"Gut",572
+"ps2024","E8.75",8.75,"Lateral, intermediate and cardiac mesoderm",562
+"ps2024","E8.75",8.75,"Surface ectoderm",560
+"ps2024","E8.75",8.75,"Lateral, intermediate and cardiac mesoderm",520
+"ps2024","E8.75",8.75,"Blood and endothelium",519
+"ps2024","E8.75",8.75,"Gut",507
+"ps2024","E8.75",8.75,"Blood and endothelium",501
+"ps2024","E8.75",8.75,"Lateral, intermediate and cardiac mesoderm",441
+"ps2024","E8.75",8.75,"Lateral, intermediate and cardiac mesoderm",436
+"ps2024","E8.75",8.75,"Lateral, intermediate and cardiac mesoderm",420
+"ps2024","E8.75",8.75,"Lateral, intermediate and cardiac mesoderm",367
+"ps2024","E8.75",8.75,"Gut",345
+"ps2024","E8.75",8.75,"Neural ectoderm",311
+"ps2024","E8.75",8.75,"Neural ectoderm",278
+"ps2024","E8.75",8.75,"Blood and endothelium",274
+"ps2024","E8.75",8.75,"Neural ectoderm",234
+"ps2024","E8.75",8.75,"Axial mesoderm",228
+"ps2024","E8.75",8.75,"Blood and endothelium",185
+"ps2024","E8.75",8.75,"Lateral, intermediate and cardiac mesoderm",182
+"ps2024","E8.75",8.75,"Blood and endothelium",181
+"ps2024","E8.75",8.75,"Neural ectoderm",177
+"ps2024","E8.75",8.75,"Surface ectoderm",153
+"ps2024","E8.75",8.75,"Neural ectoderm",141
+"ps2024","E8.75",8.75,"Primordial germ cells",138
+"ps2024","E8.75",8.75,"Neural ectoderm",100
+"ps2024","E8.75",8.75,"Blood and endothelium",81
+"ps2024","E8.75",8.75,"Neural ectoderm",68
+"ps2024","E8.75",8.75,"Blood and endothelium",29
+"ps2024","E8.75",8.75,"Extra-embryonic endoderm",24
+"ps2024","E8.75",8.75,"Hemogenic endothelium",14
+"ps2024","E8.75",8.75,"Gut",10
+"ps2024","E8.75",8.75,"Neural ectoderm",7
+"ps2024","E8.75",8.75,"Lateral, intermediate and cardiac mesoderm",4
+"ps2024","E8.75",8.75,"Extra-embryonic endoderm",3
+"ps2024","E8.75",8.75,"Caudal epiblast",2
+"ps2024","E8.75",8.75,"Blood and endothelium",1
+"ps2024","E8.75",8.75,"Surface ectoderm",1
+"ps2024","E9",9,"Blood and endothelium",5153
+"ps2024","E9",9,"Neural ectoderm",3977
+"ps2024","E9",9,"Neural ectoderm",3924
+"ps2024","E9",9,"Lateral, intermediate and cardiac mesoderm",3498
+"ps2024","E9",9,"Neural ectoderm",3367
+"ps2024","E9",9,"Somite",3347
+"ps2024","E9",9,"Lateral, intermediate and cardiac mesoderm",3308
+"ps2024","E9",9,"Neural ectoderm",2937
+"ps2024","E9",9,"Gut",2739
+"ps2024","E9",9,"Neural ectoderm",2709
+"ps2024","E9",9,"Lateral, intermediate and cardiac mesoderm",2562
+"ps2024","E9",9,"Neural ectoderm",2455
+"ps2024","E9",9,"Blood and endothelium",2186
+"ps2024","E9",9,"Neural ectoderm",2177
+"ps2024","E9",9,"Pre-somitic mesoderm",2116
+"ps2024","E9",9,"Neural ectoderm",1943
+"ps2024","E9",9,"Lateral, intermediate and cardiac mesoderm",1750
+"ps2024","E9",9,"Extra-embryonic mesoderm",1726
+"ps2024","E9",9,"Surface ectoderm",1691
+"ps2024","E9",9,"Extra-embryonic endoderm",1658
+"ps2024","E9",9,"Somite differentiation front",1612
+"ps2024","E9",9,"Neuromesodermal progenitors",1525
+"ps2024","E9",9,"Somite",1385
+"ps2024","E9",9,"Somite",1363
+"ps2024","E9",9,"Lateral, intermediate and cardiac mesoderm",1362
+"ps2024","E9",9,"Extra-embryonic mesoderm",1283
+"ps2024","E9",9,"Caudal mesoderm",1190
+"ps2024","E9",9,"Neural ectoderm",1188
+"ps2024","E9",9,"Surface ectoderm",1151
+"ps2024","E9",9,"Pre-somitic mesoderm",1072
+"ps2024","E9",9,"Surface ectoderm",1064
+"ps2024","E9",9,"Lateral, intermediate and cardiac mesoderm",1029
+"ps2024","E9",9,"Somite",1000
+"ps2024","E9",9,"Lateral, intermediate and cardiac mesoderm",994
+"ps2024","E9",9,"Extra-embryonic ectoderm",950
+"ps2024","E9",9,"Blood and endothelium",916
+"ps2024","E9",9,"Lateral, intermediate and cardiac mesoderm",885
+"ps2024","E9",9,"Gut",847
+"ps2024","E9",9,"Neural ectoderm",846
+"ps2024","E9",9,"Surface ectoderm",843
+"ps2024","E9",9,"Lateral, intermediate and cardiac mesoderm",836
+"ps2024","E9",9,"Blood and endothelium",818
+"ps2024","E9",9,"Gut",810
+"ps2024","E9",9,"Lateral, intermediate and cardiac mesoderm",809
+"ps2024","E9",9,"Blood and endothelium",741
+"ps2024","E9",9,"Lateral, intermediate and cardiac mesoderm",728
+"ps2024","E9",9,"Surface ectoderm",709
+"ps2024","E9",9,"Neuromesodermal progenitors",701
+"ps2024","E9",9,"Lateral, intermediate and cardiac mesoderm",693
+"ps2024","E9",9,"Neural ectoderm",623
+"ps2024","E9",9,"Gut",579
+"ps2024","E9",9,"Lateral, intermediate and cardiac mesoderm",522
+"ps2024","E9",9,"Neural ectoderm",517
+"ps2024","E9",9,"Neural ectoderm",516
+"ps2024","E9",9,"Lateral, intermediate and cardiac mesoderm",515
+"ps2024","E9",9,"Neural ectoderm",496
+"ps2024","E9",9,"Blood and endothelium",494
+"ps2024","E9",9,"Neural ectoderm",459
+"ps2024","E9",9,"Lateral, intermediate and cardiac mesoderm",455
+"ps2024","E9",9,"Gut",448
+"ps2024","E9",9,"Lateral, intermediate and cardiac mesoderm",441
+"ps2024","E9",9,"Neural ectoderm",410
+"ps2024","E9",9,"Blood and endothelium",358
+"ps2024","E9",9,"Blood and endothelium",284
+"ps2024","E9",9,"Surface ectoderm",272
+"ps2024","E9",9,"Axial mesoderm",271
+"ps2024","E9",9,"Blood and endothelium",194
+"ps2024","E9",9,"Primordial germ cells",194
+"ps2024","E9",9,"Blood and endothelium",158
+"ps2024","E9",9,"Neural ectoderm",79
+"ps2024","E9",9,"Neural ectoderm",34
+"ps2024","E9",9,"Extra-embryonic endoderm",27
+"ps2024","E9",9,"Extra-embryonic endoderm",27
+"ps2024","E9",9,"Blood and endothelium",16
+"ps2024","E9",9,"Lateral, intermediate and cardiac mesoderm",14
+"ps2024","E9",9,"Gut",12
+"ps2024","E9",9,"Surface ectoderm",12
+"ps2024","E9",9,"Paraxial mesoderm",11
+"ps2024","E9",9,"Caudal epiblast",5
+"ps2024","E9",9,"Hemogenic endothelium",3
+"ps2024","E9",9,"Lateral, intermediate and cardiac mesoderm",1
+"ps2024","E9.25",9.25,"Blood and endothelium",10525
+"ps2024","E9.25",9.25,"Neural ectoderm",3750
+"ps2024","E9.25",9.25,"Lateral, intermediate and cardiac mesoderm",3686
+"ps2024","E9.25",9.25,"Neural ectoderm",2771
+"ps2024","E9.25",9.25,"Neural ectoderm",2635
+"ps2024","E9.25",9.25,"Neural ectoderm",2424
+"ps2024","E9.25",9.25,"Somite",2384
+"ps2024","E9.25",9.25,"Somite",2336
+"ps2024","E9.25",9.25,"Extra-embryonic mesoderm",2300
+"ps2024","E9.25",9.25,"Neural ectoderm",2043
+"ps2024","E9.25",9.25,"Lateral, intermediate and cardiac mesoderm",1969
+"ps2024","E9.25",9.25,"Surface ectoderm",1864
+"ps2024","E9.25",9.25,"Neural ectoderm",1818
+"ps2024","E9.25",9.25,"Neural ectoderm",1474
+"ps2024","E9.25",9.25,"Pre-somitic mesoderm",1360
+"ps2024","E9.25",9.25,"Neural ectoderm",1315
+"ps2024","E9.25",9.25,"Neural ectoderm",1302
+"ps2024","E9.25",9.25,"Neural ectoderm",1260
+"ps2024","E9.25",9.25,"Gut",1165
+"ps2024","E9.25",9.25,"Lateral, intermediate and cardiac mesoderm",1071
+"ps2024","E9.25",9.25,"Neural ectoderm",1049
+"ps2024","E9.25",9.25,"Neural ectoderm",1047
+"ps2024","E9.25",9.25,"Blood and endothelium",1024
+"ps2024","E9.25",9.25,"Surface ectoderm",991
+"ps2024","E9.25",9.25,"Blood and endothelium",923
+"ps2024","E9.25",9.25,"Lateral, intermediate and cardiac mesoderm",911
+"ps2024","E9.25",9.25,"Extra-embryonic mesoderm",893
+"ps2024","E9.25",9.25,"Blood and endothelium",765
+"ps2024","E9.25",9.25,"Lateral, intermediate and cardiac mesoderm",761
+"ps2024","E9.25",9.25,"Neural ectoderm",739
+"ps2024","E9.25",9.25,"Neural ectoderm",720
+"ps2024","E9.25",9.25,"Lateral, intermediate and cardiac mesoderm",709
+"ps2024","E9.25",9.25,"Lateral, intermediate and cardiac mesoderm",699
+"ps2024","E9.25",9.25,"Surface ectoderm",694
+"ps2024","E9.25",9.25,"Extra-embryonic ectoderm",652
+"ps2024","E9.25",9.25,"Extra-embryonic endoderm",611
+"ps2024","E9.25",9.25,"Neural ectoderm",598
+"ps2024","E9.25",9.25,"Caudal mesoderm",563
+"ps2024","E9.25",9.25,"Lateral, intermediate and cardiac mesoderm",556
+"ps2024","E9.25",9.25,"Neural ectoderm",528
+"ps2024","E9.25",9.25,"Gut",452
+"ps2024","E9.25",9.25,"Somite",440
+"ps2024","E9.25",9.25,"Gut",421
+"ps2024","E9.25",9.25,"Lateral, intermediate and cardiac mesoderm",413
+"ps2024","E9.25",9.25,"Blood and endothelium",381
+"ps2024","E9.25",9.25,"Surface ectoderm",323
+"ps2024","E9.25",9.25,"Gut",280
+"ps2024","E9.25",9.25,"Surface ectoderm",280
+"ps2024","E9.25",9.25,"Blood and endothelium",264
+"ps2024","E9.25",9.25,"Neural ectoderm",244
+"ps2024","E9.25",9.25,"Lateral, intermediate and cardiac mesoderm",223
+"ps2024","E9.25",9.25,"Blood and endothelium",217
+"ps2024","E9.25",9.25,"Lateral, intermediate and cardiac mesoderm",201
+"ps2024","E9.25",9.25,"Lateral, intermediate and cardiac mesoderm",196
+"ps2024","E9.25",9.25,"Lateral, intermediate and cardiac mesoderm",193
+"ps2024","E9.25",9.25,"Neuromesodermal progenitors",190
+"ps2024","E9.25",9.25,"Somite",187
+"ps2024","E9.25",9.25,"Gut",171
+"ps2024","E9.25",9.25,"Pre-somitic mesoderm",165
+"ps2024","E9.25",9.25,"Lateral, intermediate and cardiac mesoderm",163
+"ps2024","E9.25",9.25,"Lateral, intermediate and cardiac mesoderm",155
+"ps2024","E9.25",9.25,"Blood and endothelium",128
+"ps2024","E9.25",9.25,"Axial mesoderm",123
+"ps2024","E9.25",9.25,"Neuromesodermal progenitors",120
+"ps2024","E9.25",9.25,"Lateral, intermediate and cardiac mesoderm",117
+"ps2024","E9.25",9.25,"Primordial germ cells",66
+"ps2024","E9.25",9.25,"Blood and endothelium",60
+"ps2024","E9.25",9.25,"Lateral, intermediate and cardiac mesoderm",47
+"ps2024","E9.25",9.25,"Blood and endothelium",36
+"ps2024","E9.25",9.25,"Surface ectoderm",34
+"ps2024","E9.25",9.25,"Neural ectoderm",30
+"ps2024","E9.25",9.25,"Blood and endothelium",25
+"ps2024","E9.25",9.25,"Extra-embryonic endoderm",25
+"ps2024","E9.25",9.25,"Extra-embryonic endoderm",15
+"ps2024","E9.25",9.25,"Somite differentiation front",13
+"ps2024","E9.25",9.25,"Gut",8
+"ps2024","E9.25",9.25,"Blood and endothelium",7
+"ps2024","E9.25",9.25,"Caudal epiblast",3
+"ps2024","E9.25",9.25,"Hemogenic endothelium",1
+"ps2024","E9.25",9.25,"Paraxial mesoderm",1
+"ps2024","E9.5",9.5,"Blood and endothelium",4970
+"ps2024","E9.5",9.5,"Neural ectoderm",2164
+"ps2024","E9.5",9.5,"Neural ectoderm",1865
+"ps2024","E9.5",9.5,"Somite",1619
+"ps2024","E9.5",9.5,"Neural ectoderm",1616
+"ps2024","E9.5",9.5,"Lateral, intermediate and cardiac mesoderm",1424
+"ps2024","E9.5",9.5,"Neural ectoderm",1375
+"ps2024","E9.5",9.5,"Extra-embryonic endoderm",1284
+"ps2024","E9.5",9.5,"Lateral, intermediate and cardiac mesoderm",1171
+"ps2024","E9.5",9.5,"Extra-embryonic endoderm",1151
+"ps2024","E9.5",9.5,"Neural ectoderm",986
+"ps2024","E9.5",9.5,"Gut",943
+"ps2024","E9.5",9.5,"Neural ectoderm",924
+"ps2024","E9.5",9.5,"Neural ectoderm",915
+"ps2024","E9.5",9.5,"Surface ectoderm",850
+"ps2024","E9.5",9.5,"Neural ectoderm",813
+"ps2024","E9.5",9.5,"Lateral, intermediate and cardiac mesoderm",709
+"ps2024","E9.5",9.5,"Somite",676
+"ps2024","E9.5",9.5,"Somite differentiation front",671
+"ps2024","E9.5",9.5,"Blood and endothelium",635
+"ps2024","E9.5",9.5,"Surface ectoderm",610
+"ps2024","E9.5",9.5,"Extra-embryonic mesoderm",549
+"ps2024","E9.5",9.5,"Neural ectoderm",549
+"ps2024","E9.5",9.5,"Lateral, intermediate and cardiac mesoderm",525
+"ps2024","E9.5",9.5,"Surface ectoderm",471
+"ps2024","E9.5",9.5,"Somite",466
+"ps2024","E9.5",9.5,"Neural ectoderm",435
+"ps2024","E9.5",9.5,"Pre-somitic mesoderm",433
+"ps2024","E9.5",9.5,"Neural ectoderm",427
+"ps2024","E9.5",9.5,"Neural ectoderm",419
+"ps2024","E9.5",9.5,"Somite",406
+"ps2024","E9.5",9.5,"Lateral, intermediate and cardiac mesoderm",394
+"ps2024","E9.5",9.5,"Lateral, intermediate and cardiac mesoderm",384
+"ps2024","E9.5",9.5,"Pre-somitic mesoderm",384
+"ps2024","E9.5",9.5,"Blood and endothelium",383
+"ps2024","E9.5",9.5,"Neural ectoderm",376
+"ps2024","E9.5",9.5,"Lateral, intermediate and cardiac mesoderm",361
+"ps2024","E9.5",9.5,"Lateral, intermediate and cardiac mesoderm",330
+"ps2024","E9.5",9.5,"Neural ectoderm",330
+"ps2024","E9.5",9.5,"Extra-embryonic mesoderm",309
+"ps2024","E9.5",9.5,"Blood and endothelium",303
+"ps2024","E9.5",9.5,"Caudal mesoderm",290
+"ps2024","E9.5",9.5,"Lateral, intermediate and cardiac mesoderm",279
+"ps2024","E9.5",9.5,"Extra-embryonic ectoderm",254
+"ps2024","E9.5",9.5,"Neural ectoderm",232
+"ps2024","E9.5",9.5,"Neural ectoderm",208
+"ps2024","E9.5",9.5,"Surface ectoderm",206
+"ps2024","E9.5",9.5,"Gut",204
+"ps2024","E9.5",9.5,"Blood and endothelium",196
+"ps2024","E9.5",9.5,"Lateral, intermediate and cardiac mesoderm",185
+"ps2024","E9.5",9.5,"Lateral, intermediate and cardiac mesoderm",184
+"ps2024","E9.5",9.5,"Lateral, intermediate and cardiac mesoderm",181
+"ps2024","E9.5",9.5,"Blood and endothelium",173
+"ps2024","E9.5",9.5,"Blood and endothelium",159
+"ps2024","E9.5",9.5,"Lateral, intermediate and cardiac mesoderm",155
+"ps2024","E9.5",9.5,"Gut",152
+"ps2024","E9.5",9.5,"Blood and endothelium",131
+"ps2024","E9.5",9.5,"Lateral, intermediate and cardiac mesoderm",122
+"ps2024","E9.5",9.5,"Gut",109
+"ps2024","E9.5",9.5,"Neural ectoderm",101
+"ps2024","E9.5",9.5,"Lateral, intermediate and cardiac mesoderm",97
+"ps2024","E9.5",9.5,"Lateral, intermediate and cardiac mesoderm",95
+"ps2024","E9.5",9.5,"Blood and endothelium",74
+"ps2024","E9.5",9.5,"Axial mesoderm",67
+"ps2024","E9.5",9.5,"Surface ectoderm",49
+"ps2024","E9.5",9.5,"Primordial germ cells",26
+"ps2024","E9.5",9.5,"Gut",21
+"ps2024","E9.5",9.5,"Surface ectoderm",18
+"ps2024","E9.5",9.5,"Neural ectoderm",15
+"ps2024","E9.5",9.5,"Extra-embryonic endoderm",14
+"ps2024","E9.5",9.5,"Blood and endothelium",11
+"ps2024","E9.5",9.5,"Caudal epiblast",3
+"ps2024","E9.5",9.5,"Gut",3
+"ps2024","E9.5",9.5,"Paraxial mesoderm",3
+"ps2024","E9.5",9.5,"Blood and endothelium",2
+"ps2024","E9.5",9.5,"Extra-embryonic ectoderm",2
+"ps2024","E9.5",9.5,"Surface ectoderm",2
+"ps2024","E9.5",9.5,"Hemogenic endothelium",1
+"ps2024","E9.5",9.5,"Lateral, intermediate and cardiac mesoderm",1
+"ps2024","E9.5",9.5,"Neuromesodermal progenitors",1
+"Suppinger","0 h",0,"Naïve pluripotency",4952
+"Suppinger","0 h",0,"Exiting naïve pluripotency",78
+"Suppinger","0 h",0,"Zscan4+ Artefact",7
+"Suppinger","48 h",48,"Epiblast",5470
+"Suppinger","48 h",48,"Exiting naïve pluripotency",140
+"Suppinger","48 h",48,"Zscan4+ Artefact",37
+"Suppinger","52 h",52,"Epiblast",4789
+"Suppinger","52 h",52,"Exiting naïve pluripotency",173
+"Suppinger","52 h",52,"Zscan4+ Artefact",37
+"Suppinger","56 h",56,"Epiblast",5176
+"Suppinger","56 h",56,"Exiting naïve pluripotency",157
+"Suppinger","56 h",56,"Zscan4+ Artefact",13
+"Suppinger","96 h",96,"Pre-somitic mesoderm",3589
+"Suppinger","96 h",96,"Caudal mesoderm",1061
+"Suppinger","96 h",96,"Gut",140
+"Suppinger","96 h",96,"Ectopic pluripotency",116
+"Suppinger","96 h",96,"Somite differentiation front",29
+"Suppinger","108 h",108,"Paraxial mesoderm",3642
+"Suppinger","108 h",108,"Pre-somitic mesoderm",2502
+"Suppinger","108 h",108,"Caudal mesoderm",1052
+"Suppinger","108 h",108,"Ectopic pluripotency",609
+"Suppinger","108 h",108,"Gut",349
+"Suppinger","108 h",108,"Somite differentiation front",54
+"Suppinger","108 h",108,"Hemogenic endothelium",45
+"Suppinger","108 h",108,"Exiting naïve pluripotency",3
+"Suppinger","108 h",108,"Naïve pluripotency",2
+"Suppinger","120 h",120,"Paraxial mesoderm",1330
+"Suppinger","120 h",120,"Neuromesodermal progenitors",528
+"Suppinger","120 h",120,"Pre-somitic mesoderm",336
+"Suppinger","120 h",120,"Somite",309
+"Suppinger","120 h",120,"Gut",137
+"Suppinger","120 h",120,"Ectopic pluripotency",100
+"Suppinger","120 h",120,"Hemogenic endothelium",37
+"Suppinger","120 h",120,"Somite differentiation front",29
+"Suppinger","120 h",120,"Exiting naïve pluripotency",10
+"Suppinger","120 h",120,"Naïve pluripotency",3
+"Suppinger","24 h",24,"Naïve pluripotency",2389
+"Suppinger","24 h",24,"Exiting naïve pluripotency",2001
+"Suppinger","24 h",24,"Zscan4+ Artefact",2
+"Suppinger","36 h",36,"Epiblast",6544
+"Suppinger","36 h",36,"Exiting naïve pluripotency",795
+"Suppinger","36 h",36,"Naïve pluripotency",208
+"Suppinger","48 h",48,"Epiblast",5120
+"Suppinger","48 h",48,"Exiting naïve pluripotency",125
+"Suppinger","48 h",48,"Naïve pluripotency",36
+"Suppinger","48 h",48,"Zscan4+ Artefact",7
+"Suppinger","60 h",60,"Epiblast",3204
+"Suppinger","60 h",60,"Epiblast/primitive streak",897
+"Suppinger","60 h",60,"Ectopic pluripotency",152
+"Suppinger","60 h",60,"Exiting naïve pluripotency",132
+"Suppinger","60 h",60,"Naïve pluripotency",81
+"Suppinger","60 h",60,"Cd63+ ectoderm-like artefact",71
+"Suppinger","72 h",72,"Primitive streak",4279
+"Suppinger","72 h",72,"Ectopic pluripotency",266
+"Suppinger","72 h",72,"Cd63+ ectoderm-like artefact",100
+"Suppinger","72 h",72,"Naïve pluripotency",66
+"Suppinger","72 h",72,"Exiting naïve pluripotency",8
+"Suppinger","84 h",84,"Caudal epiblast",3406
+"Suppinger","84 h",84,"Primitive streak",1485
+"Suppinger","84 h",84,"Caudal epiblast/primitive streak",1180
+"Suppinger","84 h",84,"Ectopic pluripotency",560
+"Suppinger","84 h",84,"Anterior primitive streak/Def. endoderm",415
+"Suppinger","84 h",84,"Naïve pluripotency",175
+"Suppinger","84 h",84,"Caudal mesoderm",153
+"Suppinger","84 h",84,"Cd63+ ectoderm-like artefact",93
+"Suppinger","84 h",84,"Exiting naïve pluripotency",14

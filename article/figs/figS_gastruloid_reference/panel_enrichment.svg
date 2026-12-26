@@ -1,0 +1,306 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='140.000mm' height='110.000mm' viewBox='0 0 7937.01 6236.22'>
+<g class='svglite'>
+<defs>
+  <style type='text/css'><![CDATA[
+    .svglite line, .svglite polyline, .svglite polygon, .svglite path, .svglite rect, .svglite circle {
+      fill: none;
+      stroke: #000000;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-miterlimit: 10.00;
+    }
+    .svglite text {
+      white-space: pre;
+    }
+    .svglite g.glyphgroup path {
+      fill: inherit;
+      stroke: none;
+    }
+  ]]></style>
+</defs>
+<rect width='100%' height='100%' style='stroke: none; fill: none;'/>
+<defs>
+  <clipPath id='cpMC4wMHw3OTM3LjAxfDAuMDB8NjIzNi4yMg=='>
+    <rect x='0.00' y='0.00' width='7937.01' height='6236.22' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMC4wMHw3OTM3LjAxfDAuMDB8NjIzNi4yMg==)'>
+<rect x='0.00' y='0.00' width='7937.01' height='6236.22' style='stroke-width: 13.58; stroke: none;' />
+</g>
+<defs>
+  <clipPath id='cpNTAxOC4yN3w3ODk3LjE2fDc5LjcwfDkxNS43MA=='>
+    <rect x='5018.27' y='79.70' width='2878.89' height='836.00' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpNTAxOC4yN3w3ODk3LjE2fDc5LjcwfDkxNS43MA==)'>
+<rect x='5018.27' y='79.70' width='2878.89' height='836.00' style='stroke-width: 13.58; stroke: none;' />
+<polyline points='5018.27,915.70 5018.27,79.70 ' style='stroke-width: 10.67; stroke: #E6E1D8; stroke-linecap: butt;' />
+<polyline points='6003.60,915.70 6003.60,79.70 ' style='stroke-width: 10.67; stroke: #E6E1D8; stroke-linecap: butt;' />
+<polyline points='6988.94,915.70 6988.94,79.70 ' style='stroke-width: 10.67; stroke: #E6E1D8; stroke-linecap: butt;' />
+<line x1='5018.27' y1='796.27' x2='5496.74' y2='796.27' style='stroke-width: 17.07; stroke: #1D4E89; stroke-linecap: butt;' />
+<line x1='5018.27' y1='597.22' x2='5773.44' y2='597.22' style='stroke-width: 17.07; stroke: #5B8C5A; stroke-linecap: butt;' />
+<line x1='5018.27' y1='398.18' x2='6367.35' y2='398.18' style='stroke-width: 17.07; stroke: #1D4E89; stroke-linecap: butt;' />
+<line x1='5018.27' y1='199.13' x2='6439.24' y2='199.13' style='stroke-width: 17.07; stroke: #C45C26; stroke-linecap: butt;' />
+<polygon points='5496.74,746.12 5540.17,821.35 5453.30,821.35 ' style='stroke-width: 9.02; stroke: none; fill: #1D4E89;' />
+<circle cx='5773.44' cy='597.22' r='32.25' style='stroke-width: 9.02; stroke: none; fill: #5B8C5A;' />
+<circle cx='6367.35' cy='398.18' r='32.25' style='stroke-width: 9.02; stroke: none; fill: #1D4E89;' />
+<circle cx='6439.24' cy='199.13' r='32.25' style='stroke-width: 9.02; stroke: none; fill: #C45C26;' />
+<line x1='5146.46' y1='915.70' x2='5146.46' y2='79.70' style='stroke-width: 12.80; stroke: #1C2B24; stroke-dasharray: 68.29,68.29; stroke-linecap: butt;' />
+</g>
+<g clip-path='url(#cpMC4wMHw3OTM3LjAxfDAuMDB8NjIzNi4yMg==)'>
+</g>
+<defs>
+  <clipPath id='cpNTAxOC4yN3w3ODk3LjE2fDk2MS4wNXwxNzk3LjA1'>
+    <rect x='5018.27' y='961.05' width='2878.89' height='836.00' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpNTAxOC4yN3w3ODk3LjE2fDk2MS4wNXwxNzk3LjA1)'>
+<rect x='5018.27' y='961.05' width='2878.89' height='836.00' style='stroke-width: 13.58; stroke: none;' />
+<polyline points='5018.27,1797.05 5018.27,961.05 ' style='stroke-width: 10.67; stroke: #E6E1D8; stroke-linecap: butt;' />
+<polyline points='6003.60,1797.05 6003.60,961.05 ' style='stroke-width: 10.67; stroke: #E6E1D8; stroke-linecap: butt;' />
+<polyline points='6988.94,1797.05 6988.94,961.05 ' style='stroke-width: 10.67; stroke: #E6E1D8; stroke-linecap: butt;' />
+<line x1='5018.27' y1='1677.63' x2='5304.41' y2='1677.63' style='stroke-width: 17.07; stroke: #5B8C5A; stroke-linecap: butt;' />
+<line x1='5018.27' y1='1478.58' x2='5315.19' y2='1478.58' style='stroke-width: 17.07; stroke: #5B8C5A; stroke-linecap: butt;' />
+<line x1='5018.27' y1='1279.53' x2='5353.04' y2='1279.53' style='stroke-width: 17.07; stroke: #C45C26; stroke-linecap: butt;' />
+<line x1='5018.27' y1='1080.48' x2='5685.29' y2='1080.48' style='stroke-width: 17.07; stroke: #C45C26; stroke-linecap: butt;' />
+<circle cx='5304.41' cy='1677.63' r='32.25' style='stroke-width: 9.02; stroke: none; fill: #5B8C5A;' />
+<polygon points='5315.19,1428.42 5358.62,1503.66 5271.75,1503.66 ' style='stroke-width: 9.02; stroke: none; fill: #5B8C5A;' />
+<circle cx='5353.04' cy='1279.53' r='32.25' style='stroke-width: 9.02; stroke: none; fill: #C45C26;' />
+<circle cx='5685.29' cy='1080.48' r='32.25' style='stroke-width: 9.02; stroke: none; fill: #C45C26;' />
+<line x1='5146.46' y1='1797.05' x2='5146.46' y2='961.05' style='stroke-width: 12.80; stroke: #1C2B24; stroke-dasharray: 68.29,68.29; stroke-linecap: butt;' />
+</g>
+<g clip-path='url(#cpMC4wMHw3OTM3LjAxfDAuMDB8NjIzNi4yMg==)'>
+</g>
+<defs>
+  <clipPath id='cpNTAxOC4yN3w3ODk3LjE2fDE4NDIuNDF8MjY3OC40MQ=='>
+    <rect x='5018.27' y='1842.41' width='2878.89' height='836.00' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpNTAxOC4yN3w3ODk3LjE2fDE4NDIuNDF8MjY3OC40MQ==)'>
+<rect x='5018.27' y='1842.41' width='2878.89' height='836.00' style='stroke-width: 13.58; stroke: none;' />
+<polyline points='5018.27,2678.41 5018.27,1842.41 ' style='stroke-width: 10.67; stroke: #E6E1D8; stroke-linecap: butt;' />
+<polyline points='6003.60,2678.41 6003.60,1842.41 ' style='stroke-width: 10.67; stroke: #E6E1D8; stroke-linecap: butt;' />
+<polyline points='6988.94,2678.41 6988.94,1842.41 ' style='stroke-width: 10.67; stroke: #E6E1D8; stroke-linecap: butt;' />
+<line x1='5018.27' y1='2558.98' x2='5812.85' y2='2558.98' style='stroke-width: 17.07; stroke: #5B8C5A; stroke-linecap: butt;' />
+<line x1='5018.27' y1='2359.93' x2='5907.02' y2='2359.93' style='stroke-width: 17.07; stroke: #1D4E89; stroke-linecap: butt;' />
+<line x1='5018.27' y1='2160.88' x2='6359.21' y2='2160.88' style='stroke-width: 17.07; stroke: #5B8C5A; stroke-linecap: butt;' />
+<line x1='5018.27' y1='1961.84' x2='7760.07' y2='1961.84' style='stroke-width: 17.07; stroke: #C45C26; stroke-linecap: butt;' />
+<circle cx='5812.85' cy='2558.98' r='32.25' style='stroke-width: 9.02; stroke: none; fill: #5B8C5A;' />
+<circle cx='5907.02' cy='2359.93' r='32.25' style='stroke-width: 9.02; stroke: none; fill: #1D4E89;' />
+<circle cx='6359.21' cy='2160.88' r='32.25' style='stroke-width: 9.02; stroke: none; fill: #5B8C5A;' />
+<circle cx='7760.07' cy='1961.84' r='32.25' style='stroke-width: 9.02; stroke: none; fill: #C45C26;' />
+<line x1='5146.46' y1='2678.41' x2='5146.46' y2='1842.41' style='stroke-width: 12.80; stroke: #1C2B24; stroke-dasharray: 68.29,68.29; stroke-linecap: butt;' />
+</g>
+<g clip-path='url(#cpMC4wMHw3OTM3LjAxfDAuMDB8NjIzNi4yMg==)'>
+</g>
+<defs>
+  <clipPath id='cpNTAxOC4yN3w3ODk3LjE2fDI3MjMuNzZ8MzM2MC43MQ=='>
+    <rect x='5018.27' y='2723.76' width='2878.89' height='636.95' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpNTAxOC4yN3w3ODk3LjE2fDI3MjMuNzZ8MzM2MC43MQ==)'>
+<rect x='5018.27' y='2723.76' width='2878.89' height='636.95' style='stroke-width: 13.58; stroke: none;' />
+<polyline points='5018.27,3360.71 5018.27,2723.76 ' style='stroke-width: 10.67; stroke: #E6E1D8; stroke-linecap: butt;' />
+<polyline points='6003.60,3360.71 6003.60,2723.76 ' style='stroke-width: 10.67; stroke: #E6E1D8; stroke-linecap: butt;' />
+<polyline points='6988.94,3360.71 6988.94,2723.76 ' style='stroke-width: 10.67; stroke: #E6E1D8; stroke-linecap: butt;' />
+<line x1='5018.27' y1='3241.29' x2='5156.93' y2='3241.29' style='stroke-width: 17.07; stroke: #5B8C5A; stroke-linecap: butt;' />
+<line x1='5018.27' y1='3042.24' x2='5273.42' y2='3042.24' style='stroke-width: 17.07; stroke: #5B8C5A; stroke-linecap: butt;' />
+<line x1='5018.27' y1='2843.19' x2='5316.85' y2='2843.19' style='stroke-width: 17.07; stroke: #C45C26; stroke-linecap: butt;' />
+<circle cx='5156.93' cy='3241.29' r='32.25' style='stroke-width: 9.02; stroke: none; fill: #5B8C5A;' />
+<circle cx='5273.42' cy='3042.24' r='32.25' style='stroke-width: 9.02; stroke: none; fill: #5B8C5A;' />
+<circle cx='5316.85' cy='2843.19' r='32.25' style='stroke-width: 9.02; stroke: none; fill: #C45C26;' />
+<line x1='5146.46' y1='3360.71' x2='5146.46' y2='2723.76' style='stroke-width: 12.80; stroke: #1C2B24; stroke-dasharray: 68.29,68.29; stroke-linecap: butt;' />
+</g>
+<g clip-path='url(#cpMC4wMHw3OTM3LjAxfDAuMDB8NjIzNi4yMg==)'>
+</g>
+<defs>
+  <clipPath id='cpNTAxOC4yN3w3ODk3LjE2fDM0MDYuMDd8NDA0My4wMg=='>
+    <rect x='5018.27' y='3406.07' width='2878.89' height='636.95' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpNTAxOC4yN3w3ODk3LjE2fDM0MDYuMDd8NDA0My4wMg==)'>
+<rect x='5018.27' y='3406.07' width='2878.89' height='636.95' style='stroke-width: 13.58; stroke: none;' />
+<polyline points='5018.27,4043.02 5018.27,3406.07 ' style='stroke-width: 10.67; stroke: #E6E1D8; stroke-linecap: butt;' />
+<polyline points='6003.60,4043.02 6003.60,3406.07 ' style='stroke-width: 10.67; stroke: #E6E1D8; stroke-linecap: butt;' />
+<polyline points='6988.94,4043.02 6988.94,3406.07 ' style='stroke-width: 10.67; stroke: #E6E1D8; stroke-linecap: butt;' />
+<line x1='5018.27' y1='3923.59' x2='5377.83' y2='3923.59' style='stroke-width: 17.07; stroke: #1D4E89; stroke-linecap: butt;' />
+<line x1='5018.27' y1='3724.54' x2='5823.10' y2='3724.54' style='stroke-width: 17.07; stroke: #1D4E89; stroke-linecap: butt;' />
+<line x1='5018.27' y1='3525.50' x2='6944.28' y2='3525.50' style='stroke-width: 17.07; stroke: #1D4E89; stroke-linecap: butt;' />
+<circle cx='5377.83' cy='3923.59' r='32.25' style='stroke-width: 9.02; stroke: none; fill: #1D4E89;' />
+<circle cx='5823.10' cy='3724.54' r='32.25' style='stroke-width: 9.02; stroke: none; fill: #1D4E89;' />
+<circle cx='6944.28' cy='3525.50' r='32.25' style='stroke-width: 9.02; stroke: none; fill: #1D4E89;' />
+<line x1='5146.46' y1='4043.02' x2='5146.46' y2='3406.07' style='stroke-width: 12.80; stroke: #1C2B24; stroke-dasharray: 68.29,68.29; stroke-linecap: butt;' />
+</g>
+<g clip-path='url(#cpMC4wMHw3OTM3LjAxfDAuMDB8NjIzNi4yMg==)'>
+</g>
+<defs>
+  <clipPath id='cpNTAxOC4yN3w3ODk3LjE2fDQwODguMzh8NDkyNC4zNw=='>
+    <rect x='5018.27' y='4088.38' width='2878.89' height='836.00' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpNTAxOC4yN3w3ODk3LjE2fDQwODguMzh8NDkyNC4zNw==)'>
+<rect x='5018.27' y='4088.38' width='2878.89' height='836.00' style='stroke-width: 13.58; stroke: none;' />
+<polyline points='5018.27,4924.37 5018.27,4088.38 ' style='stroke-width: 10.67; stroke: #E6E1D8; stroke-linecap: butt;' />
+<polyline points='6003.60,4924.37 6003.60,4088.38 ' style='stroke-width: 10.67; stroke: #E6E1D8; stroke-linecap: butt;' />
+<polyline points='6988.94,4924.37 6988.94,4088.38 ' style='stroke-width: 10.67; stroke: #E6E1D8; stroke-linecap: butt;' />
+<line x1='5018.27' y1='4804.95' x2='5222.61' y2='4804.95' style='stroke-width: 17.07; stroke: #5B8C5A; stroke-linecap: butt;' />
+<line x1='5018.27' y1='4605.90' x2='5239.76' y2='4605.90' style='stroke-width: 17.07; stroke: #C45C26; stroke-linecap: butt;' />
+<line x1='5018.27' y1='4406.85' x2='5743.67' y2='4406.85' style='stroke-width: 17.07; stroke: #1D4E89; stroke-linecap: butt;' />
+<line x1='5018.27' y1='4207.80' x2='6181.41' y2='4207.80' style='stroke-width: 17.07; stroke: #1D4E89; stroke-linecap: butt;' />
+<circle cx='5222.61' cy='4804.95' r='32.25' style='stroke-width: 9.02; stroke: none; fill: #5B8C5A;' />
+<circle cx='5239.76' cy='4605.90' r='32.25' style='stroke-width: 9.02; stroke: none; fill: #C45C26;' />
+<circle cx='5743.67' cy='4406.85' r='32.25' style='stroke-width: 9.02; stroke: none; fill: #1D4E89;' />
+<circle cx='6181.41' cy='4207.80' r='32.25' style='stroke-width: 9.02; stroke: none; fill: #1D4E89;' />
+<line x1='5146.46' y1='4924.37' x2='5146.46' y2='4088.38' style='stroke-width: 12.80; stroke: #1C2B24; stroke-dasharray: 68.29,68.29; stroke-linecap: butt;' />
+</g>
+<g clip-path='url(#cpMC4wMHw3OTM3LjAxfDAuMDB8NjIzNi4yMg==)'>
+</g>
+<defs>
+  <clipPath id='cpNTAxOC4yN3w3ODk3LjE2fDQ5NjkuNzN8NTQwNy42Mw=='>
+    <rect x='5018.27' y='4969.73' width='2878.89' height='437.90' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpNTAxOC4yN3w3ODk3LjE2fDQ5NjkuNzN8NTQwNy42Mw==)'>
+<rect x='5018.27' y='4969.73' width='2878.89' height='437.90' style='stroke-width: 13.58; stroke: none;' />
+<polyline points='5018.27,5407.63 5018.27,4969.73 ' style='stroke-width: 10.67; stroke: #E6E1D8; stroke-linecap: butt;' />
+<polyline points='6003.60,5407.63 6003.60,4969.73 ' style='stroke-width: 10.67; stroke: #E6E1D8; stroke-linecap: butt;' />
+<polyline points='6988.94,5407.63 6988.94,4969.73 ' style='stroke-width: 10.67; stroke: #E6E1D8; stroke-linecap: butt;' />
+<line x1='5018.27' y1='5288.20' x2='5512.37' y2='5288.20' style='stroke-width: 17.07; stroke: #1D4E89; stroke-linecap: butt;' />
+<line x1='5018.27' y1='5089.16' x2='5779.59' y2='5089.16' style='stroke-width: 17.07; stroke: #C45C26; stroke-linecap: butt;' />
+<circle cx='5512.37' cy='5288.20' r='32.25' style='stroke-width: 9.02; stroke: none; fill: #1D4E89;' />
+<circle cx='5779.59' cy='5089.16' r='32.25' style='stroke-width: 9.02; stroke: none; fill: #C45C26;' />
+<line x1='5146.46' y1='5407.63' x2='5146.46' y2='4969.73' style='stroke-width: 12.80; stroke: #1C2B24; stroke-dasharray: 68.29,68.29; stroke-linecap: butt;' />
+</g>
+<g clip-path='url(#cpMC4wMHw3OTM3LjAxfDAuMDB8NjIzNi4yMg==)'>
+</g>
+<defs>
+  <clipPath id='cpMzkuODV8MTAzMS4yOXw3OS43MHw5MTUuNzA='>
+    <rect x='39.85' y='79.70' width='991.44' height='836.00' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMzkuODV8MTAzMS4yOXw3OS43MHw5MTUuNzA=)'>
+<text x='1031.29' y='465.78' text-anchor='end' style='font-size: 120.00px; font-weight: bold;fill: #0E4D3A; font-family: "Noto Sans";' textLength='577.78px' lengthAdjust='spacingAndGlyphs'>Oxidative</text>
+<text x='1031.29' y='595.38' text-anchor='end' style='font-size: 120.00px; font-weight: bold;fill: #0E4D3A; font-family: "Noto Sans";' textLength='991.44px' lengthAdjust='spacingAndGlyphs'>phosphorylation</text>
+</g>
+<g clip-path='url(#cpMC4wMHw3OTM3LjAxfDAuMDB8NjIzNi4yMg==)'>
+</g>
+<defs>
+  <clipPath id='cpMzkuODV8MTAzMS4yOXw5NjEuMDV8MTc5Ny4wNQ=='>
+    <rect x='39.85' y='961.05' width='991.44' height='836.00' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMzkuODV8MTAzMS4yOXw5NjEuMDV8MTc5Ny4wNQ==)'>
+<text x='1031.29' y='1347.13' text-anchor='end' style='font-size: 120.00px; font-weight: bold;fill: #0E4D3A; font-family: "Noto Sans";' textLength='682.67px' lengthAdjust='spacingAndGlyphs'>Cholesterol</text>
+<text x='1031.29' y='1476.73' text-anchor='end' style='font-size: 120.00px; font-weight: bold;fill: #0E4D3A; font-family: "Noto Sans";' textLength='564.48px' lengthAdjust='spacingAndGlyphs'>synthesis</text>
+</g>
+<g clip-path='url(#cpMC4wMHw3OTM3LjAxfDAuMDB8NjIzNi4yMg==)'>
+</g>
+<defs>
+  <clipPath id='cpMzkuODV8MTAzMS4yOXwxODQyLjQxfDI2NzguNDE='>
+    <rect x='39.85' y='1842.41' width='991.44' height='836.00' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMzkuODV8MTAzMS4yOXwxODQyLjQxfDI2NzguNDE=)'>
+<text x='1031.29' y='2163.69' text-anchor='end' style='font-size: 120.00px; font-weight: bold;fill: #0E4D3A; font-family: "Noto Sans";' textLength='806.14px' lengthAdjust='spacingAndGlyphs'>Growth: MYC,</text>
+<text x='1031.29' y='2293.29' text-anchor='end' style='font-size: 120.00px; font-weight: bold;fill: #0E4D3A; font-family: "Noto Sans";' textLength='538.92px' lengthAdjust='spacingAndGlyphs'>mTORC1,</text>
+<text x='1031.29' y='2422.89' text-anchor='end' style='font-size: 120.00px; font-weight: bold;fill: #0E4D3A; font-family: "Noto Sans";' textLength='623.64px' lengthAdjust='spacingAndGlyphs'>ribosomes</text>
+</g>
+<g clip-path='url(#cpMC4wMHw3OTM3LjAxfDAuMDB8NjIzNi4yMg==)'>
+</g>
+<defs>
+  <clipPath id='cpMzkuODV8MTAzMS4yOXwyNzIzLjc2fDMzNjAuNzE='>
+    <rect x='39.85' y='2723.76' width='991.44' height='636.95' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMzkuODV8MTAzMS4yOXwyNzIzLjc2fDMzNjAuNzE=)'>
+<text x='1031.29' y='3010.32' text-anchor='end' style='font-size: 120.00px; font-weight: bold;fill: #0E4D3A; font-family: "Noto Sans";' textLength='933.02px' lengthAdjust='spacingAndGlyphs'>Energy, glucose</text>
+<text x='1031.29' y='3139.92' text-anchor='end' style='font-size: 120.00px; font-weight: bold;fill: #0E4D3A; font-family: "Noto Sans";' textLength='731.88px' lengthAdjust='spacingAndGlyphs'>and hypoxia</text>
+</g>
+<g clip-path='url(#cpMC4wMHw3OTM3LjAxfDAuMDB8NjIzNi4yMg==)'>
+</g>
+<defs>
+  <clipPath id='cpMzkuODV8MTAzMS4yOXwzNDA2LjA3fDQwNDMuMDI='>
+    <rect x='39.85' y='3406.07' width='991.44' height='636.95' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMzkuODV8MTAzMS4yOXwzNDA2LjA3fDQwNDMuMDI=)'>
+<text x='1031.29' y='3692.62' text-anchor='end' style='font-size: 120.00px; font-weight: bold;fill: #0E4D3A; font-family: "Noto Sans";' textLength='763.92px' lengthAdjust='spacingAndGlyphs'>Pluripotency</text>
+<text x='1031.29' y='3822.22' text-anchor='end' style='font-size: 120.00px; font-weight: bold;fill: #0E4D3A; font-family: "Noto Sans";' textLength='835.22px' lengthAdjust='spacingAndGlyphs'>(LIF response)</text>
+</g>
+<g clip-path='url(#cpMC4wMHw3OTM3LjAxfDAuMDB8NjIzNi4yMg==)'>
+</g>
+<defs>
+  <clipPath id='cpMzkuODV8MTAzMS4yOXw0MDg4LjM4fDQ5MjQuMzc='>
+    <rect x='39.85' y='4088.38' width='991.44' height='836.00' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMzkuODV8MTAzMS4yOXw0MDg4LjM4fDQ5MjQuMzc=)'>
+<text x='1031.29' y='4409.65' text-anchor='end' style='font-size: 120.00px; font-weight: bold;fill: #0E4D3A; font-family: "Noto Sans";' textLength='297.83px' lengthAdjust='spacingAndGlyphs'>Axial</text>
+<text x='1031.29' y='4539.25' text-anchor='end' style='font-size: 120.00px; font-weight: bold;fill: #0E4D3A; font-family: "Noto Sans";' textLength='906.72px' lengthAdjust='spacingAndGlyphs'>patterning and</text>
+<text x='1031.29' y='4668.85' text-anchor='end' style='font-size: 120.00px; font-weight: bold;fill: #0E4D3A; font-family: "Noto Sans";' textLength='867.23px' lengthAdjust='spacingAndGlyphs'>somitogenesis</text>
+</g>
+<g clip-path='url(#cpMC4wMHw3OTM3LjAxfDAuMDB8NjIzNi4yMg==)'>
+</g>
+<defs>
+  <clipPath id='cpMzkuODV8MTAzMS4yOXw0OTY5LjczfDU0MDcuNjM='>
+    <rect x='39.85' y='4969.73' width='991.44' height='437.90' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMzkuODV8MTAzMS4yOXw0OTY5LjczfDU0MDcuNjM=)'>
+<text x='1031.29' y='5156.76' text-anchor='end' style='font-size: 120.00px; font-weight: bold;fill: #0E4D3A; font-family: "Noto Sans";' textLength='904.19px' lengthAdjust='spacingAndGlyphs'>Gut epithelium</text>
+<text x='1031.29' y='5286.36' text-anchor='end' style='font-size: 120.00px; font-weight: bold;fill: #0E4D3A; font-family: "Noto Sans";' textLength='815.53px' lengthAdjust='spacingAndGlyphs'>and secretion</text>
+</g>
+<g clip-path='url(#cpMC4wMHw3OTM3LjAxfDAuMDB8NjIzNi4yMg==)'>
+<text x='5018.27' y='5556.08' text-anchor='middle' style='font-size: 120.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='68.64px' lengthAdjust='spacingAndGlyphs'>0</text>
+<text x='6003.60' y='5556.08' text-anchor='middle' style='font-size: 120.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='137.28px' lengthAdjust='spacingAndGlyphs'>10</text>
+<text x='6988.94' y='5556.08' text-anchor='middle' style='font-size: 120.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='137.28px' lengthAdjust='spacingAndGlyphs'>20</text>
+<text x='4955.50' y='839.11' text-anchor='end' style='font-size: 120.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='3329.48px' lengthAdjust='spacingAndGlyphs'>oxidative phosphorylation (Exiting naïve pluripotency, 48 h)</text>
+<text x='4955.50' y='640.06' text-anchor='end' style='font-size: 120.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='3218.50px' lengthAdjust='spacingAndGlyphs'>OXIDATIVE PHOSPHORYLATION (Caudal mesoderm, 96 h)</text>
+<text x='4955.50' y='441.02' text-anchor='end' style='font-size: 120.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='2911.47px' lengthAdjust='spacingAndGlyphs'>oxidative phosphorylation (Caudal mesoderm, 96 h)</text>
+<text x='4955.50' y='241.97' text-anchor='end' style='font-size: 120.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='3140.94px' lengthAdjust='spacingAndGlyphs'>Respiratory electron transport (Caudal mesoderm, 96 h)</text>
+<text x='4955.50' y='1720.47' text-anchor='end' style='font-size: 120.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='2528.59px' lengthAdjust='spacingAndGlyphs'>CHOLESTEROL HOMEOSTASIS (Epiblast, 48 h)</text>
+<text x='4955.50' y='1521.42' text-anchor='end' style='font-size: 120.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='2289.09px' lengthAdjust='spacingAndGlyphs'>CHOLESTEROL HOMEOSTASIS (Gut, 96 h)</text>
+<text x='4955.50' y='1322.37' text-anchor='end' style='font-size: 120.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='2659.50px' lengthAdjust='spacingAndGlyphs'>Cholesterol biosynthesis (Primitive streak, 72 h)</text>
+<text x='4955.50' y='1123.32' text-anchor='end' style='font-size: 120.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='2226.42px' lengthAdjust='spacingAndGlyphs'>Cholesterol biosynthesis (Epiblast, 48 h)</text>
+<text x='4955.50' y='2601.82' text-anchor='end' style='font-size: 120.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='2709.08px' lengthAdjust='spacingAndGlyphs'>MTORC1 SIGNALING (Ectopic pluripotency, 96 h)</text>
+<text x='4955.50' y='2402.77' text-anchor='end' style='font-size: 120.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='2722.61px' lengthAdjust='spacingAndGlyphs'>ribosome biogenesis (Ectopic pluripotency, 72 h)</text>
+<text x='4955.50' y='2203.72' text-anchor='end' style='font-size: 120.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='1803.09px' lengthAdjust='spacingAndGlyphs'>MYC TARGETS V1 (Epiblast, 48 h)</text>
+<text x='4955.50' y='2004.68' text-anchor='end' style='font-size: 120.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='2483.94px' lengthAdjust='spacingAndGlyphs'>rRNA processing (Ectopic pluripotency, 96 h)</text>
+<text x='4955.50' y='3284.13' text-anchor='end' style='font-size: 120.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='1971.92px' lengthAdjust='spacingAndGlyphs'>HYPOXIA (Naïve pluripotency, 72 h)</text>
+<text x='4955.50' y='3085.08' text-anchor='end' style='font-size: 120.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='1122.47px' lengthAdjust='spacingAndGlyphs'>HYPOXIA (Gut, 96 h)</text>
+<text x='4955.50' y='2886.03' text-anchor='end' style='font-size: 120.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='3190.61px' lengthAdjust='spacingAndGlyphs'>Integration of energy metabolism (Primitive streak, 72 h)</text>
+<text x='4955.50' y='3966.43' text-anchor='end' style='font-size: 120.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='3375.12px' lengthAdjust='spacingAndGlyphs'>stem cell population maintenance (Naïve pluripotency, 72 h)</text>
+<text x='4955.50' y='3767.38' text-anchor='end' style='font-size: 120.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='2766.06px' lengthAdjust='spacingAndGlyphs'>cellular response to LIF (Naïve pluripotency, 48 h)</text>
+<text x='4955.50' y='3568.34' text-anchor='end' style='font-size: 120.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='2850.52px' lengthAdjust='spacingAndGlyphs'>cellular response to LIF (Ectopic pluripotency, 96 h)</text>
+<text x='4955.50' y='4847.79' text-anchor='end' style='font-size: 120.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='3034.88px' lengthAdjust='spacingAndGlyphs'>NOTCH SIGNALING (Somite differentiation front, 96 h)</text>
+<text x='4955.50' y='4648.74' text-anchor='end' style='font-size: 120.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='2273.08px' lengthAdjust='spacingAndGlyphs'>Signaling by WNT (Primitive streak, 72 h)</text>
+<text x='4955.50' y='4449.69' text-anchor='end' style='font-size: 120.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='3475.02px' lengthAdjust='spacingAndGlyphs'>mesenchyme development (Somite differentiation front, 96 h)</text>
+<text x='4955.50' y='4250.64' text-anchor='end' style='font-size: 120.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='3889.34px' lengthAdjust='spacingAndGlyphs'>anterior/posterior pattern specification (Pre-somitic mesoderm, 96 h)</text>
+<text x='4955.50' y='5331.04' text-anchor='end' style='font-size: 120.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='1576.39px' lengthAdjust='spacingAndGlyphs'>cell-cell adhesion (Gut, 96 h)</text>
+<text x='4955.50' y='5132.00' text-anchor='end' style='font-size: 120.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='2625.67px' lengthAdjust='spacingAndGlyphs'>IGF transport and uptake by IGFBPs (Gut, 96 h)</text>
+<text x='5766.30' y='5726.15' style='font-size: 140.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='84.00px' lengthAdjust='spacingAndGlyphs'>−</text>
+<text x='5850.30' y='5726.15' style='font-size: 140.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='36.12px' lengthAdjust='spacingAndGlyphs'>l</text>
+<text x='5886.42' y='5726.15' style='font-size: 140.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='84.70px' lengthAdjust='spacingAndGlyphs'>o</text>
+<text x='5971.12' y='5726.15' style='font-size: 140.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='86.09px' lengthAdjust='spacingAndGlyphs'>g</text>
+<text x='6057.22' y='5755.17' style='font-size: 98.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='112.09px' lengthAdjust='spacingAndGlyphs'>10</text>
+<text x='6169.31' y='5726.15' style='font-size: 140.00px;fill: #1C2B24; font-family: "DejaVu Sans";' textLength='44.50px' lengthAdjust='spacingAndGlyphs'> </text>
+<text x='6213.82' y='5726.15' style='font-size: 140.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='809.75px' lengthAdjust='spacingAndGlyphs'>BH-adjusted</text>
+<text x='7023.57' y='5726.15' style='font-size: 140.00px;fill: #1C2B24; font-family: "DejaVu Sans";' textLength='44.50px' lengthAdjust='spacingAndGlyphs'> </text>
+<text x='7068.07' y='5726.15' style='font-size: 140.00px; font-style: italic;fill: #1C2B24; font-family: "Noto Sans";' textLength='81.06px' lengthAdjust='spacingAndGlyphs'>p</text>
+<polygon points='6011.39,5953.54 6054.83,6028.77 5967.96,6028.77 ' style='stroke-width: 9.02; stroke: none; fill: #000000;' />
+<circle cx='6589.24' cy='6003.70' r='32.25' style='stroke-width: 9.02; stroke: none; fill: #000000;' />
+<text x='6152.00' y='6046.54' style='font-size: 120.00px; font-family: "Noto Sans";' textLength='296.64px' lengthAdjust='spacingAndGlyphs'>GSEA</text>
+<text x='6729.85' y='6046.54' style='font-size: 120.00px; font-family: "Noto Sans";' textLength='245.05px' lengthAdjust='spacingAndGlyphs'>ORA</text>
+<line x1='5366.34' y1='6145.43' x2='5479.72' y2='6145.43' style='stroke-width: 17.07; stroke: #1D4E89; stroke-linecap: butt;' />
+<circle cx='5423.03' cy='6145.43' r='32.25' style='stroke-width: 9.02; stroke: #1D4E89; fill: #1D4E89;' />
+<line x1='6010.42' y1='6145.43' x2='6123.81' y2='6145.43' style='stroke-width: 17.07; stroke: #5B8C5A; stroke-linecap: butt;' />
+<circle cx='6067.12' cy='6145.43' r='32.25' style='stroke-width: 9.02; stroke: #5B8C5A; fill: #5B8C5A;' />
+<line x1='6802.93' y1='6145.43' x2='6916.31' y2='6145.43' style='stroke-width: 17.07; stroke: #C45C26; stroke-linecap: butt;' />
+<circle cx='6859.62' cy='6145.43' r='32.25' style='stroke-width: 9.02; stroke: #C45C26; fill: #C45C26;' />
+<text x='5563.64' y='6188.27' style='font-size: 120.00px; font-family: "Noto Sans";' textLength='362.88px' lengthAdjust='spacingAndGlyphs'>GO BP</text>
+<text x='6207.72' y='6188.27' style='font-size: 120.00px; font-family: "Noto Sans";' textLength='511.30px' lengthAdjust='spacingAndGlyphs'>Hallmark</text>
+<text x='7000.23' y='6188.27' style='font-size: 120.00px; font-family: "Noto Sans";' textLength='563.03px' lengthAdjust='spacingAndGlyphs'>Reactome</text>
+</g>
+</g>
+</svg>

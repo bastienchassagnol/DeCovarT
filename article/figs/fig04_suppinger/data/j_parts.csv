@@ -1,0 +1,65 @@
+"reference","time","cell_type","kept","standard","early"
+"suppinger","72h","Ectopic pluripotency",TRUE,0.00931661352390513,0.179576868653648
+"suppinger","72h","Naïve pluripotency",FALSE,0.000674160940628997,0.0790847340659165
+"suppinger","72h","Primitive streak",TRUE,0.990009225535466,0.741338397280436
+"suppinger","96h","Caudal mesoderm",TRUE,0.277093327427389,0.175892065694543
+"suppinger","96h","Ectopic pluripotency",TRUE,0.00754886821764864,0.516199995091607
+"suppinger","96h","Gut",TRUE,0.0244431991737149,0.0358744086036166
+"suppinger","96h","Pre-somitic mesoderm",TRUE,0.69063512289613,0.272033530610233
+"suppinger","96h","Somite differentiation front",FALSE,0.000279482285116698,-3.77534615388947e-18
+"suppinger","48h","Epiblast",FALSE,1,0.883388854461912
+"suppinger","48h","Exiting naïve pluripotency",FALSE,0,0.110033670910674
+"suppinger","48h","Naïve pluripotency",FALSE,0,0.00657747462741382
+"ps2024_knowledge_wg","48h","Epiblast",FALSE,1,0.507022591253077
+"ps2024_knowledge_wg","48h","Primitive streak",FALSE,0,0.492977408746923
+"ps2024_knowledge_wg","72h","Anterior primitive streak/Def. endoderm",TRUE,0.0493619341975062,0.0332622864827986
+"ps2024_knowledge_wg","72h","Caudal epiblast",TRUE,0.170082822054519,0.0289238255643853
+"ps2024_knowledge_wg","72h","Epiblast",TRUE,0.361496059492769,0.544842691035729
+"ps2024_knowledge_wg","72h","Gut",TRUE,0.00801406459786907,0.038646492277506
+"ps2024_knowledge_wg","72h","Hemogenic endothelium",TRUE,0.0186463431257023,0.0518985633652455
+"ps2024_knowledge_wg","72h","Paraxial mesoderm",TRUE,0.0165549690164844,0.0140925007996168
+"ps2024_knowledge_wg","72h","Primitive streak",TRUE,0.37584380751515,0.288333640474719
+"ps2024_knowledge_wg","96h","Caudal epiblast",TRUE,0.0288028449497953,0.347825109805459
+"ps2024_knowledge_wg","96h","Caudal mesoderm",TRUE,0.0743869534238876,0.0423591623967357
+"ps2024_knowledge_wg","96h","Gut",TRUE,0.230078715252541,0.22023924018307
+"ps2024_knowledge_wg","96h","Hemogenic endothelium",TRUE,0.007426481932742,0.00323426502410446
+"ps2024_knowledge_wg","96h","Neuromesodermal progenitors",TRUE,0.365377713330766,0.380283403236945
+"ps2024_knowledge_wg","96h","Paraxial mesoderm",FALSE,0.0046332518062073,0
+"ps2024_knowledge_wg","96h","Pre-somitic mesoderm",FALSE,0.190915046382602,0.00605881935368603
+"ps2024_knowledge_wg","96h","Somite",FALSE,0.0810764229954944,0
+"ps2024_knowledge_wg","96h","Somite differentiation front",FALSE,0.0173025699259632,0
+"ps2024_spillover_wg","48h","Epiblast",TRUE,0.543478773245085,0.262546054630703
+"ps2024_spillover_wg","48h","Extra-embryonic ectoderm",FALSE,0,0.0112358607603906
+"ps2024_spillover_wg","48h","Extra-embryonic endoderm",TRUE,0.35158061098645,0.580989861536909
+"ps2024_spillover_wg","48h","Nascent and mixed mesoderm",FALSE,0.00876157091188945,0.0233123094427915
+"ps2024_spillover_wg","48h","Primitive streak",TRUE,0.0961790448565755,0.121915913629206
+"ps2024_spillover_wg","72h","Anterior primitive streak/Def. endoderm",FALSE,0.000238340947321567,0.00396928086974952
+"ps2024_spillover_wg","72h","Axial mesoderm",TRUE,0.00494499542641142,0.000813235797541344
+"ps2024_spillover_wg","72h","Blood and endothelium",TRUE,0.00633872601860485,0.00245479783768095
+"ps2024_spillover_wg","72h","Caudal epiblast",TRUE,0.024539200448757,0.00743061578302057
+"ps2024_spillover_wg","72h","Epiblast",TRUE,0.179706874242811,0.169394781390936
+"ps2024_spillover_wg","72h","Extra-embryonic ectoderm",TRUE,0.100010084144344,0.0409136368687083
+"ps2024_spillover_wg","72h","Extra-embryonic endoderm",FALSE,0.439433652004299,0.628561646491338
+"ps2024_spillover_wg","72h","Gut",TRUE,0.00270917906874971,0.00261054750288695
+"ps2024_spillover_wg","72h","Hemogenic endothelium",TRUE,0.00502314753848678,0.00475780642451245
+"ps2024_spillover_wg","72h","Lateral, intermediate and cardiac mesoderm",TRUE,0.0543364678907766,0.0363039284539306
+"ps2024_spillover_wg","72h","Nascent and mixed mesoderm",TRUE,0.0311261164589515,0.0175440220060313
+"ps2024_spillover_wg","72h","Paraxial mesoderm",TRUE,0.00605290506814973,0.00385033818132131
+"ps2024_spillover_wg","72h","Primitive streak",TRUE,0.119907943203976,0.0660446269386887
+"ps2024_spillover_wg","72h","Primordial germ cells",TRUE,0.00375838696453045,0.00223795392491511
+"ps2024_spillover_wg","72h","Surface ectoderm",TRUE,0.0218739805738302,0.0131127815287388
+"ps2024_spillover_wg","96h","Axial mesoderm",TRUE,0.117119585560527,0.0192894879980149
+"ps2024_spillover_wg","96h","Blood and endothelium",FALSE,1.23428042553702e-06,5.59955976776781e-05
+"ps2024_spillover_wg","96h","Caudal epiblast",TRUE,0.0112966940259695,0.0360219121478843
+"ps2024_spillover_wg","96h","Extra-embryonic ectoderm",TRUE,0.00610983982688988,0.0180723745673042
+"ps2024_spillover_wg","96h","Extra-embryonic endoderm",FALSE,0,0.0113488125197426
+"ps2024_spillover_wg","96h","Extra-embryonic mesoderm",TRUE,0.0797537826120132,0.0309891708686967
+"ps2024_spillover_wg","96h","Gut",FALSE,0.0298302900453157,0.0155933424641795
+"ps2024_spillover_wg","96h","Lateral, intermediate and cardiac mesoderm",TRUE,0.149639949454379,0.119318117918903
+"ps2024_spillover_wg","96h","Neural ectoderm",TRUE,0.211461269461398,0.359895896200868
+"ps2024_spillover_wg","96h","Neuromesodermal progenitors",TRUE,0.197818818627404,0.0586382799497965
+"ps2024_spillover_wg","96h","Paraxial mesoderm",FALSE,0.00382639989260863,7.40146840053252e-15
+"ps2024_spillover_wg","96h","Pre-somitic mesoderm",TRUE,0.103430010643045,0.0446018032794962
+"ps2024_spillover_wg","96h","Somite",TRUE,0.0167780912949995,0.0187104779961277
+"ps2024_spillover_wg","96h","Somite differentiation front",TRUE,0.0401787137872062,0.0139112328322009
+"ps2024_spillover_wg","96h","Surface ectoderm",TRUE,0.0327553204878188,0.2535530956591

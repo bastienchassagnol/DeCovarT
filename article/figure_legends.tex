@@ -142,7 +142,8 @@ minus the correlation.
 symbols and shades, number of cells; grey segment, range over the three numbers
 of cells.
 Methods are grouped by error model (labels at right) and ordered in each group
-by their mean log RMSE.
+by their mean log RMSE; Figure~\legfigref{fig:gastruloid}i and \legfigadvanced{}
+keep this order and these colours.
 \texttt{lsei} and \texttt{DECALS} share a row, because their estimates are
 equal.
 The unknown component of \texttt{DICEPro} counts as a cell type whose true
@@ -173,10 +174,11 @@ Compositions: C1 \(=(0.25,0.25,0.25,0.25)\), C2 \(=(0.35,0.15,0.30,0.20)\),
 C3 \(=(0.45,0.10,0.35,0.10)\), C4 \(=(0.55,0.05,0.30,0.10)\).
 The figure shows the 36 scenarios at a correlation of 0.90 between sister
 mean signatures.
-GLS uses the covariance at the true composition \(\boldsymbol{p}^{\star}\).
-\texttt{DWLS} stands for the weighted least-squares family: NNLS gives the
-same RMSE to \(10^{-10}\), \texttt{DeMixSC} to 0.03\% and \texttt{DECALS} to
-\(10^{-6}\).
+In (b) and (e), GLS uses the covariance at the true composition
+\(\boldsymbol{p}^{\star}\); in (c) and (d), WLS and GLS use it at the
+\texttt{lsei} estimate, as in Figures~\legfigref{fig:simbu}
+and~\legfigref{fig:gastruloid}.
+The methods have the order and the colours of Figure~\legfigref{fig:simbu}c.
 (b)~Anchor scenario: EEV, \(G=80\), \(n=250\), composition C3.
 The three contrasts are the balances
 \(\boldsymbol{b}_{3}^{\top}\boldsymbol{p}=
@@ -208,14 +210,20 @@ Circles: 400 simulated cells per cell type projected on the first two
 each lineage for \(\boldsymbol{b}_{3}\)); the overlap is that of the
 projection, since every pair of cell types is separable in \(G\) dimensions.
 Left: 50 quantile dots of the 1000 Monte Carlo estimates of the contrast for
-each method, with the RMSE printed at right.
+each method, with the RMSE printed at right; the axis covers the dots of all the
+methods but \texttt{CIBERSORT} and \texttt{SCDC}, and the dots beyond it are not
+drawn.
 Right: mean bounds of the \texttt{DeCovarT} 95\% intervals of the contrast,
 with the coverage printed at right: likelihood-ratio (LR) inversion on the
 1000 bulk samples, parametric bootstrap on 200, and Wald on the bulk samples
 whose estimate is interior; arrows, interval cut at the panel edge.
 The competitors report no interval for a contrast.
-(d)~RMSE of each method divided by that of \texttt{DeCovarT}, log scale, for
-compositions C1, C3 and C4; lines join \(G=80\).
+(d)~RMSE of each method divided by that of \texttt{DeCovarT}, log scale.
+Symbols and shades: geometric mean over the 12 scenarios with the same number of
+cells \(n\); grey segment: range over the 36 scenarios; dashed line,
+\texttt{DeCovarT}.
+The axis stops at 12: an arrow marks a range that goes on, and the numbers give
+the geometric means beyond it.
 (e)~RMSE of the two within-lineage contrasts against their Cram\'er--Rao
 standard deviation, for \texttt{DeCovarT} against the bound of the full model
 and for GLS against the bound of the Mahalanobis term alone; dashed, identity.
@@ -253,21 +261,21 @@ negative-binomial Pearson residuals, with their hierarchical clustering.
 reference and the genes of (d): one point per biological replicate, three per
 arm, dodged vertically by arm and coloured by arm (blue, control; orange, early
 pulse); rows grouped by bulk time, with the cell types scored at that time.
-No interval is drawn; the intervals of the change between arms are in (k) and,
+No interval is drawn; the intervals of the change between arms are in (j) and,
 for three interval constructions, in the gastruloid supplementary figure.
 (g)~Lineage-route graph of the two arms: nodes are the cell types at 48, 72
 and 96\,h, solid arrows the routes and dashed arrows the reduced routes.
 A skull marks a cell type below 1\% in both arms.
 A half disc marks a cell type detected in one arm only, or the only one of an
 arm (the epiblast, in the control at 48\,h); its filled half gives that arm.
-(h)~Composition of ps2024, the extended mouse embryo atlas of
+(h)~Composition of the extended mouse embryo atlas of
 \cite{imaz-rosshandlerTrackingEarlyMammalian2024}, at every stage.
-(j)~RMSE of the composition of a control bulk sample, averaged over the three
+(i)~RMSE of the composition of a control bulk sample, averaged over the three
 replicates, with one dumbbell per method across three references.
-The references are the matched gastruloid single-cell reference (Suppinger
-matched); ps2024 restricted to the classes that match gastruloid cell types
-(ps2024 knowledge classes); and ps2024 with every class present at the matching
-stages (ps2024 all classes).
+The references are the matched gastruloid single-cell reference; the 2024 embryo
+atlas restricted to the classes that match gastruloid cell types (matching
+classes); and this atlas with every class present at the matching stages (every
+class).
 The true proportions are the shares of the scored cell types in the single-cell
 reference at the same time.
 The error is taken over the same classes for the three references.
@@ -278,17 +286,17 @@ matches, form one class together, in which the unknown component of
 Every other estimated cell type falls into a last class, whose true proportion
 is
 zero.
-Dashed grey, the lower bound of the atlas (LB): the smallest RMSE of a
+Dashed grey, the lower bound of the atlas: the smallest RMSE of a
 composition that gives nothing to the pluripotent class.
-Methods are grouped by error model, with the colours of
+Methods are grouped by error model, with the order and the colours of
 Figure~\legfigref{fig:simbu}c; \texttt{lsei} and \texttt{DECALS}, whose
 estimates are the same, share one row.
 \texttt{MEAD} needs several donors in the reference, which holds one pool at 72
 and 96\,h, so it is not run (Appendix~\ref{app:competitors}).
-(k)~Log fold change of each cell type, early pulse against control, on the
+(j)~Log fold change of each cell type, early pulse against control, on the
 scale of \(\log(p_{j}/\text{geometric mean of the parts})\), with its 95\%
 profile likelihood-ratio interval, from the two-level logistic-normal model with
 one between-batch variance per arm (Appendix~\ref{app:three-intervals}),
-estimated with each of the three references of (j); underlined, a cell type
+estimated with each of the three references of (i); underlined, a cell type
 present in all three references at that time; red cross, a cell type estimated
 in one arm only, without an interval.

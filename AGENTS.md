@@ -38,14 +38,23 @@ No unrelated tasks (docs, commits, refactors) unless asked; new non-trivial logi
 | Appendix B3 | `scripts/B3_bivariate_population.R` | `output/B3_bivariate_population/` | — | — |
 | Appendix C | `scripts/C_advanced_simulation.R` | `output/C_advanced_simulation/` | `article/scripts/C_advanced_simulation.R`, `article/scripts/C_advanced_simulation_appendix.R` | `article/figs/C_advanced_simulation.pdf`, `article/figs/C_advanced_simulation_appendix.pdf` |
 | Appendix D | `scripts/D_simbu_sensitivity.R`, `scripts/D_simbu_sensitivity_summary_numbers.R` | `output/D_simbu_sensitivity/` | `article/scripts/D_simbu_sensitivity.{R,tex}` | `article/figs/D_simbu_sensitivity.pdf` |
-| Appendix E | `DeCovarT_reproducibility/scripts/04_*`, `scripts/05_07_stats_arms_full_composition.R` and `scripts/07_*` | `output/fig04_suppinger/` | `article/scripts/fig04_suppinger.R`, `article/scripts/figS_gastruloid_appendix.tex`, `article/scripts/E_gene_selection_table.R`, `article/scripts/E_arm_comparison_table.R` | `article/figs/figS_gastruloid_appendix.pdf` |
+| Appendix E | `DeCovarT_reproducibility/scripts/04_*`, `scripts/05_07_stats_arms_full_composition.R` and `scripts/07_*` | `output/fig04_suppinger/` | `article/scripts/figS_gastruloid.R`, `article/scripts/figS_gastruloid_appendix.tex`, `article/scripts/E_gene_selection_table.R`, `article/scripts/E_arm_comparison_table.R` | `article/figs/figS_gastruloid_appendix.pdf`, `article/figs/figS_gastruloid_reference/` |
 
-- **Reproducible figures (Figures 2 to 4 and the appendix figures).** Each figure is stored in three layers, so that one panel can be redrawn without a new run.
-  1. One global RDS per figure, a list of everything its panels need, tracked with DVC (`dvc add`, `dvc push`; remote `mmg_cluster`): `output/fig02_bivariate_single_cell/`, `output/fig03_simbu_pseudobulk/fig03_benchmark.rds`, `output/fig04_suppinger/fig04_inputs.rds`, `output/D_simbu_sensitivity/D_benchmark.rds`.
-  2. One minimal dataset per panel, the table mapped to the aesthetics (`article/figs/<figure>/data/<panel>.csv`, and `<panel>_2.csv`, ... for the further layers; written by `write_panel_data()` of `article/scripts/panel_data.R` or by the `data` step of the compositor), with the R or TikZ source (`article/scripts/<figure>.{R,tex}`) and the SVG or `.tex` of the panel, all in Git. A table over 2 MB stays in the RDS.
+- **Reproducible figures (Figures 2 to 4 and the appendix figures).** Each figure is stored in three layers, so that it can be redrawn from Git alone.
+  1. The global results of the figure, one or two RDS files tracked with DVC (`dvc add`, `dvc push`; remote `mmg_cluster`): `output/fig02_bivariate_single_cell/`, `output/fig03_simbu_pseudobulk/fig03_benchmark.rds`, `output/fig04_suppinger/fig04_inputs.rds`, `output/C_advanced_simulation/`, `output/D_simbu_sensitivity/D_benchmark.rds`.
+  2. The minimal tables that the panels draw, `article/figs/<figure>/data/<table>.csv` (CSV only, no RDS), with the compositor (`article/scripts/<figure>.{R,tex}`) and the SVG of each panel, all in Git. The header of each compositor lists its tables.
   3. The published PDF and SVG, in Git.
 
-  An appendix figure needs at least its global RDS, its script and its published PDF and SVG.
+  A compositor runs in two steps, both by default: `step=data` reads layer 1 and writes the tables, `step=draw` reads the tables only. One command per figure, from the repository root:
+
+  ```bash
+  Rscript --no-save --no-restore article/scripts/<figure>.R step=draw
+  cd article/scripts && latexmk -lualatex -outdir=../figs <figure>.tex && latexmk -c -outdir=../figs <figure>.tex
+  ```
+
+  Figure 4 and `figS_gastruloid.R` also need a clone of `DeCovarT_reproducibility` beside this repository (plotting functions and colour dictionaries, in Git there) and its `renv` library (`R_LIBS`, in the header of the script). After a new simulation: `dvc pull`, then `step=data,draw`, then the TeX. Helpers are in `article/scripts/panel_data.R`; names, order and colours of the methods in `article/scripts/fig03_simbu_style.R`, shared by Figures 3 and 4 and Appendices C and D: change them there only.
+
+  DVC from a laptop: the committed remote is a path of the cluster. Write the SSH address in `.dvc/config.local` (ignored by Git): `dvc remote modify --local mmg_cluster url ssh://<host>/<path of the remote>`.
 
   Logs (`logs/`) are never tracked. A PDF over the GitHub limit is kept as `<name>_large.pdf` in DVC, and a compressed `<name>.pdf` goes to Git after a visual check (`scripts/dev/compress_pdf.sh FILE.pdf` writes both). Compositors that write coloured labels with `marquee` need that package, and Inkscape 1.4 for the PDF of a panel.
 

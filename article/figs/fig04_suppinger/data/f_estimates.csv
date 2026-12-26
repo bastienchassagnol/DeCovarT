@@ -1,0 +1,67 @@
+"time","arm","sample_id","cell_type","p_newton"
+"48h","standard","48h_CTL_rep1","Epiblast",0.999999999999956
+"48h","standard","48h_CTL_rep1","Exiting naïve pluripotency",2.22044604925021e-14
+"48h","standard","48h_CTL_rep1","Naïve pluripotency",2.22044604925021e-14
+"48h","standard","48h_CTL_rep2","Epiblast",0.999999999999956
+"48h","standard","48h_CTL_rep2","Exiting naïve pluripotency",2.22044604925021e-14
+"48h","standard","48h_CTL_rep2","Naïve pluripotency",2.22044604925021e-14
+"48h","standard","48h_CTL_rep3","Epiblast",0.999999999999956
+"48h","standard","48h_CTL_rep3","Exiting naïve pluripotency",2.22044604925021e-14
+"48h","standard","48h_CTL_rep3","Naïve pluripotency",2.22044604925021e-14
+"48h","early","48h_Early_rep1","Epiblast",0.877190108704532
+"48h","early","48h_Early_rep1","Exiting naïve pluripotency",0.115468431035874
+"48h","early","48h_Early_rep1","Naïve pluripotency",0.00734146025959434
+"48h","early","48h_Early_rep2","Epiblast",0.887412724123844
+"48h","early","48h_Early_rep2","Exiting naïve pluripotency",0.106855085420648
+"48h","early","48h_Early_rep2","Naïve pluripotency",0.00573219045550787
+"48h","early","48h_Early_rep3","Epiblast",0.885566518330399
+"48h","early","48h_Early_rep3","Exiting naïve pluripotency",0.107763958368222
+"48h","early","48h_Early_rep3","Naïve pluripotency",0.00666952330137931
+"72h","standard","72h_CTL_rep1","Ectopic pluripotency",0.00740071301180381
+"72h","standard","72h_CTL_rep1","Naïve pluripotency",2.22044604925026e-14
+"72h","standard","72h_CTL_rep1","Primitive streak",0.992599286988174
+"72h","standard","72h_CTL_rep2","Ectopic pluripotency",0.0042827544200055
+"72h","standard","72h_CTL_rep2","Naïve pluripotency",2.22044604925026e-14
+"72h","standard","72h_CTL_rep2","Primitive streak",0.995717245579972
+"72h","standard","72h_CTL_rep3","Ectopic pluripotency",0.0162847530810434
+"72h","standard","72h_CTL_rep3","Naïve pluripotency",0.0020126620333248
+"72h","standard","72h_CTL_rep3","Primitive streak",0.981702584885632
+"72h","early","72h_Early_rep1","Ectopic pluripotency",0.175235399006672
+"72h","early","72h_Early_rep1","Naïve pluripotency",0.0744841989623082
+"72h","early","72h_Early_rep1","Primitive streak",0.75028040203102
+"72h","early","72h_Early_rep2","Ectopic pluripotency",0.178360652512829
+"72h","early","72h_Early_rep2","Naïve pluripotency",0.0825762106083117
+"72h","early","72h_Early_rep2","Primitive streak",0.739063136878859
+"72h","early","72h_Early_rep3","Ectopic pluripotency",0.185146722718912
+"72h","early","72h_Early_rep3","Naïve pluripotency",0.0801860298812457
+"72h","early","72h_Early_rep3","Primitive streak",0.734667247399843
+"96h","standard","96h_CTL_rep1","Caudal mesoderm",0.246315624408957
+"96h","standard","96h_CTL_rep1","Ectopic pluripotency",0.00839544269017586
+"96h","standard","96h_CTL_rep1","Gut",0.0176032123185398
+"96h","standard","96h_CTL_rep1","Pre-somitic mesoderm",0.727333414948701
+"96h","standard","96h_CTL_rep1","Somite differentiation front",0.000352305633625965
+"96h","standard","96h_CTL_rep2","Caudal mesoderm",0.226742414633789
+"96h","standard","96h_CTL_rep2","Ectopic pluripotency",0.00731044482635296
+"96h","standard","96h_CTL_rep2","Gut",0.0161568654974198
+"96h","standard","96h_CTL_rep2","Pre-somitic mesoderm",0.749346006856783
+"96h","standard","96h_CTL_rep2","Somite differentiation front",0.000444268185655057
+"96h","standard","96h_CTL_rep3","Caudal mesoderm",0.358244270007561
+"96h","standard","96h_CTL_rep3","Ectopic pluripotency",0.00690960081117868
+"96h","standard","96h_CTL_rep3","Gut",0.0395355882462406
+"96h","standard","96h_CTL_rep3","Pre-somitic mesoderm",0.595269488326882
+"96h","standard","96h_CTL_rep3","Somite differentiation front",4.10526081377661e-05
+"96h","early","96h_Early_rep1","Caudal mesoderm",0.167909036819897
+"96h","early","96h_Early_rep1","Ectopic pluripotency",0.534251329074618
+"96h","early","96h_Early_rep1","Gut",0.0348770683703841
+"96h","early","96h_Early_rep1","Pre-somitic mesoderm",0.262962565735079
+"96h","early","96h_Early_rep1","Somite differentiation front",2.22044604925026e-14
+"96h","early","96h_Early_rep2","Caudal mesoderm",0.194998017459317
+"96h","early","96h_Early_rep2","Ectopic pluripotency",0.47272526172423
+"96h","early","96h_Early_rep2","Gut",0.0442837703546413
+"96h","early","96h_Early_rep2","Pre-somitic mesoderm",0.287992950461789
+"96h","early","96h_Early_rep2","Somite differentiation front",2.22044604925026e-14
+"96h","early","96h_Early_rep3","Caudal mesoderm",0.164917295732291
+"96h","early","96h_Early_rep3","Ectopic pluripotency",0.541433812669894
+"96h","early","96h_Early_rep3","Gut",0.0284281637741766
+"96h","early","96h_Early_rep3","Pre-somitic mesoderm",0.265220727823616
+"96h","early","96h_Early_rep3","Somite differentiation front",2.22044604925026e-14

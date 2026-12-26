@@ -1,5 +1,5 @@
-% Figure 4 of article/main_layout.tex: DeCovarT on the Suppinger gastruloids,
-% on one portrait page 210 mm wide.
+% Figure 4 of article/decovart.tex: DeCovarT on the gastruloids of Suppinger et
+% al., on one portrait A4 page.
 %   a  protocol              Wnt timing and the two 96 h outcomes: standard Wnt
 %                            (normal development) left, early Wnt (abnormal)
 %                            right
@@ -13,7 +13,7 @@
 %                            script; outline and positions schematic). The two
 %                            icons are drawn here, after inspiration/ (not
 %                            embedded, not traced).
-%   c-f, h, j, k             ggplot2 block from article/scripts/fig04_suppinger.R
+%   c-f, h-j                 ggplot2 block from article/scripts/fig04_suppinger.R
 %   g  lineage routes        after DeCovarT_reproducibility/docs/images/src/
 %                            early_wnt/early_wnt.tex (panel a), in the empty
 %                            slot of row 2 (values.tex: \gslot*); labels in the
@@ -22,9 +22,8 @@
 % article/scripts/archive/2026-12-09-fig04_suppinger_waddington_cell_lines.tex;
 % the atlas mapping (former panel i) in
 % article/scripts/archive/2026-12-11-fig04_suppinger_atlas_mapping.tex.
-% The page is 210 mm wide and \blockHeight + 96 mm tall (373 mm, taller than
-% A4); at print it is scaled to the page height, so the 7 pt type prints at
-% about 5.6 pt. Panels a and b are placed from the top of the block.
+% The page is \blockHeight + 79 mm tall. Panels a and b are placed from the top of
+% the block.
 %
 % Build, from the DeCovarT repository root:
 %   R_LIBS=$(cd ../DeCovarT_reproducibility && Rscript -e 'cat(.libPaths()[1])' | tail -n 1) \
@@ -168,7 +167,7 @@
   reduced/.style={route, line width=0.5pt, densely dashed},
 }
 \newcommand{\armschematic}[4]{%
-  \node[armhead, text=#2] at (0,1.45) {#3};
+  \node[armhead, text=#2] at (0,1.75) {#3};
   \foreach \tm/\x in {48\,h/0, 72\,h/2.5, 96\,h/5.0}
     \node[timehead] at (\x,0.6) {\tm};
   \node[state] (#1np)  at (0,-0.4) {};
@@ -181,11 +180,11 @@
   \node[state] (#1cm)    at (5.0,-2.2) {};
   \node[state] (#1psm)   at (5.0,-3.2) {};
   \node[state] (#1sdf)   at (5.0,-4.2) {};
-  % labels in the type colours (c, h, k); markers of panel f at the same time
-  \node[slabel, anchor=east, align=right, left=0.3mm of #1np, text=ctNaive]  {\mabsent\,naïve\\pluripotency};
-  \node[slabel, anchor=east, align=right, left=0.3mm of #1exn, text=ctExit] {\mearly\,exiting naïve\\pluripotency};
+  % labels in the type colours (c, h, j); markers of panel f at the same time
+  \node[slabel, anchor=east, align=right, left=0.3mm of #1np, text=ctNaive]  {\mabsent\,naïve pluripotency};
+  \node[slabel, anchor=east, align=right, left=0.3mm of #1exn, text=ctExit] {\mearly\,exiting naïve pluripotency};
   \node[slabel, anchor=east, align=right, left=0.3mm of #1epi, text=ctEpi] {\mstandard\,epiblast};
-  \node[slabel, anchor=south, align=center, above=0.2mm of #1ect72, text=ctEctopic] {ectopic\\pluripotency};
+  \node[slabel, anchor=south, align=center, above=0.2mm of #1ect72, text=ctEctopic] {ectopic pluripotency};
   \node[slabel, below=0.4mm of #1ps, text=ctPS] {primitive streak};
   \node[slabel, right=0.3mm of #1ect96, text=ctEctopic] {ectopic pluripotency};
   \node[slabel, right=0.3mm of #1gut, text=ctGut] {gut};
@@ -214,19 +213,19 @@
 
 \begin{document}
 \begin{tikzpicture}[x=1mm, y=1mm]
-\useasboundingbox (0,0) rectangle (210,\blockHeight + 93);
+\useasboundingbox (0,0) rectangle (210,\blockHeight + 79);
 % ---------------------------------------------------------------------------
 % a. Protocol: control (Chir pulse at 48 h) left, early pulse (Chir pulse at
 %    24 h) right, on the same time axis.
-\node[letter] at (8,\blockHeight + 91) {a};
-\begin{scope}[shift={(13,\blockHeight + 58)}]
+\node[letter] at (8,\blockHeight + 77.5) {a};
+\begin{scope}[shift={(13,\blockHeight + 47)}]
   \protocolarm{series}{Control (Chir pulse at 48\,h)}
   \wntpulse{29}{17.2}{series}
   \node[font=\sixpt, text=series, anchor=west] at (30.4,22.6) {Chir};
   \begin{scope}[shift={(58,14)}, scale=0.37]\trunklike\end{scope}
   \node[font=\sixpt, text=series, anchor=west, align=left] at (66,14) {elongated,\\ trunk-like};
 \end{scope}
-\begin{scope}[shift={(110,\blockHeight + 58)}]
+\begin{scope}[shift={(110,\blockHeight + 47)}]
   \protocolarm{accent}{Early pulse (Chir pulse at 24\,h)}
   \wntpulse{17}{16.4}{accent}
   \node[font=\sixpt, text=accent, anchor=west] at (18.4,21.8) {Chir};
@@ -238,13 +237,13 @@
 % b. Design of the two GEO series as a milestone timeline: the 12 single-cell
 %    slots of GSE229513 above the time axis, evenly spaced; the 3 bulk times
 %    of GSE229386 below, under their matched slot, in the same colour.
-\node[letter] at (8,\blockHeight + 59) {b};
-\begin{scope}[shift={(0,\blockHeight + 8)}]
+\node[letter] at (8,\blockHeight + 46.5) {b};
+\begin{scope}[shift={(0,\blockHeight + 1.5)}]
   % wave: crest at the even slots, trough at the odd ones
   \def\slotX#1{50+13.4*#1}
   \draw[ink, line width=1.5pt, line cap=round, -{Stealth[length=2.6mm, width=2.6mm]}]
     plot[domain=42:203, samples=120, smooth] (\x, {24 + 1.4*cos(13.43284*(\x-50))}); % 180/13.4 deg per mm (180*(x-50) overflows pgf)
-  \node[note, anchor=north east] at (203,20.6) {time (h), slots evenly spaced};
+  \node[note, anchor=north east] at (203,20.6) {time (h), evenly spaced};
   \foreach \t [count=\k from 0] in {0,24,36,48,52,56,60,72,84,96,108,120} {
     \pgfmathsetmacro{\px}{\slotX{\k}}
     \pgfmathsetmacro{\py}{24 + 1.4*cos(180*\k)}
@@ -264,29 +263,29 @@
     \draw[ink!55, line width=0.5pt] (\px,22.6) -- (\px,19.4);
     \pin{\px}{19.4}{-1}{t\t}{\begin{scope}[scale=0.13]\tubeicon\end{scope}}
     \node[font=\sixpt\bfseries, text=t\t, anchor=north] at (\px,7.6) {\t\,h};
-    \node[font=\fivept, anchor=north] at (\px,4.9) {control ×3, early pulse ×3};
+    \node[font=\fivept, anchor=north] at (\px,4.9) {3 control, 3 early pulse};
   }
   % icons
   \begin{scope}[shift={(11,37)}]\scicon\end{scope}
-  \node[font=\sixpt, anchor=north west, align=left] at (10,31.4) {\textbf{scRNA-seq} GSE229513\\ 12 slots, 0–120\,h};
+  \node[font=\sixpt, anchor=north west, align=left] at (10,31.4) {\textbf{scRNA-seq} GSE229513\\ 12 times, 0–120\,h};
   \begin{scope}[shift={(17,12.5)}, scale=0.9]\tubeicon\end{scope}
   \node[font=\sixpt, anchor=west, align=left] at (22,12) {\textbf{bulk RNA-seq}\\ GSE229386\\ 3 times, 2 arms};
 \end{scope}
 
 % ---------------------------------------------------------------------------
-% c-f, h, j, k. ggplot2 block (cowplot), written at 194 x \blockHeight\ mm by the R script.
-\node[anchor=south west, inner sep=0pt] at (8,8) {\includegraphics{panel_block.pdf}};
+% c-f, h-j. ggplot2 block (cowplot), written at 194 x \blockHeight\ mm by the R script.
+\node[anchor=south west, inner sep=0pt] at (8,2) {\includegraphics{panel_block.pdf}};
 
 % ---------------------------------------------------------------------------
 % g. Lineage routes, standard above early, in the empty slot of row 2.
 \node[letter] at (\gslotX, \gslotY + \gslotH) {g};
-\begin{scope}[shift={(\gslotX + 34, \gslotY + \gslotH - 10)}, x=4.2mm, y=4.0mm]
+\begin{scope}[shift={(\gslotX + 34, \gslotY + \gslotH - 8)}, x=4.4mm, y=3.1mm]
   \armschematic{s}{series}{control (Chir pulse at 48\,h)}{0}
-  \begin{scope}[yshift=-27mm]
+  \begin{scope}[yshift=-23mm]
     \armschematic{e}{accent}{early pulse (Chir pulse at 24\,h)}{1}
   \end{scope}
 \end{scope}
-\begin{scope}[shift={(\gslotX + 20, \gslotY + 5.5)}]
+\begin{scope}[shift={(\gslotX + 8, \gslotY + 4)}]
   \draw[route, draw=ink] (0,0) -- (5,0);
   \node[slabel] at (5.5,0) {route};
   \draw[reduced, draw=ink] (14,0) -- (19,0);

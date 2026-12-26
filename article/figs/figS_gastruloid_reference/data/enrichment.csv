@@ -1,0 +1,25 @@
+"time_point","cell_type","method","database","id","theme","description","padj"
+"48h","Exiting naïve pluripotency","GSEA","GO BP","GO:0006119","Oxidative phosphorylation","oxidative phosphorylation",1.39347396663921e-05
+"96h","Caudal mesoderm","ORA","GO BP","GO:0006119","Oxidative phosphorylation","oxidative phosphorylation",2.03415186333919e-14
+"96h","Caudal mesoderm","ORA","Hallmark","HALLMARK_OXIDATIVE_PHOSPHORYLATION","Oxidative phosphorylation","HALLMARK_OXIDATIVE_PHOSPHORYLATION",2.16728886621511e-08
+"96h","Caudal mesoderm","ORA","Reactome","R-MMU-611105","Oxidative phosphorylation","Respiratory electron transport",3.79150641106449e-15
+"48h","Epiblast","ORA","Hallmark","HALLMARK_CHOLESTEROL_HOMEOSTASIS","Cholesterol synthesis","HALLMARK_CHOLESTEROL_HOMEOSTASIS",0.00124731948106349
+"48h","Epiblast","ORA","Reactome","R-MMU-191273","Cholesterol synthesis","Cholesterol biosynthesis",1.70004324265226e-07
+"72h","Primitive streak","ORA","Reactome","R-MMU-191273","Cholesterol synthesis","Cholesterol biosynthesis",0.000400336217122819
+"96h","Gut","GSEA","Hallmark","HALLMARK_CHOLESTEROL_HOMEOSTASIS","Cholesterol synthesis","HALLMARK_CHOLESTEROL_HOMEOSTASIS",0.000969599174786946
+"48h","Epiblast","ORA","Hallmark","HALLMARK_MYC_TARGETS_V1","Growth: MYC, mTORC1, ribosomes","HALLMARK_MYC_TARGETS_V1",2.46017653458777e-14
+"72h","Ectopic pluripotency","ORA","GO BP","GO:0042254","Growth: MYC, mTORC1, ribosomes","ribosome biogenesis",9.5547508392699e-10
+"96h","Ectopic pluripotency","ORA","Hallmark","HALLMARK_MTORC1_SIGNALING","Growth: MYC, mTORC1, ribosomes","HALLMARK_MTORC1_SIGNALING",8.62769366289049e-09
+"96h","Ectopic pluripotency","ORA","Reactome","R-MMU-72312","Growth: MYC, mTORC1, ribosomes","rRNA processing",1.49259390248566e-28
+"72h","Naïve pluripotency","ORA","Hallmark","HALLMARK_HYPOXIA","Energy, glucose and hypoxia","HALLMARK_HYPOXIA",0.0391526425050713
+"72h","Primitive streak","ORA","Reactome","R-MMU-163685","Energy, glucose and hypoxia","Integration of energy metabolism",0.000932616841289345
+"96h","Gut","ORA","Hallmark","HALLMARK_HYPOXIA","Energy, glucose and hypoxia","HALLMARK_HYPOXIA",0.00257315519599688
+"48h","Naïve pluripotency","ORA","GO BP","GO:1990830","Pluripotency (LIF response)","cellular response to leukemia inhibitory factor",6.79066131577615e-09
+"72h","Naïve pluripotency","ORA","GO BP","GO:0019827","Pluripotency (LIF response)","stem cell population maintenance",0.000224313752784968
+"96h","Ectopic pluripotency","ORA","GO BP","GO:1990830","Pluripotency (LIF response)","cellular response to leukemia inhibitory factor",2.8395573948139e-20
+"72h","Primitive streak","ORA","Reactome","R-MMU-195721","Axial patterning and somitogenesis","Signaling by WNT",0.00565007267289013
+"96h","Pre-somitic mesoderm","ORA","GO BP","GO:0009952","Axial patterning and somitogenesis","anterior/posterior pattern specification",1.56835453706587e-12
+"96h","Somite differentiation front","ORA","GO BP","GO:0060485","Axial patterning and somitogenesis","mesenchyme development",4.34482110257809e-08
+"96h","Somite differentiation front","ORA","Hallmark","HALLMARK_NOTCH_SIGNALING","Axial patterning and somitogenesis","HALLMARK_NOTCH_SIGNALING",0.00843603412207556
+"96h","Gut","ORA","GO BP","GO:0098609","Gut epithelium and secretion","cell-cell adhesion",9.66889310783286e-06
+"96h","Gut","ORA","Reactome","R-MMU-381426","Gut epithelium and secretion","Regulation of Insulin-like Growth Factor (IGF) transport and uptake by Insulin-like Growth Factor Binding Proteins (IGFBPs)",1.87700926352815e-08
