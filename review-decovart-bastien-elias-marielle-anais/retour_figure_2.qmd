@@ -1,6 +1,6 @@
 ---
 title: "`DeCovarT` : vérification du complément sur la figure 2"
-subtitle: "Pont population–single-cell, profilage des échelles et information de Fisher, pour Elias, Marielle et Anaïs"
+subtitle: "Profilage des échelles et information de Fisher, pour Elias, Marielle et Anaïs"
 author: "Bastien Chassagnol"
 date: 2026-12-04
 lang: fr
@@ -25,7 +25,6 @@ extensions:
       claude: {bg-colour: "#fbe3d4", border-colour: "#c45c26", par: true}
 filters:
   - highlight-text
-  - minted-pseudo.lua
   - callouty-theorem
 callouty-theorem:
   thm:
@@ -54,18 +53,12 @@ format:
     highlight-style: github
     include-in-header:
       text: |
-        <script src="_ojs-vendor/d3.min.js"></script>
-        <script src="_ojs-vendor/plot.umd.min.js"></script>
-        <script src="_ojs-vendor/htl.min.js"></script>
-        <script src="_ojs-vendor/inputs.min.js"></script>
         <style>
           .claude { display: block; padding: .6em .9em; margin: .8em 0; }
-          form label { min-width: 13em; }
         </style>
   pdf:
     fig-dpi: 150
     pdf-engine: lualatex
-    pdf-engine-opt: -shell-escape
     documentclass: article
     papersize: a4
     geometry: margin=2.3cm
@@ -77,9 +70,6 @@ format:
     include-in-header:
       text: |
         \AtBeginDocument{\renewcommand{\boldsymbol}[1]{\symbfit{#1}}}
-        \usepackage{minted}
-        \let\listoflistings\undefined % Quarto's crossref defines its own
-        \setminted{breaklines,fontsize=\footnotesize,style=friendly,frame=lines,framesep=2mm}
         \usepackage{keytheorems}
         \usepackage[most]{tcolorbox}
         \newkeytheoremstyle{decobox}{
@@ -127,107 +117,21 @@ theme_slide <- function(base_size = 12) {
 }
 col_main <- "#1d4e89"
 col_second <- "#c45c26"
-col_guide <- "#1c2b24"
-sci <- function(x) { e <- floor(log10(x)); sprintf("$%s\\times10^{%d}$", fr(x / 10^e, 0), e) }
 fr <- function(x, d = 2) formatC(x, format = "f", digits = d, decimal.mark = ",", big.mark = " ")
 vig <- "https://bastienchassagnol.github.io/DeCovarT/articles/"
 ```
 
-```{r}
-#| label: donnees
-# Exports longs de output/csv/ (README.md du même dossier) : une ligne =
-# scénario x méthode x intervalle x paramètre x quantité.
-csv <- function(f) utils::read.csv(file.path("..", "output", "csv", f))
-f2 <- csv("fig02_bivariate_single_cell_long.csv")
-f3 <- csv("C_advanced_simulation_long.csv")
-stopifnot(length(unique(f2$scenario_id)) == 243, length(unique(f3$scenario_id)) == 108)
-
-wide_ci <- function(d, keys) {
-  d <- d[d$quantity %in% c("ci_lower_mean", "ci_upper_mean", "coverage"), c(keys, "quantity", "value")]
-  w <- reshape(d, idvar = keys, timevar = "quantity", direction = "wide")
-  data.frame(w[keys], width = w$value.ci_upper_mean - w$value.ci_lower_mean, coverage = w$value.coverage)
-}
-meth_fr <- c("lsei" = "lsei", "NNLS" = "NNLS", "Newton-Raphson" = "Newton–Raphson",
-  "L-BFGS-B" = "L-BFGS-B", "GLS (oracle)" = "GLS oracle", "Firth" = "Firth",
-  "MuSiC" = "MuSiC", "RNA-Sieve" = "RNA-Sieve")
-
-# Fig. 2 : RMSE de p1 et intervalles
-rmse2 <- tapply(f2$value[f2$quantity == "rmse" & f2$parameter == "p1"],
-  f2$method[f2$quantity == "rmse" & f2$parameter == "p1"], median)
-ci2 <- wide_ci(f2[f2$parameter == "p1", ], c("scenario_id", "method", "ci_method"))
-ci2s <- aggregate(cbind(width, coverage) ~ method + ci_method, ci2, mean)
-ci2s$n <- aggregate(width ~ method + ci_method, ci2, length)$width
-lr2 <- ci2s[ci2s$method == "Newton-Raphson" & ci2s$ci_method == "LR inversion", ]
-
-# Fig. 3 : trois agrégations du RMSE
-r3 <- f3[f3$quantity == "rmse", ]
-per_scen <- aggregate(value ~ method + scenario_id, r3, mean)
-agg3 <- data.frame(
-  method = sort(unique(r3$method)),
-  med_scen = tapply(per_scen$value, per_scen$method, median),
-  med_all = tapply(r3$value, r3$method, median),
-  mean_all = tapply(r3$value, r3$method, mean),
-  n_scen = tapply(per_scen$value, per_scen$method, length)
-)
-ci3 <- wide_ci(f3, c("scenario_id", "method", "ci_method", "parameter"))
-ci3 <- merge(ci3, unique(f3[, c("scenario_id", "composition")]))
-nb3 <- f3[f3$quantity == "coverage", ]
-ci3s <- aggregate(cbind(width, coverage) ~ method + ci_method, ci3, mean)
-ci3s$n_bulks <- aggregate(n_bulks ~ method + ci_method, nb3, mean)$n_bulks
-ci3_hu <- aggregate(n_bulks ~ method + ci_method, nb3[nb3$composition == "highly unbalanced", ], mean)
-lr3 <- ci3s[ci3s$method == "Newton-Raphson" & ci3s$ci_method == "LR inversion", ]
-wald3 <- ci3s[ci3s$method == "Newton-Raphson" & ci3s$ci_method == "Wald", ]
-lb_hu <- ci3_hu$n_bulks[ci3_hu$method == "L-BFGS-B" & ci3_hu$ci_method == "Wald"]
-
-# Gain Newton-Raphson - GLS oracle (moyenne sur p1-p3, puis sur les réalisations 1-2)
-g <- per_scen[per_scen$method %in% c("Newton-Raphson", "GLS (oracle)"), ]
-g <- merge(g, unique(f3[, c("scenario_id", "cov_family", "f_target", "n_cells", "composition", "realisation")]))
-gw <- reshape(g, idvar = setdiff(names(g), c("method", "value")), timevar = "method", direction = "wide")
-gw$gain <- gw$`value.Newton-Raphson` - gw$`value.GLS (oracle)`
-gain <- aggregate(gain ~ cov_family + f_target + n_cells + composition, gw, mean)
-gain0 <- max(abs(gw$gain[gw$f_target == 0]))
-ls0 <- per_scen[per_scen$method %in% c("lsei", "GLS (oracle)"), ]
-ls0 <- merge(ls0, unique(f3[, c("scenario_id", "f_target")]))
-ls0 <- ls0[ls0$f_target == 0, ]
-ls0_gap <- max(abs(tapply(ls0$value, ls0$scenario_id, diff)))
-
-# Parts de covariance directionnelles
-fc <- f3[f3$quantity == "f_cov", c("cov_family", "f_target", "n_cells", "composition", "realisation", "parameter", "value")]
-```
-
-::: {.content-visible when-format="html"}
-```{ojs}
-//| echo: false
-// Bibliothèques copiées dans _ojs-vendor/ : le HTML autonome ne charge
-// rien depuis un CDN.
-d3 = window.d3
-Plot = window.Plot
-Inputs = window.Inputs
-colMain = "#1d4e89"
-colSecond = "#c45c26"
-```
-:::
-
 **Pourquoi ce document.** Le fichier `complement_fig_2_and_3.md`, produit
-avec ChatGPT, répond à six questions sur les figures 2 (jouet bivarié) et 3
-(*matched core* à 20 gènes) : le modèle final et le profilage des échelles
-techniques, la bonne tenue de NNLS et de `lsei`, le choix EEV et des
-dimensions latentes, la décomposition de Fisher après ILR, la calibration du
-pont population–single-cell et les covariances alternatives. Ce rapport
-vérifie chaque assertion contre trois sources : le code du package (`R/`),
-les vignettes, et les deux exports longs `output/csv/*.csv` (moyennes sur les
-2 000 ou 1 000 bulks de chaque scénario), relus en direct à la compilation.
+avec ChatGPT, commente le modèle des figures 2 et 3. Ce rapport vérifie ses
+résultats généraux contre le code du package (`R/`) et les vignettes : le
+modèle final et le profilage des échelles techniques, la bonne tenue de NNLS
+et de `lsei`, et la décomposition de Fisher après ILR.
 Les mêmes notations que la [vignette de notation](`r vig`notation.html) sont
 employées ; le @tbl-notation donne la correspondance avec le complément.
 
-**Découpage.** Ce document reprenait les figures 2 et 3. La figure 3
-(*matched core*) change de plan au round 4 : quatre types en deux paires,
-loi single-cell seule. Les résultats de ce nouveau plan sont dans
-`retour_figure_3.qmd`. Les sections générales (modèle, profilage, NNLS,
-géométrie EEV, information de Fisher sous ILR, pont population–single-cell)
-restent ici, avec le commentaire du round 3 (agrégation du RMSE, intervalles,
-overlap, plan de sensibilité). Ces chiffres viennent de l'ancien benchmark,
-archivé sous `output/old_fig07_benchmark.rds` (suivi par DVC).
+**Découpage.** Les parties qui commentaient l'ancien plan (20 gènes, trois
+types) sont retirées, comme cette simulation. La simulation avancée à quatre
+types est commentée dans `retour_figure_3.qmd`.
 
 **Code couleur.**
 
@@ -239,10 +143,9 @@ archivé sous `output/old_fig07_benchmark.rds` (suivi par DVC).
 Les équations nouvelles ou réarrangées sont recalculées dans le registre
 SymPy du dépôt (`answer-cardamomOT/verification/`, identifiants V57a à V57m,
 tous validés). Les identifiants plus anciens (V46 à V55) couvrent les
-résultats que le complément reprend des vignettes. [Le modèle, le profilage,
-le pont et la loi en $n$ sont exacts. Le complément se trompe sur la
-décomposition de l'information efficace (@sec-nuisances) et sa médiane de
-RMSE dépend de l'agrégation (@sec-nnls-chiffres).]{.cle}
+résultats que le complément reprend des vignettes. [Le modèle et le
+profilage sont exacts. Le complément se trompe sur la décomposition de
+l'information efficace (@sec-nuisances).]{.cle}
 
 # Bilan {#sec-bilan}
 
@@ -251,21 +154,12 @@ RMSE dépend de l'agrégation (@sec-nnls-chiffres).]{.cle}
 | Nuisances $(c,\phi)$, $c=an$, $\phi=a^2n$, bijection | Confirmé | V57a, V46b |
 | Profil analytique $\hat c(\boldsymbol p)$, $\hat\phi(\boldsymbol p)$, recalculé à chaque composition | Confirmé | V57b ; @sec-profil |
 | Score par le théorème de l'enveloppe | Confirmé | V57c |
-| Démarrage $c^{(0)}=\mathbf 1^\top\boldsymbol w$ ; $\hat c\le0$ « à traiter » | Nuance | @sec-pseudo |
 | NNLS/`lsei` non efficaces mais sans biais fort ; GLS oracle = information de moyenne seule | Confirmé | @sec-nnls |
-| RMSE médianes Fig. 2 (0,278 / 0,278 / 0,281 / 0,282), IC LR 0,746 / 0,969 | Confirmé | @tbl-fig2 |
-| RMSE médianes Fig. 3 (0,110 / 0,113 / 0,111) | Désaccord | `retour_figure_3` (round 3) |
-| IC Fig. 3 : LR 0,962 / 0,390, bootstrap voisin ; Wald non discuté | Nuance | `retour_figure_3` (round 3) |
-| Deux modes $\neq$ deux facteurs latents ; générateur factoriel | Confirmé | V57j, V53a–c |
 | Congruence de Fisher sous ILR ; ratio de traces non invariant | Confirmé, nuance au barycentre | V57e, V57f, V57m |
 | « Matrice d'Euler » à corriger en base de Helmert | Désaccord | @sec-congruence |
 | Information efficace non décomposable en moyenne + covariance | Désaccord | V57h, V57i |
-| Pont exact, facteur 4, $f_{\mathrm{pop}}=4f^\star/(1+3f^\star)$, $f_{\mathrm{sc}}(n)$ | Confirmé | V52a, V52f, V53e, V57l |
-| Flat EEV : $t_{\max}=\sqrt{30}$, conditionnement 5,67, $\mathbf I_T^{\mathrm{cov}}=\tfrac{t^2}{2}\mathbf I_2$ | Confirmé | V53a–c, V57l |
-| Ajouter EEE comme contrôle nul | Nuance | `retour_figure_3` |
-| *Highly unbalanced* = test de frontière (69–75 % de faces) | Confirmé | vignette R2 |
 
-: Les assertions principales du complément et leur statut. *Confirmé* : vrai et vérifié (registre, code ou export). *Nuance* : vrai, mais incomplet ou imprécis. *Désaccord* : faux ou contredit par les données. {#tbl-bilan}
+: Les assertions principales du complément et leur statut. *Confirmé* : vrai et vérifié (registre ou code). *Nuance* : vrai, mais incomplet ou imprécis. *Désaccord* : faux. {#tbl-bilan}
 
 # Notation {#sec-notation}
 
@@ -463,73 +357,17 @@ knitr::include_graphics(if (knitr::is_latex_output()) {
 ```
 
 Cette branche peut rendre des zéros exacts ; l'ILR et la matrice de
-Wald n'existent plus alors (`rho` et `vcov` à `NA`), ce que confirmaient
-les intervalles de la figure 3 au round 3.
+Wald n'existent plus alors (`rho` et `vcov` à `NA`).
 
-## Pseudo-code {#sec-pseudo}
-
-Le pseudo-code du complément est juste dans sa structure (profil analytique,
-démarrages multiples, réoptimisation complète pour l'IC de profil, $\lambda$
-choisi hors de l'ajustement). Deux lignes ne décrivent pas le code actuel.
-
-Version anglaise, alignée sur le code. Les deux solveurs maximisent la
-même vraisemblance profilée. Seul Newton–Raphson renvoie l'information
-de Fisher. $\lambda$ est déjà choisi : il n'est pas une entrée.
-
-```{.r .pseudo}
-# fit_bulk()
-#   inputs:  y (length G), mu_tilde (G x J), Sigma_W (J PD matrices),
-#            optimiser in {"newton", "lbfgsb"}, starts
-#   output:  p, c, phi, a = phi / c, n = c^2 / phi
-#            newton also returns the profile information on rho
-#   requires G > J
-
-profile <- function(p) {
-  # closed form in (c, phi); no inner loop
-  # -Inf if S is singular, c <= 0 or phi <= 0 (excluded, not projected)
-  scales <- scales_at(p, y, mu_tilde, Sigma_W)
-  if (is.null(scales)) return(list(ell = -Inf))
-  list(
-    ell = loglik_single_cell(p, y, mu_tilde, Sigma_W, scales$c, scales$phi),
-    grad = profile_score(p, scales),   # envelope, eq-score
-    c = scales$c, phi = scales$phi
-  )
-}
-
-fit_bulk <- function(y, mu_tilde, Sigma_W, optimiser, starts) {
-  p0 <- renormalise(pmax(nnls_free_scale(mu_tilde, y)$p, 1e-3))
-  fits <- lapply(c(list(p0), starts), function(p_start) {
-    switch(optimiser,
-      newton = newton_ilr(profile, p_start),  # p = softmax(V %*% rho); returns Fisher
-      lbfgsb = lbfgsb_closure(profile, p_start)  # w >= 0; boundary: no Fisher
-    )
-  })
-  best <- fits[[which.max(vapply(fits, function(f) f$ell, numeric(1)))]]
-  c(best, a = best$phi / best$c, n = best$c^2 / best$phi)
-}
-
-# profile_interval()
-#   inputs:  fit from fit_bulk(), coordinate j, level
-#   output:  {u : D(u) <= cutoff} for an interior coordinate
-profile_interval <- function(j, level = 0.95) {
-  ell_max <- profile(p_hat)$ell
-  D <- vapply(grid, function(u) {
-    # one constraint p[j] = u; the sum-to-one constraint remains
-    ell_u <- restricted_mle(profile, fixed = setNames(u, types[j]))$ell
-    2 * (ell_max - ell_u)
-  }, numeric(1))
-  grid[D <= qchisq(level, 1)]   # one constraint: chi^2 with 1 df
-}
-```
+## Intervalles {#sec-intervalles}
 
 Le simplexe $\{\boldsymbol p\ge\mathbf 0,\ \mathbf 1^\top\boldsymbol p=1\}$ a
 dimension $J-1$, pas $J$. Fixer $p_j=u$ ajoute une contrainte, donc la
 réoptimisation porte sur $(J-1)-1=J-2$ proportions libres, plus les deux
 échelles. Ce $J-2$ est la dimension du problème restreint, pas le degré de
 liberté du test : une seule coordonnée est contrainte, et le seuil intérieur
-est le quantile de $\chi^2_1$. Pour la figure 3, $J=3$, donc il reste une
-proportion libre. Pour la figure 2, $J=2$, donc $p_j=u$ fixe l'autre
-proportion et seules les échelles sont recalculées.
+est le quantile de $\chi^2_1$. Pour la figure 2, $J=2$, donc $p_j=u$ fixe
+l'autre proportion et seules les échelles sont recalculées.
 
 ::: {#thm-lr}
 ## Inversion du rapport de vraisemblance
@@ -582,8 +420,6 @@ est le percentile empirique des $\hat{\boldsymbol p}^{(b)}$
 
 # Pourquoi NNLS et `lsei` restent proches {#sec-nnls}
 
-## Argument {#sec-nnls-argument}
-
 La corrélation entre gènes vit dans la covariance des erreurs $\boldsymbol K$ ; la difficulté à
 séparer deux types vient de la proximité des colonnes de
 $\tilde{\boldsymbol\mu}$, qui entrent dans l'information de moyenne
@@ -595,125 +431,6 @@ covariance gelée en $\boldsymbol p^\star$, n'utilise que
 $\mathbf I^{\mathrm{mean}}$ ; [la différence DeCovarT moins GLS oracle isole
 donc l'apport de la dérivée de covariance, ce que ne fait pas DeCovarT moins
 `lsei`.]{.cle}
-
-Dans les données, à $f^\star=0$ (toutes les covariances égales à
-$\kappa\mathbf I$), `lsei` et le GLS oracle donnent le même RMSE à
-`r sci(ls0_gap)` près, et Newton–Raphson s'en écarte d'au plus
-`r sci(gain0)`.
-
-## Chiffres des exports {#sec-nnls-chiffres}
-
-```{r}
-#| label: tbl-fig2
-#| tbl-cap: "Figure 2, petit écart de centroïdes (243 scénarios) : RMSE médiane de $\\hat p_1$, puis largeur et couverture moyennes des IC à 95 % de $p_1$ ; *Scénarios* = nombre de scénarios où l'IC a été calculé. `lsei` et NNLS n'ont pas d'IC."
-o <- c("lsei", "NNLS", "L-BFGS-B", "Newton-Raphson")
-b <- merge(data.frame(method = o, rmse = rmse2[o]), ci2s, all.x = TRUE)
-b <- b[order(match(b$method, o), b$ci_method), ]
-tt(data.frame(`Méthode` = meth_fr[b$method], `RMSE médiane` = fr(b$rmse, 3),
-  IC = ifelse(is.na(b$ci_method), "aucun", b$ci_method),
-  Largeur = ifelse(is.na(b$width), "", fr(b$width, 3)),
-  Couverture = ifelse(is.na(b$coverage), "", fr(b$coverage, 3)),
-  `Scénarios` = ifelse(is.na(b$n), "", b$n), check.names = FALSE), width = 1)
-```
-
-Les chiffres de la figure 2 sont exacts (@tbl-fig2) : RMSE médianes de
-`r fr(rmse2["lsei"], 3)` (`lsei`) à `r fr(rmse2["Newton-Raphson"], 3)`
-(Newton–Raphson), IC LR de largeur moyenne `r fr(lr2$width, 3)` et de
-couverture `r fr(lr2$coverage, 3)`. [Avec une largeur de trois quarts du
-simplex, le classement à la troisième décimale n'a pas de sens : le régime
-est peu identifié.]{.cle} Le complément ne mentionne pas l'IC ILR, qui
-sous-couvre ici (`r fr(ci2s$coverage[ci2s$method == "Newton-Raphson" & ci2s$ci_method == "ILR"], 3)`
-pour Newton–Raphson) alors qu'il est plus large que l'IC LR : l'asymétrie
-de la vraisemblance sur un paramètre borné n'est pas captée par une
-approximation quadratique en ILR.
-
-```{r}
-#| label: tbl-fig3-agg
-#| tbl-cap: "Figure 3, bras single-cell (108 scénarios, réalisations 1–2). Trois façons de résumer le même RMSE. MuSiC et RNA-Sieve n'ont tourné que sur la réalisation 1 et 200 bulks."
-o <- c("Newton-Raphson", "L-BFGS-B", "GLS (oracle)", "lsei", "Firth", "MuSiC", "RNA-Sieve")
-x <- agg3[match(o, agg3$method), ]
-tt(data.frame(`Méthode` = meth_fr[o],
-  `Médiane des moyennes p1–p3` = fr(x$med_scen, 3),
-  `Médiane sur scénarios × proportions` = fr(x$med_all, 3),
-  `Moyenne` = fr(x$mean_all, 3), `Scénarios` = x$n_scen, check.names = FALSE), width = 1)
-```
-
-::: {.claude}
-**Désaccord de Claude Code : la médiane « presque égale » de la figure 3
-dépend de l'agrégation.**
-
-Le complément écrit que les RMSE médianes sont « approximativement 0,110
-pour Newton/L-BFGS-B contre 0,113 pour LSEI et 0,111 pour GLS oracle ». Ces
-valeurs ne se retrouvent qu'en moyennant d'abord $p_1$, $p_2$, $p_3$ dans
-chaque scénario, puis en prenant la médiane (@tbl-fig3-agg, première
-colonne). La médiane sur les couples scénario × proportion donne
-`r fr(agg3["Newton-Raphson", "med_all"], 3)` pour Newton–Raphson, contre
-`r fr(agg3["GLS (oracle)", "med_all"], 3)` pour le GLS oracle et
-`r fr(agg3["lsei", "med_all"], 3)` pour `lsei` : l'écart en faveur des
-estimateurs qui utilisent la covariance est alors visible, et non réservé à
-la moyenne. La première agrégation dilue $p_1$ et $p_2$ (le contraste
-difficile) avec $p_3$, deux fois mieux estimé et sur lequel Newton–Raphson,
-GLS oracle et `lsei` coïncident (RMSE médiane 0,067). La conclusion du
-complément (« ne pas résumer par un classement global unique ») reste
-juste ; l'argument chiffré qui la soutient doit préciser l'agrégation.
-:::
-
-```{r}
-#| label: tbl-fig3-gain
-#| tbl-cap: "RMSE de Newton–Raphson moins RMSE du GLS oracle, EEV, $f^\\star=0{,}10$ ; moyenne sur $p_1$–$p_3$ puis sur les réalisations 1 et 2 de l'export. La vignette R2 donne la médiane sur cinq réalisations : $-0{,}045$, $-0{,}107$, $-0{,}134$ à $n=100$."
-x <- gain[gain$cov_family == "EEV" & gain$f_target == 0.1, ]
-x <- reshape(x[, c("n_cells", "composition", "gain")], idvar = "composition", timevar = "n_cells", direction = "wide")
-x <- x[match(c("balanced", "moderately unbalanced", "highly unbalanced"), x$composition), ]
-tt(data.frame(Composition = c("équilibrée", "modérément déséquilibrée", "très déséquilibrée"),
-  `n = 100` = fr(x$gain.100, 3), `n = 1 000` = fr(x$gain.1000, 4), `n = 10 000` = fr(x$gain.10000, 4),
-  check.names = FALSE), width = 1)
-```
-
-Les gains cités par le complément viennent de la vignette R2 (médiane sur
-cinq réalisations) ; l'export, limité aux réalisations 1 et 2, donne des
-valeurs voisines (@tbl-fig3-gain). [Le gain s'effondre entre $n=100$ et
-$n=10^4$, comme le prédit $f_{\mathrm{sc}}(n)$ (@eq-fsc).]{.cle}
-
-## Intervalles de la figure 3 {#sec-ic}
-
-```{r}
-#| label: tbl-fig3-ci
-#| tbl-cap: "Figure 3 : largeur et couverture moyennes des IC à 95 % (moyenne sur scénarios et $p_1$–$p_3$). *Bulks* : nombre moyen de bulks où l'intervalle existe, sur 1 000 ; dernière colonne, même nombre pour la composition très déséquilibrée."
-x <- merge(ci3s, setNames(ci3_hu, c("method", "ci_method", "hu")))
-x <- x[order(x$method, x$ci_method), ]
-tt(data.frame(`Méthode` = meth_fr[x$method], IC = x$ci_method,
-  Largeur = fr(x$width, 3), Couverture = fr(x$coverage, 3),
-  Bulks = fr(x$n_bulks, 0), `Bulks, très déséq.` = fr(x$hu, 0), check.names = FALSE), width = 1)
-```
-
-Les chiffres du complément sont exacts : IC LR de Newton–Raphson de
-couverture `r fr(lr3$coverage, 3)` et de largeur `r fr(lr3$width, 3)`, et le
-bootstrap (balanced et très déséquilibré seulement) est voisin.
-
-::: {.claude}
-**Désaccord de Claude Code : le complément passe sous silence l'IC de Wald.**
-
-L'IC de Wald de Newton–Raphson ne couvre qu'à `r fr(wald3$coverage, 3)`, pour
-une largeur moyenne `r fr(wald3$width, 3)` supérieure à celle de l'IC LR.
-Celui de L-BFGS-B semble mieux calibré, mais il n'existe que sur les bulks
-sans zéro exact : `r fr(lb_hu, 0)` sur 1 000 en moyenne pour la composition
-très déséquilibrée. Sa couverture est donc conditionnelle à une sélection
-sur l'intérieur du simplex, et ne se compare pas aux autres lignes. Le
-manuscrit devrait recommander l'IC LR (ou le bootstrap sous le modèle
-restreint près des faces), pas l'IC de Wald.
-:::
-
-## Overlap et contrôle négatif {#sec-overlap}
-
-L'overlap MixSim mesure le chevauchement des
-lois composantes $\mathcal N(\tilde{\boldsymbol\mu}_{\cdot j},\boldsymbol\Sigma_{W,j}/n)$,
-pas celui de deux lois de bulk à compositions voisines ; il mêle
-information de moyenne et de covariance. La vignette R2 le constate : le
-RMSE croît avec l'overlap, mais à overlap égal les scénarios de plus forte
-part de covariance ne sont pas plus précis. L'estimateur constant au
-barycentre, proposé comme contrôle négatif, coûte une ligne et mérite
-d'être ajouté.
-
 
 # Information de Fisher sous ILR et nuisances {#sec-fisher}
 
@@ -780,9 +497,8 @@ doit pas être présentée comme la même quantité » que la trace tangente. En
 $\boldsymbol p_0=\mathbf 1/J$, $\mathbf 1^\top\mathbf V=\mathbf 0$ donne
 $\mathbf J_h=\mathbf V/J$, une isométrie à un facteur près : les deux
 ratios coïncident (V57m).
-<!-- chk: V57m --> Or toutes les cibles $f^\star$ du *matched core*
-sont calibrées au barycentre. La mise en garde ne vaut qu'aux compositions
-déséquilibrées.
+<!-- chk: V57m --> La mise en garde ne vaut
+donc qu'aux compositions déséquilibrées.
 :::
 
 Les valeurs propres généralisées
@@ -831,159 +547,23 @@ seule la partie moyenne perd quelque chose, par $c$.
 <!-- chk: V57i -->
 
 Les nuisances sont orthogonales entre elles mais pas à la composition
-(V48d). Le *matched core* utilise des échelles connues, donc le split
-plug-in convient pour la figure 3.
+(V48d). La simulation avancée utilise des échelles connues, donc le split
+plug-in y convient.
 
 # Conclusion {#sec-conclusion}
 
-Le complément décrit correctement le modèle final, le profil analytique des
-deux échelles, le pont population–single-cell et la loi
-$f_{\mathrm{sc}}(n)$ ; tous les chiffres de la figure 2 et des intervalles
-LR de la figure 3 se retrouvent dans les exports. Trois corrections
-s'imposent avant de reprendre son texte dans le manuscrit :
+Le complément décrit correctement le modèle final et le profil analytique
+des deux échelles. Une correction s'impose avant de reprendre son texte dans
+le manuscrit : [l'information efficace se sépare exactement en une partie
+moyenne et une partie covariance, chacune diminuée de sa propre nuisance
+(@eq-eff-split).]{.cle}
 
-1. [L'information efficace se sépare exactement en une partie moyenne et
-   une partie covariance, chacune diminuée de sa propre nuisance
-   (@eq-eff-split).]{.cle}
-2. Les médianes de RMSE de la figure 3 doivent préciser leur agrégation ;
-   par scénario × proportion, l'avantage des estimateurs qui utilisent la
-   covariance apparaît aussi en médiane.
-3. L'IC de Wald sous-couvre (`r fr(wald3$coverage, 2)`) ; le manuscrit doit
-   recommander l'IC LR ou le bootstrap.
+Les autres remarques (« matrice d'Euler », barycentre en ILR) sont des
+précisions. [La recommandation principale du complément tient : rapporter, à
+côté de $f_{\mathrm{cov}}$, les parts directionnelles par contraste et une
+mesure absolue de l'information.]{.cle}
 
-Les autres remarques (démarrage, $\hat c\le0$, « matrice d'Euler »,
-barycentre en ILR, EEE sphérique) sont des précisions. [La recommandation
-principale du complément tient : rapporter, à côté de $f_{\mathrm{cov}}$,
-les parts directionnelles par contraste et une mesure absolue de
-l'information.]{.cle}
-
-# Annexes {#sec-annexes}
-
-## Calibration et pont population–single-cell {#sec-pont .appendix}
-
-### Le pont et le facteur quatre {#sec-pont-exact .appendix}
-
-Avec $\boldsymbol\Sigma_{B,j}=\boldsymbol\Sigma_{W,j}/(n_0p_{0j})$, on a
-$\boldsymbol K_{\mathrm{pop}}(\boldsymbol p_0)=\boldsymbol S_B(\boldsymbol p_0)=\boldsymbol S_W(\boldsymbol p_0)/n_0=\boldsymbol K_{\mathrm{sc}}(\boldsymbol p_0;n_0)$
-(V52a), et la dérivée population est le double de la dérivée single-cell
-dans toute direction tangente.
-
-::: {#thm-pont}
-## Pont à l'ancre
-
-Sous $\boldsymbol\Sigma_{B,j}=\boldsymbol\Sigma_{W,j}/(n_0 p_{0j})$ et la
-famille de @fig-eev, $\boldsymbol S_W(\boldsymbol p_0)$ ne dépend pas de $t$.
-Les deux lois ont alors la même covariance à l'ancre, donc la même
-information de moyenne. La dérivée de la covariance de population le long
-d'un contraste est le double de la dérivée single-cell, et l'information de
-covariance, quadratique en cette dérivée, est quatre fois plus grande
-(V52a, V53e). Avec $f^\star=C/(M+C)$,
-$$
-f_{\mathrm{pop}}=\frac{4f^\star}{1+3f^\star},
-\qquad
-f_{\mathrm{sc}}(n)=\frac{f^\star}{f^\star+(1-f^\star)\,n/n_0}.
-$$ {#eq-fsc}
-La seconde identité vient de $\mathbf I^{\mathrm{mean}}\propto n$ et de
-$\mathbf I^{\mathrm{cov}}$ indépendante de $n$ (V47b, V52f).
-:::
-<!-- chk: V53e, V52f, V47b, V57l -->
-
-Les valeurs
-0,093, 0,174, 0,308 ($f^\star=0{,}025$, 0,05, 0,10) et 0,526, 0,100, 0,011
-($f^\star=0{,}10$, $n=10^2,10^3,10^4$) sont exactes (V57l) et figurent dans
-la vignette R2. Pour le flat EEV, le spectre commun
-$\kappa(1\pm t\sqrt{2/(3G)})$, la borne $t_{\max}=\sqrt{3G/2}=\sqrt{30}\approx5{,}48$,
-le conditionnement $17/3\approx5{,}67$ à $0{,}7\,t_{\max}$ et
-$\mathbf I_T^{\mathrm{cov}}=\tfrac{t^2}{2}\mathbf I_2$ au barycentre sont
-vérifiés (V53a–c, V57l).
-
-## Le ratio global ne suffit pas {#sec-directionnel}
-
-Pour $J=3$, la covariance du flat EEV est isotrope
-au barycentre, mais l'information de moyenne ne l'est pas, puisque les
-types 1 et 2 sont proches (cosinus 0,8). Le contraste $p_1-p_2$ porte 15 %
-de l'information de moyenne et 27 % de son information vient de la
-covariance (V53g). Le @tbl-dir et la @fig-dir le montrent pour tout l'export.
-
-```{r}
-#| label: tbl-dir
-#| tbl-cap: "Part de covariance $f_{\\mathrm{cov}}(\\boldsymbol d)$ (@eq-fcov-dir) par contraste, $f^\\star=0{,}10$, $n=1000$, réalisation 1. *Trace* : ratio global sur le tangent."
-x <- fc[fc$f_target == 0.1 & fc$n_cells == 1000 & fc$realisation == 1, ]
-x <- reshape(x[, c("cov_family", "composition", "parameter", "value")],
-  idvar = c("cov_family", "composition"), timevar = "parameter", direction = "wide")
-x <- x[order(x$cov_family, match(x$composition, c("balanced", "moderately unbalanced", "highly unbalanced"))), ]
-comp_fr <- c("balanced" = "équilibrée", "moderately unbalanced" = "modérée", "highly unbalanced" = "très déséq.")
-tt(data.frame(Famille = x$cov_family, Composition = comp_fr[x$composition],
-  Trace = fr(x$value.global_trace, 3), `$p_1-p_2$` = fr(x$value.p1_vs_p2, 3),
-  `$p_1-p_3$` = fr(x$value.p1_vs_p3, 3), `$p_2-p_3$` = fr(x$value.p2_vs_p3, 3),
-  check.names = FALSE), width = 1)
-```
-
-Au barycentre, $f_{\mathrm{cov}}(p_1-p_2)$ vaut près de
-trois fois la trace en EEV. En VII, réalisation 1, le contraste $p_2-p_3$ ne
-reçoit aucune information de covariance : sa direction de volume est
-orthogonale à ce contraste. La vignette R2 confirme la conséquence sur le
-RMSE : à $n=100$, le gain sur $p_1-p_2$ vaut $-0{,}166$ pour la réalisation
-dont la direction est à 6° du contraste, et $-0{,}025$ pour celle à
-$\lvert\cos\rvert=0{,}21$.
-
-::: {#fig-dir}
-::: {.content-visible when-format="html"}
-```{r}
-#| label: ojs-data
-if (knitr::is_html_output()) ojs_define(fcov = fc)
-```
-
-```{ojs}
-//| echo: false
-viewof fam = Inputs.radio(["EEV", "VII"], {value: "EEV", label: "Famille"})
-viewof comp = Inputs.select(["balanced", "moderately unbalanced", "highly unbalanced"], {value: "balanced", label: "Composition"})
-viewof real = Inputs.radio([1, 2], {value: 1, label: "Réalisation"})
-viewof ft = Inputs.radio([0.05, 0.1], {value: 0.1, label: "f*"})
-```
-
-```{ojs}
-//| echo: false
-dirData = transpose(fcov).filter(d => d.cov_family === fam && d.composition === comp && d.realisation === real && d.f_target === ft)
-Plot.plot({
-  width: 640, height: 320, marginLeft: 55,
-  x: {type: "log", label: "Cellules par bulk n", ticks: [100, 1000, 10000], tickFormat: d3.format(",")},
-  y: {domain: [0, 1], label: "Part de covariance"},
-  symbol: {legend: true},
-  color: {legend: true, domain: ["global_trace", "p1_vs_p2", "p1_vs_p3", "p2_vs_p3"], range: ["#1c2b24", colSecond, colMain, "#7a9a3a"]},
-  marks: [
-    Plot.line(dirData, {x: "n_cells", y: "value", stroke: "parameter", strokeWidth: 2}),
-    Plot.dot(dirData, {x: "n_cells", y: "value", stroke: "parameter", symbol: "parameter", r: 5, tip: true}),
-    Plot.text(dirData.filter(d => d.n_cells === 100), {x: "n_cells", y: "value", text: "parameter", dx: -8, textAnchor: "end", fill: "parameter"})
-  ]
-})
-```
-:::
-::: {.content-visible when-format="pdf"}
-```{r}
-#| fig-height: 4.2
-x <- fc[fc$f_target == 0.1 & fc$realisation == 1, ]
-x$composition <- factor(comp_fr[x$composition], levels = comp_fr)
-x$parameter <- factor(x$parameter, levels = c("global_trace", "p1_vs_p2", "p1_vs_p3", "p2_vs_p3"),
-  labels = c("trace", "p1 − p2", "p1 − p3", "p2 − p3"))
-ggplot(x, aes(n_cells, value, colour = parameter, shape = parameter)) +
-  geom_line(linewidth = 0.8) + geom_point(size = 2.2) +
-  facet_grid(cov_family ~ composition) +
-  scale_x_log10(breaks = c(100, 1000, 10000), labels = expression(10^2, 10^3, 10^4)) +
-  scale_y_continuous(limits = c(0, 1)) +
-  scale_colour_manual(values = c(col_guide, col_second, col_main, "#7a9a3a"), name = NULL) +
-  scale_shape_manual(values = c(16, 17, 15, 4), name = NULL) +
-  labs(x = "Cellules par bulk n", y = "Part de covariance") +
-  theme_slide(11) + theme(panel.spacing.x = unit(5, "mm"))
-```
-:::
-Part de covariance de l'information de Fisher attendue d'un bulk (loi
-single-cell), par contraste et pour la trace sur le tangent, en fonction du
-nombre de cellules $n$. Version PDF : $f^\star=0{,}10$, réalisation 1 ;
-version HTML : famille, composition, réalisation et $f^\star$ au choix.
-Toutes les courbes décroissent en $n$ selon @eq-fsc ; les contrastes
-s'écartent nettement de la trace. Source : `output/csv/C_advanced_simulation_long.csv`.
-:::
+# Annexe {#sec-annexes}
 
 ## Un ratio n'est pas une quantité d'information {#sec-ratio}
 
@@ -997,11 +577,7 @@ $\operatorname{tr}(\mathbf I_T^{-1})$ (V54e relie un terme de rang un à la
 baisse de cette trace). Hors du barycentre, la loi population a un signal
 propre même à covariances égales,
 $\boldsymbol S_B(\boldsymbol p)=\boldsymbol\Sigma\lVert\boldsymbol p\rVert^2$,
-minimal en $\boldsymbol p_0$ (V53f, V54d) ; la vignette R2 donne une part
-de 0,33 et 0,37 à $f^\star=0$ pour les compositions déséquilibrées.
-[$f^\star$ est un paramètre de calibration à l'ancre, pas un « niveau de
-covariance » comparable entre lois hors du barycentre.]{.cle}
-
+minimal en $\boldsymbol p_0$ (V53f, V54d).
 
 # Références {.unnumbered}
 

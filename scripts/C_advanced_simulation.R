@@ -2307,13 +2307,16 @@ run_C_summary_numbers <- function() {
 }
 
 # Dispatcher ----
+# article/scripts/C_advanced_simulation.R has the same file name and sources this
+# script for its builders: it must not start the simulation.
 .C_called <- any(grepl(
-  "C_advanced_simulation\\.R$",
+  "(?<!article/)scripts/C_advanced_simulation\\.R$",
   sub(
     "^--file=",
     "",
     grep("^--file=", commandArgs(trailingOnly = FALSE), value = TRUE)
-  )
+  ),
+  perl = TRUE
 ))
 if (.C_called) {
   .C_part <- Sys.getenv("C_PART", "benchmark")

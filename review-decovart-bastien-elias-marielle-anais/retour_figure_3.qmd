@@ -73,9 +73,8 @@ anchor <- des[des$cov_family == "EEV" & des$rho == 0.99 & des$composition == "C1
 ```
 
 **Pourquoi ce document.** La note `better-expanded-simulation-framework.md`
-propose de remplacer le *matched core* de la figure 3 ($J=3$, $G=20$, lois
-population et single-cell) par un plan à quatre types organisés en deux
-paires. Ce rapport dit ce qui a été repris, ce qui a été modifié et
+propose un plan à quatre types organisés en deux paires, sous la loi
+single-cell. Ce rapport dit ce qui a été repris, ce qui a été modifié et
 pourquoi, puis donne les points de contrôle de la simulation
 (`scripts/C_advanced_simulation.R`). Les notations suivent la
 [vignette de notation](`r vig`notation.html). La partie commune à la
@@ -255,9 +254,9 @@ renormalisé) et par les modèles propres des méthodes concurrentes.
 **Désaccord de Claude Code (nuance) : la cause principale est la référence
 finie, pas la troncature.**
 
-Au round 3, la référence comptait 200 cellules par type, d'écart-type
-$\sqrt{1008}\approx32$ pour des moyennes voisines de 10 : l'erreur-type des
-moyennes de référence, environ 2,2, ne diminue pas avec $n$. Le plan
+Avec une référence de 200 cellules par type, d'écart-type
+$\sqrt{1008}\approx32$ pour des moyennes voisines de 10, l'erreur-type des
+moyennes de référence, environ 2,2, ne diminuerait pas avec $n$. Le plan
 retenu construit une référence dont la moyenne et la covariance empiriques
 égalent exactement la vérité (500 cellules par type, au moins $G+1$,
 réparties en quatre pseudo-individus). Un biais restant vient alors du
@@ -562,22 +561,6 @@ aucune méthode concurrente n'exploite la covariance comme fonction de la
 composition.
 :::
 
-## Incident de mémoire pendant la simulation {#sec-res-memoire}
-
-::: {.claude}
-**Constat de Claude Code.** La première version de l'étape des contrastes
-envoyait le benchmark entier (environ 7 Go) à chacun des 38 processus ;
-la mémoire a atteint 186 Go sur 250. La simulation a été suspendue,
-`run_fig07_contrasts()` corrigé (les processus ne reçoivent que leur bulk
-et les paramètres vrais), la correction vérifiée sur l'essai (intervalles
-identiques au bit près, mêmes graines), puis la simulation relancée depuis
-le point de sauvegarde. Aucun résultat perdu. Le bootstrap a ensuite pris
-20 h au lieu de 7 : `furrr` découpe les tâches en 38 blocs contigus, et
-les 13 blocs à $G=160$ (88 s par bulk) ont tourné seuls. Pour une
-prochaine simulation : `furrr_options(scheduling = Inf)` ou des tâches
-entrelacées par $G$.
-:::
-
 # Géométrie des covariances {#sec-geometrie}
 
 ## EEV et la nomenclature de Celeux–Govaert {#sec-eev}
@@ -594,55 +577,6 @@ simplex, et la dérivée $\sum_jd_j\boldsymbol\Sigma=\mathbf 0$ s'annule
 dans toute direction tangente ($\mathbf 1^\top\boldsymbol d=0$). C'est
 donc $\mathbf I_T^{\mathrm{cov}}$ qui est nulle ; en coordonnées $p_j$
 non contraintes, $\partial\boldsymbol S_W/\partial p_j=\boldsymbol\Sigma\neq\mathbf 0$.
-
-## Deux modes ne sont pas deux facteurs {#sec-modes}
-
-Les modes du *matched core* et les facteurs latents ne sont pas le même
-objet. Le *matched core* écrit
-$$
-\boldsymbol\Sigma_{W,j}(t)=\kappa\,\mathbf U_r\Bigl[\mathbf I_G+t\sum_{k=1}^{n_{\mathrm{mod}}}\alpha_{jk}\mathbf H_k\Bigr]\mathbf U_r^\top,
-\qquad n_{\mathrm{mod}}=J-1=2,
-$$ {#eq-flat-eev}
-<!-- chk: V53a, V53b, V53c -->
-avec des modes $\mathbf H_k$ symétriques, de trace nulle, de spectre
-$\pm1/\sqrt G$ et de rang plein (V53a). Les deux modes couvrent les $J-1$
-directions de l'espace tangent ; ils ne rendent pas la covariance de rang 2.
-À l'ancre, les trois types ont le même spectre et ne diffèrent que par
-l'orientation : c'est la famille EEV plate de la
-[vignette 04-3](https://bastienchassagnol.github.io/DeCovarT/articles/04-3-covariance-structures.html#sec-cs-fcov).
-
-```{r}
-#| label: fig-eev
-#| fig-cap: "Famille EEV plate du *matched core*, dessinée en deux gènes. Les trois ellipses ont les mêmes longueurs d'axes et des orientations différentes : le volume et la forme sont communs, seule l'orientation change. Le calcul du pont (@thm-pont) utilise cette famille à l'ancre, où $\\boldsymbol S_W(\\boldsymbol p_0)$ ne dépend pas de $t$."
-#| out-width: "78%"
-knitr::include_graphics(if (knitr::is_latex_output()) {
-  "figures/matched-core-eev.pdf"
-} else {
-  "figures/matched-core-eev.svg"
-})
-```
-
-Le générateur factoriel de la vignette 04-3,
-$$
-\boldsymbol x_{\cdot c}=\tilde{\boldsymbol\mu}_{\cdot j}+\tau\boldsymbol u_j\zeta_c+\mathbf U_j\boldsymbol\Lambda^{1/2}\boldsymbol\xi_c+\boldsymbol\varepsilon_c
-\;\Rightarrow\;
-\boldsymbol\Sigma_{W,j}=\tau^2\boldsymbol u_j\boldsymbol u_j^\top+\mathbf U_j\boldsymbol\Lambda\mathbf U_j^\top+\sigma^2\mathbf I_G,
-$$ {#eq-facteurs}
-<!-- chk: V57j -->
-a un rang latent $d_{\mathrm{lat}}=\dim\boldsymbol\xi_c$ (2 par défaut),
-pour $\zeta_c$, $\boldsymbol\xi_c$ indépendants de variance unité (V57j).
-[$n_{\mathrm{mod}}$ et $d_{\mathrm{lat}}$ valent tous deux 2 par hasard ;
-le manuscrit doit les nommer différemment.]{.cle}
-
-$d_{\mathrm{lat}}\in\{1,2,4\}$ représente 5, 10 et 20 % de $G=20$ (V57l) ;
-avec une diagonale libre, un modèle factoriel reste identifiable jusqu'à
-$d_{\mathrm{lat}}=14$ pour $G=20$ (V54a). La direction
-$\boldsymbol u_j=\tilde{\boldsymbol\mu}_{\cdot j}/\lVert\tilde{\boldsymbol\mu}_{\cdot j}\rVert$
-est imposée par construction (vignette 04-3), donc « taille » par
-définition, pas par identification. L'ACP probabiliste est celle de
-@tippingProbabilisticPrincipalComponent1999 ; le mélange de variations
-extrinsèques est celui de @fangExtrinsicBiologicalStochasticity2025.
-
 
 # Références {.unnumbered}
 

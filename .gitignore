@@ -12,8 +12,6 @@ output/**
 !output/**/
 !output/**/*.pdf
 !output/**/*.png
-# DVC pointer of the round-3 matched-core benchmark (data in .dvc/cache)
-!output/old_fig07_benchmark.rds.dvc
 # Generated RDS artefacts from simulation scripts
 data/synthetic_networks/*.rds
 

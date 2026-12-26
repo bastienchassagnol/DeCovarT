@@ -254,9 +254,11 @@
   \node[pill, fill=\c] at (\x,231.4) {CT\k};
   \node[small] at (\x,228.5) {\n\ cells};}
 
-% ---- column 3: gate 2 removes null genes and perfect markers
+% ---- column 3: gate 2 removes null genes and exclusive markers
 \node[rule, fill=white, draw=bngate!70!black, line width=0.3pt, text width=34mm] at (141,267.2)
-  {remove null genes and perfect markers,\\ expressed in one cell type only};
+  {remove null genes and exclusive markers,\\ expressed in one cell type only};
+% shifted left by 0.8 mm to leave room for the label of the exclusive marker
+\begin{scope}[xshift=-0.8mm]
 \foreach \x/\c/\k in {130.5/ctone/1, 137.5/cttwo/2, 144.5/ctthree/3} {\node[pill, fill=\c] at (\x,251.4) {CT\k};}
 \foreach \g/\y/\va/\vb/\vc in {1/247.4/0/0/0, 2/243.8/85/0/0, 3/240.2/45/55/35, 4/236.6/20/80/50} {
   \node[font=\sixpt, text=ink!75, inner sep=0pt] at (124.8,\y) {g\g};
@@ -265,10 +267,11 @@
 \closedgate{150.7}{247.4}{0.36}{accent}
 \node[font=\fivept, text=accent, anchor=west, inner sep=0pt] at (152.3,247.4) {null};
 \closedgate{150.7}{243.8}{0.36}{accent}
-\node[font=\fivept, text=accent, anchor=west, align=left, inner sep=0pt] at (152.3,243.6) {perfect\\ marker};
+\node[font=\fivept, text=accent, anchor=west, align=left, inner sep=0pt] at (152.1,243.6) {\fontspec{Noto Sans SemiCondensed}exclusive\\ \fontspec{Noto Sans SemiCondensed}marker};
 \draw[scgreen, line width=0.6pt] (149,241.9) -- (150,241.9) -- (150,234.9) -- (149,234.9);
 \opengate{152.6}{238.3}{0.42}{scgreen}
 \node[font=\fivept, text=scgreen, anchor=west, inner sep=0pt] at (154.4,236) {kept};
+\end{scope}
 
 % ---- column 4: the omnibus test on the two genes kept by gate 2
 \node[anchor=north, inner sep=0pt] at (182.5,277) {\includegraphics{panel_a2_anova.pdf}};

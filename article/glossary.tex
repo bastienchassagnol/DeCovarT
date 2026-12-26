@@ -213,7 +213,37 @@ proportions},
   as a phase of the cell
   cycle, an activation state or a stage of differentiation; the main paper calls
   it a cell type for
-  simplicity}}
+  simplicity. A cell state is what is observed; the basin is the dynamical
+  regime that can hold a cell in it}}
+\newglossaryentry{basin}{name={basin},sort={basin},
+  description={the set of expression states from which the regulatory dynamics
+  return to the same stable regime
+  (Appendix~\ref{app:covariance-dynamics}). One cell type can hold several
+  basins. A transient cell state, such as a phase of the cell cycle, needs no
+  basin of its own. Grouped synonym, not used: hidden state}}
+\newglossaryentry{lyapunov}{name={Lyapunov equation and
+dynamics},sort={Lyapunov equation},
+  description={near a stable regime, the covariance of the linearised dynamics
+  follows \(\mathrm{d}\boldsymbol{\Sigma}/\mathrm{d}t=\boldsymbol{\Xi}
+  \boldsymbol{\Sigma}+\boldsymbol{\Sigma}\boldsymbol{\Xi}^{\top}+
+  \boldsymbol{\Upsilon}\) (Equation~\ref{eq:covariance-dynamics}), with
+  \(\boldsymbol{\Xi}\) the regulation and the decay, and
+  \(\boldsymbol{\Upsilon}\) the intensity of the intrinsic noise. The Lyapunov
+  equation sets the left-hand side to zero, and gives the stationary covariance.
+  The solution is unique when every eigenvalue of \(\boldsymbol{\Xi}\) has a
+  negative real part, that is when the regime is stable. The converse fails:
+  several pairs \((\boldsymbol{\Xi},\boldsymbol{\Upsilon})\) give the same
+  covariance. A Lyapunov function and a Lyapunov exponent are other objects,
+  which describe the stability of trajectories}}
+\newglossaryentry{noisesources}{name={intrinsic, transmitted and extrinsic
+noise},sort={noise},
+  description={the three biological sources of variation between the cells of
+  one
+  type: the random bursts of the gene itself, the fluctuations passed on by its
+  regulators, and the factors shared by all genes, such as the RNA content and
+  the phase of the cell cycle
+  \cite{pedrazaNoisePropagationGene2005}. With two categories only, transmitted
+  noise counts as extrinsic}}
 \newglossaryentry{archetype}{name={archetype},sort={archetype},
   description={an extreme profile of a continuum of cells, each cell being a
   mixture of archetypes; the
@@ -432,6 +462,11 @@ covariance},
   description={the statistics of vectors that carry relative information only,
   built on scale invariance, permutation invariance and subcompositional
   coherence; its distance is the Aitchison distance}}
+\newglossaryentry{exclusivemarker}{name={exclusive marker},sort={exclusive
+marker},
+  description={a gene detected in one cell type only among the scored types,
+  also called a perfect marker in the literature; the presence gate removes it
+  (Appendix~\ref{app:gene-selection})}}
 \newglossaryentry{involution}{name={involution},sort={involution},
   description={a symmetric matrix \(\boldsymbol{\Pi}\) with
   \(\boldsymbol{\Pi}^{2}=\mathbf{I}\); here, a permutation that swaps the genes

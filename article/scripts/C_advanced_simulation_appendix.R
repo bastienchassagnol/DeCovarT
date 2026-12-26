@@ -14,7 +14,7 @@
 #      grey crosses), rho_12 = 0.90. Also prints the DECALS / DWLS RMSE ratio
 #      (DECALS is shown only here, in the text).
 #
-# Needs output/C_advanced_simulation/fig03_panel_data.rds (article/scripts/C_advanced_simulation.R)
+# Needs output/C_advanced_simulation/C_advanced_simulation_panel_data.rds (article/scripts/C_advanced_simulation.R)
 # and output/C_advanced_simulation/C_advanced_simulation_benchmark.rds (theta of the six G x rho designs).
 #
 # Build, from the DeCovarT repository root:
@@ -72,7 +72,7 @@ save_panel <- function(plot, name, width_mm, height_mm) {
 d <- readRDS(file.path(
   "output",
   "C_advanced_simulation",
-  "fig03_panel_data.rds"
+  "C_advanced_simulation_panel_data.rds"
 ))
 contrast_lab <- c(
   b3 = "parents (lineage A vs B)",

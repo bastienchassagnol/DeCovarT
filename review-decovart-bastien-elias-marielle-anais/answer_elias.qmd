@@ -273,7 +273,7 @@ $\boldsymbol{S}_W(\boldsymbol{d})=\sum_jd_j\boldsymbol{\Sigma}_{W,j}$.
 
 # Sélection de gènes et apprentissage des paramètres par type cellulaire {#sec-genes}
 
-## Faut-il garder les gènes marqueurs parfaits ? {#sec-markers}
+## Faut-il garder les gènes marqueurs exclusifs ? {#sec-markers}
 
 > Autrement dit, les gènes nuls dans tous les types sauf un sont-ils les
 > meilleurs marqueurs pour estimer une composition ?
@@ -308,7 +308,7 @@ niveau.
   con/.style={rectangle, rounded corners=3pt, draw=red!60!black, fill=red!10, align=center, text width=40mm, font=\small, inner sep=4pt},
   lab/.style={font=\footnotesize\itshape, text=ink!80, fill=white, inner sep=1pt}
 ]
-\node[q] (root) at (0,0) {Garder les gènes marqueurs parfaits ?};
+\node[q] (root) at (0,0) {Garder les gènes marqueurs exclusifs ?};
 \node[q] (A) at (-6,-2) {\texttt{DeCovarT} : une échelle $c_i$ par échantillon};
 \node[q] (B) at (5,-2) {Rapports de plateforme $\tilde b_g$ libres (modèle de \texttt{MEAD})};
 \draw[edge] (root) -- node[lab]{modèle} (A);
@@ -338,7 +338,7 @@ niveau.
 \node[pro] (b2p) at (7.3,-8.2) {Les autres gènes identifient $\boldsymbol p$ si leur rang vaut $J$};
 \draw[edge] (B2) -- (b2c); \draw[edge] (b2c) -- (b2p);
 \end{tikzpicture}}
-\caption{Garder ou non les marqueurs parfaits : décision selon le modèle
+\caption{Garder ou non les marqueurs exclusifs : décision selon le modèle
 (premier niveau), la nature du mélange (branche de droite) et les
 difficultés pratiques (branche de gauche). Feuilles vertes : arguments pour ;
 feuilles rouges : arguments contre.}
@@ -352,7 +352,7 @@ feuilles rouges : arguments contre.}
 **Avec `DeCovarT`**, une seule échelle $c_i$ par échantillon, les marqueurs ne
 posent aucun problème d'identifiabilité : ils rendent
 $\tilde{\boldsymbol{\mu}}$ diagonale par blocs (@eq-mead-blocks), de rang
-$J$, et un marqueur parfait du type $j$ porte une information sur $p_{ji}$
+$J$, et un marqueur exclusif du type $j$ porte une information sur $p_{ji}$
 d'ordre $n_i/p_{ji}$ (@eq-single-marker, V48g) : c'est l'un des gènes les plus
 informatifs du panel.
 
@@ -393,12 +393,12 @@ indexées par $I_s$.
 :::
 
 ::: {#exm-mead}
-## Contre-exemple : des marqueurs parfaits
+## Contre-exemple : des marqueurs exclusifs
 
-Notons $I_j$ l'ensemble des marqueurs parfaits du type $j$ :
+Notons $I_j$ l'ensemble des marqueurs exclusifs du type $j$ :
 $\tilde\mu_{gj}>0$ pour $g\in I_j$ et $\tilde\mu_{g\ell}=0$ pour
 $\ell\neq j$. Pour fixer les idées, prenons $J=3$ types et $G=5$ gènes,
-tous marqueurs parfaits : $I_1=\{1,2\}$, $I_2=\{3,4\}$, $I_3=\{5\}$. En
+tous marqueurs exclusifs : $I_1=\{1,2\}$, $I_2=\{3,4\}$, $I_3=\{5\}$. En
 ordonnant les gènes par type, $\tilde{\boldsymbol{\mu}}$ est
 [diagonale par blocs](https://fr.wikipedia.org/wiki/Matrice_par_blocs#Matrices_par_blocs_diagonales),
 chaque bloc étant le profil moyen d'un type restreint à ses marqueurs :
@@ -479,7 +479,7 @@ c'est-à-dire dans `DeCovarT`. Encore faut-il gérer trois difficultés.
 ### Second niveau : trois difficultés si l'on garde les marqueurs
 
 ::: {.nuance}
-**1. Les faces du simplexe.** Pour un marqueur parfait $g$ du type $j$, la
+**1. Les faces du simplexe.** Pour un marqueur exclusif $g$ du type $j$, la
 ligne $g$ de $\boldsymbol{S}_W(\boldsymbol{p})$ vaut
 $p_j\boldsymbol{\Sigma}_{W,j,g\cdot}$ : la matrice reste définie positive à
 l'intérieur du simplexe (V47e), mais devient singulière dès que le type $j$
@@ -1061,7 +1061,7 @@ D'accord sur le diagnostic. Voici ce que couvre déjà le scénario single-cell
 | Élément proposé par Elias | Dans R3 ? |
 |:--|:--|
 | facteur d'échelle global $a_i$ appliqué au bulk seul | oui ($a_i\in\{1,5\}$) |
-| biais multiplicatif **par gène** $\tilde b_g$ sur le bulk | non ; à ajouter avec prudence : libre, il casse l'identifiabilité avec des marqueurs parfaits (@exm-mead), et les protocoles à UMI le réduisent à un rapport de plateforme par gène |
+| biais multiplicatif **par gène** $\tilde b_g$ sur le bulk | non ; à ajouter avec prudence : libre, il casse l'identifiabilité avec des marqueurs exclusifs (@exm-mead), et les protocoles à UMI le réduisent à un rapport de plateforme par gène |
 | effet donneur ($\boldsymbol{\Sigma}_{B,j}$) et pseudo-bulks semi-synthétiques multi-donneurs | non |
 | correction Fang–Pachter avant agrégation | non (figure `\ref{fig-fang}`{=latex}) |
 | couche de comptage, erreur d'estimation de la référence | non ; en perspective (@sec-annexe-sensibilite) |
@@ -1320,7 +1320,7 @@ jeu de données.
 **Premiers et seconds moments.** @prp-mead porte sur le modèle de premier
 moment @eq-mead-model, celui qu'utilise l'équation d'estimation de `MEAD`.
 Si la covariance entre aussi dans la vraisemblance, avec le facteur de
-plateforme appliqué aux deux moments, la variance d'un marqueur parfait $g$
+plateforme appliqué aux deux moments, la variance d'un marqueur exclusif $g$
 du type $j$ vaut $\tilde b_g^2\phi_i\Sigma_{W,j,gg}p_{ji}$ ; la
 transformation @eq-mead-counter la multiplie par
 $1/(\kappa_j\sum_\ell\kappa_\ell p_{\ell i})$, facteur qui dépend de $j$ et
@@ -1329,7 +1329,7 @@ rompent donc l'invariance, mais par une information d'ordre 1 seulement
 (cas (b) ci-dessous).
 
 **(a) Un type entièrement séparé.** Si les marqueurs $I_{j_0}$ du type $j_0$
-sont parfaits et que ce type n'exprime aucun autre gène, la partition
+sont exclusifs et que ce type n'exprime aucun autre gène, la partition
 $\{I_{j_0},\overline{I_{j_0}}\}$ donne
 $\operatorname{rank}(\tilde{\boldsymbol{\mu}}_{I_{j_0}})+\operatorname{rank}(\tilde{\boldsymbol{\mu}}_{\overline{I_{j_0}}})=1+(J-1)=J$ :
 la condition (b) échoue, et $p_{j_0}$ n'est pas identifiable avec des
@@ -1337,7 +1337,7 @@ $\tilde b_g$ libres (un $\kappa_{j_0}$ propre, un $\kappa$ commun aux autres
 types). Sans $\tilde b_g$ libres, comme dans @eq-sc-model, il suffit que
 $\tilde{\boldsymbol{\mu}}$ soit de rang $J$.
 
-**(b) Un seul gène marqueur.** Soit $g$ un marqueur parfait du type $j$
+**(b) Un seul gène marqueur.** Soit $g$ un marqueur exclusif du type $j$
 parmi des gènes variables, de moyenne $c_i\tilde b_g m\,p_{ji}$ et de
 variance $\phi_i s\,p_{ji}$ dans le bulk (sa variance est nulle dans les
 autres types). Son information propre sur $p_{ji}$ vaut

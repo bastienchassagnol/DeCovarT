@@ -1078,7 +1078,7 @@ tt(width = 1, data.frame(
     "Laisser un bulk de côté ; transfert du protocole standard au précoce sans réoptimisation",
     "Comptes bruts, normalisation par la taille, modèle à trois termes, covariance diagonale",
     "ORA sur un univers bien défini, GSEA en sensibilité, examen des gènes responsables",
-    "Seuils de présence, comptes fractionnaires, sous-échantillonnage, marqueurs parfaits",
+    "Seuils de présence, comptes fractionnaires, sous-échantillonnage, marqueurs exclusifs",
     "Nomenclature, palette commune, correspondances avec Ornella"
   )
 ))

@@ -88,7 +88,7 @@ factors $s_c$. Genes belong to five known classes:
 |---|---|---|
 | mean marker | type means differ, $\boldsymbol{\Sigma}_{W,j}$ shared | kept by every screen |
 | covariance-only gene | equal means, type-specific correlations | dropped by univariate screens |
-| perfect marker | expressed in one type only | removed by the presence gate |
+| exclusive marker | expressed in one type only | removed by the presence gate |
 | platform-discordant gene | gene-wise ratio $\tilde b_g\neq1$ in the bulk only | flagged by the bulk filter of tier (iii) ([3.1](03-1-feature-selection.html#sec-fs-cross-platform)) |
 | noise gene | no type effect | removed by the gate |
 
@@ -282,7 +282,7 @@ greedy_d <- function(candidates, information_by_gene, size) {
 Two estimands are reported for each strategy and scenario:
 
 - recovery of the gene classes of @tbl-s6-classes (share of mean
-  markers and covariance-only genes kept; share of perfect markers,
+  markers and covariance-only genes kept; share of exclusive markers,
   platform-discordant genes and noise genes removed);
 - the error of $\hat{\boldsymbol{p}}$ from DeCovarT fitted on the
   selected panel, with the metrics and Monte Carlo standard errors of

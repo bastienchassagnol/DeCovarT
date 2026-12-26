@@ -409,7 +409,7 @@ of tier (ii) in five ways.
   growth of marker seeds need fitted graphs; here they are post hoc
   (@sec-markov-seeds).
 
-A perfect marker is also fragile across platforms. It is sensitive to
+An exclusive marker is also fragile across platforms. It is sensitive to
 the capture efficiency of each technology, to depth and non-detections,
 to ambient RNA, to doublets and to annotation errors. A single-cell zero
 does not imply that the transcript is absent. Without a gene-wise
@@ -475,12 +475,12 @@ DeCovarT builds on these methods in three ways.
   DeCovarT uses one test of the type effect per gene, chosen among four
   with known assumptions, and a Benjamini–Hochberg gate
   (@sec-fs-omnibus).
-- **No perfect markers.** MuSiC and MEAD argue against marker
-  pre-selection when the genes are weighted, and MEAD shows that perfect
+- **No exclusive markers.** MuSiC and MEAD argue against marker
+  pre-selection when the genes are weighted, and MEAD shows that exclusive
   markers break identifiability under gene-wise platform ratios
   (@sec-fs-cross-platform); DWLS and DECALS still build marker-only
-  signatures. DeCovarT removes perfect markers with the presence gate
-  and weights the remaining genes. A perfect marker is a gene expressed
+  signatures. DeCovarT removes exclusive markers with the presence gate
+  and weights the remaining genes. An exclusive marker is a gene expressed
   in one cell type and absent from all the others. Enriched genes and
   differentially expressed genes stay eligible: the gate removes only
   the zero and single-cell patterns of @eq-fs-presence.
@@ -625,7 +625,7 @@ variance. Nor does the gate make
 $\boldsymbol{p}$ identifiable, which requires a non-singular Fisher
 information for $\boldsymbol{p}$
 ([1.2](01-2-population-inference.html#sec-identifiability)). The gate
-also removes perfect markers, whose effect under gene-wise platform
+also removes exclusive markers, whose effect under gene-wise platform
 ratios is in @sec-fs-cross-platform.
 :::
 
@@ -643,9 +643,9 @@ I_g(p_A)=\frac{c^{2}\,(\mu_{gA}-\mu_{gB})^{2}}{\phi\,v_g(p_A)}
 $$ {#eq-fs-info-fisher}
 <!-- chk: V49i -->
 
-For a perfect marker of $A$ ($\mu_{gB}=\sigma^{2}_{gB}=0$), $v_g=p_A\sigma^{2}_{gA}$.
+For an exclusive marker of $A$ ($\mu_{gB}=\sigma^{2}_{gB}=0$), $v_g=p_A\sigma^{2}_{gA}$.
 The first term then grows as $1/p_A$ and the second as $1/p_A^{2}$.
-Perfect markers are thus the most informative genes for rare cell types,
+Exclusive markers are thus the most informative genes for rare cell types,
 and the second condition of @eq-fs-presence removes them, so the panel
 leans towards abundant cell types. Near a face of the simplex the
 information diverges as $1/p_A$ and $1/p_A^{2}$, so Newton and L-BFGS-B
@@ -659,11 +659,11 @@ estimator. Many exclusions also reflect detection power rather than
 biological absence, because a gene missing from the smallest cell type is
 lost by the gate.
 
-Perfect markers raise no identifiability problem in DeCovarT, which
+Exclusive markers raise no identifiability problem in DeCovarT, which
 has one scale factor $c_i$ per bulk sample. When every type has at least
-one perfect marker, the reference mean matrix $\tilde{\boldsymbol{\mu}}$
+one exclusive marker, the reference mean matrix $\tilde{\boldsymbol{\mu}}$
 is block diagonal, with one block per type, and has rank $J$. A single
-$c_i$ per sample cannot absorb a type-specific factor. A perfect marker of
+$c_i$ per sample cannot absorb a type-specific factor. An exclusive marker of
 type $j$ carries information on $p_{ji}$ of order $n_i/p_{ji}$
 (@eq-fs-single-marker), so it is among the most informative genes of the
 panel. The case changes once the model has a free platform ratio per gene
@@ -687,7 +687,7 @@ $$ {#eq-fs-loglik-profile}
 <!-- chk: V49j -->
 
 with $\boldsymbol{r}=\boldsymbol{y}-c\tilde{\boldsymbol{\mu}}\boldsymbol{p}$,
-and a perfect marker $g$ of $A$ whose modelled variance
+and an exclusive marker $g$ of $A$ whose modelled variance
 $\varepsilon=p_A\sigma^{2}_{gA}$ tends to 0.
 
 - If the bulk expresses the marker ($y_g>0$), $r_g^{2}/\varepsilon\to\infty$,
@@ -699,7 +699,7 @@ $\varepsilon=p_A\sigma^{2}_{gA}$ tends to 0.
   unbounded above and no maximum-likelihood estimate exists.
 
 The likelihood is therefore unbounded, in the harmful direction, only when
-the bulk is exactly 0 on a perfect marker. The presence gate removes these
+the bulk is exactly 0 on an exclusive marker. The presence gate removes these
 genes, so the case stays hypothetical here. The scope is the bulk
 likelihood; the degenerate Gaussian of the reference is the statement of
 @sec-fs-presence.
@@ -740,7 +740,7 @@ A rigorous justification moves from frequentist to Bayesian inference.
 A frequentist reading remains: the penalty of the lasso or the ridge is a
 prior whose mode is the penalised estimate, so the floor reads as a
 regularisation of the within-type covariance. We would compare fits with
-and without perfect markers, with the floor added so that the problem stays
+and without exclusive markers, with the floor added so that the problem stays
 well defined. This extension is a perspective, not implemented, and not
 part of DeCovarT.
 
@@ -1172,7 +1172,7 @@ where $\tilde{\boldsymbol{\mu}}_{I_s}$ holds the rows of
 $\tilde{\boldsymbol{\mu}}$ indexed by $I_s$.
 :::
 
-When all genes are perfect markers, condition (b) fails and the proportions
+When all genes are exclusive markers, condition (b) fails and the proportions
 are not identifiable: rescaling the ratios of the markers of type $j$ by a
 common factor is absorbed by the proportions. The presence gate
 (@sec-fs-presence) excludes these genes. Modelling a gene-wise or
@@ -1181,12 +1181,12 @@ module-wise scale $\tilde b_g$ inside DeCovarT is a perspective of
 
 **A two-marker counterexample.** A model is identifiable if two different
 parameter values never give the same law of the data. The mean bulk
-expression of a perfect marker of $A$ depends on its reference mean, on
+expression of an exclusive marker of $A$ depends on its reference mean, on
 $p_A$ and on a possible gene-wise multiplicative factor $b_g$ that
 corrects the difference between single-cell and bulk measurement. If
 that factor is free, two compositions can produce exactly the same bulk,
 and the signal cannot be attributed to composition or to the measurement
-efficiency of the gene. Take two cell types and two perfect markers, one
+efficiency of the gene. Take two cell types and two exclusive markers, one
 per type, with reference mean 100 in its own type. The observed bulk is
 20 for the marker of $A$ and 80 for the marker of $B$. Without
 correction ($b_g=1$), $100\,p_A=20$ gives $p_A=0.2$. For any assumed
@@ -1202,7 +1202,7 @@ reproduce the two observed values exactly, so every composition is
 compatible with the data. For $p=0.4$ the factors are $0.5$ and $4/3$.
 Three caveats limit the scope.
 
-- Without a free gene-wise factor, as in DeCovarT, perfect markers are
+- Without a free gene-wise factor, as in DeCovarT, exclusive markers are
   very informative and the model stays identifiable. The problem arises
   with a free factor per gene, as in MEAD
   [@xieStatisticalInferenceCell2026].
@@ -1211,7 +1211,7 @@ Three caveats limit the scope.
 - The second moments that DeCovarT uses can restore identifiability when
   the means alone do not suffice.
 
-**General construction.** Let $I_j$ be the set of perfect markers of type
+**General construction.** Let $I_j$ be the set of exclusive markers of type
 $j$, with $\tilde\mu_{gj}>0$ for $g\in I_j$ and $\tilde\mu_{g\ell}=0$ for
 $\ell\ne j$. Ordering the genes by type, $\tilde{\boldsymbol{\mu}}$ is
 block diagonal and each block of genes depends on one proportion only.
@@ -1231,7 +1231,7 @@ The mean is unchanged and $\boldsymbol{p}'\ne\boldsymbol{p}$ as soon as the
 $\kappa_j$ differ. Condition (b) fails because the partition
 $\{I_1,\ldots,I_J\}$ gives $\sum_j\operatorname{rank}(\tilde{\boldsymbol{\mu}}_{I_j})=J$.
 <!-- chk: V47d -->
-Perfect markers for every gene are unrealistic except for types at very low
+Exclusive markers for every gene are unrealistic except for types at very low
 resolution that are fully differentiated. That is not the case of the
 gastruloids, where the types form a continuum. The first moments alone lose
 identifiability, which is the situation of the estimating equation of
@@ -1240,12 +1240,12 @@ and the same loss. The other genes identify $\boldsymbol{p}$ if they alone form
 a matrix of rank $J$.
 
 The second moments break the $\boldsymbol{\kappa}$-invariance, but only at order 1.
-With a ratio applied to both moments, the variance of a perfect marker of
+With a ratio applied to both moments, the variance of an exclusive marker of
 type $j$ is $\tilde b_g^2\phi_i\Sigma_{W,j,gg}p_{ji}$. The transformation
 multiplies it by $1/(\kappa_j\sum_\ell\kappa_\ell p_{\ell i})$, a factor
 that depends on $j$ and that a $\phi_i$ common to all genes cannot offset.
 
-**One marker gene.** Let $g$ be a perfect marker of type $j$ among variable
+**One marker gene.** Let $g$ be an exclusive marker of type $j$ among variable
 genes, with bulk mean $c_i\tilde b_g m\,p_{ji}$ and bulk variance
 $\phi_i s\,p_{ji}$. Its own information on $p_{ji}$ has a Mahalanobis term
 and a covariance-derivative term,
@@ -3316,7 +3316,7 @@ For an all-zero group, $\hat s_g$ explodes, the factor
 $\sigma_k^{2}/(\sigma_k^{2}+\hat s_g^{2})$ tends to 0 and the log fold
 change is pulled towards 0. Shrinkage makes the contrast finite by
 declaring it uncertain. It does not use the information "absent from this
-type" that a perfect marker carries.
+type" that an exclusive marker carries.
 
 **Omnibus likelihood-ratio test.** To ask whether a gene changes in at
 least one of $k$ groups, as in a one-way ANOVA, DESeq2 compares the full
@@ -3360,14 +3360,14 @@ here for type $j$ and a count law $f$ (NB or Poisson).
   $$ {#eq-fs-hurdle}
   <!-- chk: V50d -->
   It separates two questions. Detection (the share of positive cells per
-  type) stays defined and very informative for a perfect marker. The
+  type) stays defined and very informative for an exclusive marker. The
   level, measured on positive cells only, is undefined for a type with no
   positive cell. MAST [@finakMASTFlexibleStatistical2015] follows this
   logic, with a Gaussian on the positives.
 
 Requiring at least two positive cells per type, as the presence gate does,
 is what is needed to estimate the mean and variance of the positive part
-of a hurdle model. Such a model would keep perfect markers in the
+of a hurdle model. Such a model would keep exclusive markers in the
 detection part without an infinite log fold change. The limit is that, in
 droplet UMI data, the zeros are largely explained by NB sampling, without
 inflation [@svenssonDropletScRNAseqNot2020]. A hurdle model is then

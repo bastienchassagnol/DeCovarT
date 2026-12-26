@@ -4069,6 +4069,36 @@
       "detail_full": "G = 4, J = 2, symbolic Psi, one factor in the null space",
       "tex_line": "not cited",
       "script": "verification/sympy/check_V69_latent_factor.py"
+    },
+    {
+      "id": "V70a",
+      "claim": "The covariance of the linearised dynamics follows dSigma/dt = Xi Sigma + Sigma Xi' + Upsilon and converges to the stationary solution of V5a",
+      "kind": "exact",
+      "status": "pass",
+      "detail": "exact transition, G = 2: exponential True, derivative True, limit at decays 1 and 3 True, V5a True",
+      "detail_full": "exact transition, G = 2: exponential True, derivative True, limit at decays 1 and 3 True, V5a True",
+      "tex_line": "not cited",
+      "script": "verification/sympy/check_V70_lyapunov_dynamics.py"
+    },
+    {
+      "id": "V70b",
+      "claim": "Two networks with opposite directions share one stationary covariance",
+      "kind": "exact",
+      "status": "pass",
+      "detail": "decays 1; 1 to 2 of strength 1/2 with noises 1, 1; 2 to 1 of strength 4/9 with noises 8/9, 9/8: both give [[1/2, 1/8], [1/8, 9/16]]",
+      "detail_full": "decays 1; 1 to 2 of strength 1/2 with noises 1, 1; 2 to 1 of strength 4/9 with noises 8/9, 9/8: both give [[1/2, 1/8], [1/8, 9/16]]",
+      "tex_line": "not cited",
+      "script": "verification/sympy/check_V70_lyapunov_dynamics.py"
+    },
+    {
+      "id": "V70c",
+      "claim": "The stationary covariance is unique when the regime is stable",
+      "kind": "exact",
+      "status": "pass",
+      "detail": "G = 2: determinant of the linear map 4 tr(Xi) det(Xi), negative when both eigenvalues have a negative real part",
+      "detail_full": "G = 2: determinant of the linear map 4 tr(Xi) det(Xi), negative when both eigenvalues have a negative real part",
+      "tex_line": "not cited",
+      "script": "verification/sympy/check_V70_lyapunov_dynamics.py"
     }
   ]
 }

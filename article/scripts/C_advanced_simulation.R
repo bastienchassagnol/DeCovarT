@@ -27,7 +27,7 @@
 # Data: output/C_advanced_simulation/C_advanced_simulation_benchmark.rds (scripts/C_advanced_simulation.R,
 # 1,000 bulks per scenario) and output/C_advanced_simulation/C_advanced_simulation_lr_contrasts.rds
 # (scripts/C_advanced_simulation.R, LR intervals of the contrasts on the same
-# bulks); the derived tables are cached in output/C_advanced_simulation/fig03_panel_data.rds
+# bulks); the derived tables are cached in output/C_advanced_simulation/C_advanced_simulation_panel_data.rds
 # (FIG03_REFRESH=1 rebuilds them).
 #
 # Build, from the DeCovarT repository root:
@@ -163,7 +163,7 @@ ci_colours <- stats::setNames(ci_rows$colour, ci_rows$ci)
 cache_file <- file.path(
   "output",
   "C_advanced_simulation",
-  "fig03_panel_data.rds"
+  "C_advanced_simulation_panel_data.rds"
 )
 lr_file <- file.path(
   "output",

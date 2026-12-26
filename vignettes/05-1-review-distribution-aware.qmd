@@ -1575,7 +1575,7 @@ models (@fig-dag-mead), translated into our indices, are:
 the proportions are identifiable if and only if $\boldsymbol{\mu}$ has
 full rank and, for every partition of the genes into $t\ge2$ blocks,
 the ranks of the blocks of $\boldsymbol{\mu}$ add to more than $J$.
-**Perfect marker genes** violate the condition: rescaling the
+**Exclusive marker genes** violate the condition: rescaling the
 platform ratios of the type-$j$ markers by $1/\delta_j$, the
 proportions to $\tilde p_{ji}=\delta_jp_{ji}/\sum_\ell\delta_\ell p_{\ell i}$
 and the scale to $a_i\sum_\ell\delta_\ell p_{\ell i}$ leaves the bulk
@@ -2644,7 +2644,7 @@ mean–variance relationship of counts ([3.3, Poisson measurement](03-3-measurem
    methods propagate the uncertainty of the reference (`RNA-Sieve`,
    `MEAD`, DeCovarT's reference bootstrap) or of the proportions into
    downstream profiles (`bMIND` and `Unico` do not).
-8. **Identifiability.** Gene-wise scales with perfect markers (`MEAD`),
+8. **Identifiability.** Gene-wise scales with exclusive markers (`MEAD`),
    collinear reference means (`DeMixT`), and reference-free
    factorisations without separability (`GSNMF+`) all leave the
    proportions unidentified, whatever the sample size.

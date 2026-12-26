@@ -9,8 +9,8 @@
 %   - inst/REFERENCES.bib          (package / Quarto vignettes)
 % Software tools belong in packages.bib (see generate_packages_bib.R),
 % not in this file. Do not add vignette-local .bib files.
-% Enrich incomplete entries (default home environment): python3 scripts/curate_bibliography/bib_enrich.py
-% Clean / check with: python3 scripts/curate_bibliography/check_bibliography.py [--clean]
+% Enrich incomplete entries: uv run --project ~/.local/share/curate_bibliography python ~/.local/share/curate_bibliography/bib_enrich.py
+% Clean / check with: python3 ~/.local/share/curate_bibliography/check_bibliography.py --root . [--clean]
 
 @misc{aatbioTSAWorkFlowpng2974x12542020,
   title = {{{TSAWorkFlow}}.Png (2974\texttimes 1254)},
@@ -1515,6 +1515,17 @@
   doi = {10.1109/ieeeconf60004.2024.10943026}
 }
 
+@article{elfFastEvaluationFluctuations2003,
+  title = {Fast Evaluation of Fluctuations in Biochemical Networks with the Linear Noise Approximation},
+  author = {Elf, Johan and Ehrenberg, M\r{a}ns},
+  year = {2003},
+  journal = {Genome Research},
+  volume = {13},
+  number = {11},
+  pages = {2475--2484},
+  doi = {10.1101/gr.1196503}
+}
+
 @article{elloumiSystematicBiasGenomic2011,
   title = {Systematic Bias in Genomic Classification Due to Contaminating Non-Neoplastic Tissue in Breast Tumor Samples},
   author = {Elloumi, Fathi and Hu, Zhiyuan and Li, Yan and Parker, Joel S. and Gulley, Margaret L. and Amos, Keith D. and Troester, Melissa A.},
@@ -2565,6 +2576,17 @@
   doi = {10.1186/s13059-021-02290-6}
 }
 
+@article{johnsonAdjustingBatchEffects2007,
+  title = {Adjusting Batch Effects in Microarray Expression Data Using Empirical {{Bayes}} Methods},
+  author = {Johnson, W. Evan and Li, Cheng and Rabinovic, Ariel},
+  year = {2007},
+  journal = {Biostatistics},
+  volume = {8},
+  number = {1},
+  pages = {118--127},
+  doi = {10.1093/biostatistics/kxj037}
+}
+
 @article{jorgensenExponentialDispersionModels1987,
   title = {Exponential Dispersion Models},
   author = {J{\o}rgensen, Bent},
@@ -2864,6 +2886,17 @@
   journal = {IET Image Processing},
   volume = {13},
   doi = {10.1049/iet-ipr.2018.6513}
+}
+
+@article{lamannoRNAVelocitySingle2018,
+  title = {{{RNA}} Velocity of Single Cells},
+  author = {{La Manno}, Gioele and Soldatov, Ruslan and Zeisel, Amit and Braun, Emelie and Hochgerner, Hannah and Petukhov, Viktor and Lidschreiber, Katja and Kastriti, Maria E. and L\"{o}nnerberg, Peter and Furlan, Alessandro and Fan, Jean and Borm, Lars E. and Liu, Zehua and van Bruggen, David and Guo, Jimin and He, Xiaoling and Barker, Roger and Sundstr\"{o}m, Erik and Castelo-Branco, Gon\c{c}alo and Cramer, Patrick and Adameyko, Igor and Linnarsson, Sten and Kharchenko, Peter V.},
+  year = {2018},
+  journal = {Nature},
+  volume = {560},
+  number = {7719},
+  pages = {494--498},
+  doi = {10.1038/s41586-018-0414-6}
 }
 
 @article{lambertZeroInflatedPoisson1992,
@@ -3203,6 +3236,17 @@
   doi = {10.1080/00031305.2000.10474549}
 }
 
+@article{lopezDeepGenerativeModeling2018,
+  title = {Deep Generative Modeling for Single-Cell Transcriptomics},
+  author = {Lopez, Romain and Regier, Jeffrey and Cole, Michael B. and Jordan, Michael I. and Yosef, Nir},
+  year = {2018},
+  journal = {Nature Methods},
+  volume = {15},
+  number = {12},
+  pages = {1053--1058},
+  doi = {10.1038/s41592-018-0229-2}
+}
+
 @article{loveModeratedEstimationFold2014a,
   title = {Moderated Estimation of Fold Change and Dispersion for {{RNA-seq}} Data with {{DESeq2}}},
   author = {Love, Michael I. and Huber, Wolfgang and Anders, Simon},
@@ -3429,6 +3473,17 @@
   journal = {Nature},
   volume = {570},
   doi = {10.1038/s41586-019-1195-2}
+}
+
+@article{maugeCardamomOTMechanisticOptimal2026,
+  title = {{{CardamomOT}}: A Mechanistic Optimal Transport-Based Framework for Gene Regulatory Network Inference, Trajectory Reconstruction and Generative Modeling},
+  author = {Maug\'{e}, Yann and Ventre, Elias},
+  year = {2026},
+  journal = {PLOS Computational Biology},
+  volume = {22},
+  number = {10},
+  pages = {e1014838},
+  doi = {10.1371/journal.pcbi.1014838}
 }
 
 @article{maurerExperimentalMicrodissectionEnables2019,
@@ -4063,6 +4118,17 @@
   isbn = {0-934613-73-7}
 }
 
+@article{pedrazaNoisePropagationGene2005,
+  title = {Noise Propagation in Gene Networks},
+  author = {Pedraza, Juan M. and van Oudenaarden, Alexander},
+  year = {2005},
+  journal = {Science},
+  volume = {307},
+  number = {5717},
+  pages = {1965--1969},
+  doi = {10.1126/science.1109090}
+}
+
 @article{pengPartialCorrelationEstimation2009,
   title = {Partial {{Correlation Estimation}} by {{Joint Sparse Regression Models}}},
   author = {Peng, Jie and Wang, Pei and Zhou, Nengfeng and Zhu, Ji},
@@ -4303,6 +4369,18 @@
   journal = {BMC Systems Biology},
   volume = {7},
   doi = {10.1186/1752-0509-7-111}
+}
+
+@article{regaladoFluctuationTestGastruloid2026,
+  title = {A Fluctuation Test for Gastruloid Heterogeneity},
+  author = {Regalado, Samuel G. and Qiu, Chengxiang and Kottapalli, Sanjay and Huynh, Chau and Daza, Riza M. and Keith, Aidan and Park, Jihye and Martin, Beth K. and Chen, Wei and Liao, Hanna and Kim, Haedong and Li, Xiaoyi and Lalanne, Jean-Beno{\^i}t and Hamazaki, Nobuhiko and Domcke, Silvia and Choi, Junhong and Shendure, Jay},
+  year = {2026},
+  journal = {Cell},
+  volume = {189},
+  number = {22},
+  pages = {7139--7153},
+  issn = {0092-8674},
+  doi = {10.1016/j.cell.2026.09.057}
 }
 
 @article{reiersolIdentifiabilityLinearRelation1950,
@@ -5354,6 +5432,17 @@
   doi = {10.3389/fimmu.2015.00380}
 }
 
+@article{villaronga-luqueIntegratedMolecularphenotypicProfiling2025,
+  title = {Integrated Molecular-Phenotypic Profiling Reveals Metabolic Control of Morphological Variation in a Stem-Cell-Based Embryo Model},
+  author = {{Villaronga-Luque}, Alba and Savill, Ryan G. and {L{\'o}pez-Anguita}, Natalia and Bolondi, Adriano and Garai, Sumit and Gassaloglu, Seher Ipek and Rouatbi, Roua and Schmeisser, Kathrin and Poddar, Aayush and Bauer, Lisa and Alves, Tiago and Traikov, Sofia and Rodenfels, Jonathan and Chavakis, Triantafyllos and {Bulut-Karslioglu}, Aydan and Veenvliet, Jesse V.},
+  year = {2025},
+  journal = {Cell Stem Cell},
+  volume = {32},
+  number = {5},
+  pages = {759--777},
+  doi = {10.1016/j.stem.2025.03.012}
+}
+
 @article{voelklHIDEHierarchicalCelltype2025,
   title = {{{HIDE}}: Hierarchical Cell-Type Deconvolution},
   author = {V{\"o}lkl, Dennis and {Mensching-Buhr}, Malte and Sterr, Thomas and Bolz, Sarah and Sch{\"a}fer, Andreas and Seifert, Nicole and Tauschke, Jana and Rayford, Austin and Straume, Oddbj{\o}rn and Zacharias, Helena U and Grellscheid, Sushma Nagaraja and Beissbarth, Tim and Altenbuchinger, Michael and G{\"o}rtler, Franziska},
@@ -5918,6 +6007,18 @@
   number = {37},
   pages = {1059--1062},
   url = {https://jmlr.org/papers/v13/zhao12a.html}
+}
+
+@article{zhaoOrganoids2022,
+  title = {Organoids},
+  author = {Zhao, Zixuan and Chen, Xinyi and Dowbaj, Anna M. and Sljukic, Aleksandra and Bratlie, Kaitlin and Lin, Luda and Fong, Eliza Li Shan and Balachander, Gowri Manohari and Chen, Zhaowei and Soragni, Alice and Huch, Meritxell and Zeng, Yi Arial and Wang, Qun and Yu, Hanry},
+  year = {2022},
+  journal = {Nature Reviews Methods Primers},
+  volume = {2},
+  number = {1},
+  pages = {94},
+  issn = {2662-8449},
+  doi = {10.1038/s43586-022-00174-y}
 }
 
 @article{zhengMassivelyParallelDigital2017,

@@ -304,7 +304,8 @@ deconvolution estimates.
 Assumption A2 places every other biological source inside the cell-type
 signature: transcription kinetics, the cell cycle and a shared cell size make
 the genes of one cell type covary, and these covariances enter
-\(\boldsymbol{\Sigma}_{W,j}\).
+\(\boldsymbol{\Sigma}_{W,j}\) (Appendix~\ref{app:covariance-dynamics} explains
+how regulation produces them).
 Because \(\boldsymbol{\Sigma}_{W,j}\) is estimated on single-cell counts, it
 also carries the capture noise of the reference protocol.
 Assumption A3 reduces the technical gap between the two protocols to one
@@ -418,6 +419,43 @@ removes the remaining growth with \(n\).
 \tilde{\boldsymbol{y}}_{\cdot i}=n_{i}^{-1}\boldsymbol{S}_{W}(\boldsymbol{p})\)
 makes the small-dispersion limit in the number of cells explicit
 (Section~\ref{M-sec:inference}).
+
+\textbf{Effective number of cells.} The inverse map gives a plug-in number of
+cells, \(\hat n_{i}=\hat c_{i}^{2}/\hat\phi_{i}\), which is not a count when
+biological replicates differ. Suppose that the bulk has covariance
+\(c_{i}^{2}\boldsymbol{S}_{B}+\phi_{i}\boldsymbol{S}_{W}\), as in
+Equation~\ref{eq:four-layer} without measurement noise, and that the fit uses
+\(\boldsymbol{S}_{W}\) alone. With \(c_{i}\) and the composition known,
+\begin{equation}
+  \mathbb{E}\,\frac{1}{\hat n_{i}}
+  =\frac{1}{G}\operatorname{tr}\bigl(\boldsymbol{S}_{W}^{-1}
+  \boldsymbol{S}_{B}\bigr)+\frac{1}{n_{i}}
+  \label{eq:effective-bulk}
+\end{equation}
+(checks V48c and V47c). The harmonic mean of \(\hat n_{i}\) therefore never
+exceeds \(G/\operatorname{tr}(\boldsymbol{S}_{W}^{-1}\boldsymbol{S}_{B})\),
+however many cells the bulk holds. As \(n_{i}\) grows, \(1/\hat n_{i}\)
+converges in law to
+\(\boldsymbol{z}^{\top}\boldsymbol{S}_{W}^{-1}\boldsymbol{z}/G\), with
+\(\boldsymbol{z}\sim\mathcal{N}(\mathbf{0},\boldsymbol{S}_{B})\), so
+\(\hat n_{i}\) measures the variation between replicates rather than the size
+of the bulk. The gastruloids show it: \(\hat n_{i}\) lies between 0.6 and 1.9
+(Appendix~\ref{app:three-intervals}), although each bulk pools 96 gastruloids
+seeded with 300 cells \cite{suppingerMultimodalCharacterizationMurine2023},
+about 28,800 cells. Averaging over the cells therefore makes up less than 0.01\%
+of the fitted variance, and \(\hat\phi_{i}\) measures the variation between
+batches and the gap between the two protocols.
+% Suppinger et al. 2023, pp. e4 (300 cells per well) and e6 (96 gastruloids per
+% batch). n_hat = phi_hat / a_hat^2 from DeCovarT_reproducibility,
+% output/early_wnt_inference/nuisance_profile.csv (variance_scale,
+% platform_scale_a), range 0.601 to 1.947; share (1/n)/(1/n_hat) = n_hat/28,800,
+% at most 6.8e-5
+This number concerns the cells of the bulk; the effective number
+of Equation~\ref{eq:effective-cells} concerns those of the reference.
+\todo[inline]{[CHECK] once the \texttt{SimBu} simulation on tumour samples is
+available, compare \(\hat n_{i}\) with the number of cells summed, which is
+known there. Without a gap between protocols or a batch effect, the two should
+be close, up to the effect of shrinkage on \(\hat\phi_{i}\)}
 
 \subsubsection{Estimand: cell fractions, transcript fractions and cell sizes}
 \label{sec:estimand}
@@ -761,6 +799,47 @@ and the analytic rule \cite{schäferShrinkageApproachLargescale2005}.
 Resampling the bulk samples is no alternative here: with three bulks per arm, a
 bootstrap over bulks takes ten distinct values.
 
+\textbf{Reading the spectrum: structure and stability.}
+Two summaries of the eigenvalues \(\omega_{1},\dots,\omega_{G}\) of the
+within-type correlation matrix describe what \(\lambda\) changes.
+The effective rank counts the directions that carry the variance.
+Its entropic version is \(\exp(-\sum_{k}\tilde\omega_{k}\log\tilde\omega_{k})\),
+with \(\tilde\omega_{k}=\omega_{k}/G\): the exponential of the von Neumann
+entropy of the matrix scaled to unit trace.
+The participation ratio, \((\sum_{k}\omega_{k})^{2}/\sum_{k}\omega_{k}^{2}\),
+gives more weight to the largest eigenvalues.
+Both equal \(G\) for uncorrelated genes and 1 for a single direction (checks
+V49f and V21b).
+\texttt{Unico} uses the same entropy on another matrix, the correlation between
+cell types of one gene, and only to stratify genes
+\cite[pp.~19--20]{chenUnicoUnifiedModelCell2025}.
+Neither rank involves the product of the eigenvalues, which gives the
+log-determinant of the likelihood.
+
+The effective rank must be compared with that of independent genes measured on
+the same number of cells, not with \(G\).
+For the participation ratio, this null value is approximately
+\(G/\{1+(G-1)/(C_{j}-1)\}\) (check V49g).
+In the four gastruloid cell types with more than 1000 cells, the entropic rank
+is 44 to 59\% of its null value, and the participation ratio 2 to 7\%: a few
+directions carry a large share of the correlations.
+% review-decovart-bastien-elias-marielle-anais/data/effective_rank.csv,
+% lambda = 0: Epiblast 48 h, Primitive streak 72 h, Caudal mesoderm and
+% Pre-somitic mesoderm 96 h
+These spectra come from a copy of the data that lacks 2, 35 and 39 genes of the
+panels at 48, 72 and 96\,h.
+
+The condition number, the ratio of the largest to the smallest eigenvalue,
+describes instead the stability of the inverse
+(Appendix~\ref{app:mle-geometry} reads it on the Hessian).
+Without shrinkage, it is infinite for every gastruloid cell type except the
+epiblast at 48\,h (2341).
+At \(\lambda=0.5\), it lies between 167 and 775 in the ten types with at least
+36 cells, and reaches 1312 in the somite differentiation front (29 cells).
+Shrinkage therefore trades structure for stability: at \(\lambda=1\) the
+condition number is 1, but the effective rank equals \(G\) and the correlations
+are lost.
+
 \textbf{Invertibility of the bulk covariance.}
 The bulk covariance can be invertible when every cell-type covariance
 is singular: for positive semi-definite matrices and positive proportions, the
@@ -848,6 +927,28 @@ Inverting the Schur complement rather than \(\boldsymbol{H}_{pp}\) widens the
 intervals by exactly the uncertainty of the scale factors: the profile
 likelihood-ratio and Wald intervals of Step~4 (Section~\ref{M-sec:inference})
 carry the cost of estimating \(c\) and \(\phi\).
+
+\textit{The information split survives the profiling.}
+For the model of Equation~\ref{M-eq:model}, \(I_{c\phi}=0\), \(\mathbf{I}_{pc}\)
+comes from the mean alone and \(\mathbf{I}_{p\phi}\) from the covariance alone.
+Item~3 then separates into
+\begin{equation}
+  \mathbf{I}_{pp}-\mathbf{I}_{p\eta}\mathbf{I}_{\eta\eta}^{-1}
+  \mathbf{I}_{\eta p}
+  =\Bigl[\mathbf{I}^{\mathrm{Mah}}_{pp}
+    -\frac{\mathbf{I}_{pc}\mathbf{I}_{cp}}{I_{cc}}\Bigr]
+  +\Bigl[\mathbf{I}^{\mathrm{cov}}_{pp}
+    -\frac{\mathbf{I}_{p\phi}\mathbf{I}_{\phi p}}{I_{\phi\phi}}\Bigr],
+  \label{eq:split-profiled}
+\end{equation}
+with \(I_{p_{j}\phi}=\operatorname{tr}(\boldsymbol{S}_{W}^{-1}
+\boldsymbol{\Sigma}_{W,j})/(2\phi)\) and \(I_{\phi\phi}=G/(2\phi^{2})\) (checks
+V57h and V48d).
+The Mahalanobis term pays for the estimation of \(c\) only, and the
+covariance-derivative term for that of \(\phi\) only.
+The second cost vanishes along every contrast of proportions when
+\(\operatorname{tr}(\boldsymbol{S}_{W}^{-1}\boldsymbol{\Sigma}_{W,j})\) is the
+same for all cell types (check V57i).
 
 \begin{remark}[Invertibility of the bulk covariance]
 The theorem, and every inverse of \(\boldsymbol{S}_{W}(\boldsymbol{p})\), needs
@@ -1960,6 +2061,19 @@ and \(t\) or \(F\) quantiles replace normal and \(\chi^{2}\) quantiles when
 \(n_{i}\), and it dominates once \(n_{i}\gg C_{j}\). The reference bootstrap
 (Appendix~\ref{app:mle-boundary}) propagates that error.
 
+\textbf{Independent genes are not a conservative assumption.} An interval that
+treats the genes as independent is not always too wide. Take one coefficient
+with loadings \(\boldsymbol{x}\) on the genes, a covariance
+\(\boldsymbol{\Sigma}\) and its diagonal \(\boldsymbol{D}\). The true variance
+of the estimate, divided by the reported one, is
+\(\boldsymbol{x}^{\top}\boldsymbol{D}^{-1}\boldsymbol{\Sigma}\boldsymbol{D}^{-1}
+\boldsymbol{x}/\boldsymbol{x}^{\top}\boldsymbol{D}^{-1}\boldsymbol{x}\). For two
+genes of equal variance and correlation \(\varrho\), this ratio is
+\(1+\varrho\) when the coefficient moves both means in the same direction, and
+\(1-\varrho\) when it moves them in opposite directions (checks V48f, V47g and
+V25c). A positive correlation therefore makes the interval too narrow in the
+first case and too wide in the second.
+
 \textbf{Population-level covariance.} The population-level covariance
 \(\sum_{j}p_{j}^{2}\boldsymbol{\Sigma}_{j}\) has no index parameter. For that
 covariance, only the replicate limit of Proposition~\ref{pr:mle-regularity} is
@@ -2561,7 +2675,8 @@ Variation between gastruloids is then mixed into
 \(\boldsymbol{\Sigma}_{W,j}\) and cannot be separated from the variation
 between cells.
 At 72 and 96\,h the reference is one batch, so variation between batches is not
-seen at all; at 48\,h it holds two batches, from two cell lines.
+seen at all; at 48\,h it holds two batches, from two cell lines, neither of
+which is the line of the bulk samples (Appendix~\ref{app:gastruloid-panels}).
 % Suppinger et al. 2023, STAR Methods, pp. e3-e5 (collection sizes; 12,000 cells
 % sorted per sample); batches: DeCovarT_reproducibility, chapter 2
 Equation~\eqref{eq:effective-cells} can therefore serve for a sensitivity
@@ -3848,9 +3963,11 @@ between lineages.
 On the contrast between CT3 and CT4, \texttt{DeCovarT} reaches 0.099 against
 0.128 for GLS; between CT1 and CT2, 0.141 against 0.341, for a Cramér--Rao gain
 of 3.26.
-At the balanced composition C1, the barycentre towards which \texttt{MEAD}
-shrinks its estimates, \texttt{MEAD} has a lower RMSE than \texttt{DeCovarT}
-between CT1 and CT2 (ratio down to 0.31).
+At the balanced composition C1, \texttt{MEAD} has a lower RMSE than
+\texttt{DeCovarT} between CT1 and CT2 (ratio down to 0.31): its mean estimates
+of these two proportions stay between 0.23 and 0.32 whatever the composition,
+close to their true value of 0.25 in C1 only.
+% C_advanced_simulation_benchmark.rds, monte_carlo, EEV, n = 4000, C1 to C4
 Over the 36 scenarios at that correlation, the RMSE of \texttt{DeCovarT} on the
 within-lineage contrasts is 0.87 to 1.14 times the Cramér--Rao standard
 deviation of the full model, and that of GLS 0.56 to 1.05 times the bound of the
@@ -3869,6 +3986,58 @@ The gain shrinks as the number of cells grows, because the Mahalanobis term
 grows with that number and the covariance-derivative term does not.
 Biologically, the gain concerns sister cell types within a lineage, and it is
 largest for bulks of few cells, such as small biopsies or single organoids.
+
+\textbf{Bias of \texttt{MEAD}.}
+\texttt{MEAD} is the only method of the benchmark with released code that uses
+the gene--gene covariance, so we compare its error with that of
+\texttt{DeCovarT} as the bulk holds more cells (Supplementary
+Table~\ref{tab:mead-bias}).
+At the unbalanced compositions, the mean absolute bias falls to 0.029 or less at
+4000 cells for all the compared methods except \texttt{MEAD} and
+\texttt{CIBERSORT}.
+The bias of \texttt{MEAD} is 0.128 at 250 cells and 0.142 at 4000, and that of
+\texttt{DeCovarT} at most 0.003.
+Over the four compositions, the mean width of the native 95\% interval of
+\texttt{MEAD} falls from 0.69 to 0.49, and its coverage from 0.87 to 0.77,
+because the interval narrows around a biased estimate.
+The profile likelihood-ratio interval of \texttt{DeCovarT} narrows from 0.24 to
+0.12, with a coverage of 0.94 to 0.95.
+At the balanced composition, in contrast, \texttt{MEAD} is nearly unbiased
+(0.013 at 4000 cells) and its RMSE is close to that of \texttt{DeCovarT} (0.041
+against 0.038).
+We have not established the cause of this bias.
+Two features of our design may contribute: the four pseudo-individuals given to
+\texttt{MEAD}, and a reference whose moments are exact
+(Appendix~\ref{app:competitors}).
+
+\begin{table}[tbp]
+  \centering
+  \caption{Bias and RMSE of the cell-type proportions against the number of
+    cells per bulk, in the advanced simulation.
+    Sister cell types with different covariances (EEV), unbalanced compositions
+    C2 to C4; absolute bias and RMSE averaged over the four proportions, the
+    numbers of genes, the correlations between sister mean signatures and the
+    compositions; 1000 bulks per scenario. \texttt{DECALS} is our
+    re-implementation.}
+  \label{tab:mead-bias}
+  \small
+  \begin{tabular}{@{}lcccccc@{}}
+    \toprule
+     & \multicolumn{3}{c}{Bias} & \multicolumn{3}{c}{RMSE} \\
+    \cmidrule(lr){2-4}\cmidrule(l){5-7}
+    Method & 250 & 1000 & 4000 & 250 & 1000 & 4000 \\
+    \midrule
+    \texttt{DeCovarT} & 0.003 & 0.003 & 0.002 & 0.065 & 0.048 & 0.032 \\
+    GLS (oracle) & 0.030 & 0.010 & 0.002 & 0.119 & 0.069 & 0.037 \\
+    \texttt{RNA-Sieve} & 0.029 & 0.010 & 0.003 & 0.131 & 0.075 & 0.040 \\
+    \texttt{MuSiC} & 0.035 & 0.013 & 0.003 & 0.135 & 0.079 & 0.043 \\
+    \texttt{DECALS} & 0.035 & 0.013 & 0.003 & 0.136 & 0.081 & 0.045 \\
+    \texttt{SCDC} & 0.090 & 0.060 & 0.029 & 0.243 & 0.195 & 0.131 \\
+    \texttt{MEAD} & 0.128 & 0.137 & 0.142 & 0.183 & 0.159 & 0.149 \\
+    \texttt{CIBERSORT} & 0.202 & 0.207 & 0.197 & 0.271 & 0.241 & 0.213 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
 
 \begin{figure*}[tp]
   \centering
@@ -4098,6 +4267,43 @@ The matched classes keep 2, 7 and 9 cell types at the three times, with 1,281,
 At 96\,h, caudal mesoderm is scored with the matched classes (96 cells) but not
 with every class (19 cells).
 
+\textbf{Cell lines of the reference and of the bulk samples.}
+The reference comes from two reporter lines of mouse embryonic stem cells, B-S
+and SBR: both at 48\,h, SBR alone at 72\,h and B-S alone at 96\,h.
+The bulk samples come from a third line, Embryomax 129sv/ev
+\cite{suppingerMultimodalCharacterizationMurine2023}.
+% Suppinger et al. 2023, Cell Stem Cell 30:867-884. Bulk line: p. e6 (PDF
+% p. 25), "Bulk RNA sequencing - sample preparation", second sentence, lines
+% 2-3: "96 gastruloids were grown as described above from mESCs (Embryomax
+% 129sv/ev)"; p. e2 (PDF p. 21), Key resources table, "129sv/ev", laboratory
+% of Denis Duboule, "CMTI-1, Embryomax". Reference lines: p. e3 (PDF p. 22),
+% SBR "if not stated otherwise".
+Line and time are therefore confounded in the reference, and the line of the
+bulk samples is never in it.
+Any difference between lines enters the fit as a mismatch between the reference
+and the bulk, which our intervals do not cover.
+
+\textbf{Why gastruloids of one line differ.}
+Gastruloids grown from single founder cells differ in composition, and this
+variation is largely inherited from the state of the founder cell rather than
+acquired during culture \cite{regaladoFluctuationTestGastruloid2026}.
+% Regalado et al. 2026, pp. 2-3 and 12
+Culture conditions add to it in organoids: the batch and the quality of the
+starting cells, the medium, and undefined matrices such as Matrigel, whose
+composition changes between lots \cite{zhaoOrganoids2022}.
+% Zhao et al. 2022, p. 12
+The pooled reference cannot measure this variation
+(Appendix~\ref{app:two-step}).
+A dataset that tags each structure separately could: Villaronga-Luque et
+al.\ profiled 24 to 72 individual structures per day from day~2 to day~5
+\cite{villaronga-luqueIntegratedMolecularphenotypicProfiling2025}, from which
+the covariance between gastruloids \(\boldsymbol{\Sigma}_{B,j}\) of
+Equation~\ref{eq:four-layer} could be estimated.
+% Villaronga-Luque et al. 2025, p. 4: 72, 48, 24 and 24 structures (MULTI-seq)
+\todo[inline]{[CHECK] with Marielle and Anaïs: the reading of the three
+references on the variation between gastruloids, and whether the
+Villaronga-Luque data suit this estimation}
+
 \textbf{Cell types compared between the two arms.}
 For each reference, Figure~\ref{M-fig:gastruloid}k compares the cell types whose
 estimated proportion exceeds \(10^{-6}\) in all six bulk samples of a time.
@@ -4196,7 +4402,7 @@ second-generation methods, with page references.
 Genes with the same mean in every cell type carry no information on the
 composition through the means, and add noise.
 We also remove genes that are absent from one cell type, although they look like
-perfect markers.
+exclusive markers.
 Their variance in that type is zero, so the within-type covariance is singular
 and their correlations are undefined; shrinkage cannot repair this, because it
 keeps the variances.
@@ -4207,6 +4413,47 @@ of every scored type, with a positive variance in each.
 The panel then holds every gene that passes the omnibus test at a false
 discovery
 rate of 5\%; we do not rank genes by effect size.
+
+\textbf{What the gate costs.}
+An exclusive marker is a very informative gene.
+With mean \(m\) and variance \(s\) per cell in its cell type, it brings the
+information \(n_{i}m^{2}/(p_{ji}s)+1/(2p_{ji}^{2})\) on the proportion
+\(p_{ji}\) of that type when the scale factors are known (checks V48g and V49i),
+so removing it costs most for rare cell types.
+In the gastruloid reference, the gate mostly removes another kind of gene, those
+missing from a single cell type, mainly the rarest one of each time: 3872
+genes are missing only from the 36 naïve cells at 48\,h, 2362 only from the 66
+naïve cells at 72\,h, and 2171 only from the 29 cells of the somite
+differentiation front at 96\,h.
+% review-decovart-bastien-elias-marielle-anais/data/gate_losses.csv, column
+% absent_in; cell_counts.csv
+This pattern suggests a low detection power in rare types rather than a true
+absence.
+
+\textbf{When an exclusive marker breaks the likelihood.}
+Let the proportion of its cell type tend to zero.
+The profile log-likelihood is unbounded above only if the bulk count of the
+marker is exactly zero; for any positive count it tends to \(-\infty\), and the
+marker keeps the estimate away from the face (check V49j).
+
+\textbf{Exclusive markers and gene-wise platform ratios.}
+\texttt{MEAD} gives each gene a free ratio between platforms, and its
+identifiability condition \cite[Theorem~1]{xieStatisticalInferenceCell2026}
+fails when every gene is an exclusive marker.
+% Xie, Gui and Wang 2026, Theorem 1, p. 7, and the counter-example that follows
+Multiplying the ratios of the markers of each type by one constant, and dividing
+the proportion of that type by the same constant before renormalising, leaves
+the mean of the bulk unchanged (check V47d).
+\texttt{DeCovarT} has one capture ratio per bulk sample and does not meet this
+problem; its reason for removing these genes is the zero variance.
+
+\textbf{An alternative to the gate.}
+A floor on the variance would keep these genes.
+With a \(\mathrm{Gamma}(\alpha,\beta)\) prior on the expression rate and a total
+exposure \(L\) of the cells of one type, a gene without any count has posterior
+mean \(\alpha/(\beta+L)\) instead of zero (checks V47f and V49a), which gives a
+positive Poisson variance.
+The floor would then depend on the prior, and we have not implemented it.
 
 \textbf{Count model.}
 For the remaining genes, an omnibus test asks whether the mean differs between
@@ -4526,6 +4773,40 @@ one protocol than under the other.
 Three batches per arm determine \(\tau_{d}\) poorly, however, and its estimate
 can be zero.
 
+\textbf{Integration over the batches.}
+The integral has a closed form only if the profile log-likelihood of each bulk
+sample is quadratic in \(\boldsymbol{\rho}_{i}\): a Gaussian law of covariance
+\(\boldsymbol{U}_{i}\) around the estimate, convolved with the law of the
+batches, has covariance \(\boldsymbol{U}_{i}+\tau_{d}^{2}\mathbf{I}\) (checks
+V61a and V61b).
+This approximation fails near a face, where the profile log-likelihood is
+skewed.
+Laplace's method replaces the integrand by a Gaussian at its own mode
+\cite{tierneyAccurateApproximationsPosterior1986}; it equals the closed form
+when the profile is quadratic (check V61c).
+Adaptive Gauss--Hermite quadrature places \(k\) nodes per dimension around that
+mode \cite{pinheiroApproximationsLogLikelihoodFunction1995}; one node gives
+Laplace's method, and \(k\) nodes integrate exactly polynomials up to degree
+\(2k-1\) against the Gaussian weight (check V61d).
+
+The function \texttt{fit\_composition\_groups()} offers the closed form and a
+quadrature on fixed nodes, which we use here.
+The nodes of each bulk sample are placed once on
+\(\mathcal{N}(\hat{\boldsymbol{\rho}}_{i},\boldsymbol{U}_{i})\), by a
+Gauss--Hermite rule or a quasi-random sequence, or on a wider Gaussian law when
+the estimate lies on a face.
+They are reweighted for every value of \(\boldsymbol{\beta}_{d}\) and
+\(\tau_{d}\), so the profile log-likelihood is
+evaluated once per node.
+The rule is accurate as long as the integrand keeps its mass among these nodes,
+hence when \(\boldsymbol{\beta}_{d}\) is not far from
+\(\hat{\boldsymbol{\rho}}_{i}\) in units of \(\boldsymbol{U}_{i}\).
+% R/03_05_single_cell_group_inference.R: integration_nodes_single_cell(),
+% log_marginal_single_cell() (closed form, Laplace and adaptive, one bulk)
+\todo[inline]{[CHECK] integration error of the fixed nodes against the adaptive
+rule, on the gastruloid refits. The first comparison
+(\texttt{sandbox\_choice.csv}) exceeds its tolerance of 0.05}
+
 \textbf{Intervals.}
 Panel~b of Supplementary Figure~\ref{fig:gastruloid-appendix} compares three
 95\% intervals for the change of each cell type between the two arms, on the
@@ -4535,6 +4816,38 @@ The Welch \(t\) interval uses the centred log-ratios of the three bulk samples
 of
 each arm, and ignores the precision of each estimate.
 Figure~\ref{M-fig:gastruloid}k keeps the profile likelihood-ratio interval.
+
+\textbf{Depth, RNA content or composition.}
+The two scale factors are fitted in each bulk sample, so a change of sequencing
+depth between the arms cannot pass for a change of composition.
+Their estimates also say what differs between the arms.
+The mean scale factor \(\hat c_{i}\) should follow the depth of the library
+divided by the mean RNA content of its cells.
+Between the early pulse and the control, that quotient changes by a factor of
+1.01, 1.13 and 0.76 at 48, 72 and 96\,h, and \(\hat c_{i}\) by 1.02, 1.12 and
+0.63.
+At 96\,h the depth is the same within 4\%, but the ectopic pluripotent cells,
+half of the early-pulse composition, hold 21,300 UMIs on average, against 13,900
+for the pre-somitic mesoderm.
+Every library starts from the same 1,000\,ng of RNA
+\cite{suppingerMultimodalCharacterizationMurine2023}.
+% Suppinger et al. 2023, STAR Methods, p. e6
+If the UMI totals follow the RNA content, this amount comes from fewer cells in
+the early pulse, which explains part of the fall.
+% DeCovarT_reproducibility: c_hat = phi_hat / a_hat from
+% output/early_wnt_inference/nuisance_profile.csv; depth = column sums of
+% GSE229386_AllHTSeqCountsWithGeneNames.txt.gz; RNA content = mean UMI total per
+% cell type and time (output/feature_selection/tier_01/scored_slots.rds) weighted
+% by p_newton of estimates_newton.csv; ratios of geometric means over the three
+% batches of each arm: depth 1.00, 1.17, 0.96; RNA content 0.99, 1.04, 1.26
+
+The effective number of cells \(\hat n_{i}\) (Equation~\ref{eq:effective-bulk})
+is lower in the early pulse at every time: 1.0 to 1.2 against 1.3 to 1.4 at
+48\,h, 1.1 against 1.3 at 72\,h, and 0.6 to 0.7 against 1.4 to 1.9 at 96\,h.
+In our reading, the early-pulse bulk samples follow the reference less closely,
+because the reference holds no early-pulse cells.
+These comparisons are descriptive: with three batches per arm, we do not test
+them.
 
 % =========================================================================
 
@@ -4595,30 +4908,40 @@ biological part belongs to the tissue.
 Shrinkage damps the biological and the technical correlations alike.
 Supplementary Table~\ref{tab:count-layers} gives the fate of each layer.
 
-\begin{table}[tbp]
+\begin{table*}[tbp]
   \centering
   \caption{Layers of a complete count model of the reference and of the bulk,
-  and
-    their treatment in \texttt{DeCovarT}.}
+    their origin, the term that each adds to the covariance, and their treatment
+    in \texttt{DeCovarT}. Every layer but the last is linear in the
+    proportions.}
   \label{tab:count-layers}
   \small
-  \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X
+      l>{\raggedright\arraybackslash}X
       >{\raggedright\arraybackslash}X@{}}
     \toprule
-    Layer & Treatment \\
+    Layer & Origin & Term in the covariance & Treatment \\
     \midrule
-    Expression, \(\boldsymbol{\Sigma}^{\lambda}_{j}\) & kept, in
+    Expression, \(\boldsymbol{\Sigma}^{\lambda}_{j}\) & biological & dense:
+      bursts on the diagonal, regulation off it & kept, in
       \(\boldsymbol{\Sigma}_{W,j}\) \\
-    Biological size of the cell & kept, not separated \\
-    Technical size of the cell & kept, although it is not biology \\
-    Capture of each gene & assumed equal in both protocols, up to one factor per
-      bulk \\
-    Sampling noise of the reference & kept, although it is not in the bulk \\
-    Sampling noise of the bulk & neglected: deep libraries \\
-    Variation between donors & absent: one reference sample \\
+    Basins inside a cell type & biological & low rank: the spread between the
+      means of the basins & kept, with the shares of the reference \\
+    Size of the cell, biological part & biological & rank one, along the mean
+      & kept, not separated \\
+    Size of the cell, technical part & technical & rank one, along the mean
+      & kept, although it is not biology \\
+    Capture of each gene & technical & rescales rows and columns & assumed equal
+      in both protocols, up to one factor per bulk \\
+    Sampling noise of the reference & technical & diagonal & kept, although it is
+      not in the bulk \\
+    Sampling noise of the bulk & technical & diagonal & neglected: deep
+      libraries \\
+    Variation between donors & biological & dense, quadratic in the proportions
+      & absent: one reference sample \\
     \bottomrule
   \end{tabularx}
-\end{table}
+\end{table*}
 
 \textbf{Tractable count models.}
 The count laws already used for deconvolution carry no gene--gene covariance of
@@ -4646,6 +4969,111 @@ The counts of one experiment determine \(\nu\), not its two factors.
 Spike-ins, ambient RNA or pooled RNA give \(\nu^{\mathrm{tech}}\), and make the
 biological part identifiable.
 Without them, any split is an assumption.
+
+\subsubsection{What makes the genes of a cell type covary}
+\label{app:covariance-dynamics}
+
+\textbf{Three biological sources, then the measurement.}
+The expression of a gene varies between the cells of one type for three reasons
+\cite{pedrazaNoisePropagationGene2005}: its own random bursts (intrinsic noise),
+the fluctuations of its regulators (transmitted noise), and factors shared by
+all genes, such as the phase of the cell cycle and the RNA content (extrinsic
+noise).
+% Pedraza and van Oudenaarden 2005, abstract (PubMed 15790857): intrinsic
+% fluctuations, transmitted noise from upstream genes, global noise
+In Equation~\ref{eq:count-covariance}, the RNA content enters through
+\(\nu^{\mathrm{bio}}\) and the other sources through
+\(\boldsymbol{\Sigma}^{\lambda}_{j}\).
+Capture and sequencing come last, and add the technical layers of Supplementary
+Table~\ref{tab:count-layers}.
+
+\textbf{From regulation to covariance.}
+Near a stable regime of the regulatory network, the dynamics are almost linear,
+and the covariance of their fluctuations follows
+\cite{elfFastEvaluationFluctuations2003}
+\begin{equation}
+  \frac{\mathrm{d}\boldsymbol{\Sigma}^{\lambda}_{j}}{\mathrm{d}t}=
+  \boldsymbol{\Xi}_{j}\boldsymbol{\Sigma}^{\lambda}_{j}+
+  \boldsymbol{\Sigma}^{\lambda}_{j}\boldsymbol{\Xi}_{j}^{\top}+
+  \boldsymbol{\Upsilon}_{j}
+  \label{eq:covariance-dynamics}
+\end{equation}
+(check V70a).
+% Elf and Ehrenberg 2003, abstract (PubMed 14597656): stationary solution of the
+% linear noise approximation
+Off its diagonal, \(\boldsymbol{\Xi}_{j}\) holds the regulation: the effect of
+gene \(h\) on gene \(g\).
+On its diagonal, it holds \(-k^{\mathrm{dec}}_{g}\), with
+\(k^{\mathrm{dec}}_{g}\) the net decay of the gene: its degradation minus its
+self-activation.
+The matrix \(\boldsymbol{\Upsilon}_{j}\) is the intensity of the intrinsic
+noise.
+At the stationary state the left-hand side is zero, and
+Equation~\ref{eq:covariance-dynamics} becomes the \emph{Lyapunov equation}: the
+noise that enters balances what the network damps.
+Its solution is unique when the regime is stable (check V70c, for two genes).
+For a single gene, the variance divided by the mean is one without bursts, and
+one plus the mean burst size with bursts (check V25a).
+
+\textbf{Regulation spreads intrinsic noise, not measurement noise.}
+Suppose that gene 1 activates gene 2.
+The Lyapunov equation gives them the covariance
+\(\Xi_{21}\Upsilon_{11}/\{2k^{\mathrm{dec}}_{1}(k^{\mathrm{dec}}_{1}+
+k^{\mathrm{dec}}_{2})\}\) (check V5a): the intrinsic noise of the regulator
+reaches its target.
+The slower the two genes decay, the larger this covariance.
+Sampling noise, in contrast, is added after the dynamics, gene by gene, and
+stays on the diagonal (check V9a).
+
+\textbf{Why the covariance differs between cell types.}
+Regulation is non-linear: the effect of a regulator depends on its level and on
+that of its target.
+The same network, linearised around the mean of another cell type, therefore has
+another \(\boldsymbol{\Xi}_{j}\) and another covariance.
+In our reading, this is one biological origin of the covariance-derivative term
+of the Fisher information (Appendix~\ref{app:contrast-information}).
+\texttt{DeCovarT} needs the covariance, not the network, and could not recover
+the network: gene 1 activating gene 2, or the reverse, can give the same
+covariance (check V70b).
+
+\textbf{Limit: cells that change fate.}
+The eigenvalue of \(\boldsymbol{\Xi}_{j}\) closest to zero sets the slowest
+return to the regime.
+As it tends to zero, the variance diverges along one direction, and the genes
+of that direction become strongly correlated.
+For two genes that activate each other equally, the correlation tends to one
+(check V25d).
+This mechanism underlies the critical transitions of
+Appendix~\ref{app:dynamic-potency}.
+The Lyapunov equation no longer holds there, and the covariance depends on the
+time of sampling.
+
+\textbf{How large the shared size is.}
+For two genes that share no regulation, the covariance divided by the product of
+the means equals \(\nu\) (check V9b).
+If most pairs of genes are in that case, the mode of this ratio over the pairs
+estimates \(\nu\) \cite{fangExtrinsicBiologicalStochasticity2025}.
+% Fang and Pachter 2025, eq. 5 and p. 5
+Removing the whole of \(\nu\), as the depth correction in the code of
+\texttt{CardamomOT} does \cite{maugeCardamomOTMechanisticOptimal2026}, suits a
+single-cell RNA-seq dataset, in which every cell has its own size.
+% code of CardamomOT, version 2.0.0: per-cell depth on Poisson genes, applied
+% only when depth explains more than half of the within-group correlation
+It does not suit a bulk sample, which sums cells of every size and keeps their
+biological part \(\nu^{\mathrm{bio}}\).
+
+\textbf{Basins inside a cell type.}
+One network can have several stable regimes, and a cell type then holds several
+\emph{basins}, one per regime.
+The spread between their means adds a term to \(\boldsymbol{\Sigma}_{W,j}\)
+(check V26c).
+This term does no harm when the basins have the same shares in the reference and
+in the bulk.
+Otherwise the mean signature of the type shifts, the composition is biased, and
+the intervals do not cover that error.
+The remedy is to split the type into its basins.
+Genes whose law has two modes would reveal them, but \texttt{DeCovarT} does not
+run this check.
 
 % === E2 ===
 \subsection{E2- Count noise and misspecification}
@@ -4704,8 +5132,13 @@ The first layer is quadratic in the proportions, because all the cells of a type
 share the deviation of their replicate; the second is linear, because cells are
 independent (check V47c).
 Since \(c_{i}^{2}/\phi_{i}=n_{i}\), the first layer dominates in a bulk of many
-cells, and it does not average out: intervals that ignore it keep narrowing as
+cells, and it does not average out.
+Intervals that ignore it, and take \(\phi_{i}\) as known, keep narrowing as
 cells are added (Appendix~\ref{app:overconfidence}).
+With \(\hat\phi_{i}\) fitted, as in \texttt{DeCovarT}, they stop narrowing
+(Equation~\ref{eq:effective-bulk}), but they still use the shape of
+\(\boldsymbol{\Sigma}_{W,j}\) for a variation that follows
+\(\boldsymbol{\Sigma}_{B,j}\).
 The population-level model of Appendix~\ref{app:population-model} keeps the
 first
 layer only, \texttt{DeCovarT} the second only.
@@ -4746,7 +5179,7 @@ The profile likelihood-ratio intervals of \texttt{DeCovarT} rely on the
 checked by simulation from a count model.
 
 % === E3 ===
-\subsection{E3- Two extensions: a lineage constraint and latent factors}
+\subsection{E3- Extensions: lineages, latent factors, distant references}
 \label{app:lineage-latent}
 
 \textbf{Lineage constraint.}
@@ -4904,6 +5337,62 @@ Covariances estimated on cells divided by their total count raised the RMSE from
 % "raw | shrinkage | free" and "size-normalised | shrinkage | free"
 Those pseudo-bulks sum held-out cells of the reference itself, so their size
 variation is exactly that of the raw covariance, which may explain the loss.
+
+\subsubsection{Perspective: aligning a distant reference}
+\label{app:distant-reference}
+
+\textbf{When two scale factors are not enough.}
+With an embryo atlas in place of the gastruloid reference, the error of
+\texttt{DeCovarT} rises from 0.036 to 0.31 at 96\,h
+(Section~\ref{M-sec:res-gastruloid}).
+Two scale factors per bulk sample cannot absorb shifts that differ from gene to
+gene.
+One remedy drops the shifted genes: \texttt{MuSiC2} removes, over several
+iterations, the genes whose expression within a cell type differs between the
+two conditions \cite{fanMusic2CellTypeDeconvolution2022}.
+% Fan et al. 2022, pp. 2-3 (steps 1 and 2)
+Other methods keep the genes and correct the shift, on the counts or in a latent
+space.
+We have tested none of them.
+
+\textbf{On the counts, gene by gene.}
+\texttt{ComBat} estimates an additive and a multiplicative batch effect per
+gene, by empirical Bayes \cite{johnsonAdjustingBatchEffects2007}.
+% additive and multiplicative: as described by Zhang 2025, p. 1
+\texttt{CIBERSORTx} applies it between the bulk samples and their reconstruction
+from a first estimate of the composition \cite{newmanDeterminingCellType2019}.
+% Newman et al. 2019, Methods, "B-mode" (p. 12 of the PDF)
+A multiplicative correction keeps the mixture linear, but this route costs about
+\(2G\) parameters.
+Fitted without constraint on the bulk samples to deconvolve, they can absorb the
+composition itself.
+
+\textbf{In a shared latent space.}
+\texttt{scVI} describes a cell by about ten latent variables and gives the batch
+to its decoder, so that the cells of two datasets share one space
+\cite{lopezDeepGenerativeModeling2018}.
+% Lopez et al. 2018, author manuscript, pp. 3 and 5
+A shift along \(q\) latent directions leaves the other \(G-q\) directions to the
+residuals, hence more degrees of freedom.
+However, the decoder is not linear, so the proportions of a mixture are no
+longer mixing weights in that space (Appendix~\ref{app:review-deep}).
+
+\textbf{A linear compromise.}
+The latent factors above would keep both advantages.
+The shift between the two contexts would be a random vector carried by a few
+loadings, estimated on the single cells of both contexts.
+It would add a low-rank term to the bulk covariance, as the factors of
+Equation~\ref{eq:latent-covariance} do, and leave the mixture linear and the
+law Gaussian.
+Its loadings must point away from the mean signatures: a term inside their span
+leaves the estimate unchanged and only adds to its variance (check V69b).
+
+\textbf{What alignment cannot do, and how to test it.}
+No correction creates a missing cell type, and no atlas class matches the
+pluripotent states of the gastruloids.
+The gastruloids nonetheless offer a test: align the atlas, deconvolve the
+control bulk samples, and compare the result with the proportions of the matched
+single-cell reference.
 
 % =========================================================================
 
@@ -5475,7 +5964,7 @@ vignette}.
   the target samples, similarity
         graphs built from the bulk being factorised, and priors from the
         benchmark's own single-cell source
-  \item collinear reference means, perfect markers with gene-wise scales, or
+  \item collinear reference means, exclusive markers with gene-wise scales, or
   factorisations without separability
         leave proportions unidentified at any sample size
 \end{itemize}
@@ -5488,8 +5977,8 @@ Table~\ref{tab:dynamic-notation} aligns them with those of the three main
 sources.
 The symbols of \texttt{DeCovarT} keep their meaning (Supplementary
 Table~\ref{tab:notation}).
-% TODO-cite: Gorin, Vastola, Fang & Pachter 2022, Nat Commun 13:7620, doi:10.1038/s41467-022-34857-7
-% TODO-cite: Maugé & Ventre 2026, CardamomOT, PLoS Comput Biol 22(10), doi:10.1371/journal.pcbi.1014838
+Appendix~\ref{app:covariance-dynamics} gives the gene--gene covariance that such
+dynamics produce.
 % TODO-cite: Tang, Jørgensen, Marguerat, Thomas & Shahrezaei 2023, Bioinformatics 39(7):btad395, doi:10.1093/bioinformatics/btad395
 % TODO-cite: Sukys & Grima 2025, Nucleic Acids Res 53(7), doi:10.1093/nar/gkaf295
 
@@ -5519,6 +6008,9 @@ Table~\ref{tab:notation}).
     \(x^{\mathrm{prot}}_{gc}\); \(k^{\mathrm{tl}}_{g}\), \(k^{\mathrm{pdeg}}_{g}\) & protein level; translation, protein
       degradation & -- & \(P_{i}\); \(s_{1}\), \(d_{1}\) & -- \\
     \(\boldsymbol{\Xi}=(\Xi_{gh})\) & regulatory interactions, effect of gene \(h\) on gene \(g\) & -- & \(\theta_{ij}\) & -- \\
+    \(\boldsymbol{\Xi}_{j}\); \(k^{\mathrm{dec}}_{g}\), \(\boldsymbol{\Upsilon}_{j}\) & \(\boldsymbol{\Xi}\) linearised around the mean of
+      cell type \(j\); net decay, on its diagonal with a minus sign; intensity of the intrinsic noise
+      (Appendix~\ref{app:covariance-dynamics}) & -- & -- & -- \\
     \(\zeta_{c}\) & cell state: type, cycle phase, promoter basin, condition & -- & \(z\) (basin) & -- \\
     \(\upsilon_{c}\) & relative cell size & -- & -- & \(s_{j}\) \\
     \(b_{c}\), \(b_{g}\) & capture efficiency of cell \(c\); of gene \(g\) (article notation) & -- & -- (code: depth
@@ -5539,7 +6031,8 @@ Table~\ref{tab:notation}).
         mechanistic models; telling them apart needs several time points and
         several independent replicates, the
         donors, which form the outer plate of Figure~\ref{fig:dyn-layers}
-  \item interpretable and tractable models (Gorin et al., 2022): a model is
+  \item interpretable and tractable models
+  \cite{gorinInterpretableTractableModels2022}: a model is
   \emph{tractable} when its count
         distribution, moments or generating function can be computed exactly or
         at a small numerical cost, and
@@ -5607,7 +6100,8 @@ Table~\ref{tab:notation}).
         mechanism; the limit does not concern composition, which
         \texttt{DeCovarT}
         estimates from these two moments
-  \item \texttt{CardamomOT} (Maugé and Ventre, 2026), a mechanistic model of a
+  \item \texttt{CardamomOT} \cite{maugeCardamomOTMechanisticOptimal2026}, a
+  mechanistic model of a
   regulatory network
   \begin{itemize}
     \item each gene has a two-state promoter in the bursty regime
@@ -5731,8 +6225,7 @@ Table~\ref{tab:notation}).
         need nascent and mature counts (Gorin et al.) and those that use total
         counts; nascent and mature counts need the
         reads (FASTQ or BAM files) and a spliced--unspliced quantification, as
-        for RNA velocity (La Manno et al., 2018)
-        % TODO-cite: La Manno et al. 2018, Nature 560:494-498, doi:10.1038/s41586-018-0414-6 (Zotero: lamannoRNAVelocitySingle2018)
+        for RNA velocity \cite{lamannoRNAVelocitySingle2018}
   \item intrinsic and extrinsic noise: promoter switching and bursting are not
   two mechanisms; the telegraph model,
         a promoter switching on and off, has a Beta--Poisson steady state, and
@@ -5745,8 +6238,9 @@ Table~\ref{tab:notation}).
     and degradation in one cell
     \item extrinsic: variation of the rates themselves, from cell size and age,
     cell-cycle phase and gene copy number,
-          or regulators and proteins; a fluctuating \(k^{\mathrm{tx}}(t)\) is
-          its dynamic form
+          or regulators and proteins (the transmitted noise of
+          Appendix~\ref{app:covariance-dynamics}); a fluctuating
+          \(k^{\mathrm{tx}}(t)\) is its dynamic form
     \item Tang et al.\ write transcription proportional to cell size:
           \(x^{\mathrm{mol}}_{gc}\) follows a Poisson law of mean
           \(\upsilon_{c}k^{\mathrm{syn}}_{g}U_{g}/k^{\mathrm{deg}}_{g}\), and
@@ -6006,7 +6500,8 @@ Equation~\eqref{eq:dyn-fokker-planck}.
         x^{\mathrm{N}}_{gc}\rangle-k^{\mathrm{deg}}_{g}\langle
         x^{\mathrm{M}}_{gc}\rangle\),
         % chk: V35e
-        which is the velocity of La Manno et al.\ (2018); velocity thus uses the
+        which is RNA velocity \cite{lamannoRNAVelocitySingle2018}; velocity thus
+        uses the
         first moment of a model whose full
         distribution is needed to separate mechanisms (the two-moment limit
         above); its estimation needs a fraction of
@@ -6014,7 +6509,6 @@ Equation~\eqref{eq:dyn-fokker-planck}.
         to
         mRNA half-lives, and it can follow the
         cell cycle rather than differentiation (Teschendorff and Feinberg, 2021)
-        % TODO-cite: La Manno et al. 2018, Nature 560:494-498, doi:10.1038/s41586-018-0414-6 (Zotero: lamannoRNAVelocitySingle2018)
   \item pseudotime as a drift--diffusion process: the density
   \(\nu_{t}(\boldsymbol{\zeta})\) of cells in a continuous state space
         follows (their Box~1)
@@ -6096,7 +6590,8 @@ Equation~\eqref{eq:dyn-fokker-planck}.
   \end{itemize}
   \item critical transitions (their Box~3): near a fate bifurcation, the
   variance and covariance of the genes that specify
-        the downstream fates rise while the correlation between cells falls; a
+        the downstream fates rise while the correlation between cells falls
+        (Appendix~\ref{app:covariance-dynamics} gives the mechanism); a
         criticality index for a gene module
         \(\mathcal{G}\) at time \(t\) is
         \(\overline{\mathrm{SD}}_{\mathcal{G},t}\,\overline{|\mathrm{cor}|}_{\mathcal{G},t}/\overline{|\mathrm{cor}|}_{\mathrm{o},t}\), the averages

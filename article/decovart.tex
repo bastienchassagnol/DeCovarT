@@ -139,24 +139,28 @@ different levels
 \cite{wangBulkTissueCell2019}.
 Within one individual, tissues differ in their composition, the proportion of
 each cell type they contain.
-Even within one cell type, RNA expression still varies from cell to cell.
-Transcription occurs in bursts, whose size and frequency depend on the rates at
-which a promoter switches on and off, and the cell cycle is not synchronised
-between cells
-\cite{kolodziejczykTechnologyBiologySingleCell2015}.
-% Kolodziejczyk et al. 2015, Mol Cell 58, pp. 613 and 617
-By the law of total variance, the variance observed between cells splits into
-this biological part and a technical part added by the measurement
-\cite{kolodziejczykTechnologyBiologySingleCell2015}.
+Even within one cell type, RNA expression still varies from cell to cell, and
+the law of total variance splits this variance into a biological and a technical
+part \cite{kolodziejczykTechnologyBiologySingleCell2015}.
 % Kolodziejczyk et al. 2015, pp. 613-615
-Moreover, a size factor shared by all genes of a cell, with a biological part
-(its RNA content) and a technical part (its capture), makes even independently
-regulated genes covary \cite{fangExtrinsicBiologicalStochasticity2025};
-Supplementary Figure~\ref{SI-fig:variability-sources} summarises these
-sources.
+The biological part has three sources.
+Transcription occurs in bursts, whose size and frequency depend on the rates at
+which a promoter switches on and off
+\cite{kolodziejczykTechnologyBiologySingleCell2015}; the fluctuations of a
+regulator reach the genes that it controls
+\cite{pedrazaNoisePropagationGene2005}; and the RNA content of a cell and the
+phase of its cycle act on all its genes together.
+% Kolodziejczyk et al. 2015, Mol Cell 58, pp. 613 and 617
+The technical part comes from the measurement: each cell is captured with its
+own efficiency, and only a fraction of its molecules is sequenced.
+Regulation therefore makes genes covary, but so do RNA content and capture, even
+when genes are regulated independently
+\cite{fangExtrinsicBiologicalStochasticity2025}
+(Supplementary Figure~\ref{SI-fig:variability-sources} and
+Appendix~\ref{SI-app:covariance-dynamics}).
 % Fang and Pachter 2025, bioRxiv, pp. 4-5, equations 3-4
-In addition, these layers are heterogeneous: their size changes with the
-tissue, the condition and the gene.
+In addition, the size of these sources changes with the tissue, the condition
+and the gene.
 Identifying these sources of variation, and the cell-type proportions first
 among them, is therefore needed to understand how tissues keep their
 homeostasis in health and how it breaks down in disease
@@ -313,6 +317,12 @@ needs many genes or many bulk samples of varying composition.
 Both also learn the dependence between genes from the bulk samples, together
 with the composition and the technical noise.
 When samples are few, these quantities are only weakly identified.
+\texttt{DECALS} has no public code, so \texttt{MEAD} is the only compared method
+with released code that uses the gene--gene covariance.
+In our advanced simulation, at unbalanced compositions, its bias does not shrink
+as the bulk holds more cells, whereas the bias of \texttt{DeCovarT} stays near
+zero and its intervals narrow at close to their nominal coverage (Supplementary
+Appendix~\ref{SI-app:res-lineages}).
 \texttt{RNA-Sieve} and the Bayesian methods ignore the gene--gene interactions
 within a cell type.
 Ignoring those interactions counts correlated genes as independent evidence: the
@@ -567,7 +577,11 @@ shrinkage.
 
 \textbf{Step 2: scale factors by profile likelihood.}
 \label{sec:align-distributions}
-The scale factors absorb the unknown number of cells and the capture ratio.
+The scale factors absorb the unknown number of cells and the capture
+ratio.\footnote{The fitted number \(\hat n_{i}=\hat c_{i}^{2}/\hat\phi_{i}\) is
+not a cell count: when biological replicates of the bulk vary, it is an
+effective number, whose harmonic mean stays bounded however many cells the bulk
+holds (Supplementary Appendix~\ref{SI-app:variability}).}
 They are nuisance parameters, and at a fixed composition both have closed
 forms.
 With \(\boldsymbol{m}=\tilde{\boldsymbol{\mu}}\boldsymbol{p}_{\cdot i}\) and
@@ -766,8 +780,8 @@ present at those stages (Supplementary Appendix~\ref{SI-app:gastruloid-panels}).
 
 \textbf{Gene selection.}
 Gate~2 of Figure~\ref{fig:overview} first removes null genes, expressed in no
-cell type, and perfect markers, expressed in one cell type only.
-The zeros of a perfect marker in the other cell types may be dropouts rather
+cell type, and exclusive markers, expressed in one cell type only.
+The zeros of an exclusive marker in the other cell types may be dropouts rather
 than true absence, a bias that hits lowly expressed genes most
 \cite{valyaevaEvaluatingImputationMethods2026}.\footnote{Imputation methods
 that keep biological zeros, such as \texttt{kNN-smoothing}, \texttt{scImpute}
@@ -1342,7 +1356,8 @@ the gene-wise moment matching of \texttt{Bisque} does
 \cite{jewAccurateEstimationCell2020}.
 Aligning an unpaired reference, such as an embryo atlas, onto the biological
 context of the bulk samples before deconvolution is a further extension
-(Section~\ref{sec:res-gastruloid}).
+(Section~\ref{sec:res-gastruloid} and Supplementary
+Appendix~\ref{SI-app:distant-reference}).
 Such replicates would also add a random effect per donor to the simulation
 above (Supplementary Appendix~\ref{SI-app:perspectives}).
 Instead of selecting \(\lambda\), a robust variance could absorb a misspecified

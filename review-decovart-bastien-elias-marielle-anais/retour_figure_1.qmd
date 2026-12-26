@@ -174,12 +174,12 @@ bulk ; (d) le plan Wnt standard et précoce.
 [aperçu PNG](figures/fig01_pipeline.png).
 :::
 
-# Contrôle qualité : pourquoi écarter les marqueurs « parfaits » ? {#sec-qc}
+# Contrôle qualité : pourquoi écarter les marqueurs « exclusifs » ? {#sec-qc}
 
-## Marqueur biologique ou marqueur statistiquement parfait {#sec-qc-def}
+## Marqueur biologique ou marqueur exclusif {#sec-qc-def}
 
 Un **marqueur biologique** caractérise une population ou un programme
-biologique. Un **marqueur parfait**, au sens statistique employé ici, est
+biologique. Un **marqueur exclusif**, au sens statistique employé ici, est
 exprimé dans une seule population et totalement absent des autres. La
 *presence gate* exclut plus largement tout gène qui n'est pas détecté dans
 au moins deux cellules de **chaque** population retenue à un temps donné.
@@ -268,9 +268,9 @@ I_g(p_A)=\frac{c^{2}\,(\mu_{gA}-\mu_{gB})^{2}}{\phi\,v_g(p_A)}
 $$ {#eq-info-fisher}
 <!-- chk: V49i -->
 
-Pour un marqueur parfait de $A$ ($\mu_{gB}=\sigma^{2}_{gB}=0$), $v_g=p_A\sigma^{2}_{gA}$
+Pour un marqueur exclusif de $A$ ($\mu_{gB}=\sigma^{2}_{gB}=0$), $v_g=p_A\sigma^{2}_{gA}$
 et les deux termes croissent comme $1/p_A$ et $1/p_A^{2}$.
-[Les marqueurs parfaits sont donc les gènes les plus informatifs
+[Les marqueurs exclusifs sont donc les gènes les plus informatifs
 précisément pour les populations rares, et la *presence gate* les
 retire.]{.cle} Le panel penche alors vers les types abondants
 (@fig-information).
@@ -294,7 +294,7 @@ avec un plancher de variance.
 ```{ojs}
 //| echo: false
 viewof info = Inputs.form({
-  markers: Inputs.range([0, 20], {value: 5, step: 1, label: "Marqueurs parfaits de A"}),
+  markers: Inputs.range([0, 20], {value: 5, step: 1, label: "Marqueurs exclusifs de A"}),
   shared: Inputs.range([10, 1000], {value: 200, step: 10, label: "Gènes partagés"}),
   delta: Inputs.range([0.1, 2], {value: 0.5, step: 0.1, label: "Écart moyen partagé"})
 })
@@ -312,8 +312,8 @@ infoCurve = {
     return 1 / Math.sqrt(iShared + iMark) / p;
   };
   return ps.flatMap(p => [
-    {p, rse: se(p, 0), panel: "sans marqueur parfait"},
-    {p, rse: se(p, info.markers), panel: `avec ${info.markers} marqueurs parfaits`}
+    {p, rse: se(p, 0), panel: "sans marqueur exclusif"},
+    {p, rse: se(p, info.markers), panel: `avec ${info.markers} marqueurs exclusifs`}
   ]);
 }
 ```
@@ -324,7 +324,7 @@ Plot.plot({
   width: 640, height: 320, marginLeft: 60,
   x: {type: "log", label: "Proportion vraie du type rare A"},
   y: {type: "log", label: "Erreur standard relative de p̂A"},
-  color: {domain: ["sans marqueur parfait", `avec ${info.markers} marqueurs parfaits`], range: ["#9a9a9a", colMain], legend: true},
+  color: {domain: ["sans marqueur exclusif", `avec ${info.markers} marqueurs exclusifs`], range: ["#9a9a9a", colMain], legend: true},
   marks: [Plot.line(infoCurve, {x: "p", y: "rse", stroke: "panel", strokeWidth: 2}), Plot.ruleY([1], {stroke: "#1c2b24", strokeDasharray: "4 3"})]
 })
 ```
@@ -337,21 +337,21 @@ info_se <- function(p, m, shared = 200, delta = 0.5, n = 1e4, mu = 5, s2 = 5) {
 }
 p <- 10^seq(-3, log10(0.5), by = 0.02)
 d <- rbind(
-  data.frame(p = p, rse = info_se(p, 0), panel = "sans marqueur parfait"),
-  data.frame(p = p, rse = info_se(p, 5), panel = "avec 5 marqueurs parfaits")
+  data.frame(p = p, rse = info_se(p, 0), panel = "sans marqueur exclusif"),
+  data.frame(p = p, rse = info_se(p, 5), panel = "avec 5 marqueurs exclusifs")
 )
 ggplot(d, aes(p, rse, colour = panel)) +
   geom_hline(yintercept = 1, linetype = 2, colour = col_guide) +
   geom_line(linewidth = 1) +
   scale_x_log10() + scale_y_log10() +
-  scale_colour_manual(values = c("sans marqueur parfait" = "#9a9a9a", "avec 5 marqueurs parfaits" = col_main), name = NULL) +
+  scale_colour_manual(values = c("sans marqueur exclusif" = "#9a9a9a", "avec 5 marqueurs exclusifs" = col_main), name = NULL) +
   labs(x = "Proportion vraie du type rare A", y = "Erreur standard relative") +
   theme_slide()
 ```
 :::
 Erreur standard relative de $\hat p_A$ (inverse de la racine de
 @eq-info-fisher, divisé par $p_A$) selon la proportion vraie du type rare,
-avec ou sans marqueurs parfaits. Modèle jouet : deux types, gènes
+avec ou sans marqueurs exclusifs. Modèle jouet : deux types, gènes
 indépendants, bulk de $10\,000$ cellules ($c_i=\phi_i=10\,000$), gènes
 partagés d'écart moyen $\delta$ et de variance 5, marqueurs de moyenne 5 et
 de variance 5 dans $A$. Tiretés : erreur relative de 100 %. Version PDF :
@@ -375,7 +375,7 @@ tt(width = 1, data.frame(
 ```
 
 **Une population absente du bulk.** Le brouillon disait qu'un marqueur
-parfait rend la vraisemblance « non bornée » quand la population disparaît
+exclusif rend la vraisemblance « non bornée » quand la population disparaît
 du mélange. Il faut préciser le sens.
 
 ::: {.claude}
@@ -396,7 +396,7 @@ $$ {#eq-loglik-profil}
 <!-- chk: V49j -->
 
 avec $\boldsymbol{r}=\boldsymbol{y}-c\tilde{\boldsymbol{\mu}}\boldsymbol{p}$,
-et un marqueur parfait $g$ de $A$ dont la variance modélisée vaut
+et un marqueur exclusif $g$ de $A$ dont la variance modélisée vaut
 $\varepsilon=p_A\sigma^{2}_{gA}\to0$.
 
 - Si le bulk exprime ce marqueur ($y_g>0$), $r_g^{2}/\varepsilon\to\infty$,
@@ -408,7 +408,7 @@ $\varepsilon=p_A\sigma^{2}_{gA}\to0$.
   plus bornée supérieurement.
 
 [La vraisemblance n'est donc non bornée (au sens gênant) que si le bulk vaut
-exactement 0 sur un marqueur parfait.]{.cle} Le cas reste hypothétique ici,
+exactement 0 sur un marqueur exclusif.]{.cle} Le cas reste hypothétique ici,
 puisque la *presence gate* écarte déjà ces gènes (@fig-barriere).
 :::
 
@@ -488,7 +488,7 @@ ggplot(d, aes(p, ll, colour = cas)) +
 ```
 :::
 Log-vraisemblance profilée (@eq-loglik-profil) d'un bulk jouet selon la
-proportion $p_A$ testée (échelle log). Deux types, un marqueur parfait de
+proportion $p_A$ testée (échelle log). Deux types, un marqueur exclusif de
 $A$ et quatre gènes partagés, covariance diagonale, $c=1$ ; proportion
 vraie 0,3 (tirets). Bleu : bulk positif sur le marqueur, la courbe plonge
 au bord (barrière). Orange : bulk exactement nul sur le marqueur, la courbe
@@ -505,7 +505,7 @@ Un modèle est **identifiable** si deux valeurs différentes de ses paramètres
 ne produisent jamais la même loi des données. Avec une infinité de données,
 on retrouverait alors la vraie composition.
 
-L'expression bulk moyenne d'un marqueur parfait de $A$ dépend de sa moyenne
+L'expression bulk moyenne d'un marqueur exclusif de $A$ dépend de sa moyenne
 de référence, de $p_A$, et d'un éventuel facteur multiplicatif propre au
 gène, qui corrige les différences entre single-cell et bulk. Si ce facteur
 est libre, deux compositions différentes peuvent produire exactement le
@@ -561,7 +561,7 @@ ggplot(d, aes(p, b, colour = gene)) +
   theme_slide()
 ```
 :::
-Deux marqueurs parfaits (référence 100 dans leur type), bulk observé 20
+Deux marqueurs exclusifs (référence 100 dans leur type), bulk observé 20
 pour le marqueur de $A$ et 80 pour celui de $B$. Pour chaque proportion de
 $A$ supposée, les facteurs interplateformes $b_A=0{,}2/p_A$ et
 $b_B=0{,}8/(1-p_A)$ reproduisent exactement ces deux valeurs : toute
@@ -572,7 +572,7 @@ donne $p_A=0{,}2$. Points : $p_A=0{,}4$, facteurs 0,5 et 4/3.
 Trois nuances :
 
 - Sans facteur libre par gène, comme dans `DeCovarT`, les marqueurs
-  parfaits sont très informatifs et ne rendent pas le modèle non
+  exclusifs sont très informatifs et ne rendent pas le modèle non
   identifiable. Le problème apparaît avec un facteur libre par gène, comme
   dans MEAD [@xieStatisticalInferenceCell2026].
 - Une correction connue (longueur des gènes, par exemple), appliquée de
@@ -585,11 +585,11 @@ Trois nuances :
 sur une hypothèse forte de comparabilité entre plateformes.]{.cle} Le
 contre-exemple complet est dans la
 [note à Elias](answer_elias.qmd), section « Faut-il garder les gènes
-marqueurs parfaits ? ».
+marqueurs exclusifs ? ».
 
 ## Arguments biologiques et technologiques {#sec-qc-bio}
 
-En pratique, un marqueur parfait est sensible à l'efficacité de capture de
+En pratique, un marqueur exclusif est sensible à l'efficacité de capture de
 chaque technologie, à la profondeur et aux non-détections, à l'ARN ambiant,
 aux doublets et aux erreurs d'annotation, et à l'état de différenciation.
 Un zéro single-cell n'implique pas l'absence du transcrit. Sans facteur de
@@ -786,7 +786,7 @@ Pour un groupe nul, $\hat s_g$ explose : le facteur
 $\sigma_k^{2}/(\sigma_k^{2}+\hat s_g^{2})$ tend vers 0, et le LFC est ramené
 vers 0. [Le rétrécissement rend le contraste fini en le déclarant
 incertain ; il n'exploite pas l'information « absent de ce type » que porte
-un marqueur parfait.]{.cle}
+un marqueur exclusif.]{.cle}
 
 **Second cas : test omnibus par rapport de vraisemblance (LRT).** Pour
 savoir si un gène change dans au moins un des $k$ groupes, comme une ANOVA
@@ -832,7 +832,7 @@ existent, ici pour le type $j$ et une loi de comptage $f$ (NB ou Poisson).
   $$ {#eq-hurdle}
   <!-- chk: V50d -->
   Il sépare deux questions. La détection (part de cellules positives par
-  type) reste définie et très informative pour un marqueur parfait. Le
+  type) reste définie et très informative pour un marqueur exclusif. Le
   niveau, mesuré sur les seules cellules positives, n'est pas défini pour
   un type sans cellule positive. MAST [@finakMASTFlexibleStatistical2015]
   suit cette logique, avec une gaussienne sur les positifs.
@@ -840,7 +840,7 @@ existent, ici pour le type $j$ et une loi de comptage $f$ (NB ou Poisson).
 [Suggestion de Claude Code : exiger au moins deux cellules positives par
 type, comme notre *presence gate*, est exactement ce qu'il faut pour
 estimer la moyenne et la variance de la partie positive d'un modèle à
-obstacle. Un tel modèle garderait les marqueurs parfaits dans la partie
+obstacle. Un tel modèle garderait les marqueurs exclusifs dans la partie
 détection, sans LFC infini.]{.cle} Une limite : sur des données UMI de type
 *droplet*, les zéros s'expliquent en grande partie par l'échantillonnage NB,
 sans inflation [@svenssonDropletScRNAseqNot2020]. Le modèle à obstacle se
@@ -1698,46 +1698,6 @@ factorielle ou l'analyse d'archétypes
 `DeCovarT` pourrait alors estimer à la fois les proportions et l'activité
 de ces programmes, à condition qu'ils restent identifiables depuis le bulk.
 
-## Couleurs et nomenclature {#sec-palette}
-
-Marielle, faut-il harmoniser couleurs et, quand c'est justifié, noms des
-populations avec ceux d'Ornella ? Sa figure est déjà organisée par grandes
-lignées. @fig-palettes compare sa palette, à valider ensemble, avec celle
-qu'utilisent aujourd'hui nos figures
-(`data/dictionaries/suppinger_celltype_colours.csv`).
-
-```{r}
-#| label: fig-palettes
-#| fig-cap: "Palettes par population : proposition inspirée de la figure d'Ornella (à gauche, à valider) et palette actuelle des figures du livre (à droite). Cases vides : population absente de l'une des deux listes."
-#| fig-height: 4.6
-orn <- data.frame(
-  type = c("Epiblast", "Caudal epiblast", "Primitive streak", "Anterior primitive streak/Def. endoderm",
-           "Naïve pluripotency", "Exiting naïve pluripotency", "Ectopic pluripotency",
-           "Caudal mesoderm", "Pre-somitic mesoderm", "Somite differentiation front", "Gut", "Progéniteurs ectodermiques"),
-  colour = c("#595959", "#c9c9c9", "#369b7d", "#74c0a8", "#8270b3", "#a59acb", "#c879b8",
-             "#c7212c", "#e9753f", "#ed9b70", "#f4c85e", "#4a94c7")
-)
-cur <- dat("palette.csv")
-cur <- data.frame(type = cur$celltypeannotation, colour = cur$colour)
-pal <- rbind(data.frame(orn, palette = "Proposition (Ornella)"), data.frame(cur, palette = "Palette actuelle"))
-pal$palette <- factor(pal$palette, levels = c("Proposition (Ornella)", "Palette actuelle"))
-lev <- unique(c(orn$type, cur$type))
-pal$type <- factor(pal$type, levels = rev(lev))
-ggplot(pal, aes(palette, type, fill = colour)) +
-  geom_tile(colour = "white", linewidth = 1) +
-  geom_text(aes(label = colour), size = 2.6, family = family, colour = "white") +
-  scale_fill_identity() +
-  labs(x = NULL, y = NULL) +
-  theme_slide(10) + theme(panel.grid = element_blank())
-```
-
-Une palette commune assurerait la continuité visuelle entre compositions,
-UMAP, enrichissements et déconvolution. Je propose de ne pas fusionner ni
-renommer des populations seulement parce que leurs noms se ressemblent, et
-d'établir un dictionnaire de correspondance entre les annotations de
-Suppinger et celles d'Ornella, en particulier pour les états de
-pluripotence et les sous-populations mésodermiques.
-
 # Points prioritaires avant publication {#sec-priorites}
 
 ```{r}
@@ -1748,9 +1708,9 @@ tt(width = 1, data.frame(
     "Calibration du pipeline Welch complet", "Validation indépendante de la déconvolution",
     "Pseudoréplication et circularité des annotations", "Validation du choix de λ",
     "Covariance technique et biologique", "Enrichissement Reactome",
-    "Stabilité et sensibilité du panel", "Harmonisation des figures"
+    "Stabilité et sensibilité du panel"
   ),
-  Priorité = c("très haute", "très haute", "très haute", "haute", "haute", "haute", "haute", "modérée"),
+  Priorité = c("très haute", "très haute", "très haute", "haute", "haute", "haute", "haute"),
   Action = c(
     "Simulations répétées : hétéroscédasticité, autres lois, presence gate, hypothèses nulles partielles",
     "Comparer des panels de même taille sur des pseudobulks et des spécimens indépendants",
@@ -1758,8 +1718,7 @@ tt(width = 1, data.frame(
     "Laisser un bulk de côté ; transfert du protocole standard au précoce sans réoptimisation",
     "Comptes bruts, normalisation par la taille, modèle à trois termes, covariance diagonale",
     "ORA sur un univers bien défini, GSEA en sensibilité, examen des gènes responsables",
-    "Seuils de présence, comptes fractionnaires, sous-échantillonnage, marqueurs parfaits",
-    "Nomenclature, palette commune, correspondances avec Ornella"
+    "Seuils de présence, comptes fractionnaires, sous-échantillonnage, marqueurs exclusifs"
   )
 ))
 ```

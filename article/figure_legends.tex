@@ -7,7 +7,7 @@
 (a)~\textbf{Cell-type signature construction.}
 Gate~1 removes the cell types with fewer than 20 cells in the single-cell
 reference (CT4, 8 cells).
-Gate~2 removes null genes, expressed in no cell type, and perfect markers,
+Gate~2 removes null genes, expressed in no cell type, and exclusive markers,
 expressed in one cell type only.
 The omnibus test of Gate~3 splits the total sum of squares of each remaining
 gene into a between-type part (\(\mathrm{SS}_B\)) and a within-type part
@@ -174,8 +174,7 @@ whose estimate is interior; arrows, interval cut at the panel edge.
 The competitors report no interval for a contrast.
 (d)~RMSE of each method divided by that of \texttt{DeCovarT}, log scale, for
 compositions C1, C3 and C4; lines join \(G=80\).
-C1 is the barycentre of the simplex, towards which \texttt{MEAD} shrinks its
-estimates.
+C1 is the barycentre of the simplex.
 (e)~RMSE of the two within-lineage contrasts against their Cram\'er--Rao
 standard deviation, for \texttt{DeCovarT} against the bound of the full model
 and for GLS against the bound of the Mahalanobis term alone; dashed, identity.
