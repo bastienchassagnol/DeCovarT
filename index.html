@@ -300,17 +300,13 @@ flowchart TD
 <div class="section level3">
 <h3 id="developer-setup-pre-commit">Developer setup (pre-commit)<a class="anchor" aria-label="anchor" href="#developer-setup-pre-commit"></a>
 </h3>
-<p>Contributors should install <a href="https://pre-commit.com" class="external-link">pre-commit</a> hooks (Air formatting, {lintr}, parsable R). From R:</p>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># install.packages(c("precommit", "lintr"))</span></span>
-<span><span class="fu">precommit</span><span class="fu">::</span><span class="fu">install_precommit</span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="fu">precommit</span><span class="fu">::</span><span class="fu">use_precommit</span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<p>Or from the shell (after <code>pre-commit</code> is on <code>PATH</code>):</p>
-<div class="sourceCode" id="cb6"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a><span class="ex">pre-commit</span> install</span>
-<span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a><span class="ex">pre-commit</span> run <span class="at">--all-files</span></span></code></pre></div>
+<p>Contributors should install <a href="https://pre-commit.com" class="external-link">pre-commit</a> hooks (Air formatting, vignettes, bibliography, LaTeX sources). No hook needs R:</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a><span class="ex">uv</span> tool install pre-commit <span class="co"># or: pipx install pre-commit</span></span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a><span class="ex">pre-commit</span> install</span>
+<span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a><span class="ex">pre-commit</span> run <span class="at">--all-files</span></span></code></pre></div>
 <p>Edit <code>README.qmd</code>, then regenerate GitHub Flavoured Markdown locally:</p>
-<div class="sourceCode" id="cb7"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a><span class="ex">quarto</span> render README.qmd</span>
-<span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a><span class="fu">git</span> add README.qmd README.md</span></code></pre></div>
+<div class="sourceCode" id="cb6"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a><span class="ex">quarto</span> render README.qmd</span>
+<span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a><span class="fu">git</span> add README.qmd README.md</span></code></pre></div>
 <p>CI fails the pull request if committed <code>README.md</code> is stale relative to <code>README.qmd</code> (see <code>.github/workflows/render-readme.yaml</code>). On <code>main</code>, the same workflow can commit a fresh render when needed, following the <a href="https://github.com/quarto-ext/.github/blob/main/.github/workflows/render-readme.yaml" class="external-link">quarto-ext render-readme</a> pattern.</p>
 <p>See the <a href="https://github.com/bastienchassagnol/DeCovarT/blob/main/.github/CONTRIBUTING.MD" class="external-link">contributor guide</a> for the full contributor guide.</p>
 </div>
@@ -424,8 +420,8 @@ p_{J}=\frac{1}{\sum_{k&lt;J}e^{\rho_{k}}+1},\qquad
 <p>Source files: <code>article/decovart.tex</code> (Bioinformatics draft) and <code>article/decovart-appendix.tex</code> (supplementary information). Bibliography: <code>article/decovart_library.bib</code> and <code>article/packages.bib</code>. DAG panels in Fig.~DAG-model are drawn with <a href="https://ctan.org/pkg/tikz-bayesnet" class="external-link"><code>tikz-bayesnet</code></a>.</p>
 <p><strong>Published PDF:</strong> the peer-reviewed / preprint PDF is on <a href="https://arxiv.org/pdf/2309.09557" class="external-link">arXiv:2309.09557</a>. When a <code>main</code> commit message contains <code>article generation</code>, CI also builds <code>article/decovart.tex</code> and may publish <code>docs/article/main.pdf</code> on the pkgdown site.</p>
 <p>From the repository root, generate <code>article/decovart.pdf</code> locally with:</p>
-<div class="sourceCode" id="cb9"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a><span class="bu">cd</span> article</span>
-<span id="cb9-2"><a href="#cb9-2" tabindex="-1"></a><span class="ex">latexmk</span> <span class="at">-pdf</span> <span class="at">-f</span> <span class="at">-interaction</span><span class="op">=</span>nonstopmode <span class="at">-file-line-error</span> <span class="at">-synctex</span><span class="op">=</span>1 decovart.tex</span></code></pre></div>
+<div class="sourceCode" id="cb8"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a><span class="bu">cd</span> article</span>
+<span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a><span class="ex">latexmk</span> <span class="at">-pdf</span> <span class="at">-f</span> <span class="at">-interaction</span><span class="op">=</span>nonstopmode <span class="at">-file-line-error</span> <span class="at">-synctex</span><span class="op">=</span>1 decovart.tex</span></code></pre></div>
 <!-- ## Speed up computation with AutoZyme
 &#10;[AutoZyme](https://autozyme.com/docs/users/usage-guide/) ships drop-in
 accelerators for common scientific R packages (Seurat, WGCNA, and others in the

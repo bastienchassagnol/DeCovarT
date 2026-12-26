@@ -431,14 +431,14 @@ changes the variance model, the estimator, or the source of the interval
 6.  **Sandwich and generalised estimating equations (GEE).** The mean is
     fitted under a working covariance (identity or diagonal), and the
     dependence the working model omits enters only the sandwich variance
-    (Liang and Zeger 1986 TODO-cite: Liang and Zeger 1986,
-    doi:10.1093/biomet/73.1.13). The point estimate stays consistent
-    when the mean is right; the interval is valid only when the units
-    summed in the “meat” of the sandwich are numerous and nearly
-    independent. Classical GEE takes those units to be independent
-    clusters; `DECALS` and `MEAD` take them to be the genes of one
-    sample, with G\to\infty and a sparse dependency graph, which is why
-    dense gene correlation breaks their coverage
+    (Liang and Zeger 1986 ([Liang and Zeger
+    1986](#ref-liangLongitudinalDataAnalysis1986))). The point estimate
+    stays consistent when the mean is right; the interval is valid only
+    when the units summed in the “meat” of the sandwich are numerous and
+    nearly independent. Classical GEE takes those units to be
+    independent clusters; `DECALS` and `MEAD` take them to be the genes
+    of one sample, with G\to\infty and a sparse dependency graph, which
+    is why dense gene correlation breaks their coverage
     ([Sec. 2.6.1](#sec-decals)).
 7.  **Generalised linear mixed model (GLMM).** Latent random effects,
     gene-wise or sample-wise, generate the overdispersion and the
@@ -536,13 +536,12 @@ sec. 9.1).
   share the same margins, none is canonical, and the number of
   parameters grows quickly: a trivariate Poisson built from sums of
   independent Poisson variables already needs seven of them (Olkin 1994,
-  pp. 37 and 42–43 TODO-cite: Olkin 1994, IMS Lecture Notes-Monograph
-  Series 24, pp. 37-53, no DOI (JSTOR 4355792)). A marginal model of
-  bulk expression therefore takes one of three routes: an asymptotic
-  Gaussian (`RNA-Sieve`, `ReDeconv`, DeCovarT single-cell); moments
-  only, through quasi-likelihood or GEE (`DECALS`, `MEAD`); or a copula,
-  which couples chosen univariate margins into a full likelihood (none
-  of the reviewed deconvolution methods).
+  pp. 37 and 42–43 ([Olkin 1994](#ref-olkinMultivariateNonNormal1994))).
+  A marginal model of bulk expression therefore takes one of three
+  routes: an asymptotic Gaussian (`RNA-Sieve`, `ReDeconv`, DeCovarT
+  single-cell); moments only, through quasi-likelihood or GEE (`DECALS`,
+  `MEAD`); or a copula, which couples chosen univariate margins into a
+  full likelihood (none of the reviewed deconvolution methods).
 - **Conditional models** specify the law given latent effects and let
   shared effects induce the correlation: the GLMMs of rung 7 (`RCTD`,
   `BayesPrism`) and the Poisson–log-normal family of
@@ -817,10 +816,9 @@ response error only; a weighted moment estimator with no interval.
 `deMixSC` keeps the weighted non-negative least squares of `MuSiC` and
 `DWLS` and adds a small **benchmark** data set: bulk and single-nucleus
 libraries prepared from the same nucleus aliquot, so that the real bulk
-and the pseudo-bulk share the composition (Guo et al. 2025, p. 149
-TODO-cite: Guo et al. 2025, Genome Research, doi:10.1101/gr.278822.123;
-page numbers below refer to it; preprint Guo et al.
-([2023](#ref-guoDeMixSCDeconvolutionFramework2023))). In the 24
+and the pseudo-bulk share the composition (Guo et al. 2025, p. 149 ([Guo
+et al. 2025](#ref-guoDeconvolutionFrameworkThat2025)); preprint Guo et
+al. ([2023](#ref-guoDeMixSCDeconvolutionFramework2023))). In the 24
 benchmark retinas, more than 5000 genes differ between the two platforms
 in each batch, and TPM normalisation does not remove the difference. In
 our notation the working model is (supplementary note, equations
@@ -949,11 +947,9 @@ T(\boldsymbol{x})=\boldsymbol{m}\_2+\boldsymbol{A}(\boldsymbol{x}-\boldsymbol{m}
 
 with cost
 W_2^2=\lVert\boldsymbol{m}\_1-\boldsymbol{m}\_2\rVert^2+\operatorname{tr}\\\boldsymbol{\Sigma}\_1+\boldsymbol{\Sigma}\_2-2(\boldsymbol{\Sigma}\_1^{1/2}\boldsymbol{\Sigma}\_2\boldsymbol{\Sigma}\_1^{1/2})^{1/2}\\
-(Knott and Smith 1984; Dowson and Landau 1982). TODO-cite: Knott & Smith
-1984, On the optimal mapping of distributions, J. Optim. Theory Appl.
-43:39-49; Dowson & Landau 1982, The Frechet distance between
-multivariate normal distributions, J. Multivariate Anal. 12:450-455.
-Neither is in inst/REFERENCES.bib. For diagonal covariances
+(Knott and Smith 1984; Dowson and Landau 1982). ([Knott and Smith
+1984](#ref-knottOptimalMappingDistributions1984); [Dowson and Landau
+1982](#ref-dowsonFrechetDistanceBetween1982)) For diagonal covariances
 \boldsymbol{A} is diagonal with entries \sigma\_{2g}/\sigma\_{1g}, which
 is `Bisque`’s map. `Bisque` is thus Gaussian transport with genes
 independent, applied to the law of the **mixed** bulk across samples.
@@ -1481,7 +1477,7 @@ models ([Figure 13](#fig-dag-mead)), translated into our indices, are:
 **Identifiability** (Theorem 1). With a composition matrix of rank J,
 the proportions are identifiable if and only if \boldsymbol{\mu} has
 full rank and, for every partition of the genes into t\ge2 blocks, the
-ranks of the blocks of \boldsymbol{\mu} add to more than J. **Perfect
+ranks of the blocks of \boldsymbol{\mu} add to more than J. **Exclusive
 marker genes** violate the condition: rescaling the platform ratios of
 the type-j markers by 1/\delta_j, the proportions to \tilde
 p\_{ji}=\delta_jp\_{ji}/\sum\_\ell\delta\_\ell p\_{\ell i} and the scale
@@ -2431,7 +2427,7 @@ independent cells).
 >     of the reference (`RNA-Sieve`, `MEAD`, DeCovarT’s reference
 >     bootstrap) or of the proportions into downstream profiles (`bMIND`
 >     and `Unico` do not).
-> 8.  **Identifiability.** Gene-wise scales with perfect markers
+> 8.  **Identifiability.** Gene-wise scales with exclusive markers
 >     (`MEAD`), collinear reference means (`DeMixT`), and reference-free
 >     factorisations without separability (`GSNMF+`) all leave the
 >     proportions unidentified, whatever the sample size.
@@ -2506,6 +2502,10 @@ Bulk Gene Expression Deconvolution by Multiple Single-Cell RNA
 Sequencing References’. *Briefings in Bioinformatics* 22.
 <https://doi.org/10.1093/bib/bbz166>.
 
+Dowson, D. C, and B. V Landau. 1982. ‘The Fréchet Distance Between
+Multivariate Normal Distributions’. *Journal of Multivariate Analysis*
+12 (3): 450–55. <https://doi.org/10.1016/0047-259x(82)90077-x>.
+
 Erdmann-Pham, Dan D., Jonathan Fischer, Justin Hong, and Yun S. Song.
 2021. ‘Likelihood-Based Deconvolution of Bulk Gene Expression Data Using
 Single-Cell References’. *Genome Research* 31 (10): 1794–806.
@@ -2537,6 +2537,12 @@ Benchmark Dataset for Improved Analysis of Cell-Type Ratios in Complex
 Tissue Samples’. *bioRxiv*, 2023.10.10.561733.
 <https://doi.org/10.1101/2023.10.10.561733>.
 
+Guo, Shuai, Xiaoqian Liu, Xuesen Cheng, et al. 2025. ‘A Deconvolution
+Framework That Uses Single-Cell Sequencing Plus a Small Benchmark Data
+Set for Accurate Analysis of Cell Type Ratios in Complex Tissue
+Samples’. *Genome Research* 35 (1): 147–61.
+<https://doi.org/10.1101/gr.278822.123>.
+
 Gynter, Artur, Dimitri Meistermann, Harri Lähdesmäki, and Helena
 Kilpinen. 2023. *DeconV: Probabilistic Cell Type Deconvolution from Bulk
 RNA-sequencing Data*. bioRxiv.
@@ -2555,10 +2561,18 @@ Estimation of Cell Composition in Bulk Expression Through Robust
 Integration of Single-Cell Information’. *Nature Communications* 11.
 <https://doi.org/10.1038/s41467-020-15816-6>.
 
+Knott, M., and C. S. Smith. 1984. ‘On the Optimal Mapping of
+Distributions’. *Journal of Optimization Theory and Applications* 43
+(1): 39–49. <https://doi.org/10.1007/bf00934745>.
+
 Li, Shaoyu, Su Xu, Xue Wang, Nilüfer Ertekin-Taner, and Duan Chen. 2025.
 ‘An Augmented GSNMF Model for Complete Deconvolution of Bulk RNA-Seq
 Data’. *Mathematical Biosciences and Engineering : MBE* 22 (4):
 988–1018. <https://doi.org/10.3934/mbe.2025036>.
+
+Liang, Kung-Yee, and Scott L. Zeger. 1986. ‘Longitudinal Data Analysis
+Using Generalized Linear Models’. *Biometrika* 73 (1): 13–22.
+<https://doi.org/10.1093/biomet/73.1.13>.
 
 Liu, Gan, Xiuqin Liu, and Liang Ma. 2022. ‘DecOT: Bulk Deconvolution
 with Optimal Transport Loss Using a Single-Cell Reference’. *Frontiers
@@ -2582,6 +2596,11 @@ Negative Binomial Distributions*. bioRxiv.
 Nelder, J. A., and R. W. M. Wedderburn. 1972. ‘Generalized Linear
 Models’. *Journal of the Royal Statistical Society. Series A (General)*
 135 (3): 370–84. <https://doi.org/10.2307/2344614>.
+
+Olkin, Ingram. 1994. ‘Multivariate Non-Normal Distributions and Models
+of Dependency’. In *Multivariate Analysis and Its Applications*.
+Institute of Mathematical Statistics.
+<https://doi.org/10.1214/lnms/1215463784>.
 
 Su, Chang, Jingfei Zhang, and Hongyu Zhao. 2024. ‘Estimating
 Cell-Type-Specific Gene Co-Expression Networks from Bulk Gene Expression

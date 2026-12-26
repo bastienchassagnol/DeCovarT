@@ -214,10 +214,9 @@ the estimated within-type covariances.
 > - **Labels are given.** A test of the type effect is valid only if the
 >   labels were fixed before the statistic is computed. Labels obtained
 >   by clustering the same matrix make the test anti-conservative
->   (post-clustering inference, González-Delgado et al. 2025) TODO-cite:
->   González-Delgado et al. 2025, post-clustering inference; key
->   gonzalezDelgadoPostclusteringInference2025 exists in the book bib
->   only.
+>   (post-clustering inference, González-Delgado et al. 2025)
+>   ([González-Delgado et al.
+>   2025](#ref-gonzalezDelgadoPostclusteringInference2025)).
 >
 > Selection proceeds in four tiers ([Figure 1](#fig-fs-tiers)):
 >
@@ -477,7 +476,7 @@ count model of tier (ii) in five ways.
   growth of marker seeds need fitted graphs; here they are post hoc
   ([Section 7.4.6](#sec-markov-seeds)).
 
-A perfect marker is also fragile across platforms. It is sensitive to
+An exclusive marker is also fragile across platforms. It is sensitive to
 the capture efficiency of each technology, to depth and non-detections,
 to ambient RNA, to doublets and to annotation errors. A single-cell zero
 does not imply that the transcript is absent. Without a gene-wise
@@ -546,13 +545,13 @@ DeCovarT builds on these methods in three ways.
   DeCovarT uses one test of the type effect per gene, chosen among four
   with known assumptions, and a Benjamini–Hochberg gate
   ([Section 3.2](#sec-fs-omnibus)).
-- **No perfect markers.** MuSiC and MEAD argue against marker
-  pre-selection when the genes are weighted, and MEAD shows that perfect
-  markers break identifiability under gene-wise platform ratios
-  ([Section 4](#sec-fs-cross-platform)); DWLS and DECALS still build
-  marker-only signatures. DeCovarT removes perfect markers with the
-  presence gate and weights the remaining genes. A perfect marker is a
-  gene expressed in one cell type and absent from all the others.
+- **No exclusive markers.** MuSiC and MEAD argue against marker
+  pre-selection when the genes are weighted, and MEAD shows that
+  exclusive markers break identifiability under gene-wise platform
+  ratios ([Section 4](#sec-fs-cross-platform)); DWLS and DECALS still
+  build marker-only signatures. DeCovarT removes exclusive markers with
+  the presence gate and weights the remaining genes. An exclusive marker
+  is a gene expressed in one cell type and absent from all the others.
   Enriched genes and differentially expressed genes stay eligible: the
   gate removes only the zero and single-cell patterns of
   [Equation 2](#eq-fs-presence).
@@ -581,11 +580,11 @@ methods ([Table 2](#tbl-fs-review)), not defaults of DeCovarT.
   scale with the number of cells and the downstream analysis. A
   data-driven rule,
   [`edgeR::filterByExpr()`](https://rdrr.io/pkg/edgeR/man/filterByExpr.html),
-  sets the threshold from the smallest group size
-  ([**chenReadsGenesPathways2016?**](#ref-chenReadsGenesPathways2016)).
-  A filter is safe for a later test only if it is independent of the
-  test statistic under the null TODO-cite: Bourgon, Gentleman & Huber
-  2010, PNAS, doi:10.1073/pnas.0914005107; not in Zotero; a filter
+  sets the threshold from the smallest group size ([Chen et al.
+  2016](#ref-chenReadsGenesPathways2016)). A filter is safe for a later
+  test only if it is independent of the test statistic under the null
+  ([Bourgon et al.
+  2010](#ref-bourgonIndependentFilteringIncreases2010)); a filter
   computed on all cells without labels meets this condition, a filter
   computed per type does not. DeCovarT does not remove sex-chromosome,
   ribosomal or cell-cycle genes on principle. In a developmental system,
@@ -602,9 +601,9 @@ Salmon/Alevin and alevin-fry resolve a UMI compatible with several genes
 by expectation-maximisation, so part of the counts are fractions (1/2,
 1/3, …). Discarding multi-mapping reads instead biases the counts of the
 genes that share sequence with others, most strongly multi-copy loci
-TODO-cite: Srivastava et al. 2019, Alevin, Genome Biology,
-doi:10.1186/s13059-019-1670-y; not in Zotero. The genes are therefore
-kept, with their fractional counts.
+([Srivastava et al.
+2019](#ref-srivastavaAlevinEfficientlyEstimates2019)). The genes are
+therefore kept, with their fractional counts.
 
 - **Models that accept fractions** take the counts as they are.
   `glmGamPoi` fits non-integer counts, and DESeq2 skips its integer
@@ -612,17 +611,16 @@ kept, with their fractional counts.
   2014](#ref-loveModeratedEstimationFold2014a)). edgeR 4 replaces the
   binomial coefficients of the negative-binomial likelihood by gamma
   functions, “to handle fractional data without the need for rounding”
-  TODO-cite: Chen, Chen, Lun, Baldoni & Smyth 2025, edgeR v4, Nucleic
-  Acids Research, doi:10.1093/nar/gkaf018; not in Zotero. `sctransform`
+  ([Y. Chen et al. 2025](#ref-chenEdgerV4Powerful2025)). `sctransform`
   ([Hafemeister and Satija
   2019](#ref-hafemeisterNormalizationVarianceStabilization2019)) runs on
   non-integer counts, more slowly (author’s reply in [sctransform issue
   \#28](https://github.com/satijalab/sctransform/issues/28)).
 - **Methods that need integers** get the counts rounded to the nearest
   integer, as `DESeq2::DESeqDataSetFromTximport()` does for `tximport`
-  estimates, which are “possibly fractional” TODO-cite: Soneson, Love &
-  Robinson 2015, F1000Research, doi:10.12688/f1000research.7563.2; not
-  in Zotero. No reference recommends rounding up.
+  estimates, which are “possibly fractional” ([Soneson et al.
+  2016](#ref-sonesonDifferentialAnalysesRna2016)). No reference
+  recommends rounding up.
 
 Splitting one UMI over several genes creates artificial correlations
 between those genes. This matters for DeCovarT, which estimates the
@@ -692,7 +690,7 @@ with a hypergeometric tail, as the reproducibility book does.
 > \boldsymbol{p} identifiable, which requires a non-singular Fisher
 > information for \boldsymbol{p}
 > ([1.2](https://bastienchassagnol.github.io/DeCovarT/articles/01-2-population-inference.html#sec-identifiability)).
-> The gate also removes perfect markers, whose effect under gene-wise
+> The gate also removes exclusive markers, whose effect under gene-wise
 > platform ratios is in [Section 4](#sec-fs-cross-platform).
 
 #### 2.3.1 Cost of the second condition for rare cell types
@@ -706,10 +704,10 @@ I_g(p_A)=\frac{c^{2}\\(\mu\_{gA}-\mu\_{gB})^{2}}{\phi\\v_g(p_A)}
 +\frac12\left(\frac{\sigma^{2}\_{gA}-\sigma^{2}\_{gB}}{v_g(p_A)}\right)^{2},
 \qquad v_g(p_A)=p_A\sigma^{2}\_{gA}+(1-p_A)\sigma^{2}\_{gB}. \tag{3}
 
-For a perfect marker of A (\mu\_{gB}=\sigma^{2}\_{gB}=0),
+For an exclusive marker of A (\mu\_{gB}=\sigma^{2}\_{gB}=0),
 v_g=p_A\sigma^{2}\_{gA}. The first term then grows as 1/p_A and the
-second as 1/p_A^{2}. Perfect markers are thus the most informative genes
-for rare cell types, and the second condition of
+second as 1/p_A^{2}. Exclusive markers are thus the most informative
+genes for rare cell types, and the second condition of
 [Equation 2](#eq-fs-presence) removes them, so the panel leans towards
 abundant cell types. Near a face of the simplex the information diverges
 as 1/p_A and 1/p_A^{2}, so Newton and L-BFGS-B steps become unstable.
@@ -721,11 +719,11 @@ not a flaw of the estimator. Many exclusions also reflect detection
 power rather than biological absence, because a gene missing from the
 smallest cell type is lost by the gate.
 
-Perfect markers raise no identifiability problem in DeCovarT, which has
-one scale factor c_i per bulk sample. When every type has at least one
-perfect marker, the reference mean matrix \tilde{\boldsymbol{\mu}} is
-block diagonal, with one block per type, and has rank J. A single c_i
-per sample cannot absorb a type-specific factor. A perfect marker of
+Exclusive markers raise no identifiability problem in DeCovarT, which
+has one scale factor c_i per bulk sample. When every type has at least
+one exclusive marker, the reference mean matrix \tilde{\boldsymbol{\mu}}
+is block diagonal, with one block per type, and has rank J. A single c_i
+per sample cannot absorb a type-specific factor. An exclusive marker of
 type j carries information on p\_{ji} of order n_i/p\_{ji}
 ([Equation 16](#eq-fs-single-marker)), so it is among the most
 informative genes of the panel. The case changes once the model has a
@@ -749,7 +747,7 @@ with the scale \phi concentrated out,
 
 with
 \boldsymbol{r}=\boldsymbol{y}-c\tilde{\boldsymbol{\mu}}\boldsymbol{p},
-and a perfect marker g of A whose modelled variance
+and an exclusive marker g of A whose modelled variance
 \varepsilon=p_A\sigma^{2}\_{gA} tends to 0.
 
 - If the bulk expresses the marker (y_g\>0),
@@ -761,7 +759,7 @@ and a perfect marker g of A whose modelled variance
   unbounded above and no maximum-likelihood estimate exists.
 
 The likelihood is therefore unbounded, in the harmful direction, only
-when the bulk is exactly 0 on a perfect marker. The presence gate
+when the bulk is exactly 0 on an exclusive marker. The presence gate
 removes these genes, so the case stays hypothetical here. The scope is
 the bulk likelihood; the degenerate Gaussian of the reference is the
 statement of [Section 2.3](#sec-fs-presence).
@@ -798,7 +796,7 @@ rigorous justification moves from frequentist to Bayesian inference. A
 frequentist reading remains: the penalty of the lasso or the ridge is a
 prior whose mode is the penalised estimate, so the floor reads as a
 regularisation of the within-type covariance. We would compare fits with
-and without perfect markers, with the floor added so that the problem
+and without exclusive markers, with the floor added so that the problem
 stays well defined. This extension is a perspective, not implemented,
 and not part of DeCovarT.
 
@@ -850,10 +848,9 @@ fitted value that a high-leverage cell partly sets itself. `SCTransform`
 residuals are raw residuals: they carry neither \hat\phi_g nor
 1-h\_{gc}, and they are clipped. Standardised does not mean Gaussian: at
 low means Pearson residuals stay discrete and skewed, and randomised
-quantile residuals (Dunn & Smyth 1996) TODO-cite: Dunn & Smyth 1996,
-Randomized quantile residuals, J. Comput. Graph. Stat. 5(3):236-244,
-doi:10.1080/10618600.1996.10474708 are the residuals to compare with a
-normal reference.
+quantile residuals (Dunn & Smyth 1996) ([Dunn and Smyth
+1996](#ref-dunnRandomizedQuantileResiduals1996)) are the residuals to
+compare with a normal reference.
 
 The raw residuals of M_0 split as
 
@@ -917,15 +914,13 @@ test is not used.
   logarithm \log(x\_{gc}/s_c+y_0), with y_0=\psi_0/4 for a typical
   dispersion \psi_0, stabilises the NB variance and performs as well as
   more elaborate transformations in a published benchmark (Ahlmann-Eltze
-  & Huber 2023) TODO-cite: Ahlmann-Eltze & Huber 2023, Comparison of
-  transformations for single-cell RNA-seq data, Nat. Methods 20,
-  doi:10.1038/s41592-023-01814-1. The F statistic of the type factor on
-  these values is referred to F\_{J-1,C-J} ([Wang et al.
-  2010](#ref-wangSilicoEstimatesTissue2010)). When the variance on the
-  transformed scale still differs between types, Welch’s heteroscedastic
-  one-way test (Welch 1951) TODO-cite: Welch 1951, On the comparison of
-  several mean values: an alternative approach, Biometrika 38:330-336 is
-  the fallback.
+  & Huber 2023) ([Ahlmann-Eltze and Huber
+  2023](#ref-ahlmanneltzeComparisonTransformationsSingle2023)). The F
+  statistic of the type factor on these values is referred to
+  F\_{J-1,C-J} ([Wang et al. 2010](#ref-wangSilicoEstimatesTissue2010)).
+  When the variance on the transformed scale still differs between
+  types, Welch’s heteroscedastic one-way test (Welch 1951) ([WELCH
+  1951](#ref-welchComparisonSeveralMean1951)) is the fallback.
 - **Quasi-likelihood F.** Defined below ([Equation 10](#eq-fs-qlf)).
 - **Permutation calibration.** Welch’s statistic on the residuals of
   M_0, referred to a permutation distribution
@@ -995,11 +990,12 @@ dispersion), a location–scale model with type-specific \psi\_{gj} tests
 both, on 2(J-1) degrees of freedom; this is the GAMLSS margin used by
 scDesign3 ([Song et al.
 2024](#ref-songScDesign3GeneratesRealistic2024)), Stasinopoulos & Rigby
-(2007) TODO-cite: Stasinopoulos & Rigby 2007, GAMLSS in R, J. Stat.
-Softw. 23(7), doi:10.18637/jss.v023.i07. Whether a dispersion difference
-should count as a type effect depends on the use: for a gate on mean
-effects it is a false discovery, while for DeCovarT, which models the
-within-type covariance, such a gene can still carry information.
+(2007) ([Stasinopoulos and Rigby
+2007](#ref-stasinopoulosGeneralizedAdditiveModels2007)). Whether a
+dispersion difference should count as a type effect depends on the use:
+for a gate on mean effects it is a false discovery, while for DeCovarT,
+which models the within-type covariance, such a gene can still carry
+information.
 
 #### 3.2.1 Permutation calibration
 
@@ -1014,13 +1010,12 @@ distribution by the distribution under random relabelling of the cells.
   1983](#ref-freedmanNonstochasticInterpretation1983)). In a comparison
   of permutation strategies for the general linear model, Winkler et al.
   2014. write “we recommend the Freedman–Lane and the Smith methods”
-        (p. 393) TODO-cite: Winkler, Ridgway, Webster, Smith & Nichols
-        2014, Permutation inference for the general linear model,
-        NeuroImage 92:381-397, doi:10.1016/j.neuroimage.2014.01.060.
-        Here the nuisance part of M_0 is an intercept and the depth
-        offset, so the reduced residuals are the label-free Pearson
-        residuals of M_0, and Freedman–Lane reduces to permuting the
-        labels against them.
+        (p. 393) ([Winkler et al.
+        2014](#ref-winklerPermutationInferenceGeneral2014)). Here the
+        nuisance part of M_0 is an intercept and the depth offset, so
+        the reduced residuals are the label-free Pearson residuals of
+        M_0, and Freedman–Lane reduces to permuting the labels against
+        them.
 - **Welch’s G, not F.** Welch’s statistic weights each type mean by C_j
   over its own within-type variance and corrects the denominator for the
   estimated variances (Winkler et al. 2014, Eqs 6–7). With one variance
@@ -1053,31 +1048,23 @@ distribution by the distribution under random relabelling of the cells.
   smallest attainable value is 1/(B+1). For smaller p-values, a
   generalised Pareto fit to the upper tail of the permutation
   distribution gives an approximation (Knijnenburg et al. 2009; Winkler
-  et al. 2016) TODO-cite: Knijnenburg, Wessels, Reinders & Shmulevich
-  2009, Fewer permutations, more accurate P-values, Bioinformatics
-  25(12):i161-i168, doi:10.1093/bioinformatics/btp211 TODO-cite:
-  Winkler, Ridgway, Douaud, Nichols & Smith 2016, Faster permutation
-  inference in brain imaging, NeuroImage 141:502-516,
-  doi:10.1016/j.neuroimage.2016.05.068.
+  et al. 2016) ([Knijnenburg et al.
+  2009](#ref-knijnenburgFewerPermutationsMore2009)) ([Winkler et al.
+  2016](#ref-winklerFasterPermutationInference2016)).
 
 `permuco` implements Freedman–Lane for linear models and ANOVA (Frossard
-& Renaud 2021) TODO-cite: Frossard & Renaud 2021, Permutation tests for
-regression, ANOVA, and comparison of signals: the permuco package, J.
-Stat. Softw. 99(15), doi:10.18637/jss.v099.i15. For GLMs, `flipscores`
-flips the signs of the score contributions instead of permuting, and
-stays valid when the variance is misspecified (Hemerik, Goeman & Finos
-2020; De Santis et al. 2025) TODO-cite: Hemerik, Goeman & Finos 2020,
-Robust testing in generalized linear models by sign flipping score
-contributions, J. R. Stat. Soc. B 82(3), doi:10.1111/rssb.12369
-TODO-cite: De Santis et al. 2025, J. Am. Stat. Assoc.,
-doi:10.1080/01621459.2025.2491775. Neither package computes Welch’s G;
-the figure script below permutes it directly. PERMANOVA is the
-multivariate sum-of-squares version of the same permutation test
-(Anderson 2001; `vegan::adonis2()`) TODO-cite: Anderson 2001, A new
-method for non-parametric multivariate analysis of variance, Austral
-Ecol. 26(1):32-46, doi:10.1111/j.1442-9993.2001.01070.pp.x; a
-module-level version is a perspective
-([Section 7.4.2](#sec-fs-multivariate-tests)).
+& Renaud 2021) ([Frossard and Renaud
+2021](#ref-frossardPermutationTestsRegression2021)). For GLMs,
+`flipscores` flips the signs of the score contributions instead of
+permuting, and stays valid when the variance is misspecified (Hemerik,
+Goeman & Finos 2020; De Santis et al. 2025) ([Hemerik et al.
+2020](#ref-hemerikRobustTestingGeneralized2020)) ([De Santis et al.
+2025](#ref-desantisInferenceGeneralizedLinear2025)). Neither package
+computes Welch’s G; the figure script below permutes it directly.
+PERMANOVA is the multivariate sum-of-squares version of the same
+permutation test (Anderson 2001; `vegan::adonis2()`) ([Anderson
+2001](#ref-andersonMethodNonParametric2001)); a module-level version is
+a perspective ([Section 7.4.2](#sec-fs-multivariate-tests)).
 
 #### 3.2.2 Reading a null calibration
 
@@ -1107,16 +1094,13 @@ null is true. On real data the null is built by permuting the labels.
   statistic of m independent uniforms with 95 % probability: its
   quantiles are those of \mathrm{Beta}(i,m-i+1). A simultaneous band
   (Kolmogorov–Smirnov, or the tail-sensitive band of Aldor-Noiman et al.
-  2013. covers the whole curve at once and is wider TODO-cite:
-        Aldor-Noiman, Brown, Buja, Rolke & Stine 2013, The power to see:
-        a new graphical test of normality, Am. Stat. 67(4):249-260,
-        doi:10.1080/00031305.2013.847865. Both assume independent genes,
-        so they are too narrow when genes are correlated: a curve just
-        outside the band is weak evidence, a curve far above it is not.
-        `qqplotr` draws the points, the line and the band for any
-        reference distribution TODO-cite: Almeida, Loy & Hofmann 2018,
-        ggplot2 compatible quantile-quantile plots in R, R Journal
-        10(2):248-261, doi:10.32614/RJ-2018-051.
+  2013. covers the whole curve at once and is wider ([Aldor-Noiman et
+        al. 2013](#ref-aldorNoimanPowerSee2013)). Both assume
+        independent genes, so they are too narrow when genes are
+        correlated: a curve just outside the band is weak evidence, a
+        curve far above it is not. `qqplotr` draws the points, the line
+        and the band for any reference distribution ([Almeida et al.
+        2019](#ref-almeidaGgplot2CompatibleQuantile2019)).
 - **The p-value histogram before any adjustment.** With bins of 0.05, a
   null test gives a flat histogram of height m/20. A peak near 0 over a
   flat remainder is the expected shape when some genes are non-null; the
@@ -1125,12 +1109,9 @@ null is true. On real data the null is built by permuting the labels.
   conservative or discrete test; gaps and spikes signal discreteness (a
   permutation p-value takes the values k/(B+1)); a bump in the middle
   signals a wrong reference law (Breheny, Stromberg & Lambert 2018)
-  TODO-cite: Breheny, Stromberg & Lambert 2018, p-value histograms:
-  inference and diagnostics, High-Throughput 7(3):23,
-  doi:10.3390/ht7030023 TODO-cite: Storey 2002, A direct approach to
-  false discovery rates, J. R. Stat. Soc. B 64(3):479-498,
-  doi:10.1111/1467-9868.00346. Splitting the histogram by mean
-  expression shows where the power is: low-count genes have flatter
+  ([Breheny et al. 2018](#ref-brehenyPValueHistograms2018)) ([Storey
+  2002](#ref-storeyDirectApproachFalse2002)). Splitting the histogram by
+  mean expression shows where the power is: low-count genes have flatter
   histograms.
 
 #### 3.2.3 The four tests on simulated counts
@@ -1279,7 +1260,7 @@ N\ge J samples whose composition matrix has rank J, the composition of
 where \tilde{\boldsymbol{\mu}}\_{I_s} holds the rows of
 \tilde{\boldsymbol{\mu}} indexed by I_s.
 
-When all genes are perfect markers, condition (b) fails and the
+When all genes are exclusive markers, condition (b) fails and the
 proportions are not identifiable: rescaling the ratios of the markers of
 type j by a common factor is absorbed by the proportions. The presence
 gate ([Section 2.3](#sec-fs-presence)) excludes these genes. Modelling a
@@ -1289,14 +1270,14 @@ perspective of
 
 **A two-marker counterexample.** A model is identifiable if two
 different parameter values never give the same law of the data. The mean
-bulk expression of a perfect marker of A depends on its reference mean,
-on p_A and on a possible gene-wise multiplicative factor b_g that
+bulk expression of an exclusive marker of A depends on its reference
+mean, on p_A and on a possible gene-wise multiplicative factor b_g that
 corrects the difference between single-cell and bulk measurement. If
 that factor is free, two compositions can produce exactly the same bulk,
 and the signal cannot be attributed to composition or to the measurement
-efficiency of the gene. Take two cell types and two perfect markers, one
-per type, with reference mean 100 in its own type. The observed bulk is
-20 for the marker of A and 80 for the marker of B. Without correction
+efficiency of the gene. Take two cell types and two exclusive markers,
+one per type, with reference mean 100 in its own type. The observed bulk
+is 20 for the marker of A and 80 for the marker of B. Without correction
 (b_g=1), 100\\p_A=20 gives p_A=0.2. For any assumed p_A=p, the factors
 
 b_A=\frac{0.2}{p}, \qquad b_B=\frac{0.8}{1-p} \tag{14}
@@ -1305,7 +1286,7 @@ reproduce the two observed values exactly, so every composition is
 compatible with the data. For p=0.4 the factors are 0.5 and 4/3. Three
 caveats limit the scope.
 
-- Without a free gene-wise factor, as in DeCovarT, perfect markers are
+- Without a free gene-wise factor, as in DeCovarT, exclusive markers are
   very informative and the model stays identifiable. The problem arises
   with a free factor per gene, as in MEAD ([Xie et al.
   2026](#ref-xieStatisticalInferenceCell2026)).
@@ -1314,12 +1295,12 @@ caveats limit the scope.
 - The second moments that DeCovarT uses can restore identifiability when
   the means alone do not suffice.
 
-**General construction.** Let I_j be the set of perfect markers of type
-j, with \tilde\mu\_{gj}\>0 for g\in I_j and \tilde\mu\_{g\ell}=0 for
-\ell\ne j. Ordering the genes by type, \tilde{\boldsymbol{\mu}} is block
-diagonal and each block of genes depends on one proportion only. Only
-the simplex constraint links the blocks. For any \boldsymbol{\kappa}\>0,
-one factor per type, set
+**General construction.** Let I_j be the set of exclusive markers of
+type j, with \tilde\mu\_{gj}\>0 for g\in I_j and \tilde\mu\_{g\ell}=0
+for \ell\ne j. Ordering the genes by type, \tilde{\boldsymbol{\mu}} is
+block diagonal and each block of genes depends on one proportion only.
+Only the simplex constraint links the blocks. For any
+\boldsymbol{\kappa}\>0, one factor per type, set
 
 \tilde b'\_g=\frac{\tilde b_g}{\kappa_j}\\ (g\in I_j),\qquad
 p'\_{ji}=\frac{\kappa_jp\_{ji}}{\sum\_\ell\kappa\_\ell p\_{\ell
@@ -1331,7 +1312,7 @@ b'\_g\tilde\mu\_{gj}p'\_{ji}=c_i\tilde b_g\tilde\mu\_{gj}p\_{ji}. The
 mean is unchanged and \boldsymbol{p}'\ne\boldsymbol{p} as soon as the
 \kappa_j differ. Condition (b) fails because the partition
 \\I_1,\ldots,I_J\\ gives
-\sum_j\operatorname{rank}(\tilde{\boldsymbol{\mu}}\_{I_j})=J. Perfect
+\sum_j\operatorname{rank}(\tilde{\boldsymbol{\mu}}\_{I_j})=J. Exclusive
 markers for every gene are unrealistic except for types at very low
 resolution that are fully differentiated. That is not the case of the
 gastruloids, where the types form a continuum. The first moments alone
@@ -1341,16 +1322,16 @@ block and the same loss. The other genes identify \boldsymbol{p} if they
 alone form a matrix of rank J.
 
 The second moments break the \boldsymbol{\kappa}-invariance, but only at
-order 1. With a ratio applied to both moments, the variance of a perfect
-marker of type j is \tilde b_g^2\phi_i\Sigma\_{W,j,gg}p\_{ji}. The
-transformation multiplies it by 1/(\kappa_j\sum\_\ell\kappa\_\ell
+order 1. With a ratio applied to both moments, the variance of an
+exclusive marker of type j is \tilde b_g^2\phi_i\Sigma\_{W,j,gg}p\_{ji}.
+The transformation multiplies it by 1/(\kappa_j\sum\_\ell\kappa\_\ell
 p\_{\ell i}), a factor that depends on j and that a \phi_i common to all
 genes cannot offset.
 
-**One marker gene.** Let g be a perfect marker of type j among variable
-genes, with bulk mean c_i\tilde b_g m\\p\_{ji} and bulk variance \phi_i
-s\\p\_{ji}. Its own information on p\_{ji} has a Mahalanobis term and a
-covariance-derivative term,
+**One marker gene.** Let g be an exclusive marker of type j among
+variable genes, with bulk mean c_i\tilde b_g m\\p\_{ji} and bulk
+variance \phi_i s\\p\_{ji}. Its own information on p\_{ji} has a
+Mahalanobis term and a covariance-derivative term,
 
 I_g=\underbrace{\frac{n_i m^2}{p\_{ji}\\s}}\_{I^{\mathrm{Mah}}}
 +\underbrace{\frac{1}{2p\_{ji}^{2}}}\_{I^{\mathrm{cov}}}, \qquad
@@ -1593,8 +1574,8 @@ from five tail statements ([Section 4.2.2](#sec-fs-five-bounds)).
 > Vershynin’s Proposition 2.8.1 (2nd ed., p. 44) states that, for a
 > random variable X, the following properties are equivalent, with
 > parameters \eta_i\>0 that differ by at most an absolute constant
-> factor TODO-cite: Vershynin, High-Dimensional Probability, 2nd ed.,
-> Cambridge University Press:
+> factor ([Vershynin
+> 2026](#ref-vershyninHighDimensionalProbability2026)):
 >
 > - **(i) Tails.** \mathbb{P}\\\lvert X\rvert\ge t\\\le2\exp(-t/\eta_1)
 >   for all t\ge0.
@@ -1650,10 +1631,10 @@ from five tail statements ([Section 4.2.2](#sec-fs-five-bounds)).
 > \mathbb{P}\\\sum\_{\nu}(X\_\nu-\operatorname{E}X\_\nu)\ge
 > t\\\le\exp(-2t^{2}/\sum\_{\nu}A\_\nu^{2}), and the same bound holds
 > for the lower tail (Vershynin, Theorem 2.2.6, p. 30; Mohri,
-> Rostamizadeh & Talwalkar 2012, Theorem D.1, p. 370) TODO-cite: Mohri,
-> Rostamizadeh & Talwalkar 2012, Foundations of Machine Learning, MIT
-> Press, Appendix D (book pp. 369-378). The variables must be bounded
-> and independent. The bound uses the ranges, not the variances.
+> Rostamizadeh & Talwalkar 2012, Theorem D.1, p. 370) ([Mohri et al.
+> 2012](#ref-mohriFoundationsMachineLearning2012), Appendix D,
+> pp. 369-378). The variables must be bounded and independent. The bound
+> uses the ranges, not the variances.
 
 RNA-Sieve’s likelihood rests on “the classical CLT … as long as
 \operatorname{Var}(\nu\_{g,k})\<\infty, which is true because gene
@@ -2011,11 +1992,11 @@ anti-conservative side in the lower tail.
 > error of this normal approximation in terms of the maximal degree and
 > of moments above the second. That error bound is not evaluated here.
 
-TODO-cite: Baldi & Rinott 1989, On normal approximations of
-distributions in terms of dependency graphs, Ann. Probab. 17(4) The
-Gaussian approximation with \operatorname{Var}S_M=\lvert M\rvert, which
-ignores the edges, is T1 for the module. The bound of Chen & Shao is the
-result that MEAD uses for its central limit theorem across genes
+([Baldi and Rinott
+1989](#ref-baldiNormalApproximationsDistributions1989)) The Gaussian
+approximation with \operatorname{Var}S_M=\lvert M\rvert, which ignores
+the edges, is T1 for the module. The bound of Chen & Shao is the result
+that MEAD uses for its central limit theorem across genes
 ([Section 8.4](#sec-fs-appendix)).
 
 > **Theorem 3 (T3, Chernoff bound with Poisson cumulant generating
@@ -2091,23 +2072,21 @@ and it is not under (A5) with \varrho\>0.
 > The bound holds for any dependence between colour classes, does not
 > use \varrho, and has no unknown constant.
 
-TODO-cite: Janson 2004, Large deviations for sums of partly dependent
-random variables, Random Struct. Algorithms 24(3), doi:10.1002/rsa.20008
-Both degree conditions enter through \chi_G: the maximal degree through
-d\_{\max}+1, the number of edges, hence the mean degree, through the
-second term of [Equation 38](#eq-fs-colouring). The greedy colouring
-with vertices in decreasing degree order (Welsh & Powell 1967)
-TODO-cite: Welsh & Powell 1967, An upper bound for the chromatic number
-of a graph, Comput. J. 10(1) attains both bounds (our remark); in the
-simulation it uses \chi_G=3 classes of 8, 7 and 5 genes, against
-\bar\chi_G=7. The price of the colouring is the factor \chi_G inside the
-argument: near u=0, \bar K_S(u)\approx \chi_G\lvert M\rvert u^{2}/2, an
-effective variance of 60 against \operatorname{Var}S_M=37.2. Janson
-(2004) states the bound for fractional covers by independent sets with
-weights; the equal-weight proper colouring is the special case used here
-(this remark is not checked against the paper). The dependent Bernstein
-inequality of Zhang & Li, used by DECALS, has a constant equal to
-\bar\chi_G and an unknown absolute constant in the exponent
+([Janson 2004](#ref-jansonLargeDeviationsSums2004)) Both degree
+conditions enter through \chi_G: the maximal degree through d\_{\max}+1,
+the number of edges, hence the mean degree, through the second term of
+[Equation 38](#eq-fs-colouring). The greedy colouring with vertices in
+decreasing degree order (Welsh & Powell 1967) ([Welsh
+1967](#ref-welshUpperBoundChromatic1967)) attains both bounds (our
+remark); in the simulation it uses \chi_G=3 classes of 8, 7 and 5 genes,
+against \bar\chi_G=7. The price of the colouring is the factor \chi_G
+inside the argument: near u=0, \bar K_S(u)\approx \chi_G\lvert M\rvert
+u^{2}/2, an effective variance of 60 against \operatorname{Var}S_M=37.2.
+Janson (2004) states the bound for fractional covers by independent sets
+with weights; the equal-weight proper colouring is the special case used
+here (this remark is not checked against the paper). The dependent
+Bernstein inequality of Zhang & Li, used by DECALS, has a constant equal
+to \bar\chi_G and an unknown absolute constant in the exponent
 ([Equation 68](#eq-fs-bernstein-dep), [Section 8.4](#sec-fs-appendix)).
 
 #### 4.2.3 Comparing the statements
@@ -2234,21 +2213,21 @@ truth.
 >
 > Each statement bounds or approximates the (1-\alpha/2) quantile of
 > \lvert D_g\rvert under a count model, gene by gene. Quantile
-> regression (Koenker & Bassett 1978) TODO-cite: Koenker & Bassett 1978,
-> Regression quantiles, Econometrica 46(1):33-50, doi:10.2307/1913643
-> estimates the conditional quantile Q\_{1-\alpha/2}(\tilde
-> y\_{gi}\mid\hat y\_{gi}) of the bulk given the fitted bulk \hat
-> y\_{gi}=\sum_j\hat p\_{ji}\hat{\tilde\mu}\_{gj}, pooled across genes
-> and without a count model. Conformalised quantile regression (Romano,
-> Patterson & Candès 2019) TODO-cite: Romano, Patterson & Candès 2019,
-> Conformalized quantile regression, Advances in Neural Information
-> Processing Systems 32, arXiv:1905.03222 adds a finite-sample coverage
-> guarantee under exchangeability of the genes. Genes differ in mean and
-> are correlated, so that guarantee is marginal over genes, not per
-> gene. The two approaches answer the same question with different
-> assumptions: the bounds need a correct model and known parameters, the
-> band needs exchangeable genes. The reproducibility book compares the
-> flags of all five statements with such a band on the Suppinger data.
+> regression (Koenker & Bassett 1978) ([Koenker and Bassett
+> 1978](#ref-koenkerRegressionQuantiles1978)) estimates the conditional
+> quantile Q\_{1-\alpha/2}(\tilde y\_{gi}\mid\hat y\_{gi}) of the bulk
+> given the fitted bulk \hat y\_{gi}=\sum_j\hat
+> p\_{ji}\hat{\tilde\mu}\_{gj}, pooled across genes and without a count
+> model. Conformalised quantile regression (Romano, Patterson & Candès
+> 2019) ([Romano et al.
+> 2019](#ref-romanoConformalizedQuantileRegression2019)) adds a
+> finite-sample coverage guarantee under exchangeability of the genes.
+> Genes differ in mean and are correlated, so that guarantee is marginal
+> over genes, not per gene. The two approaches answer the same question
+> with different assumptions: the bounds need a correct model and known
+> parameters, the band needs exchangeable genes. The reproducibility
+> book compares the flags of all five statements with such a band on the
+> Suppinger data.
 
 #### 4.2.4 Plug-in parameters
 
@@ -2610,59 +2589,47 @@ Selecting genes changes the covariance that is then estimated on them.
 
 Screening on marginal effects first is the practice that the design of
 experiments justifies with three principles (Wu & Hamada 2021, §4.6)
-TODO-cite: Wu & Hamada 2021, Experiments: Planning, Analysis, and
-Optimization, 3rd ed., Wiley, Section 4.6 (no DOI). Effect sparsity says
-that few effects are active (Box & Meyer 1986) TODO-cite: Box & Meyer
-1986, An analysis for unreplicated fractional factorials, Technometrics
-28(1), doi:10.1080/00401706.1986.10488093. Effect hierarchy says that
-main effects are more likely to be active than two-factor interactions,
-and these more than higher-order ones. Effect heredity says that an
-interaction is active only if one (weak heredity) or both (strong
-heredity) of its parent main effects are active; it guides the analysis
-of designs with complex aliasing (Hamada & Wu 1992) and the priors of
-Bayesian variable selection with related predictors (Chipman 1996)
-TODO-cite: Hamada & Wu 1992, Analysis of designed experiments with
-complex aliasing, J. Qual. Technol. 24(3),
-doi:10.1080/00224065.1992.11979383 TODO-cite: Chipman 1996, Bayesian
-variable selection with related predictors, Can. J. Stat. 24(1),
-doi:10.2307/3315687. The marginality principle of linear models, that a
-model with an interaction should contain the main effects it involves,
-is the model-building counterpart (Nelder 1977) TODO-cite: Nelder 1977,
-A reformulation of linear models, J. R. Stat. Soc. A 140(1),
-doi:10.2307/2344517.
+([Wu and Hamada 2021](#ref-wuExperimentsPlanningAnalysis2021),
+sec. 4.6). Effect sparsity says that few effects are active (Box & Meyer
+1986) ([Box and Meyer
+1986](#ref-boxAnalysisUnreplicatedFractional1986)). Effect hierarchy
+says that main effects are more likely to be active than two-factor
+interactions, and these more than higher-order ones. Effect heredity
+says that an interaction is active only if one (weak heredity) or both
+(strong heredity) of its parent main effects are active; it guides the
+analysis of designs with complex aliasing (Hamada & Wu 1992) and the
+priors of Bayesian variable selection with related predictors (Chipman
+1996) ([Hamada and Wu 1992](#ref-hamadaAnalysisDesignedExperiments1992))
+([Chipman 1996](#ref-chipmanBayesianVariableSelection1996)). The
+marginality principle of linear models, that a model with an interaction
+should contain the main effects it involves, is the model-building
+counterpart (Nelder 1977) ([Nelder
+1977](#ref-nelderReformulationLinearModels1977)).
 
 - **Empirical support.** The principles were checked on published
   experiments: a meta-analysis of 113 factorial data sets (Li,
   Sudarsanam & Frey 2006) and a meta-analysis of response-surface
-  experiments (Ockuly et al. 2017) TODO-cite: Li, Sudarsanam & Frey
-  2006, Regularities in data from factorial experiments, Complexity
-  11(5), doi:10.1002/cplx.20123 TODO-cite: Ockuly et al. 2017, Response
-  surface experiments: a meta-analysis, Chemometr. Intell. Lab. Syst.
-  164, doi:10.1016/j.chemolab.2017.03.009. Their estimated frequencies
-  are not quoted here; they are to be read from the papers.
+  experiments (Ockuly et al. 2017) ([Li et al.
+  2006](#ref-liRegularitiesDataFactorial2006)) ([Ockuly et al.
+  2017](#ref-ockulyResponseSurfaceExperiments2017)). Their estimated
+  frequencies are not quoted here; they are to be read from the papers.
 - **Methods built on heredity.** The lasso for hierarchical interactions
   enforces heredity as a constraint (Bien, Taylor & Tibshirani 2013),
   and interaction screening for ultrahigh-dimensional data searches
   interactions among the variables kept by a marginal screen (Hao &
-  Zhang 2014) TODO-cite: Bien, Taylor & Tibshirani 2013, A lasso for
-  hierarchical interactions, Ann. Stat. 41(3), doi:10.1214/13-AOS1096
-  TODO-cite: Hao & Zhang 2014, Interaction screening for
-  ultrahigh-dimensional data, J. Am. Stat. Assoc. 109,
-  doi:10.1080/01621459.2014.881741.
+  Zhang 2014) ([Bien et al.
+  2013](#ref-bienLassoHierarchicalInteractions2013)) ([Hao and Zhang
+  2014](#ref-haoInteractionScreeningUltrahigh2014)).
 - **Counter-examples.** Sure independence screening misses variables
   that are marginally uncorrelated with the response but jointly
   important, which motivated its iterated version (Fan & Lv 2008).
   Genetic models can show epistasis with no main effect at all
   (Culverhouse et al. 2002). Differential networking describes genes
   whose connections change between conditions while their expression
-  level does not (de la Fuente 2010) TODO-cite: Fan & Lv 2008, Sure
-  independence screening for ultrahigh dimensional feature space, J. R.
-  Stat. Soc. B 70(5), doi:10.1111/j.1467-9868.2008.00674.x TODO-cite:
-  Culverhouse, Suarez, Lin & Reich 2002, A perspective on epistasis:
-  limits of models displaying no main effect, Am. J. Hum. Genet. 70(2),
-  doi:10.1086/338759 TODO-cite: de la Fuente 2010, From ‘differential
-  expression’ to ‘differential networking’, Trends Genet. 26(7),
-  doi:10.1016/j.tig.2010.05.001.
+  level does not (de la Fuente 2010) ([Fan and Lv
+  2008](#ref-fanSureIndependenceScreening2008)) ([Culverhouse et al.
+  2002](#ref-culverhousePerspectiveEpistasisLimits2002)) ([Fuente
+  2010](#ref-delafuenteDifferentialExpressionDifferential2010)).
 
 Heredity is an empirical regularity, a default assumption rather than a
 theorem, and it fails precisely for covariance-only signal. A gene pair
@@ -2809,11 +2776,10 @@ the vector \boldsymbol{x}\_{\cdot c}. Two routes are often confused.
 
 - **Gene-wise GEE is still gene-wise.** GEE extends the quasi-score to a
   vector of correlated observations, with a working covariance (Liang &
-  Zeger 1986) TODO-cite: Liang & Zeger 1986, Longitudinal data analysis
-  using generalized linear models, Biometrika 73:13-22,
-  doi:10.1093/biomet/73.1.13. Fitted once per gene, it still returns G
-  p-values and still needs FDR control: correlation-aware inference does
-  not remove multiplicity.
+  Zeger 1986) ([Liang and Zeger
+  1986](#ref-liangLongitudinalDataAnalysis1986)). Fitted once per gene,
+  it still returns G p-values and still needs FDR control:
+  correlation-aware inference does not remove multiplicity.
 - **A joint test needs \boldsymbol{\Sigma}\_j.** A Hotelling or MANOVA
   test of equal type means on the panel uses the within-type covariance,
   which is high-dimensional when C_j is not much larger than
@@ -2850,9 +2816,9 @@ types whose means agree
 
 Unico quantifies “the amount of signal coming from the covariance
 structure of a given gene” by the von Neumann entropy of the normalised
-J\times J matrix of correlations between cell types of that gene \[Chen
-et al. ([2025](#ref-chenUnicoUnifiedModelCell2025)), pp. 19–20; review
-in
+J\times J matrix of correlations between cell types of that gene \[Z. J.
+Chen et al. ([2025](#ref-chenUnicoUnifiedModelCell2025)), pp. 19–20;
+review in
 [5.1](https://bastienchassagnol.github.io/DeCovarT/articles/05-1-review-distribution-aware.html#sec-unico)\].
 The covariance is taken across samples of the cell-type-specific levels
 of the gene. The paper prints no formula. Let \boldsymbol{R}\_g be that
@@ -2918,11 +2884,11 @@ entropy [Equation 51](#eq-fs-vn-entropy) of the
 \boldsymbol{R}\_j of \widehat{\boldsymbol{\Sigma}}\_{W,j} restricted to
 the panel, with J replaced by \|\mathcal{G}\| (our remark). Its
 exponential \exp H^{\mathrm{vN}}(\boldsymbol{R}\_j) is the effective
-rank of \boldsymbol{R}\_j TODO-cite: Roy & Vetterli 2007, The effective
-rank: a measure of effective dimensionality, EUSIPCO 2007; no key in the
-bibs: it equals \|\mathcal{G}\| for independent genes and 1 for a single
-module of perfectly correlated genes. A low entropy means a few strong
-shared modules, hence few effective directions in type j.
+rank of \boldsymbol{R}\_j ([Roy and Vetterli
+2007](#ref-royEffectiveRankMeasure2007)): it equals \|\mathcal{G}\| for
+independent genes and 1 for a single module of perfectly correlated
+genes. A low entropy means a few strong shared modules, hence few
+effective directions in type j.
 
 - **Against \kappa_2.** The condition number uses the two extreme
   singular values of the mean matrix. The entropy uses the whole
@@ -3198,9 +3164,8 @@ A\_{gj}:\\ \Delta\_{gj}\>0, \qquad B\_{gj}:\\ \eta\_{gj}-\eta\_{gk}\>0\\
 
 **p-values.** For a fixed j, the intersection–union p-value of B\_{gj}
 is the largest of the one-sided pairwise p-values, with no correction
-across the competitors k (Berger 1982) TODO-cite: Berger 1982,
-Multiparameter hypothesis testing and acceptance sampling, Technometrics
-24(4):295-300, doi:10.1080/00401706.1982.10487790:
+across the competitors k (Berger 1982) ([Berger
+1982](#ref-bergerMultiparameterHypothesisTesting1982)):
 
 p^{B}\_{gj}=\max\_{k\neq j}p\_{gjk}, \qquad p\_{gjk}\\ \text{one-sided
 for}\\ \eta\_{gj}-\eta\_{gk}\>0 . \tag{56}
@@ -3224,8 +3189,7 @@ information of \eta\_{gj} is diagonal across types:
 
 `emmeans` gives the same contrasts from these coefficients and this
 covariance: `contrast(method = "del.eff", side = ">")` for A and
-`"pairwise"` for B TODO-cite: Lenth, emmeans: Estimated Marginal Means,
-R package; use citation(“emmeans”).
+`"pairwise"` for B ([Lenth 2026](#ref-emmeans)).
 
 **Error rate: stage-wise, gene first.** The reporting unit is the gene.
 Stage 1 screens genes with the omnibus test at Benjamini–Hochberg level
@@ -3237,32 +3201,25 @@ screened gene with a family-wise procedure at
 This controls the overall false discovery rate over genes, the expected
 share of reported genes for which at least one claim (screen or
 confirmation) is false (Heller et al. 2009; Van den Berge et al. 2017,
-`stageR`) TODO-cite: Heller, Manduchi, Grant & Ewens 2009, A flexible
-two-stage procedure for identifying gene sets that are differentially
-expressed, Bioinformatics 25(8):1019-1025,
-doi:10.1093/bioinformatics/btp076 TODO-cite: Van den Berge, Soneson,
-Robinson & Clement 2017, stageR: a general stage-wise method for
-controlling the gene-level false discovery rate in differential
-expression and differential transcript usage, Genome Biol. 18:151,
-doi:10.1186/s13059-017-1277-0. It is a false discovery rate over genes;
-within a gene the error is family-wise. Two simpler designs are reported
-beside it: Holm on the J enrichment hypotheses only (`stageR`’s Holm
-adjustment), and one Benjamini–Hochberg over all gene \times type
-enrichment p-values, which controls the share of false (gene, type)
-pairs instead.
+`stageR`) ([Heller et al. 2009](#ref-hellerFlexibleTwoStage2009)) ([Van
+den Berge et al. 2017](#ref-vandenbergeStagerGeneralStage2017)). It is a
+false discovery rate over genes; within a gene the error is family-wise.
+Two simpler designs are reported beside it: Holm on the J enrichment
+hypotheses only (`stageR`’s Holm adjustment), and one Benjamini–Hochberg
+over all gene \times type enrichment p-values, which controls the share
+of false (gene, type) pairs instead.
 
 **Within a gene: a graphical procedure.** Bretz et al. (2009) write a
 family-wise procedure as a graph: each hypothesis has a weight, a
 rejected hypothesis passes its weight along the edges, and the procedure
-is a shortcut of a closed test TODO-cite: Bretz, Maurer, Brannath &
-Posch 2009, A graphical approach to sequentially rejective multiple test
-procedures, Stat. Med. 28(4):586-604, doi:10.1002/sim.3495. Here
+is a shortcut of a closed test ([Bretz et al.
+2009](#ref-bretzGraphicalApproachSequentially2009)). Here
 ([Figure 12](#fig-fs-posthoc-graph)) each A\_{gj} starts with weight 1/J
 and passes all of it to B\_{gj} (a fixed sequence, logical because B
 implies A), and each B\_{gj} passes its weight equally to the other
 enrichment hypotheses. With no edge into the B layer the procedure is
-Holm on the A family. `graphicalMCP::graph_test_shortcut()` runs it
-TODO-cite: graphicalMCP R package; use citation(“graphicalMCP”).
+Holm on the A family. `graphicalMCP::graph_test_shortcut()` runs it ([Xi
+and Brockmann 2026](#ref-graphicalMCP)).
 
 ![Graph with three blue boxes A1, A2, A3 in a top row, each labelled
 with weight one third, and three grey boxes B1, B2, B3 below, each with
@@ -3331,10 +3288,10 @@ there.
 | BH within each contrast, then BH again across contrasts | Adjusts twice and leaves no stated error rate; adjust the raw p-values once, over a family named in advance. |
 | “Top type against runner-up” with an ordinary one-sided p | The two types are chosen on the same data; the p-value ignores the selection and is anti-conservative. B\_{gj} for every j replaces it. |
 | \delta\>0 with the equality omnibus as screen | The omnibus null is then no longer the intersection of the directional nulls; use a screen built from the directional p-values. |
-| Selective FDR over families (Benjamini & Bogomolov 2014) | Controls an average error over selected families, a different criterion from the gene-level OFDR; kept as a comparison only TODO-cite: Benjamini & Bogomolov 2014, Selective inference on multiple families of hypotheses, J. R. Stat. Soc. B 76(1):297-318, doi:10.1111/rssb.12028. |
-| IHW, AdaPT (covariate-weighted FDR) | Gain power from a covariate independent of the null p-value; with one mean-expression covariate shared by the J correlated contrasts of a gene the condition needs checking TODO-cite: Ignatiadis, Klaus, Zaugg & Huber 2016, Nat. Methods 13:577-580, doi:10.1038/nmeth.3885. |
-| Local fdr, Kerfdr, `ashr` | Posterior quantities for ranking and shrinkage, not a frequentist FDR on the claims; `ashr`’s local false sign rate is an option for effect reporting TODO-cite: Stephens 2017, False discovery rates: a new deal, Biostatistics 18(2):275-294, doi:10.1093/biostatistics/kxw041. |
-| Knockoffs | Select genes that predict the type given the other genes, a conditional question, not a marginal type effect per gene. A group version on gene modules or enriched gene sets is a perspective TODO-cite: Barber & Candès 2015, Controlling the false discovery rate via knockoffs, Ann. Stat. 43(5):2055-2085, doi:10.1214/15-AOS1336. |
+| Selective FDR over families (Benjamini & Bogomolov 2014) | Controls an average error over selected families, a different criterion from the gene-level OFDR; kept as a comparison only ([Benjamini and Bogomolov 2014](#ref-benjaminiSelectiveInferenceMultiple2014)). |
+| IHW, AdaPT (covariate-weighted FDR) | Gain power from a covariate independent of the null p-value; with one mean-expression covariate shared by the J correlated contrasts of a gene the condition needs checking ([Ignatiadis et al. 2016](#ref-ignatiadisDataDrivenHypothesis2016)). |
+| Local fdr, Kerfdr, `ashr` | Posterior quantities for ranking and shrinkage, not a frequentist FDR on the claims; `ashr`’s local false sign rate is an option for effect reporting ([Stephens 2016](#ref-stephensFalseDiscoveryRates2016)). |
+| Knockoffs | Select genes that predict the type given the other genes, a conditional question, not a marginal type effect per gene. A group version on gene modules or enriched gene sets is a perspective ([Barber and Candès 2015](#ref-barberControllingFalseDiscovery2015)). |
 
 Table 10: Post hoc strategies considered and dropped.
 
@@ -3425,7 +3382,7 @@ For an all-zero group, \hat s_g explodes, the factor
 \sigma_k^{2}/(\sigma_k^{2}+\hat s_g^{2}) tends to 0 and the log fold
 change is pulled towards 0. Shrinkage makes the contrast finite by
 declaring it uncertain. It does not use the information “absent from
-this type” that a perfect marker carries.
+this type” that an exclusive marker carries.
 
 **Omnibus likelihood-ratio test.** To ask whether a gene changes in at
 least one of k groups, as in a one-way ANOVA, DESeq2 compares the full
@@ -3459,7 +3416,7 @@ exist, here for type j and a count law f (NB or Poisson).
   \Pr(X=0)=\pi_j, \qquad
   \Pr(X=k)=(1-\pi_j)\\\frac{f(k;\mu_j)}{1-f(0;\mu_j)}\quad(k\ge1).
   \tag{67} It separates two questions. Detection (the share of positive
-  cells per type) stays defined and very informative for a perfect
+  cells per type) stays defined and very informative for an exclusive
   marker. The level, measured on positive cells only, is undefined for a
   type with no positive cell. MAST ([Finak et al.
   2015](#ref-finakMASTFlexibleStatistical2015)) follows this logic, with
@@ -3467,10 +3424,10 @@ exist, here for type j and a count law f (NB or Poisson).
 
 Requiring at least two positive cells per type, as the presence gate
 does, is what is needed to estimate the mean and variance of the
-positive part of a hurdle model. Such a model would keep perfect markers
-in the detection part without an infinite log fold change. The limit is
-that, in droplet UMI data, the zeros are largely explained by NB
-sampling, without inflation ([Svensson
+positive part of a hurdle model. Such a model would keep exclusive
+markers in the detection part without an infinite log fold change. The
+limit is that, in droplet UMI data, the zeros are largely explained by
+NB sampling, without inflation ([Svensson
 2020](#ref-svenssonDropletScRNAseqNot2020)). A hurdle model is then
 justified by the question (presence against level), not by an excess of
 zeros.
@@ -3503,37 +3460,35 @@ types and be redundant for prediction.
 > PLN-LDA is the exception that models the counts themselves: a Poisson
 > log-normal law per type, with the library size as an explicit offset,
 > and Bayes’ rule for the type ([Chiquet et al.
-> 2021](#ref-chiquetPoissonLognormalModelVersatile2021)) TODO-cite:
-> PLN-LDA, Chiquet, Mariadassou & Robin, PLNmodels vignette “PLNLDA”;
-> page to check.
+> 2021](#ref-chiquetPoissonLognormalModelVersatile2021)) ([PLNLDA
+> vignette of
+> `PLNmodels`](https://pln-team.github.io/PLNmodels/articles/PLNLDA.html)).
 
 > **Note 8: Multinomial elastic net: ungrouped, symmetric, no p-values**
 >
 > `glmnet` fits P(Y=k\mid x)\propto\exp(\beta\_{0k}+x^\top\beta_k) with
 > the penalty \lambda\\\alpha\\\beta\\\_1+(1-\alpha)\\\beta\\\_2^2/2\\
-> TODO-cite: Friedman, Hastie & Tibshirani 2010, J. Stat. Softw. 33(1),
-> key glmnet2010; page to check. `type.multinomial = "ungrouped"` gives
-> each type its own sparse coefficient vector (type-specific markers);
-> `"grouped"` keeps or drops a gene in all K equations at once.
-> “Grouped” groups the K coefficients of one gene, not co-expressed
-> genes. The parameterisation is symmetric (no reference type), so only
-> differences \beta_k-\beta\_\ell have a log-odds meaning. Penalised
-> coefficients have no valid naive standard errors; the classifier is
-> judged on held-out prediction and selection stability, and formal
-> inference stays with the post hoc contrasts.
+> ([Friedman et al. 2010](#ref-glmnet2010)) .
+> `type.multinomial = "ungrouped"` gives each type its own sparse
+> coefficient vector (type-specific markers); `"grouped"` keeps or drops
+> a gene in all K equations at once. “Grouped” groups the K coefficients
+> of one gene, not co-expressed genes. The parameterisation is symmetric
+> (no reference type), so only differences \beta_k-\beta\_\ell have a
+> log-odds meaning. Penalised coefficients have no valid naive standard
+> errors; the classifier is judged on held-out prediction and selection
+> stability, and formal inference stays with the post hoc contrasts.
 
 > **Note 9: Sparse-group lasso on co-expression modules**
 >
 > `msgl` adds a group penalty
 > (1-\alpha)\sum_m\gamma_m\\\beta\_{G_m}\\\_2 to the lasso term, so
 > whole modules enter or leave while genes inside a selected module can
-> still be zero TODO-cite: Vincent & Hansen 2014, Sparse group lasso and
-> high dimensional multinomial classification, Comput. Stat. Data Anal.
-> 71:771-786, doi:10.1016/j.csda.2013.06.004; page to check. Groups
-> cannot overlap, so each gene belongs to one module (Ward clustering of
-> 1-\|r\| on training cells). Overlapping groups (`grpregOverlap`) and
-> `gglasso`, `SGL`, `grpreg` are not multinomial; `grpnet` (group
-> elastic net) is left for later.
+> still be zero ([Vincent and Hansen
+> 2014](#ref-vincentSparseGroupLasso2014)) . Groups cannot overlap, so
+> each gene belongs to one module (Ward clustering of 1-\|r\| on
+> training cells). Overlapping groups (`grpregOverlap`) and `gglasso`,
+> `SGL`, `grpreg` are not multinomial; `grpnet` (group elastic net) is
+> left for later.
 >
 > `msgl` has no slot for external covariates: its design matrix holds
 > the penalised features only. A cell line could enter only as an extra
@@ -3546,49 +3501,43 @@ types and be redundant for prediction.
 > **Note 10: Trees predict well; their importances are fragile**
 >
 > Random forests and boosted trees capture interactions and non-linear
-> effects without a link function TODO-cite: Breiman 2001, Random
-> forests, Mach. Learn. 45:5-32, doi:10.1023/A:1010933404324; page to
-> check TODO-cite: Chen & Guestrin 2016, XGBoost, KDD,
-> doi:10.1145/2939672.2939785; page to check. Impurity importance is
+> effects without a link function ([Breiman
+> 2001](#ref-breimanRandomForests2001)) ([Chen and Guestrin
+> 2016](#ref-chenXgboostScalableTree2016)) . Impurity importance is
 > biased towards variables with many split points, and permutation
-> importance spreads over correlated genes TODO-cite: Strobl,
-> Boulesteix, Zeileis & Hothorn 2007, BMC Bioinformatics 8:25,
-> doi:10.1186/1471-2105-8-25; page to check. They are used first as
+> importance spreads over correlated genes ([Strobl et al.
+> 2007](#ref-stroblBiasRandomForest2007)) . They are used first as
 > predictive comparators; their gene lists are read through stability
 > across resamples, not as independent effects.
 >
 > With strongly unbalanced types, class weights may not stop a forest
 > from predicting the majority type everywhere. A balanced random forest
 > bootstraps the same number of cells from every type for each tree
-> TODO-cite: Chen, Liaw & Breiman 2004, Using random forest to learn
-> imbalanced data, Tech. Rep. 666, Dept. Statistics, UC Berkeley; page
-> to check: each tree sees few cells, but every type in equal shares.
+> ([Chen et al. 2004](#ref-chenUsingRandomForest2004)) : each tree sees
+> few cells, but every type in equal shares.
 
 > **Warning 3: Why not time splines**
 >
 > Spline models of time-course omics (linear mixed-model splines, and
 > the time-series extensions of sPLS-DA built on them) assume repeated
-> measures of the same subject over time TODO-cite: Straube et al. 2015,
-> A linear mixed model spline framework for analysing time course
-> ‘omics’ data, PLoS ONE 10(8):e0134540,
-> doi:10.1371/journal.pone.0134540; page to check. Single-cell
-> sequencing destroys the cell: a cell seen at 48 h is not the cell seen
-> at 72 h, and no individual trajectory is observed. Claims can only be
-> about populations at each time, so each time point is analysed on its
-> own, and temporal generalisation, if wanted, is tested by holding out
-> a time, not by a smooth within-cell curve.
+> measures of the same subject over time ([Straube et al.
+> 2015](#ref-straubeLinearMixedModel2015)) . Single-cell sequencing
+> destroys the cell: a cell seen at 48 h is not the cell seen at 72 h,
+> and no individual trajectory is observed. Claims can only be about
+> populations at each time, so each time point is analysed on its own,
+> and temporal generalisation, if wanted, is tested by holding out a
+> time, not by a smooth within-cell curve.
 
 > **Warning 4: Why not MINT sPLS-DA**
 >
 > MINT integrates independent studies that measure the same features and
-> the same outcome categories, with study-specific shifts TODO-cite:
-> Rohart et al. 2017, MINT, BMC Bioinformatics 18:128,
-> doi:10.1186/s12859-017-1553-8; page to check. The two cell lines of
-> the Suppinger reference are not such studies: they are confounded with
-> time (one line at 72 h, the other at 96 h) and, at 48 h, with the type
-> mix (one type is sampled in one line only), so a study-specific
-> centring would remove type signal. `multilevel` designs fail for the
-> same reason: destructive sampling gives no repeated cell.
+> the same outcome categories, with study-specific shifts ([Rohart et
+> al. 2017](#ref-rohartMintMultivariateIntegrative2017)) . The two cell
+> lines of the Suppinger reference are not such studies: they are
+> confounded with time (one line at 72 h, the other at 96 h) and, at 48
+> h, with the type mix (one type is sampled in one line only), so a
+> study-specific centring would remove type signal. `multilevel` designs
+> fail for the same reason: destructive sampling gives no repeated cell.
 
 > **Note 11: Cell line at 48 h: covariate or ComBat**
 >
@@ -3600,11 +3549,10 @@ types and be redundant for prediction.
 > chosen once per time point on the unadjusted counts of all cells,
 > without the cell line, so the three fits share one gene list.
 > ComBat-seq adjusts the counts with an NB model per gene and batch
-> TODO-cite: Zhang, Parmigiani & Johnson 2020, ComBat-seq, NAR Genom.
-> Bioinform. 2(3):lqaa078, doi:10.1093/nargab/lqaa078; page to check;
-> run without the type labels, it uses no outcome, but where a type is
-> sampled in one line only it removes type signal with the batch. Giving
-> the labels to ComBat-seq would leak the outcome into the predictors.
+> ([Zhang et al. 2020](#ref-zhangCombatSeqBatch2020)) ; run without the
+> type labels, it uses no outcome, but where a type is sampled in one
+> line only it removes type signal with the batch. Giving the labels to
+> ComBat-seq would leak the outcome into the predictors.
 
 ### 8.4 Concentration results in MEAD and DECALS
 
@@ -3687,12 +3635,8 @@ edition; the numbering in [Note 1](#nte-fs-subexp) follows the second
 edition.
 
 **Dependent genes (Zhang & Li).** DECALS’s Lemma S2 (supplement p. 23)
-is Theorem 1 of Zhang & Li, cited as a 2022 preprint TODO-cite: Zhang &
-Li, Bernstein inequality for dependent sub-exponential variables on a
-dependency network, J. Comput. Graph. Stat.,
-doi:10.1080/10618600.2024.2421246 (cited by DECALS as the 2022 preprint
-arXiv:2205.10672); the theorem number in the published version is still
-to be checked.
+is Theorem 1 of Zhang & Li, cited as a 2022 preprint ([Zhang and Li
+2025](#ref-zhangMultiTaskLearning2025)) .
 
 > **Theorem 6 (Bernstein inequality on a dependency graph)**
 >
@@ -3729,9 +3673,26 @@ Gamma-Poisson Generalized Linear Models on Single Cell Count Data’.
 *Bioinformatics*, ahead of print.
 <https://doi.org/10.1093/bioinformatics/btaa1009>.
 
+Ahlmann-Eltze, Constantin, and Wolfgang Huber. 2023. ‘Comparison of
+Transformations for Single-Cell RNA-Seq Data’. *Nature Methods* 20 (5):
+665–72. <https://doi.org/10.1038/s41592-023-01814-1>.
+
+Aldor-Noiman, Shari, Lawrence D. Hooper, Galit Shmueli, and Ayala Cohen.
+2013. ‘The Power to See: A New Graphical Test of Normality’. *The
+American Statistician* 67 (4): 249–67.
+<https://doi.org/10.1080/00031305.2013.847865>.
+
 Aliee, Hananeh, and Fabian J. Theis. 2021. ‘AutoGeneS: Automatic Gene
 Selection Using Multi-Objective Optimization for RNA-seq Deconvolution’.
 *Cell Systems* 12. <https://doi.org/10.1016/j.cels.2021.05.006>.
+
+Almeida, Alexandre, Adam Loy, and Heike Hofmann. 2019. ‘Ggplot2
+Compatible Quantile-Quantile Plots in r’. *The R Journal* 10 (2): 248.
+<https://doi.org/10.32614/rj-2018-051>.
+
+Anderson, Marti J. 2001. ‘A New Method for Non-Parametric Multivariate
+Analysis of Variance’. *Austral Ecology* 26 (1): 32–46.
+<https://doi.org/10.1111/j.1442-9993.2001.01070.pp.x>.
 
 Aran, Dvir, Zicheng Hu, and Atul Butte. 2017. ‘xCell: Digitally
 Portraying the Tissue Cellular Heterogeneity Landscape’. *Genome
@@ -3746,16 +3707,58 @@ Preter. 2018. ‘Computational Deconvolution of Transcriptomics Data from
 Mixed Cell Populations’. *Bioinformatics (Oxford, England)* 34.
 <https://doi.org/10.1093/bioinformatics/bty019>.
 
+Baldi, Pierre, and Yosef Rinott. 1989. ‘On Normal Approximations of
+Distributions in Terms of Dependency Graphs’. *The Annals of
+Probability* 17 (4): 1646–50. <https://doi.org/10.1214/aop/1176991178>.
+
+Barber, Rina Foygel, and Emmanuel J. Candès. 2015. ‘Controlling the
+False Discovery Rate via Knockoffs’. *The Annals of Statistics* 43 (5):
+2055–85. <https://doi.org/10.1214/15-aos1337>.
+
+Benjamini, Yoav, and Marina Bogomolov. 2014. ‘Selective Inference on
+Multiple Families of Hypotheses’. *Journal of the Royal Statistical
+Society Series B: Statistical Methodology* 76 (1): 297–318.
+<https://doi.org/10.1111/rssb.12028>.
+
 Benjamini, Yoav, and Yosef Hochberg. 1995. ‘Controlling the False
 Discovery Rate: A Practical and Powerful Approach to Multiple Testing’.
 *Journal of the Royal Statistical Society Series B: Statistical
 Methodology* 57 (1): 289–300.
 <https://doi.org/10.1111/j.2517-6161.1995.tb02031.x>.
 
+Berger, Roger L. 1982. ‘Multiparameter Hypothesis Testing and Acceptance
+Sampling’. *Technometrics* 24 (4): 295–300.
+<https://doi.org/10.1080/00401706.1982.10487790>.
+
+Bien, Jacob, Jonathan Taylor, and Robert Tibshirani. 2013. ‘A Lasso for
+Hierarchical Interactions’. *The Annals of Statistics* 41 (3): 1111–41.
+<https://doi.org/10.1214/13-aos1096>.
+
 Bolin, David, Alexandre B. Simas, and Jonas Wallin. 2026. ‘An Explicit
 Link Between Graphical Models and Gaussian Markov Random Fields on
 Metric Graphs’. *Stochastic Processes and Their Applications* 196:
 104925. <https://doi.org/10.1016/j.spa.2026.104925>.
+
+Bourgon, Richard, Robert Gentleman, and Wolfgang Huber. 2010.
+‘Independent Filtering Increases Detection Power for High-Throughput
+Experiments’. *Proceedings of the National Academy of Sciences* 107
+(21): 9546–51. <https://doi.org/10.1073/pnas.0914005107>.
+
+Box, George E. P., and R. Daniel Meyer. 1986. ‘An Analysis for
+Unreplicated Fractional Factorials’. *Technometrics* 28 (1): 11–18.
+<https://doi.org/10.1080/00401706.1986.10488093>.
+
+Breheny, Patrick, Arnold Stromberg, and Joshua Lambert. 2018. ‘P-Value
+Histograms: Inference and Diagnostics’. *High-Throughput* 7 (3): 23.
+<https://doi.org/10.3390/ht7030023>.
+
+Breiman, Leo. 2001. ‘Random Forests’. *Machine Learning* 45 (1): 5–32.
+<https://doi.org/10.1023/a:1010933404324>.
+
+Bretz, Frank, Willi Maurer, Werner Brannath, and Martin Posch. 2009. ‘A
+Graphical Approach to Sequentially Rejective Multiple Test Procedures’.
+*Statistics in Medicine* 28 (4): 586–604.
+<https://doi.org/10.1002/sim.3495>.
 
 Cable, Dylan M., Evan Murray, Luli S. Zou, et al. 2022. ‘Robust
 Decomposition of Cell Type Mixtures in Spatial Transcriptomics’. *Nature
@@ -3767,14 +3770,40 @@ Cai, Biao, Emma Jingfei Zhang, Hongyu Li, Chang Su, and Hongyu Zhao.
 Bulk Expression Data’. *Journal of the American Statistical Association*
 119 (548): 2521–32. <https://doi.org/10.1080/01621459.2024.2382435>.
 
+Chen, Chao, Andy Liaw, and Leo Breiman. 2004. *Using Random Forest to
+Learn Imbalanced Data*. No. 666. Department of Statistics, University of
+California, Berkeley.
+<https://statistics.berkeley.edu/tech-reports/666>.
+
 Chen, Louis H. Y., and Qi-Man Shao. 2004. ‘Normal Approximation Under
 Local Dependence’. *The Annals of Probability* 32 (3): 1985–2028.
 <https://doi.org/10.1214/009117904000000450>.
+
+Chen, Tianqi, and Carlos Guestrin. 2016. ‘XGBoost: A Scalable Tree
+Boosting System’. *Proceedings of the 22nd ACM SIGKDD International
+Conference on Knowledge Discovery and Data Mining*, 785–94.
+<https://doi.org/10.1145/2939672.2939785>.
+
+Chen, Yunshun, Lizhong Chen, Aaron T L Lun, Pedro L Baldoni, and Gordon
+K Smyth. 2025. ‘edgeR V4: Powerful Differential Analysis of Sequencing
+Data with Expanded Functionality and Improved Support for Small Counts
+and Larger Datasets’. *Nucleic Acids Research* 53 (2).
+<https://doi.org/10.1093/nar/gkaf018>.
+
+Chen, Yunshun, Aaron T. L. Lun, and Gordon K. Smyth. 2016. ‘From Reads
+to Genes to Pathways: Differential Expression Analysis of RNA-Seq
+Experiments Using Rsubread and the edgeR Quasi-Likelihood Pipeline’.
+*F1000Research* 5: 1438.
+<https://doi.org/10.12688/f1000research.8987.2>.
 
 Chen, Zeyuan Johnson, Elior Rahmani, and Eran Halperin. 2025. ‘Unico: A
 Unified Model for Cell-Type Resolution Genomics from Heterogeneous Omics
 Data’. *Genome Biology* 26 (1).
 <https://doi.org/10.1186/s13059-025-03776-3>.
+
+Chipman, Hugh. 1996. ‘Bayesian Variable Selection with Related
+Predictors’. *Canadian Journal of Statistics* 24 (1): 17–36.
+<https://doi.org/10.2307/3315687>.
 
 Chiquet, Julien, Mahendra Mariadassou, and Stéphane Robin. 2021. ‘The
 Poisson-Lognormal Model as a Versatile Framework for the Joint Analysis
@@ -3801,10 +3830,25 @@ Crowell, Helena L., Charlotte Soneson, Pierre-Luc Germain, et al. 2020.
 Multi-Sample Multi-Condition Single-Cell Transcriptomics Data’. *Nature
 Communications* 11: 6077. <https://doi.org/10.1038/s41467-020-19894-4>.
 
+Culverhouse, Robert, Brian K. Suarez, Jennifer Lin, and Theodore Reich.
+2002. ‘A Perspective on Epistasis: Limits of Models Displaying No Main
+Effect’. *The American Journal of Human Genetics* 70 (2): 461–71.
+<https://doi.org/10.1086/338759>.
+
+De Santis, Riccardo, Jelle J. Goeman, Jesse Hemerik, Samuel Davenport,
+and Livio Finos. 2025. ‘Inference in Generalized Linear Models with
+Robustness to Misspecified Variances’. *Journal of the American
+Statistical Association* 120 (552): 2762–71.
+<https://doi.org/10.1080/01621459.2025.2491775>.
+
 Dong, Meichen, Aatish Thennavan, Eugene Urrutia, et al. 2021. ‘SCDC:
 Bulk Gene Expression Deconvolution by Multiple Single-Cell RNA
 Sequencing References’. *Briefings in Bioinformatics* 22.
 <https://doi.org/10.1093/bib/bbz166>.
+
+Dunn, Peter K., and Gordon K. Smyth. 1996. ‘Randomized Quantile
+Residuals’. *Journal of Computational and Graphical Statistics* 5 (3):
+236–44. <https://doi.org/10.1080/10618600.1996.10474708>.
 
 Efron, Bradley, and Carl Morris. 1973. ‘Stein’s Estimation Rule and Its
 Competitors–An Empirical Bayes Approach’. *Journal of the American
@@ -3815,6 +3859,11 @@ Erdmann-Pham, Dan D., Jonathan Fischer, Justin Hong, and Yun S. Song.
 2021. ‘Likelihood-Based Deconvolution of Bulk Gene Expression Data Using
 Single-Cell References’. *Genome Research* 31 (10): 1794–806.
 <https://doi.org/10.1101/gr.272344.120>.
+
+Fan, Jianqing, and Jinchi Lv. 2008. ‘Sure Independence Screening for
+Ultrahigh Dimensional Feature Space’. *Journal of the Royal Statistical
+Society Series B: Statistical Methodology* 70 (5): 849–911.
+<https://doi.org/10.1111/j.1467-9868.2008.00674.x>.
 
 Fang, Meichen, and Lior Pachter. 2025. *Extrinsic Biological
 Stochasticity and Technical Noise Normalization of Single-Cell RNA
@@ -3836,6 +3885,21 @@ of Reported Significance Levels’. *Journal of Business & Economic
 Statistics* 1 (4): 292–98.
 <https://doi.org/10.1080/07350015.1983.10509359>.
 
+Friedman, Jerome, Trevor Hastie, and Robert Tibshirani. 2010.
+‘Regularization Paths for Generalized Linear Models via Coordinate
+Descent’. *Journal of Statistical Software* 33 (1): 1–22.
+<https://doi.org/10.18637/jss.v033.i01>.
+
+Frossard, Jaromil, and Olivier Renaud. 2021. ‘Permutation Tests for
+Regression, ANOVA, and Comparison of Signals: The Permuco Package’.
+*Journal of Statistical Software* 99 (15).
+<https://doi.org/10.18637/jss.v099.i15>.
+
+Fuente, Alberto de la. 2010. ‘From ‘Differential Expression’ to
+‘Differential Networking’ – Identification of Dysfunctional Regulatory
+Networks in Diseases’. *Trends in Genetics* 26 (7): 326–33.
+<https://doi.org/10.1016/j.tig.2010.05.001>.
+
 Gaspard-Boulinc, Lucie C., Luca Gortana, Thomas Walter, Emmanuel
 Barillot, and Florence M. G. Cavalli. 2025. ‘Cell-Type Deconvolution
 Methods for Spatial Transcriptomics’. *Nature Reviews Genetics* 26.
@@ -3845,6 +3909,10 @@ Gong, Ting, and Joseph D. Szustakowski. 2013. ‘DeconRNASeq: A
 Statistical Framework for Deconvolution of Heterogeneous Tissue Samples
 Based on mRNA-Seq Data’. *Bioinformatics (Oxford, England)* 29.
 <https://doi.org/10.1093/bioinformatics/btt090>.
+
+González-Delgado, Javier, Mathis Deronzier, Juan Cortés, and Pierre
+Neuvial. 2025. ‘Post-Clustering Inference Under Dependence’. *arXiv*,
+ahead of print. <https://doi.org/10.48550/arxiv.2310.11822>.
 
 Gulati, Gunsagar S., Shaheen S. Sikandar, Daniel J. Wesche, et al. 2020.
 ‘Single-Cell Transcriptional Diversity Is a Hallmark of Developmental
@@ -3866,9 +3934,37 @@ Variance Stabilization of Single-Cell RNA-Seq Data Using Regularized
 Negative Binomial Regression’. *Genome Biology* 20 (1): 296.
 <https://doi.org/10.1186/s13059-019-1874-1>.
 
+Hamada, M., and C. F. J. Wu. 1992. ‘Analysis of Designed Experiments
+with Complex Aliasing’. *Journal of Quality Technology* 24 (3): 130–37.
+<https://doi.org/10.1080/00224065.1992.11979383>.
+
+Hao, Ning, and Hao Helen Zhang. 2014. ‘Interaction Screening for
+Ultrahigh-Dimensional Data’. *Journal of the American Statistical
+Association* 109 (507): 1285–301.
+<https://doi.org/10.1080/01621459.2014.881741>.
+
 Hart, Yuval, Hila Sheftel, Jean Hausser, et al. 2015. ‘Inferring
 Biological Tasks Using Pareto Analysis of High-Dimensional Data’.
 *Nature Methods* 12 (3): 233–35. <https://doi.org/10.1038/nmeth.3254>.
+
+Heller, Ruth, Elisabetta Manduchi, Gregory R. Grant, and Warren J.
+Ewens. 2009. ‘A Flexible Two-Stage Procedure for Identifying Gene Sets
+That Are Differentially Expressed’. *Bioinformatics* 25 (8): 1019–25.
+<https://doi.org/10.1093/bioinformatics/btp076>.
+
+Hemerik, Jesse, Jelle J. Goeman, and Livio Finos. 2020. ‘Robust Testing
+in Generalized Linear Models by Sign Flipping Score Contributions’.
+*Journal of the Royal Statistical Society Series B: Statistical
+Methodology* 82 (3): 841–64. <https://doi.org/10.1111/rssb.12369>.
+
+Ignatiadis, Nikolaos, Bernd Klaus, Judith B Zaugg, and Wolfgang Huber.
+2016. ‘Data-Driven Hypothesis Weighting Increases Detection Power in
+Genome-Scale Multiple Testing’. *Nature Methods* 13 (7): 577–80.
+<https://doi.org/10.1038/nmeth.3885>.
+
+Janson, Svante. 2004. ‘Large Deviations for Sums of Partly Dependent
+Random Variables’. *Random Structures & Algorithms* 24 (3): 234–48.
+<https://doi.org/10.1002/rsa.20008>.
 
 Jew, Brandon, Marcus Alvarez, Elior Rahmani, et al. 2020. ‘Accurate
 Estimation of Cell Composition in Bulk Expression Through Robust
@@ -3878,6 +3974,14 @@ Integration of Single-Cell Information’. *Nature Communications* 11.
 Jørgensen, Bent. 1987. ‘Exponential Dispersion Models’. *Journal of the
 Royal Statistical Society Series B: Statistical Methodology* 49 (2):
 127–45. <https://doi.org/10.1111/j.2517-6161.1987.tb01685.x>.
+
+Knijnenburg, Theo A., Lodewyk F. A. Wessels, Marcel J. T. Reinders, and
+Ilya Shmulevich. 2009. ‘Fewer Permutations, More Accurate p -Values’.
+*Bioinformatics* 25 (12): i161–68.
+<https://doi.org/10.1093/bioinformatics/btp211>.
+
+Koenker, Roger, and Gilbert Bassett. 1978. ‘Regression Quantiles’.
+*Econometrica* 46 (1): 33. <https://doi.org/10.2307/1913643>.
 
 Koller, Daphne, and Nir Friedman. 2009. *Probabilistic Graphical Models:
 Principles and Techniques*. MIT Press.
@@ -3894,6 +3998,17 @@ Using a Geometric Solution*. bioRxiv.
 Lause, Jan, Philipp Berens, and Dmitry Kobak. 2021. ‘Analytic Pearson
 Residuals for Normalization of Single-Cell RNA-seq UMI Data’. *Genome
 Biology* 22 (1): 258. <https://doi.org/10.1186/s13059-021-02451-7>.
+
+Lenth, Russell V. 2026. *emmeans: Estimated Marginal Means, Aka
+Least-Squares Means*. <https://doi.org/10.32614/CRAN.package.emmeans>.
+
+Li, Xiang, Nandan Sudarsanam, and Daniel D. Frey. 2006. ‘Regularities in
+Data from Factorial Experiments’. *Complexity* 11 (5): 32–45.
+<https://doi.org/10.1002/cplx.20123>.
+
+Liang, Kung-Yee, and Scott L. Zeger. 1986. ‘Longitudinal Data Analysis
+Using Generalized Linear Models’. *Biometrika* 73 (1): 13–22.
+<https://doi.org/10.1093/biomet/73.1.13>.
 
 Liu, Anika, Panuwat Trairatphisan, Enio Gjerga, Athanasios Didangelos,
 Jonathan Barratt, and Julio Saez-Rodriguez. 2019. ‘From Expression
@@ -3941,9 +4056,16 @@ Simulating Data to Study Performance of Clustering Algorithms*.
 Mersmann, Olaf. 2024. *Mco: Multiple Criteria Optimization Algorithms
 and Related Functions*. <https://github.com/olafmersmann/mco>.
 
+Mohri, Mehryar, Afshin Rostamizadeh, and Ameet Talwalkar. 2012.
+*Foundations of Machine Learning*. MIT Press.
+
 Mullahy, John. 1986. ‘Specification and Testing of Some Modified Count
 Data Models’. *Journal of Econometrics* 33 (3): 341–65.
 <https://doi.org/10.1016/0304-4076(86)90002-3>.
+
+Nelder, J. A. 1977. ‘A Reformulation of Linear Models’. *Journal of the
+Royal Statistical Society. Series A (General)* 140 (1): 48.
+<https://doi.org/10.2307/2344517>.
 
 Newman, Aaron, Chih Liu, Michael Green, et al. 2015. ‘Robust Enumeration
 of Cell Subsets from Tissue Expression Profiles’. *Nature Methods* 12.
@@ -3953,6 +4075,11 @@ Novoa-del-Toro, Elva María, Efrén Mezura-Montes, Matthieu Vignes, et al.
 2021. ‘A Multi-Objective Genetic Algorithm to Find Active Modules in
 Multiplex Biological Networks’. *PLOS Computational Biology* 17 (8):
 e1009263. <https://doi.org/10.1371/journal.pcbi.1009263>.
+
+Ockuly, Rebecca A., Maria L. Weese, Byran J. Smucker, David J. Edwards,
+and Le Chang. 2017. ‘Response Surface Experiments: A Meta-Analysis’.
+*Chemometrics and Intelligent Laboratory Systems* 164: 64–75.
+<https://doi.org/10.1016/j.chemolab.2017.03.009>.
 
 Oshlack, Alicia, and Matthew J Wakefield. 2009. ‘Transcript Length Bias
 in RNA-seq Data Confounds Systems Biology’. *Biology Direct* 4 (1): 14.
@@ -3985,6 +4112,21 @@ Saez-Rodriguez. 2025. ‘Unifying Multi-Sample Network Inference from
 Prior Knowledge and Omics Data with CORNETO’. *Nature Machine
 Intelligence* 7: 1168–86. <https://doi.org/10.1038/s42256-025-01069-9>.
 
+Rohart, Florian, Aida Eslami, Nicholas Matigian, Stéphanie Bougeard, and
+Kim-Anh Lê Cao. 2017. ‘MINT: A Multivariate Integrative Method to
+Identify Reproducible Molecular Signatures Across Independent
+Experiments and Platforms’. *BMC Bioinformatics* 18 (1): 128.
+<https://doi.org/10.1186/s12859-017-1553-8>.
+
+Romano, Yaniv, Evan Patterson, and Emmanuel J. Candès. 2019.
+‘Conformalized Quantile Regression’. *Advances in Neural Information
+Processing Systems 32*. <https://doi.org/10.48550/arxiv.1905.03222>.
+
+Roy, Olivier, and Martin Vetterli. 2007. ‘The Effective Rank: A Measure
+of Effective Dimensionality’. *15th European Signal Processing
+Conference (EUSIPCO 2007)*, 606–10.
+<https://infoscience.epfl.ch/handle/20.500.14299/10320>.
+
 Sarkar, Abhishek, and Matthew Stephens. 2021. ‘Separating Measurement
 and Expression Models Clarifies Confusion in Single-Cell RNA Sequencing
 Analysis’. *Nature Genetics* 53 (6): 770–77.
@@ -3994,6 +4136,11 @@ Schäfer, Juliane, and Korbinian Strimmer. 2005. ‘A Shrinkage Approach to
 Large-Scale Covariance Matrix Estimation and Implications for Functional
 Genomics’. *Statistical Applications in Genetics and Molecular Biology*
 4: Article32. <https://doi.org/10.2202/1544-6115.1175>.
+
+Soneson, Charlotte, Michael I. Love, and Mark D. Robinson. 2016.
+‘Differential Analyses for RNA-Seq: Transcript-Level Estimates Improve
+Gene-Level Inferences’. *F1000Research* 4: 1521.
+<https://doi.org/10.12688/f1000research.7563.2>.
 
 Song, Dongyuan, Qingyang Wang, Guanao Yan, Tianyang Liu, Tianyi Sun, and
 Jingyi Jessica Li. 2024. ‘scDesign3 Generates Realistic in Silico Data
@@ -4005,8 +4152,31 @@ Squair, Jordan W., Matthieu Gautier, Claudia Kathe, et al. 2021.
 *Nature Communications* 12 (1).
 <https://doi.org/10.1038/s41467-021-25960-2>.
 
+Srivastava, Avi, Laraib Malik, Tom Smith, Ian Sudbery, and Rob Patro.
+2019. ‘Alevin Efficiently Estimates Accurate Gene Abundances from
+dscRNA-Seq Data’. *Genome Biology* 20 (1).
+<https://doi.org/10.1186/s13059-019-1670-y>.
+
+Stasinopoulos, D. Mikis, and Robert A. Rigby. 2007. ‘Generalized
+Additive Models for Location Scale and Shape (GAMLSS) in r’. *Journal of
+Statistical Software* 23 (7). <https://doi.org/10.18637/jss.v023.i07>.
+
 Stephens, Matthew. 2016. ‘False Discovery Rates: A New Deal’.
 *Biostatistics*, kxw041. <https://doi.org/10.1093/biostatistics/kxw041>.
+
+Storey, John D. 2002. ‘A Direct Approach to False Discovery Rates’.
+*Journal of the Royal Statistical Society Series B: Statistical
+Methodology* 64 (3): 479–98. <https://doi.org/10.1111/1467-9868.00346>.
+
+Straube, Jasmin, Alain-Dominique Gorse, PROOF Centre of Excellence Team,
+Bevan Emma Huang, and Kim-Anh Lê Cao. 2015. ‘A Linear Mixed Model Spline
+Framework for Analysing Time Course ‘Omics’ Data’. *PLOS ONE* 10 (8):
+e0134540. <https://doi.org/10.1371/journal.pone.0134540>.
+
+Strobl, Carolin, Anne-Laure Boulesteix, Achim Zeileis, and Torsten
+Hothorn. 2007. ‘Bias in Random Forest Variable Importance Measures:
+Illustrations, Sources and a Solution’. *BMC Bioinformatics* 8 (1): 25.
+<https://doi.org/10.1186/1471-2105-8-25>.
 
 Svensson, Valentine. 2020. ‘Droplet scRNA-Seq Is Not Zero-Inflated’.
 *Nature Biotechnology* 38 (2): 147–50.
@@ -4016,6 +4186,21 @@ Tsoucas, Daphne, Rui Dong, Haide Chen, Qian Zhu, Guoji Guo, and
 Guo-Cheng Yuan. 2019. ‘Accurate Estimation of Cell-Type Composition from
 Gene Expression Data’. *Nature Communications* 10.
 <https://doi.org/10.1038/s41467-019-10802-z>.
+
+Van den Berge, Koen, Charlotte Soneson, Mark D. Robinson, and Lieven
+Clement. 2017. ‘stageR: A General Stage-Wise Method for Controlling the
+Gene-Level False Discovery Rate in Differential Expression and
+Differential Transcript Usage’. *Genome Biology* 18 (1).
+<https://doi.org/10.1186/s13059-017-1277-0>.
+
+Vershynin, Roman. 2026. *High-Dimensional Probability: An Introduction
+with Applications in Data Science*. Cambridge University Press.
+<https://doi.org/10.1017/9781009490672>.
+
+Vincent, Martin, and Niels Richard Hansen. 2014. ‘Sparse Group Lasso and
+High Dimensional Multinomial Classification’. *Computational Statistics
+& Data Analysis* 71: 771–86.
+<https://doi.org/10.1016/j.csda.2013.06.004>.
 
 Wang, Xuran, Jihwan Park, Katalin Susztak, Nancy R. Zhang, and Mingyao
 Li. 2019. ‘Bulk Tissue Cell Type Deconvolution with Multi-Subject
@@ -4027,10 +4212,31 @@ Estimates of Tissue Components in Surgical Samples Based on Expression
 Profiling Data’. *Cancer Research* 70.
 <https://doi.org/10.1158/0008-5472.can-10-0021>.
 
+WELCH, B. L. 1951. ‘ON THE COMPARISON OF SEVERAL MEAN VALUES: AN
+ALTERNATIVE APPROACH’. *Biometrika* 38 (3-4): 330–36.
+<https://doi.org/10.1093/biomet/38.3-4.330>.
+
+Welsh, D. J. A. 1967. ‘An Upper Bound for the Chromatic Number of a
+Graph and Its Application to Timetabling Problems’. *The Computer
+Journal* 10 (1): 85–86. <https://doi.org/10.1093/comjnl/10.1.85>.
+
+Winkler, Anderson M., Gerard R. Ridgway, Gwenaëlle Douaud, Thomas E.
+Nichols, and Stephen M. Smith. 2016. ‘Faster Permutation Inference in
+Brain Imaging’. *NeuroImage* 141: 502–16.
+<https://doi.org/10.1016/j.neuroimage.2016.05.068>.
+
 Winkler, Anderson M., Gerard R. Ridgway, Matthew A. Webster, Stephen M.
 Smith, and Thomas E. Nichols. 2014. ‘Permutation Inference for the
 General Linear Model’. *NeuroImage* 92: 381–97.
 <https://doi.org/10.1016/j.neuroimage.2014.01.060>.
+
+Wu, C. F. Jeff, and Michael Hamada. 2021. *Experiments: Planning,
+Analysis, and Optimization*. Wiley.
+<https://doi.org/10.1002/9781119470007>.
+
+Xi, Dong, and Ethan Brockmann. 2026. *graphicalMCP: Graphical Multiple
+Comparison Procedures*.
+<https://CRAN.R-project.org/package=graphicalMCP>.
 
 Xie, Dongyue, Lin Gui, and Jingshu Wang. 2026. ‘Statistical Inference
 for Cell Type Deconvolution’. *Journal of the Royal Statistical Society
@@ -4042,9 +4248,19 @@ Detection, Tipping Points, and Parameter Space Characterization’.
 *Journal of the American Statistical Association* 117 (540): 1763–74.
 <https://doi.org/10.1080/01621459.2021.1886936>.
 
+Zhang, Jingfei, and Yi Li. 2025. ‘Multi-Task Learning for Gaussian
+Graphical Regressions with High Dimensional Covariates’. *Journal of
+Computational and Graphical Statistics* 34 (3): 961–70.
+<https://doi.org/10.1080/10618600.2024.2421246>.
+
 Zhang, Jitao David, Klas Hatje, Gregor Sturm, et al. 2017. ‘Detect
 Tissue Heterogeneity in Gene Expression Data with BioQC’. *BMC Genomics*
 18. <https://doi.org/10.1186/s12864-017-3661-2>.
+
+Zhang, Yuqing, Giovanni Parmigiani, and W Evan Johnson. 2020.
+‘ComBat-Seq: Batch Effect Adjustment for RNA-Seq Count Data’. *NAR
+Genomics and Bioinformatics* 2 (3): lqaa078.
+<https://doi.org/10.1093/nargab/lqaa078>.
 
 Zhu, Anqi, Joseph G Ibrahim, and Michael I Love. 2019. ‘Heavy-Tailed
 Prior Distributions for Sequence Count Data: Removing the Noise and

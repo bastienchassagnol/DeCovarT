@@ -142,8 +142,14 @@ population and hierarchical fits as a function of n.
 
 A real test needs a design with one single-cell library per biological
 replicate, for instance per-structure pseudo-bulks of gastruloids
-labelled by MULTI-seq (Villaronga-Luque et al. 2025). TODO-cite:
-Villaronga-Luque et al. 2025, Cell Stem Cell,
-doi:10.1016/j.stem.2025.03.012; not in inst/REFERENCES.bib.
+labelled by MULTI-seq (Villaronga-Luque et al. 2025). ([Villaronga-Luque
+et al.
+2025](#ref-villaronga-luqueIntegratedMolecularphenotypicProfiling2025))
 
 ## References
+
+Villaronga-Luque, Alba, Ryan G. Savill, Natalia López-Anguita, et al.
+2025. ‘Integrated Molecular-Phenotypic Profiling Reveals Metabolic
+Control of Morphological Variation in a Stem-Cell-Based Embryo Model’.
+*Cell Stem Cell* 32 (5): 759–77.
+<https://doi.org/10.1016/j.stem.2025.03.012>.

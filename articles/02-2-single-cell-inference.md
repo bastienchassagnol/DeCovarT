@@ -798,11 +798,10 @@ C=\mathbb
 E\[-\partial^2\ell/\partial\boldsymbol\rho\\\partial\boldsymbol\vartheta^{\top}\],
 the first-order two-step variance is \mathbf I^{-1}+\mathbf
 I^{-1}\mathbf C\operatorname{Var}(\hat{\boldsymbol\vartheta})\mathbf
-C^{\top}\mathbf I^{-1}. TODO-cite: Murphy & Topel 1985, J. Bus. Econ.
-Stat. 3(4):370–379, doi:10.1080/07350015.1985.10509471, for two-step
-estimators; not in inst/REFERENCES.bib. The second term shrinks as
-1/C_j, so it matters for rare types and for C_j of the order of G. The
-reference bootstrap
+C^{\top}\mathbf I^{-1}. ([Murphy and Topel
+1985](#ref-murphyEstimationInferenceTwoStep1985)) The second term
+shrinks as 1/C_j, so it matters for rare types and for C_j of the order
+of G. The reference bootstrap
 ([`reference_bootstrap_single_cell()`](https://bastienchassagnol.github.io/DeCovarT/reference/reference_bootstrap_single_cell.md),
 [Sec. 4](#sec-sc-intervals)) estimates it by re-estimating
 \boldsymbol\vartheta, shrinkage intensity included, on resampled
@@ -1061,24 +1060,20 @@ at \hat{\boldsymbol{\rho}}\_i.
 
 *Adaptive Gauss–Hermite quadrature (AGHQ).* Place a Gauss–Hermite grid
 of k nodes per dimension at \boldsymbol{\rho}\_i^{\ast}, scaled by
-\boldsymbol{A}\_i^{-1/2} TODO-cite: Liu and Pierce 1994, A note on
-Gauss–Hermite quadrature, Biometrika 81(3):624-629; not in
-inst/REFERENCES.bib. The rule is exact for a Gaussian times a polynomial
-of degree at most 2k-1 (V61d), and k=1 is Laplace. It costs k^{d}
-evaluations of \ell^{\ast}\_i. Pinheiro and Bates
+\boldsymbol{A}\_i^{-1/2} ([Liu and Pierce
+1994](#ref-liuNoteGaussHermite1994)). The rule is exact for a Gaussian
+times a polynomial of degree at most 2k-1 (V61d), and k=1 is Laplace. It
+costs k^{d} evaluations of \ell^{\ast}\_i. Pinheiro and Bates
 ([1995](#ref-pinheiroApproximationsLogLikelihoodFunction1995)) compare
 it with Laplace, non-adaptive quadrature and importance sampling in
-nonlinear mixed-effects models. TODO-cite: Jin and Andersson 2020, A
-note on the accuracy of adaptive Gauss–Hermite quadrature, Biometrika
-107(3):737-744; not in inst/REFERENCES.bib correct the error rate stated
+nonlinear mixed-effects models. ([Jin and Andersson
+2020](#ref-jinNoteAccuracyAdaptive2020)) correct the error rate stated
 by Liu and Pierce and relate the AGHQ error to that of Laplace.
-TODO-cite: Bilodeau, Stringer and Tang 2024, Stochastic convergence
-rates and applications of adaptive quadrature in Bayesian inference,
-JASA 119(545):690-700; not in inst/REFERENCES.bib give stochastic
-convergence rates for a family of adaptive rules that includes AGHQ, and
-recover the Laplace rate at k=1. A reference implementation is the R
-package `aghq` TODO-cite: Stringer 2021, aghq package, arXiv:2101.04468;
-not in inst/REFERENCES.bib.
+([Bilodeau et al. 2024](#ref-bilodeauStochasticConvergenceRates2024))
+give stochastic convergence rates for a family of adaptive rules that
+includes AGHQ, and recover the Laplace rate at k=1. A reference
+implementation is the R package `aghq` ([Stringer
+2021](#ref-stringerImplementingApproximateBayesian2021)).
 
 *Non-adaptive grids.* Gauss–Hermite or quasi-Monte-Carlo points centred
 at \hat{\boldsymbol{\rho}}\_i and scaled by \boldsymbol{U}\_i, without a
@@ -1106,9 +1101,8 @@ Table 4: Integration rules for [Eq. 18](#eq-sc-groups-integrated).
 
 The accuracy of Laplace depends on d relative to the information
 available. Recent bounds require in general d^{2}\ll n and propose a
-skewness correction TODO-cite: Katsevich, The Laplace approximation
-accuracy in high dimensions: a refined analysis and new skew adjustment,
-arXiv:2306.07262, preprint; not in inst/REFERENCES.bib. Here n plays
+skewness correction ([Katsevich
+2023](#ref-katsevichLaplaceApproximationAccuracy2023)). Here n plays
 roughly the role of the number of genes. This comparison is heuristic,
 since the profile of a misspecified reference can be far from quadratic.
 
@@ -1482,6 +1476,11 @@ Assefa, Alemu Takele et al. 2024. ‘Assessing Differential Cell
 Composition in Single-Cell Studies Using voomCLR’. *bioRxiv*, ahead of
 print. <https://doi.org/10.1101/2024.09.12.612645>.
 
+Bilodeau, Blair, Alex Stringer, and Yanbo Tang. 2024. ‘Stochastic
+Convergence Rates and Applications of Adaptive Quadrature in Bayesian
+Inference’. *Journal of the American Statistical Association* 119 (545):
+690–700. <https://doi.org/10.1080/01621459.2022.2141635>.
+
 Büttner, M., J. Ostner, C. L. Müller, F. J. Theis, and B. Schubert.
 2021. ‘scCODA Is a Bayesian Model for Compositional Single-Cell Data
 Analysis’. *Nature Communications* 12: 6876.
@@ -1517,6 +1516,10 @@ Hotelling, Harold. 1931. ‘The Generalization of Student’s Ratio’. *The
 Annals of Mathematical Statistics* 2 (3): 360–78.
 <https://doi.org/10.1214/aoms/1177732979>.
 
+Jin, Shaobo, and Björn Andersson. 2020. ‘A Note on the Accuracy of
+Adaptive Gauss–Hermite Quadrature’. *Biometrika* 107 (3): 737–44.
+<https://doi.org/10.1093/biomet/asz080>.
+
 Jørgensen, Bent. 1987a. ‘Exponential Dispersion Models’. *Journal of the
 Royal Statistical Society Series B: Statistical Methodology* 49 (2):
 127–45. <https://doi.org/10.1111/j.2517-6161.1987.tb01685.x>.
@@ -1524,14 +1527,27 @@ Royal Statistical Society Series B: Statistical Methodology* 49 (2):
 Jørgensen, Bent. 1987b. ‘Small Dispersion Asymptotics’. *Brazilian
 Journal of Probability and Statistics* 1 (1): 59–90.
 
+Katsevich, Anya. 2023. *The Laplace Approximation Accuracy in High
+Dimensions: A Refined Analysis and New Skew Correction*. arXiv.
+<https://doi.org/10.48550/arxiv.2306.07262>.
+
 Konietschke, Frank, Arne C. Bathke, Solomon W. Harrar, and Markus Pauly.
 2015. ‘Parametric and Nonparametric Bootstrap Methods for General
 MANOVA’. *Journal of Multivariate Analysis* 140: 291–301.
 <https://doi.org/10.1016/j.jmva.2015.05.001>.
 
+Liu, Qing, and Donald A. Pierce. 1994. ‘A Note on Gauss–Hermite
+Quadrature’. *Biometrika* 81 (3): 624–29.
+<https://doi.org/10.1093/biomet/81.3.624>.
+
 Morris, Tim P., Ian R. White, and Michael J. Crowther. 2019. ‘Using
 Simulation Studies to Evaluate Statistical Methods’. *Statistics in
 Medicine* 38 (11): 2074–102. <https://doi.org/10.1002/sim.8086>.
+
+Murphy, Kevin M., and Robert H. Topel. 1985. ‘Estimation and Inference
+in Two-Step Econometric Models’. *Journal of Business & Economic
+Statistics* 3 (4): 370–79.
+<https://doi.org/10.1080/07350015.1985.10509471>.
 
 North, B. V., D. Curtis, and P. C. Sham. 2002. ‘A Note on the
 Calculation of Empirical p Values from Monte Carlo Procedures’. *The
@@ -1552,6 +1568,10 @@ Maximum Likelihood Estimators and Likelihood Ratio Tests Under
 Nonstandard Conditions’. *Journal of the American Statistical
 Association* 82 (398): 605–10.
 <https://doi.org/10.1080/01621459.1987.10478472>.
+
+Stringer, Alex. 2021. *Implementing Approximate Bayesian Inference Using
+Adaptive Quadrature: The Aghq Package*. arXiv.
+<https://doi.org/10.48550/arxiv.2101.04468>.
 
 Tierney, Luke, and Joseph B. Kadane. 1986. ‘Accurate Approximations for
 Posterior Moments and Marginal Densities’. *Journal of the American

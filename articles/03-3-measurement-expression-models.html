@@ -114,7 +114,7 @@
       <img src="../logo.svg" class="logo" alt=""><h1>3.3 Measurement and expression models of single-cell counts</h1>
 
       <p class="author">Bastien Chassagnol</p>
-      <p class="date">24 Dec 2026</p>
+      <p class="date">26 Dec 2026</p>
 
       <small class="dont-index">Source: <a href="https://github.com/bastienchassagnol/DeCovarT/blob/main/vignettes/03-3-measurement-expression-models.qmd" class="external-link"><code>vignettes/03-3-measurement-expression-models.qmd</code></a></small>
       <div class="d-none name"><code></code></div>
@@ -147,8 +147,8 @@ Figure 1: Sources of variability of single-cell RNA expression. (a) Three kinds
 <blockquote>
 <p><strong>Notation used in this vignette</strong></p>
 <p>A symbol absent from these groups is defined in this vignette, with one meaning. The full table is the <a href="notation.html">notation article</a>.</p>
-<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="190a943e-95f8-4a10-b483-647f8051bffe">
-<div id="190a943e-95f8-4a10-b483-647f8051bffe" class="cell" data-tags="[&quot;notation-indices&quot;,&quot;embed&quot;]">
+<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="9c357dd2-08d4-4d32-986c-308a2b993529">
+<div id="9c357dd2-08d4-4d32-986c-308a2b993529" class="cell" data-tags="[&quot;notation-indices&quot;,&quot;embed&quot;]">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="table caption-top">
 <caption>Indices. The scalar <span class="math inline">R</span> is the number of reference donors.</caption>
@@ -193,8 +193,8 @@ Figure 1: Sources of variability of single-cell RNA expression. (a) Three kinds
 </div>
 </div>
 </div>
-<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="baad9195-0659-4ff1-bff2-091ae65b713b">
-<div id="baad9195-0659-4ff1-bff2-091ae65b713b" class="cell" data-tags="[&quot;notation-means&quot;,&quot;embed&quot;]">
+<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="f22a2f6f-9c43-4a6f-addb-ac501c9f5b29">
+<div id="f22a2f6f-9c43-4a6f-addb-ac501c9f5b29" class="cell" data-tags="[&quot;notation-means&quot;,&quot;embed&quot;]">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="table caption-top">
 <caption>Purified profiles and per-cell means of raw counts.</caption>
@@ -245,8 +245,8 @@ Figure 1: Sources of variability of single-cell RNA expression. (a) Three kinds
 </div>
 </div>
 </div>
-<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="c5c0c983-fc3d-4434-87fe-02006a79b3d3">
-<div id="c5c0c983-fc3d-4434-87fe-02006a79b3d3" class="cell" data-tags="[&quot;notation-biological&quot;,&quot;embed&quot;]">
+<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="57c56b46-4907-4a86-b8dc-44044479ded1">
+<div id="57c56b46-4907-4a86-b8dc-44044479ded1" class="cell" data-tags="[&quot;notation-biological&quot;,&quot;embed&quot;]">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="table caption-top">
 <caption>Gene–gene covariance within a type, and variation across donors or types.</caption>
@@ -333,8 +333,8 @@ Figure 1: Sources of variability of single-cell RNA expression. (a) Three kinds
 </div>
 </div>
 </div>
-<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="b17d9cf3-7b59-457b-81af-f85eec5d253d">
-<div id="b17d9cf3-7b59-457b-81af-f85eec5d253d" class="cell" data-tags="[&quot;notation-technical&quot;,&quot;embed&quot;]">
+<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="301d71e8-d374-457e-8c0f-4fb10291b68a">
+<div id="301d71e8-d374-457e-8c0f-4fb10291b68a" class="cell" data-tags="[&quot;notation-technical&quot;,&quot;embed&quot;]">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="table caption-top">
 <caption>Size factors, capture efficiencies, and measurement noise.</caption>
@@ -567,12 +567,12 @@ Table 1: Expression and observation models for UMI counts, after Sarkar and Ste
 <p>Three families of correction are often proposed for the same job. Each removes a different quantity, on a different unit.</p>
 <ul>
 <li>
-<strong>ComBat</strong> corrects “both additive and multiplicative batch effects” in an empirical-Bayes framework (Johnson, Li and Rabinovic 2007, as summarised by Zhang 2025, p. 1): a location and a scale per gene and batch, shrunk across genes. <span class="light-content" style="color: #7a1f1f;border-radius: 0.2rem; padding: 0 0.2rem 0 0.2rem;background-color: #f4c7c3;">TODO-cite: Johnson, Li &amp; Rabinovic 2007, Biostatistics 8(1):118-127, doi:10.1093/biostatistics/kxj037; Zhang, Parmigiani &amp; Johnson 2020, ComBat-seq, NAR Genom Bioinform 2(3), doi:10.1093/nargab/lqaa078; Zhang 2025, ComBat-ref, Comput Struct Biotechnol J 27:58-64, doi:10.1016/j.csbj.2024.12.010. None is in inst/REFERENCES.bib.</span> Its count version, ComBat-ref, fits <span class="math inline">\log\mu_{gij}=\alpha_g+\gamma_{gi}+\beta_{g,\mathrm{cond}(j)}+\log N_j</span> for gene <span class="math inline">g</span>, batch <span class="math inline">i</span> and sample <span class="math inline">j</span> with a pooled negative binomial dispersion per batch, keeps the batch of smallest dispersion as reference, sets <span class="math inline">\log\tilde\mu_{gij}=\log\mu_{gij}+\gamma_{g1}-\gamma_{gi}</span>, and maps each count by matching negative binomial distribution functions, zeros to zeros (Zhang 2025, p. 2). The unit is a bulk sample inside a batch; the biological condition is a term of the model, and single-cell data are left to future work (p. 6).</li>
+<strong>ComBat</strong> corrects “both additive and multiplicative batch effects” in an empirical-Bayes framework (Johnson, Li and Rabinovic 2007, as summarised by Zhang 2025, p. 1): a location and a scale per gene and batch, shrunk across genes. <span class="citation" data-cites="johnsonAdjustingBatchEffects2007 zhangCombatSeqBatch2020 zhangHighlyEffectiveBatch2025">(<a href="#ref-johnsonAdjustingBatchEffects2007" role="doc-biblioref">Johnson et al. 2007</a>; <a href="#ref-zhangCombatSeqBatch2020" role="doc-biblioref">Zhang et al. 2020</a>; <a href="#ref-zhangHighlyEffectiveBatch2025" role="doc-biblioref">Zhang 2025</a>)</span> Its count version, ComBat-ref, fits <span class="math inline">\log\mu_{gij}=\alpha_g+\gamma_{gi}+\beta_{g,\mathrm{cond}(j)}+\log N_j</span> for gene <span class="math inline">g</span>, batch <span class="math inline">i</span> and sample <span class="math inline">j</span> with a pooled negative binomial dispersion per batch, keeps the batch of smallest dispersion as reference, sets <span class="math inline">\log\tilde\mu_{gij}=\log\mu_{gij}+\gamma_{g1}-\gamma_{gi}</span>, and maps each count by matching negative binomial distribution functions, zeros to zeros (Zhang 2025, p. 2). The unit is a bulk sample inside a batch; the biological condition is a term of the model, and single-cell data are left to future work (p. 6).</li>
 <li>
-<strong>scVI</strong> draws, for cell <span class="math inline">n</span>, a latent <span class="math inline">\boldsymbol{z}_n\sim\mathcal{N}(\boldsymbol{0},\mathbf{I})</span>, a library factor <span class="math inline">\ell_n\sim\mathrm{LogNormal}</span> whose prior is the empirical mean and variance of the log library size of its batch, frequencies <span class="math inline">\boldsymbol{\rho}_n=f_w(\boldsymbol{z}_n,s_n)</span> that sum to one over genes, and counts <span class="math inline">\mathrm{Poisson}(\ell_nw_{ng})</span> with <span class="math inline">w_{ng}\sim\mathrm{Gamma}(\rho_{gn},\theta_g)</span>, plus zero inflation (Lopez et al. 2018, author manuscript pp. 8–9). <span class="math inline">\ell_n</span> “represents nuisance variation due to differences in capture efficiency and sequencing depth”, and the batch <span class="math inline">s_n</span> enters the decoder, so <span class="math inline">\rho_{ng}</span> is “a batch-corrected, normalized estimate of the percentage of transcripts” (p. 3). Genes are independent given <span class="math inline">(\boldsymbol{z}_n,\ell_n)</span> (p. 8), so gene–gene covariance passes through the 10-dimensional <span class="math inline">\boldsymbol{z}_n</span> only (p. 3). No reference is used. <span class="light-content" style="color: #7a1f1f;border-radius: 0.2rem; padding: 0 0.2rem 0 0.2rem;background-color: #f4c7c3;">TODO-cite: Lopez, Regier, Cole, Jordan &amp; Yosef 2018, Nat Methods 15(12):1053-1058, doi:10.1038/s41592-018-0229-2; not in inst/REFERENCES.bib.</span>
+<strong>scVI</strong> draws, for cell <span class="math inline">n</span>, a latent <span class="math inline">\boldsymbol{z}_n\sim\mathcal{N}(\boldsymbol{0},\mathbf{I})</span>, a library factor <span class="math inline">\ell_n\sim\mathrm{LogNormal}</span> whose prior is the empirical mean and variance of the log library size of its batch, frequencies <span class="math inline">\boldsymbol{\rho}_n=f_w(\boldsymbol{z}_n,s_n)</span> that sum to one over genes, and counts <span class="math inline">\mathrm{Poisson}(\ell_nw_{ng})</span> with <span class="math inline">w_{ng}\sim\mathrm{Gamma}(\rho_{gn},\theta_g)</span>, plus zero inflation (Lopez et al. 2018, author manuscript pp. 8–9). <span class="math inline">\ell_n</span> “represents nuisance variation due to differences in capture efficiency and sequencing depth”, and the batch <span class="math inline">s_n</span> enters the decoder, so <span class="math inline">\rho_{ng}</span> is “a batch-corrected, normalized estimate of the percentage of transcripts” (p. 3). Genes are independent given <span class="math inline">(\boldsymbol{z}_n,\ell_n)</span> (p. 8), so gene–gene covariance passes through the 10-dimensional <span class="math inline">\boldsymbol{z}_n</span> only (p. 3). No reference is used. <span class="citation" data-cites="lopezDeepGenerativeModeling2018">(<a href="#ref-lopezDeepGenerativeModeling2018" role="doc-biblioref">Lopez et al. 2018</a>)</span>
 </li>
 <li>
-<strong>scANVI</strong> adds a cell-type label <span class="math inline">c_n</span> with a uniform prior, a within-type latent <span class="math inline">\boldsymbol{u}_n</span> and <span class="math inline">\boldsymbol{z}_n\sim\mathcal{N}(f_\mu(\boldsymbol{u}_n,c_n),f_\sigma(\boldsymbol{u}_n,c_n))</span>, with the scVI library factor and count model unchanged (Xu et al. 2021, equations 1–8, p. 15). Labels of an annotated reference are transferred to the cells of other datasets (pp. 2–3). <span class="light-content" style="color: #7a1f1f;border-radius: 0.2rem; padding: 0 0.2rem 0 0.2rem;background-color: #f4c7c3;">TODO-cite: Xu, Lopez, Mehlman, Regier, Jordan &amp; Yosef 2021, Mol Syst Biol 17:e9620, doi:10.15252/msb.20209620; not in inst/REFERENCES.bib.</span>
+<strong>scANVI</strong> adds a cell-type label <span class="math inline">c_n</span> with a uniform prior, a within-type latent <span class="math inline">\boldsymbol{u}_n</span> and <span class="math inline">\boldsymbol{z}_n\sim\mathcal{N}(f_\mu(\boldsymbol{u}_n,c_n),f_\sigma(\boldsymbol{u}_n,c_n))</span>, with the scVI library factor and count model unchanged (Xu et al. 2021, equations 1–8, p. 15). Labels of an annotated reference are transferred to the cells of other datasets (pp. 2–3). <span class="citation" data-cites="xuProbabilisticHarmonizationAnnotation2021">(<a href="#ref-xuProbabilisticHarmonizationAnnotation2021" role="doc-biblioref">Xu et al. 2021</a>)</span>
 </li>
 </ul>
 <p>Our setting differs on three points (our reading).</p>
@@ -607,17 +607,32 @@ Abbas, Alexander R., Kristen Wolslegel, Dhaya Seshasayee, Zora Modrusan, and Hil
 <div id="ref-fangExtrinsicBiologicalStochasticity2025" class="csl-entry" role="listitem">
 Fang, Meichen, and Lior Pachter. 2025. <em>Extrinsic Biological Stochasticity and Technical Noise Normalization of Single-Cell <span>RNA</span> Sequencing Data</em>. bioRxiv preprint; bioRxiv. <a href="https://doi.org/10.1101/2025.05.11.653373" class="external-link">https://doi.org/10.1101/2025.05.11.653373</a>.
 </div>
+<div id="ref-johnsonAdjustingBatchEffects2007" class="csl-entry" role="listitem">
+Johnson, W. Evan, Cheng Li, and Ariel Rabinovic. 2007. <span>‘Adjusting Batch Effects in Microarray Expression Data Using Empirical <span>Bayes</span> Methods’</span>. <em>Biostatistics</em> 8 (1): 118–27. <a href="https://doi.org/10.1093/biostatistics/kxj037" class="external-link">https://doi.org/10.1093/biostatistics/kxj037</a>.
+</div>
 <div id="ref-kolodziejczykTechnologyBiologySingleCell2015" class="csl-entry" role="listitem">
 Kolodziejczyk, Aleksandra A., Jong Kyoung Kim, Valentine Svensson, John C. Marioni, and Sarah A. Teichmann. 2015. <span>‘The Technology and Biology of Single-Cell <span>RNA</span> Sequencing’</span>. <em>Molecular Cell</em> 58 (4): 610–20. <a href="https://doi.org/10.1016/j.molcel.2015.04.005" class="external-link">https://doi.org/10.1016/j.molcel.2015.04.005</a>.
 </div>
 <div id="ref-lahdesmakiSilicoMicrodissectionMicroarray2005" class="csl-entry" role="listitem">
 <span class="nocase">Lähdesmäki, Harri, llya Shmulevich, Valerie Dunmire, Olli Yli-Harja, and Wei Zhang</span>. 2005. <span>‘In Silico Microdissection of Microarray Data from Heterogeneous Cell Populations’</span>. <em>BMC Bioinformatics</em> 6. <a href="https://doi.org/10.1186/1471-2105-6-54" class="external-link">https://doi.org/10.1186/1471-2105-6-54</a>.
 </div>
+<div id="ref-lopezDeepGenerativeModeling2018" class="csl-entry" role="listitem">
+Lopez, Romain, Jeffrey Regier, Michael B. Cole, Michael I. Jordan, and Nir Yosef. 2018. <span>‘Deep Generative Modeling for Single-Cell Transcriptomics’</span>. <em>Nature Methods</em> 15 (12): 1053–58. <a href="https://doi.org/10.1038/s41592-018-0229-2" class="external-link">https://doi.org/10.1038/s41592-018-0229-2</a>.
+</div>
 <div id="ref-sarkarSeparatingMeasurementExpression2021" class="csl-entry" role="listitem">
 Sarkar, Abhishek, and Matthew Stephens. 2021. <span>‘Separating Measurement and Expression Models Clarifies Confusion in Single-Cell <span>RNA</span> Sequencing Analysis’</span>. <em>Nature Genetics</em> 53 (6): 770–77. <a href="https://doi.org/10.1038/s41588-021-00873-4" class="external-link">https://doi.org/10.1038/s41588-021-00873-4</a>.
 </div>
 <div id="ref-shen-orrCellTypeSpecific2010" class="csl-entry" role="listitem">
 Shen-Orr, Shai S., Robert Tibshirani, Purvesh Khatri, et al. 2010. <span>‘Cell Type–Specific Gene Expression Differences in Complex Tissues’</span>. <em>Nature Methods</em> 7. <a href="https://doi.org/10.1038/nmeth.1439" class="external-link">https://doi.org/10.1038/nmeth.1439</a>.
+</div>
+<div id="ref-xuProbabilisticHarmonizationAnnotation2021" class="csl-entry" role="listitem">
+Xu, Chenling, Romain Lopez, Edouard Mehlman, Jeffrey Regier, Michael I Jordan, and Nir Yosef. 2021. <span>‘Probabilistic Harmonization and Annotation of Single‐cell Transcriptomics Data with Deep Generative Models’</span>. <em>Molecular Systems Biology</em> 17 (1). <a href="https://doi.org/10.15252/msb.20209620" class="external-link">https://doi.org/10.15252/msb.20209620</a>.
+</div>
+<div id="ref-zhangHighlyEffectiveBatch2025" class="csl-entry" role="listitem">
+Zhang, Xiaoyu. 2025. <span>‘Highly Effective Batch Effect Correction Method for RNA-Seq Count Data’</span>. <em>Computational and Structural Biotechnology Journal</em> 27: 58–64. <a href="https://doi.org/10.1016/j.csbj.2024.12.010" class="external-link">https://doi.org/10.1016/j.csbj.2024.12.010</a>.
+</div>
+<div id="ref-zhangCombatSeqBatch2020" class="csl-entry" role="listitem">
+Zhang, Yuqing, Giovanni Parmigiani, and W Evan Johnson. 2020. <span>‘ComBat-Seq: Batch Effect Adjustment for RNA-Seq Count Data’</span>. <em>NAR Genomics and Bioinformatics</em> 2 (3): lqaa078. <a href="https://doi.org/10.1093/nargab/lqaa078" class="external-link">https://doi.org/10.1093/nargab/lqaa078</a>.
 </div>
 </div>
 </section><script id="quarto-html-after-body" type="application/javascript">

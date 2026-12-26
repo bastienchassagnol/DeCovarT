@@ -1989,7 +1989,7 @@ c(
   multimodal = restarts$multimodal
 )
 #> loglik_range   multimodal 
-#> 2.371659e-09 0.000000e+00
+#> 2.371658e-09 0.000000e+00
 ```
 
 A small range is reassuring but not a proof: a converged code, a tiny

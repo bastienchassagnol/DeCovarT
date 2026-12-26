@@ -557,20 +557,19 @@ variable
 Composition varies between gastruloids and organoids for reasons that a
 bulk model should not absorb into n_i. Part of the variability is
 inherited from the founding cell, as fluctuation tests on monoclonal
-gastruloids suggest TODO-cite: Regalado et al. 2026, fluctuation test of
-gastruloid variability (key regaladoFluctuationTestGastruloid2026); not
-in inst/REFERENCES.bib. Part comes from culture conditions, such as the
-batch and quality of the starting cells and the undefined matrices
-TODO-cite: Zhao et al. 2022, Organoids (key zhaoOrganoids2022); not in
-inst/REFERENCES.bib, and part from developmental timing, which can be
-reduced by adapting the protocol to each gastruloid TODO-cite: Farag et
-al. 2024, Developmental Cell, doi:10.1016/j.devcel.2024.05.017; not in
-inst/REFERENCES.bib. Reporting guidance for organoids asks for
-independent experiments, biological replicates reported per replicate,
-and a comparison with the tissue of origin. The model implication is our
-reading, not the authors’: a model that separates within- and
-between-sample variability (\boldsymbol\Sigma\_{W,j} and
-\boldsymbol\Sigma\_{B,j}, **?@eq-av-four-layer** of
+gastruloids suggest ([Regalado et al.
+2026](#ref-regaladoFluctuationTestGastruloid2026)). Part comes from
+culture conditions, such as the batch and quality of the starting cells
+and the undefined matrices ([Zhao et al. 2022](#ref-zhaoOrganoids2022)),
+and part from developmental timing, which can be reduced by adapting the
+protocol to each gastruloid ([Farag et al.
+2024](#ref-faragCoordinationBetweenEndoderm2024)). Reporting guidance
+for organoids asks for independent experiments, biological replicates
+reported per replicate, and a comparison with the tissue of origin. The
+model implication is our reading, not the authors’: a model that
+separates within- and between-sample variability
+(\boldsymbol\Sigma\_{W,j} and \boldsymbol\Sigma\_{B,j},
+**?@eq-av-four-layer** of
 [2.1](https://bastienchassagnol.github.io/DeCovarT/articles/02-1-single-cell-generative-optimisation.html#sec-av-replicates)),
 with the library depth treated as a technical factor.
 
@@ -716,6 +715,11 @@ Stochasticity and Technical Noise Normalization of Single-Cell RNA
 Sequencing Data*. bioRxiv preprint; bioRxiv.
 <https://doi.org/10.1101/2025.05.11.653373>.
 
+Farag, Naama, Chen Sacharen, Lara Avni, and Iftach Nachman. 2024.
+‘Coordination Between Endoderm Progression and Mouse Gastruloid
+Elongation Controls Endodermal Morphotype Choice’. *Developmental Cell*
+59 (17): 2364–2374.e4. <https://doi.org/10.1016/j.devcel.2024.05.017>.
+
 Friedman, Jerome, Trevor Hastie, Rob Tibshirani, et al. 2026. *Glmnet:
 Lasso and Elastic-Net Regularized Generalized Linear Models*.
 <https://glmnet.stanford.edu>.
@@ -839,6 +843,10 @@ David Gfeller. 2017. ‘Simultaneous Enumeration of Cancer and Immune Cell
 Types from Bulk Tumor Gene Expression Data’. *eLife* 6.
 <https://doi.org/10.7554/elife.26476>.
 
+Regalado, Samuel G., Chengxiang Qiu, Sanjay Kottapalli, et al. 2026. ‘A
+Fluctuation Test for Gastruloid Heterogeneity’. *Cell* 189 (22):
+7139–53. <https://doi.org/10.1016/j.cell.2026.09.057>.
+
 Saqib, Jahanzeb, and Junil Kim. 2025. ‘From Pixels to Cell Types: A
 Comprehensive Review of Computational Methods for Spatial
 Transcriptomics Deconvolution’. *Genomics & Informatics* 23.
@@ -916,6 +924,10 @@ Zhao, Tianyi, Renjie Liu, Yuzhi Sun, et al. 2026. ‘DECODE: Deep
 Learning-Based Common Deconvolution Framework for Various Omics Data’.
 *Nature Methods* 23 (3): 596–608.
 <https://doi.org/10.1038/s41592-026-03007-y>.
+
+Zhao, Zixuan, Xinyi Chen, Anna M. Dowbaj, et al. 2022. ‘Organoids’.
+*Nature Reviews Methods Primers* 2 (1): 94.
+<https://doi.org/10.1038/s43586-022-00174-y>.
 
 Zou, Zhiyi, Yuting Bai, Bo Wang, Wanwan Shi, Xiao Liang, and Jiawei Luo.
 2026. ‘HIDF: Integrating Tree-Structured scRNA-Seq Heterogeneity for

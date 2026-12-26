@@ -115,7 +115,7 @@
       <img src="../logo.svg" class="logo" alt=""><h1>4.3 Covariance structures and the covariance share of the Fisher information</h1>
 
       <p class="author">Bastien Chassagnol</p>
-      <p class="date">24 Dec 2026</p>
+      <p class="date">26 Dec 2026</p>
 
       <small class="dont-index">Source: <a href="https://github.com/bastienchassagnol/DeCovarT/blob/main/vignettes/04-3-covariance-structures.qmd" class="external-link"><code>vignettes/04-3-covariance-structures.qmd</code></a></small>
       <div class="d-none name"><code></code></div>
@@ -152,8 +152,8 @@
 <blockquote>
 <p><strong>Notation used in this vignette</strong></p>
 <p>A symbol absent from these groups is defined in this vignette, with one meaning. The full table is the <a href="notation.html">notation article</a>.</p>
-<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="190a943e-95f8-4a10-b483-647f8051bffe">
-<div id="190a943e-95f8-4a10-b483-647f8051bffe" class="cell" data-tags="[&quot;notation-indices&quot;,&quot;embed&quot;]">
+<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="9c357dd2-08d4-4d32-986c-308a2b993529">
+<div id="9c357dd2-08d4-4d32-986c-308a2b993529" class="cell" data-tags="[&quot;notation-indices&quot;,&quot;embed&quot;]">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="table caption-top">
 <caption>Indices. The scalar <span class="math inline">R</span> is the number of reference donors.</caption>
@@ -198,8 +198,8 @@
 </div>
 </div>
 </div>
-<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="54795ef2-1d22-483e-ab63-2da123c9a3c9">
-<div id="54795ef2-1d22-483e-ab63-2da123c9a3c9" class="cell" data-tags="[&quot;notation-ratios&quot;,&quot;embed&quot;]">
+<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="62dfe8f1-2d9a-41a8-af76-380544df537a">
+<div id="62dfe8f1-2d9a-41a8-af76-380544df537a" class="cell" data-tags="[&quot;notation-ratios&quot;,&quot;embed&quot;]">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="table caption-top">
 <caption>Cell fractions and transcript fractions.</caption>
@@ -253,8 +253,8 @@
 </div>
 </div>
 </div>
-<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="c5c0c983-fc3d-4434-87fe-02006a79b3d3">
-<div id="c5c0c983-fc3d-4434-87fe-02006a79b3d3" class="cell" data-tags="[&quot;notation-biological&quot;,&quot;embed&quot;]">
+<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="57c56b46-4907-4a86-b8dc-44044479ded1">
+<div id="57c56b46-4907-4a86-b8dc-44044479ded1" class="cell" data-tags="[&quot;notation-biological&quot;,&quot;embed&quot;]">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="table caption-top">
 <caption>Gene–gene covariance within a type, and variation across donors or types.</caption>
@@ -341,8 +341,8 @@
 </div>
 </div>
 </div>
-<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="b17d9cf3-7b59-457b-81af-f85eec5d253d">
-<div id="b17d9cf3-7b59-457b-81af-f85eec5d253d" class="cell" data-tags="[&quot;notation-technical&quot;,&quot;embed&quot;]">
+<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/DeCovarT/DeCovarT/vignettes/notation.qmd" data-notebook-title="Notation" data-notebook-cellid="301d71e8-d374-457e-8c0f-4fb10291b68a">
+<div id="301d71e8-d374-457e-8c0f-4fb10291b68a" class="cell" data-tags="[&quot;notation-technical&quot;,&quot;embed&quot;]">
 <div class="cell-output cell-output-display cell-output-markdown">
 <table class="table caption-top">
 <caption>Size factors, capture efficiencies, and measurement noise.</caption>
@@ -558,7 +558,7 @@ Table 2: Families drawn by <code><a href="../reference/generate_gpcm_covariance
 <li>
 <code><a href="../reference/generate_factor_covariances.html">generate_factor_covariances()</a></code> returns the three parts separately, so their contribution to the Fisher information and to the estimation error can be read one by one.</li>
 </ul>
-<p>Probabilistic principal component analysis is the special case <span class="math inline">\tau=0</span>, <span class="math inline">\mathbf U_j\boldsymbol\Lambda\mathbf U_j^{\top}=\mathbf W\mathbf W^{\top}</span> with a spherical residual; factor analysis replaces <span class="math inline">\sigma^2\mathbf I</span> by a diagonal of uniquenesses (Murphy 2022, sect. 20.2.1–20.2.2; <span class="citation" data-cites="tippingProbabilisticPrincipalComponent1999">Tipping and Bishop (<a href="#ref-tippingProbabilisticPrincipalComponent1999" role="doc-biblioref">1999</a>)</span>). <span class="light-content" style="color: #7a1f1f;border-radius: 0.2rem; padding: 0 0.2rem 0 0.2rem;background-color: #f4c7c3;">TODO-cite: Murphy 2022, Probabilistic Machine Learning: An Introduction, MIT Press, ISBN 9780262046824; not in inst/REFERENCES.bib.</span></p>
+<p>Probabilistic principal component analysis is the special case <span class="math inline">\tau=0</span>, <span class="math inline">\mathbf U_j\boldsymbol\Lambda\mathbf U_j^{\top}=\mathbf W\mathbf W^{\top}</span> with a spherical residual; factor analysis replaces <span class="math inline">\sigma^2\mathbf I</span> by a diagonal of uniquenesses (Murphy 2022, sect. 20.2.1–20.2.2; <span class="citation" data-cites="tippingProbabilisticPrincipalComponent1999">Tipping and Bishop (<a href="#ref-tippingProbabilisticPrincipalComponent1999" role="doc-biblioref">1999</a>)</span>). <span class="citation" data-cites="murphyProbabilisticMachineLearning2022">(<a href="#ref-murphyProbabilisticMachineLearning2022" role="doc-biblioref">Murphy 2022</a>)</span></p>
 </section><section class="level2"><h3 id="sec-cs-identifiability">Identifiability of the factors<a class="anchor" aria-label="anchor" href="#sec-cs-identifiability"></a>
 </h3>
 <p>The loadings of a factor model are not identified: for any orthogonal <span class="math inline">\mathbf R</span>, <span class="math inline">\mathbf W\mathbf R</span> gives the same covariance <span class="math inline">\mathbf W\mathbf W^{\top}+\boldsymbol\Psi</span>. A <span class="math inline">G\times d_{\mathrm{lat}}</span> factor model therefore has <span class="math inline">G+Gd_{\mathrm{lat}}-d_{\mathrm{lat}}(d_{\mathrm{lat}}-1)/2</span> identifiable parameters, not <span class="math inline">G+Gd_{\mathrm{lat}}</span>; the usual remedies are orthonormal loadings ordered by eigenvalue, a lower triangular loading matrix with a positive diagonal, sparsity priors, rotation criteria such as varimax, or non-Gaussian latent factors (Murphy 2022, sect. 20.2.4 and its footnote 3).</p>
@@ -609,7 +609,7 @@ S^{-1}\tilde{\boldsymbol\mu}\mathbf B</span> is fixed at <span class="math inlin
 t^\star=\sqrt{\frac{f^\star M}{(1-f^\star)K}}
 \tag{8}</span></span></p>
 <p>(<!-- chk: V48i -->ledger V48i). Every <span class="math inline">\boldsymbol\Sigma_{W,j}(t)</span> is positive definite if and only if <span class="math inline">1+t\lambda_k(\mathbf B_j)&gt;0</span> for all <span class="math inline">k</span>, with <span class="math inline">\mathbf B_j=\sum_qa_{jq}\mathbf H_q</span>; for <span class="math inline">t\ge0</span> the admissible range is <span class="math inline">t&lt;t_{\max}=\min_j\{-1/\lambda_{\min}(\mathbf B_j)\}</span> over the types with a negative eigenvalue. A target is used only when <span class="math inline">t^\star\le0.85\,t_{\max}</span>, because the conditioning of the covariances degrades near the boundary.</p>
-<p>A non-singular <span class="math inline">\mathbf I_T</span> is the classical criterion of local identifiability <span class="light-content" style="color: #7a1f1f;border-radius: 0.2rem; padding: 0 0.2rem 0 0.2rem;background-color: #f4c7c3;">TODO-cite: Rothenberg 1971, Identification in parametric models, Econometrica; not in inst/REFERENCES.bib</span>. Anderson and Bahadur treat the discrimination between normal laws with different covariances <span class="light-content" style="color: #7a1f1f;border-radius: 0.2rem; padding: 0 0.2rem 0 0.2rem;background-color: #f4c7c3;">TODO-cite: Anderson and Bahadur 1962, Classification into two multivariate normal distributions with different covariance matrices, Annals of Mathematical Statistics; not in inst/REFERENCES.bib</span>. Generators with a prescribed separation or overlap fix one global difficulty index and do not distinguish the mean from the covariance <span class="light-content" style="color: #7a1f1f;border-radius: 0.2rem; padding: 0 0.2rem 0 0.2rem;background-color: #f4c7c3;">TODO-cite: Qiu and Joe 2006, Generation of random clusters with specified degree of separation, Journal of Classification; not in inst/REFERENCES.bib</span> <span class="citation" data-cites="maitraSimulatingDataStudy2010">(<a href="#ref-maitraSimulatingDataStudy2010" role="doc-biblioref">Maitra and Melnykov 2010</a>)</span>: they are methodological analogues of this construction, not precedents. The term <span class="math inline">n_i(\tilde{\boldsymbol\mu}\boldsymbol d)^{\top}\boldsymbol S_W^{-1}(\tilde{\boldsymbol\mu}\boldsymbol d)</span> is an infinitesimal Mahalanobis displacement of the bulk. It is not the Mahalanobis distance between two purified mean profiles, which is a different quantity.</p>
+<p>A non-singular <span class="math inline">\mathbf I_T</span> is the classical criterion of local identifiability <span class="citation" data-cites="rothenbergIdentificationParametricModels1971">(<a href="#ref-rothenbergIdentificationParametricModels1971" role="doc-biblioref">Rothenberg 1971</a>)</span>. Anderson and Bahadur treat the discrimination between normal laws with different covariances <span class="citation" data-cites="andersonClassificationTwoMultivariate1962">(<a href="#ref-andersonClassificationTwoMultivariate1962" role="doc-biblioref">Anderson and Bahadur 1962</a>)</span>. Generators with a prescribed separation or overlap fix one global difficulty index and do not distinguish the mean from the covariance <span class="citation" data-cites="qiuGenerationRandomClusters2006">(<a href="#ref-qiuGenerationRandomClusters2006" role="doc-biblioref">Qiu and Joe 2006</a>)</span> <span class="citation" data-cites="maitraSimulatingDataStudy2010">(<a href="#ref-maitraSimulatingDataStudy2010" role="doc-biblioref">Maitra and Melnykov 2010</a>)</span>: they are methodological analogues of this construction, not precedents. The term <span class="math inline">n_i(\tilde{\boldsymbol\mu}\boldsymbol d)^{\top}\boldsymbol S_W^{-1}(\tilde{\boldsymbol\mu}\boldsymbol d)</span> is an infinitesimal Mahalanobis displacement of the bulk. It is not the Mahalanobis distance between two purified mean profiles, which is a different quantity.</p>
 <p><code><a href="../reference/fcov_modes.html">fcov_modes()</a></code> draws modes with <span class="math inline">\operatorname{tr}\mathbf H_q=0</span> and <span class="math inline">\lVert\mathbf H_q\rVert_F=1</span>, and loadings in the orthogonal complement of <span class="math inline">\boldsymbol p_0</span>. The zero trace has a second use: when the scales <span class="math inline">c</span> and <span class="math inline">\phi</span> are estimated rather than known, the cross information <span class="math inline">I_{p_j\phi}=\operatorname{tr}(\boldsymbol S^{-1}\boldsymbol\Sigma_{W,j})/(2\phi)</span> does not depend on <span class="math inline">t</span>, so the covariance information is not lost to the Schur complement of the scales. <code><a href="../reference/perturb_covariances_fcov.html">perturb_covariances_fcov()</a></code> returns the covariances at <span class="math inline">t^\star</span>, <span class="math inline">t_{\max}</span>, the achieved share, <span class="math inline">M</span> and <span class="math inline">K</span>.</p>
 <div class="cell">
 <details class="code-fold"><summary>Show the code</summary><div class="sourceCode cell-code" id="cb2"><pre class="downlit sourceCode r">
@@ -862,6 +862,9 @@ Table 4: Generators by question.
 </section><section class="section level2"><h2 class="unnumbered" id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>
 </h2>
 <div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-andersonClassificationTwoMultivariate1962" class="csl-entry" role="listitem">
+Anderson, T. W., and R. R. Bahadur. 1962. <span>‘Classification into Two Multivariate Normal Distributions with Different Covariance Matrices’</span>. <em>The Annals of Mathematical Statistics</em> 33 (2): 420–31. <a href="https://doi.org/10.1214/aoms/1177704568" class="external-link">https://doi.org/10.1214/aoms/1177704568</a>.
+</div>
 <div id="ref-celeuxGaussianParsimoniousClustering1995" class="csl-entry" role="listitem">
 Celeux, Gilles, and Gérard Govaert. 1995. <span>‘<span>Gaussian</span> Parsimonious Clustering Models’</span>. <em>Pattern Recognition</em> 28 (5): 781–93. <a href="https://doi.org/10.1016/0031-3203(94)00125-6" class="external-link">https://doi.org/10.1016/0031-3203(94)00125-6</a>.
 </div>
@@ -879,6 +882,15 @@ Fraley, Chris, Adrian E. Raftery, and Luca Scrucca. 2026. <em>Mclust: Gaussian M
 </div>
 <div id="ref-maitraSimulatingDataStudy2010" class="csl-entry" role="listitem">
 Maitra, Ranjan, and Volodymyr Melnykov. 2010. <span>‘Simulating <span>Data</span> to <span>Study Performance</span> of <span>Finite Mixture Modeling</span> and <span>Clustering Algorithms</span>’</span>. <em>Journal of Computational and Graphical Statistics</em> 19 (2): 354–76. <a href="https://doi.org/10.1198/jcgs.2009.08054" class="external-link">https://doi.org/10.1198/jcgs.2009.08054</a>.
+</div>
+<div id="ref-murphyProbabilisticMachineLearning2022" class="csl-entry" role="listitem">
+Murphy, Kevin P. 2022. <em>Probabilistic Machine Learning: An Introduction</em>. MIT Press.
+</div>
+<div id="ref-qiuGenerationRandomClusters2006" class="csl-entry" role="listitem">
+Qiu, Weiliang, and Harry Joe. 2006. <span>‘Generation of Random Clusters with Specified Degree of Separation’</span>. <em>Journal of Classification</em> 23 (2): 315–34. <a href="https://doi.org/10.1007/s00357-006-0018-y" class="external-link">https://doi.org/10.1007/s00357-006-0018-y</a>.
+</div>
+<div id="ref-rothenbergIdentificationParametricModels1971" class="csl-entry" role="listitem">
+Rothenberg, Thomas J. 1971. <span>‘Identification in Parametric Models’</span>. <em>Econometrica</em> 39 (3): 577. <a href="https://doi.org/10.2307/1913267" class="external-link">https://doi.org/10.2307/1913267</a>.
 </div>
 <div id="ref-tippingProbabilisticPrincipalComponent1999" class="csl-entry" role="listitem">
 Tipping, Michael E., and Christopher M. Bishop. 1999. <span>‘Probabilistic Principal Component Analysis’</span>. <em>Journal of the Royal Statistical Society Series B: Statistical Methodology</em> 61 (3): 611–22. <a href="https://doi.org/10.1111/1467-9868.00196" class="external-link">https://doi.org/10.1111/1467-9868.00196</a>.

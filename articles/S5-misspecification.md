@@ -166,11 +166,11 @@ What the design cannot test for DeCovarT:
 
 ### deMixSC: matched aliquots, no synthetic stress test
 
-`deMixSC` TODO-cite: Guo et al. 2025, Genome Research 35:147-161,
-doi:10.1101/gr.278822.123; page numbers below refer to it (preprint Guo
-et al. ([2023](#ref-guoDeMixSCDeconvolutionFramework2023))) reports no
-purely synthetic sensitivity analysis. Its benchmark is real: 24 retinas
-in two batches, with bulk and snRNA-seq libraries made from the same
+`deMixSC` ([Guo et al. 2025](#ref-guoDeconvolutionFrameworkThat2025))
+(preprint Guo et al.
+([2023](#ref-guoDeMixSCDeconvolutionFramework2023))) reports no purely
+synthetic sensitivity analysis. Its benchmark is real: 24 retinas in two
+batches, with bulk and snRNA-seq libraries made from the same
 single-nucleus suspension aliquot (p. 148). The pseudo-bulk is the sum
 of UMI counts over nuclei. Between matched real bulk and pseudo-bulk the
 mean Spearman correlation is 0.31 and 0.41 for the two batches, and more
@@ -245,9 +245,8 @@ What the design cannot test for DeCovarT:
   no zero-generating measurement component ([Sarkar and Stephens
   2021](#ref-sarkarSeparatingMeasurementExpression2021)), and droplet
   UMI counts show no zero inflation beyond the negative binomial
-  (Svensson 2020) TODO-cite: Svensson 2020, Droplet scRNA-seq is not
-  zero-inflated, Nat. Biotechnol., doi:10.1038/s41587-019-0379-5; see
-  [3.3, Poisson
+  (Svensson 2020) ([Svensson
+  2020](#ref-svenssonDropletScRNAseqNot2020)); see [3.3, Poisson
   measurement](https://bastienchassagnol.github.io/DeCovarT/articles/03-3-measurement-expression-models.html#sec-poisson-measurement)
   and [3.3, measurement
   models](https://bastienchassagnol.github.io/DeCovarT/articles/03-3-measurement-expression-models.md).
@@ -314,10 +313,9 @@ Dirichlet law is named. The issues are induced by feeding different
 input formats (CP10K or raw single-cell data; TPM or raw bulk) to each
 method (pp. 7–9). The real-data truth is 18 mixtures of six cell lines
 with cell counts and a matched scRNA-seq reference (Cobos et al. 2023)
-TODO-cite: Avila Cobos et al. 2023, Effective methods for bulk RNA-seq
-deconvolution using scnRNA-seq transcriptomes, Genome Biol. 24:177 (ref.
-32 of ReDeconv), plus sorted PBMC bulks whose dominant type is known
-(p. 7). The model is in [5.1,
+([Avila Cobos et al. 2023](#ref-avilacobosEffectiveMethodsBulk2023)),
+plus sorted PBMC bulks whose dominant type is known (p. 7). The model is
+in [5.1,
 ReDeconv](https://bastienchassagnol.github.io/DeCovarT/articles/05-1-review-distribution-aware.html#sec-redeconv).
 
 What the design cannot test for DeCovarT:
@@ -457,16 +455,14 @@ What the construction offers DeCovarT, and its limits (our remarks):
 `CSNet` is a Poisson mixture whose mixing law is a common-shock
 multivariate gamma: the bivariate case is Olkin’s example of a Poisson
 pair mixed over a trivariate-reduction gamma (Olkin 1994, §6, pp. 45–46)
-TODO-cite: Olkin 1994, Multivariate non-normal distributions and models
-of dependency, IMS Lecture Notes-Monograph Series 24, pp. 37-53. The
-common-shock device explains its sign restriction: the same construction
-applied to Poisson variables gives the multivariate Poisson, which “only
-permits positive dependencies” and needs up to 2^{G}-1 parameters
-(Inouye et al. 2017, p. 4; Olkin 1994, p. 43) TODO-cite: Inouye, Yang,
-Allen & Ravikumar 2017, A review of multivariate distributions for count
-data derived from the Poisson distribution, WIREs Comput. Stat. 9:e1398.
-A mixture as such is not restricted: with a Gaussian log-rate the signs
-are free ([Table 1](#tbl-s5-mvcount)).
+([Olkin 1994](#ref-olkinMultivariateNonNormal1994)). The common-shock
+device explains its sign restriction: the same construction applied to
+Poisson variables gives the multivariate Poisson, which “only permits
+positive dependencies” and needs up to 2^{G}-1 parameters (Inouye et
+al. 2017, p. 4; Olkin 1994, p. 43) ([Inouye et al.
+2017](#ref-inouyeReviewMultivariateDistributions2017)). A mixture as
+such is not restricted: with a Gaussian log-rate the signs are free
+([Table 1](#tbl-s5-mvcount)).
 
 | Construction | Dependence enters through | Signs | Count covariance | Used by |
 |----|----|----|----|----|
@@ -481,12 +477,9 @@ Table 1: Multivariate count constructions. Sources: Olkin 1994
 (pp. 42–46); Inouye et al. 2017 (pp. 4, 6, 8–9, 12); Subedi and Dang
 2025 (pp. 1257–1258); Cheng and Demirtas 2026 (pp. 3–6).
 
-TODO-cite: Subedi & Dang 2025, Multivariate Poisson lognormal
-distribution for modeling counts from modern biological data: an
-overview, Comput. Struct. Biotechnol. J. 27:1255-1264 TODO-cite: Cheng &
-Demirtas 2026, Generation of multivariate discrete data with generalized
-Poisson, negative binomial and binomial marginal distributions,
-arXiv:2602.07707; R package MultiDiscreteRNG
+([Subedi and Dang 2025](#ref-subediMultivariatePoissonLognormal2025))
+([Cheng and Demirtas
+2026](#ref-chengGenerationMultivariateDiscrete2026))
 
 The Poisson–log-normal covariance is attenuated relative to the latent
 one,
@@ -501,9 +494,9 @@ calibration per gene pair, which is heavy for hundreds of genes
 (pp. 5–6, 17).
 
 Fang, Lin and Deng review the construction of multivariate laws (section
-4, pp. 20–32) TODO-cite: Fang, Lin & Deng 2025, A review: construction
-of statistical distributions, Entropy 27:1188, doi:10.3390/e27121188.
-The entries that could serve S5 are:
+4, pp. 20–32) ([Fang et al.
+2025](#ref-fangReviewConstructionStatistical2025)). The entries that
+could serve S5 are:
 
 - **Discrete laws** (pp. 20–21): the multinomial, which is independent
   Poisson counts conditioned on their total, the library-size closure of
@@ -592,11 +585,10 @@ are centred and scaled (p. 17).
 - **`SDE5`, low-rank factor noise.** The correlation matrix of the
   residuals is “approximated with a low-rank factor decomposition based
   on an Expectation-Maximisation procedure”, that of Friguet, Kloareg
-  and Causeur (2009) TODO-cite: Friguet, Kloareg & Causeur 2009, A
-  factor model approach to multiple testing under dependence, J. Am.
-  Stat. Assoc. 104(488):1406-1415. Each simulated noise row is then
-  multiplied by the residual standard deviation of its gene. The factor
-  model is
+  and Causeur (2009) ([Friguet et al.
+  2009](#ref-friguetFactorModelApproach2009)). Each simulated noise row
+  is then multiplied by the residual standard deviation of its gene. The
+  factor model is
   \boldsymbol{\varepsilon}=\boldsymbol{B}\boldsymbol{z}+\boldsymbol{e},
   \qquad \boldsymbol{z}\sim\mathcal{N}(\boldsymbol{0},\mathbf{I}\_q),
   \qquad
@@ -1002,10 +994,9 @@ without trajectories:
   from the synthetic cells.
 
 A GAMLSS assumes independent observations, so dependence between genes
-needs the copula (Stasinopoulos and Rigby 2007). TODO-cite:
-Stasinopoulos & Rigby 2007, J. Stat. Softw. 23(7),
-doi:10.18637/jss.v023.i07 Zero-inflated margins are not used for droplet
-UMI counts.
+needs the copula (Stasinopoulos and Rigby 2007). ([Stasinopoulos and
+Rigby 2007](#ref-stasinopoulosGeneralizedAdditiveModels2007))
+Zero-inflated margins are not used for droplet UMI counts.
 
 ### Copula choice with fixed margins
 
@@ -1013,9 +1004,8 @@ Sklar’s theorem: a G-dimensional cdf F with margins F_1,\ldots,F_G can
 be written F(x_1,\ldots,x_G)=C\\F_1(x_1),\ldots,F_G(x_G)\\ for a copula
 C:\[0,1\]^G\to\[0,1\], unique when every F_g is continuous and unique
 only on the product of the ranges of the F_g otherwise (Sklar 1959).
-TODO-cite: Sklar 1959, Fonctions de répartition à n dimensions et leurs
-marges, Publ. Inst. Statist. Univ. Paris 8:229-231 The margins are
-fitted first and held fixed; the copula changes only the dependence.
+([Sklar 1959](#ref-sklarFonctionsRepartitionDimensions1959)) The margins
+are fitted first and held fixed; the copula changes only the dependence.
 
 | Copula | Dependence parameters per type | Likelihood when G\>C_j |
 |----|----|----|
@@ -1052,9 +1042,8 @@ u\_{gc}=(1-v\_{gc})\\F\_{gc}(x\_{gc}-1)+v\_{gc}\\F\_{gc}(x\_{gc}),
 
 then take z\_{gc}=\Phi^{-1}(u\_{gc}). Under the true margin u\_{gc} is
 exactly uniform, so z\_{gc} is the randomised quantile residual of Dunn
-and Smyth (1996): standard normal when the margin is right. TODO-cite:
-Dunn & Smyth 1996, Randomized quantile residuals, J. Comput. Graph.
-Stat. 5(3):236-244, doi:10.1080/10618600.1996.10474708 A normal QQ plot
+and Smyth (1996): standard normal when the margin is right. ([Dunn and
+Smyth 1996](#ref-dunnRandomizedQuantileResiduals1996)) A normal QQ plot
 of z\_{gc} per gene and type checks [Equation 5](#eq-s5-nb-gamlss); the
 same z\_{gc} feed the copula. Generation runs the other way: draw
 \boldsymbol{z}\_c\sim\mathcal{N}(\boldsymbol{0},\boldsymbol{R}\_{j(c)})
@@ -1129,6 +1118,11 @@ Deconvolution Pipelines for Transcriptomics Data’. *Nature
 Communications* 11 (1): 5650.
 <https://doi.org/10.1038/s41467-020-19015-1>.
 
+Avila Cobos, Francisco, Mohammad Javad Najaf Panah, Jessica Epps, et al.
+2023. ‘Effective Methods for Bulk RNA-seq Deconvolution Using scnRNA-seq
+Transcriptomes’. *Genome Biology* 24 (1): 177.
+<https://doi.org/10.1186/s13059-023-03016-6>.
+
 Barbot, Hugo, and Magali Richard. 2026. ‘On the Promises and Limits of
 Multimodal Integration for Deconvolution: The HADACA3 Benchmark’.
 *NeurIPS*.
@@ -1138,20 +1132,49 @@ Cai, Biao, Emma Jingfei Zhang, Hongyu Li, Chang Su, and Hongyu Zhao.
 Bulk Expression Data’. *Journal of the American Statistical Association*
 119 (548): 2521–32. <https://doi.org/10.1080/01621459.2024.2382435>.
 
+Cheng, Chak Kwong, and Hakan Demirtas. 2026. *Generation of Multivariate
+Discrete Data with Generalized Poisson, Negative Binomial and Binomial
+Marginal Distributions*. arXiv.
+<https://doi.org/10.48550/arxiv.2602.07707>.
+
 Chiquet, Julien, Mahendra Mariadassou, and Stéphane Robin. 2021. ‘The
 Poisson-Lognormal Model as a Versatile Framework for the Joint Analysis
 of Species Abundances’. *Frontiers in Ecology and Evolution* 9.
 <https://doi.org/10.3389/fevo.2021.588292>.
 
+Dunn, Peter K., and Gordon K. Smyth. 1996. ‘Randomized Quantile
+Residuals’. *Journal of Computational and Graphical Statistics* 5 (3):
+236–44. <https://doi.org/10.1080/10618600.1996.10474708>.
+
+Fang, Kai-Tai, Yu-Xuan Lin, and Yu-Hui Deng. 2025. ‘A Review:
+Construction of Statistical Distributions’. *Entropy* 27 (12): 1188.
+<https://doi.org/10.3390/e27121188>.
+
 Foygel, Rina, and Mathias Drton. 2010. *Extended Bayesian Information
 Criteria for Gaussian Graphical Models*. arXiv:1011.6640. arXiv.
 <https://doi.org/10.48550/arxiv.1011.6640>.
+
+Friguet, Chloé, Maela Kloareg, and David Causeur. 2009. ‘A Factor Model
+Approach to Multiple Testing Under Dependence’. *Journal of the American
+Statistical Association* 104 (488): 1406–15.
+<https://doi.org/10.1198/jasa.2009.tm08332>.
 
 Guo, Shuai, Xiaoqian Liu, Xuesen Cheng, et al. 2023. ‘DeMixSC: A
 Deconvolution Framework That Uses Single-Cell Sequencing Plus a Small
 Benchmark Dataset for Improved Analysis of Cell-Type Ratios in Complex
 Tissue Samples’. *bioRxiv*, 2023.10.10.561733.
 <https://doi.org/10.1101/2023.10.10.561733>.
+
+Guo, Shuai, Xiaoqian Liu, Xuesen Cheng, et al. 2025. ‘A Deconvolution
+Framework That Uses Single-Cell Sequencing Plus a Small Benchmark Data
+Set for Accurate Analysis of Cell Type Ratios in Complex Tissue
+Samples’. *Genome Research* 35 (1): 147–61.
+<https://doi.org/10.1101/gr.278822.123>.
+
+Inouye, David I., Eunho Yang, Genevera I. Allen, and Pradeep Ravikumar.
+2017. ‘A Review of Multivariate Distributions for Count Data Derived
+from the Poisson Distribution’. *WIREs Computational Statistics* 9 (3):
+e1398. <https://doi.org/10.1002/wics.1398>.
 
 Jew, Brandon, Marcus Alvarez, Elior Rahmani, et al. 2020. ‘Accurate
 Estimation of Cell Composition in Bulk Expression Through Robust
@@ -1177,15 +1200,28 @@ Newman, Aaron, Chih Liu, Michael Green, et al. 2015. ‘Robust Enumeration
 of Cell Subsets from Tissue Expression Profiles’. *Nature Methods* 12.
 <https://doi.org/10.1038/nmeth.3337>.
 
+Olkin, Ingram. 1994. ‘Multivariate Non-Normal Distributions and Models
+of Dependency’. In *Multivariate Analysis and Its Applications*.
+Institute of Mathematical Statistics.
+<https://doi.org/10.1214/lnms/1215463784>.
+
 Sarkar, Abhishek, and Matthew Stephens. 2021. ‘Separating Measurement
 and Expression Models Clarifies Confusion in Single-Cell RNA Sequencing
 Analysis’. *Nature Genetics* 53 (6): 770–77.
 <https://doi.org/10.1038/s41588-021-00873-4>.
 
+Sklar, Abe. 1959. ‘Fonctions de répartition à n Dimensions Et Leurs
+Marges’. *Publications de l’Institut de Statistique de l’Université de
+Paris* 8: 229–31. <https://hal.science/hal-04094463v1>.
+
 Song, Dongyuan, Qingyang Wang, Guanao Yan, Tianyang Liu, Tianyi Sun, and
 Jingyi Jessica Li. 2024. ‘scDesign3 Generates Realistic in Silico Data
 for Multimodal Single-Cell and Spatial Omics’. *Nature Biotechnology* 42
 (2): 247–52. <https://doi.org/10.1038/s41587-023-01772-1>.
+
+Stasinopoulos, D. Mikis, and Robert A. Rigby. 2007. ‘Generalized
+Additive Models for Location Scale and Shape (GAMLSS) in r’. *Journal of
+Statistical Software* 23 (7). <https://doi.org/10.18637/jss.v023.i07>.
 
 Su, Chang, Jingfei Zhang, and Hongyu Zhao. 2024. ‘Estimating
 Cell-Type-Specific Gene Co-Expression Networks from Bulk Gene Expression
@@ -1193,11 +1229,20 @@ Data with an Application to Alzheimer’s Disease’. *Journal of the
 American Statistical Association* 119 (546): 811–24.
 <https://doi.org/10.1080/01621459.2023.2297467>.
 
+Subedi, Sanjeena, and Utkarsh J. Dang. 2025. ‘Multivariate Poisson
+Lognormal Distribution for Modeling Counts from Modern Biological Data:
+An Overview’. *Computational and Structural Biotechnology Journal* 27:
+1255–64. <https://doi.org/10.1016/j.csbj.2025.03.017>.
+
 Sun, Tianyi, Dongyuan Song, Wei Vivian Li, and Jingyi Jessica Li. 2021.
 ‘scDesign2: A Transparent Simulator That Generates High-Fidelity
 Single-Cell Gene Expression Count Data with Gene Correlations Captured’.
 *Genome Biology* 22 (1): 163.
 <https://doi.org/10.1186/s13059-021-02367-2>.
+
+Svensson, Valentine. 2020. ‘Droplet scRNA-Seq Is Not Zero-Inflated’.
+*Nature Biotechnology* 38 (2): 147–50.
+<https://doi.org/10.1038/s41587-019-0379-5>.
 
 Tsoucas, Daphne, Rui Dong, Haide Chen, Qian Zhu, Guoji Guo, and
 Guo-Cheng Yuan. 2019. ‘Accurate Estimation of Cell-Type Composition from

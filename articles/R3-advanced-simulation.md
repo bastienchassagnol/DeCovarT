@@ -34,12 +34,11 @@ numbers quoted below live in `scripts/C_advanced_simulation.R` (seed
 >
 > Version 4 of the design, which replaces the G=20, J=3 core with two
 > laws, flat modes and random orientations (version 3, run on 1 December
-> 2026; its benchmark is kept as `output/old_fig07_benchmark.rds`,
-> tracked with DVC). The population law is no longer fitted here; it
-> stays in the bivariate figures. Full run: 8 to 10 December 2026,
-> commit `f500920`, 38 workers; 10.4 h for the 144 × 1000 fits, 20.1 h
-> for the contrast intervals and the bootstrap, 1.7 h for the
-> competitors. Every number below comes from
+> 2026; its results are no longer kept). The population law is no longer
+> fitted here; it stays in the bivariate figures. Full run: 8 to 10
+> December 2026, commit `f500920`, 38 workers; 10.4 h for the 144 × 1000
+> fits, 20.1 h for the contrast intervals and the bootstrap, 1.7 h for
+> the competitors. Every number below comes from
 > `logs/fig07_summary_numbers_2026-12-08.log`.
 
 ## Generative model

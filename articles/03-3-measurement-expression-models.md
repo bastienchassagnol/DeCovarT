@@ -425,12 +425,11 @@ removes a different quantity, on a different unit.
 - **ComBat** corrects “both additive and multiplicative batch effects”
   in an empirical-Bayes framework (Johnson, Li and Rabinovic 2007, as
   summarised by Zhang 2025, p. 1): a location and a scale per gene and
-  batch, shrunk across genes. TODO-cite: Johnson, Li & Rabinovic 2007,
-  Biostatistics 8(1):118-127, doi:10.1093/biostatistics/kxj037; Zhang,
-  Parmigiani & Johnson 2020, ComBat-seq, NAR Genom Bioinform 2(3),
-  doi:10.1093/nargab/lqaa078; Zhang 2025, ComBat-ref, Comput Struct
-  Biotechnol J 27:58-64, doi:10.1016/j.csbj.2024.12.010. None is in
-  inst/REFERENCES.bib. Its count version, ComBat-ref, fits
+  batch, shrunk across genes. ([Johnson et al.
+  2007](#ref-johnsonAdjustingBatchEffects2007); [Zhang et al.
+  2020](#ref-zhangCombatSeqBatch2020); [Zhang
+  2025](#ref-zhangHighlyEffectiveBatch2025)) Its count version,
+  ComBat-ref, fits
   \log\mu\_{gij}=\alpha_g+\gamma\_{gi}+\beta\_{g,\mathrm{cond}(j)}+\log
   N_j for gene g, batch i and sample j with a pooled negative binomial
   dispersion per batch, keeps the batch of smallest dispersion as
@@ -454,17 +453,14 @@ removes a different quantity, on a different unit.
   transcripts” (p. 3). Genes are independent given
   (\boldsymbol{z}\_n,\ell_n) (p. 8), so gene–gene covariance passes
   through the 10-dimensional \boldsymbol{z}\_n only (p. 3). No reference
-  is used. TODO-cite: Lopez, Regier, Cole, Jordan & Yosef 2018, Nat
-  Methods 15(12):1053-1058, doi:10.1038/s41592-018-0229-2; not in
-  inst/REFERENCES.bib.
+  is used. ([Lopez et al. 2018](#ref-lopezDeepGenerativeModeling2018))
 - **scANVI** adds a cell-type label c_n with a uniform prior, a
   within-type latent \boldsymbol{u}\_n and
   \boldsymbol{z}\_n\sim\mathcal{N}(f\_\mu(\boldsymbol{u}\_n,c_n),f\_\sigma(\boldsymbol{u}\_n,c_n)),
   with the scVI library factor and count model unchanged (Xu et al.
   2021, equations 1–8, p. 15). Labels of an annotated reference are
-  transferred to the cells of other datasets (pp. 2–3). TODO-cite: Xu,
-  Lopez, Mehlman, Regier, Jordan & Yosef 2021, Mol Syst Biol 17:e9620,
-  doi:10.15252/msb.20209620; not in inst/REFERENCES.bib.
+  transferred to the cells of other datasets (pp. 2–3). ([Xu et al.
+  2021](#ref-xuProbabilisticHarmonizationAnnotation2021))
 
 Our setting differs on three points (our reading).
 
@@ -550,6 +546,11 @@ Stochasticity and Technical Noise Normalization of Single-Cell RNA
 Sequencing Data*. bioRxiv preprint; bioRxiv.
 <https://doi.org/10.1101/2025.05.11.653373>.
 
+Johnson, W. Evan, Cheng Li, and Ariel Rabinovic. 2007. ‘Adjusting Batch
+Effects in Microarray Expression Data Using Empirical Bayes Methods’.
+*Biostatistics* 8 (1): 118–27.
+<https://doi.org/10.1093/biostatistics/kxj037>.
+
 Kolodziejczyk, Aleksandra A., Jong Kyoung Kim, Valentine Svensson, John
 C. Marioni, and Sarah A. Teichmann. 2015. ‘The Technology and Biology of
 Single-Cell RNA Sequencing’. *Molecular Cell* 58 (4): 610–20.
@@ -560,6 +561,11 @@ Wei Zhang. 2005. ‘In Silico Microdissection of Microarray Data from
 Heterogeneous Cell Populations’. *BMC Bioinformatics* 6.
 <https://doi.org/10.1186/1471-2105-6-54>.
 
+Lopez, Romain, Jeffrey Regier, Michael B. Cole, Michael I. Jordan, and
+Nir Yosef. 2018. ‘Deep Generative Modeling for Single-Cell
+Transcriptomics’. *Nature Methods* 15 (12): 1053–58.
+<https://doi.org/10.1038/s41592-018-0229-2>.
+
 Sarkar, Abhishek, and Matthew Stephens. 2021. ‘Separating Measurement
 and Expression Models Clarifies Confusion in Single-Cell RNA Sequencing
 Analysis’. *Nature Genetics* 53 (6): 770–77.
@@ -568,3 +574,18 @@ Analysis’. *Nature Genetics* 53 (6): 770–77.
 Shen-Orr, Shai S., Robert Tibshirani, Purvesh Khatri, et al. 2010. ‘Cell
 Type–Specific Gene Expression Differences in Complex Tissues’. *Nature
 Methods* 7. <https://doi.org/10.1038/nmeth.1439>.
+
+Xu, Chenling, Romain Lopez, Edouard Mehlman, Jeffrey Regier, Michael I
+Jordan, and Nir Yosef. 2021. ‘Probabilistic Harmonization and Annotation
+of Single‐cell Transcriptomics Data with Deep Generative Models’.
+*Molecular Systems Biology* 17 (1).
+<https://doi.org/10.15252/msb.20209620>.
+
+Zhang, Xiaoyu. 2025. ‘Highly Effective Batch Effect Correction Method
+for RNA-Seq Count Data’. *Computational and Structural Biotechnology
+Journal* 27: 58–64. <https://doi.org/10.1016/j.csbj.2024.12.010>.
+
+Zhang, Yuqing, Giovanni Parmigiani, and W Evan Johnson. 2020.
+‘ComBat-Seq: Batch Effect Adjustment for RNA-Seq Count Data’. *NAR
+Genomics and Bioinformatics* 2 (3): lqaa078.
+<https://doi.org/10.1093/nargab/lqaa078>.

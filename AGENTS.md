@@ -47,14 +47,17 @@ pointers only), `output/`, `docs/` (pkgdown build, gitignored).
   package-check commands to run in Cursor.
 - **pre-commit.** `pre-commit clean`, stage everything,
   `pre-commit run`, re-stage autofixes, commit. Autofix hooks fail once
-  by design. No `--no-verify` unless asked. The project does not use
-  `renv`: the R hooks are local `language: system` hooks running the
-  scripts of the `precommit` R package
-  (`scripts/dev/precommit_hook.sh`), so that package must be installed.
-  `slides/_extensions/` is excluded from the whitespace hooks. The
-  `article/` sources are checked too (generated figures, archived
-  scripts and PDFs excluded); the `wrap-tex` hook fails when a top-level
-  `article/*.tex` line over 80 characters can be split, and
+  by design. No `--no-verify` unless asked. No hook needs R (the
+  `precommit` R package was dropped on 26 December 2026): `air` refuses
+  a file that does not parse, `devtools::check()` reports a package
+  missing from `DESCRIPTION`, and
+  [`usethis::use_tidy_description()`](https://usethis.r-lib.org/reference/tidyverse.html)
+  sorts its fields by hand. A staged file is limited to 10 MB, `output/`
+  and `article/figs/` excepted. `slides/_extensions/` is excluded from
+  the whitespace hooks. The `article/` sources are checked too
+  (generated figures, archived scripts and PDFs excluded); the
+  `wrap-tex` hook fails when a top-level `article/*.tex` line over 80
+  characters can be split, and
   `python3 scripts/dev/wrap_tex.py FILE.tex` fixes it.
 
 ## Figures
@@ -104,29 +107,47 @@ pointers only), `output/`, `docs/` (pkgdown build, gitignored).
 | Appendix B3 | `scripts/B3_bivariate_population.R` | `output/B3_bivariate_population/` | — | — |
 | Appendix C | `scripts/C_advanced_simulation.R` | `output/C_advanced_simulation/` | `article/scripts/C_advanced_simulation.R`, `article/scripts/C_advanced_simulation_appendix.R` | `article/figs/C_advanced_simulation.pdf`, `article/figs/C_advanced_simulation_appendix.pdf` |
 | Appendix D | `scripts/D_simbu_sensitivity.R`, `scripts/D_simbu_sensitivity_summary_numbers.R` | `output/D_simbu_sensitivity/` | `article/scripts/D_simbu_sensitivity.{R,tex}` | `article/figs/D_simbu_sensitivity.pdf` |
-| Appendix E | `DeCovarT_reproducibility/scripts/04_*`, `scripts/05_07_stats_arms_full_composition.R` and `scripts/07_*` | `output/fig04_suppinger/` | `article/scripts/fig04_suppinger.R`, `article/scripts/figS_gastruloid_appendix.tex`, `article/scripts/E_gene_selection_table.R`, `article/scripts/E_arm_comparison_table.R` | `article/figs/figS_gastruloid_appendix.pdf` |
+| Appendix E | `DeCovarT_reproducibility/scripts/04_*`, `scripts/05_07_stats_arms_full_composition.R` and `scripts/07_*` | `output/fig04_suppinger/` | `article/scripts/figS_gastruloid.R`, `article/scripts/figS_gastruloid_appendix.tex`, `article/scripts/E_gene_selection_table.R`, `article/scripts/E_arm_comparison_table.R` | `article/figs/figS_gastruloid_appendix.pdf`, `article/figs/figS_gastruloid_reference/` |
 
 - **Reproducible figures (Figures 2 to 4 and the appendix figures).**
-  Each figure is stored in three layers, so that one panel can be
-  redrawn without a new run.
+  Each figure is stored in three layers, so that it can be redrawn from
+  Git alone.
 
-  1.  One global RDS per figure, a list of everything its panels need,
-      tracked with DVC (`dvc add`, `dvc push`; remote `mmg_cluster`):
+  1.  The global results of the figure, one or two RDS files tracked
+      with DVC (`dvc add`, `dvc push`; remote `mmg_cluster`):
       `output/fig02_bivariate_single_cell/`,
       `output/fig03_simbu_pseudobulk/fig03_benchmark.rds`,
       `output/fig04_suppinger/fig04_inputs.rds`,
+      `output/C_advanced_simulation/`,
       `output/D_simbu_sensitivity/D_benchmark.rds`.
-  2.  One minimal dataset per panel, the table mapped to the aesthetics
-      (`article/figs/<figure>/data/<panel>.csv`, and `<panel>_2.csv`, …
-      for the further layers; written by `write_panel_data()` of
-      `article/scripts/panel_data.R` or by the `data` step of the
-      compositor), with the R or TikZ source
-      (`article/scripts/<figure>.{R,tex}`) and the SVG or `.tex` of the
-      panel, all in Git. A table over 2 MB stays in the RDS.
+  2.  The minimal tables that the panels draw,
+      `article/figs/<figure>/data/<table>.csv` (CSV only, no RDS), with
+      the compositor (`article/scripts/<figure>.{R,tex}`) and the SVG of
+      each panel, all in Git. The header of each compositor lists its
+      tables.
   3.  The published PDF and SVG, in Git.
 
-  An appendix figure needs at least its global RDS, its script and its
-  published PDF and SVG.
+  A compositor runs in two steps, both by default: `step=data` reads
+  layer 1 and writes the tables, `step=draw` reads the tables only. One
+  command per figure, from the repository root:
+
+  ``` bash
+  Rscript --no-save --no-restore article/scripts/<figure>.R step=draw
+  cd article/scripts && latexmk -lualatex -outdir=../figs <figure>.tex && latexmk -c -outdir=../figs <figure>.tex
+  ```
+
+  Figure 4 and `figS_gastruloid.R` also need a clone of
+  `DeCovarT_reproducibility` beside this repository (plotting functions
+  and colour dictionaries, in Git there) and its `renv` library
+  (`R_LIBS`, in the header of the script). After a new simulation:
+  `dvc pull`, then `step=data,draw`, then the TeX. Helpers are in
+  `article/scripts/panel_data.R`; names, order and colours of the
+  methods in `article/scripts/fig03_simbu_style.R`, shared by Figures 3
+  and 4 and Appendices C and D: change them there only.
+
+  DVC from a laptop: the committed remote is a path of the cluster.
+  Write the SSH address in `.dvc/config.local` (ignored by Git):
+  `dvc remote modify --local mmg_cluster url ssh://<host>/<path of the remote>`.
 
   Logs (`logs/`) are never tracked. A PDF over the GitHub limit is kept
   as `<name>_large.pdf` in DVC, and a compressed `<name>.pdf` goes to
@@ -153,17 +174,24 @@ pointers only), `output/`, `docs/` (pkgdown build, gitignored).
   SCDC, DeMixSC, BayesPrism, RNA-Sieve, ReDeconv, MEAD, DECALS,
   CIBERSORT, CIBERSORTx, SQUID, DeconRNASeq, BLADE, BLEND, MuSiC,
   Bisque, CellRank, AutoGeneS, MixSim, Scaden, DICEPro, Kassandra,
-  SimBu, scDesign2, lute, CAFT, the imputation tools kNN-smoothing,
+  SimBu, scDesign2, lute, CAFT, MuSiC2, the batch-correction tools
+  ComBat and scVI, CardamomOT, the imputation tools kNN-smoothing,
   scImpute and ALRA, and R functions such as `lsei`. Estimators (OLS,
   WLS, GLS, NNLS) stay roman.
-- **Two citation streams, never mixed.** Literature: Zotero export into
-  `inst/REFERENCES.bib` and `article/decovart_library.bib`, checked with
+- **Two citation streams, never mixed.** Literature:
+  `inst/REFERENCES.bib` and `article/decovart_library.bib`, two
+  identical files that are the source of truth. An entry comes from a
+  Zotero export or from metadata verified on the DOI (Crossref), the
+  publisher, arXiv or the library record of an ISBN; it need not be in
+  Zotero, and a fresh Zotero export never replaces the files. Check that
+  the author, year and title of the DOI are those of the cited work.
   `scripts/dev/check_bibliography.sh --clean` (user-level
-  `~/.local/share/curate_bibliography/check_bibliography.py --root .`).
-  Software: `packages.bib` from
-  `Rscript ~/.local/share/curate_bibliography/generate_packages_bib.R --root .`.
-  Never invent citekeys, DOIs or BibTeX. The bibliography check stays
-  local and is skipped on GitHub Actions.
+  `~/.local/share/curate_bibliography/check_bibliography.py --root .`)
+  checks both files. Software: `packages.bib` from
+  `Rscript ~/.local/share/curate_bibliography/generate_packages_bib.R --root .`,
+  plus the entries of cited packages that are not installed (`emmeans`,
+  `graphicalMCP`). Never invent citekeys, DOIs or BibTeX. The
+  bibliography check stays local and is skipped on GitHub Actions.
 
 ## Terminology
 
@@ -187,6 +215,7 @@ printed as the Lexicon appendix of `decovart-appendix.pdf` (label
 |----|----|----|
 | cell type (noun); cell-type (modifier: cell-type proportions) | cell population, subpopulation | a discrete, stable category of cells; the annotated category being deconvolved |
 | cell state | — | a transient or condition-dependent configuration of a cell |
+| basin (SI and vignettes only, not the main paper) | hidden state | the set of expression states from which the regulatory dynamics return to the same stable regime. Related to cell state: a cell state is the observed configuration of a cell, a basin the dynamical regime that can hold it there; a transient state (a phase of the cell cycle) needs no basin, and one cell type can hold several basins |
 | archetype | — | an extreme profile of a continuum; cells are mixtures of archetypes |
 | sample | specimen | the biological unit (one bulk library, one donor, one gastruloid pool) |
 | bulk profile | bulk transcriptome, bulk analysis | the measured expression vector of one bulk sample |
@@ -207,6 +236,8 @@ printed as the Lexicon appendix of `decovart-appendix.pdf` (label
 | control (Chir pulse at 48 h); early pulse (Chir pulse at 24 h). Full form wherever space allows; “control” and “early pulse” alone only where space is short (figure labels, table headers), after the full form has been given once in that document; Chir = CHIR99021, the Wnt agonist of the protocol, said once | standard Wnt, early Wnt, standard arm, early arm, standard-Wnt replicates | the two arms (GEO labels `CTL` and `Early`); Suppinger et al. write “control gastruloids” pulsed at 48 h and “gastruloids pulsed at 24 h”. Data values (`arm == "standard"`) and file names keep their old spelling |
 | Mahalanobis term `I^Mah = n (mu d)^T S_W(p)^-1 (mu d)` | mean information, mean part, means, `I^mean` | the squared Mahalanobis separation of a contrast `d`, in the metric of the bulk covariance; frozen-covariance GLS uses only this term; returned as `fisher_split()$mean` |
 | covariance-derivative term `I^cov = 1/2 tr[{S_W^-1 S_W(d)}^2]`; `f_cov`, its share of the information | covariance information, covariance part | the information carried by the change of the bulk covariance with the composition, that is by the differences between the within-type covariances |
+| Lyapunov equation; Lyapunov dynamics (SI only) | — | near a stable regime, the covariance of the linearised dynamics follows `dSigma/dt = Xi Sigma + Sigma Xi^T + Upsilon` (V73a), with `Xi` the regulation (off the diagonal) and minus the net decay (on it), and `Upsilon` the intensity of the intrinsic noise. The Lyapunov equation is its stationary form, `Xi Sigma + Sigma Xi^T + Upsilon = 0`; the solution is unique when the regime is stable (V73c). It goes from the dynamics to the covariance, never back: opposite networks can share one covariance (V73b). Not a Lyapunov function or exponent (stability of trajectories). SI F1 |
+| intrinsic, transmitted and extrinsic noise | — | the three biological sources of variation between cells of one type: the bursts of the gene itself, the fluctuations passed on by its regulators, and the factors shared by all genes (RNA content, cell cycle) (Pedraza and van Oudenaarden 2005). Technical noise (capture, sequencing) comes after and is named apart |
 | nat | — | the unit of a natural-log quantity, here a log-likelihood ([Nat (unit)](https://en.wikipedia.org/wiki/Nat_(unit)); 1 nat = 1/ln 2 ≈ 1.443 bits). A log-likelihood 3 nats below its maximum means a likelihood e^-3 ≈ 0.05 times the maximum; the 95% likelihood-ratio interval keeps the values within 1.92 nats of the maximum (half of the chi-square 1 df quantile 3.84). Fisher information is a curvature, in nats per squared unit of the parameter, and 1/sqrt(I) is the Cramér–Rao SD |
 | RNA expression (RNA gene expression where the gene matters) | gene expression, when a measured RNA level is meant | the abundance of the RNA molecules of a gene in a cell or a sample; “gene expression” stays only in the journal category and in fixed terms such as “gene–gene covariance” |
 | cell population (for a sorted or purified population only) | — | the cells of one type isolated together, for example by fluorescence-activated cell sorting (FACS), to build a first-generation reference profile; elsewhere the paper says “cell type” |
@@ -220,6 +251,7 @@ printed as the Lexicon appendix of `decovart-appendix.pdf` (label
 | full-information maximum likelihood (FIML); cut posterior | joint fit (alone) | FIML maximises over signatures and composition at once, needs `n` (V67d); in a cut posterior the bulk does not inform the signatures |
 | restricted maximum likelihood (REML) | Firth | REML corrects `phi_hat` for the `J` fitted mean parameters (`G - J`); Firth’s penalty `1/2 log det I` moves the estimate |
 | batch (of gastruloids) | gastruloid, for a replicate | the Suppinger replicate: three independent batches of 96 pooled gastruloids per arm and time (bulk); one unlabelled pool per time for the single-cell reference, two batches (two cell lines) at 48 h |
+| exclusive marker | perfect marker | a gene detected in one cell type only among the scored types; Gate 2 (the presence gate) removes it (SI D2). A gene missing from one type only is not an exclusive marker, although the same gate removes it |
 | involution | — | a symmetric matrix `Pi` with `Pi^2 = I`; in the simulator, a permutation that swaps the genes two by two. Its eigenvalues are 1 and -1 in equal numbers, so `I + delta Pi` and `I - delta Pi` have the same spectrum: two sister cell types built on them differ only by the sign of their gene–gene correlations (SI C.1) |
 | orbit | orbit for a trajectory or a cycle | the set of genes that the two commuting involutions exchange, here four genes; variances that are constant on every orbit keep the spectrum of the sister cell types equal (SI C.1) |
 | simulation (a framework: the simple simulation of the main text, the `SimBu` pseudo-bulk simulation of Figure 3, and the advanced simulation of SI Appendix C); scenario (one configuration of its design parameters) | scenario for a whole simulation; experiment, toy model, setting | simulation = generator plus factorial design; scenario = one cell of that design |

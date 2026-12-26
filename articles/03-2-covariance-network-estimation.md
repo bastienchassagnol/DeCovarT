@@ -206,23 +206,20 @@ book](https://github.com/bastienchassagnol/DeCovarT_reproducibility/blob/main/do
 > The same choice is standard for Gaussian plug-in classifiers, whose
 > discriminant is a likelihood with an estimated covariance. Regularised
 > discriminant analysis shrinks each class covariance towards a pooled
-> or diagonal target TODO-cite: Friedman 1989, J. Am. Stat. Assoc.
-> 84(405):165–175, doi:10.1080/01621459.1989.10478752; not in Zotero. In
-> high dimension, the diagonal plug-in (“naive Bayes”) can beat the
-> sample-covariance plug-in of Fisher’s linear discriminant TODO-cite:
-> Bickel & Levina 2004, Bernoulli 10(6):989–1010,
-> doi:10.3150/bj/1106314847; not in Zotero. Warton tunes a
+> or diagonal target ([Friedman
+> 1989](#ref-friedmanRegularizedDiscriminantAnalysis1989)). In high
+> dimension, the diagonal plug-in (“naive Bayes”) can beat the
+> sample-covariance plug-in of Fisher’s linear discriminant ([Bickel and
+> Levina 2004](#ref-bickelTheoryFishersLinear2004)). Warton tunes a
 > ridge-regularised correlation matrix by cross-validated normal
-> likelihood, the criterion of [Sec. 4.1](#sec-cov-cv) TODO-cite: Warton
-> 2008, J. Am. Stat. Assoc. 103(481):340–349,
-> doi:10.1198/016214508000000021; not in Zotero. These results support a
-> regularised covariance for prediction. None shows that it beats a
-> sparse precision when the truth is sparse in \boldsymbol{\Omega}\_j;
-> that is why a sparse-precision estimator stays as a sensitivity
-> analysis. The zeros of \boldsymbol{\Omega}\_j and their recovery
-> ([Sec. 1.2](#sec-cov-regimes), layer 3) matter for a network, not for
-> the deconvolution. When the proportions are known, `CSNet` estimates
-> type-level co-expression from the same convolution
+> likelihood, the criterion of [Sec. 4.1](#sec-cov-cv). These results
+> support a regularised covariance for prediction. None shows that it
+> beats a sparse precision when the truth is sparse in
+> \boldsymbol{\Omega}\_j; that is why a sparse-precision estimator stays
+> as a sensitivity analysis. The zeros of \boldsymbol{\Omega}\_j and
+> their recovery ([Sec. 1.2](#sec-cov-regimes), layer 3) matter for a
+> network, not for the deconvolution. When the proportions are known,
+> `CSNet` estimates type-level co-expression from the same convolution
 > ([CSNet](https://bastienchassagnol.github.io/DeCovarT/articles/05-1-review-distribution-aware.html#sec-csnet))
 > ([Su et al. 2024](#ref-suEstimatingCellTypeSpecificGene2024)).
 >
@@ -288,9 +285,8 @@ with s^{\mathrm{bio}}\_c, s^{\mathrm{tech}}\_c and
   2021](#ref-sarkarSeparatingMeasurementExpression2021); [Fang and
   Pachter 2025](#ref-fangExtrinsicBiologicalStochasticity2025)). It is
   not a transcription rate in the sense of kinetic models of bursting,
-  in which the molecule count is itself random given the rates
-  TODO-cite: Gorin & Pachter, biophysical models of transcription and
-  sequencing (Monod); key not in inst/REFERENCES.bib.
+  in which the molecule count is itself random given the rates ([Gorin
+  et al. 2025](#ref-gorinMonodModelBased2025)).
 
 - b_g, the capture efficiency of gene g, with
   \boldsymbol{\mathcal{B}}=\operatorname{diag}(\boldsymbol{b}).
@@ -555,9 +551,9 @@ before any regularisation:
     positive semi-definite matrix in Frobenius norm. The corrected
     covariances of errors-in-variables regression meet the same problem:
     CoCoLasso projects on the cone, Loh and Wainwright regularise the
-    indefinite matrix directly TODO-cite: Datta & Zou 2017, Ann. Stat.
-    45(6):2482–2511, doi:10.1214/16-AOS1527; Loh & Wainwright 2012, Ann.
-    Stat. 40(3):1637–1664, doi:10.1214/12-AOS1018; not in Zotero.
+    indefinite matrix directly ([Datta and Zou
+    2017](#ref-dattaCocolassoHighDimensional2017); [Loh and Wainwright
+    2012](#ref-lohHighDimensionalRegression2012)).
 4.  Regularise as in [Table 1](#tbl-cov-estimators):
     - shrinkage: the diagonal target on the denoised variances;
     - `PLNnetwork`: no correction (below).
@@ -607,9 +603,9 @@ estimate exist when C_j\le G ([Table 3](#tbl-cov-existence)).
 Table 3: When each covariance estimator of type j is well defined.
 
 - **Shrinkage** ([Schäfer and Strimmer
-  2005](#ref-sch%C3%A4ferShrinkageApproachLargescale2005)) TODO-cite:
-  Ledoit & Wolf 2004, J. Multivar. Anal. 88(2):365–411,
-  doi:10.1016/S0047-259X(03)00096-4: the smallest eigenvalue of
+  2005](#ref-sch%C3%A4ferShrinkageApproachLargescale2005)) ([Ledoit and
+  Wolf 2004](#ref-ledoitWellconditionedEstimatorLargedimensional2004)):
+  the smallest eigenvalue of
   (1-\lambda)\boldsymbol{V}\_j+\lambda\boldsymbol{T} is at least \lambda
   times that of \boldsymbol{T}, whatever the rank of \boldsymbol{V}\_j.
   The diagonal target needs every V\_{gg}\>0, hence the presence gate
@@ -618,18 +614,15 @@ Table 3: When each covariance estimator of type j is well defined.
 - **Condition number**: Won and co-authors keep the eigenvectors of
   \boldsymbol{V}\_j, clip its eigenvalues in closed form, and choose the
   bound by predictive likelihood; the estimate is well conditioned “even
-  when n\<p” (p. 5). Their model has a known zero mean. TODO-cite: Won,
-  Lim, Kim & Rajaratnam 2013, J. R. Stat. Soc. B 75(3):427–450,
-  doi:10.1111/j.1467-9868.2012.01049.x; key in
-  answer-cardamomOT/references.bib only
+  when n\<p” (p. 5). Their model has a known zero mean. ([Won et al.
+  2013](#ref-wonConditionnumberregularizedCovarianceEstimation2013))
 - **Structure on \boldsymbol{\Sigma}**: for linear covariance models the
   likelihood is strictly concave on
   \\\boldsymbol{0}\prec\boldsymbol{\Sigma}\prec2\boldsymbol{V}\_j\\, but
   existence is shown for a full-rank \boldsymbol{V}\_j, so it does not
   relax C_j\ge G+1; a factor model can have an unbounded likelihood when
-  a specific variance tends to zero (our reading). TODO-cite: Zwiernik,
-  Uhler & Richards 2017, J. R. Stat. Soc. B 79(4):1269–1292,
-  doi:10.1111/rssb.12217; key in answer-cardamomOT/references.bib only
+  a specific variance tends to zero (our reading). ([Zwiernik et al.
+  2017](#ref-zwiernikMaximumLikelihoodEstimation2017))
 
 None of these estimators needs a sparse truth. Layer 1 is all the
 plug-in needs.
@@ -639,8 +632,8 @@ plug-in needs.
 The rank of \boldsymbol{V}\_j is that of \boldsymbol{X}\_c, at most
 \min(C_j-1,G), with equality almost surely for Gaussian cells, since
 C_j\boldsymbol{V}\_j\sim W_G(C_j-1,\boldsymbol{\Sigma}\_{W,j})
-TODO-cite: Muirhead 1982, Aspects of Multivariate Statistical Theory,
-ch. 3; key in answer-cardamomOT/references.bib only. \boldsymbol{V}\_j
+([Muirhead 1982, ch.
+3](#ref-muirheadAspectsMultivariateStatistical1982)). \boldsymbol{V}\_j
 is positive definite if and only if
 \operatorname{rank}\boldsymbol{X}\_c=G: this needs C_j\ge G+1 and no
 exact linear relation between genes. With C_j\le G the centred profiles
@@ -663,11 +656,10 @@ so with C_j=2G the precision is inflated by a factor close to two. The
 spectrum explains why: when \boldsymbol{\Sigma}\_{W,j}=\mathbf{I} and
 G/C_j\to\eta\<1, the eigenvalues of \boldsymbol{V}\_j spread over
 \[(1-\sqrt{\eta})^{2},(1+\sqrt{\eta})^{2}\] (Marchenko–Pastur), and the
-smallest ones drive \boldsymbol{V}\_j^{-1}. TODO-cite: Marchenko &
-Pastur 1967, Math. USSR Sb. 1(4):457–483,
-doi:10.1070/SM1967v001n04ABEH001994 A consistent estimate of a dense
-\boldsymbol{\Omega}\_j in operator norm needs G/C_j\to0, that is C_j\gg
-G, not only C_j\>G.
+smallest ones drive \boldsymbol{V}\_j^{-1}. ([Marčenko and Pastur
+1967](#ref-marcenkoDistributionEigenvaluesSets1967)) A consistent
+estimate of a dense \boldsymbol{\Omega}\_j in operator norm needs
+G/C_j\to0, that is C_j\gg G, not only C_j\>G.
 
 **Between layers 1 and 2: the MLE on a fixed graph.** Dempster’s refit
 under the zeros of a graph \mathcal{G} with edge set E,
@@ -691,10 +683,10 @@ assume a known zero mean). On that graph:
 - \operatorname{cl}(\mathcal{G})\le\operatorname{mlt}(\mathcal{G})\le\operatorname{tw}(\mathcal{G})+1\le
   G, with equality on the left for chordal graphs, and the smallest k
   with an empty k-core also bounds \operatorname{mlt} from above, so
-  sparse graphs have small thresholds TODO-cite: Uhler 2012, Ann. Stat.
-  40(1):238–261, doi:10.1214/11-AOS957; Gross & Sullivant 2018,
-  Bernoulli 24(1):386–407, doi:10.3150/16-BEJ881; Bernstein & Outlaw
-  2023, arXiv:2312.03145; keys in answer-cardamomOT/references.bib only.
+  sparse graphs have small thresholds ([Uhler
+  2012](#ref-uhlerGeometryMaximumLikelihood2012); [Gross and Sullivant
+  2018](#ref-grossMaximumLikelihoodThreshold2018); [Bernstein and Outlaw
+  2023](#ref-bernsteinMaximumLikelihoodThresholds2023)).
 
 The refit applies to the support of any sparse arm, here that of
 `PLNnetwork`, and needs this intermediate threshold.
@@ -709,19 +701,19 @@ Support recovery by an \ell_1-penalised Gaussian likelihood (the
 graphical lasso, the closest reference for the penalty of `PLNnetwork`;
 the results are stated for Gaussian data, not for a latent layer) needs
 C_j\gtrsim d^{2}\log G, an irrepresentability condition, bounded
-eigenvalues and a minimum \|\omega\_{gg'}\| TODO-cite: Ravikumar,
-Wainwright, Raskutti & Yu 2011, Electron. J. Stat. 5:935–980,
-doi:10.1214/11-EJS631. Neighbourhood selection needs d\log G ([Chiquet
-2015, 41](#ref-chiquetContributionsSparseMethods2015)), under its own
-neighbourhood stability condition TODO-cite: Meinshausen & Bühlmann
-2006, Ann. Stat. 34(3):1436–1462, doi:10.1214/009053606000000281. These
-are orders without constants. With G=1{,}417 and d=10, d^{2}\log
-G\approx726 and d\log G\approx73 (natural logarithm); hubs raise d. For
-a sparse graph, d^{2}\log G\<G and the threshold lies between layers 1
-and 2: far above two cells, below the G+1 that the unconstrained
-estimate needs. For a dense graph, d is of order G and the threshold
-exceeds layer 2. On models derived from gene expression the
-irrepresentability conditions never held ([Heinävaara et al.
+eigenvalues and a minimum \|\omega\_{gg'}\| ([Ravikumar et al.
+2011](#ref-ravikumarHighdimensionalCovarianceEstimation2011)).
+Neighbourhood selection needs d\log G ([Chiquet 2015,
+41](#ref-chiquetContributionsSparseMethods2015)), under its own
+neighbourhood stability condition ([Meinshausen and Bühlmann
+2006](#ref-meinshausenHighdimensionalGraphsVariable2006)). These are
+orders without constants. With G=1{,}417 and d=10, d^{2}\log G\approx726
+and d\log G\approx73 (natural logarithm); hubs raise d. For a sparse
+graph, d^{2}\log G\<G and the threshold lies between layers 1 and 2: far
+above two cells, below the G+1 that the unconstrained estimate needs.
+For a dense graph, d is of order G and the threshold exceeds layer 2. On
+models derived from gene expression the irrepresentability conditions
+never held ([Heinävaara et al.
 2016](#ref-hein%C3%A4vaaraInconsistency%E2%84%931penalisedSparse2016)),
 and they involve the unknown \boldsymbol{\Sigma}\_j: “we can never
 verify them on real data” ([Chiquet 2015,
@@ -875,9 +867,9 @@ The factor scores \boldsymbol{f}\_c are integrated out: DeCovarT uses
 only the marginal covariance. H_j=0 gives the diagonal model
 \boldsymbol{\Delta}\_j; isotropic uniquenesses,
 \boldsymbol{\Psi}\_j=\sigma^{2}\mathbf{I}, give probabilistic PCA, a
-special case and not a separate estimator TODO-cite: Murphy 2012,
-Machine Learning: A Probabilistic Perspective, MIT Press; ch. 12,
-sec. 12.1, eqs. 12.1–12.4, p. 381.
+special case and not a separate estimator ([Murphy 2012, ch.
+12](#ref-murphyMachineLearningProbabilistic2012), sec. 12.1, eqs.
+12.1–12.4, p. 381).
 
 #### Fit by EM
 
@@ -900,11 +892,11 @@ the second with the updated \boldsymbol{B}\_j; the sums run over the C_j
 cells. Since
 \sum_c\boldsymbol{e}\_c\boldsymbol{e}\_c^{\top}=(C_j-1)\boldsymbol{R}\_j,
 these are the EM updates of a single factor analyser fitted to
-\boldsymbol{R}\_j, with the mean held at the sample mean TODO-cite:
-Murphy 2012, Machine Learning: A Probabilistic Perspective, MIT Press;
-ch. 12, sec. 12.1.5, eqs. 12.19–12.20, p. 386, and eqs. 12.23–12.24,
-p. 387. Only C_j\times H_j and G\times H_j products enter, so the
-G\times G correlation is never formed.
+\boldsymbol{R}\_j, with the mean held at the sample mean ([Murphy 2012,
+ch. 12](#ref-murphyMachineLearningProbabilistic2012), sec. 12.1.5, eqs.
+12.19–12.20, p. 386, and eqs. 12.23–12.24, p. 387). Only C_j\times H_j
+and G\times H_j products enter, so the G\times G correlation is never
+formed.
 
 At a fixed point with no uniqueness at its floor, the braced matrix
 equals (C_j-1)\mathbf{I} and
@@ -948,12 +940,12 @@ operations and each held-out cell O(GH_j).
 A factor model on G genes has G+H_jG-H_j(H_j-1)/2 free covariance
 parameters: the G uniquenesses, equivalently the variances, and the
 loadings up to rotation, since \boldsymbol{B}\_j\boldsymbol{O} gives the
-same covariance for every orthogonal \boldsymbol{O} TODO-cite: Murphy
-2012, Machine Learning: A Probabilistic Perspective, MIT Press; ch. 12,
-sec. 12.1.3, eqs. 12.10–12.12, pp. 383–384. The count must not exceed
-the G(G+1)/2 entries of a covariance. In the runs a rank is fitted only
-if it meets that bound, H_j\le C_j-2, and H_j is at most the rank of the
-training correlation. The grid is H_j\in\\0,1,2,3,5,8,12,20,30\\.
+same covariance for every orthogonal \boldsymbol{O} ([Murphy 2012, ch.
+12](#ref-murphyMachineLearningProbabilistic2012), sec. 12.1.3, eqs.
+12.10–12.12, pp. 383–384). The count must not exceed the G(G+1)/2
+entries of a covariance. In the runs a rank is fitted only if it meets
+that bound, H_j\le C_j-2, and H_j is at most the rank of the training
+correlation. The grid is H_j\in\\0,1,2,3,5,8,12,20,30\\.
 
 #### Choosing the rank by the quantile universal threshold
 
@@ -961,9 +953,9 @@ The runs take H_j from a grid and keep, per time, panel and condition,
 the rank that maximises the profile log-likelihood summed over the bulk
 replicates, as for \lambda. The quantile universal threshold (QUT) is
 another rule, calibrated under a null hypothesis rather than on the
-prediction of the bulk TODO-cite: Giacobino et al. 2017, quantile
-universal threshold, Electronic Journal of Statistics; page to check. It
-is not implemented.
+prediction of the bulk ([Giacobino et al.
+2017](#ref-giacobinoQuantileUniversalThreshold2017)) . It is not
+implemented.
 
 *Principle.* A thresholding estimator sets everything to zero beyond a
 penalty level. Under a null model without signal that level is random,
@@ -1312,8 +1304,8 @@ their paired outer-fold differences, with the diagonal covariance
 > O_p(C_j^{-2}). For a maximum-likelihood fit assessed by its own
 > log-likelihood, UACV is the Takeuchi information criterion divided by
 > 2C_j, and a smooth penalty enters \boldsymbol{H}\_{\Phi} and lowers
-> the correction (Commenges et al. 2012, eqs. 6–7, pp. 7–8). TODO-cite:
-> Commenges, Proust-Lima, Samieri & Liquet 2012, arXiv:1206.1753
+> the correction (Commenges et al. 2012, eqs. 6–7, pp. 7–8). ([Commenges
+> et al. 2012](#ref-commengesUniversalApproximateCrossvalidation2012))
 
 An \ell_1 penalty is not differentiable at zero. For `PLNnetwork` we
 apply [Eq. 26](#eq-uacv) on the active set, with the support held fixed;
@@ -1393,16 +1385,15 @@ shrinkage intensity, and four times its error.
 That arm first moves \boldsymbol{R}\_j towards the pooled within-type
 correlation \bar{\boldsymbol{R}} of the time, then towards \mathbf{I}:
 the regularised discriminant analysis family on the correlation scale
-TODO-cite: Hastie, Tibshirani & Friedman 2009, The Elements of
-Statistical Learning, 2nd ed., Springer; ch. 4, sec. 4.3.1, eqs.
-4.13–4.14, p. 112 TODO-cite: Friedman 1989, Regularized discriminant
-analysis, J. Am. Stat. Assoc. 84:165–175; page to check. Grid search is
-reliable in spaces of one or two dimensions TODO-cite: Bergstra & Bengio
-2012, Random search for hyper-parameter optimization, J. Mach. Learn.
-Res. 13:281–305; p. 283. Held-out cells use 43 values of \lambda in
-\[10^{-3},1\], \beta\in\\0.25,0.5,0.75\\ and the ranks of
-[Sec. 2.2](#sec-cov-factor). The bulk sweep uses eight values of
-\lambda, a 3\times3 grid in (\beta,\lambda) and six ranks. For
+([Hastie et al. 2009, ch.
+4](#ref-hastieElementsStatisticalLearning2009), sec. 4.3.1, eqs.
+4.13–4.14, p. 112) ([Friedman
+1989](#ref-friedmanRegularizedDiscriminantAnalysis1989)) . Grid search
+is reliable in spaces of one or two dimensions ([Bergstra and Bengio
+2012, 283](#ref-bergstraRandomSearchHyperparameter2012)). Held-out cells
+use 43 values of \lambda in \[10^{-3},1\], \beta\in\\0.25,0.5,0.75\\ and
+the ranks of [Sec. 2.2](#sec-cov-factor). The bulk sweep uses eight
+values of \lambda, a 3\times3 grid in (\beta,\lambda) and six ranks. For
 shrinkage, the eigenvectors of
 (1-\lambda)\boldsymbol{R}\_j+\lambda\mathbf{I} do not depend on \lambda,
 so one eigendecomposition of the training correlation scores every
@@ -1452,10 +1443,9 @@ likelihood of a well-specified model, whereas the covariance is replaced
 by its plug-in, and TIC and UACV correct for this. Second, a likelihood
 that includes the intensity \lambda learned per type, which is tuned
 upstream for computational simplicity. Third, enough replicates: with
-three biological replicates the paired test of Vuong TODO-cite: Vuong
-1989, Econometrica 57(2):307-333, doi:10.2307/1912557; not in
-inst/REFERENCES.bib and the TIC are underpowered or unstable. UACV is
-the most realistic option, with an interval
+three biological replicates the paired test of Vuong ([Vuong
+1989](#ref-vuongLikelihoodRatioTests1989)) and the TIC are underpowered
+or unstable. UACV is the most realistic option, with an interval
 \Delta\_{\mathrm{UACV}}\pm1.96\\\hat\omega/\sqrt{N} that is valid only
 asymptotically.
 
@@ -1744,8 +1734,7 @@ round(
 > basal term is “the most parsimonious way to produce bistability for an
 > isolated gene” ([Maugé and Ventre 2026,
 > 28](#ref-maugeCardamomOTMechanisticOptimal2026), citing Ferrell 2002).
-> TODO-cite: Ferrell 2002, doi:10.1016/S0955-0674(02)00314-9 (journal
-> line on p. 1 disagrees with the DOI; verify on Crossref) Such a
+> ([Ferrell 2002](#ref-ferrellSelfperpetuatingStatesSignal2002)) Such a
 > parameter is linked to a precision only through the stationary
 > covariance of a linearised model. For
 > \mathrm{d}\boldsymbol{x}=\boldsymbol{A}(\boldsymbol{x}-\boldsymbol{\mu})\\\mathrm{d}t+\mathrm{d}\boldsymbol{w}
@@ -1783,12 +1772,12 @@ round(
   ([Song et al. 2024](#ref-songScDesign3GeneratesRealistic2024)). A
   GAMLSS relaxes the exponential family and models every distribution
   parameter, but assumes independent observations (Stasinopoulos & Rigby
-  2007, p. 2), so dependence needs the copula. TODO-cite: Stasinopoulos
-  & Rigby 2007, J. Stat. Softw. 23(7); DOI not printed in the PDF, take
-  it from JSS/Zotero By Sklar’s theorem
-  F(\boldsymbol{x})=C\\F_1(x_1),\ldots,F_G(x_G)\\, with C unique when
-  the margins are continuous; for counts it is unique only on the ranges
-  of the margins, so `scDesign2`/`scDesign3` randomise the quantile,
+  2007, p. 2), so dependence needs the copula. ([Stasinopoulos and Rigby
+  2007](#ref-stasinopoulosGeneralizedAdditiveModels2007)) By Sklar’s
+  theorem F(\boldsymbol{x})=C\\F_1(x_1),\ldots,F_G(x_G)\\, with C unique
+  when the margins are continuous; for counts it is unique only on the
+  ranges of the margins, so `scDesign2`/`scDesign3` randomise the
+  quantile,
   u\_{gc}=(1-v\_{gc})F\_{gc}(x\_{gc}-1)+v\_{gc}F\_{gc}(x\_{gc}) with
   v\_{gc}\sim\mathcal{U}(0,1) ([Sun et al.
   2021](#ref-sunScDesign2TransparentSimulator2021)). The likelihood
@@ -1803,10 +1792,11 @@ round(
   programmes make the marginal precision dense. Writing
   \boldsymbol{\Omega}\_{\mathrm{marg}}=\boldsymbol{\Omega}\_{\mathrm{sparse}}-\boldsymbol{L},
   \boldsymbol{L}\succeq0 of low rank (Chandrasekaran et al. 2012),
-  TODO-cite: Chandrasekaran, Parrilo & Willsky 2012,
-  doi:10.1214/11-AOS949 or a factor-plus-diagonal covariance, gives a
-  dense plug-in with few parameters. Depth variation is one such
-  rank-one factor ([Eq. 23](#eq-pln-linear-avg)).
+  ([Chandrasekaran et al.
+  2012](#ref-chandrasekaranLatentVariableGraphical2012)) or a
+  factor-plus-diagonal covariance, gives a dense plug-in with few
+  parameters. Depth variation is one such rank-one factor
+  ([Eq. 23](#eq-pln-linear-avg)).
 - **Other estimators of the same Gaussian graph.** Neighbourhood
   selection regresses each gene on the others,
   \theta^{g}\_{g'}=-\omega\_{gg'}/\omega\_{gg}, and combines
@@ -1826,8 +1816,8 @@ round(
 - **Matrix-variate models.** `GmGM` models dependence between genes and
   between cells through a Kronecker sum of two precisions; the sum
   cannot separate regulation inside a cell from dependence across cells
-  (Andrew et al. 2026). TODO-cite: Andrew et al. 2026, GmGM; key
-  andrewMakingMultiaxisGaussian2026 is in the book bib only
+  (Andrew et al. 2026). ([Andrew et al.
+  2026](#ref-andrewMakingMultiaxisGaussian2026))
 - **Algorithm unrolling.** Iterative sparse-precision solvers become
   trainable layers ([Monga et
   al. 2021](https://doi.org/10.1109/MSP.2020.3016905);
@@ -2166,22 +2156,20 @@ of each type.
 
 PMF writes a data matrix as the product of a row-factor matrix and a
 column-factor matrix, both signed, with zero-mean Gaussian priors and
-Gaussian noise TODO-cite: Salakhutdinov & Mnih 2008, Probabilistic
-matrix factorization, Advances in Neural Information Processing Systems
-20:1257–1264; page to check. Integrating the column factors out gives
-every column the covariance of probabilistic PCA, low rank plus
-isotropic noise. Factor analysis replaces the isotropic noise by the
-diagonal \boldsymbol{\Psi}\_j TODO-cite: Murphy 2012, Machine Learning:
-A Probabilistic Perspective, MIT Press; ch. 12, sec. 12.1, p. 381.
-[Eq. 14](#eq-cov-fa-model) is that marginal, fitted to the cells of one
-type.
+Gaussian noise ([Salakhutdinov and Mnih
+2007](#ref-salakhutdinovProbabilisticMatrixFactorization2007)) .
+Integrating the column factors out gives every column the covariance of
+probabilistic PCA, low rank plus isotropic noise. Factor analysis
+replaces the isotropic noise by the diagonal \boldsymbol{\Psi}\_j
+([Murphy 2012, ch. 12](#ref-murphyMachineLearningProbabilistic2012),
+sec. 12.1, p. 381). [Eq. 14](#eq-cov-fa-model) is that marginal, fitted
+to the cells of one type.
 
 NMF writes a non-negative matrix as the product of two non-negative
 matrices, a basis and its coefficients ([Hoyer 2004,
-1458](#ref-hoyerNonnegativeMatrixFactorization2004)) TODO-cite: Lee &
-Seung 1999, Learning the parts of objects by non-negative matrix
-factorization, Nature 401:788–791; page to check. The squared error, the
-most common objective ([Hoyer 2004,
+1458](#ref-hoyerNonnegativeMatrixFactorization2004)) ([Lee and Seung
+1999](#ref-leeLearningPartsObjects1999)) . The squared error, the most
+common objective ([Hoyer 2004,
 1458–59](#ref-hoyerNonnegativeMatrixFactorization2004)), is the Gaussian
 likelihood with equal variances. The generalised Kullback–Leibler
 divergence is the Poisson likelihood. Applied to
@@ -2207,11 +2195,11 @@ The covariance loadings stay signed. If \boldsymbol{B}\_j\ge0 entrywise,
 every (\boldsymbol{B}\_j\boldsymbol{B}\_j^{\top})\_{gg'}\ge0 and the
 common part cannot carry a negative correlation. Because
 \boldsymbol{B}\_j\boldsymbol{O} gives the same covariance for every
-orthogonal \boldsymbol{O} TODO-cite: Murphy 2012, Machine Learning: A
-Probabilistic Perspective, MIT Press; ch. 12, sec. 12.1.3, eq. 12.11,
-p. 384, a sign constraint restricts the model; it does not pick one of
-several equivalent loadings. Nor does it fix the sign of \hat c_i. Its
-numerator (\tilde{\boldsymbol{\mu}}\boldsymbol{p}\_{\cdot
+orthogonal \boldsymbol{O} ([Murphy 2012, ch.
+12](#ref-murphyMachineLearningProbabilistic2012), sec. 12.1.3, eq.
+12.11, p. 384), a sign constraint restricts the model; it does not pick
+one of several equivalent loadings. Nor does it fix the sign of \hat
+c_i. Its numerator (\tilde{\boldsymbol{\mu}}\boldsymbol{p}\_{\cdot
 i})^{\top}\boldsymbol{S}\_W^{-1}\boldsymbol{y}\_{\cdot i} is an inner
 product in the metric \boldsymbol{S}\_W^{-1}, and a positive-definite
 metric does not make the inner product of two non-negative vectors
@@ -2221,11 +2209,10 @@ positive. The only parameter that needs a positivity constraint is c_i.
 
 MOFA decomposes several data matrices, the views, into factors common to
 all views times view-specific weights, plus view-specific noise
-TODO-cite: Argelaguet et al. 2018, Multi-Omics Factor Analysis—a
-framework for unsupervised integration of multi-omics data sets, Mol.
-Syst. Biol. 14:e8124; Materials and Methods, “Multi-Omics Factor
-Analysis model”, eq. 1; page to check. Drop the views and take the cells
-of one type as the samples. Three parts remain.
+([Argelaguet et al. 2018](#ref-argelaguetMultiOmicsFactor2018),
+Materials and Methods, “Multi-Omics Factor Analysis model”, eq. 1) .
+Drop the views and take the cells of one type as the samples. Three
+parts remain.
 
 - **The factor model.** Standard normal factors and heteroscedastic
   Gaussian noise, one precision per feature. Its marginal covariance is
@@ -2238,27 +2225,26 @@ of one type as the samples. Three parts remain.
 - **Priors on the weights.** An automatic relevance determination (ARD)
   prior gives each factor a precision learnt from the data and switches
   unused factors off. A spike-and-slab prior multiplies each weight by a
-  Bernoulli indicator TODO-cite: Argelaguet et al. 2018, Mol. Syst.
-  Biol. 14:e8124; Materials and Methods, “Model regularization”; page to
-  check TODO-cite: Argelaguet et al. 2020, MOFA+: a statistical
-  framework for comprehensive integration of multi-modal single-cell
-  data, Genome Biol. 21:111; Methods, “Model regularization”; page to
-  check. ARD replaces the rank grid of [Sec. 2.2](#sec-cov-factor): the
-  number of active factors is inferred, not chosen on held-out cells or
-  by the bulk likelihood. A spike-and-slab prior makes the low-rank part
-  of \boldsymbol{\Sigma}\_j sparse, not the precision
-  \boldsymbol{\Omega}\_j.
+  Bernoulli indicator ([Argelaguet et al.
+  2018](#ref-argelaguetMultiOmicsFactor2018), Materials and Methods,
+  “Model regularization”) ([Argelaguet et al.
+  2020](#ref-argelaguetMofaStatisticalFramework2020), Methods, “Model
+  regularization”) . ARD replaces the rank grid of
+  [Sec. 2.2](#sec-cov-factor): the number of active factors is inferred,
+  not chosen on held-out cells or by the bulk likelihood. A
+  spike-and-slab prior makes the low-rank part of \boldsymbol{\Sigma}\_j
+  sparse, not the precision \boldsymbol{\Omega}\_j.
 - **Likelihood-specific observation maps.** The identity for Gaussian
   data; for counts, a Poisson likelihood whose mean is the softplus of
   the linear predictor, the logarithm of one plus its exponential; a
-  logistic map for binary data TODO-cite: Argelaguet et al. 2018, Mol.
-  Syst. Biol. 14:e8124; Materials and Methods, “Noise model”; page to
-  check. MOFA+ advises size-factor normalisation, a variance-stabilising
-  transformation and the Gaussian likelihood where possible, and
-  regressing technical factors such as the number of expressed genes out
-  beforehand TODO-cite: Argelaguet et al. 2020, Genome Biol. 21:111;
-  Methods, “Non-Gaussian likelihoods” and “Guidelines for data
-  processing”; page to check.
+  logistic map for binary data ([Argelaguet et al.
+  2018](#ref-argelaguetMultiOmicsFactor2018), Materials and Methods,
+  “Noise model”) . MOFA+ advises size-factor normalisation, a
+  variance-stabilising transformation and the Gaussian likelihood where
+  possible, and regressing technical factors such as the number of
+  expressed genes out beforehand ([Argelaguet et al.
+  2020](#ref-argelaguetMofaStatisticalFramework2020), Methods,
+  “Non-Gaussian likelihoods” and “Guidelines for data processing”) .
 
 **Where MOFA’s positive link departs from DeCovarT.** A bulk is the sum
 of its cells, so DeCovarT’s mean and covariance are linear in the cell
@@ -2277,10 +2263,38 @@ fitting, whereas DeCovarT keeps raw per-cell counts
 keeps that axis, and the warning at the end of
 [Sec. 2.2](#sec-cov-factor) applies.
 
+Andrew, Bailey, Erica L Harris, James A Poulter, David R Westhead, and
+Luisa Cutillo. 2026. ‘Making Multi-Axis Gaussian Graphical Models
+Scalable to Millions of Cells’. *Bioinformatics* 42 (8): btag523.
+<https://doi.org/10.1093/bioinformatics/btag523>.
+
+Argelaguet, Ricard, Damien Arnol, Danila Bredikhin, et al. 2020. ‘MOFA+:
+A Statistical Framework for Comprehensive Integration of Multi-Modal
+Single-Cell Data’. *Genome Biology* 21 (1): 111.
+<https://doi.org/10.1186/s13059-020-02015-1>.
+
+Argelaguet, Ricard, Britta Velten, Damien Arnol, et al. 2018.
+‘Multi-Omics Factor Analysis—a Framework for Unsupervised Integration of
+Multi-Omics Data Sets’. *Molecular Systems Biology* 14 (6): MSB178124.
+<https://doi.org/10.15252/msb.20178124>.
+
 Badia-i-Mompel, Pau, Roger Casals-Franch, Lorna Wessels, et al. 2025.
 *Comparison and Evaluation of Methods to Infer Gene Regulatory Networks
 from Multimodal Single-Cell Data*. bioRxiv.
 <https://doi.org/10.1101/2024.12.20.629764>.
+
+Bergstra, James, and Yoshua Bengio. 2012. ‘Random Search for
+Hyper-Parameter Optimization’. *Journal of Machine Learning Research*
+13: 281–305. <https://www.jmlr.org/papers/v13/bergstra12a.html>.
+
+Bernstein, Daniel Irving, and Hayden Outlaw. 2023. *Maximum Likelihood
+Thresholds of Gaussian Graphical Models and Graphical Lasso*.
+arXiv:2312.03145. <https://arxiv.org/abs/2312.03145>.
+
+Bickel, Peter J., and Elizaveta Levina. 2004. ‘Some Theory for Fisher’s
+Linear Discriminant Function, “Naive Bayes”, and Some Alternatives When
+There Are Many More Variables Than Observations’. *Bernoulli* 10 (6):
+989–1010. <https://doi.org/10.3150/bj/1106314847>.
 
 Chandrasekaran, Venkat, Pablo A. Parrilo, and Alan S. Willsky. 2012.
 ‘Latent Variable Graphical Model Selection via Convex Optimization’.
@@ -2311,19 +2325,55 @@ Commenges, Daniel, and Helene Jacqmin-Gadda. 2015. *Dynamical
 Biostatistical Models*. Chapman; Hall/CRC.
 <https://doi.org/10.1201/b19109>.
 
+Commenges, Daniel, Cécile Proust-Lima, Cécilia Samieri, and Benoit
+Liquet. 2012. *A Universal Approximate Cross-Validation Criterion and
+Its Asymptotic Distribution*. arXiv:1206.1753.
+<https://arxiv.org/abs/1206.1753>.
+
 Danaher, Patrick, Pei Wang, and Daniela M. Witten. 2012. *The Joint
 Graphical Lasso for Inverse Covariance Estimation Across Multiple
 Classes*. arXiv:1111.0324. arXiv.
 <https://doi.org/10.48550/arxiv.1111.0324>.
+
+Datta, Abhirup, and Hui Zou. 2017. ‘CoCoLasso for High-Dimensional
+Error-in-Variables Regression’. *The Annals of Statistics* 45 (6):
+2400–2426. <https://doi.org/10.1214/16-aos1527>.
 
 Fang, Meichen, and Lior Pachter. 2025. *Extrinsic Biological
 Stochasticity and Technical Noise Normalization of Single-Cell RNA
 Sequencing Data*. bioRxiv preprint; bioRxiv.
 <https://doi.org/10.1101/2025.05.11.653373>.
 
+Ferrell, James E. 2002. ‘Self-Perpetuating States in Signal
+Transduction: Positive Feedback, Double-Negative Feedback and
+Bistability’. *Current Opinion in Cell Biology* 14 (2): 140–48.
+<https://doi.org/10.1016/s0955-0674(02)00314-9>.
+
 Foygel, Rina, and Mathias Drton. 2010. *Extended Bayesian Information
 Criteria for Gaussian Graphical Models*. arXiv:1011.6640. arXiv.
 <https://doi.org/10.48550/arxiv.1011.6640>.
+
+Friedman, Jerome H. 1989. ‘Regularized Discriminant Analysis’. *Journal
+of the American Statistical Association* 84 (405): 165–75.
+<https://doi.org/10.1080/01621459.1989.10478752>.
+
+Giacobino, Caroline, Sylvain Sardy, Jairo Diaz-Rodriguez, and Nick
+Hengartner. 2017. ‘Quantile Universal Threshold’. *Electronic Journal of
+Statistics* 11 (2): 4701–22. <https://doi.org/10.1214/17-ejs1366>.
+
+Gorin, Gennady, Tara Chari, Maria Carilli, John J. Vastola, and Lior
+Pachter. 2025. ‘Monod: Model-Based Discovery and Integration Through
+Fitting Stochastic Transcriptional Dynamics to Single-Cell Sequencing
+Data’. *Nature Methods* 22 (11): 2286–300.
+<https://doi.org/10.1038/s41592-025-02832-x>.
+
+Gross, Elizabeth, and Seth Sullivant. 2018. ‘The Maximum Likelihood
+Threshold of a Graph’. *Bernoulli* 24 (1): 386–407.
+<https://doi.org/10.3150/16-bej881>.
+
+Hastie, Trevor, Robert Tibshirani, and Jerome Friedman. 2009. *The
+Elements of Statistical Learning*. Springer New York.
+<https://doi.org/10.1007/978-0-387-84858-7>.
 
 Heinävaara, Otte, Janne Leppä-aho, Jukka Corander, and Antti Honkela.
 2016. ‘On the Inconsistency of \ell1-Penalised Sparse Precision Matrix
@@ -2346,6 +2396,15 @@ Laszkiewicz, Mike, Asja Fischer, and Johannes Lederer. 2021.
 Recovery’. *Proceedings of The 24th International Conference on
 Artificial Intelligence and Statistics*, 1864–72.
 
+Ledoit, Olivier, and Michael Wolf. 2004. ‘A Well-Conditioned Estimator
+for Large-Dimensional Covariance Matrices’. *Journal of Multivariate
+Analysis* 88 (2): 365–411.
+<https://doi.org/10.1016/s0047-259x(03)00096-4>.
+
+Lee, Daniel D., and H. Sebastian Seung. 1999. ‘Learning the Parts of
+Objects by Non-Negative Matrix Factorization’. *Nature* 401 (6755):
+788–91. <https://doi.org/10.1038/44565>.
+
 Li, Yunfan, Bruce A. Craig, and Anindya Bhadra. 2019. *The Graphical
 Horseshoe Estimator for Inverse Covariance Matrices*. arXiv:1707.06661.
 arXiv. <https://doi.org/10.48550/arxiv.1707.06661>.
@@ -2355,16 +2414,29 @@ to Regularization Selection (StARS) for High Dimensional Graphical
 Models’. *Advances in Neural Information Processing Systems* 24 (2):
 1432–40.
 
+Loh, Po-Ling, and Martin J. Wainwright. 2012. ‘High-Dimensional
+Regression with Noisy and Missing Data: Provable Guarantees with
+Nonconvexity’. *The Annals of Statistics* 40 (3): 1637–64.
+<https://doi.org/10.1214/12-aos1018>.
+
 Lu, Songjian, Jiyuan Yang, Lei Yan, et al. 2025. ‘Transcriptome Size
 Matters for Single-Cell RNA-seq Normalization and Bulk Deconvolution’.
 *Nature Communications* 16 (1).
 <https://doi.org/10.1038/s41467-025-56623-1>.
+
+Marčenko, V A, and L A Pastur. 1967. ‘Distribution of Eigenvalues for
+Some Sets of Random Matrices’. *Mathematics of the USSR-Sbornik* 1 (4):
+457–83. <https://doi.org/10.1070/sm1967v001n04abeh001994>.
 
 Maugé, Yann, and Elias Ventre. 2026. ‘CardamomOT: A Mechanistic Optimal
 Transport-Based Framework for Gene Regulatory Network Inference,
 Trajectory Reconstruction and Generative Modeling’. *PLOS Computational
 Biology* 22 (10): e1014838.
 <https://doi.org/10.1371/journal.pcbi.1014838>.
+
+Meinshausen, Nicolai, and Peter Bühlmann. 2006. ‘High-Dimensional Graphs
+and Variable Selection with the Lasso’. *The Annals of Statistics* 34
+(3): 1436–62. <https://doi.org/10.1214/009053606000000281>.
 
 Meinshausen, Nicolai, and Peter Bühlmann. 2010. ‘Stability Selection’.
 *Journal of the Royal Statistical Society. Series B (Statistical
@@ -2378,6 +2450,12 @@ Algorithms’. *Journal of Statistical Software* 51.
 
 Melnykov, Volodymyr, Wei-Chen Chen, and Ranjan Maitra. 2024. *MixSim:
 Simulating Data to Study Performance of Clustering Algorithms*.
+
+Muirhead, Robb J. 1982. *Aspects of Multivariate Statistical Theory*.
+Wiley.
+
+Murphy, Kevin P. 2012. *Machine Learning: A Probabilistic Perspective*.
+MIT Press.
 
 Pearl, Judea. 1988. *Probabilistic Reasoning in Intelligent Systems:
 Networks of Plausible Inference*. Morgan Kaufmann.
@@ -2396,10 +2474,19 @@ T. M. Murali. 2020. ‘Benchmarking Algorithms for Gene Regulatory Network
 Inference from Single-Cell Transcriptomic Data’. *Nature Methods* 17
 (2): 147–54. <https://doi.org/10.1038/s41592-019-0690-6>.
 
+Ravikumar, Pradeep, Martin J. Wainwright, Garvesh Raskutti, and Bin Yu.
+2011. ‘High-Dimensional Covariance Estimation by Minimizing ℓ1-Penalized
+Log-Determinant Divergence’. *Electronic Journal of Statistics* 5
+(none): 935–80. <https://doi.org/10.1214/11-ejs631>.
+
 Rodriguez-Mier, Pablo, Martin Garrido-Rodriguez, Attila Gabor, and Julio
 Saez-Rodriguez. 2025. ‘Unifying Multi-Sample Network Inference from
 Prior Knowledge and Omics Data with CORNETO’. *Nature Machine
 Intelligence* 7: 1168–86. <https://doi.org/10.1038/s42256-025-01069-9>.
+
+Salakhutdinov, Ruslan, and Andriy Mnih. 2007. ‘Probabilistic Matrix
+Factorization’. *Advances in Neural Information Processing Systems 20*.
+<https://papers.nips.cc/paper_files/paper/2007>.
 
 Sarkar, Abhishek, and Matthew Stephens. 2021. ‘Separating Measurement
 and Expression Models Clarifies Confusion in Single-Cell RNA Sequencing
@@ -2425,6 +2512,10 @@ Jingyi Jessica Li. 2024. ‘scDesign3 Generates Realistic in Silico Data
 for Multimodal Single-Cell and Spatial Omics’. *Nature Biotechnology* 42
 (2): 247–52. <https://doi.org/10.1038/s41587-023-01772-1>.
 
+Stasinopoulos, D. Mikis, and Robert A. Rigby. 2007. ‘Generalized
+Additive Models for Location Scale and Shape (GAMLSS) in r’. *Journal of
+Statistical Software* 23 (7). <https://doi.org/10.18637/jss.v023.i07>.
+
 Su, Chang, Jingfei Zhang, and Hongyu Zhao. 2024. ‘Estimating
 Cell-Type-Specific Gene Co-Expression Networks from Bulk Gene Expression
 Data with an Application to Alzheimer’s Disease’. *Journal of the
@@ -2440,6 +2531,19 @@ Single-Cell Gene Expression Count Data with Gene Correlations Captured’.
 Svinin, Gleb, and Enrico Glaab. 2025. ‘Causal Network Analysis of Omics
 Data Using Prior Knowledge Databases’. *Briefings in Bioinformatics* 26.
 <https://doi.org/10.1093/bib/bbaf654>.
+
+Uhler, Caroline. 2012. ‘Geometry of Maximum Likelihood Estimation in
+Gaussian Graphical Models’. *The Annals of Statistics* 40 (1): 238–61.
+<https://doi.org/10.1214/11-aos957>.
+
+Vuong, Quang H. 1989. ‘Likelihood Ratio Tests for Model Selection and
+Non-Nested Hypotheses’. *Econometrica* 57 (2): 307.
+<https://doi.org/10.2307/1912557>.
+
+Won, Joong-Ho, Johan Lim, Seung-Jean Kim, and Bala Rajaratnam. 2013.
+‘Condition-Number-Regularized Covariance Estimation’. *Journal of the
+Royal Statistical Society Series B: Statistical Methodology* 75 (3):
+427–50. <https://doi.org/10.1111/j.1467-9868.2012.01049.x>.
 
 Yuan, Huili, Ruibin Xi, Chong Chen, and Minghua Deng. 2017.
 *Differential Network Analysis via the Lasso Penalized D-Trace Loss*.
@@ -2462,3 +2566,8 @@ Zimmerman, Kip D., Mark A. Espeland, and Carl D. Langefeld. 2021. ‘A
 Practical Solution to Pseudoreplication Bias in Single-Cell Studies’.
 *Nature Communications* 12 (1): 738.
 <https://doi.org/10.1038/s41467-021-21038-1>.
+
+Zwiernik, Piotr, Caroline Uhler, and Donald Richards. 2017. ‘Maximum
+Likelihood Estimation for Linear Gaussian Covariance Models’. *Journal
+of the Royal Statistical Society Series B: Statistical Methodology* 79
+(4): 1269–92. <https://doi.org/10.1111/rssb.12217>.

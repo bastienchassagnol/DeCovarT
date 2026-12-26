@@ -105,7 +105,7 @@
 <li>
 <strong>Package checks go to Cursor; simulations stay in Claude Code.</strong> <code><a href="https://pkgdown.r-lib.org/reference/build_site.html" class="external-link">pkgdown::build_site()</a></code>, <code>quarto render</code> (vignettes, article, slides), <code>devtools::document()</code>, <code>devtools::test()</code>, <code>devtools::check()</code> and <code>pkgcheck::pkgcheck()</code> are run by the Cursor native agent (Grok). Claude Code runs narrow checks (one test file with <code><a href="https://testthat.r-lib.org/reference/test_file.html" class="external-link">testthat::test_file()</a></code>, smoke runs, the verification ledger) and the long simulations themselves (<code>scripts/fig*.R</code>, <code>scripts/run_figure_benchmarks.sh</code>), as background bash jobs with a log under <code>logs/</code> and a monitor. A stage that includes simulations reaches its checkpoint only after its full runs have finished; Claude Code then hands over the exact package-check commands to run in Cursor.</li>
 <li>
-<strong>pre-commit.</strong> <code>pre-commit clean</code>, stage everything, <code>pre-commit run</code>, re-stage autofixes, commit. Autofix hooks fail once by design. No <code>--no-verify</code> unless asked. The project does not use <code>renv</code>: the R hooks are local <code>language: system</code> hooks running the scripts of the <code>precommit</code> R package (<code>scripts/dev/precommit_hook.sh</code>), so that package must be installed. <code>slides/_extensions/</code> is excluded from the whitespace hooks. The <code>article/</code> sources are checked too (generated figures, archived scripts and PDFs excluded); the <code>wrap-tex</code> hook fails when a top-level <code>article/*.tex</code> line over 80 characters can be split, and <code>python3 scripts/dev/wrap_tex.py FILE.tex</code> fixes it.</li>
+<strong>pre-commit.</strong> <code>pre-commit clean</code>, stage everything, <code>pre-commit run</code>, re-stage autofixes, commit. Autofix hooks fail once by design. No <code>--no-verify</code> unless asked. No hook needs R (the <code>precommit</code> R package was dropped on 26 December 2026): <code>air</code> refuses a file that does not parse, <code>devtools::check()</code> reports a package missing from <code>DESCRIPTION</code>, and <code><a href="https://usethis.r-lib.org/reference/tidyverse.html" class="external-link">usethis::use_tidy_description()</a></code> sorts its fields by hand. A staged file is limited to 10 MB, <code>output/</code> and <code>article/figs/</code> excepted. <code>slides/_extensions/</code> is excluded from the whitespace hooks. The <code>article/</code> sources are checked too (generated figures, archived scripts and PDFs excluded); the <code>wrap-tex</code> hook fails when a top-level <code>article/*.tex</code> line over 80 characters can be split, and <code>python3 scripts/dev/wrap_tex.py FILE.tex</code> fixes it.</li>
 </ul></div>
 <div class="section level2">
 <h2 id="figures">Figures<a class="anchor" aria-label="anchor" href="#figures"></a></h2>
@@ -175,15 +175,21 @@
 </td>
 <td><code>output/fig04_suppinger/</code></td>
 <td>
-<code>article/scripts/fig04_suppinger.R</code>, <code>article/scripts/figS_gastruloid_appendix.tex</code>, <code>article/scripts/E_gene_selection_table.R</code>, <code>article/scripts/E_arm_comparison_table.R</code>
+<code>article/scripts/figS_gastruloid.R</code>, <code>article/scripts/figS_gastruloid_appendix.tex</code>, <code>article/scripts/E_gene_selection_table.R</code>, <code>article/scripts/E_arm_comparison_table.R</code>
 </td>
-<td><code>article/figs/figS_gastruloid_appendix.pdf</code></td>
+<td>
+<code>article/figs/figS_gastruloid_appendix.pdf</code>, <code>article/figs/figS_gastruloid_reference/</code>
+</td>
 </tr></tbody></table><ul><li>
-<p><strong>Reproducible figures (Figures 2 to 4 and the appendix figures).</strong> Each figure is stored in three layers, so that one panel can be redrawn without a new run.</p>
-<ol style="list-style-type: decimal"><li>One global RDS per figure, a list of everything its panels need, tracked with DVC (<code>dvc add</code>, <code>dvc push</code>; remote <code>mmg_cluster</code>): <code>output/fig02_bivariate_single_cell/</code>, <code>output/fig03_simbu_pseudobulk/fig03_benchmark.rds</code>, <code>output/fig04_suppinger/fig04_inputs.rds</code>, <code>output/D_simbu_sensitivity/D_benchmark.rds</code>.</li>
-<li>One minimal dataset per panel, the table mapped to the aesthetics (<code>article/figs/&lt;figure&gt;/data/&lt;panel&gt;.csv</code>, and <code>&lt;panel&gt;_2.csv</code>, … for the further layers; written by <code>write_panel_data()</code> of <code>article/scripts/panel_data.R</code> or by the <code>data</code> step of the compositor), with the R or TikZ source (<code>article/scripts/&lt;figure&gt;.{R,tex}</code>) and the SVG or <code>.tex</code> of the panel, all in Git. A table over 2 MB stays in the RDS.</li>
+<p><strong>Reproducible figures (Figures 2 to 4 and the appendix figures).</strong> Each figure is stored in three layers, so that it can be redrawn from Git alone.</p>
+<ol style="list-style-type: decimal"><li>The global results of the figure, one or two RDS files tracked with DVC (<code>dvc add</code>, <code>dvc push</code>; remote <code>mmg_cluster</code>): <code>output/fig02_bivariate_single_cell/</code>, <code>output/fig03_simbu_pseudobulk/fig03_benchmark.rds</code>, <code>output/fig04_suppinger/fig04_inputs.rds</code>, <code>output/C_advanced_simulation/</code>, <code>output/D_simbu_sensitivity/D_benchmark.rds</code>.</li>
+<li>The minimal tables that the panels draw, <code>article/figs/&lt;figure&gt;/data/&lt;table&gt;.csv</code> (CSV only, no RDS), with the compositor (<code>article/scripts/&lt;figure&gt;.{R,tex}</code>) and the SVG of each panel, all in Git. The header of each compositor lists its tables.</li>
 <li>The published PDF and SVG, in Git.</li>
-</ol><p>An appendix figure needs at least its global RDS, its script and its published PDF and SVG.</p>
+</ol><p>A compositor runs in two steps, both by default: <code>step=data</code> reads layer 1 and writes the tables, <code>step=draw</code> reads the tables only. One command per figure, from the repository root:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a><span class="ex">Rscript</span> <span class="at">--no-save</span> <span class="at">--no-restore</span> article/scripts/<span class="op">&lt;</span>figure<span class="op">&gt;</span>.R step=draw</span>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a><span class="bu">cd</span> article/scripts <span class="kw">&amp;&amp;</span> <span class="ex">latexmk</span> <span class="at">-lualatex</span> <span class="at">-outdir</span><span class="op">=</span>../figs <span class="op">&lt;</span>figure<span class="op">&gt;</span>.tex <span class="kw">&amp;&amp;</span> <span class="ex">latexmk</span> <span class="at">-c</span> <span class="at">-outdir</span><span class="op">=</span>../figs <span class="op">&lt;</span>figure<span class="op">&gt;</span>.tex</span></code></pre></div>
+<p>Figure 4 and <code>figS_gastruloid.R</code> also need a clone of <code>DeCovarT_reproducibility</code> beside this repository (plotting functions and colour dictionaries, in Git there) and its <code>renv</code> library (<code>R_LIBS</code>, in the header of the script). After a new simulation: <code>dvc pull</code>, then <code>step=data,draw</code>, then the TeX. Helpers are in <code>article/scripts/panel_data.R</code>; names, order and colours of the methods in <code>article/scripts/fig03_simbu_style.R</code>, shared by Figures 3 and 4 and Appendices C and D: change them there only.</p>
+<p>DVC from a laptop: the committed remote is a path of the cluster. Write the SSH address in <code>.dvc/config.local</code> (ignored by Git): <code>dvc remote modify --local mmg_cluster url ssh://&lt;host&gt;/&lt;path of the remote&gt;</code>.</p>
 <p>Logs (<code>logs/</code>) are never tracked. A PDF over the GitHub limit is kept as <code>&lt;name&gt;_large.pdf</code> in DVC, and a compressed <code>&lt;name&gt;.pdf</code> goes to Git after a visual check (<code>scripts/dev/compress_pdf.sh FILE.pdf</code> writes both). Compositors that write coloured labels with <code>marquee</code> need that package, and Inkscape 1.4 for the PDF of a panel.</p>
 </li>
 </ul></div>
@@ -192,9 +198,9 @@
 <ul><li>
 <strong>Papers (<code>article/</code>).</strong> Bioinformatics Original Paper, Gene expression category. <code>article/decovart.tex</code> is the submitted manuscript, single-cell model only (at most 8,500 words for now, excluding figure captions and back matter, structured abstract of at most 250 words for Motivation and Results, Oxford class). <code>article/decovart-appendix.tex</code> is its supplementary information (sections lettered A to I, cited with the <code>SI-</code> prefix). The main text describes one solver, L-BFGS-B in closure coordinates (the package default); the ILR parametrisation of the fit and Newton–Raphson are in SI A4 and A6. Venue structure is the <code>bioinformatics-article</code> skill; phrase-level cleanup is deslop.</li>
 <li>
-<strong>Method names in <code>\texttt</code>.</strong> In the article body, abstract and captions (not the title, running head or keywords), every deconvolution method or tool is set in <code>\texttt</code>: DeCovarT, DWLS, SCDC, DeMixSC, BayesPrism, RNA-Sieve, ReDeconv, MEAD, DECALS, CIBERSORT, CIBERSORTx, SQUID, DeconRNASeq, BLADE, BLEND, MuSiC, Bisque, CellRank, AutoGeneS, MixSim, Scaden, DICEPro, Kassandra, SimBu, scDesign2, lute, CAFT, the imputation tools kNN-smoothing, scImpute and ALRA, and R functions such as <code>lsei</code>. Estimators (OLS, WLS, GLS, NNLS) stay roman.</li>
+<strong>Method names in <code>\texttt</code>.</strong> In the article body, abstract and captions (not the title, running head or keywords), every deconvolution method or tool is set in <code>\texttt</code>: DeCovarT, DWLS, SCDC, DeMixSC, BayesPrism, RNA-Sieve, ReDeconv, MEAD, DECALS, CIBERSORT, CIBERSORTx, SQUID, DeconRNASeq, BLADE, BLEND, MuSiC, Bisque, CellRank, AutoGeneS, MixSim, Scaden, DICEPro, Kassandra, SimBu, scDesign2, lute, CAFT, MuSiC2, the batch-correction tools ComBat and scVI, CardamomOT, the imputation tools kNN-smoothing, scImpute and ALRA, and R functions such as <code>lsei</code>. Estimators (OLS, WLS, GLS, NNLS) stay roman.</li>
 <li>
-<strong>Two citation streams, never mixed.</strong> Literature: Zotero export into <code>inst/REFERENCES.bib</code> and <code>article/decovart_library.bib</code>, checked with <code>scripts/dev/check_bibliography.sh --clean</code> (user-level <code>~/.local/share/curate_bibliography/check_bibliography.py --root .</code>). Software: <code>packages.bib</code> from <code>Rscript ~/.local/share/curate_bibliography/generate_packages_bib.R --root .</code>. Never invent citekeys, DOIs or BibTeX. The bibliography check stays local and is skipped on GitHub Actions.</li>
+<strong>Two citation streams, never mixed.</strong> Literature: <code>inst/REFERENCES.bib</code> and <code>article/decovart_library.bib</code>, two identical files that are the source of truth. An entry comes from a Zotero export or from metadata verified on the DOI (Crossref), the publisher, arXiv or the library record of an ISBN; it need not be in Zotero, and a fresh Zotero export never replaces the files. Check that the author, year and title of the DOI are those of the cited work. <code>scripts/dev/check_bibliography.sh --clean</code> (user-level <code>~/.local/share/curate_bibliography/check_bibliography.py --root .</code>) checks both files. Software: <code>packages.bib</code> from <code>Rscript ~/.local/share/curate_bibliography/generate_packages_bib.R --root .</code>, plus the entries of cited packages that are not installed (<code>emmeans</code>, <code>graphicalMCP</code>). Never invent citekeys, DOIs or BibTeX. The bibliography check stays local and is skipped on GitHub Actions.</li>
 </ul></div>
 <div class="section level2">
 <h2 id="terminology">Terminology<a class="anchor" aria-label="anchor" href="#terminology"></a></h2>
@@ -214,6 +220,9 @@
 </tr><tr><td>cell state</td>
 <td>—</td>
 <td>a transient or condition-dependent configuration of a cell</td>
+</tr><tr><td>basin (SI and vignettes only, not the main paper)</td>
+<td>hidden state</td>
+<td>the set of expression states from which the regulatory dynamics return to the same stable regime. Related to cell state: a cell state is the observed configuration of a cell, a basin the dynamical regime that can hold it there; a transient state (a phase of the cell cycle) needs no basin, and one cell type can hold several basins</td>
 </tr><tr><td>archetype</td>
 <td>—</td>
 <td>an extreme profile of a continuum; cells are mixtures of archetypes</td>
@@ -282,6 +291,12 @@
 </tr><tr><td>covariance-derivative term <code>I^cov = 1/2 tr[{S_W^-1 S_W(d)}^2]</code>; <code>f_cov</code>, its share of the information</td>
 <td>covariance information, covariance part</td>
 <td>the information carried by the change of the bulk covariance with the composition, that is by the differences between the within-type covariances</td>
+</tr><tr><td>Lyapunov equation; Lyapunov dynamics (SI only)</td>
+<td>—</td>
+<td>near a stable regime, the covariance of the linearised dynamics follows <code>dSigma/dt = Xi Sigma + Sigma Xi^T + Upsilon</code> (V73a), with <code>Xi</code> the regulation (off the diagonal) and minus the net decay (on it), and <code>Upsilon</code> the intensity of the intrinsic noise. The Lyapunov equation is its stationary form, <code>Xi Sigma + Sigma Xi^T + Upsilon = 0</code>; the solution is unique when the regime is stable (V73c). It goes from the dynamics to the covariance, never back: opposite networks can share one covariance (V73b). Not a Lyapunov function or exponent (stability of trajectories). SI F1</td>
+</tr><tr><td>intrinsic, transmitted and extrinsic noise</td>
+<td>—</td>
+<td>the three biological sources of variation between cells of one type: the bursts of the gene itself, the fluctuations passed on by its regulators, and the factors shared by all genes (RNA content, cell cycle) (Pedraza and van Oudenaarden 2005). Technical noise (capture, sequencing) comes after and is named apart</td>
 </tr><tr><td>nat</td>
 <td>—</td>
 <td>the unit of a natural-log quantity, here a log-likelihood (<a href="https://en.wikipedia.org/wiki/Nat_(unit)" class="external-link">Nat (unit)</a>; 1 nat = 1/ln 2 ≈ 1.443 bits). A log-likelihood 3 nats below its maximum means a likelihood e^-3 ≈ 0.05 times the maximum; the 95% likelihood-ratio interval keeps the values within 1.92 nats of the maximum (half of the chi-square 1 df quantile 3.84). Fisher information is a curvature, in nats per squared unit of the parameter, and 1/sqrt(I) is the Cramér–Rao SD</td>
@@ -323,6 +338,9 @@
 </tr><tr><td>batch (of gastruloids)</td>
 <td>gastruloid, for a replicate</td>
 <td>the Suppinger replicate: three independent batches of 96 pooled gastruloids per arm and time (bulk); one unlabelled pool per time for the single-cell reference, two batches (two cell lines) at 48 h</td>
+</tr><tr><td>exclusive marker</td>
+<td>perfect marker</td>
+<td>a gene detected in one cell type only among the scored types; Gate 2 (the presence gate) removes it (SI D2). A gene missing from one type only is not an exclusive marker, although the same gate removes it</td>
 </tr><tr><td>involution</td>
 <td>—</td>
 <td>a symmetric matrix <code>Pi</code> with <code>Pi^2 = I</code>; in the simulator, a permutation that swaps the genes two by two. Its eigenvalues are 1 and -1 in equal numbers, so <code>I + delta Pi</code> and <code>I - delta Pi</code> have the same spectrum: two sister cell types built on them differ only by the sign of their gene–gene correlations (SI C.1)</td>

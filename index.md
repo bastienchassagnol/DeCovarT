@@ -68,7 +68,7 @@ Etienne Becht
 
 Anaïs Baudot
 
-2026-12-23
+2026-12-24
 
 ## 
 
@@ -515,18 +515,11 @@ remotes::install_github("bastienchassagnol/DeCovarT")
 ### Developer setup (pre-commit)
 
 Contributors should install [pre-commit](https://pre-commit.com) hooks
-(Air formatting, {lintr}, parsable R). From R:
-
-``` r
-
-# install.packages(c("precommit", "lintr"))
-precommit::install_precommit()
-precommit::use_precommit()
-```
-
-Or from the shell (after `pre-commit` is on `PATH`):
+(Air formatting, vignettes, bibliography, LaTeX sources). No hook needs
+R:
 
 ``` bash
+uv tool install pre-commit # or: pipx install pre-commit
 pre-commit install
 pre-commit run --all-files
 ```

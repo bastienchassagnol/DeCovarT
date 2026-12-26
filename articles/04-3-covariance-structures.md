@@ -261,9 +261,8 @@ Probabilistic principal component analysis is the special case \tau=0,
 W^{\top} with a spherical residual; factor analysis replaces
 \sigma^2\mathbf I by a diagonal of uniquenesses (Murphy 2022, sect.
 20.2.1–20.2.2; Tipping and Bishop
-([1999](#ref-tippingProbabilisticPrincipalComponent1999))). TODO-cite:
-Murphy 2022, Probabilistic Machine Learning: An Introduction, MIT Press,
-ISBN 9780262046824; not in inst/REFERENCES.bib.
+([1999](#ref-tippingProbabilisticPrincipalComponent1999))). ([Murphy
+2022](#ref-murphyProbabilisticMachineLearning2022))
 
 ### Identifiability of the factors
 
@@ -438,17 +437,14 @@ t^\star\le0.85\\t\_{\max}, because the conditioning of the covariances
 degrades near the boundary.
 
 A non-singular \mathbf I_T is the classical criterion of local
-identifiability TODO-cite: Rothenberg 1971, Identification in parametric
-models, Econometrica; not in inst/REFERENCES.bib. Anderson and Bahadur
-treat the discrimination between normal laws with different covariances
-TODO-cite: Anderson and Bahadur 1962, Classification into two
-multivariate normal distributions with different covariance matrices,
-Annals of Mathematical Statistics; not in inst/REFERENCES.bib.
-Generators with a prescribed separation or overlap fix one global
-difficulty index and do not distinguish the mean from the covariance
-TODO-cite: Qiu and Joe 2006, Generation of random clusters with
-specified degree of separation, Journal of Classification; not in
-inst/REFERENCES.bib ([Maitra and Melnykov
+identifiability ([Rothenberg
+1971](#ref-rothenbergIdentificationParametricModels1971)). Anderson and
+Bahadur treat the discrimination between normal laws with different
+covariances ([Anderson and Bahadur
+1962](#ref-andersonClassificationTwoMultivariate1962)). Generators with
+a prescribed separation or overlap fix one global difficulty index and
+do not distinguish the mean from the covariance ([Qiu and Joe
+2006](#ref-qiuGenerationRandomClusters2006)) ([Maitra and Melnykov
 2010](#ref-maitraSimulatingDataStudy2010)): they are methodological
 analogues of this construction, not precedents. The term
 n_i(\tilde{\boldsymbol\mu}\boldsymbol d)^{\top}\boldsymbol
@@ -759,6 +755,11 @@ Table 4: Generators by question.
 
 ## References
 
+Anderson, T. W., and R. R. Bahadur. 1962. ‘Classification into Two
+Multivariate Normal Distributions with Different Covariance Matrices’.
+*The Annals of Mathematical Statistics* 33 (2): 420–31.
+<https://doi.org/10.1214/aoms/1177704568>.
+
 Celeux, Gilles, and Gérard Govaert. 1995. ‘Gaussian Parsimonious
 Clustering Models’. *Pattern Recognition* 28 (5): 781–93.
 <https://doi.org/10.1016/0031-3203(94)00125-6>.
@@ -787,6 +788,16 @@ Maitra, Ranjan, and Volodymyr Melnykov. 2010. ‘Simulating Data to Study
 Performance of Finite Mixture Modeling and Clustering Algorithms’.
 *Journal of Computational and Graphical Statistics* 19 (2): 354–76.
 <https://doi.org/10.1198/jcgs.2009.08054>.
+
+Murphy, Kevin P. 2022. *Probabilistic Machine Learning: An
+Introduction*. MIT Press.
+
+Qiu, Weiliang, and Harry Joe. 2006. ‘Generation of Random Clusters with
+Specified Degree of Separation’. *Journal of Classification* 23 (2):
+315–34. <https://doi.org/10.1007/s00357-006-0018-y>.
+
+Rothenberg, Thomas J. 1971. ‘Identification in Parametric Models’.
+*Econometrica* 39 (3): 577. <https://doi.org/10.2307/1913267>.
 
 Tipping, Michael E., and Christopher M. Bishop. 1999. ‘Probabilistic
 Principal Component Analysis’. *Journal of the Royal Statistical Society
