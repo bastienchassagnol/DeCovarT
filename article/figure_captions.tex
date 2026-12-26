@@ -9,10 +9,10 @@
 \textbf{a},~\textbf{Cell-type signature construction.}
 Gate~1, cell-type filter: cell types (CT) with fewer than 20 cells in the
 single-cell reference are removed.
-Gate~2, gene filter: null genes (g), expressed in no cell type, and perfect
+Gate~2, gene filter: null genes (g), expressed in no cell type, and exclusive
 markers, expressed in one cell type only, are removed.
-Gate~3, omnibus test: the genes whose mean expression differs between cell
-types are kept.
+Gate~3, omnibus test (Welch statistic): the genes whose mean expression differs
+between cell types are kept.
 \textbf{b},~\textbf{Bulk sample deconvolution.}
 At each shrinkage intensity \(\lambda\), each within-type covariance is shrunk
 towards its diagonal (1), the two scale factors are profiled out at each

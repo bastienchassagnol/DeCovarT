@@ -453,10 +453,14 @@ batches and the gap between the two protocols.
 % at most 6.8e-5
 This number concerns the cells of the bulk; the effective number
 of Equation~\ref{eq:effective-cells} concerns those of the reference.
-\todo[inline]{[CHECK] once the \texttt{SimBu} simulation on tumour samples is
-available, compare \(\hat n_{i}\) with the number of cells summed, which is
-known there. Without a gap between protocols or a batch effect, the two should
-be close, up to the effect of shrinkage on \(\hat\phi_{i}\)}
+The pseudo-bulk simulation of Appendix~\ref{app:simbu}, where the number of
+cells is known, separates the two causes.
+For 1,000 cells summed, the median of \(\hat n_{i}\) is 1,047 (8 cell types) and
+1,059 (16) when the reference holds the patients of the bulk samples, 161 and
+120 when it holds other patients, and 16 to 61 when it comes from another cohort
+(Appendix~\ref{app:simbu-sensitivity}).
+A value of \(\hat n_{i}\) far below the number of cells summed is therefore a
+sign that the reference does not match the bulk samples.
 
 \subsubsection{Estimand: cell fractions, transcript fractions and cell sizes}
 \label{sec:estimand}
@@ -868,25 +872,23 @@ The effective rank must be compared with that of independent genes measured on
 the same number of cells, not with \(G\).
 For the participation ratio, this null value is approximately
 \(G/\{1+(G-1)/(C_{j}-1)\}\) (check V49g).
-In the four gastruloid cell types with more than 1000 cells, the entropic rank
-is 44 to 59\% of its null value, and the participation ratio 2 to 7\%: a few
-directions carry a large share of the correlations.
-% review-decovart-bastien-elias-marielle-anais/data/effective_rank.csv,
-% lambda = 0: Epiblast 48 h, Primitive streak 72 h, Caudal mesoderm and
-% Pre-somitic mesoderm 96 h
-These spectra come from a copy of the data that lacks 2, 35 and 39 genes of the
-panels at 48, 72 and 96\,h.
+In the four gastruloid cell types with more than 1,000 cells, the participation
+ratio is only 2.5 to 7.2\% of its null value: a few directions carry a large
+share of the
+correlations.
 
 The condition number, the ratio of the largest to the smallest eigenvalue,
 describes instead the stability of the inverse
 (Appendix~\ref{app:mle-geometry} reads it on the Hessian).
-Without shrinkage, it is infinite for every gastruloid cell type except the
-epiblast at 48\,h (2341).
-At \(\lambda=0.5\), it lies between 167 and 775 in the ten types with at least
-36 cells, and reaches 1312 in the somite differentiation front (29 cells).
-Shrinkage therefore trades structure for stability: at \(\lambda=1\) the
-condition number is 1, but the effective rank equals \(G\) and the correlations
-are lost.
+Without shrinkage, it is infinite as soon as a cell type has no more cells than
+genes.
+Shrinkage trades structure for stability: at \(\lambda=1\) the condition number
+is 1, but the effective rank equals \(G\) and the correlations are lost.
+Appendix~\ref{app:gastruloid-panels} gives the condition numbers of the
+gastruloids.
+% DeCovarT_reproducibility, output/deconvolution/regularisation_spectra.csv,
+% lambda = 0 (eff_rank): Epiblast 48 h, Primitive streak 72 h, Caudal mesoderm
+% and Pre-somitic mesoderm 96 h
 
 \textbf{Invertibility of the bulk covariance.}
 The bulk covariance can be invertible when every cell-type covariance
@@ -4076,57 +4078,15 @@ grows with that number and the covariance-derivative term does not.
 Biologically, the gain concerns sister cell types within a lineage, and it is
 largest for bulks of few cells, such as small biopsies or single organoids.
 
-\textbf{Bias of \texttt{MEAD}.}
-\texttt{MEAD} is the only method of the benchmark with released code that uses
-the gene--gene covariance, so we compare its error with that of
-\texttt{DeCovarT} as the bulk holds more cells (Supplementary
-Table~\ref{tab:mead-bias}).
-At the unbalanced compositions, the mean absolute bias falls to 0.029 or less at
-4000 cells for all the compared methods except \texttt{MEAD} and
-\texttt{CIBERSORT}.
-The bias of \texttt{MEAD} is 0.128 at 250 cells and 0.142 at 4000, and that of
-\texttt{DeCovarT} at most 0.003.
-Over the four compositions, the mean width of the native 95\% interval of
-\texttt{MEAD} falls from 0.69 to 0.49, and its coverage from 0.87 to 0.77,
-because the interval narrows around a biased estimate.
-The profile likelihood-ratio interval of \texttt{DeCovarT} narrows from 0.24 to
-0.12, with a coverage of 0.94 to 0.95.
-At the balanced composition, in contrast, \texttt{MEAD} is nearly unbiased
-(0.013 at 4000 cells) and its RMSE is close to that of \texttt{DeCovarT} (0.041
-against 0.038).
-We have not established the cause of this bias.
-Two features of our design may contribute: the four pseudo-individuals given to
-\texttt{MEAD}, and a reference whose moments are exact
-(Appendix~\ref{app:competitors}).
-
-\begin{table}[tbp]
-  \centering
-  \caption{Bias and RMSE of the cell-type proportions against the number of
-    cells per bulk, in the advanced simulation.
-    Sister cell types with different covariances (EEV), unbalanced compositions
-    C2 to C4; absolute bias and RMSE averaged over the four proportions, the
-    numbers of genes, the correlations between sister mean signatures and the
-    compositions; 1000 bulks per scenario. \texttt{DECALS} is our
-    re-implementation.}
-  \label{tab:mead-bias}
-  \small
-  \begin{tabular}{@{}lcccccc@{}}
-    \toprule
-     & \multicolumn{3}{c}{Bias} & \multicolumn{3}{c}{RMSE} \\
-    \cmidrule(lr){2-4}\cmidrule(l){5-7}
-    Method & 250 & 1000 & 4000 & 250 & 1000 & 4000 \\
-    \midrule
-    \texttt{DeCovarT} & 0.003 & 0.003 & 0.002 & 0.065 & 0.048 & 0.032 \\
-    GLS (oracle) & 0.030 & 0.010 & 0.002 & 0.119 & 0.069 & 0.037 \\
-    \texttt{RNA-Sieve} & 0.029 & 0.010 & 0.003 & 0.131 & 0.075 & 0.040 \\
-    \texttt{MuSiC} & 0.035 & 0.013 & 0.003 & 0.135 & 0.079 & 0.043 \\
-    \texttt{DECALS} & 0.035 & 0.013 & 0.003 & 0.136 & 0.081 & 0.045 \\
-    \texttt{SCDC} & 0.090 & 0.060 & 0.029 & 0.243 & 0.195 & 0.131 \\
-    \texttt{MEAD} & 0.128 & 0.137 & 0.142 & 0.183 & 0.159 & 0.149 \\
-    \texttt{CIBERSORT} & 0.202 & 0.207 & 0.197 & 0.271 & 0.241 & 0.213 \\
-    \bottomrule
-  \end{tabular}
-\end{table}
+An earlier run of this simulation, on synthetic data alone, also reproduced the
+systematic bias of \texttt{MEAD} at the unbalanced compositions: its mean
+absolute bias was 0.128 at 250 cells per bulk and 0.142 at 4,000, against at
+most 0.003 for \texttt{DeCovarT}.
+\texttt{MEAD} needs several donors, which this simulation does not have, and
+received four artificial ones; Appendix~\ref{app:simbu-results} repeats the
+comparison with patients as donors.
+% output/C_advanced_simulation/checks/mead_bias.csv: EEV covariances,
+% compositions C2 to C4, 1,000 bulk samples per scenario
 
 \begin{figure*}[tp]
   \centering
@@ -4474,6 +4434,7 @@ cell type explains, and keep the first 500; the panels of the gastruloids, which
 hold fewer cells, need no such ranking.
 In a pilot on the nine fine scenarios, with five bulk samples each, a panel of
 1,000 genes lowered the RMSE by at most 17\%, for fits six times longer.
+Computing time, not accuracy, therefore sets the number of genes.
 % scripts/fig03_simbu_functions.R, PANEL_SIZE; output/fig03_simbu_pseudobulk/
 % panel_broad.rds and panel_fine.rds
 
@@ -4502,6 +4463,21 @@ patients at the broad resolution, 9 at the fine one.
 0.625,0.75,0.9,1\}\) by the profile log-likelihood summed over the bulk samples
 of a scenario, and WLS and GLS use the covariances shrunk by the same
 \(\lambda\).
+
+\textbf{The grid of shrinkage intensities.}
+The grid has ten values because each of them costs one fit per bulk sample: the
+1,800 fits of one value take 6.7 to 12.1\,h of computing time, summed over the
+fits, and those of the whole grid 81\,h.
+The gain also diminishes towards small intensities.
+From \(\lambda=1\) to 0.01, the profile log-likelihood rises by 50 to 76\,nats
+per bulk sample, but from 0.05 to 0.01 by 0.4 to 1.1\,nats only.
+Since the selected value, 0.01, is the lowest of the grid, we refitted five bulk
+samples per scenario below it, at \(\lambda=0.001\) and 0.
+The mean log-likelihood changes by 0.4\,nat per bulk sample at most, and the
+RMSE of a scenario by 0.6\% at most: a finer grid would not change the results.
+% scripts/check_fig03_lambda_below_grid.R; output/fig03_simbu_pseudobulk/
+% checks/lambda_below_grid.csv. Times and gains: element lambda of
+% fig03_benchmark.rds
 
 \textbf{Intervals and metrics.}
 Four methods give a 95\% interval: \texttt{DeCovarT} (profile likelihood-ratio
@@ -5000,6 +4976,18 @@ on their mean signatures, and a covariance unlike that of the bulk samples would
 bias them.
 % DeCovarT_reproducibility, scripts/04_10_stats_frozen_covariance.R:
 % output/deconvolution/frozen_covariance/{errors,fisher_split}.csv
+
+\textbf{Stability of the inverse covariances.}
+Of the 11 within-type correlation matrices of the gastruloid reference, only
+that of the epiblast at 48\,h can be inverted without shrinkage, with a
+condition number of 2,353.
+At 96\,h, with \(\lambda=0.1\), the condition number lies between 6,278 and
+11,867.
+At the selected intensity, \(\lambda=0.5\), it falls to 698 for caudal mesoderm,
+739 for gut, 759 for ectopic pluripotency, 778 for pre-somitic mesoderm and
+1,319 for the somite differentiation front, which has 29 cells.
+% DeCovarT_reproducibility, scripts/04_05_vis_regularisation.R;
+% output/deconvolution/regularisation_spectra.csv (column kappa)
 
 \textbf{Panels left out of the main figure.}
 Supplementary Figure~\ref{fig:gastruloid-dropped} documents the genes and the

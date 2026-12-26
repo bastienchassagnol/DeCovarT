@@ -316,17 +316,16 @@ Bayesian ones.
 \texttt{DECALS} and \texttt{MEAD} justify theirs only asymptotically, which
 needs many genes or many bulk samples of varying composition, and \texttt{MEAD}
 also needs several donors in its reference.
-Even then, the nominal 95\% intervals of \texttt{MEAD} covered only 60\% of the
-true proportions in our simulation (Section~\ref{sec:res-simbu}).
+Even then, with patients as donors, the nominal 95\% intervals of \texttt{MEAD}
+covered only 60\% of the true proportions in our simulation
+(Section~\ref{sec:res-simbu}); with 4,000 cells per bulk sample, a bias made up
+95\% of its squared error (Supplementary Appendix~\ref{SI-app:simbu-results}).
+% mean over the six scenarios with 4,000 cells of bias^2 / squared error:
+% output/fig03_simbu_pseudobulk/fig03_benchmark.rds, scripts/
+% fig03_simbu_summary_numbers.R
 Both also learn the dependence between genes from the bulk samples, together
 with the composition and the technical noise.
 When samples are few, these quantities are only weakly identified.
-\texttt{DECALS} has no public code, so \texttt{MEAD} is the only compared method
-with released code that uses the gene--gene covariance.
-In our advanced simulation, at unbalanced compositions, its bias does not shrink
-as the bulk holds more cells, whereas the bias of \texttt{DeCovarT} stays near
-zero and its intervals narrow at close to their nominal coverage (Supplementary
-Appendix~\ref{SI-app:res-lineages}).
 \texttt{RNA-Sieve} and the Bayesian methods ignore the gene--gene interactions
 within a cell type.
 Ignoring those interactions counts correlated genes as independent evidence: the
@@ -405,12 +404,6 @@ annotated cells of tumours (Section~\ref{sec:res-simbu}), and on mouse
 gastruloids,
 stem-cell aggregates whose cell types follow early embryonic differentiation
 (Section~\ref{sec:res-gastruloid}).
-A further simulation, with four cell types, shows along which contrasts the
-covariance helps (Supplementary Appendix~\ref{SI-app:advanced}).
-On the gastruloids, \texttt{DeCovarT} separates the three cell types of the
-paraxial mesoderm at 96\,h with the lowest error among the methods compared.
-With a reference from mouse embryos, which does not match the bulk samples, its
-error at 72 and 96\,h rises about ninefold.
 
 \section{Methods}
 \label{sec:methods}
@@ -930,7 +923,10 @@ Their annotation is used at two resolutions: 8 broad cell types, or 16 fine ones
 that separate sister cell types, such as CD4\(^{+}\) T and regulatory T cells.
 The design crosses these resolutions with three compositions (balanced, tumour
 cells at 0.70, CD4 T cells at 0.70) and \(n\in\{250,1000,4000\}\) cells: 18
-scenarios of 100 bulk samples, on 500 genes that pass the omnibus test.
+scenarios of 100 bulk samples, on the 500 best-ranked genes that pass the
+omnibus test.
+Computing time sets this number and the grid of \(\lambda\) (Supplementary
+Appendix~\ref{SI-app:simbu-design}).
 The bulk samples are drawn from the cells of the reference, which is thus exact
 (\(c_{i}=\phi_{i}=n\)), and one global signature per cell type ignores the
 variability between patients (see \emph{Extensions} in
@@ -1209,7 +1205,15 @@ biological context carries (Figure~\ref{fig:gastruloid}j)
 With the atlas classes that match gastruloid cell types, the error of
 \texttt{DeCovarT}, computed on one set of classes for the two references, stays
 at 0.023 at 48\,h, but rises from 0.051 to 0.48 at 72\,h and from 0.036 to 0.31
-at 96\,h.
+at 96\,h.\footnote{With every atlas class instead, the likelihood has several
+maxima, up to 747 log-likelihood units apart: one start is not enough, and we
+restarted each fit until none improved.
+The fits with the matched reference and those of Figures~\ref{fig:bivariate} and
+\ref{fig:simbu} are not affected.
+On patients absent from the reference, the default start missed a higher maximum
+in 12 of 1,200 fits, which changes the RMSE by \(10^{-4}\) at most
+(Supplementary Appendices~\ref{SI-app:optim-solvers} and
+\ref{SI-app:gastruloid-panels}).}
 The lowest errors are then 0.18 at 72\,h (robust regression) and 0.29 at 96\,h
 (\texttt{ReDeconv}).
 No estimator therefore makes up for a reference that does not match the
@@ -1230,6 +1234,9 @@ of a cell type.
   \par\smallskip
   {\footnotesize Alt text: \altGastruloid\par}
 \end{figure*}
+\todo[inline]{[CHECK] Figure~\ref{fig:gastruloid}, last panel: replace the
+intervals by those of the two-level model with checked integrals, once the runs
+with the three references are back from the cluster.}
 
 \section{Discussion}
 \label{sec:discussion}
@@ -1245,7 +1252,7 @@ the variable expression of a major one.
 Beyond these two corrections, the estimated compositions can feed models that
 predict an outcome, such as the response to a treatment, survival or a
 developmental fate, which makes deconvolution a translational tool: it turns
-bulk RNA-seq cohorts into prognostic markers that can be used in practice
+bulk RNA-seq cohorts into prognostic markers
 \cite{daiGuideTranscriptomicDeconvolution2025}.
 % Dai et al. 2026, p. 11
 The likelihood is what attaches an interval to each cell-type proportion.
@@ -1307,19 +1314,14 @@ the bulks, the asymptotic variance of the composition becomes
 the estimated signatures and \(\mathbf{R}\) their cross-information with the
 composition in the bulk likelihood
 \cite{murphyEstimationInferenceTwoStep1985}.\footnote{Full-information maximum
-likelihood would estimate the signatures and the compositions jointly.
-It is costly, the reason Blanchard gave for a two-step procedure
-\cite{blanchardProductionInventoryBehavior1983}, and it needs a joint law of
-the cell-type profiles and of the measurement errors of both steps
-\cite{murphyEstimationInferenceTwoStep1985}, which is harder to write across
-platforms, and at least a rough number of cells in the bulk.}
+likelihood would estimate both steps jointly, but it is costly
+\cite{blanchardProductionInventoryBehavior1983} and needs the number of cells in
+the bulk (Supplementary Appendix~\ref{SI-app:fiml}).}
 % Murphy and Topel 1985, reprint pp. 88-89 (Blanchard 1983, p. 307, quoted);
 % Theorem 1, eq. 15, p. 92; Section 5.1, eqs. 33-34 with R4 = 0, p. 95
 The added term is positive semi-definite, so ignoring it narrows the
-intervals.\footnote{When both steps use the same sample, the correction can
-be negative; instrumental variables and two-stage least squares are special
-cases of that setting \cite{murphyEstimationInferenceTwoStep1985}.}
-% Murphy and Topel 1985, Theorem 2, eq. 24, pp. 93-94; chk: V65a, V65b
+intervals (Supplementary Appendix~\ref{SI-app:murphy-topel}).
+% chk: V65a, V65b
 The term shrinks with the number \(C_{j}\) of reference cells of each type,
 whereas \(\mathbf{I}^{-1}\) shrinks with the number \(n_{i}\) of cells summed
 in the bulk.
@@ -1394,8 +1396,6 @@ Aligning an unpaired reference, such as an embryo atlas, onto the biological
 context of the bulk samples before deconvolution is a further extension
 (Section~\ref{sec:res-gastruloid} and Supplementary
 Appendix~\ref{SI-app:distant-reference}).
-Such replicates would also add a random effect per donor to the simulation
-above (Supplementary Appendix~\ref{SI-app:perspectives}).
 Instead of selecting \(\lambda\), a robust variance could absorb a misspecified
 covariance: the plug-in sandwich estimator, or its HC3 jackknife correction
 \cite{mackinnonJackKniefeEstimator1985,%
@@ -1413,10 +1413,8 @@ valid coverage
 approximations are mean-field: they factorise the approximate posterior into
 independent blocks, for example a Gaussian with diagonal covariance, and so
 ignore the correlations between parameters
-\cite{bleiVariationalInferenceReview2017}.
-This is the likely reason why the variational Fisher information underestimates
-the variance of the Poisson-log-normal estimators
-\cite{batardiereEvaluatingParameterUncertainty2024}.}
+\cite{bleiVariationalInferenceReview2017}, the likely reason why their variances
+are too small.}
 % Batardiere et al. 2024, pp. 1, 3-4, 7 (diagonal surrogate) and 20
 
 \textbf{Real bulk samples of known composition.}
@@ -1428,11 +1426,9 @@ include that gap.
 
 \textbf{Time courses.}
 A single deconvolution gives a static snapshot, whereas developing tissues and
-tumours change their composition over time, under developmental programmes,
-environmental pressure or treatment.
+tumours change their composition over time.
 Time-series deconvolution could therefore follow how the cell-type proportions
-evolve, for example along the gastruloid series of
-Section~\ref{sec:res-gastruloid}.
+evolve.
 However, such models must handle non-linear dynamics and the variability of
 longitudinal samples \cite{daiGuideTranscriptomicDeconvolution2025}.
 % Dai et al. 2026, p. 15
@@ -1454,9 +1450,8 @@ each cell type in each bulk sample in closed form (Supplementary
 Appendix~\ref{SI-app:wiener-blend}).
 
 \textbf{Other molecular layers.}
-Other molecular layers could constrain the composition.
 Cell-type atlases of DNA methylation or chromatin accessibility (ATAC-seq)
-could add epigenetic signatures to the transcriptomic ones
+could constrain the composition with epigenetic signatures
 \cite{daiGuideTranscriptomicDeconvolution2025}.
 % Dai et al. 2026, p. 15-16
 Proteomic profiles could likewise add the protein layer, although cell-type
