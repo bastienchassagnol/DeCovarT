@@ -106,8 +106,12 @@ test_that("fisher_split rotates the tangent blocks with the basis", {
   default <- fisher_split(p, mu, r, "single_cell", 100)
   rotated <- fisher_split(p, mu, r, "single_cell", 100, basis = b)
   q <- crossprod(helmert_basis(3), b)
-  expect_equal(rotated$tangent$total, crossprod(q, default$tangent$total %*% q),
-    tolerance = 1e-10, ignore_attr = TRUE)
+  expect_equal(
+    rotated$tangent$total,
+    crossprod(q, default$tangent$total %*% q),
+    tolerance = 1e-10,
+    ignore_attr = TRUE
+  )
   expect_equal(rotated$f_cov, default$f_cov, tolerance = 1e-12)
   expect_error(
     fisher_split(p, mu, r, "single_cell", 100, basis = b * 2),

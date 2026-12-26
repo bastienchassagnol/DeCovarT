@@ -21,7 +21,9 @@
   }
   if (nrow(x) < min_cells || ncol(x) < 2L) {
     stop(
-      "`x` needs at least ", min_cells, " cells (rows) and 2 genes (columns).",
+      "`x` needs at least ",
+      min_cells,
+      " cells (rows) and 2 genes (columns).",
       call. = FALSE
     )
   }
@@ -169,7 +171,9 @@ heldout_gaussian_logscore <- function(mu, sigma, x_test) {
     return(-Inf)
   }
   z <- backsolve(chol_sigma, t(x_test) - as.numeric(mu), transpose = TRUE)
-  mean(-0.5 * (g * log(2 * pi) + 2 * sum(log(diag(chol_sigma))) + colSums(z * z)))
+  mean(
+    -0.5 * (g * log(2 * pi) + 2 * sum(log(diag(chol_sigma))) + colSums(z * z))
+  )
 }
 
 # ==========================================================================
@@ -253,8 +257,11 @@ estimate_covariance_shrinkage <- function(
   }
   if (n - ceiling(n / n_folds) < 3L) {
     stop(
-      "Training folds need at least 3 cells: lower `n_folds` (", n_folds,
-      ") for n = ", n, " cells.",
+      "Training folds need at least 3 cells: lower `n_folds` (",
+      n_folds,
+      ") for n = ",
+      n,
+      " cells.",
       call. = FALSE
     )
   }
@@ -383,13 +390,17 @@ estimate_covariance_factor <- function(
   g <- ncol(x)
   if (structure == "fixed_loadings") {
     if (is.null(loadings)) {
-      stop("`loadings` is required when structure = \"fixed_loadings\".",
-        call. = FALSE)
+      stop(
+        "`loadings` is required when structure = \"fixed_loadings\".",
+        call. = FALSE
+      )
     }
     loadings <- as.matrix(loadings)
     if (!is.numeric(loadings) || nrow(loadings) != g || anyNA(loadings)) {
-      stop("`loadings` must be a numeric matrix with ncol(`x`) rows.",
-        call. = FALSE)
+      stop(
+        "`loadings` must be a numeric matrix with ncol(`x`) rows.",
+        call. = FALSE
+      )
     }
     q <- ncol(loadings)
     if (!missing(n_factors) && as.integer(n_factors) != q) {
@@ -402,8 +413,7 @@ estimate_covariance_factor <- function(
     q <- as.integer(n_factors)
   }
   if (length(q) != 1L || is.na(q) || q < 1L || q >= g) {
-    stop("`n_factors` must be an integer in [1, ncol(`x`) - 1].",
-      call. = FALSE)
+    stop("`n_factors` must be an integer in [1, ncol(`x`) - 1].", call. = FALSE)
   }
   if (structure != "fixed_loadings") {
     q_max <- max_latent_dimension(
@@ -412,11 +422,20 @@ estimate_covariance_factor <- function(
       n_cells = n
     )
     if (q > q_max) {
-      stop(sprintf(paste0(
-        "`n_factors` = %d exceeds the largest identifiable dimension %d ",
-        "(G = %d genes, %s residual, %d cells: see max_latent_dimension())."
-      ), q, q_max, g, if (structure == "isotropic") "isotropic" else "diagonal", n),
-      call. = FALSE)
+      stop(
+        sprintf(
+          paste0(
+            "`n_factors` = %d exceeds the largest identifiable dimension %d ",
+            "(G = %d genes, %s residual, %d cells: see max_latent_dimension())."
+          ),
+          q,
+          q_max,
+          g,
+          if (structure == "isotropic") "isotropic" else "diagonal",
+          n
+        ),
+        call. = FALSE
+      )
     }
   }
   max_iter <- as.integer(max_iter)
@@ -457,7 +476,11 @@ estimate_covariance_factor <- function(
     bp <- b / psi
     m <- diag(q) + crossprod(b, bp)
     r <- chol((m + t(m)) / 2)
-    list(bp = bp, minv = chol2inv(r), log_det = sum(log(psi)) + 2 * sum(log(diag(r))))
+    list(
+      bp = bp,
+      minv = chol2inv(r),
+      log_det = sum(log(psi)) + 2 * sum(log(diag(r)))
+    )
   }
   loglik_at <- function(w, psi) {
     trace_inv_s <- sum(s_diag / psi) - sum(w$minv * crossprod(w$bp, s %*% w$bp))
@@ -554,11 +577,15 @@ covariance_error <- function(sigma_hat, sigma_true, n_factors = NULL) {
       !identical(dim(sigma_hat), dim(sigma_true)) ||
       ncol(sigma_true) != g
   ) {
-    stop("`sigma_hat` and `sigma_true` must be square matrices of one size.",
-      call. = FALSE)
+    stop(
+      "`sigma_hat` and `sigma_true` must be square matrices of one size.",
+      call. = FALSE
+    )
   }
-  if (!is.null(n_factors) &&
-      (length(n_factors) != 1L || n_factors < 1 || n_factors > g)) {
+  if (
+    !is.null(n_factors) &&
+      (length(n_factors) != 1L || n_factors < 1 || n_factors > g)
+  ) {
     stop("`n_factors` must be NULL or an integer in [1, G].", call. = FALSE)
   }
   sigma_hat <- (sigma_hat + t(sigma_hat)) / 2
@@ -642,8 +669,20 @@ max_latent_dimension <- function(
 }
 
 .mclust_families <- c(
-  "EII", "VII", "EEI", "VEI", "EVI", "VVI",
-  "EEE", "VEE", "EVE", "VVE", "EEV", "VEV", "EVV", "VVV"
+  "EII",
+  "VII",
+  "EEI",
+  "VEI",
+  "EVI",
+  "VVI",
+  "EEE",
+  "VEE",
+  "EVE",
+  "VVE",
+  "EEV",
+  "VEV",
+  "EVV",
+  "VVV"
 )
 
 #' Free parameters and minimum cells of a Celeux-Govaert family
@@ -684,12 +723,22 @@ family_minimum_cells <- function(family, n_genes, n_celltypes, n_cells = NULL) {
   d <- as.integer(n_genes)
   k <- as.integer(n_celltypes)
   beta <- d * (d + 1) / 2
-  parameters <- switch(family,
-    EII = 1, VII = k, EEI = d, VEI = d + k - 1, EVI = k * d - k + 1,
-    VVI = k * d, EEE = beta, VEE = beta + k - 1,
-    EVE = beta + (k - 1) * (d - 1), VVE = beta + (k - 1) * d,
-    EEV = k * beta - (k - 1) * d, VEV = k * beta - (k - 1) * (d - 1),
-    EVV = k * beta - (k - 1), VVV = k * beta
+  parameters <- switch(
+    family,
+    EII = 1,
+    VII = k,
+    EEI = d,
+    VEI = d + k - 1,
+    EVI = k * d - k + 1,
+    VVI = k * d,
+    EEE = beta,
+    VEE = beta + k - 1,
+    EVE = beta + (k - 1) * (d - 1),
+    VVE = beta + (k - 1) * d,
+    EEV = k * beta - (k - 1) * d,
+    VEV = k * beta - (k - 1) * (d - 1),
+    EVV = k * beta - (k - 1),
+    VVV = k * beta
   )
   condition <- if (identical(family, "EEE")) {
     "pooled"
@@ -698,7 +747,8 @@ family_minimum_cells <- function(family, n_genes, n_celltypes, n_cells = NULL) {
   } else {
     "per_type"
   }
-  min_cells <- switch(condition,
+  min_cells <- switch(
+    condition,
     pooled = ceiling(d / k) + 1L,
     per_type = d + 1L,
     diagonal = 2L
@@ -706,7 +756,8 @@ family_minimum_cells <- function(family, n_genes, n_celltypes, n_cells = NULL) {
   feasible <- NA
   if (!is.null(n_cells)) {
     n_cells <- rep_len(as.integer(n_cells), k)
-    feasible <- switch(condition,
+    feasible <- switch(
+      condition,
       pooled = sum(n_cells - 1L) >= d,
       per_type = all(n_cells >= d + 1L),
       diagonal = all(n_cells >= 2L)
@@ -783,9 +834,13 @@ estimate_covariance_family <- function(
   sigma <- if (family %in% c(.mclust_families, "best")) {
     .check_suggested_package("mclust", "estimate_covariance_family")
     candidates <- if (family == "best") .mclust_families else family
-    ok <- vapply(candidates, function(m) {
-      family_minimum_cells(m, n_genes, length(x), n_cells)$feasible
-    }, TRUE)
+    ok <- vapply(
+      candidates,
+      function(m) {
+        family_minimum_cells(m, n_genes, length(x), n_cells)$feasible
+      },
+      TRUE
+    )
     if (!any(ok)) {
       return(NULL)
     }
@@ -794,9 +849,13 @@ estimate_covariance_family <- function(
     # covariances when the variances are large (about 1000 per gene at
     # G = 100): fit on data scaled to unit mean within-type variance, then
     # scale the covariances back. Every family is scale-equivariant.
-    rescale <- sqrt(mean(vapply(x, function(m) {
-      mean(apply(m, 2L, stats::var))
-    }, 1)))
+    rescale <- sqrt(mean(vapply(
+      x,
+      function(m) {
+        mean(apply(m, 2L, stats::var))
+      },
+      1
+    )))
     if (!is.finite(rescale) || rescale <= 0) {
       rescale <- 1
     }
@@ -810,7 +869,10 @@ estimate_covariance_family <- function(
     fits <- lapply(candidates[ok], function(m) {
       fit <- tryCatch(
         suppressWarnings(
-          getExportedValue("mclust", paste0("mstep", m))(data = data / rescale, z = z)
+          getExportedValue("mclust", paste0("mstep", m))(
+            data = data / rescale,
+            z = z
+          )
         ),
         error = function(e) NULL
       )
@@ -819,17 +881,23 @@ estimate_covariance_family <- function(
         return(NULL)
       }
       s <- s * rescale^2
-      ll <- sum(vapply(seq_along(x), function(j) {
-        r <- tryCatch(chol(s[,, j]), error = function(e) NULL)
-        if (is.null(r)) {
-          return(-Inf)
-        }
-        centred <- sweep(x[[j]], 2L, fit$parameters$mean[, j] * rescale)
-        w <- backsolve(r, t(centred), transpose = TRUE)
-        -0.5 * (sum(w^2) + n_cells[[j]] * (2 * sum(log(diag(r))) +
-          n_genes * log(2 * pi)))
-      }, 1))
-      df <- length(x) * n_genes +
+      ll <- sum(vapply(
+        seq_along(x),
+        function(j) {
+          r <- tryCatch(chol(s[,, j]), error = function(e) NULL)
+          if (is.null(r)) {
+            return(-Inf)
+          }
+          centred <- sweep(x[[j]], 2L, fit$parameters$mean[, j] * rescale)
+          w <- backsolve(r, t(centred), transpose = TRUE)
+          -0.5 *
+            (sum(w^2) +
+              n_cells[[j]] * (2 * sum(log(diag(r))) + n_genes * log(2 * pi)))
+        },
+        1
+      ))
+      df <- length(x) *
+        n_genes +
         family_minimum_cells(m, n_genes, length(x))$parameters
       list(sigma = s, model = m, bic = 2 * ll - df * log(nrow(data)))
     })
@@ -863,7 +931,11 @@ estimate_covariance_family <- function(
     }
     lapply(x, function(xj) {
       tryCatch(
-        estimate_covariance_factor(xj, n_factors = n_factors, structure = "isotropic")$sigma,
+        estimate_covariance_factor(
+          xj,
+          n_factors = n_factors,
+          structure = "isotropic"
+        )$sigma,
         error = function(e) NULL
       )
     })
@@ -872,11 +944,15 @@ estimate_covariance_family <- function(
     return(NULL)
   }
   out <- array(unlist(sigma), c(n_genes, n_genes, length(x)))
-  pd <- vapply(seq_along(x), function(j) {
-    s <- out[,, j]
-    !anyNA(s) &&
-      min(eigen(s, symmetric = TRUE, only.values = TRUE)$values) > 0
-  }, TRUE)
+  pd <- vapply(
+    seq_along(x),
+    function(j) {
+      s <- out[,, j]
+      !anyNA(s) &&
+        min(eigen(s, symmetric = TRUE, only.values = TRUE)$values) > 0
+    },
+    TRUE
+  )
   if (!all(pd)) {
     return(NULL)
   }

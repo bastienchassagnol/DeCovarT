@@ -19,15 +19,22 @@ test_that("shrinkage picks the grid maximum and returns an SPD estimate", {
   expect_identical(dim(fit$path), c(51L, 3L))
   # the fast path reproduces the direct Cholesky score
   fit1 <- estimate_covariance_shrinkage(
-    x, "isotropic", lambda_grid = 0.3, seed = 2
+    x,
+    "isotropic",
+    lambda_grid = 0.3,
+    seed = 2
   )
   folds <- withr::with_seed(2, sample(rep_len(seq_len(5L), 200L)))
-  direct <- vapply(1:5, function(k) {
-    tr <- x[folds != k, ]
-    s <- stats::cov(tr)
-    sh <- 0.7 * s + 0.3 * mean(diag(s)) * diag(10)
-    heldout_gaussian_logscore(colMeans(tr), sh, x[folds == k, ])
-  }, numeric(1))
+  direct <- vapply(
+    1:5,
+    function(k) {
+      tr <- x[folds != k, ]
+      s <- stats::cov(tr)
+      sh <- 0.7 * s + 0.3 * mean(diag(s)) * diag(10)
+      heldout_gaussian_logscore(colMeans(tr), sh, x[folds == k, ])
+    },
+    numeric(1)
+  )
   expect_equal(fit1$path$score, mean(direct))
 })
 
@@ -46,13 +53,19 @@ test_that("shrinkage handles n < G and excludes lambda = 0", {
 test_that("isotropic shrinkage preserves the eigenvectors of S", {
   x <- withr::with_seed(4, draw_gaussian(100, ar1(6)))
   fit <- estimate_covariance_shrinkage(
-    x, "isotropic", lambda_grid = 0.4, seed = 1
+    x,
+    "isotropic",
+    lambda_grid = 0.4,
+    seed = 1
   )
   v_s <- eigen(stats::cov(x), symmetric = TRUE)$vectors
   v_fit <- eigen(fit$sigma, symmetric = TRUE)$vectors
   expect_equal(abs(crossprod(v_s, v_fit)), diag(6), tolerance = 1e-8)
   diag_fit <- estimate_covariance_shrinkage(
-    x, "diagonal", lambda_grid = 1, seed = 1
+    x,
+    "diagonal",
+    lambda_grid = 1,
+    seed = 1
   )
   expect_equal(
     diag_fit$sigma,
@@ -82,8 +95,11 @@ test_that("factor analysis recovers the covariance and EM is monotone", {
   expect_lt(covariance_error(fit$sigma, sigma)[["frobenius"]], 0.15)
   expect_true(fit$converged)
   expect_gte(min(diff(fit$loglik_trace)), -1e-8 * abs(fit$loglik))
-  expect_equal(fit$sigma, tcrossprod(fit$loadings) + diag(fit$uniquenesses),
-    ignore_attr = TRUE)
+  expect_equal(
+    fit$sigma,
+    tcrossprod(fit$loadings) + diag(fit$uniquenesses),
+    ignore_attr = TRUE
+  )
   # rotation invariance: B R gives the same sigma
   rot <- qr.Q(qr(matrix(stats::rnorm(4), 2)))
   expect_equal(
@@ -103,7 +119,9 @@ test_that("isotropic and fixed-loadings structures behave", {
   expect_gte(min(diff(iso$loglik_trace)), -1e-8 * abs(iso$loglik))
   expect_equal(unname(iso$uniquenesses[1]), 0.7, tolerance = 0.1)
   fx <- estimate_covariance_factor(
-    x, structure = "fixed_loadings", loadings = b
+    x,
+    structure = "fixed_loadings",
+    loadings = b
   )
   expect_equal(fx$loadings, b, ignore_attr = TRUE)
   expect_gte(min(diff(fx$loglik_trace)), -1e-8 * abs(fx$loglik))
@@ -144,12 +162,22 @@ test_that("estimate_covariance_family returns SPD arrays or NULL", {
   # EDDA: the M-step with known labels equals MclustDA(modelType = "EDDA").
   vee <- estimate_covariance_family(x, "VEE")
   expect_identical(attr(vee, "family"), "VEE")
-  eda <- withr::with_package("mclust", mclust::MclustDA(
-    do.call(rbind, x), rep(1:3, each = 60), G = 1L, modelType = "EDDA",
-    modelNames = "VEE", verbose = FALSE
-  ))
-  expect_equal(vee[,, 2], eda$models[[2]]$parameters$variance$sigma[,, 1],
-    ignore_attr = TRUE)
+  eda <- withr::with_package(
+    "mclust",
+    mclust::MclustDA(
+      do.call(rbind, x),
+      rep(1:3, each = 60),
+      G = 1L,
+      modelType = "EDDA",
+      modelNames = "VEE",
+      verbose = FALSE
+    )
+  )
+  expect_equal(
+    vee[,, 2],
+    eda$models[[2]]$parameters$variance$sigma[,, 1],
+    ignore_attr = TRUE
+  )
   best <- estimate_covariance_family(x, "best")
   expect_true(attr(best, "family") %in% DeCovarT:::.mclust_families)
   # EEV needs C_j >= G + 1; EEE only the pooled rank.
@@ -162,9 +190,12 @@ test_that("estimate_covariance_family is scale-equivariant at large variances", 
   skip_if_not_installed("mclust")
   # mclust's iterative VEE M-step returns non-finite covariances on these
   # data scaled by 1e6 (variances 1e12, G = 30); the estimator rescales.
-  x <- withr::with_seed(4, lapply(1:3, function(j) {
-    matrix(rnorm(50 * 30), 50) %*% diag(seq(1, 2, length.out = 30))
-  }))
+  x <- withr::with_seed(
+    4,
+    lapply(1:3, function(j) {
+      matrix(rnorm(50 * 30), 50) %*% diag(seq(1, 2, length.out = 30))
+    })
+  )
   a <- estimate_covariance_family(x, "VEE")
   b <- estimate_covariance_family(lapply(x, `*`, 1e6), "VEE")
   expect_false(is.null(b))
@@ -198,6 +229,8 @@ test_that("max_latent_dimension gives the Ledermann and PPCA bounds", {
   }
   x <- withr::with_seed(4, matrix(rnorm(50 * 6), 50))
   expect_error(estimate_covariance_factor(x, 4), "identifiable")
-  expect_error(estimate_covariance_factor(x[1:3, ], 3, "isotropic"),
-    "identifiable")
+  expect_error(
+    estimate_covariance_factor(x[1:3, ], 3, "isotropic"),
+    "identifiable"
+  )
 })

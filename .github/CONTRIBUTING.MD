@@ -47,26 +47,19 @@ This package remains the standalone estimator.
 
 ## Pre-commit hooks
 
-DeCovarT uses [pre-commit](https://pre-commit.com) with the R helpers from [{precommit}](https://lorenzwalthert.github.io/precommit/) (same pattern as [ropensci/skimr](https://github.com/ropensci/skimr)). Hooks format R code with [Air](https://posit-dev.github.io/air/), lint with {lintr}, and check parsable R / DESCRIPTION hygiene.
+DeCovarT uses [pre-commit](https://pre-commit.com) to run its hooks before each commit. They format R code with [Air](https://posit-dev.github.io/air/), which also refuses a file that does not parse, and check the vignettes, the bibliography and the LaTeX sources. No hook needs R; `devtools::check()` covers `DESCRIPTION`.
 
 Edit `README.qmd` (not `README.md`). Render locally with `quarto render README.qmd`, then commit both files. Pull requests are checked by `.github/workflows/render-readme.yaml` (stale `README.md` fails the job); pushes to `main` may auto-commit a fresh render.
 
 ### One-time setup
 
-```r
-# install.packages(c("precommit", "lintr"))  # if needed
-precommit::install_precommit()  # installs the pre-commit framework
-precommit::use_precommit()      # wires .git/hooks using .pre-commit-config.yaml
-```
-
-Or from the shell (after `pre-commit` is on `PATH`):
-
 ```bash
+uv tool install pre-commit  # or: pipx install pre-commit
 pre-commit install
 pre-commit run --all-files
 ```
 
-Configuration lives in `.pre-commit-config.yaml` and `.lintr` at the package root.
+Configuration lives in `.pre-commit-config.yaml` at the package root.
 GitHub Actions runs the same hooks on pull requests (see `.github/workflows/pre-commit.yaml`).
 
 ### Optional Cursor / VS Code extension

@@ -30,8 +30,11 @@ test_that("GPCM families respect their volume-shape-orientation constraints", {
   expect_equal(vei$sigma[,, 1], diag(diag(vei$sigma[,, 1])), ignore_attr = TRUE)
   vee <- generate_gpcm_covariances("VEE", 5, 3, volumes = c(1, 2, 3), seed = 6)
   expect_equal(vee$sigma[,, 2], 2 * vee$sigma[,, 1])
-  expect_false(isTRUE(all.equal(vee$sigma[,, 1], diag(diag(vee$sigma[,, 1])),
-    check.attributes = FALSE)))
+  expect_false(isTRUE(all.equal(
+    vee$sigma[,, 1],
+    diag(diag(vee$sigma[,, 1])),
+    check.attributes = FALSE
+  )))
   for (fam in c("VII", "VEI", "VVI", "EEE", "VEE", "EEV", "VVE")) {
     g <- generate_gpcm_covariances(fam, 6, 3, seed = 5)
     for (j in 1:3) {
@@ -114,8 +117,24 @@ test_that("the f_cov perturbation fixes S_W(p0) and reaches the target", {
     }
   }
   # Tangent mean information is fixed in t; covariance information is K t^2.
-  a <- perturb_covariances_fcov(s, mu, p0, modes$modes, modes$loadings, 0.05, 100)
-  b <- perturb_covariances_fcov(s, mu, p0, modes$modes, modes$loadings, 0.25, 100)
+  a <- perturb_covariances_fcov(
+    s,
+    mu,
+    p0,
+    modes$modes,
+    modes$loadings,
+    0.05,
+    100
+  )
+  b <- perturb_covariances_fcov(
+    s,
+    mu,
+    p0,
+    modes$modes,
+    modes$loadings,
+    0.25,
+    100
+  )
   fa <- fisher_split(p0, mu, a$sigma, "single_cell", 100)
   fb <- fisher_split(p0, mu, b$sigma, "single_cell", 100)
   expect_equal(fa$tangent$mean, fb$tangent$mean)
@@ -130,7 +149,15 @@ test_that("the f_cov perturbation fixes S_W(p0) and reaches the target", {
     s / 100,
     ignore_attr = TRUE
   )
-  big <- perturb_covariances_fcov(s / 5000, mu, p0, modes$modes, modes$loadings, 0.5, 1e4)
+  big <- perturb_covariances_fcov(
+    s / 5000,
+    mu,
+    p0,
+    modes$modes,
+    modes$loadings,
+    0.5,
+    1e4
+  )
   expect_false(big$admissible)
   expect_null(big$sigma)
 })
@@ -187,7 +214,9 @@ test_that("hierarchical_eev_design reaches its information targets", {
   spectra <- apply(d$sigma, 3L, function(s) {
     sort(eigen(s, symmetric = TRUE, only.values = TRUE)$values)
   })
-  for (j in 2:4) expect_equal(spectra[, j], spectra[, 1L], tolerance = 1e-10)
+  for (j in 2:4) {
+    expect_equal(spectra[, j], spectra[, 1L], tolerance = 1e-10)
+  }
   s_w <- apply(d$sigma, c(1L, 2L), mean)
   expect_equal(unname(s_w), diag(d$base_variance), tolerance = 1e-12)
   info <- fisher_split(p0, d$mu, d$sigma, "single_cell", 1000, basis = d$basis)

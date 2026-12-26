@@ -884,8 +884,12 @@ plot_estimate_agreement <- function(data) {
     df <- data[data$page == page, ]
     # Matrix indexing keeps NaN (xtabs() would sum a missing pair to 0).
     methods <- unique(df$a)
-    distance <- matrix(NA_real_, length(methods), length(methods),
-                       dimnames = list(methods, methods))
+    distance <- matrix(
+      NA_real_,
+      length(methods),
+      length(methods),
+      dimnames = list(methods, methods)
+    )
     distance[cbind(df$a, df$b)] <- df$hellinger
     # Ward clustering needs a finite matrix: drop methods without estimates,
     # then greedily the method with the most missing pairs. The dropped
@@ -893,12 +897,17 @@ plot_estimate_agreement <- function(data) {
     clustered <- methods[is.finite(diag(distance))]
     repeat {
       bad <- rowSums(!is.finite(distance[clustered, clustered, drop = FALSE]))
-      if (!any(bad > 0)) break
+      if (!any(bad > 0)) {
+        break
+      }
       clustered <- clustered[-which.max(bad)]
     }
     grey <- setdiff(methods, clustered)
     hc <- if (length(clustered) >= 2L) {
-      stats::hclust(stats::as.dist(distance[clustered, clustered]), method = "ward.D2")
+      stats::hclust(
+        stats::as.dist(distance[clustered, clustered]),
+        method = "ward.D2"
+      )
     }
     ordered <- c(if (is.null(hc)) clustered else clustered[hc$order], grey)
     df$hellinger[!is.finite(df$hellinger)] <- NA_real_
@@ -1077,7 +1086,11 @@ plot_resource <- function(data, metric) {
     ) +
       ggplot2::geom_boxplot(outlier.shape = NA, width = 0.5) +
       ggplot2::geom_point(
-        position = ggplot2::position_jitter(width = 0, height = 0.15, seed = 1L),
+        position = ggplot2::position_jitter(
+          width = 0,
+          height = 0.15,
+          seed = 1L
+        ),
         size = 1,
         alpha = 0.6
       ) +
@@ -1342,7 +1355,11 @@ plot_rmse_overlap_scatter <- function(data) {
     )
     ggplot2::ggplot(
       df,
-      ggplot2::aes(.data$overlap, .data$rmse, colour = .data$covariance_contrast)
+      ggplot2::aes(
+        .data$overlap,
+        .data$rmse,
+        colour = .data$covariance_contrast
+      )
     ) +
       ggplot2::geom_point(size = 1.4, alpha = 0.8) +
       ggplot2::facet_grid(
@@ -1456,7 +1473,11 @@ plot_boundary_lrt <- function(data) {
       size = 0.45,
       linewidth = 0.8
     ) +
-    ggplot2::geom_hline(yintercept = data$level, linetype = 2, colour = "grey30") +
+    ggplot2::geom_hline(
+      yintercept = data$level,
+      linetype = 2,
+      colour = "grey30"
+    ) +
     ggplot2::scale_colour_manual(
       name = "Centroid gap",
       values = gap_palette,
@@ -1473,7 +1494,11 @@ plot_boundary_lrt <- function(data) {
     data$size,
     ggplot2::aes(.data$rho, .data$rate, colour = .data$calibration)
   ) +
-    ggplot2::geom_hline(yintercept = data$level, linetype = 2, colour = "grey30") +
+    ggplot2::geom_hline(
+      yintercept = data$level,
+      linetype = 2,
+      colour = "grey30"
+    ) +
     ggplot2::geom_pointrange(
       ggplot2::aes(ymin = .data$lower, ymax = .data$upper),
       position = dodge,

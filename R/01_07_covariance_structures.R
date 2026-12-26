@@ -110,7 +110,10 @@ rotate_subspace <- function(
   if (n_free < d) {
     stop("Not enough dimensions left for the rotated subspace.", call. = FALSE)
   }
-  q <- .with_optional_seed(seed, .random_orthonormal(nrow(u), d, cbind(u, avoid)))
+  q <- .with_optional_seed(
+    seed,
+    .random_orthonormal(nrow(u), d, cbind(u, avoid))
+  )
   u %*% diag(cos(angles), d) + q %*% diag(sin(angles), d)
 }
 
@@ -177,12 +180,20 @@ generate_gpcm_covariances <- function(
   }
   .with_optional_seed(seed, {
     letters3 <- strsplit(family, "")[[1L]]
-    vol <- if (letters3[[1L]] == "E") rep(volumes[[1L]], n_celltypes) else volumes
+    vol <- if (letters3[[1L]] == "E") {
+      rep(volumes[[1L]], n_celltypes)
+    } else {
+      volumes
+    }
     shapes <- switch(
       EXPR = letters3[[2L]],
       I = matrix(1, n_genes, n_celltypes),
       E = matrix(draw_shape(), n_genes, n_celltypes),
-      V = vapply(seq_len(n_celltypes), function(j) draw_shape(), numeric(n_genes))
+      V = vapply(
+        seq_len(n_celltypes),
+        function(j) draw_shape(),
+        numeric(n_genes)
+      )
     )
     shared_d <- .random_orthonormal(n_genes, n_genes)
     orientation <- lapply(seq_len(n_celltypes), function(j) {
@@ -263,7 +274,10 @@ generate_block_covariance <- function(
     r <- ifelse(same, within[[j]], 0)
     diag(r) <- 1
     if (min(eigen(r, symmetric = TRUE, only.values = TRUE)$values) <= 0) {
-      stop("`within` gives a covariance that is not positive definite.", call. = FALSE)
+      stop(
+        "`within` gives a covariance that is not positive definite.",
+        call. = FALSE
+      )
     }
     sigma[,, j] <- variance * r
   }
@@ -331,15 +345,27 @@ generate_factor_covariances <- function(
   n_factors <- as.integer(n_factors)
   factor_variances <- rep_len(as.numeric(factor_variances), n_factors)
   angle <- rep_len(as.numeric(angle), n_celltypes - 1L)
-  if (residual_variance <= 0 || any(factor_variances < 0) || size_variance < 0) {
-    stop("Variances must be nonnegative and the residual positive.", call. = FALSE)
+  if (
+    residual_variance <= 0 || any(factor_variances < 0) || size_variance < 0
+  ) {
+    stop(
+      "Variances must be nonnegative and the residual positive.",
+      call. = FALSE
+    )
   }
   d_max <- max_latent_dimension(n_genes, residual = "diagonal")
   if (is.na(n_factors) || n_factors < 1L || n_factors > d_max) {
-    stop(sprintf(paste0(
-      "`n_factors` must be in [1, %d]: the Ledermann bound for G = %d genes ",
-      "(see max_latent_dimension())."
-    ), d_max, n_genes), call. = FALSE)
+    stop(
+      sprintf(
+        paste0(
+          "`n_factors` must be in [1, %d]: the Ledermann bound for G = %d genes ",
+          "(see max_latent_dimension())."
+        ),
+        d_max,
+        n_genes
+      ),
+      call. = FALSE
+    )
   }
   size_dirs <- sweep(mu, 2L, sqrt(colSums(mu^2)), "/")
   if (n_genes - qr(size_dirs)$rank < 2L * n_factors) {
@@ -347,9 +373,12 @@ generate_factor_covariances <- function(
   }
   subspaces <- .with_optional_seed(seed, {
     u1 <- .random_orthonormal(n_genes, n_factors, size_dirs)
-    c(list(u1), lapply(angle, function(a) {
-      rotate_subspace(u1, a, avoid = size_dirs)
-    }))
+    c(
+      list(u1),
+      lapply(angle, function(a) {
+        rotate_subspace(u1, a, avoid = size_dirs)
+      })
+    )
   })
   empty <- array(0, c(n_genes, n_genes, n_celltypes))
   size <- biological <- residual <- empty
@@ -447,7 +476,9 @@ perturb_covariances_fcov <- function(
   }
   if (is.null(modes) || is.null(loadings)) {
     drawn <- fcov_modes(base, p0, n_modes = n_modes, seed = seed)
-    if (is.null(modes)) modes <- drawn$modes
+    if (is.null(modes)) {
+      modes <- drawn$modes
+    }
     if (is.null(loadings)) loadings <- drawn$loadings
   }
   loadings <- as.matrix(loadings)
@@ -467,14 +498,26 @@ perturb_covariances_fcov <- function(
   t_max <- Inf
   for (j in seq_len(n_celltypes)) {
     d <- Reduce(`+`, Map(function(e, a) a * e, modes, loadings[j, ]))
-    lam <- min(eigen(root %*% d %*% root, symmetric = TRUE, only.values = TRUE)$values)
+    lam <- min(
+      eigen(root %*% d %*% root, symmetric = TRUE, only.values = TRUE)$values
+    )
     if (lam < 0) t_max <- min(t_max, -1 / lam)
   }
-  at_one <- fisher_split(p0, mu, build(min(1, 0.5 * t_max)), "single_cell", n_cells)
+  at_one <- fisher_split(
+    p0,
+    mu,
+    build(min(1, 0.5 * t_max)),
+    "single_cell",
+    n_cells
+  )
   scale_back <- min(1, 0.5 * t_max)
   m_trace <- sum(diag(at_one$tangent$mean))
   k_trace <- sum(diag(at_one$tangent$cov)) / scale_back^2
-  t_star <- if (target == 0) 0 else sqrt(target * m_trace / ((1 - target) * k_trace))
+  t_star <- if (target == 0) {
+    0
+  } else {
+    sqrt(target * m_trace / ((1 - target) * k_trace))
+  }
   admissible <- t_star <= safety * t_max
   sigma <- if (admissible) build(t_star) else NULL
   f_cov <- if (admissible) {
@@ -582,7 +625,8 @@ fcov_modes <- function(
     loadings <- if (n_modes <= ncol(complement)) {
       complement[, seq_len(n_modes), drop = FALSE]
     } else {
-      complement %*% matrix(stats::rnorm(ncol(complement) * n_modes), ncol(complement))
+      complement %*%
+        matrix(stats::rnorm(ncol(complement) * n_modes), ncol(complement))
     }
   })
   list(modes = modes, loadings = loadings)
@@ -686,7 +730,9 @@ hierarchical_eev_design <- function(
   if (length(g) != 1L || is.na(g) || g < 4L || g %% 4L != 0L) {
     stop("`n_genes` must be a multiple of 4.", call. = FALSE)
   }
-  if (delta <= 0 || delta >= 1) stop("`delta` must lie in (0, 1).", call. = FALSE)
+  if (delta <= 0 || delta >= 1) {
+    stop("`delta` must lie in (0, 1).", call. = FALSE)
+  }
   if (length(f_target) != 2L || any(f_target <= 0 | f_target >= 1)) {
     stop("`f_target` needs two shares in (0, 1).", call. = FALSE)
   }
@@ -706,7 +752,9 @@ hierarchical_eev_design <- function(
   # Orbit m = {2m - 1, 2m, 2m - 1 + h, 2m + h}.
   n_orbits <- g %/% 4L
   orbit <- rep(rep(seq_len(n_orbits), each = 2L), 2L)
-  levels <- exp(seq(log(variance_range[[1L]]), log(variance_range[[2L]]),
+  levels <- exp(seq(
+    log(variance_range[[1L]]),
+    log(variance_range[[2L]]),
     length.out = n_orbits
   ))
   base <- levels[orbit]
@@ -715,7 +763,8 @@ hierarchical_eev_design <- function(
   signs <- c(1, -1, 1, -1)
   modes <- list(h1, h1, h2, h2)
   for (j in 1:4) {
-    eev[,, j] <- kappa * (root * t(root * (diag(g) + signs[[j]] * delta * modes[[j]])))
+    eev[,, j] <- kappa *
+      (root * t(root * (diag(g) + signs[[j]] * delta * modes[[j]])))
   }
   basis <- cbind(
     b1 = c(1, -1, 0, 0) / sqrt(2),
@@ -737,7 +786,9 @@ hierarchical_eev_design <- function(
   # one spread per pair, so both pairs reach rho_children.
   spread <- vapply(
     list(d1, d2),
-    function(d) 2 * sqrt(.pop_var(d) / 2 * (1 + rho_children) / (1 - rho_children)),
+    function(d) {
+      2 * sqrt(.pop_var(d) / 2 * (1 + rho_children) / (1 - rho_children))
+    },
     numeric(1)
   )
   m_a <- c(rep(spread[[1L]], h), rep(0, h))
@@ -748,17 +799,25 @@ hierarchical_eev_design <- function(
     CT3 = m_b + d2 / sqrt(2),
     CT4 = m_b - d2 / sqrt(2)
   )
-  k <- stats::qnorm(tail_probability / (g * 4 * n_reference), lower.tail = FALSE)
+  k <- stats::qnorm(
+    tail_probability / (g * 4 * n_reference),
+    lower.tail = FALSE
+  )
   sd_max <- sqrt(kappa * max(base))
   shift <- max(0, max(k * sd_max - mu))
   mu <- mu + shift
   sigma <- eev
   if (identical(family, "EEE")) {
     if (is.null(p_true) || length(p_true) != 4L) {
-      stop("The matched EEE family needs `p_true` (four entries).", call. = FALSE)
+      stop(
+        "The matched EEE family needs `p_true` (four entries).",
+        call. = FALSE
+      )
     }
     common <- .mixture_covariance(as.numeric(p_true), eev)
-    for (j in 1:4) sigma[,, j] <- common
+    for (j in 1:4) {
+      sigma[,, j] <- common
+    }
   }
   genes <- sprintf("g%03d", seq_len(g))
   dimnames(mu) <- list(genes, colnames(mu))
@@ -774,10 +833,17 @@ hierarchical_eev_design <- function(
     information_mean = stats::setNames(information_mean, c("b1", "b2")),
     information_cov = information_cov,
     settings = list(
-      n_genes = g, delta = delta, kappa = kappa, n0 = n0,
-      f_target = f_target, rho_children = rho_children, family = family,
-      p_true = p_true, tail_probability = tail_probability,
-      n_reference = n_reference, positivity_k = k
+      n_genes = g,
+      delta = delta,
+      kappa = kappa,
+      n0 = n0,
+      f_target = f_target,
+      rho_children = rho_children,
+      family = family,
+      p_true = p_true,
+      tail_probability = tail_probability,
+      n_reference = n_reference,
+      positivity_k = k
     )
   )
 }

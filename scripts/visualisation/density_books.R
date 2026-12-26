@@ -825,7 +825,8 @@ plot_loglik_rgl <- function(data) {
   keep <- layout$proportions == "balanced"
   if (identical(figure, "fig07")) {
     # One scenario per family and rho12: barycentre C1, n = 1000, G = 80.
-    keep <- layout$composition == "C1" & layout$n_cells == 1000 &
+    keep <- layout$composition == "C1" &
+      layout$n_cells == 1000 &
       layout$n_genes == 80
   }
   if (identical(figure, "fig06")) {
@@ -1267,25 +1268,25 @@ plot_pairwise_distances <- function(data, figure) {
         share = share[seq_len(min(10L, length(share)))]
       ),
       projection = dplyr::bind_rows(
-      tibble::tibble(
-        page = page,
-        method = sprintf(
-          "PCA (%.0f%% + %.0f%% of the variance)",
-          100 * share[[1L]],
-          100 * share[[2L]]
+        tibble::tibble(
+          page = page,
+          method = sprintf(
+            "PCA (%.0f%% + %.0f%% of the variance)",
+            100 * share[[1L]],
+            100 * share[[2L]]
+          ),
+          cell_type = class,
+          dim_1 = pca$x[, 1L],
+          dim_2 = pca$x[, 2L]
         ),
-        cell_type = class,
-        dim_1 = pca$x[, 1L],
-        dim_2 = pca$x[, 2L]
-      ),
-      tibble::tibble(
-        page = page,
-        method = "MclustDR (means and covariances)",
-        cell_type = class,
-        dim_1 = dr$dir[, 1L],
-        dim_2 = dr$dir[, 2L]
+        tibble::tibble(
+          page = page,
+          method = "MclustDR (means and covariances)",
+          cell_type = class,
+          dim_1 = dr$dir[, 1L],
+          dim_2 = dr$dir[, 2L]
+        )
       )
-    )
     )
   })
   projections <- dplyr::bind_rows(lapply(pieces, `[[`, "projection"))
@@ -1421,7 +1422,10 @@ plot_latent_projections <- function(data) {
   config <- benchmark$config
   centroids <- intersect(c("small_CLD", "large_CLD"), config$centroids)
   laws <- c("population (fig02)" = "quadratic", "single cell" = "linear")
-  settings <- list("rho = (0, 0)" = c(0, 0), "rho = (-0.8, +0.8)" = c(-0.8, 0.8))
+  settings <- list(
+    "rho = (0, 0)" = c(0, 0),
+    "rho = (-0.8, +0.8)" = c(-0.8, 0.8)
+  )
   values <- if (identical(kind, "mean_shift")) {
     seq(0, 0.98, by = 0.02)
   } else {
@@ -1556,7 +1560,10 @@ plot_loglik_slices <- function(data) {
         linetype = 3
       ) +
       ggplot2::geom_vline(xintercept = p_star, linetype = 2, colour = "white") +
-      ggplot2::facet_grid(ggplot2::vars(.data$setting), ggplot2::vars(.data$model)) +
+      ggplot2::facet_grid(
+        ggplot2::vars(.data$setting),
+        ggplot2::vars(.data$model)
+      ) +
       ggplot2::scale_fill_viridis_c(
         name = "log10(L / max L)",
         limits = c(.loglik_floor, 0),
@@ -1616,7 +1623,11 @@ plot_loglik_slices <- function(data) {
         local,
         ggplot2::aes(.data$value, .data$p1_max, colour = .data$model)
       ) +
-        ggplot2::geom_hline(yintercept = p_star, linetype = 2, colour = "grey40") +
+        ggplot2::geom_hline(
+          yintercept = p_star,
+          linetype = 2,
+          colour = "grey40"
+        ) +
         ggplot2::geom_vline(
           data = truth_rho,
           ggplot2::aes(xintercept = .data$rho),
@@ -1627,7 +1638,10 @@ plot_loglik_slices <- function(data) {
         ggplot2::facet_grid(cols = ggplot2::vars(.data$setting)) +
         ggplot2::scale_colour_manual(
           name = NULL,
-          values = c("population (fig02)" = "#7B3294", "single cell" = "#009E73")
+          values = c(
+            "population (fig02)" = "#7B3294",
+            "single cell" = "#009E73"
+          )
         ) +
         ggplot2::coord_cartesian(ylim = c(0, 1)) +
         ggplot2::labs(
