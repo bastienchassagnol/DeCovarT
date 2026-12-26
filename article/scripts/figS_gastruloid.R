@@ -615,6 +615,7 @@ panel_enrichment <- ggplot(en_data, aes(mlog, label, colour = database)) +
   scale_colour_manual(values = db_colours, name = NULL) +
   scale_shape_manual(values = c(ORA = 16, GSEA = 17), name = NULL) +
   scale_x_continuous(expand = expansion(mult = c(0, 0.05))) +
+  guides(shape = guide_legend(order = 1), colour = guide_legend(order = 2)) +
   facet_grid(theme ~ ., scales = "free_y", space = "free_y", switch = "y") +
   labs(x = expression("−" * log[10] ~ "BH-adjusted" ~ italic(p)), y = NULL) +
   theme_slide() +
