@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' ?>
-<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='96.38pt' height='11.34pt' viewBox='0 0 96.38 11.34'>
+<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='34.000mm' height='4.000mm' viewBox='0 0 1927.56 226.77'>
 <g class='svglite'>
 <defs>
   <style type='text/css'><![CDATA[
@@ -21,26 +21,26 @@
 </defs>
 <rect width='100%' height='100%' style='stroke: none; fill: none;'/>
 <defs>
-  <clipPath id='cpMC4wMHw5Ni4zOHwwLjAwfDExLjM0'>
-    <rect x='0.00' y='0.00' width='96.38' height='11.34' />
+  <clipPath id='cpMC4wMHwxOTI3LjU2fDAuMDB8MjI2Ljc3'>
+    <rect x='0.00' y='0.00' width='1927.56' height='226.77' />
   </clipPath>
 </defs>
-<g clip-path='url(#cpMC4wMHw5Ni4zOHwwLjAwfDExLjM0)'>
-<rect x='0.00' y='0.0000000000000018' width='96.38' height='11.34' style='stroke-width: 0.00; stroke: none;' />
-<line x1='1.18' y1='5.67' x2='12.98' y2='5.67' style='stroke-width: 1.17; stroke: #6A3D9A; stroke-linecap: butt;' />
-<line x1='52.32' y1='5.67' x2='64.12' y2='5.67' style='stroke-width: 1.17; stroke: #8C510A; stroke-linecap: butt;' />
-<circle cx='7.08' cy='5.67' r='1.28' style='stroke-width: 0.00; stroke: none; fill: #1C2B24;' />
-<polygon points='58.22,3.68 59.94,6.66 56.50,6.66 ' style='stroke-width: 0.00; stroke: none; fill: #1C2B24;' />
-<text x='15.34' y='7.83' style='font-size: 6.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='3.69px' lengthAdjust='spacingAndGlyphs'>p</text>
-<text x='19.04' y='9.76' style='font-size: 4.20px;fill: #1C2B24; font-family: "Noto Sans";' textLength='2.39px' lengthAdjust='spacingAndGlyphs'>1</text>
-<text x='19.04' y='4.77' style='font-size: 4.20px;fill: #1C2B24; font-family: "Noto Sans";' textLength='2.31px' lengthAdjust='spacingAndGlyphs'>*</text>
-<text x='22.94' y='7.83' style='font-size: 6.00px;fill: #1C2B24; font-family: "DejaVu Sans";' textLength='5.03px' lengthAdjust='spacingAndGlyphs'>=</text>
-<text x='29.48' y='7.83' style='font-size: 6.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='8.48px' lengthAdjust='spacingAndGlyphs'>0.5</text>
-<text x='66.48' y='7.83' style='font-size: 6.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='3.69px' lengthAdjust='spacingAndGlyphs'>p</text>
-<text x='70.17' y='9.76' style='font-size: 4.20px;fill: #1C2B24; font-family: "Noto Sans";' textLength='2.39px' lengthAdjust='spacingAndGlyphs'>1</text>
-<text x='70.17' y='4.77' style='font-size: 4.20px;fill: #1C2B24; font-family: "Noto Sans";' textLength='2.31px' lengthAdjust='spacingAndGlyphs'>*</text>
-<text x='74.08' y='7.83' style='font-size: 6.00px;fill: #1C2B24; font-family: "DejaVu Sans";' textLength='5.03px' lengthAdjust='spacingAndGlyphs'>=</text>
-<text x='80.62' y='7.83' style='font-size: 6.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='11.92px' lengthAdjust='spacingAndGlyphs'>0.85</text>
+<g clip-path='url(#cpMC4wMHwxOTI3LjU2fDAuMDB8MjI2Ljc3)'>
+<rect x='0.00' y='0.00' width='1927.56' height='226.77' style='stroke-width: 0.00; stroke: none;' />
+<line x1='23.60' y1='113.39' x2='259.63' y2='113.39' style='stroke-width: 23.47; stroke: #6A3D9A; stroke-linecap: butt;' />
+<line x1='1046.39' y1='113.39' x2='1282.42' y2='113.39' style='stroke-width: 23.47; stroke: #8C510A; stroke-linecap: butt;' />
+<circle cx='141.62' cy='113.39' r='25.61' style='stroke-width: 0.00; stroke: none; fill: #1C2B24;' />
+<polygon points='1164.40,73.56 1198.89,133.30 1129.92,133.30 ' style='stroke-width: 0.00; stroke: none; fill: #1C2B24;' />
+<text x='306.84' y='156.58' style='font-size: 120.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='73.80px' lengthAdjust='spacingAndGlyphs'>p</text>
+<text x='380.64' y='195.14' style='font-size: 84.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='48.05px' lengthAdjust='spacingAndGlyphs'>1</text>
+<text x='380.64' y='95.47' style='font-size: 84.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='46.28px' lengthAdjust='spacingAndGlyphs'>*</text>
+<text x='458.91' y='156.58' style='font-size: 120.00px;fill: #1C2B24; font-family: "DejaVu Sans";' textLength='100.55px' lengthAdjust='spacingAndGlyphs'>=</text>
+<text x='589.69' y='156.58' style='font-size: 120.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='169.44px' lengthAdjust='spacingAndGlyphs'>0.5</text>
+<text x='1329.62' y='156.58' style='font-size: 120.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='73.80px' lengthAdjust='spacingAndGlyphs'>p</text>
+<text x='1403.42' y='195.14' style='font-size: 84.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='48.05px' lengthAdjust='spacingAndGlyphs'>1</text>
+<text x='1403.42' y='95.47' style='font-size: 84.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='46.28px' lengthAdjust='spacingAndGlyphs'>*</text>
+<text x='1481.69' y='156.58' style='font-size: 120.00px;fill: #1C2B24; font-family: "DejaVu Sans";' textLength='100.55px' lengthAdjust='spacingAndGlyphs'>=</text>
+<text x='1612.48' y='156.58' style='font-size: 120.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='238.08px' lengthAdjust='spacingAndGlyphs'>0.85</text>
 </g>
 </g>
 </svg>

@@ -1,19 +1,10 @@
-# Shared by the compositors of Figure 3 and of its supplementary figure
-# (article/scripts/fig03_simbu_pseudobulk.R, article/scripts/D_simbu_sensitivity.R):
-# options, colours and names of the methods and of the cell types, theme and
-# export. The caller defines `out_dir` and `data_dir`.
+# Shared by the compositors of Figures 3 and 4, of the advanced simulation
+# (SI Appendix C) and of the sensitivity analysis (Appendix D): colours, names and
+# order of the methods and of the cell types, theme and export. The caller defines
+# `out_dir` and `data_dir`.
 
 suppressPackageStartupMessages(library(ggplot2))
 source(file.path("article", "scripts", "panel_data.R"))
-
-arg_value <- function(name, default) {
-  hit <- grep(paste0("^", name, "="), commandArgs(TRUE), value = TRUE)
-  if (length(hit)) {
-    strsplit(sub("^[^=]*=", "", hit[[1L]]), ",")[[1L]]
-  } else {
-    default
-  }
-}
 
 # --- Vocabulary ----------------------------------------------------------------
 
@@ -51,26 +42,35 @@ lineage_label <- function(type) {
   ifelse(type %in% names(lineage_of), lineage_of[type], type)
 }
 
-# Error model of each method, its group label and its hue, as in Figure 4j.
+# Error model of each method, its group label and its hue. The rows of a figure
+# follow this order from top to bottom: groups from the most to the least
+# structured, then methods by increasing error in Figure 3c. DECALS and lsei have
+# the same estimates in Figures 3 and 4, where they share a row.
 method_model <- c(
-  NNLS = "ls",
-  `lsei, DECALS` = "ls",
-  CIBERSORT = "svr",
-  SCDC = "wls",
-  MuSiC = "wls",
-  RLM = "wls",
-  DWLS = "wls",
-  DeMixSC = "wls",
-  WLS = "wls",
-  GLS = "wls",
-  DICEPro = "semi",
-  `RNA-Sieve` = "ul",
+  BayesPrism = "bayes",
+  MEAD = "gee",
+  DeCovarT = "hvr",
   ReDeconv = "ul",
   `Diagonal likelihood` = "ul",
-  DeCovarT = "hvr",
-  MEAD = "gee",
-  BayesPrism = "bayes"
+  `RNA-Sieve` = "ul",
+  DICEPro = "semi",
+  CIBERSORT = "svr",
+  GLS = "wls",
+  WLS = "wls",
+  DeMixSC = "wls",
+  DWLS = "wls",
+  RLM = "wls",
+  MuSiC = "wls",
+  SCDC = "wls",
+  NNLS = "ls",
+  `lsei, DECALS` = "ls",
+  lsei = "ls",
+  DECALS = "ls"
 )
+in_order <- function(methods) {
+  stopifnot(methods %in% names(method_model))
+  intersect(names(method_model), methods)
+}
 model_short <- c(
   ls = "least squares",
   wls = "weighted or\ngeneralised\nleast squares",
@@ -81,7 +81,7 @@ model_short <- c(
   gee = "sandwich, GEE",
   bayes = "Bayesian"
 )
-interval_methods <- c("DeCovarT", "RNA-Sieve", "MEAD", "BayesPrism")
+interval_methods <- in_order(c("DeCovarT", "RNA-Sieve", "MEAD", "BayesPrism"))
 
 # --- Helpers of the data step --------------------------------------------------
 
@@ -111,22 +111,6 @@ wilson <- function(x, n, level = 0.95) {
     upper = (p + z^2 / (2 * n) + half) / (1 + z^2 / n)
   )
 }
-write_table <- function(x, name) {
-  utils::write.csv(
-    x,
-    file.path(data_dir, paste0(name, ".csv")),
-    row.names = FALSE,
-    fileEncoding = "UTF-8"
-  )
-}
-read_table <- function(name) {
-  utils::read.csv(
-    file.path(data_dir, paste0(name, ".csv")),
-    check.names = FALSE,
-    fileEncoding = "UTF-8"
-  )
-}
-
 # --- House style (as article/scripts/fig02_bivariate_single_cell.R) -----------
 
 colour_ink <- "#1c2b24"
@@ -168,23 +152,7 @@ marquee_text <- function(size = pt, ...) {
   )
 }
 save_panel <- function(plot, name, width_mm, height_mm) {
-  svg <- file.path(out_dir, paste0("panel_", name, ".svg"))
-  pdf <- sub("\\.svg$", ".pdf", svg)
-  save_svg(svg, plot, width_mm, height_mm)
-  status <- system2(
-    Sys.which("inkscape"),
-    c(
-      shQuote(svg),
-      "--export-type=pdf",
-      paste0("--export-filename=", shQuote(pdf))
-    ),
-    stdout = FALSE,
-    stderr = FALSE
-  )
-  if (status != 0L || !file.exists(pdf)) {
-    stop("Inkscape failed on ", svg)
-  }
-  invisible(pdf)
+  save_svg_pdf(plot, name, width_mm, height_mm, dir = out_dir)
 }
 model_colours <- stats::setNames(
   colorspace::qualitative_hcl(length(model_short), "Dark 3"),

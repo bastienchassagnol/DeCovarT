@@ -1,0 +1,19 @@
+"G","rho","contrast","bayes","overlap"
+40,0.99,"parents (lineage A vs B)",0,0
+40,0.99,"CT3 vs CT4",0,0
+40,0.99,"CT1 vs CT2",0,0
+40,0.9,"parents (lineage A vs B)",1e-04,0.232
+40,0.9,"CT3 vs CT4",0,0
+40,0.9,"CT1 vs CT2",0,0
+80,0.99,"parents (lineage A vs B)",0,0
+80,0.99,"CT3 vs CT4",0,0
+80,0.99,"CT1 vs CT2",0,0
+80,0.9,"parents (lineage A vs B)",0,0.1008
+80,0.9,"CT3 vs CT4",0,0
+80,0.9,"CT1 vs CT2",0,0
+160,0.99,"parents (lineage A vs B)",0,0
+160,0.99,"CT3 vs CT4",0,0
+160,0.99,"CT1 vs CT2",0,0
+160,0.9,"parents (lineage A vs B)",0,0.0213
+160,0.9,"CT3 vs CT4",0,0
+160,0.9,"CT1 vs CT2",0,0

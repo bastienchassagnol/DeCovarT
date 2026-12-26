@@ -1,37 +1,41 @@
-# Helpers of the figure compositors.
+# Helpers of the figure compositors (AGENTS.md, Figures).
+#
+# Every compositor runs in two steps, both by default (step=data,draw):
+#   data  reads the global results of the figure (RDS, DVC) and writes the
+#         tables of its panels, article/figs/<figure>/data/<table>.csv (Git)
+#   draw  reads these tables only
+# The caller defines `data_dir`, the folder of the tables.
 
-# Minimal data of a panel, tracked by Git beside its SVG (AGENTS.md, Figures):
-# for each table that a ggplot (or a patchwork of ggplots) or one of its layers
-# maps, the columns named in the mappings and the facets, as <dir>/<name>.csv,
-# then <name>_2.csv, ... Figure 3 and the figure of Appendix D draw from their
-# own tables and do not need it.
-write_panel_data <- function(plot, name, dir) {
-  # Names of an expression, with the strings of .data[["column"]].
-  columns <- function(e) {
-    if (is.call(e)) unlist(lapply(as.list(e), columns)) else as.character(e)
+arg_value <- function(name, default) {
+  hit <- grep(paste0("^", name, "="), commandArgs(TRUE), value = TRUE)
+  if (length(hit)) {
+    strsplit(sub("^[^=]*=", "", hit[[1L]]), ",")[[1L]]
+  } else {
+    default
   }
-  dir.create(dir, recursive = TRUE, showWarnings = FALSE)
-  tables <- lapply(c(plot$patches$plots, list(plot)), function(p) {
-    quos <- c(
-      p$mapping,
-      unlist(lapply(p$layers, `[[`, "mapping"), recursive = FALSE),
-      unlist(p$facet$params[c("facets", "rows", "cols")], recursive = FALSE)
-    )
-    used <- unlist(lapply(quos, function(q) columns(rlang::quo_squash(q))))
-    mapped <- c(list(p$data), lapply(p$layers, `[[`, "data"))
-    mapped <- Filter(function(d) is.data.frame(d) && nrow(d) > 0L, mapped)
-    lapply(mapped, function(d) as.data.frame(d)[intersect(names(d), used)])
-  })
-  tables <- unique(Filter(ncol, unlist(tables, recursive = FALSE)))
-  for (i in seq_along(tables)) {
-    utils::write.csv(
-      tables[[i]],
-      file.path(dir, paste0(name, if (i > 1L) paste0("_", i), ".csv")),
-      row.names = FALSE,
-      fileEncoding = "UTF-8"
-    )
+}
+
+# `digits` rounds the numeric columns of a long table, to keep it small.
+write_table <- function(x, name, digits = NULL) {
+  x <- as.data.frame(x)
+  if (!is.null(digits)) {
+    real <- vapply(x, is.double, NA)
+    x[real] <- lapply(x[real], signif, digits = digits)
   }
-  invisible(tables)
+  dir.create(data_dir, recursive = TRUE, showWarnings = FALSE)
+  utils::write.csv(
+    x,
+    file.path(data_dir, paste0(name, ".csv")),
+    row.names = FALSE,
+    fileEncoding = "UTF-8"
+  )
+}
+read_table <- function(name) {
+  utils::read.csv(
+    file.path(data_dir, paste0(name, ".csv")),
+    check.names = FALSE,
+    fileEncoding = "UTF-8"
+  )
 }
 
 # SVG of a panel. marquee writes glyph outlines, which FreeType fits to whole
@@ -41,7 +45,14 @@ save_svg <- function(svg, plot, width_mm, height_mm, scale = 20) {
   ggplot2::ggsave(
     svg,
     plot,
-    device = \(...) svglite::svglite(..., scaling = scale),
+    # The plotmath symbols otherwise follow the default font of the system.
+    device = \(...) {
+      svglite::svglite(
+        ...,
+        scaling = scale,
+        system_fonts = list(symbol = "DejaVu Sans")
+      )
+    },
     width = scale * width_mm,
     height = scale * height_mm,
     units = "mm",
@@ -56,4 +67,33 @@ save_svg <- function(svg, plot, width_mm, height_mm, scale = 20) {
     lines[[root]]
   )
   writeLines(lines, svg, useBytes = TRUE)
+}
+
+# SVG and PDF of a panel in `dir`. A second attempt: Inkscape sometimes exits
+# early on a busy machine.
+save_svg_pdf <- function(plot, name, width_mm, height_mm, dir) {
+  svg <- file.path(dir, paste0("panel_", name, ".svg"))
+  pdf <- sub("\\.svg$", ".pdf", svg)
+  save_svg(svg, plot, width_mm, height_mm)
+  inkscape <- Sys.which("inkscape")
+  if (!nzchar(inkscape)) {
+    stop("Inkscape is needed to turn ", svg, " into PDF.")
+  }
+  unlink(pdf)
+  for (attempt in 1:2) {
+    status <- system2(
+      inkscape,
+      c(
+        shQuote(svg),
+        "--export-type=pdf",
+        paste0("--export-filename=", shQuote(pdf))
+      ),
+      stdout = FALSE,
+      stderr = FALSE
+    )
+    if (status == 0L && file.exists(pdf)) {
+      return(invisible(pdf))
+    }
+  }
+  stop("Inkscape failed on ", svg)
 }

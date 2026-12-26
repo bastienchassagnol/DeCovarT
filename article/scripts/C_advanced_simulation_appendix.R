@@ -11,69 +11,28 @@
 #      Gaussians (lineages), against G and rho_12.
 #   b  matching the theory: observed RMSE gain GLS / DeCovarT on the two child
 #      contrasts against the Cramer-Rao gain, EEV (and the matched EEE control,
-#      grey crosses), rho_12 = 0.90. Also prints the DECALS / DWLS RMSE ratio
-#      (DECALS is shown only here, in the text).
+#      grey crosses), rho_12 = 0.90.
 #
-# Needs output/C_advanced_simulation/C_advanced_simulation_panel_data.rds (article/scripts/C_advanced_simulation.R)
-# and output/C_advanced_simulation/C_advanced_simulation_benchmark.rds (theta of the six G x rho designs).
+# Two steps, both run by default (step=data,draw; panel_data.R):
+#   data  computes the separability of the six G x rho designs from
+#         output/C_advanced_simulation/C_advanced_simulation_benchmark.rds (DVC)
+#         and writes article/figs/C_advanced_simulation_appendix/data/
+#         separability.csv
+#   draw  reads this table, and those of article/figs/C_advanced_simulation/data
+#         (projection, scenarios, rmse; article/scripts/C_advanced_simulation.R)
 #
 # Build, from the DeCovarT repository root:
 #   Rscript --no-save --no-restore article/scripts/C_advanced_simulation_appendix.R
 #   cd article/scripts && latexmk -lualatex -outdir=../figs C_advanced_simulation_appendix.tex
 #   latexmk -c -outdir=../figs C_advanced_simulation_appendix.tex
 
-suppressMessages({
-  library(ggplot2)
-  library(DeCovarT)
-})
-source(file.path("scripts", "C_advanced_simulation.R")) # C_* constants only
+source(file.path("article", "scripts", "fig03_simbu_style.R"))
 
+steps <- arg_value("step", c("data", "draw"))
 out_dir <- file.path("article", "figs", "C_advanced_simulation_appendix")
-dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
-colour_ink <- "#1c2b24"
-colour_grid <- "#e6e1d8"
-font_family <- "Noto Sans"
-theme_slide <- function(base_size = 7) {
-  theme_minimal(base_size = base_size, base_family = font_family) +
-    theme(
-      panel.grid.minor = element_blank(),
-      panel.grid.major = element_line(colour = colour_grid, linewidth = 0.25),
-      axis.text = element_text(colour = colour_ink),
-      axis.title = element_text(colour = colour_ink),
-      strip.text = element_text(face = "bold", colour = colour_ink),
-      plot.background = element_rect(fill = NA, colour = NA)
-    )
-}
-save_panel <- function(plot, name, width_mm, height_mm) {
-  svg <- file.path(out_dir, paste0("panel_", name, ".svg"))
-  pdf <- sub("\\.svg$", ".pdf", svg)
-  ggsave(
-    svg,
-    plot,
-    device = svglite::svglite,
-    width = width_mm,
-    height = height_mm,
-    units = "mm",
-    bg = "transparent"
-  )
-  status <- system2(
-    Sys.which("inkscape"),
-    c(
-      shQuote(svg),
-      "--export-type=pdf",
-      paste0("--export-filename=", shQuote(pdf))
-    ),
-    stdout = FALSE,
-    stderr = FALSE
-  )
-  if (status != 0L || !file.exists(pdf)) stop("Inkscape failed on ", svg)
-}
+data_dir <- file.path(out_dir, "data")
+dir.create(data_dir, recursive = TRUE, showWarnings = FALSE)
 
-d <- readRDS(file.path(
-  "output",
-  "C_advanced_simulation",
-  "C_advanced_simulation_panel_data.rds"
-))
 contrast_lab <- c(
   b3 = "parents (lineage A vs B)",
   b2 = "CT3 vs CT4",
@@ -86,24 +45,126 @@ sides <- list(
 )
 type_colours <- c(A = "#D55E00", B = "#497DAD", other = "#C9C9C9")
 
+# --- data: separability of the six designs --------------------------------------
+
+if ("data" %in% steps) {
+  pkgload::load_all(".", quiet = TRUE) # overlap_gaussian_mc()
+  b <- readRDS(file.path(
+    "output",
+    "C_advanced_simulation",
+    "C_advanced_simulation_benchmark.rds"
+  ))
+  cfg <- b$config
+  designs <- cfg[
+    cfg$cov_family == "EEV" & cfg$composition == "C1" & cfg$n_cells == 1000L,
+    c("ID", "n_genes", "rho")
+  ]
+  log_mix <- function(x, w, mu, sigma) {
+    # log of sum_j w_j N(x; mu_j, sigma_j), rows of x
+    comps <- vapply(
+      seq_along(w),
+      function(j) {
+        log(w[[j]]) + mvtnorm::dmvnorm(x, mu[, j], sigma[,, j], log = TRUE)
+      },
+      numeric(nrow(x))
+    )
+    if (is.null(dim(comps))) {
+      comps <- matrix(comps, nrow = 1L)
+    }
+    m <- apply(comps, 1L, max)
+    m + log(rowSums(exp(comps - m)))
+  }
+  draw_mix <- function(n, w, mu, sigma) {
+    j <- sample.int(length(w), n, replace = TRUE, prob = w)
+    x <- matrix(0, n, nrow(mu))
+    for (k in unique(j)) {
+      x[j == k, ] <- MASS::mvrnorm(sum(j == k), mu[, k], sigma[,, k])
+    }
+    x
+  }
+  sep <- list()
+  for (i in seq_len(nrow(designs))) {
+    th <- b$theta_true[[designs$ID[[i]]]]
+    for (k in names(sides)) {
+      a_idx <- sides[[k]]$A
+      b_idx <- sides[[k]]$B
+      wa <- rep(1 / length(a_idx), length(a_idx))
+      wb <- rep(1 / length(b_idx), length(b_idx))
+      ma <- th$mu[, a_idx, drop = FALSE]
+      sa <- th$sigma[,, a_idx, drop = FALSE]
+      mb <- th$mu[, b_idx, drop = FALSE]
+      sb <- th$sigma[,, b_idx, drop = FALSE]
+      err <- withr::with_seed(20261211L + i, {
+        xa <- draw_mix(20000L, wa, ma, sa)
+        xb <- draw_mix(20000L, wb, mb, sb)
+        0.5 *
+          (mean(log_mix(xa, wb, mb, sb) > log_mix(xa, wa, ma, sa)) +
+            mean(log_mix(xb, wa, ma, sa) > log_mix(xb, wb, mb, sb)))
+      })
+      # moment-matched Gaussian of each side (exact for one type)
+      mm <- function(w, mu, sigma) {
+        m <- drop(mu %*% w)
+        s <- Reduce(
+          `+`,
+          lapply(seq_along(w), function(j) {
+            w[[j]] * (sigma[,, j] + tcrossprod(mu[, j] - m))
+          })
+        )
+        list(m = m, s = s)
+      }
+      ga <- mm(wa, ma, sa)
+      gb <- mm(wb, mb, sb)
+      ov <- overlap_gaussian_mc(
+        list(
+          p = c(0.5, 0.5),
+          mu = cbind(ga$m, gb$m),
+          sigma = array(c(ga$s, gb$s), c(nrow(ga$s), ncol(ga$s), 2L))
+        ),
+        n_mc = 10000L,
+        seed = 20261211L
+      )$BarOmega
+      sep[[length(sep) + 1L]] <- tibble::tibble(
+        G = designs$n_genes[[i]],
+        rho = designs$rho[[i]],
+        contrast = contrast_lab[[k]],
+        bayes = err,
+        overlap = ov
+      )
+    }
+  }
+  write_table(dplyr::bind_rows(sep), "separability", digits = 6)
+  rm(b)
+}
+if (!"draw" %in% steps) {
+  quit("no")
+}
+
+# --- draw ------------------------------------------------------------------------
+
+appendix_data <- data_dir
+data_dir <- file.path("article", "figs", "C_advanced_simulation", "data")
+projection <- read_table("projection")
+scenarios <- read_table("scenarios")
+rmse <- read_table("rmse")
+data_dir <- appendix_data
 # --- a, left: QDA boundary in the MclustDR plane --------------------------------
 
 grid_pts <- expand.grid(
   dim_1 = seq(
-    min(d$projection$dim_1),
-    max(d$projection$dim_1),
+    min(projection$dim_1),
+    max(projection$dim_1),
     length.out = 200
   ),
   dim_2 = seq(
-    min(d$projection$dim_2),
-    max(d$projection$dim_2),
+    min(projection$dim_2),
+    max(projection$dim_2),
     length.out = 200
   )
 )
 proj <- list()
 bound <- list()
 for (k in names(sides)) {
-  pr <- d$projection
+  pr <- projection
   idx <- as.integer(sub("CT", "", pr$cell_type))
   pr$side <- ifelse(
     idx %in% sides[[k]]$A,
@@ -135,99 +196,15 @@ panel_a1 <- ggplot(proj[order(proj$side != "other"), ], aes(dim_1, dim_2)) +
   scale_colour_manual(values = type_colours) +
   facet_wrap(~contrast, nrow = 1) +
   labs(x = "MclustDR direction 1", y = "direction 2") +
-  theme_slide() +
+  theme_slide(7) +
   theme(legend.position = "none", axis.text = element_blank())
 save_panel(panel_a1, "a_qda", 120, 46)
 
 # --- a, right: Bayes error and overlap by G and rho --------------------------------
 
-b <- readRDS(file.path(
-  "output",
-  "C_advanced_simulation",
-  "C_advanced_simulation_benchmark.rds"
-))
-cfg <- b$config
-designs <- cfg[
-  cfg$cov_family == "EEV" & cfg$composition == "C1" & cfg$n_cells == 1000L,
-  c("ID", "n_genes", "rho")
-]
-log_mix <- function(x, w, mu, sigma) {
-  # log of sum_j w_j N(x; mu_j, sigma_j), rows of x
-  comps <- vapply(
-    seq_along(w),
-    function(j) {
-      log(w[[j]]) + mvtnorm::dmvnorm(x, mu[, j], sigma[,, j], log = TRUE)
-    },
-    numeric(nrow(x))
-  )
-  if (is.null(dim(comps))) {
-    comps <- matrix(comps, nrow = 1L)
-  }
-  m <- apply(comps, 1L, max)
-  m + log(rowSums(exp(comps - m)))
-}
-draw_mix <- function(n, w, mu, sigma) {
-  j <- sample.int(length(w), n, replace = TRUE, prob = w)
-  x <- matrix(0, n, nrow(mu))
-  for (k in unique(j)) {
-    x[j == k, ] <- MASS::mvrnorm(sum(j == k), mu[, k], sigma[,, k])
-  }
-  x
-}
-sep <- list()
-for (i in seq_len(nrow(designs))) {
-  th <- b$theta_true[[designs$ID[[i]]]]
-  for (k in names(sides)) {
-    a_idx <- sides[[k]]$A
-    b_idx <- sides[[k]]$B
-    wa <- rep(1 / length(a_idx), length(a_idx))
-    wb <- rep(1 / length(b_idx), length(b_idx))
-    ma <- th$mu[, a_idx, drop = FALSE]
-    sa <- th$sigma[,, a_idx, drop = FALSE]
-    mb <- th$mu[, b_idx, drop = FALSE]
-    sb <- th$sigma[,, b_idx, drop = FALSE]
-    err <- withr::with_seed(20261211L + i, {
-      xa <- draw_mix(20000L, wa, ma, sa)
-      xb <- draw_mix(20000L, wb, mb, sb)
-      0.5 *
-        (mean(log_mix(xa, wb, mb, sb) > log_mix(xa, wa, ma, sa)) +
-          mean(log_mix(xb, wa, ma, sa) > log_mix(xb, wb, mb, sb)))
-    })
-    # moment-matched Gaussian of each side (exact for one type)
-    mm <- function(w, mu, sigma) {
-      m <- drop(mu %*% w)
-      s <- Reduce(
-        `+`,
-        lapply(seq_along(w), function(j) {
-          w[[j]] * (sigma[,, j] + tcrossprod(mu[, j] - m))
-        })
-      )
-      list(m = m, s = s)
-    }
-    ga <- mm(wa, ma, sa)
-    gb <- mm(wb, mb, sb)
-    ov <- overlap_gaussian_mc(
-      list(
-        p = c(0.5, 0.5),
-        mu = cbind(ga$m, gb$m),
-        sigma = array(c(ga$s, gb$s), c(nrow(ga$s), ncol(ga$s), 2L))
-      ),
-      n_mc = 10000L,
-      seed = 20261211L
-    )$BarOmega
-    sep[[length(sep) + 1L]] <- tibble::tibble(
-      G = designs$n_genes[[i]],
-      rho = designs$rho[[i]],
-      contrast = contrast_lab[[k]],
-      bayes = err,
-      overlap = ov
-    )
-  }
-}
-rm(b)
-sep <- dplyr::bind_rows(sep)
+sep <- read_table("separability")
 sep$contrast <- factor(sep$contrast, contrast_lab)
-print(sep, n = Inf)
+print(sep)
 # self-check: for two equal-weight Gaussians the Bayes error is half the overlap
 child <- sep[sep$contrast != contrast_lab[["b3"]], ]
 stopifnot(max(abs(child$bayes - child$overlap / 2)) < 0.01)
@@ -273,10 +250,14 @@ writeLines(
 
 # --- b: observed against Cramer-Rao gain (moved from C_advanced_simulation) -----------------
 
-gain <- d$rmse[
-  d$rmse$algorithm == "DeCovarT (L-BFGS-B)" &
-    d$rmse$target %in% c("CT1 - CT2", "CT3 - CT4"),
-]
+gain <- merge(
+  rmse[
+    rmse$algorithm == "DeCovarT (L-BFGS-B)" &
+      rmse$target %in% c("CT1 - CT2", "CT3 - CT4"),
+  ],
+  scenarios,
+  by = "ID"
+)
 gain$observed <- gain$rmse_ref / gain$rmse
 gain$predicted <- ifelse(gain$target == "CT1 - CT2", gain$gain_b1, gain$gain_b2)
 gain$predicted[gain$cov_family == "EEE"] <- 1
@@ -349,7 +330,7 @@ panel_b <- ggplot(eev_gain, aes(predicted, observed)) +
     y = "RMSE of GLS / RMSE of DeCovarT",
     caption = sprintf("Spearman correlation %.3f", spearman)
   ) + # other keys in the LaTeX caption
-  theme_slide() +
+  theme_slide(7) +
   theme(
     legend.position = "right",
     legend.key.size = unit(3, "mm"),
@@ -361,17 +342,4 @@ panel_b <- ggplot(eev_gain, aes(predicted, observed)) +
   )
 save_panel(panel_b, "b_gain", 110, 60)
 
-# DECALS against DWLS (DECALS is left out of C_advanced_simulation)
-dd <- d$rmse[
-  d$rmse$cov_family == "EEV" & d$rmse$algorithm %in% c("DECALS", "DWLS"),
-  c("ID", "target", "algorithm", "rmse")
-] |>
-  tidyr::pivot_wider(names_from = "algorithm", values_from = "rmse")
-cat(sprintf(
-  "DECALS / DWLS RMSE over %d (scenario, contrast) pairs: [%.6f, %.6f]; max |diff| %.2e\n",
-  nrow(dd),
-  min(dd$DECALS / dd$DWLS),
-  max(dd$DECALS / dd$DWLS),
-  max(abs(dd$DECALS - dd$DWLS))
-))
 cat("Appendix glyphs written to", out_dir, "\n")

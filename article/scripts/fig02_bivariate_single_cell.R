@@ -21,11 +21,19 @@
 #              Cramer-Rao SD (iv)
 #   d_key      the composition key
 #
-# Data: output/fig02_bivariate_single_cell/fig02_bivariate_single_cell_benchmark.rds written by
-# scripts/fig02_bivariate_single_cell.R (N = 2000 bulks per scenario).
-# FIG02_BENCHMARK overrides the path; FIG02_DEV=1 accepts a smaller run. The
-# table behind each glyph is written to
-# article/figs/fig02_bivariate_single_cell/data/<glyph>.csv.
+# Two steps, both run by default (step=data,draw; panel_data.R):
+#   data  reads output/fig02_bivariate_single_cell/
+#         fig02_bivariate_single_cell_benchmark.rds (DVC, written by
+#         scripts/fig02_bivariate_single_cell.R, N = 2000 bulks per scenario;
+#         benchmark=<path> for another file, dev=yes to accept a smaller run)
+#         and writes article/figs/fig02_bivariate_single_cell/data/<table>.csv:
+#         scenarios  one row per scenario at the small separation: design,
+#                    MixSim overlap, Fisher information, RMSE of L-BFGS-B, mean
+#                    width and coverage of the LR interval
+#         estimates  p_1 hat of every bulk at the eight zoomed scenarios
+#         intervals  mean 95 % intervals at the same scenarios
+#         density    per-cell density on a grid; ellipses: its 95 % ellipses
+#   draw  reads these tables only (Git)
 #
 # Build, from the DeCovarT repository root:
 #   Rscript --no-save --no-restore article/scripts/fig02_bivariate_single_cell.R
@@ -37,8 +45,10 @@ library(ggplot2)
 source(file.path("scripts", "visualisation", "load_visualisation.R"))
 source(file.path("article", "scripts", "panel_data.R"))
 
+steps <- arg_value("step", c("data", "draw"))
 out_dir <- file.path("article", "figs", "fig02_bivariate_single_cell")
-dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
+data_dir <- file.path(out_dir, "data")
+dir.create(data_dir, recursive = TRUE, showWarnings = FALSE)
 
 # --- House style (as article/scripts/fig01_pipeline.R) ----------------------
 
@@ -72,90 +82,12 @@ theme_slide <- function(base_size = pt) {
 }
 
 save_panel <- function(plot, name, width_mm, height_mm) {
-  write_panel_data(plot, name, file.path(out_dir, "data"))
-  svg <- file.path(out_dir, paste0("panel_", name, ".svg"))
-  pdf <- sub("\\.svg$", ".pdf", svg)
-  ggplot2::ggsave(
-    svg,
-    plot,
-    device = svglite::svglite,
-    width = width_mm,
-    height = height_mm,
-    units = "mm",
-    bg = "transparent",
-    # The plotmath symbols otherwise follow the default font of the system.
-    system_fonts = list(symbol = "DejaVu Sans")
-  )
-  inkscape <- Sys.which("inkscape")
-  if (!nzchar(inkscape)) {
-    stop("Inkscape is needed to turn ", svg, " into PDF.")
-  }
-  status <- system2(
-    inkscape,
-    c(
-      shQuote(svg),
-      "--export-type=pdf",
-      paste0("--export-filename=", shQuote(pdf))
-    ),
-    stdout = FALSE,
-    stderr = FALSE
-  )
-  if (status != 0L || !file.exists(pdf)) {
-    stop("Inkscape failed on ", svg)
-  }
-  invisible(pdf)
+  save_svg_pdf(plot, name, width_mm, height_mm, dir = out_dir)
 }
 
-# --- Data ---------------------------------------------------------------------
+# --- Design of the figure -----------------------------------------------------
 
-benchmark_file <- Sys.getenv(
-  "FIG02_BENCHMARK",
-  file.path(
-    "output",
-    "fig02_bivariate_single_cell",
-    "fig02_bivariate_single_cell_benchmark.rds"
-  )
-)
-benchmark <- readRDS(benchmark_file)
-if (
-  !all(c("correlation_celltype1", "centroids") %in% names(benchmark$config))
-) {
-  stop(
-    benchmark_file,
-    " is not the bivariate single-cell benchmark; copy ",
-    "output/fig02_bivariate_single_cell/fig02_bivariate_single_cell_benchmark.rds from the machine that ran ",
-    "scripts/fig02_bivariate_single_cell.R."
-  )
-}
-if (
-  benchmark$meta$n_replicates < 2000L &&
-    !identical(Sys.getenv("FIG02_DEV"), "1")
-) {
-  stop(
-    "Only ",
-    benchmark$meta$n_replicates,
-    " bulks per scenario; set FIG02_DEV=1 for a draft."
-  )
-}
-
-layout <- .scenario_layout(benchmark$config, "fig05")
-layout$p1_star <- vapply(
-  benchmark$theta_true[layout$ID],
-  function(th) th$p[[1L]],
-  numeric(1)
-)
-small <- layout[layout$centroids == "small_CLD", ]
 rows <- c(b = "balanced", c = "moderately unbalanced")
-
-# RMSE of p_1 per scenario and method, as scripts/fig02_bivariate_single_cell_summary_numbers.R
-opt <- benchmark$optimisation[benchmark$optimisation$ID %in% small$ID, ]
-opt$p1_star <- small$p1_star[match(opt$ID, small$ID)]
-rmse <- opt |>
-  dplyr::summarise(
-    rmse = sqrt(mean((.data$celltype_1 - .data$p1_star)^2, na.rm = TRUE)),
-    .by = c("ID", "algorithm")
-  ) |>
-  dplyr::left_join(small, by = "ID")
 
 # Zoomed tiles and the corner of the inset each one feeds.
 zooms <- tibble::tribble(
@@ -211,17 +143,139 @@ zoom_colours <- c(
 )
 x_range <- c(-0.25, 1.25) # arrows: interval cut at the panel edge
 
+# --- data: the tables of the panels --------------------------------------------
+
+if ("data" %in% steps) {
+  benchmark_file <- arg_value(
+    "benchmark",
+    file.path(
+      "output",
+      "fig02_bivariate_single_cell",
+      "fig02_bivariate_single_cell_benchmark.rds"
+    )
+  )
+  benchmark <- readRDS(benchmark_file)
+  if (
+    !all(c("correlation_celltype1", "centroids") %in% names(benchmark$config))
+  ) {
+    stop(benchmark_file, " is not the bivariate single-cell benchmark.")
+  }
+  if (benchmark$meta$n_replicates < 2000L && arg_value("dev", "no") != "yes") {
+    stop(
+      "Only ",
+      benchmark$meta$n_replicates,
+      " bulks per scenario; dev=yes for a draft."
+    )
+  }
+  layout <- .scenario_layout(benchmark$config, "fig05")
+  layout$p1_star <- vapply(
+    benchmark$theta_true[layout$ID],
+    function(th) th$p[[1L]],
+    numeric(1)
+  )
+  small <- layout[layout$centroids == "small_CLD", ]
+  opt <- benchmark$optimisation[
+    benchmark$optimisation$ID %in%
+      small$ID &
+      benchmark$optimisation$algorithm %in% shown_methods,
+    c("ID", "sample_id", "algorithm", "celltype_1")
+  ]
+  # RMSE of p_1, as scripts/fig02_bivariate_single_cell_summary_numbers.R
+  rmse <- opt[opt$algorithm == "L-BFGS-B", ] |>
+    dplyr::left_join(small[c("ID", "p1_star")], by = "ID") |>
+    dplyr::summarise(
+      rmse = sqrt(mean((.data$celltype_1 - .data$p1_star)^2, na.rm = TRUE)),
+      .by = "ID"
+    )
+  p1 <- benchmark$intervals[benchmark$intervals$parameter == "celltype_1", ]
+  lr <- p1[
+    p1$algorithm == "Newton-Raphson" & p1$ci_method == "profile",
+    c("ID", "mean_width", "coverage")
+  ]
+  design <- c(
+    "ID",
+    "proportions",
+    "p1_star",
+    "correlation_celltype1",
+    "correlation_celltype2",
+    "overlap",
+    "fisher_mean_sc",
+    "fisher_cov_sc"
+  )
+  scenarios <- small[design] |>
+    dplyr::left_join(rmse, by = "ID") |>
+    dplyr::left_join(lr, by = "ID")
+  write_table(scenarios, "scenarios")
+
+  zoomed <- scenarios[scenarios$proportions %in% rows, ] |>
+    dplyr::inner_join(
+      zooms,
+      by = c("correlation_celltype1", "correlation_celltype2")
+    )
+  stopifnot(nrow(zoomed) == length(rows) * nrow(zooms))
+  write_table(opt[opt$ID %in% zoomed$ID, ], "estimates", digits = 5)
+  write_table(
+    p1[
+      p1$ID %in% zoomed$ID,
+      c(
+        "ID",
+        "algorithm",
+        "ci_method",
+        "mean_estimate",
+        "mean_lower",
+        "mean_upper",
+        "coverage"
+      )
+    ],
+    "intervals"
+  )
+  densities <- .data_gene_densities(benchmark, layout, figure = "fig05")
+  density <- densities$densities[
+    densities$densities$layer == "purified" &
+      densities$densities$ID %in% zoomed$ID,
+    c("ID", "gene_1", "gene_2", "density")
+  ]
+  # Far tails: the same colour as zero.
+  density$density[density$density < 1e-6 * max(density$density)] <- 0
+  density$density <- signif(density$density, 4)
+  # The grid stays regular: geom_raster() needs equal steps.
+  density[c("gene_1", "gene_2")] <- round(density[c("gene_1", "gene_2")], 9)
+  write_table(density, "density")
+  write_table(
+    densities$types[
+      densities$types$ID %in% zoomed$ID,
+      c("ID", "cell_type", "gene_1", "gene_2", "centre_1", "centre_2")
+    ],
+    "ellipses",
+    digits = 5
+  )
+  rm(benchmark, densities)
+}
+if (!"draw" %in% steps) {
+  quit("no")
+}
+
+# --- draw ----------------------------------------------------------------------
+
+scenarios <- read_table("scenarios")
+composition_levels <- c(
+  "balanced",
+  "moderately unbalanced",
+  "highly unbalanced"
+)
+stopifnot(scenarios$proportions %in% composition_levels)
+estimates <- read_table("estimates")
+interval_table <- read_table("intervals")
+density_table <- read_table("density")
+ellipses <- read_table("ellipses")
+
 # --- b, c: heatmap, colour bar, densities, forest + dots ------------------------
 
-densities <- .data_gene_densities(benchmark, layout, figure = "fig05")
-
 # one RMSE colour scale for both heatmaps (b and c)
-limits <- range(rmse$rmse[
-  rmse$algorithm == "L-BFGS-B" & rmse$proportions %in% rows
-])
+limits <- range(scenarios$rmse[scenarios$proportions %in% rows])
 for (row in names(rows)) {
   page <- paste("small centroid gap", rows[[row]], sep = " / ")
-  heat <- rmse[rmse$algorithm == "L-BFGS-B" & rmse$proportions == rows[[row]], ]
+  heat <- scenarios[scenarios$proportions == rows[[row]], ]
   fill_scale <- colorspace::scale_fill_continuous_sequential(
     palette = "Plasma",
     rev = FALSE,
@@ -260,15 +314,12 @@ for (row in names(rows)) {
   save_panel(panel_bar, paste0(row, "_heatbar"), 30, 6.5)
 
   ids <- dplyr::inner_join(
-    layout[layout$page == page, ],
+    heat,
     zooms,
     by = c("correlation_celltype1", "correlation_celltype2")
   )
-  dens <- densities$densities[
-    densities$densities$layer == "purified" &
-      densities$densities$ID %in% ids$ID,
-  ]
-  types <- densities$types[densities$types$ID %in% ids$ID, ]
+  dens <- density_table[density_table$ID %in% ids$ID, ]
+  types <- ellipses[ellipses$ID %in% ids$ID, ]
   dens_limits <- c(0, max(dens$density))
   for (k in seq_len(nrow(ids))) {
     id <- ids$ID[[k]]
@@ -311,9 +362,8 @@ for (row in names(rows)) {
   # fit at the same maximiser, see forest_rows).
   # Paired per bulk: the median |difference| tests the shared maximiser; the
   # mean gap and the share of bulks apart by > 0.01 are printed (local maxima).
-  solver_gap <- opt[
-    opt$ID %in% ids$ID & opt$algorithm %in% c("Newton-Raphson", "L-BFGS-B"),
-    c("ID", "sample_id", "algorithm", "celltype_1")
+  solver_gap <- estimates[
+    estimates$ID %in% ids$ID & estimates$algorithm != "lsei",
   ] |>
     tidyr::pivot_wider(names_from = "algorithm", values_from = "celltype_1") |>
     dplyr::mutate(d = .data[["L-BFGS-B"]] - .data[["Newton-Raphson"]]) |>
@@ -336,11 +386,7 @@ for (row in names(rows)) {
       "NR and L-BFGS-B reach different maximisers; the NR intervals cannot stand for L-BFGS-B."
     )
   }
-  intervals <- benchmark$intervals[
-    benchmark$intervals$ID %in%
-      ids$ID &
-      benchmark$intervals$parameter == "celltype_1",
-  ] |>
+  intervals <- interval_table[interval_table$ID %in% ids$ID, ] |>
     dplyr::inner_join(
       forest_rows,
       by = c(algorithm = "source_algorithm", "ci_method")
@@ -355,7 +401,7 @@ for (row in names(rows)) {
       linewidth = 0.35,
       colour = colour_ink
     )
-    est <- opt[opt$ID == id & opt$algorithm %in% shown_methods, ]
+    est <- estimates[estimates$ID == id, ]
     est$method <- factor(method_short[est$algorithm], rev(method_short))
     dots <- ggplot(est, aes(celltype_1, method, fill = algorithm)) +
       true_line +
@@ -476,9 +522,9 @@ for (row in names(rows)) {
 
 # --- d: error and width against scenario descriptors, small separation ------
 
-geo_all <- rmse[rmse$algorithm == "L-BFGS-B", ] |>
+geo_all <- scenarios |>
   dplyr::mutate(
-    composition = factor(.data$proportions, levels(layout$proportions)),
+    composition = factor(.data$proportions, composition_levels),
     fisher_total = .data$fisher_mean_sc + .data$fisher_cov_sc,
     cr_sd = 1 / sqrt(.data$fisher_total)
   )
@@ -498,13 +544,6 @@ stopifnot(
 # p_1* = 0.99 is left out: it sits 0.01 from the bound, so the Gaussian limit
 # N(p_1*, 1 / I) puts about half its mass above 1 (ledger V59d).
 geo <- droplevels(geo_all[geo_all$proportions != "highly unbalanced", ])
-lr <- benchmark$intervals[
-  benchmark$intervals$algorithm == "Newton-Raphson" &
-    benchmark$intervals$ci_method == "profile" &
-    benchmark$intervals$parameter == "celltype_1",
-  c("ID", "mean_width", "coverage")
-]
-geo <- dplyr::left_join(geo, lr, by = "ID")
 stopifnot(nrow(geo) == 162L, !anyNA(geo$mean_width))
 
 composition_label <- c(
@@ -567,7 +606,7 @@ geo_fits <- function(x, x_fun, formulas, label_x, label_y, hjust = 0) {
           "text",
           x = label_x,
           y = label_y[[k]],
-          label = sprintf("R^2 == %.2f", r2[[k]]),
+          label = sprintf("R^2 == '%.2f'", r2[[k]]),
           parse = TRUE,
           hjust = hjust,
           size = 6 / .pt,
@@ -691,7 +730,7 @@ panel_d_iii <- ggplot(geo, aes(fisher_total, mean_width)) +
   labs(
     title = expression(bold("iii  LR-interval width against " * I(p[1]))),
     x = expression("Fisher information " * I(p[1]) * " (log scale)"),
-    y = "mean LR-inversion width"
+    y = "mean LR-interval width"
   ) +
   geo_theme()
 save_panel(panel_d_iii, "d_iii", 50, 34)
@@ -783,7 +822,7 @@ panel_d_rho2 <- ggplot(bar, aes(rho_2, 0, fill = rho_2)) +
       colour = colour_ink,
       margin = margin(0.3, 0, 0, 0, "mm")
     ),
-    plot.margin = margin(0, 1, 0, 1, "mm")
+    plot.margin = margin(0, 2, 0, 2, "mm")
   )
 save_panel(panel_d_rho2, "d_rho2", 26, 8)
 

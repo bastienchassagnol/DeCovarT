@@ -53,7 +53,7 @@ composition_labels <- c(
 shown <- list(
   scenario = "fine_sister_1000",
   cell_types = c("CD4+ T", "T helper 17", "Regulatory T", "CD8+ T"),
-  methods = c(
+  methods = in_order(c(
     "DeCovarT",
     "GLS",
     "WLS",
@@ -64,7 +64,7 @@ shown <- list(
     "MEAD",
     "BayesPrism",
     "lsei, DECALS"
-  )
+  ))
 )
 
 # --- data: one minimal table per panel ----------------------------------------
@@ -415,12 +415,8 @@ rmse$model <- factor(
   method_model[rmse$method],
   levels = rev(names(model_short))
 )
-# Methods ordered inside their group by their mean log error.
-method_order <- names(sort(
-  tapply(log(rmse$rmse), rmse$method, mean),
-  decreasing = TRUE
-))
-rmse$method <- factor(rmse$method, method_order)
+method_order <- in_order(rmse$method)
+rmse$method <- factor(rmse$method, rev(method_order))
 rmse$column <- factor(
   paste(rmse$resolution, rmse$composition),
   paste(
@@ -832,7 +828,7 @@ write_tabular <- function(x, name) {
   )
 }
 tab_rmse <- read_table("c_rmse")
-tab_rmse$method <- factor(tab_rmse$method, rev(method_order))
+tab_rmse$method <- factor(tab_rmse$method, method_order)
 lowest <- stats::ave(tab_rmse$rmse, tab_rmse$scenario, FUN = min)
 x1000 <- 1000 * tab_rmse$rmse
 tab_rmse$cell <- sprintf(ifelse(x1000 < 10, "%.2f", "%.1f"), x1000)

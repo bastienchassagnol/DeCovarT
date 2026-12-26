@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' ?>
-<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='141.73pt' height='62.36pt' viewBox='0 0 141.73 62.36'>
+<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='50.000mm' height='22.000mm' viewBox='0 0 2834.65 1247.24'>
 <g class='svglite'>
 <defs>
   <style type='text/css'><![CDATA[
@@ -21,37 +21,39 @@
 </defs>
 <rect width='100%' height='100%' style='stroke: none; fill: none;'/>
 <defs>
-  <clipPath id='cpMC4wMHwxNDEuNzN8MC4wMHw2Mi4zNg=='>
-    <rect x='0.00' y='0.00' width='141.73' height='62.36' />
+  <clipPath id='cpMC4wMHwyODM0LjY1fDAuMDB8MTI0Ny4yNA=='>
+    <rect x='0.00' y='0.00' width='2834.65' height='1247.24' />
   </clipPath>
 </defs>
-<g clip-path='url(#cpMC4wMHwxNDEuNzN8MC4wMHw2Mi4zNg==)'>
-<rect x='-0.000000000000016' y='0.00' width='141.73' height='62.36' style='stroke-width: 0.53; stroke: none;' />
-<rect x='37.07' y='6.96' width='90.49' height='39.38' style='stroke-width: 0.53; stroke: none;' />
-<line x1='68.35' y1='46.34' x2='68.35' y2='6.96' style='stroke-width: 0.75; stroke: #1C2B24; stroke-dasharray: 2.00,2.00; stroke-linecap: butt;' />
-<line x1='52.17' y1='13.52' x2='84.25' y2='13.52' style='stroke-width: 1.18; stroke: #F7C252; stroke-linecap: butt;' />
-<line x1='52.32' y1='39.77' x2='84.34' y2='39.77' style='stroke-width: 1.18; stroke: #BE1D00; stroke-linecap: butt;' />
-<line x1='51.82' y1='26.65' x2='83.39' y2='26.65' style='stroke-width: 1.18; stroke: #EB5500; stroke-linecap: butt;' />
-<circle cx='68.24' cy='13.52' r='1.85' style='stroke-width: 0.71; stroke: #1C2B24; fill: #FFFFFF;' />
-<circle cx='68.33' cy='39.77' r='1.85' style='stroke-width: 0.71; stroke: #1C2B24; fill: #FFFFFF;' />
-<circle cx='67.54' cy='26.65' r='1.85' style='stroke-width: 0.71; stroke: #1C2B24; fill: #FFFFFF;' />
-<text x='34.60' y='41.74' text-anchor='end' style='font-size: 5.50px; font-weight: bold;fill: #891100; font-family: "Noto Sans";' textLength='13.69px' lengthAdjust='spacingAndGlyphs'>Wald</text>
-<text x='34.60' y='28.61' text-anchor='end' style='font-size: 5.50px; font-weight: bold;fill: #A23B0E; font-family: "Noto Sans";' textLength='27.02px' lengthAdjust='spacingAndGlyphs'>bootstrap</text>
-<text x='34.60' y='15.49' text-anchor='end' style='font-size: 5.50px; font-weight: bold;fill: #AC8209; font-family: "Noto Sans";' textLength='33.75px' lengthAdjust='spacingAndGlyphs'>LR inversion</text>
-<text x='130.02' y='41.74' style='font-size: 5.50px;fill: #1C2B24; font-family: "Noto Sans";' textLength='10.86px' lengthAdjust='spacingAndGlyphs'>95%</text>
-<text x='130.02' y='28.61' style='font-size: 5.50px;fill: #1C2B24; font-family: "Noto Sans";' textLength='10.86px' lengthAdjust='spacingAndGlyphs'>96%</text>
-<text x='130.02' y='15.49' style='font-size: 5.50px;fill: #1C2B24; font-family: "Noto Sans";' textLength='10.86px' lengthAdjust='spacingAndGlyphs'>95%</text>
-<polyline points='37.07,46.34 127.56,46.34 ' style='stroke-width: 0.53; stroke: #1C2B24; stroke-linecap: butt;' />
-<polyline points='47.10,48.04 47.10,46.34 ' style='stroke-width: 0.53; stroke: #1C2B24; stroke-linecap: butt;' />
-<polyline points='68.35,48.04 68.35,46.34 ' style='stroke-width: 0.53; stroke: #1C2B24; stroke-linecap: butt;' />
-<polyline points='89.59,48.04 89.59,46.34 ' style='stroke-width: 0.53; stroke: #1C2B24; stroke-linecap: butt;' />
-<polyline points='110.84,48.04 110.84,46.34 ' style='stroke-width: 0.53; stroke: #1C2B24; stroke-linecap: butt;' />
-<text x='47.10' y='54.43' text-anchor='middle' style='font-size: 5.50px;fill: #1C2B24; font-family: "Noto Sans";' textLength='7.75px' lengthAdjust='spacingAndGlyphs'>0.0</text>
-<text x='68.35' y='54.43' text-anchor='middle' style='font-size: 5.50px;fill: #1C2B24; font-family: "Noto Sans";' textLength='7.75px' lengthAdjust='spacingAndGlyphs'>0.1</text>
-<text x='89.59' y='54.43' text-anchor='middle' style='font-size: 5.50px;fill: #1C2B24; font-family: "Noto Sans";' textLength='7.75px' lengthAdjust='spacingAndGlyphs'>0.2</text>
-<text x='110.84' y='54.43' text-anchor='middle' style='font-size: 5.50px;fill: #1C2B24; font-family: "Noto Sans";' textLength='7.75px' lengthAdjust='spacingAndGlyphs'>0.3</text>
-<text x='82.31' y='60.19' text-anchor='middle' style='font-size: 5.50px;fill: #1C2B24; font-family: "Noto Sans";' textLength='73.78px' lengthAdjust='spacingAndGlyphs'>DeCovarT interval of parents</text>
-<text x='140.88' y='4.78' text-anchor='end' style='font-size: 5.50px; font-weight: bold; font-family: "Noto Sans";' textLength='24.95px' lengthAdjust='spacingAndGlyphs'>coverage</text>
+<g clip-path='url(#cpMC4wMHwyODM0LjY1fDAuMDB8MTI0Ny4yNA==)'>
+<rect x='0.00' y='0.00000000000023' width='2834.65' height='1247.24' style='stroke-width: 10.67; stroke: none;' />
+<rect x='741.60' y='138.96' width='1809.47' height='788.09' style='stroke-width: 10.67; stroke: none;' />
+<line x1='1311.61' y1='927.05' x2='1311.61' y2='138.96' style='stroke-width: 14.94; stroke: #1C2B24; stroke-dasharray: 39.83,39.83; stroke-linecap: butt;' />
+<line x1='1022.12' y1='270.31' x2='1596.09' y2='270.31' style='stroke-width: 23.56; stroke: #F7C252; stroke-linecap: butt;' />
+<line x1='1024.78' y1='795.70' x2='1597.69' y2='795.70' style='stroke-width: 23.56; stroke: #BE1D00; stroke-linecap: butt;' />
+<line x1='1015.91' y1='533.01' x2='1580.85' y2='533.01' style='stroke-width: 23.56; stroke: #EB5500; stroke-linecap: butt;' />
+<circle cx='1309.62' cy='270.31' r='36.96' style='stroke-width: 14.17; stroke: #1C2B24; fill: #FFFFFF;' />
+<circle cx='1311.24' cy='795.70' r='36.96' style='stroke-width: 14.17; stroke: #1C2B24; fill: #FFFFFF;' />
+<circle cx='1297.19' cy='533.01' r='36.96' style='stroke-width: 14.17; stroke: #1C2B24; fill: #FFFFFF;' />
+<text x='692.29' y='834.97' text-anchor='end' style='font-size: 110.00px; font-weight: bold;fill: #891100; font-family: "Noto Sans";' textLength='273.78px' lengthAdjust='spacingAndGlyphs'>Wald</text>
+<text x='692.29' y='572.28' text-anchor='end' style='font-size: 110.00px; font-weight: bold;fill: #A23B0E; font-family: "Noto Sans";' textLength='539.75px' lengthAdjust='spacingAndGlyphs'>bootstrap</text>
+<text x='692.29' y='309.58' text-anchor='end' style='font-size: 110.00px; font-weight: bold;fill: #AC8209; font-family: "Noto Sans";' textLength='675.28px' lengthAdjust='spacingAndGlyphs'>LR inversion</text>
+<text x='2600.39' y='834.97' style='font-size: 110.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='217.25px' lengthAdjust='spacingAndGlyphs'>95%</text>
+<text x='2600.39' y='572.28' style='font-size: 110.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='217.25px' lengthAdjust='spacingAndGlyphs'>96%</text>
+<text x='2600.39' y='309.58' style='font-size: 110.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='217.25px' lengthAdjust='spacingAndGlyphs'>95%</text>
+<polyline points='741.60,927.05 2551.07,927.05 ' style='stroke-width: 10.67; stroke: #1C2B24; stroke-linecap: butt;' />
+<polyline points='931.45,961.06 931.45,927.05 ' style='stroke-width: 10.67; stroke: #1C2B24; stroke-linecap: butt;' />
+<polyline points='1311.61,961.06 1311.61,927.05 ' style='stroke-width: 10.67; stroke: #1C2B24; stroke-linecap: butt;' />
+<polyline points='1691.78,961.06 1691.78,927.05 ' style='stroke-width: 10.67; stroke: #1C2B24; stroke-linecap: butt;' />
+<polyline points='2071.95,961.06 2071.95,927.05 ' style='stroke-width: 10.67; stroke: #1C2B24; stroke-linecap: butt;' />
+<polyline points='2452.12,961.06 2452.12,927.05 ' style='stroke-width: 10.67; stroke: #1C2B24; stroke-linecap: butt;' />
+<text x='931.45' y='1088.92' text-anchor='middle' style='font-size: 110.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='155.33px' lengthAdjust='spacingAndGlyphs'>0.0</text>
+<text x='1311.61' y='1088.92' text-anchor='middle' style='font-size: 110.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='155.33px' lengthAdjust='spacingAndGlyphs'>0.1</text>
+<text x='1691.78' y='1088.92' text-anchor='middle' style='font-size: 110.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='155.33px' lengthAdjust='spacingAndGlyphs'>0.2</text>
+<text x='2071.95' y='1088.92' text-anchor='middle' style='font-size: 110.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='155.33px' lengthAdjust='spacingAndGlyphs'>0.3</text>
+<text x='2452.12' y='1088.92' text-anchor='middle' style='font-size: 110.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='155.33px' lengthAdjust='spacingAndGlyphs'>0.4</text>
+<text x='1646.34' y='1203.83' text-anchor='middle' style='font-size: 110.00px;fill: #1C2B24; font-family: "Noto Sans";' textLength='1475.06px' lengthAdjust='spacingAndGlyphs'>DeCovarT interval of parents</text>
+<text x='2817.64' y='95.55' text-anchor='end' style='font-size: 110.00px; font-weight: bold; font-family: "Noto Sans";' textLength='498.86px' lengthAdjust='spacingAndGlyphs'>coverage</text>
 </g>
 </g>
 </svg>

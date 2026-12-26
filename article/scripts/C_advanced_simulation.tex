@@ -12,7 +12,7 @@
 %   c    one row per contrast, from the one the means resolve (parents) to the
 %        one the covariance carries (CT1 - CT2): a gauge of the covariance
 %        share, the purified profiles (MclustDR plane), the Monte Carlo
-%        estimates of six methods and the mean 95% intervals of DeCovarT
+%        estimates of 14 methods and the mean 95% intervals of DeCovarT
 %        (LR inversion, bootstrap, Wald)
 %   d    RMSE relative to DeCovarT over the 36 EEV scenarios
 %   e    RMSE of the child contrasts against their Cramer-Rao SD
@@ -62,7 +62,6 @@
 \definecolor{boxd}{HTML}{56B4E9}
 \definecolor{boxe}{HTML}{7B61B5}
 \definecolor{boxf}{HTML}{E69F00}
-% method label colours: \definecolor{m...} in values.tex
 
 \hyphenpenalty=10000
 \newcommand{\sevenpt}{\fontsize{7}{8.4}\selectfont}
@@ -99,13 +98,13 @@
 % (printed as #5), contrast name #6 in the glyph files, colour key #7.
 \newcommand{\contrastrow}[7]{%
   \fill[#2!4, draw=#2!80!black, line width=0.5pt, rounded corners=3pt]
-    (3,#1-0.5) rectangle (207,#1+37.5);
-  \node[font=\bfseries\sixpt, anchor=north west, inner sep=0pt] at (5,#1+36) {#3};
-  \gauge{20}{#1+9}{9}{#4}{#5}
-  \circleinset{panel_c_proj_#6.pdf}{52}{#1+20}{14}{#2}
-  \node[tiny, anchor=north] at (52,#1+5) {#7};
-  \node[anchor=south west, inner sep=0pt] at (76,#1) {\includegraphics{panel_c_dots_#6.pdf}};
-  \node[anchor=south west, inner sep=0pt] at (150,#1) {\includegraphics{panel_c_ci_#6.pdf}};}
+    (3,#1-0.5) rectangle (207,#1+45.5);
+  \node[font=\bfseries\sixpt, anchor=north west, inner sep=0pt] at (5,#1+44) {#3};
+  \gauge{18}{#1+13}{9}{#4}{#5}
+  \circleinset{panel_c_proj_#6.pdf}{47}{#1+24}{14}{#2}
+  \node[tiny, anchor=north] at (47,#1+9) {#7};
+  \node[anchor=south west, inner sep=0pt] at (70,#1) {\includegraphics{panel_c_dots_#6.pdf}};
+  \node[anchor=south west, inner sep=0pt] at (150,#1+10) {\includegraphics{panel_c_ci_#6.pdf}};}
 % Gauge of the covariance share f in [0, 1], centre (#1,#2), radius #3, value #4
 % (printed as #5): green f < 0.1, yellow 0.1-0.5, red > 0.5; needle at 180(1 - f).
 \newcommand{\gaugezone}[5]{%
@@ -147,8 +146,7 @@
 
 \begin{document}
 \begin{tikzpicture}[x=1mm, y=1mm]
-\useasboundingbox (0,0) rectangle (210,283);
-\begin{scope}[yshift=-14mm] % panels a and b
+\useasboundingbox (0,0) rectangle (210,297);
 
 % ===================== a. simulation framework ===================================
 \node[letter] at (3,296) {a};
@@ -181,8 +179,8 @@
 \node[box, text width=30mm] (D) at (107,276.5)
   {4 compositions C1--C4\\ $\times$ $G\in\{40,80,160\}$ genes\\ $\times$ $n\in\{250,1000,4000\}$ cells\\ $=36$ scenarios};
 \node[box, text width=15mm] (S) at (137,276.5) {$N=1000$ bulks\\ per scenario};
-\node[box, text width=21mm, font=\bfseries\sixpt] (M) at (162,276.5)
-  {\textcolor{mlsei}{lsei}, \textcolor{mdwls}{DWLS},\\ \textcolor{msieve}{RNA-Sieve},\\ \textcolor{mredeconv}{ReDeconv},\\ \textcolor{mgls}{GLS},\\ \textcolor{mdecovart}{DeCovarT}};
+\node[box, text width=21mm] (M) at (162,276.5)
+  {\textbf{14 methods}\\ (\textbf{c}, \textbf{d}), as in\\ Figures 3 and 4};
 \node[box, text width=19mm, minimum height=11mm] (P) at (196.5,284.5) {\textbf{performance}\\ RMSE, bias};
 \node[box, text width=19mm, minimum height=11mm] (I) at (196.5,268.5) {\textbf{inference}\\ coverage, width};
 \draw[edge] (G) -- (D);
@@ -210,24 +208,22 @@
    $+\,$\textcolor{zred!80!black}{$\tfrac12\operatorname{tr}[\{\SW^{-1}\SW(\boldsymbol b_1)\}^2]$}\\[1pt]
    $=\textcolor{meantext}{\infomeanbone}+\textcolor{zred!80!black}{\infocovbone}$}
 
-\end{scope}
-
 % ===================== c. one row per contrast =================================
-\node[letter] at (3,205) {c};
-\node[title] at (8,205) {Estimates and 95\% intervals of the three contrasts at the same scenario};
-\contrastrow{162}{zgreen}{$\boldsymbol b_3$: parents}{0}{\fcovbthree}{b3}
+\node[letter] at (3,219) {c};
+\node[title] at (8,219) {Estimates and 95\% intervals of the three contrasts at the same scenario};
+\contrastrow{168}{zgreen}{$\boldsymbol b_3$: parents}{0}{\fcovbthree}{b3}
   {\key{linA}{lineage A}\enspace\key{linB}{lineage B}}
-\contrastrow{122.5}{zyellow}{$\boldsymbol b_2$: CT3 $-$ CT4}{\fcovbtwo}{\fcovbtwo}{b2}
+\contrastrow{120.5}{zyellow}{$\boldsymbol b_2$: CT3 $-$ CT4}{\fcovbtwo}{\fcovbtwo}{b2}
   {\key{ctthree}{CT3}\enspace\key{ctfour}{CT4}\enspace\key{other}{other types}}
-\contrastrow{83}{zred}{$\boldsymbol b_1$: CT1 $-$ CT2}{\fcovbone}{\fcovbone}{b1}
+\contrastrow{73}{zred}{$\boldsymbol b_1$: CT1 $-$ CT2}{\fcovbone}{\fcovbone}{b1}
   {\key{ctone}{CT1}\enspace\key{cttwo}{CT2}\enspace\key{other}{other types}}
 
 % ===================== d-f. summary over the 36 scenarios =======================
-\sumbox{3}{83}{1}{79}{boxd}{d}{\emo{📊}\ Empirical performance}
+\sumbox{3}{83}{1}{71}{boxd}{d}{\emo{📊}\ Empirical performance}
 \node[anchor=south west, inner sep=0pt] at (4,2) {\includegraphics{panel_d.pdf}};
-\sumbox{86}{140}{1}{79}{boxe}{e}{\emo{📚}\ Error against the\\ contrast-specific Cram\'er--Rao bound}
+\sumbox{86}{140}{1}{71}{boxe}{e}{\emo{📚}\ Error against the\\ contrast-specific Cram\'er--Rao bound}
 \node[anchor=south west, inner sep=0pt] at (87,2) {\includegraphics{panel_e.pdf}};
-\sumbox{143}{209}{1}{79}{boxf}{f}{\emo{🎯}\ Calibration of the DeCovarT intervals}
+\sumbox{143}{209}{1}{71}{boxf}{f}{\emo{🎯}\ Calibration of the DeCovarT intervals}
 \node[anchor=south west, inner sep=0pt] at (144,2) {\includegraphics{panel_f.pdf}};
 \end{tikzpicture}
 \end{document}
