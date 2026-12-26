@@ -1,0 +1,5 @@
+outs:
+- md5: 64cfc6866b989d77c233e364db63e7a6
+  size: 2425028
+  hash: md5
+  path: fig04_inputs.rds

@@ -12,7 +12,7 @@ confint_profile_single_cell(
   celltypes = colnames(mean_signature_matrix),
   variance = c("ml", "reml"),
   epsilon = 1e-08,
-  itmax = 100L,
+  itmax = 1000L,
   mean_scale = NULL,
   variance_scale = NULL,
   contrast = NULL
@@ -38,7 +38,10 @@ when the scales are known.}
 \item{epsilon}{Relative tolerance on the log-likelihood (L-BFGS-B), or on
 the log-likelihood and the step (Newton, Marquardt-Levenberg).}
 
-\item{itmax}{Maximum number of iterations.}
+\item{itmax}{Maximum number of iterations, an upper bound that a fit seldom
+reaches. L-BFGS-B can need several hundred iterations when the reference
+does not match the bulk sample; a fit that stops at the limit lies below
+the maximum, returns \code{convergence = 1} and gives a warning.}
 
 \item{mean_scale, variance_scale}{Optional known scales, as in
 \code{\link[=restricted_mle_single_cell]{restricted_mle_single_cell()}}; the interval then inverts the

@@ -102,6 +102,31 @@ test_that("First-generation deconvolution solvers return a valid simplex", {
   .expect_valid_simplex(estimated_cibersort, true_p, "cibersort")
 })
 
+test_that("constrained least squares recovers from a failure of its solver", {
+  skip_if_not_installed("limSolve")
+  mu <- cbind(a = c(1, 0, 2), b = c(0, 1, 1), c = c(1, 1, 0))
+  p <- c(a = 0.5, b = 0.3, c = 0.2)
+  lsei <- limSolve::lsei
+  used <- NULL
+  # The default solver returns an infeasible point and flags it.
+  local_mocked_bindings(
+    lsei = function(..., type = 1) {
+      used <<- c(used, type)
+      if (type == 1) {
+        return(list(X = c(-0.1, 0.6, 0.5), IsError = TRUE))
+      }
+      lsei(..., type = type)
+    },
+    .package = "limSolve"
+  )
+  expect_equal(
+    deconvolute_ratios_deconrnaseq(drop(mu %*% p), mu),
+    p,
+    tolerance = 1e-8
+  )
+  expect_identical(used, c(1, 2))
+})
+
 test_that("frozen GLS matches the closed-form constrained GLS when interior", {
   mu <- generate_mean_signature_matrix(8, 3, seed = 1, nonnegative = TRUE)
   v <- generate_gpcm_covariances("EEE", 8, 1, seed = 2)$sigma[,, 1]
@@ -141,7 +166,10 @@ test_that("an array covariance is frozen at the given composition and law", {
 test_that("deconvolute_ratios_ols clips and renormalises", {
   mu <- cbind(a = c(10, 0, 0, 5), b = c(0, 10, 0, 5), c = c(0, 0, 10, 5))
   p <- c(0.5, 0.3, 0.2)
-  expect_equal(deconvolute_ratios_ols(mu %*% p, mu), c(a = 0.5, b = 0.3, c = 0.2))
+  expect_equal(
+    deconvolute_ratios_ols(mu %*% p, mu),
+    c(a = 0.5, b = 0.3, c = 0.2)
+  )
   # A negative coefficient is set to zero before the division.
   y <- mu %*% c(0.6, 0.5, -0.1)
   expect_equal(deconvolute_ratios_ols(y, mu), c(a = 6, b = 5, c = 0) / 11)
@@ -150,10 +178,20 @@ test_that("deconvolute_ratios_ols clips and renormalises", {
 
 test_that("deconvolute_ratios_cibersort is invariant to a baseline shared by every type", {
   skip_if_not_installed("e1071")
-  mu <- withr::with_seed(1L, matrix(stats::runif(60, 0, 4), 20, 3,
-    dimnames = list(NULL, c("a", "b", "c"))))
-  y <- drop(mu %*% c(0.5, 0.3, 0.2)) + withr::with_seed(2L, stats::rnorm(20, sd = 0.1))
-  fit <- function(y, mu) withr::with_seed(3L, deconvolute_ratios_cibersort(y, mu))
+  mu <- withr::with_seed(
+    1L,
+    matrix(
+      stats::runif(60, 0, 4),
+      20,
+      3,
+      dimnames = list(NULL, c("a", "b", "c"))
+    )
+  )
+  y <- drop(mu %*% c(0.5, 0.3, 0.2)) +
+    withr::with_seed(2L, stats::rnorm(20, sd = 0.1))
+  fit <- function(y, mu) {
+    withr::with_seed(3L, deconvolute_ratios_cibersort(y, mu))
+  }
   # CIBERSORT's standardisation removes the shift; the fit sees the same data.
   expect_equal(fit(y + 20, mu + 20), fit(y, mu), tolerance = 1e-8)
 })

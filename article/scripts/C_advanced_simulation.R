@@ -1,6 +1,6 @@
 #!/usr/bin/env Rscript
 # Supplementary figure, advanced simulation (article/decovart-appendix.tex,
-# Appendix C): the hierarchical advanced simulation, J = 4 cell types in two lineages, single-cell law (vignettes/R2-advanced-simulation.qmd).
+# Appendix C): the hierarchical advanced simulation, J = 4 cell types in two lineages, single-cell law (vignettes/R3-advanced-simulation.qmd).
 # This script draws the ggplot2 glyphs and writes values.tex; the lineage
 # tree, the boxes, the gauges and the layout are drawn by
 # article/scripts/C_advanced_simulation.tex.
@@ -9,7 +9,7 @@
 #                model, GLS frozen at p*), anchor scenario
 #   c_proj_<k>   MclustDR projection of purified profiles, only the pair (or
 #                the two lineages, b3) compared by contrast k in colour
-#   c_dots_<k>   Monte Carlo estimates of the contrast for the seven shown
+#   c_dots_<k>   Monte Carlo estimates of the contrast for the six shown
 #                methods (quantile dot plots, 50 dots, as fig02), RMSE at right
 #   c_ci_<k>     mean 95% intervals of DeCovarT (LR inversion, bootstrap,
 #                Wald), coverage at right
@@ -76,7 +76,9 @@ theme_slide <- function(base_size = pt) {
     )
 }
 
+source(file.path("article", "scripts", "panel_data.R"))
 save_panel <- function(plot, name, width_mm, height_mm) {
+  write_panel_data(plot, name, file.path(out_dir, "data"))
   svg <- file.path(out_dir, paste0("panel_", name, ".svg"))
   pdf <- sub("\\.svg$", ".pdf", svg)
   ggplot2::ggsave(
@@ -129,7 +131,6 @@ shown <- tibble::tribble(
   "DWLS"                , "DWLS"      , "#C7821C"                                  ,
   "RNA-Sieve"           , "RNA-Sieve" , "#00AD9A"                                  ,
   "ReDeconv"            , "ReDeconv"  , "#006B5F"                                  ,
-  "MEAD"                , "MEAD"      , "#9183E6"                                  ,
   "GLS (oracle)"        , "GLS"       , "#4D4D4D"                                  ,
   "DeCovarT (L-BFGS-B)" , "DeCovarT"  , unname(.base_method_palette[["L-BFGS-B"]])
 )
@@ -988,7 +989,7 @@ values <- c(
   # method label colours of panel a (the darkened `text` colours of `shown`)
   sprintf(
     "\\definecolor{m%s}{HTML}{%s}",
-    c("lsei", "dwls", "sieve", "redeconv", "mead", "gls", "decovart"),
+    c("lsei", "dwls", "sieve", "redeconv", "gls", "decovart"),
     sub("^#", "", toupper(shown$text))
   )
 )

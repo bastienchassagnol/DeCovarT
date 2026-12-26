@@ -621,7 +621,7 @@ replicate must start in the interior of the simplex: a solver started on
 the null face can stop there, return $T_b=0$ and make the test
 conservative. In the bivariate single-cell benchmark, a start at the
 vertex chosen by non-negative least squares produced exactly that on 5% of
-the null bulks ([R3](R3-bivariate-single-cell.html#sec-scb-boundary-results)).
+the null bulks ([R1](R1-bivariate-single-cell.html#sec-scb-boundary-results)).
 
 
 {{< pagebreak >}}

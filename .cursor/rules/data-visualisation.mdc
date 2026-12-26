@@ -33,9 +33,12 @@ disables it).
   `ggtext`.
 - Devices, SVG first: vector with `svglite::svglite`, raster with `ragg`
   (`ggsave(..., device = ragg::agg_png)`) on a white background, size and
-  resolution stated in the call. Never `pdf()` or `cairo_pdf`. A venue or
-  LaTeX PDF is made from the SVG:
+  resolution stated in the call. Never `pdf()` or `cairo_pdf`. Do not send
+  ggplot output through Unlimited-SVG or other raster-to-SVG redraw tools. A
+  venue or LaTeX PDF is made from the SVG:
   `inkscape f.svg --export-text-to-path --export-type=pdf -o f.pdf`.
+- When **compositing** a raster panel into a larger figure, follow
+  `scientific-figures` and the per-project `scripts/unlimited-svg/` workflow.
 - Captions define panels, axes, colours and uncertainty; readable type at
   final size; every display item cited in the text.
 

@@ -11,8 +11,9 @@
 #      outlined: the slots matched by a bulk time
 #   d  genes kept per time (dumbbell)             gene_filter_summary.csv, selected_<time>.csv
 #   e  correlation of NB Pearson residuals        scored_slots.rds, selected_<time>.csv
-#   f  ILR effect, early - standard, Suppinger    output/early_wnt_inference/references/suppinger/contrasts_ilr.csv,
-#      reference, three interval methods          estimates_newton.csv (markers)
+#   f  proportions of each bulk, Suppinger        output/early_wnt_inference/estimates_newton.csv
+#      reference (the ILR effect with three       output/early_wnt_inference/references/suppinger/contrasts_ilr.csv
+#      intervals goes to figS_gastruloid_appendix)
 #   h  ps2024 atlas, every stage (alluvial)       compositions_all_times.csv
 #   j  RMSE of the proportions, dumbbell of   output/references/pijuan_sala/misspecification_summary.csv
 #      the 3 references, by error model
@@ -66,7 +67,10 @@
 #   latexmk -c -outdir=../figs fig04_suppinger.tex
 #   cd ../figs && pdftocairo -svg fig04_suppinger.pdf fig04_suppinger.svg
 #
-# Outputs: article/figs/fig04_suppinger/panel_block.{svg,pdf} (svglite, then
+# Outputs: output/fig04_suppinger/fig04_inputs.rds (every table read here, one
+# named list, tracked by DVC), article/figs/fig04_suppinger/data/<panel>.csv
+# (the columns each panel maps) and
+# article/figs/fig04_suppinger/panel_block.{svg,pdf} (svglite, then
 # Inkscape for the PDF that LuaLaTeX includes), values.tex (cell-type and
 # time colours, and the slot of panel g, for TikZ), organoids.tex (panel b) and
 # residual_correlation_<time>.csv (cache of panel e). The block is written
@@ -91,17 +95,38 @@ if (!dir.exists(repro)) {
     "; set DECOVART_REPRO to its path."
   )
 }
-read_repro <- function(...) {
-  utils::read.csv(
-    file.path(repro, ...),
-    stringsAsFactors = FALSE,
-    fileEncoding = "UTF-8",
-    check.names = FALSE,
-    na.strings = c("", "NA")
-  )
+# Every table read below, by its path in the reproducibility repository: the
+# global RDS of the figure (DVC), which also replaces a file that is missing
+# there because `dvc pull` was not run.
+inputs_file <- file.path("output", "fig04_suppinger", "fig04_inputs.rds")
+inputs <- if (file.exists(inputs_file)) readRDS(inputs_file) else list()
+available <- function(path) {
+  file.exists(file.path(repro, path)) || !is.null(inputs[[path]])
 }
-rds_repro <- function(...) readRDS(file.path(repro, ...))
+fetch <- function(path, reader) {
+  file <- file.path(repro, path)
+  if (file.exists(file)) {
+    inputs[[path]] <<- reader(file)
+  }
+  if (is.null(inputs[[path]])) {
+    stop("Neither ", file, " nor its copy in ", inputs_file, "; run dvc pull.")
+  }
+  inputs[[path]]
+}
+read_repro <- function(...) {
+  fetch(file.path(...), function(file) {
+    utils::read.csv(
+      file,
+      stringsAsFactors = FALSE,
+      fileEncoding = "UTF-8",
+      check.names = FALSE,
+      na.strings = c("", "NA")
+    )
+  })
+}
+rds_repro <- function(...) fetch(file.path(...), readRDS)
 
+source(file.path("article", "scripts", "panel_data.R"))
 out_dir <- file.path("article", "figs", "fig04_suppinger")
 archive_dir <- file.path(out_dir, "archive")
 dir.create(archive_dir, recursive = TRUE, showWarnings = FALSE)
@@ -169,15 +194,7 @@ marquee_text <- function(size = small, ...) {
 save_panel <- function(plot, name, width_mm, height_mm, dir = out_dir) {
   svg <- file.path(dir, paste0("panel_", name, ".svg"))
   pdf <- sub("\\.svg$", ".pdf", svg)
-  ggplot2::ggsave(
-    svg,
-    plot,
-    device = svglite::svglite,
-    width = width_mm,
-    height = height_mm,
-    units = "mm",
-    bg = "transparent"
-  )
+  save_svg(svg, plot, width_mm, height_mm)
   inkscape <- Sys.which("inkscape")
   if (!nzchar(inkscape)) {
     stop("Inkscape is needed to turn ", svg, " into PDF.")
@@ -368,11 +385,17 @@ atlas_comp$class <- ifelse(
   atlas_comp$spillover_class,
   atlas_comp$suppinger_type
 )
-scored_slots <- readRDS(file.path(
-  pj$reference_dirs("suppinger", repro)$tier_01,
+# The cells of the reference (665 MB): only their time and type go to the
+# global RDS; panel e reads the counts when its cache is missing.
+slots_file <- file.path(
+  "output",
+  "feature_selection",
+  "tier_01",
   "scored_slots.rds"
-))
-sup_cv <- scored_slots$cell_values # scored_slots is kept for panel e
+)
+sup_cv <- fetch(slots_file, function(file) {
+  readRDS(file)$cell_values[c("time_point", "cell_type")]
+})
 d_comp <- rbind(
   data.frame(
     reference = "Suppinger",
@@ -525,7 +548,8 @@ h_first <- h_classes[
 legend_h <- cowplot::plot_grid(
   top_left(class_legend(h_first)),
   top_left(class_legend(setdiff(h_classes, h_first))),
-  nrow = 1
+  nrow = 1,
+  rel_widths = c(0.51, 0.49)
 )
 
 # --- Archive: gastruloid-matched against full atlas (ps2024), early - standard
@@ -1100,7 +1124,7 @@ residual_correlation <- function(tm) {
     )))
   }
   requireNamespace("Matrix", quietly = TRUE) # dgCMatrix dimnames
-  sl <- scored_slots$slots[[tm]]
+  sl <- readRDS(file.path(repro, slots_file))$slots[[tm]]
   genes <- read_repro(
     "output",
     "feature_selection",
@@ -1125,7 +1149,6 @@ residual_correlation <- function(tm) {
   r
 }
 res_cor <- stats::setNames(lapply(times, residual_correlation), times)
-rm(scored_slots)
 stopifnot(all(vapply(res_cor, function(r) all(abs(diag(r) - 1) < 1e-12), TRUE)))
 cor_limits <- c(-1, 1)
 
@@ -1627,7 +1650,9 @@ save_panel(archive_clr, "clr_preset", 70, 60, dir = archive_dir)
 # model, and Welch t on the Newton proportions. A red cross marks a part at 0
 # or 1 in one arm (boundary null not rejected, or Newton estimate at 0): no
 # interval is drawn there. A time where one arm is a single type (48 h) has
-# no model-based interval.
+# no model-based interval. The fixed nodes of the first interval miss part of
+# the integral: the changes quoted in the article come from
+# article/scripts/E_arm_comparison_table.R instead.
 
 read_ewnt <- function(file) read_repro("output", "early_wnt_inference", file)
 ew_raw <- read_ewnt("contrasts_light.csv")
@@ -2550,14 +2575,8 @@ ref_shapes <- stats::setNames(c(16, 17, 15), ref_labels)
 # (scripts/04_07_stats_reference_misspecification.R). Classes: scored
 # Suppinger types, the pluripotency states merged (no atlas class carries
 # them), and every other class at truth 0.
-mis_file <- file.path(
-  repro,
-  "output",
-  "references",
-  "pijuan_sala",
-  "misspecification_summary.csv"
-)
-mis <- if (file.exists(mis_file)) read_pijuan("misspecification_summary.csv")
+mis_file <- "output/references/pijuan_sala/misspecification_summary.csv"
+mis <- if (available(mis_file)) read_repro(mis_file)
 j_ready <- !is.null(mis) && all(names(ref_labels) %in% mis$reference)
 if (j_ready) {
   mis <- mis[mis$reference %in% names(ref_labels), , drop = FALSE]
@@ -2568,63 +2587,43 @@ if (j_ready) {
     ,
     drop = FALSE
   ]
-  # Error model of each method, from the simplest (bottom) to the most
-  # structured (top); DICEPro assumes a likelihood but does not use it for
-  # intervals (semi-supervised, between WLS and the univariate likelihood).
-  method_model <- c(
-    NNLS = "ls",
-    LSEI = "ls",
-    CIBERSORT = "svr",
-    `WLS (feasible)` = "wls",
-    `GLS (feasible)` = "wls",
-    RLM = "wls",
-    DWLS = "wls",
-    SCDC = "wls",
-    `DeMixSC wNNLS` = "wls",
-    `DICEPro (K + 1)` = "semi",
-    `RNA-Sieve` = "ul",
-    ReDeconv = "ul",
-    `Diagonal likelihood` = "hvr",
-    `DeCovarT shrinkage` = "hvr",
-    `DeCovarT factor (rank 12)` = "hvr",
-    `MEAD (pseudo-individuals)` = "gee",
-    DECALS = "gee",
-    BayesPrism = "bayes"
+  # MEAD needs several reference donors, which these references do not have;
+  # its stored fits used pseudo-individuals and stay out of the figure.
+  mis <- mis[mis$method != "MEAD (pseudo-individuals)", , drop = FALSE]
+  # DECALS and lsei solve the same constrained least squares: one row.
+  pair <- merge(
+    mis[mis$method == "LSEI", c("reference", "time", "rmse")],
+    mis[mis$method == "DECALS", c("reference", "time", "rmse")],
+    by = c("reference", "time")
   )
-  stopifnot(all(mis$method %in% names(method_model)))
+  stopifnot(nrow(pair) == 9L, abs(pair$rmse.x - pair$rmse.y) < 1e-2)
+  mis <- mis[mis$method != "DECALS", , drop = FALSE]
   method_short <- c(
-    LSEI = "lsei",
+    LSEI = "lsei, DECALS",
     `WLS (feasible)` = "WLS",
     `GLS (feasible)` = "GLS",
     `DeMixSC wNNLS` = "DeMixSC",
-    `MEAD (pseudo-individuals)` = "MEAD",
     `DICEPro (K + 1)` = "DICEPro",
-    `DeCovarT shrinkage` = "DeCovarT",
-    `DeCovarT factor (rank 12)` = "DeCovarT factor"
+    `DeCovarT shrinkage` = "DeCovarT"
   )
-  j_model_short <- c(
-    ls = "LS",
-    wls = "WLS, GLS",
-    svr = "SVR",
-    semi = "semi-\nsupervised",
-    ul = "univariate\nlikelihood",
-    hvr = "heterosc.\nvariance\nregression",
-    gee = "sandwich\n/ GEE",
-    bayes = "Bayesian"
+  # Error model of each method and its hue, from the simplest (bottom) to the
+  # most structured (top): the groups of Figure 3.
+  f3 <- new.env()
+  sys.source(
+    file.path("article", "scripts", "fig03_simbu_style.R"),
+    envir = f3
   )
-  # One hue per error model, in the order of complexity (as before the reorganisation).
-  j_model_colours <- stats::setNames(
-    colorspace::qualitative_hcl(length(j_model_short), "Dark 3"),
-    names(j_model_short)
-  )
-  mis$model <- factor(
-    method_model[mis$method],
-    levels = rev(names(j_model_short))
-  )
+  j_model_short <- f3$model_short[names(f3$model_short) != "gee"]
+  j_model_colours <- f3$model_colours[names(j_model_short)]
   mis$label <- ifelse(
     mis$method %in% names(method_short),
     method_short[mis$method],
     mis$method
+  )
+  stopifnot(mis$label %in% names(f3$method_model))
+  mis$model <- factor(
+    f3$method_model[mis$label],
+    levels = rev(names(j_model_short))
   )
   j_order <- names(sort(tapply(mis$rmse, mis$label, mean), decreasing = TRUE))
   mis$label <- factor(mis$label, levels = j_order)
@@ -2789,11 +2788,17 @@ if (j_ready) {
 # reference holding it estimates in one arm only is a red cross at the edge
 # of that arm; parts outside the Suppinger types count in the geometric mean
 # but are not drawn.
-k_dir <- file.path(repro, "output", "early_wnt_inference", "references")
-k_files <- file.path(k_dir, names(ref_labels), "contrasts_ilr.csv")
-k_ready <- all(file.exists(
-  k_files,
-  file.path(k_dir, names(ref_labels), "parts.csv")
+k_dir <- file.path(
+  "output/early_wnt_inference/references",
+  names(ref_labels)
+)
+k_ready <- all(vapply(
+  file.path(
+    rep(k_dir, 2L),
+    rep(c("contrasts_ilr.csv", "parts.csv"), each = 3L)
+  ),
+  available,
+  logical(1)
 ))
 if (k_ready) {
   kc <- do.call(
@@ -2899,10 +2904,10 @@ if (k_ready) {
   k_ref_types <- do.call(
     rbind,
     lapply(names(ref_labels), function(r) {
-      cc <- utils::read.csv(file.path(
-        pj$reference_dirs(r, repro)$tier_01,
+      cc <- read_repro(
+        pj$reference_dirs(r, ".")$tier_01,
         "cell_counts.csv"
-      ))
+      )
       cc <- cc[cc$scored, ]
       data.frame(reference = r, time = cc$time_point, cell_type = cc$cell_type)
     })
@@ -3067,13 +3072,13 @@ row_1_left <- cowplot::plot_grid(
   ),
   legend_c,
   nrow = 1,
-  rel_widths = c(0.7, 0.3)
+  rel_widths = c(0.67, 0.33)
 )
 row_1 <- cowplot::plot_grid(
   row_1_left,
   labelled(panel_e, labels = "e", rel_widths = 1),
   nrow = 1,
-  rel_widths = c(0.62, 0.38)
+  rel_widths = c(0.63, 0.37)
 )
 row_2_widths <- c(0.5, 0.5)
 row_2 <- labelled(
@@ -3086,7 +3091,7 @@ row_3 <- cowplot::plot_grid(
   labelled(panel_h, labels = "h", rel_widths = 1),
   legend_h,
   nrow = 1,
-  rel_widths = c(0.6, 0.4)
+  rel_widths = c(0.57, 0.43)
 )
 # One key of the three references under j and k (same colours and shapes).
 legend_jk <- if (j_ready) {
@@ -3121,6 +3126,20 @@ block <- cowplot::plot_grid(
   rel_heights = block_heights
 )
 save_panel(block, "block", block_width, block_height)
+# Tables behind the panels (panel e: residual_correlation_<time>.csv).
+drawn <- list(
+  c = panel_c,
+  d = panel_d,
+  f = panel_f_comp,
+  h = panel_h,
+  j = panel_j,
+  k = panel_k
+)
+for (panel in names(drawn)) {
+  write_panel_data(drawn[[panel]], panel, file.path(out_dir, "data"))
+}
+dir.create(dirname(inputs_file), recursive = TRUE, showWarnings = FALSE)
+saveRDS(inputs, inputs_file)
 cat("block height (mm):", block_height, "\n")
 
 # --- Values, colours and the slots of panels g and i for TikZ -----------------

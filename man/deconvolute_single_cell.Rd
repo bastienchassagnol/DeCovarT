@@ -9,7 +9,7 @@ deconvolute_single_cell(
   mean_signature_matrix,
   Sigma,
   epsilon = 1e-08,
-  itmax = 100L,
+  itmax = 1000L,
   profile = TRUE,
   initial_p = NULL,
   mean_scale = NULL,
@@ -29,7 +29,10 @@ deconvolute_single_cell(
 \item{epsilon}{Relative tolerance on the log-likelihood (L-BFGS-B), or on
 the log-likelihood and the step (Newton, Marquardt-Levenberg).}
 
-\item{itmax}{Maximum number of iterations.}
+\item{itmax}{Maximum number of iterations, an upper bound that a fit seldom
+reaches. L-BFGS-B can need several hundred iterations when the reference
+does not match the bulk sample; a fit that stops at the limit lies below
+the maximum, returns \code{convergence = 1} and gives a warning.}
 
 \item{profile}{If \code{TRUE}, profile the two scales out; if \code{FALSE}, keep
 them at their start values.}
@@ -37,8 +40,9 @@ them at their start values.}
 \item{initial_p}{Optional start. \code{NULL} uses, with known scales, the
 \code{lsei} estimate on the bulk per cell \eqn{\boldsymbol y/c} (as the
 population solvers, \code{\link[=starting_simplex]{starting_simplex()}}) and otherwise the free-scale
-least-squares start, both floored at \code{1e-3} off the faces; a
-length-\eqn{J} numeric vector is moved into
+least-squares start, both floored at \code{1e-3} off the faces (a profiled
+fit starts at equal proportions when the mean scale is not positive
+there); a length-\eqn{J} numeric vector is moved into
 the open simplex with \code{\link[=repair_simplex]{repair_simplex()}}; \code{"lbfgsb"}, for the two
 solvers in ILR coordinates, first fits the
 model with \code{optimiser = "lbfgsb"} (same scales and tolerances) and

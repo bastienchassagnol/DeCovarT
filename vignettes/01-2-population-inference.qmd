@@ -514,7 +514,7 @@ zero, as the information identity requires. Finite-sample bias of
 $\hat{\boldsymbol{p}}$ is therefore not a failure of
 $\mathbb{E}(\nabla\ell)=0$; it is the nonlinearity of the maximiser,
 amplified when @eq-loglik is nearly flat along a simplex face. The
-[bivariate toy](R1-bivariate-toy.html#sec-bivariate-findings)
+[bivariate toy](R2-bivariate-population.html#sec-bivariate-findings)
 quantifies that geometry for $N=1$.
 A Jeffreys / Firth adjustment of $\ell$
 [@firthBiasReductionMaximum1993] shrinks the $O(N^{-1})$ term when

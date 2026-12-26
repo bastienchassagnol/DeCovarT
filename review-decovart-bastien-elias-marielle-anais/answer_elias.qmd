@@ -1547,7 +1547,7 @@ est gelée à sa valeur en $\boldsymbol{p}_0$. Contrôles :
 **Mise en œuvre dans les deux expériences.** Le plan est désormais
 réalisé en deux temps, qui répondent à deux questions distinctes.
 
-- *Noyau apparié* ([R2](https://bastienchassagnol.github.io/DeCovarT/articles/R2-advanced-simulation.html)) :
+- *Noyau apparié* ([R2](https://bastienchassagnol.github.io/DeCovarT/articles/R3-advanced-simulation.html)) :
   quand une covariance **connue** améliore-t-elle la déconvolution ? On
   prend $\boldsymbol{S}=\mathbf{I}_G$ et deux modes de spectre plat,
   $\boldsymbol{H}_1=\operatorname{diag}(\mathbf{I},-\mathbf{I})/\sqrt G$ et

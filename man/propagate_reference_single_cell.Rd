@@ -14,7 +14,7 @@ propagate_reference_single_cell(
   level = 0.95,
   bias_correct = TRUE,
   epsilon = 1e-06,
-  itmax = 100L,
+  itmax = 1000L,
   optimiser = c("lbfgsb", "newton", "marquardt")
 )
 }
@@ -41,7 +41,10 @@ cell type has no more cells than genes.}
 \item{epsilon}{Relative tolerance on the log-likelihood (L-BFGS-B), or on
 the log-likelihood and the step (Newton, Marquardt-Levenberg).}
 
-\item{itmax}{Maximum number of iterations.}
+\item{itmax}{Maximum number of iterations, an upper bound that a fit seldom
+reaches. L-BFGS-B can need several hundred iterations when the reference
+does not match the bulk sample; a fit that stops at the limit lies below
+the maximum, returns \code{convergence = 1} and gives a warning.}
 
 \item{optimiser}{\code{"lbfgsb"} (default; L-BFGS-B on the closed simplex),
 \code{"newton"} (trust-region Newton in ILR coordinates) or \code{"marquardt"}

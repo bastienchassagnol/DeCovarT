@@ -10,7 +10,7 @@ restricted_mle_single_cell(
   Sigma,
   fixed = NULL,
   epsilon = 1e-08,
-  itmax = 100L,
+  itmax = 1000L,
   mean_scale = NULL,
   variance_scale = NULL
 )
@@ -27,7 +27,10 @@ restricted_mle_single_cell(
 \item{epsilon}{Relative tolerance on the log-likelihood (L-BFGS-B), or on
 the log-likelihood and the step (Newton, Marquardt-Levenberg).}
 
-\item{itmax}{Maximum number of iterations.}
+\item{itmax}{Maximum number of iterations, an upper bound that a fit seldom
+reaches. L-BFGS-B can need several hundred iterations when the reference
+does not match the bulk sample; a fit that stops at the limit lies below
+the maximum, returns \code{convergence = 1} and gives a warning.}
 
 \item{mean_scale, variance_scale}{Optional fixed scales. Supply both
 or neither.}
@@ -38,8 +41,9 @@ A list with \code{coefficients} (the fitted composition), \code{loglik},
 }
 \description{
 Profiles the two technical scales out. Without \code{fixed}, this is
-\code{\link[=deconvolute_single_cell]{deconvolute_single_cell()}} with \code{optimiser = "newton"}, so that both
-fits of a likelihood ratio use the same solver. With \code{fixed}, the free
+\code{\link[=deconvolute_single_cell]{deconvolute_single_cell()}} with \code{optimiser = "newton"}, started from the
+L-BFGS-B estimate, so that both fits of a likelihood ratio use the same
+solver. With \code{fixed}, the free
 block is an ILR transformation of the remaining face, so a coordinate can
 be held at zero, and it is fitted by Newton-Raphson on the profile
 log-likelihood with the PORT trust region of \code{\link[stats:nlminb]{stats::nlminb()}}, as

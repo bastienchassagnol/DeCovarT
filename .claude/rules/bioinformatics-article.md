@@ -1,6 +1,9 @@
 ---
-description: Bioinformatics Original Paper venue for article/decovart.tex. Section order and abstract headings; deslop does the phrase-level pass.
-paths: article/decovart.tex
+description: Bioinformatics Original Paper venue and manuscript-folder conventions for article/ (decovart.tex, the SI, captions, LaTeX builds). Section order and abstract headings; deslop does the phrase-level pass.
+globs: article/**
+alwaysApply: false
+paths:
+  - "article/**"
 ---
 
 # Bioinformatics Original Paper
@@ -25,6 +28,17 @@ Supplementary: one file holding all supplementary text, figures and tables, each
 
 Submission build: the first submission may be the PDF from the LaTeX source, double-spaced, with line numbers and a 12 pt font; the revision must use the OUP template. Figures at 350 dpi (1200 dpi for line art), labels legible on screen. The cover letter lists related preprints, theses and papers by the authors and says how this manuscript differs.
 
-`article/decovart-appendix.tex` is the supplementary information (Appendices A–E follow the figures, F holds extended material, G the detailed figure legends and H the Lexicon), cited with the `SI-` prefix through `xr-hyper`. Do not edit `macros.tex`, the two `.bib` files, `figs/` or `scripts/` unless asked. Do not state the potency score as a result: it has not been computed.
+`article/decovart-appendix.tex` is the supplementary information (Appendices A–E follow the figures, F holds the limits and count models, G extended material, H the detailed figure legends and I the Lexicon), cited with the `SI-` prefix through `xr-hyper`. Do not edit `macros.tex`, the two `.bib` files, `figs/` or `scripts/` unless asked. Do not state the potency score as a result: it has not been computed.
 
 After new prose, invoke the `deslop` skill. Deslop does not set the section order or the abstract headings.
+
+## LaTeX build products
+
+After `pdflatex` or `latexmk` succeeds, keep the `.tex` source and the `.pdf`.
+Delete the intermediates in that directory before finishing. The set is
+`.aux`, `.bbl`, `.blg`, `.fdb_latexmk`, `.fls`, `.log`, `.out`, `.toc`,
+`.lof`, `.lot`, `.synctex`, `.synctex.gz`, and a `*.synctex(busy)` lock.
+`latexmk -c` removes most of that set and leaves the PDF. If a `.bbl`
+remains, delete it too. Do not delete the PDF,
+the `.bib` files, or figure sources. These extensions are already listed in
+`.gitignore`; deleting them is still required so the working tree stays clear.

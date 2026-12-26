@@ -10,11 +10,11 @@
 #'
 #' @noRd
 .mixture_covariance <- function(weights, Sigma) {
-  .symmetrise(tensor::tensor(
-    as.numeric(weights),
-    Sigma,
-    alongA = 1L,
-    alongB = 3L
+  stacked <- matrix(Sigma, ncol = length(weights))
+  .symmetrise(matrix(
+    stacked %*% as.numeric(weights),
+    nrow(Sigma),
+    dimnames = dimnames(Sigma)[1:2]
   ))
 }
 
@@ -31,7 +31,7 @@
 #' Factorises the \eqn{G\times G} mixture and returns the matrix, its
 #' upper Cholesky factor, the log-determinant and the precision. A
 #' mixture that is not numerically positive definite is first completed
-#' by the uniform spectral shift of [.ensure_spd()]. No result is cached:
+#' by the uniform spectral shift of `.ensure_spd()`. No result is cached:
 #' an identity check on the \eqn{G\times G\times J} array costs about as
 #' much as the factorisation itself.
 #'
@@ -68,17 +68,27 @@
 #'   log-likelihood, its score and its Hessian (to be maximised).
 #' @param epsilon Relative function and step tolerances.
 #' @param itmax Maximum number of Newton iterations.
+#' @param lower Lower bounds of `z`.
 #'
 #' @return List with `par`, `loglik`, `convergence` (0 means one of the
 #'   PORT convergence tests was met), `iterations` and `message`.
 #'
 #' @noRd
-.newton_ilr <- function(z0, objective, gradient, hessian, epsilon, itmax) {
+.newton_ilr <- function(
+  z0,
+  objective,
+  gradient,
+  hessian,
+  epsilon,
+  itmax,
+  lower = -Inf
+) {
   fit <- stats::nlminb(
     start = z0,
     objective = function(z) -objective(z),
     gradient = function(z) -gradient(z),
     hessian = function(z) -hessian(z),
+    lower = lower,
     control = list(
       iter.max = itmax,
       rel.tol = epsilon,
@@ -212,19 +222,34 @@
     u <- tryCatch(score(p), error = function(e) rep(0, length(p)))
     (u - sum(u * p)) / total
   }
-  fit <- stats::optim(
-    par = p0,
-    fn = objective,
-    gr = gradient,
-    method = "L-BFGS-B",
-    lower = 0,
-    upper = Inf,
-    control = list(
-      fnscale = -1,
-      maxit = itmax,
-      factr = epsilon / .Machine$double.eps
+  maximise <- function(start) {
+    stats::optim(
+      par = start,
+      fn = objective,
+      gr = gradient,
+      method = "L-BFGS-B",
+      lower = 0,
+      upper = Inf,
+      control = list(
+        fnscale = -1,
+        maxit = itmax,
+        factr = epsilon / .Machine$double.eps
+      )
     )
-  )
+  }
+  fit <- maximise(p0)
+  if (fit$convergence == 52L) {
+    # At the maximum, rounding errors can make the line search fail (code 52).
+    # A second run, which forgets the curvature of the first, tells: it then
+    # gains less than the tolerance.
+    first <- fit
+    fit <- maximise(first$par / sum(first$par))
+    fit$counts <- fit$counts + first$counts
+    if (fit$value - first$value <= epsilon * max(1, abs(first$value))) {
+      fit$convergence <- 0L
+      fit$message <- "CONVERGENCE: NO GAIN AFTER A FAILED LINE SEARCH"
+    }
+  }
   list(
     par = fit$par / sum(fit$par),
     loglik = fit$value,
@@ -239,7 +264,7 @@
 #' Coordinates in `fixed` are substituted, so an exact zero is
 #' representable; the free block is \eqn{(1-\sum\mathrm{fixed})
 #' \boldsymbol{\psi}(\boldsymbol{z})} on the ILR transformation of the free face.
-#' That block is fitted by [.newton_ilr()] from its barycentre, with the
+#' That block is fitted by `.newton_ilr()` from its barycentre, with the
 #' score and Hessian in the full composition pulled back by the chain
 #' rule. The trust region keeps the first step bounded: a quasi-Newton
 #' step scaled by a large pooled score can otherwise jump to a vertex,
@@ -250,13 +275,23 @@
 #' @param loglik,score,hessian Functions of the full composition
 #'   \eqn{\boldsymbol{p}} (length \eqn{J}) returning the log-likelihood,
 #'   its gradient and its Hessian.
-#' @param epsilon,itmax Passed to [.newton_ilr()].
+#' @param epsilon,itmax Passed to `.newton_ilr()`.
+#' @param start `NULL`, or the full estimate, as in `.fit_near_estimate()`.
 #'
 #' @return A list with `coefficients`, `loglik`, `fixed` and
 #'   `convergence` (`code`, `iterations`, `message`, `rdm`).
 #'
 #' @noRd
-.fit_on_face <- function(nms, fixed, loglik, score, hessian, epsilon, itmax) {
+.fit_on_face <- function(
+  nms,
+  fixed,
+  loglik,
+  score,
+  hessian,
+  epsilon,
+  itmax,
+  start = NULL
+) {
   n_celltypes <- length(nms)
   idx <- match(names(fixed), nms)
   if (length(fixed) > 0L && (is.null(names(fixed)) || anyNA(idx))) {
@@ -310,6 +345,20 @@
       )
     ))
   }
+  if (!is.null(start)) {
+    fit <- .fit_near_estimate(
+      start,
+      free,
+      stats::setNames(replace(numeric(n_celltypes), idx, fixed_value), nms),
+      loglik,
+      score,
+      epsilon,
+      itmax
+    )
+    if (!is.null(fit)) {
+      return(result(fit$p, fit$loglik, fit$convergence))
+    }
+  }
   fit <- .newton_ilr(
     rep(0, length(free) - 1L),
     objective = function(z) loglik(assemble(z)),
@@ -339,6 +388,80 @@
   )
 }
 
+#' Restricted maximum likelihood next to the full estimate
+#'
+#' An interval refits the free cell types many times, always next to the full
+#' estimate. The log-likelihood is close to a quadratic of the proportions
+#' there, so Newton steps with the Hessian of the full estimate converge
+#' without another one, the costly part of an iteration. The proportions are
+#' their own coordinates, with the bound zero, which the ILR transformation puts
+#' at infinity; the largest free one closes the sum.
+#'
+#' @param start List with a composition `p` close to the maximum and the
+#'   `hessian` there.
+#' @param free Indices of the free cell types, at least two.
+#' @param p0 Composition with the fixed proportions, and zero elsewhere.
+#' @param loglik,score,epsilon,itmax As in `.fit_on_face()`.
+#'
+#' @return A list with `p`, `loglik` and `convergence`, or `NULL` when PORT does
+#'   not converge or the closing type vanishes: the caller then fits from the
+#'   barycentre.
+#'
+#' @noRd
+.fit_near_estimate <- function(
+  start,
+  free,
+  p0,
+  loglik,
+  score,
+  epsilon,
+  itmax
+) {
+  remaining <- 1 - sum(p0)
+  warm <- as.numeric(start$p)[free]
+  if (remaining <= 0 || sum(warm) <= 0) {
+    return(NULL)
+  }
+  warm <- remaining * warm / sum(warm)
+  closing <- free[[which.max(warm)]]
+  moving <- setdiff(free, closing)
+  contrast <- matrix(0, length(p0), length(moving))
+  contrast[cbind(moving, seq_along(moving))] <- 1
+  contrast[closing, ] <- -1
+  p0[closing] <- remaining
+  assemble <- function(w) p0 + drop(contrast %*% w)
+  curvature <- crossprod(contrast, start$hessian %*% contrast)
+  fit <- .newton_ilr(
+    warm[match(moving, free)],
+    objective = function(w) {
+      p <- assemble(w)
+      if (p[[closing]] > 0) loglik(p) else -Inf
+    },
+    gradient = function(w) drop(crossprod(contrast, score(assemble(w)))),
+    hessian = function(w) curvature,
+    epsilon = epsilon / 100,
+    itmax = itmax,
+    lower = 0
+  )
+  p <- assemble(fit$par)
+  # PORT calls "singular" a convergence from a start that is already the
+  # maximum. A maximum with the closing type at zero is out of reach here.
+  converged <- fit$convergence == 0L || grepl("singular", fit$message)
+  if (!converged || p[[closing]] < 1e-6) {
+    return(NULL)
+  }
+  list(
+    p = p,
+    loglik = fit$loglik,
+    convergence = list(
+      code = 0L,
+      iterations = fit$iterations,
+      message = fit$message,
+      rdm = NA_real_
+    )
+  )
+}
+
 #' Maximum likelihood on a slice of the simplex where a contrast is fixed
 #'
 #' Maximises `loglik` over \eqn{\{\boldsymbol{p}\ge 0,\
@@ -353,12 +476,12 @@
 #' a zero reduced score \eqn{N^\top\nabla\ell} is the Lagrange condition of
 #' the constrained problem (V63d). At \eqn{c=\min_j u_j} or
 #' \eqn{\max_j u_j} (V63c) only the coordinates with \eqn{u_j=c} can be
-#' positive, and the fit is [.fit_on_face()] with the others at zero.
+#' positive, and the fit is `.fit_on_face()` with the others at zero.
 #'
 #' @param nms Cell-type names, length \eqn{J}.
 #' @param u Contrast weights, length \eqn{J}, not all equal.
 #' @param value The fixed value \eqn{c} of \eqn{\boldsymbol{u}^\top\boldsymbol{p}}.
-#' @param loglik,score,hessian As in [.fit_on_face()].
+#' @param loglik,score,hessian As in `.fit_on_face()`.
 #' @param epsilon,itmax Convergence tolerance and iteration cap.
 #'
 #' @return A list with `coefficients`, `loglik`, `contrast` and

@@ -1,0 +1,73 @@
+"resolution","composition","cell_type","truth"
+"broad","balanced","Fibroblast / mural",0.125
+"broad","balanced","Tumour epithelial",0.125
+"broad","balanced","B",0.125
+"broad","balanced","Endothelial",0.125
+"broad","balanced","Myeloid",0.125
+"broad","balanced","CD8 T / NK",0.125
+"broad","balanced","Plasma",0.125
+"broad","balanced","CD4 T",0.125
+"broad","independent","Tumour epithelial",0.7
+"broad","independent","Fibroblast / mural",0.043
+"broad","independent","B",0.04275
+"broad","independent","Plasma",0.04275
+"broad","independent","Endothelial",0.043
+"broad","independent","Myeloid",0.043
+"broad","independent","CD4 T",0.04275
+"broad","independent","CD8 T / NK",0.04275
+"broad","sister","Fibroblast / mural",0.043
+"broad","sister","Endothelial",0.043
+"broad","sister","Plasma",0.04275
+"broad","sister","CD4 T",0.7
+"broad","sister","Myeloid",0.04275
+"broad","sister","B",0.04275
+"broad","sister","Tumour epithelial",0.043
+"broad","sister","CD8 T / NK",0.04275
+"fine","balanced","Plasma",0.0625
+"fine","balanced","cDC",0.0625
+"fine","balanced","B",0.0625
+"fine","balanced","CD8+ T",0.0625
+"fine","balanced","NK",0.0625
+"fine","balanced","Myofibroblast",0.0625
+"fine","balanced","Pericyte",0.0625
+"fine","balanced","Tip-like EC",0.0625
+"fine","balanced","Stalk-like EC",0.0625
+"fine","balanced","SPP1+ macrophage",0.0625
+"fine","balanced","Pro-inflammatory",0.0625
+"fine","balanced","T helper 17",0.0625
+"fine","balanced","Tumour",0.0625
+"fine","balanced","CD4+ T",0.0625
+"fine","balanced","Regulatory T",0.0625
+"fine","balanced","Fibroblast",0.0625
+"fine","independent","CD8+ T",0.02
+"fine","independent","NK",0.02
+"fine","independent","cDC",0.02
+"fine","independent","B",0.02
+"fine","independent","Plasma",0.02
+"fine","independent","CD4+ T",0.02
+"fine","independent","Regulatory T",0.02
+"fine","independent","T helper 17",0.02
+"fine","independent","Tumour",0.7
+"fine","independent","Fibroblast",0.02
+"fine","independent","Myofibroblast",0.02
+"fine","independent","Pericyte",0.02
+"fine","independent","Tip-like EC",0.02
+"fine","independent","Stalk-like EC",0.02
+"fine","independent","SPP1+ macrophage",0.02
+"fine","independent","Pro-inflammatory",0.02
+"fine","sister","Tumour",0.02
+"fine","sister","Fibroblast",0.02
+"fine","sister","Myofibroblast",0.02
+"fine","sister","Pericyte",0.02
+"fine","sister","Tip-like EC",0.02
+"fine","sister","Stalk-like EC",0.02
+"fine","sister","SPP1+ macrophage",0.02
+"fine","sister","Pro-inflammatory",0.02
+"fine","sister","cDC",0.02
+"fine","sister","B",0.02
+"fine","sister","Plasma",0.02
+"fine","sister","CD4+ T",0.7
+"fine","sister","Regulatory T",0.02
+"fine","sister","T helper 17",0.02
+"fine","sister","CD8+ T",0.02
+"fine","sister","NK",0.02

@@ -1,0 +1,169 @@
+% Figure 3 of article/decovart.tex: pseudo-bulk samples that sum annotated cells
+% of tumours (vignettes/R4-simbu-pseudobulk.qmd), on one portrait A4 page.
+%
+%   a    simulation design: annotated cells of tumours, three compositions, sum of
+%        the raw counts, deconvolution with the signatures of the same cells;
+%        one disc per cell, coloured by broad type (a_pools.tex)
+%   b    tree and Pearson correlation of the mean residual profiles, 8 broad
+%        and 16 fine types; frames, the fine types of one lineage
+%   c    RMSE of every method in the 18 scenarios
+%   d,e  fine types, CD4+ T cells at 0.70, n = 1000: estimates and mean 95%
+%        intervals of four T cell types
+%   f    coverage against mean width of the 95% intervals, one point per
+%        scenario
+%
+% Glyphs: article/scripts/fig03_simbu_pseudobulk.R, which gives the build
+% commands.
+\documentclass[border=0pt]{standalone}
+\usepackage{iftex}
+\ifPDFTeX
+  \PackageError{fig03}{Use LuaLaTeX}{}
+\fi
+\usepackage{fontspec}
+\setmainfont{Noto Sans}[Ligatures=CommonOff]
+\usepackage{amsmath,amssymb,bm}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\providecommand{\figdir}{../figs/fig03_simbu_pseudobulk}
+\graphicspath{{\figdir/}}
+
+\definecolor{ink}{HTML}{1C2B24}
+\definecolor{series}{HTML}{1D4E89}
+\definecolor{latfill}{HTML}{DAE9FB}
+\definecolor{latdraw}{HTML}{4477B5}
+\definecolor{obsdraw}{HTML}{747B86}
+\input{\figdir/a_pools.tex}
+
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\newcommand{\sevenpt}{\fontsize{7}{8.4}\selectfont}
+\newcommand{\sixpt}{\fontsize{6}{7.2}\selectfont}
+\newcommand{\fivept}{\fontsize{5.5}{6.6}\selectfont}
+
+\tikzset{
+  every node/.style={text=ink},
+  box/.style={rectangle, rounded corners=2.5pt, draw=ink, fill=white,
+    line width=0.6pt, align=flush center, inner sep=1.2mm, font=\sixpt},
+  edge/.style={-{Stealth[length=2mm]}, line width=0.6pt, draw=ink},
+  letter/.style={font=\bfseries\fontsize{8}{9.6}\selectfont,
+    anchor=north west, inner sep=0pt},
+  title/.style={font=\bfseries\sevenpt, anchor=north west, inner sep=0pt},
+  small/.style={font=\sixpt, align=center, inner sep=0.6pt},
+  tiny/.style={font=\fivept, align=center, inner sep=0.6pt},
+}
+
+% Cells of a_pools.tex (#4) in a disc of radius #3 at (#1,#2).
+\newcommand{\pool}[4]{%
+  \draw[obsdraw, fill=white, line width=0.6pt] (#1,#2) circle (#3+0.5);
+  \begin{scope}[shift={(#1,#2)}, x=#3mm, y=#3mm]#4\end{scope}}
+% Bulk tube holding RNA strands of several cell types, about 13 mm tall.
+\newcommand{\tubeicon}{%
+  \fill[latfill] (-2.78,-0.6) -- (2.78,-0.6) -- (2.7,-2.5) -- (0.55,-6.6)
+    arc[start angle=0, end angle=-180, radius=0.55] -- (-2.7,-2.5) -- cycle;
+  \foreach \wy/\cc in {-1.3/ctCDT, -2.3/ctTumourepithelial, -3.3/ctMyeloid,
+    -4.3/ctB} {
+    \draw[\cc, line width=0.6pt] plot[domain=-1.9:1.9, samples=25, smooth]
+      ({\x*(1-0.12*(-\wy-1))}, {\wy+0.25*sin(300*\x)});}
+  \draw[ink!70, line width=0.5pt, line join=round] (-3,4.4) -- (-2.7,-2.5)
+    -- (-0.55,-6.6) arc[start angle=180, end angle=360, radius=0.55]
+    -- (2.7,-2.5) -- (3,4.4);
+  \draw[ink!70, line width=0.5pt, fill=white, rounded corners=0.4pt]
+    (-3.5,4.4) rectangle (3.5,5.6);}
+
+\begin{document}
+\begin{tikzpicture}[x=1mm, y=1mm]
+\useasboundingbox (0,0) rectangle (210,297);
+
+% ===================== a. simulation design ================================
+\node[letter] at (3,295) {a};
+\node[title] at (8,295)
+  {Pseudo-bulk samples of known composition: each sums real cells of colorectal tumours};
+% reference
+\pool{22}{267}{13.5}{\poolreference}
+\node[small, anchor=north] at (22,252.3)
+  {\textbf{annotated cells of tumours}\\ \nCells{} cells, 23 patients\\
+   raw UMI counts (GSE132465)};
+\node[small, anchor=south] at (22,282.2) {8 broad or 16 fine types};
+% three compositions
+\draw[edge] (38,267) -- (72,267);
+\node[small, anchor=south] at (54.5,267.8)
+  {draw $m_j=np_j$ cells\\ of each type $j$,\\ with replacement};
+\node[small, anchor=north] at (54.5,266.2)
+  {$n=250$, $1000$\\ or $4000$ cells};
+\pool{81}{284}{5.6}{\poolbalanced}
+\pool{81}{267}{5.6}{\poolindependent}
+\pool{81}{250}{5.6}{\poolsister}
+\node[small, anchor=west, align=left] at (88.5,284)
+  {\textbf{balanced}\\ every type at $1/J$};
+\node[small, anchor=west, align=left] at (88.5,267)
+  {\textbf{tumour at 0.70}\\ dominant type unlike\\ the others};
+\node[small, anchor=west, align=left] at (88.5,250)
+  {\textbf{CD4 T at 0.70}\\ dominant type close\\ to its sister types};
+\draw[ink, line width=0.6pt] (117,288) -- (119,288) -- (119,246) -- (117,246);
+% pseudo-bulk
+\draw[edge] (119,267) -- (131,267);
+\begin{scope}[shift={(137.5,267.6)}]\tubeicon\end{scope}
+\node[small, anchor=north] at (137.5,259.4)
+  {\textbf{pseudo-bulk}\\ sum of the raw counts\\ 100 per scenario};
+\node[small, anchor=south] at (137.5,275) {$2\times3\times3=18$ scenarios};
+% deconvolution
+\draw[edge] (143.5,267) -- (160,267);
+\node[box, anchor=west, text width=39mm] (F) at (160.5,267)
+  {\textbf{deconvolution}\\ 18 methods, on the same 500 genes\\[2pt]
+   error of the estimates (\textbf{c}, \textbf{d})\\
+   95\% intervals (\textbf{e}, \textbf{f})};
+% exact reference
+\draw[edge, densely dashed] (22,243.6) -- (22,240) -- (181,240) -- (F.south);
+\node[small, anchor=south] at (100,240.3)
+  {signatures: mean and covariance of each type, estimated on the same cells};
+% colour key of the broad types
+\foreach \x/\c/\l in {5/ctTumourepithelial/tumour epithelial,
+  32/ctFibroblastmural/fibroblast and mural, 63/ctEndothelial/endothelial,
+  84/ctMyeloid/myeloid, 100.5/ctB/B, 108.5/ctPlasma/plasma,
+  123/ctCDT/CD4 T, 137/ctCDTNK/CD8 T and NK} {
+  \fill[\c] (\x,235.6) circle (0.9);
+  \node[small, anchor=west] at (\x+1.4,235.6) {\l};}
+
+% ===================== b. similarity of the mean profiles ==================
+\node[letter] at (3,229) {b};
+\node[title] at (8,229) {Similarity of the mean profiles};
+\node[anchor=north west, inner sep=0pt] at (8,221)
+  {\includegraphics{panel_b_broad.pdf}};
+\node[small, anchor=south west] at (45,221.4) {8 broad types};
+\node[anchor=north west, inner sep=0pt] at (107,227)
+  {\includegraphics{panel_b_fine.pdf}};
+\node[small, anchor=south west] at (144,227.3) {16 fine types};
+\node[anchor=north west, inner sep=0pt] at (52,174)
+  {\includegraphics{panel_b_key.pdf}};
+
+% ===================== c. error of every method ============================
+\node[letter] at (3,163) {c};
+\node[title] at (8,163) {Error of the estimated proportions};
+\node[anchor=north east, inner sep=0pt] at (207,163.4)
+  {\includegraphics{panel_c_key.pdf}};
+\node[anchor=north west, inner sep=0pt] at (4,156)
+  {\includegraphics{panel_c.pdf}};
+\node[small, anchor=south] at (61,156.6) {8 broad types};
+\node[small, anchor=south] at (148,156.6) {16 fine types};
+\draw[ink!50, line width=0.4pt] (20,156.3) -- (102,156.3)
+  (107,156.3) -- (189,156.3);
+
+% ===================== d, e. one scenario ==================================
+\node[letter] at (3,79.5) {d};
+\node[title] at (8,79.5)
+  {Estimates of four T cell types, CD4\textsuperscript{+} T at 0.70, $n=1000$};
+\node[anchor=south west, inner sep=0pt] at (4,0.5)
+  {\includegraphics{panel_de.pdf}};
+\node[letter] at (3,29) {e};
+\node[title] at (8,29) {Mean 95\% intervals, with their coverage at right};
+% ===================== f. calibration ======================================
+\node[letter] at (149,79.5) {f};
+\node[title] at (154,79.5) {Coverage and width of the intervals};
+\node[anchor=north west, inner sep=0pt] at (153,76.4)
+  {\includegraphics{panel_f_key.pdf}};
+\node[anchor=south west, inner sep=0pt] at (149,0.5)
+  {\includegraphics{panel_f.pdf}};
+\end{tikzpicture}
+\end{document}

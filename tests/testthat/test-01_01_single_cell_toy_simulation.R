@@ -62,6 +62,10 @@ test_that("fixed_cell_counts allocates cells by the largest remainder", {
   expect_identical(fixed_cell_counts(1000, c(0.85, 0.15)), c(850L, 150L))
   expect_identical(fixed_cell_counts(10, rep(1, 3) / 3), c(4L, 3L, 3L))
   expect_identical(sum(fixed_cell_counts(997, c(0.2, 0.3, 0.5))), 997L)
+  expect_identical(
+    fixed_cell_counts(10, c(a = 0.7, b = 0.3)),
+    c(a = 7L, b = 3L)
+  )
   expect_error(fixed_cell_counts(0, c(0.5, 0.5)))
   expect_error(fixed_cell_counts(10, c(0.6, 0.6)))
 })

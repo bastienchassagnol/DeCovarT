@@ -82,6 +82,31 @@ test_that("single-cell score and Hessian match numDeriv", {
   expect_equal(hessian_theoretical, hessian_numerical, tolerance = 1e-4)
 })
 
+test_that("the evaluator of the optimisers equals the exported functions", {
+  setup <- .single_cell_deriv_setup()
+  data <- unname(setup[c("y", "mean_signature_matrix", "Sigma")])
+  # The second composition, off the simplex, replaces the stored factorisation.
+  for (p in list(setup$p, c(0.3, 0.45, 0.27))) {
+    profiled <- do.call(
+      .single_cell_scales_at_p,
+      c(data, list(p))
+    )
+    for (scales in list(setup[c("mean_scale", "variance_scale")], NULL)) {
+      evaluator <- do.call(.single_cell_evaluator, c(data, scales))
+      args <- c(
+        list(p),
+        data,
+        unname(if (is.null(scales)) profiled else scales)
+      )
+      expect_equal(evaluator$loglik(p), do.call(loglik_single_cell, args))
+      expect_equal(
+        unname(evaluator$score(p)),
+        do.call(gradient_loglik_single_cell, args)
+      )
+    }
+  }
+})
+
 test_that("ILR score and Hessian of the single-cell model match numDeriv", {
   setup <- .single_cell_deriv_setup()
   args <- list(
@@ -184,6 +209,51 @@ test_that("stage i recovers a noise-free composition and its GLS scale", {
   expect_equal(stage$platform_scale, stage$variance_scale / stage$mean_scale)
 })
 
+test_that("a profiled fit does not need positive scales at its start", {
+  # The means of the bulk sample differ from those of the reference.
+  withr::local_seed(32L)
+  mu <- matrix(stats::rexp(18, 1 / 3), nrow = 6)
+  mu_bulk <- mu * matrix(exp(stats::rnorm(18, 0, 0.8)), nrow = 6)
+  sigma <- vapply(
+    1:3,
+    function(j) tcrossprod(matrix(stats::rnorm(12), nrow = 6)) + diag(0.01, 6),
+    matrix(0, 6, 6)
+  )
+  y <- 100 * drop(mu_bulk %*% c(0.6, 0.3, 0.1))
+  expect_error(
+    single_cell_nuisance_scales(y, mu, sigma),
+    "mean scale is not positive"
+  )
+  fit <- deconvolute_single_cell(y, mu, sigma)
+  centre <- deconvolute_single_cell(y, mu, sigma, initial_p = rep(1 / 3, 3))
+  expect_identical(fit$convergence, 0L)
+  expect_gt(fit$mean_scale, 0)
+  expect_equal(fit$loglik, centre$loglik, tolerance = 1e-6)
+})
+
+test_that("L-BFGS-B runs to the maximum when the reference does not match", {
+  withr::local_seed(7L)
+  mu <- matrix(stats::rexp(400, 1 / 3), nrow = 40)
+  mu_bulk <- mu * matrix(exp(stats::rnorm(400, 0, 0.8)), nrow = 40)
+  sigma <- vapply(
+    1:10,
+    function(j) {
+      tcrossprod(matrix(stats::rnorm(120), nrow = 40)) + diag(0.01, 40)
+    },
+    matrix(0, 40, 40)
+  )
+  y <- 100 * drop(mu_bulk %*% rep(0.1, 10))
+  fit <- expect_no_warning(deconvolute_single_cell(y, mu, sigma))
+  expect_identical(fit$convergence, 0L)
+  expect_warning(
+    short <- deconvolute_single_cell(y, mu, sigma, itmax = 100L),
+    "stopped at its limit of 100 iterations"
+  )
+  expect_identical(short$convergence, 1L)
+  # The former limit left the fit 8 log-likelihood units below the maximum.
+  expect_gt(fit$loglik, short$loglik + 5)
+})
+
 .single_cell_grn <- function() {
   withr::with_seed(20261022L, {
     simulate_hierarchical_grn_moments(
@@ -198,6 +268,45 @@ test_that("stage i recovers a noise-free composition and its GLS scale", {
     )
   })
 }
+
+test_that("a line search that fails at the maximum is a convergence", {
+  moments <- .single_cell_grn()
+  ref <- rescale_single_cell_moments(moments, c(1, 1))
+  y <- simulate_bulk_from_cells(
+    ref$generative_mean,
+    ref$generative_sigma,
+    p = c(0.5, 0.5),
+    n_cells = 500L,
+    n_samples = 1L,
+    seed = 1010L
+  )$Y[, 1L]
+  evaluator <- .single_cell_evaluator(
+    y,
+    ref$mean_signature_matrix,
+    ref$Sigma
+  )
+  # Rounding errors of the score, exaggerated: without the second run, several
+  # of these fits return the code 52 of optim(), at the maximum.
+  fits <- withr::with_seed(1L, {
+    lapply(1:200, function(k) {
+      .lbfgsb_closure(
+        c(0.5, 0.5) + c(1, -1) * stats::runif(1L, -0.4, 0.4),
+        loglik = evaluator$loglik,
+        score = function(p) {
+          evaluator$score(p) * (1 + 1e-13 * stats::rnorm(2L))
+        },
+        epsilon = 1e-8,
+        itmax = 1000L
+      )
+    })
+  })
+  expect_identical(
+    unique(vapply(fits, function(f) f$convergence, integer(1))),
+    0L
+  )
+  p_hat <- vapply(fits, function(f) f$par[[1L]], numeric(1))
+  expect_lt(diff(range(p_hat)), 1e-5)
+})
 
 test_that("cellular fits recover p and c on the four scenarios", {
   moments <- .single_cell_grn()

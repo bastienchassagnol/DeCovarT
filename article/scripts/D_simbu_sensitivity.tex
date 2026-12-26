@@ -1,0 +1,147 @@
+% Supplementary figure of the pseudo-bulk simulation (Appendix D of
+% article/decovart-appendix.tex, vignettes/R4-simbu-pseudobulk.qmd): a
+% reference made of other cells than those of the bulk samples.
+%
+%   a    nested cross-validation over the patients: roles of the 23 patients in
+%        one split, RMSE on the test patients, coverage and width of the
+%        intervals before and after calibration
+%   b    signatures from raw, normalised and corrected cells
+%   c    signatures of one cohort, bulk samples of another
+%   d    boundary test of absent cell types: level and power
+%   e    interval width with profiled and with oracle scale factors
+%
+% Glyphs: article/scripts/D_simbu_sensitivity.R, which gives the build
+% commands.
+\documentclass[border=0pt]{standalone}
+\usepackage{iftex}
+\ifPDFTeX
+  \PackageError{figD}{Use LuaLaTeX}{}
+\fi
+\usepackage{fontspec}
+\setmainfont{Noto Sans}[Ligatures=CommonOff]
+\usepackage{amsmath,amssymb,bm}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\providecommand{\figdir}{../figs/D_simbu_sensitivity}
+\graphicspath{{\figdir/}}
+
+\definecolor{ink}{HTML}{1C2B24}
+\definecolor{roleBuild}{HTML}{4F7C94}
+\definecolor{roleCalib}{HTML}{C9A227}
+\definecolor{roleTest}{HTML}{8C2D04}
+\definecolor{share}{HTML}{CFC6B4}
+
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\newcommand{\sevenpt}{\fontsize{7}{8.4}\selectfont}
+\newcommand{\sixpt}{\fontsize{6}{7.2}\selectfont}
+
+\tikzset{
+  every node/.style={text=ink},
+  edge/.style={-{Stealth[length=1.6mm]}, line width=0.5pt, draw=ink},
+  letter/.style={font=\bfseries\fontsize{8}{9.6}\selectfont,
+    anchor=north west, inner sep=0pt},
+  title/.style={font=\bfseries\sevenpt, anchor=north west, inner sep=0pt},
+  small/.style={font=\sixpt, align=center, inner sep=0.6pt},
+  left/.style={small, align=left, anchor=west},
+}
+% One patient: head and shoulders, 2.6 mm wide, at (#1,#2), colour #3.
+\newcommand{\patient}[3]{%
+  \begin{scope}[shift={({#1},{#2})}]
+    \fill[#3] (0,1.55) circle (0.72);
+    \fill[#3] (-1.05,-0.9) -- (-1.05,0) arc[start angle=180, end angle=0,
+      x radius=1.05, y radius=0.75] -- (1.05,-0.9) -- cycle;
+  \end{scope}}
+\newcommand{\discshape}[2]{\filldraw[ink, line width=0.45pt] (#1,#2)
+  circle (0.45);}
+\newcommand{\diamondshape}[2]{\filldraw[draw=ink, fill=white,
+  line width=0.45pt] (#1-0.65,#2) -- (#1,#2+0.65) -- (#1+0.65,#2)
+  -- (#1,#2-0.65) -- cycle;}
+\newcommand{\openshape}[2]{\filldraw[draw=ink, fill=white, line width=0.45pt]
+  (#1,#2) circle (0.55);}
+
+\begin{document}
+\begin{tikzpicture}[x=1mm, y=1mm]
+\useasboundingbox (0,0) rectangle (180,182);
+
+% ===================== a. nested cross-validation ==========================
+\node[letter] at (2,181) {a};
+\node[title] at (7,181)
+  {Nested cross-validation over the 23 patients of the reference cohort};
+\foreach \k in {0,...,11}
+  {\patient{7+3.6*mod(\k,6)}{168-4.2*int(\k/6)}{roleBuild}}
+\foreach \k in {0,...,4} {\patient{7+3.6*\k}{154}{roleCalib}}
+\foreach \k in {0,...,5} {\patient{7+3.6*\k}{144}{roleTest}}
+\node[left] at (30,166.5) {\textbf{12 patients: reference}\\
+  gene panel, mean signatures\\ and covariances};
+\node[left] at (30,154.4) {\textbf{5 or 6: calibration}\\
+  \(\lambda\), and one width factor\\ per method};
+\node[left] at (30,144.4) {\textbf{5 or 6: test}, used once\\
+  15 pseudo-bulks per part,\\ \(n=1000\) cells};
+\node[left] at (4,137) {4 folds of patients; 5 random partitions,\\ the same for the
+  two resolutions};
+\node[anchor=north west, inner sep=0pt] at (80,177)
+  {\includegraphics{panel_a_rmse.pdf}};
+\node[small, anchor=west] at (110,140)
+  {dot: one split\quad bar: all splits};
+\diamondshape{150}{140}
+\node[small, anchor=west] at (151,140) {exact reference (Figure 3)};
+% calibration of the intervals
+\node[anchor=north west, inner sep=0pt] at (4,128)
+  {\includegraphics{panel_a_calib.pdf}};
+\openshape{12}{130}
+\node[small, anchor=west] at (13,130) {as returned};
+\draw[edge] (28,130) -- (33,130);
+\node[small, anchor=west] at (33.6,130)
+  {stretched by the factor of the calibration patients};
+
+% ===================== b. cell size ========================================
+\node[letter] at (96,133) {b};
+\node[title] at (101,133) {Signatures from normalised cells};
+\node[anchor=north west, inner sep=0pt] at (99,126)
+  {\includegraphics{panel_b.pdf}};
+\openshape{101}{127.6}
+\node[small, anchor=west] at (102,127.6) {raw};
+\draw[ink, line width=0.45pt] (108.5,127.1) -- (109.5,128.1)
+  (108.5,128.1) -- (109.5,127.1);
+\node[small, anchor=west] at (110,127.6) {corrected};
+\discshape{122}{127.6}
+\node[small, anchor=west] at (123,127.6) {normalised};
+\draw[share, line width=1.3mm] (138,126.9) -- (138,128.3);
+\node[small, anchor=west] at (139.2,127.6) {share of the RNA};
+\draw[ink, densely dashed, line width=0.35pt] (159,126.8) -- (159,128.4);
+\node[small, anchor=west] at (160,127.6) {truth};
+
+% ===================== c. another cohort ===================================
+\node[letter] at (2,83) {c};
+\node[title] at (7,83) {Signatures of one cohort, bulk samples of another};
+\node[anchor=north west, inner sep=0pt] at (3,77)
+  {\includegraphics{panel_c.pdf}};
+\diamondshape{24}{78.4}
+\node[small, anchor=west] at (25,78.4) {same cells};
+\discshape{42}{78.4}
+\node[small, anchor=west] at (43,78.4) {cells of another cohort (KUL3)};
+
+% ===================== d. absent types =====================================
+\node[letter] at (102,80) {d};
+\node[title] at (107,80) {Test of absent cell types};
+\node[anchor=north west, inner sep=0pt] at (103,74)
+  {\includegraphics{panel_d.pdf}};
+\discshape{112}{75.4}
+\node[small, anchor=west] at (113,75.4) {one type tested};
+\openshape{134}{75.4}
+\node[small, anchor=west] at (135,75.4) {two types, both absent};
+
+% ===================== e. scale factors ====================================
+\node[letter] at (102,39.6) {e};
+\node[title] at (107,39.6) {Scale factors estimated or known};
+\node[anchor=north west, inner sep=0pt] at (103,34)
+  {\includegraphics{panel_e.pdf}};
+\discshape{112}{35.2}
+\node[small, anchor=west] at (113,35.2) {profiled out};
+\openshape{134}{35.2}
+\node[small, anchor=west] at (135,35.2) {known};
+\end{tikzpicture}
+\end{document}

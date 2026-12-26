@@ -11,7 +11,8 @@ deconvolute_rnasieve(
   intervals = TRUE,
   level = 0.95,
   trim_percent = 0,
-  gene_thresh = 0
+  gene_thresh = 0,
+  interval = c("godambe", "released", "fisher")
 )
 }
 \arguments{
@@ -23,8 +24,8 @@ counts, with gene names as column names.}
 
 \item{cell_type}{Cell-type label of each row of \code{reference_counts}.}
 
-\item{intervals}{Logical. Attach the released marginal intervals as the
-attributes \code{lower} and \code{upper}? Default \code{TRUE}.}
+\item{intervals}{Logical. Attach marginal intervals as the attributes
+\code{lower} and \code{upper}? Default \code{TRUE}.}
 
 \item{level}{Confidence level of the intervals. Default \code{0.95}.}
 
@@ -36,6 +37,9 @@ the default of \code{rnasieve}.}
 \verb{[0, 1)}: a gene is kept when it is detected in more than this fraction
 of the cells of at least one type. Default \code{0} (no filter); \code{0.2} is the
 default of \code{rnasieve}. The proportions then rest on the kept genes only.}
+
+\item{interval}{Variance of the intervals: \code{"godambe"} (default),
+\code{"released"} or \code{"fisher"}, see Details.}
 }
 \value{
 A numeric types x samples matrix of cell proportions (rows are
@@ -63,8 +67,10 @@ whose constraints are passed to \code{cp.Minimize()} instead of
 package swallows, so the proportions never leave their start. When the
 averaged Hessian is ill-conditioned (condition number of 1e6 or more),
 \code{rnasieve} subsamples genes and the released interval can collapse to
-\verb{[0, 1]}; use \code{\link[=run_competitor_batch]{run_competitor_batch()}} for the Fisher and Godambe
-intervals recomputed on all genes.
+\verb{[0, 1]}. The default interval is therefore the asymptotic Gaussian
+interval of the paper, with the Godambe (sandwich) variance computed on
+all genes; \code{interval = "released"} returns the one of the package, and
+\code{"fisher"} the one of the inverse empirical Fisher information.
 }
 \examples{
 \dontrun{

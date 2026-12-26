@@ -1,0 +1,307 @@
+"scenario","resolution","composition","n_cells","method","rmse","se","bulks"
+"broad_balanced_1000","broad","balanced",1000,"DICEPro",0.057783,0.00122,100
+"broad_balanced_1000","broad","balanced",1000,"MEAD",0.029855,0.000558,100
+"broad_balanced_1000","broad","balanced",1000,"SCDC",0.082787,0.000567,100
+"broad_balanced_1000","broad","balanced",1000,"DeMixSC",0.008721,0.000265,100
+"broad_balanced_1000","broad","balanced",1000,"GLS",0.0074506,0.000257,100
+"broad_balanced_1000","broad","balanced",1000,"WLS",0.0083261,0.000281,100
+"broad_balanced_1000","broad","balanced",1000,"CIBERSORT",0.013669,0.000414,100
+"broad_balanced_1000","broad","balanced",1000,"DeCovarT",0.0068385,0.000187,100
+"broad_balanced_1000","broad","balanced",1000,"RNA-Sieve",0.0079626,0.000225,100
+"broad_balanced_1000","broad","balanced",1000,"BayesPrism",0.0098443,0.000307,100
+"broad_balanced_1000","broad","balanced",1000,"DWLS",0.008586,0.000218,100
+"broad_balanced_1000","broad","balanced",1000,"ReDeconv",0.0077304,0.000222,100
+"broad_balanced_1000","broad","balanced",1000,"RLM",0.01423,0.000503,100
+"broad_balanced_1000","broad","balanced",1000,"Diagonal likelihood",0.0077272,0.000221,100
+"broad_balanced_1000","broad","balanced",1000,"MuSiC",0.016737,0.000457,100
+"broad_balanced_1000","broad","balanced",1000,"NNLS",0.075654,0.00382,100
+"broad_balanced_1000","broad","balanced",1000,"lsei, DECALS",0.081415,0.00351,100
+"broad_balanced_250","broad","balanced",250,"RNA-Sieve",0.015915,0.000407,100
+"broad_balanced_250","broad","balanced",250,"BayesPrism",0.020933,0.000611,100
+"broad_balanced_250","broad","balanced",250,"DeMixSC",0.017292,0.000527,100
+"broad_balanced_250","broad","balanced",250,"MEAD",0.036561,0.000989,100
+"broad_balanced_250","broad","balanced",250,"ReDeconv",0.015456,0.000428,100
+"broad_balanced_250","broad","balanced",250,"SCDC",0.086455,0.000902,100
+"broad_balanced_250","broad","balanced",250,"CIBERSORT",0.024376,0.000863,100
+"broad_balanced_250","broad","balanced",250,"GLS",0.015482,0.000418,100
+"broad_balanced_250","broad","balanced",250,"MuSiC",0.025575,0.000747,100
+"broad_balanced_250","broad","balanced",250,"WLS",0.016578,0.00045,100
+"broad_balanced_250","broad","balanced",250,"RLM",0.027768,0.000974,100
+"broad_balanced_250","broad","balanced",250,"DICEPro",0.0476,0.00123,100
+"broad_balanced_250","broad","balanced",250,"lsei, DECALS",0.10038,0.00392,100
+"broad_balanced_250","broad","balanced",250,"NNLS",0.097249,0.00415,100
+"broad_balanced_250","broad","balanced",250,"DWLS",0.017317,0.000436,100
+"broad_balanced_250","broad","balanced",250,"Diagonal likelihood",0.015675,0.00044,100
+"broad_balanced_250","broad","balanced",250,"DeCovarT",0.014889,0.000445,100
+"broad_balanced_4000","broad","balanced",4000,"NNLS",0.051571,0.00209,100
+"broad_balanced_4000","broad","balanced",4000,"DWLS",0.0041751,0.000104,100
+"broad_balanced_4000","broad","balanced",4000,"MuSiC",0.013107,0.000197,100
+"broad_balanced_4000","broad","balanced",4000,"GLS",0.0035132,0.000102,100
+"broad_balanced_4000","broad","balanced",4000,"MEAD",0.029019,0.000331,100
+"broad_balanced_4000","broad","balanced",4000,"lsei, DECALS",0.056854,0.00207,100
+"broad_balanced_4000","broad","balanced",4000,"DICEPro",0.061473,0.00348,100
+"broad_balanced_4000","broad","balanced",4000,"RNA-Sieve",0.0039172,0.000105,100
+"broad_balanced_4000","broad","balanced",4000,"BayesPrism",0.0051206,0.00016,100
+"broad_balanced_4000","broad","balanced",4000,"DeMixSC",0.0043596,0.000121,100
+"broad_balanced_4000","broad","balanced",4000,"ReDeconv",0.0038313,0.000104,100
+"broad_balanced_4000","broad","balanced",4000,"SCDC",0.081463,0.000395,100
+"broad_balanced_4000","broad","balanced",4000,"CIBERSORT",0.0072318,0.000277,100
+"broad_balanced_4000","broad","balanced",4000,"Diagonal likelihood",0.0038328,0.000103,100
+"broad_balanced_4000","broad","balanced",4000,"WLS",0.0040243,0.000119,100
+"broad_balanced_4000","broad","balanced",4000,"RLM",0.0070218,0.000237,100
+"broad_balanced_4000","broad","balanced",4000,"DeCovarT",0.0032975,8.52e-05,100
+"broad_independent_1000","broad","independent",1000,"DWLS",0.0063832,0.00019,100
+"broad_independent_1000","broad","independent",1000,"MuSiC",0.013285,0.00033,100
+"broad_independent_1000","broad","independent",1000,"NNLS",0.04286,0.00244,100
+"broad_independent_1000","broad","independent",1000,"lsei, DECALS",0.041404,0.00214,100
+"broad_independent_1000","broad","independent",1000,"GLS",0.0056857,0.000207,100
+"broad_independent_1000","broad","independent",1000,"BayesPrism",0.0072305,0.000229,100
+"broad_independent_1000","broad","independent",1000,"MEAD",0.031693,0.000439,100
+"broad_independent_1000","broad","independent",1000,"DICEPro",0.018037,0.000418,100
+"broad_independent_1000","broad","independent",1000,"Diagonal likelihood",0.0057446,0.000204,100
+"broad_independent_1000","broad","independent",1000,"SCDC",0.041093,0.000343,100
+"broad_independent_1000","broad","independent",1000,"WLS",0.0060465,0.000203,100
+"broad_independent_1000","broad","independent",1000,"DeMixSC",0.006159,0.000197,100
+"broad_independent_1000","broad","independent",1000,"DeCovarT",0.0053656,0.000184,100
+"broad_independent_1000","broad","independent",1000,"RNA-Sieve",0.0060481,0.000211,100
+"broad_independent_1000","broad","independent",1000,"CIBERSORT",0.011359,0.000352,100
+"broad_independent_1000","broad","independent",1000,"ReDeconv",0.0057066,0.000206,100
+"broad_independent_1000","broad","independent",1000,"RLM",0.011421,0.000469,100
+"broad_independent_250","broad","independent",250,"CIBERSORT",0.01974,0.000732,100
+"broad_independent_250","broad","independent",250,"WLS",0.012398,0.000421,100
+"broad_independent_250","broad","independent",250,"BayesPrism",0.013773,0.000405,100
+"broad_independent_250","broad","independent",250,"DeCovarT",0.011753,0.000392,100
+"broad_independent_250","broad","independent",250,"MuSiC",0.019745,0.000628,100
+"broad_independent_250","broad","independent",250,"NNLS",0.05742,0.00318,100
+"broad_independent_250","broad","independent",250,"SCDC",0.046384,0.000735,100
+"broad_independent_250","broad","independent",250,"ReDeconv",0.011432,0.000406,100
+"broad_independent_250","broad","independent",250,"lsei, DECALS",0.054426,0.00237,100
+"broad_independent_250","broad","independent",250,"DWLS",0.012969,0.000388,100
+"broad_independent_250","broad","independent",250,"RLM",0.020825,0.000567,100
+"broad_independent_250","broad","independent",250,"MEAD",0.033124,0.00085,100
+"broad_independent_250","broad","independent",250,"GLS",0.011957,0.000379,100
+"broad_independent_250","broad","independent",250,"RNA-Sieve",0.011831,0.000386,100
+"broad_independent_250","broad","independent",250,"DICEPro",0.19862,0.000412,100
+"broad_independent_250","broad","independent",250,"Diagonal likelihood",0.011746,0.000392,100
+"broad_independent_250","broad","independent",250,"DeMixSC",0.013178,0.000422,100
+"broad_independent_4000","broad","independent",4000,"MuSiC",0.011197,0.000176,100
+"broad_independent_4000","broad","independent",4000,"CIBERSORT",0.005912,0.000238,100
+"broad_independent_4000","broad","independent",4000,"lsei, DECALS",0.02776,0.00104,100
+"broad_independent_4000","broad","independent",4000,"WLS",0.0028647,9.65e-05,100
+"broad_independent_4000","broad","independent",4000,"SCDC",0.03811,0.000157,100
+"broad_independent_4000","broad","independent",4000,"MEAD",0.031262,0.000211,100
+"broad_independent_4000","broad","independent",4000,"BayesPrism",0.0033587,9.74e-05,100
+"broad_independent_4000","broad","independent",4000,"RNA-Sieve",0.0029398,8.73e-05,100
+"broad_independent_4000","broad","independent",4000,"RLM",0.005383,0.000177,100
+"broad_independent_4000","broad","independent",4000,"DeCovarT",0.0024331,7.25e-05,100
+"broad_independent_4000","broad","independent",4000,"GLS",0.0025368,8.56e-05,100
+"broad_independent_4000","broad","independent",4000,"NNLS",0.027757,0.00123,100
+"broad_independent_4000","broad","independent",4000,"ReDeconv",0.0028124,9.08e-05,100
+"broad_independent_4000","broad","independent",4000,"DICEPro",0.013728,0.00035,100
+"broad_independent_4000","broad","independent",4000,"DWLS",0.0031344,0.000127,100
+"broad_independent_4000","broad","independent",4000,"DeMixSC",0.0032494,0.000133,100
+"broad_independent_4000","broad","independent",4000,"Diagonal likelihood",0.0028182,9.11e-05,100
+"broad_sister_1000","broad","sister",1000,"NNLS",0.057336,0.0048,100
+"broad_sister_1000","broad","sister",1000,"GLS",0.0062623,0.000201,100
+"broad_sister_1000","broad","sister",1000,"CIBERSORT",0.1271,0.000565,100
+"broad_sister_1000","broad","sister",1000,"MEAD",0.014812,0.000455,100
+"broad_sister_1000","broad","sister",1000,"lsei, DECALS",0.057264,0.00382,100
+"broad_sister_1000","broad","sister",1000,"BayesPrism",0.009293,0.000428,100
+"broad_sister_1000","broad","sister",1000,"WLS",0.0069874,0.000259,100
+"broad_sister_1000","broad","sister",1000,"DeCovarT",0.0063266,0.000228,100
+"broad_sister_1000","broad","sister",1000,"DeMixSC",0.007717,0.000313,100
+"broad_sister_1000","broad","sister",1000,"ReDeconv",0.0069662,0.00029,100
+"broad_sister_1000","broad","sister",1000,"RNA-Sieve",0.0073368,0.000294,100
+"broad_sister_1000","broad","sister",1000,"SCDC",0.082296,0.0019,100
+"broad_sister_1000","broad","sister",1000,"MuSiC",0.0096635,0.00037,100
+"broad_sister_1000","broad","sister",1000,"Diagonal likelihood",0.0069772,0.000286,100
+"broad_sister_1000","broad","sister",1000,"RLM",0.011405,5e-04,100
+"broad_sister_1000","broad","sister",1000,"DICEPro",0.17031,0.00245,100
+"broad_sister_1000","broad","sister",1000,"DWLS",0.007719,3e-04,100
+"broad_sister_250","broad","sister",250,"NNLS",0.088331,0.00695,100
+"broad_sister_250","broad","sister",250,"DeCovarT",0.014239,0.000618,100
+"broad_sister_250","broad","sister",250,"MEAD",0.019708,0.00067,100
+"broad_sister_250","broad","sister",250,"CIBERSORT",0.13487,0.000924,100
+"broad_sister_250","broad","sister",250,"MuSiC",0.018581,0.000801,100
+"broad_sister_250","broad","sister",250,"GLS",0.01539,0.00135,100
+"broad_sister_250","broad","sister",250,"RLM",0.022616,0.00107,100
+"broad_sister_250","broad","sister",250,"WLS",0.014567,0.000627,100
+"broad_sister_250","broad","sister",250,"SCDC",0.084093,0.0027,100
+"broad_sister_250","broad","sister",250,"lsei, DECALS",0.10547,0.00796,100
+"broad_sister_250","broad","sister",250,"ReDeconv",0.013678,0.000622,100
+"broad_sister_250","broad","sister",250,"BayesPrism",0.019365,0.000941,100
+"broad_sister_250","broad","sister",250,"RNA-Sieve",0.015091,0.00064,100
+"broad_sister_250","broad","sister",250,"DeMixSC",0.014415,0.000557,100
+"broad_sister_250","broad","sister",250,"Diagonal likelihood",0.013875,0.000623,100
+"broad_sister_250","broad","sister",250,"DWLS",0.014627,0.000676,100
+"broad_sister_250","broad","sister",250,"DICEPro",0.14395,0.00117,100
+"broad_sister_4000","broad","sister",4000,"MuSiC",0.0055818,0.000161,100
+"broad_sister_4000","broad","sister",4000,"GLS",0.0031152,0.000123,100
+"broad_sister_4000","broad","sister",4000,"DeMixSC",0.0038299,0.000159,100
+"broad_sister_4000","broad","sister",4000,"NNLS",0.036405,0.00249,100
+"broad_sister_4000","broad","sister",4000,"ReDeconv",0.0032468,0.000137,100
+"broad_sister_4000","broad","sister",4000,"DeCovarT",0.0029192,0.000114,100
+"broad_sister_4000","broad","sister",4000,"SCDC",0.080391,0.00155,100
+"broad_sister_4000","broad","sister",4000,"MEAD",0.012556,0.000282,100
+"broad_sister_4000","broad","sister",4000,"lsei, DECALS",0.034486,0.00168,100
+"broad_sister_4000","broad","sister",4000,"CIBERSORT",0.12613,0.000323,100
+"broad_sister_4000","broad","sister",4000,"WLS",0.0033798,0.000137,100
+"broad_sister_4000","broad","sister",4000,"Diagonal likelihood",0.0032505,0.000137,100
+"broad_sister_4000","broad","sister",4000,"RLM",0.0050762,0.000226,100
+"broad_sister_4000","broad","sister",4000,"BayesPrism",0.0043012,0.000201,100
+"broad_sister_4000","broad","sister",4000,"RNA-Sieve",0.0034974,0.00015,100
+"broad_sister_4000","broad","sister",4000,"DWLS",0.0035931,0.00015,100
+"broad_sister_4000","broad","sister",4000,"DICEPro",0.1745,0.00259,100
+"fine_balanced_1000","fine","balanced",1000,"GLS",0.0077407,0.000222,100
+"fine_balanced_1000","fine","balanced",1000,"NNLS",0.050159,0.00116,100
+"fine_balanced_1000","fine","balanced",1000,"ReDeconv",0.0081711,0.000184,100
+"fine_balanced_1000","fine","balanced",1000,"DeMixSC",0.010115,0.000232,100
+"fine_balanced_1000","fine","balanced",1000,"MuSiC",0.026038,0.000342,100
+"fine_balanced_1000","fine","balanced",1000,"lsei, DECALS",0.058328,0.00169,100
+"fine_balanced_1000","fine","balanced",1000,"DeCovarT",0.0070823,0.000159,100
+"fine_balanced_1000","fine","balanced",1000,"SCDC",0.075725,0.000458,100
+"fine_balanced_1000","fine","balanced",1000,"BayesPrism",0.012781,0.000424,100
+"fine_balanced_1000","fine","balanced",1000,"MEAD",0.037872,0.000343,100
+"fine_balanced_1000","fine","balanced",1000,"DWLS",0.010927,0.000262,100
+"fine_balanced_1000","fine","balanced",1000,"WLS",0.0086297,0.000211,100
+"fine_balanced_1000","fine","balanced",1000,"Diagonal likelihood",0.0082147,0.000185,100
+"fine_balanced_1000","fine","balanced",1000,"DICEPro",0.035493,0.000587,100
+"fine_balanced_1000","fine","balanced",1000,"CIBERSORT",0.014142,0.000442,100
+"fine_balanced_1000","fine","balanced",1000,"RNA-Sieve",0.0085315,2e-04,100
+"fine_balanced_1000","fine","balanced",1000,"RLM",0.01669,0.000599,100
+"fine_balanced_250","fine","balanced",250,"DeCovarT",0.015938,0.000356,100
+"fine_balanced_250","fine","balanced",250,"CIBERSORT",0.023216,0.000574,100
+"fine_balanced_250","fine","balanced",250,"RLM",0.030269,0.00118,100
+"fine_balanced_250","fine","balanced",250,"GLS",0.017314,0.000453,100
+"fine_balanced_250","fine","balanced",250,"RNA-Sieve",0.017241,0.000389,100
+"fine_balanced_250","fine","balanced",250,"DeMixSC",0.018522,0.000392,100
+"fine_balanced_250","fine","balanced",250,"NNLS",0.063831,0.00132,100
+"fine_balanced_250","fine","balanced",250,"DWLS",0.020832,0.000566,100
+"fine_balanced_250","fine","balanced",250,"WLS",0.017891,0.000377,100
+"fine_balanced_250","fine","balanced",250,"BayesPrism",0.024629,0.000738,100
+"fine_balanced_250","fine","balanced",250,"ReDeconv",0.016407,0.00033,100
+"fine_balanced_250","fine","balanced",250,"lsei, DECALS",0.073572,0.00175,100
+"fine_balanced_250","fine","balanced",250,"SCDC",0.080711,0.000867,100
+"fine_balanced_250","fine","balanced",250,"MuSiC",0.032316,0.000565,100
+"fine_balanced_250","fine","balanced",250,"MEAD",0.040826,0.000562,100
+"fine_balanced_250","fine","balanced",250,"DICEPro",0.04612,0.000805,100
+"fine_balanced_250","fine","balanced",250,"Diagonal likelihood",0.016626,0.000336,100
+"fine_balanced_4000","fine","balanced",4000,"RLM",0.0083442,0.000314,100
+"fine_balanced_4000","fine","balanced",4000,"NNLS",0.038308,0.000993,100
+"fine_balanced_4000","fine","balanced",4000,"DeCovarT",0.0036782,7.36e-05,100
+"fine_balanced_4000","fine","balanced",4000,"ReDeconv",0.0042888,0.000104,100
+"fine_balanced_4000","fine","balanced",4000,"CIBERSORT",0.0080404,0.000276,100
+"fine_balanced_4000","fine","balanced",4000,"SCDC",0.074846,0.000275,100
+"fine_balanced_4000","fine","balanced",4000,"WLS",0.0043879,0.000101,100
+"fine_balanced_4000","fine","balanced",4000,"MuSiC",0.023655,0.000185,100
+"fine_balanced_4000","fine","balanced",4000,"GLS",0.0037966,7.79e-05,100
+"fine_balanced_4000","fine","balanced",4000,"RNA-Sieve",0.0044867,0.000113,100
+"fine_balanced_4000","fine","balanced",4000,"BayesPrism",0.0061403,0.000164,100
+"fine_balanced_4000","fine","balanced",4000,"DeMixSC",0.0052415,0.00014,100
+"fine_balanced_4000","fine","balanced",4000,"lsei, DECALS",0.0411,0.00122,100
+"fine_balanced_4000","fine","balanced",4000,"DWLS",0.0053902,0.000149,100
+"fine_balanced_4000","fine","balanced",4000,"MEAD",0.037127,0.000159,100
+"fine_balanced_4000","fine","balanced",4000,"DICEPro",0.035214,0.000489,100
+"fine_balanced_4000","fine","balanced",4000,"Diagonal likelihood",0.0042965,0.000104,100
+"fine_independent_1000","fine","independent",1000,"RLM",0.014793,0.000802,100
+"fine_independent_1000","fine","independent",1000,"ReDeconv",0.0055731,0.000128,100
+"fine_independent_1000","fine","independent",1000,"MEAD",0.020742,0.000107,100
+"fine_independent_1000","fine","independent",1000,"NNLS",0.024842,0.000597,100
+"fine_independent_1000","fine","independent",1000,"DeCovarT",0.0051207,0.000135,100
+"fine_independent_1000","fine","independent",1000,"MuSiC",0.017029,0.000214,100
+"fine_independent_1000","fine","independent",1000,"DWLS",0.0067733,0.000164,100
+"fine_independent_1000","fine","independent",1000,"CIBERSORT",0.012805,0.000538,100
+"fine_independent_1000","fine","independent",1000,"DeMixSC",0.0063272,0.000149,100
+"fine_independent_1000","fine","independent",1000,"Diagonal likelihood",0.0056242,0.00013,100
+"fine_independent_1000","fine","independent",1000,"DICEPro",0.13509,0.00211,100
+"fine_independent_1000","fine","independent",1000,"GLS",0.00552,0.00014,100
+"fine_independent_1000","fine","independent",1000,"SCDC",0.0334,0.000302,100
+"fine_independent_1000","fine","independent",1000,"WLS",0.005929,0.000139,100
+"fine_independent_1000","fine","independent",1000,"lsei, DECALS",0.026746,0.000633,100
+"fine_independent_1000","fine","independent",1000,"RNA-Sieve",0.006037,0.000138,100
+"fine_independent_1000","fine","independent",1000,"BayesPrism",0.0083158,0.000237,100
+"fine_independent_250","fine","independent",250,"Diagonal likelihood",0.010713,0.000195,100
+"fine_independent_250","fine","independent",250,"ReDeconv",0.010422,0.000195,100
+"fine_independent_250","fine","independent",250,"DeCovarT",0.010769,0.000202,100
+"fine_independent_250","fine","independent",250,"MuSiC",0.019416,0.000341,100
+"fine_independent_250","fine","independent",250,"CIBERSORT",0.020396,0.00083,100
+"fine_independent_250","fine","independent",250,"DeMixSC",0.011793,0.000227,100
+"fine_independent_250","fine","independent",250,"DICEPro",0.15215,0.00268,100
+"fine_independent_250","fine","independent",250,"NNLS",0.033622,0.00103,100
+"fine_independent_250","fine","independent",250,"RNA-Sieve",0.011139,0.00021,100
+"fine_independent_250","fine","independent",250,"SCDC",0.035965,0.000409,100
+"fine_independent_250","fine","independent",250,"WLS",0.011546,0.000323,100
+"fine_independent_250","fine","independent",250,"MEAD",0.021941,0.000235,100
+"fine_independent_250","fine","independent",250,"RLM",0.027473,0.0015,100
+"fine_independent_250","fine","independent",250,"GLS",0.011862,0.000424,100
+"fine_independent_250","fine","independent",250,"BayesPrism",0.015758,0.000563,100
+"fine_independent_250","fine","independent",250,"lsei, DECALS",0.035041,0.00104,100
+"fine_independent_250","fine","independent",250,"DWLS",0.012516,0.000309,100
+"fine_independent_4000","fine","independent",4000,"SCDC",0.032119,0.000199,100
+"fine_independent_4000","fine","independent",4000,"RNA-Sieve",0.0030273,7.6e-05,100
+"fine_independent_4000","fine","independent",4000,"RLM",0.0081869,0.000597,100
+"fine_independent_4000","fine","independent",4000,"DeMixSC",0.0032594,7.04e-05,100
+"fine_independent_4000","fine","independent",4000,"Diagonal likelihood",0.0027906,6.27e-05,100
+"fine_independent_4000","fine","independent",4000,"ReDeconv",0.0027846,6.12e-05,100
+"fine_independent_4000","fine","independent",4000,"NNLS",0.018722,0.000405,100
+"fine_independent_4000","fine","independent",4000,"CIBERSORT",0.0075047,0.000473,100
+"fine_independent_4000","fine","independent",4000,"DeCovarT",0.0024475,5.25e-05,100
+"fine_independent_4000","fine","independent",4000,"MuSiC",0.015672,0.000114,100
+"fine_independent_4000","fine","independent",4000,"MEAD",0.020377,5.22e-05,100
+"fine_independent_4000","fine","independent",4000,"WLS",0.0029035,6.26e-05,100
+"fine_independent_4000","fine","independent",4000,"BayesPrism",0.0039806,0.000107,100
+"fine_independent_4000","fine","independent",4000,"DICEPro",0.15632,0.00242,100
+"fine_independent_4000","fine","independent",4000,"GLS",0.002613,5.46e-05,100
+"fine_independent_4000","fine","independent",4000,"lsei, DECALS",0.020985,0.000529,100
+"fine_independent_4000","fine","independent",4000,"DWLS",0.0035449,9.45e-05,100
+"fine_sister_1000","fine","sister",1000,"SCDC",0.10168,0.00175,100
+"fine_sister_1000","fine","sister",1000,"Diagonal likelihood",0.0068116,0.000208,100
+"fine_sister_1000","fine","sister",1000,"RNA-Sieve",0.0073068,0.000239,100
+"fine_sister_1000","fine","sister",1000,"RLM",0.012021,0.000425,100
+"fine_sister_1000","fine","sister",1000,"DeMixSC",0.0080642,0.000258,100
+"fine_sister_1000","fine","sister",1000,"DeCovarT",0.0061083,0.000177,100
+"fine_sister_1000","fine","sister",1000,"ReDeconv",0.0068151,0.00021,100
+"fine_sister_1000","fine","sister",1000,"NNLS",0.024886,0.000911,100
+"fine_sister_1000","fine","sister",1000,"GLS",0.0066412,0.000211,100
+"fine_sister_1000","fine","sister",1000,"BayesPrism",0.010249,0.000405,100
+"fine_sister_1000","fine","sister",1000,"MEAD",0.015987,0.000378,100
+"fine_sister_1000","fine","sister",1000,"lsei, DECALS",0.029706,0.00143,100
+"fine_sister_1000","fine","sister",1000,"CIBERSORT",0.11014,0.000557,100
+"fine_sister_1000","fine","sister",1000,"MuSiC",0.012995,0.000273,100
+"fine_sister_1000","fine","sister",1000,"DWLS",0.0085611,0.000269,100
+"fine_sister_1000","fine","sister",1000,"WLS",0.0071284,0.000225,100
+"fine_sister_1000","fine","sister",1000,"DICEPro",0.12724,0.00135,100
+"fine_sister_250","fine","sister",250,"DICEPro",0.11233,0.000832,100
+"fine_sister_250","fine","sister",250,"RNA-Sieve",0.013723,0.000502,100
+"fine_sister_250","fine","sister",250,"NNLS",0.038726,0.00171,100
+"fine_sister_250","fine","sister",250,"DeMixSC",0.014653,0.000496,100
+"fine_sister_250","fine","sister",250,"DWLS",0.015283,0.000574,100
+"fine_sister_250","fine","sister",250,"ReDeconv",0.012993,0.000481,100
+"fine_sister_250","fine","sister",250,"SCDC",0.10567,0.00235,100
+"fine_sister_250","fine","sister",250,"Diagonal likelihood",0.013155,0.000469,100
+"fine_sister_250","fine","sister",250,"MuSiC",0.017849,0.000477,100
+"fine_sister_250","fine","sister",250,"RLM",0.018941,0.000628,100
+"fine_sister_250","fine","sister",250,"DeCovarT",0.012528,0.00037,100
+"fine_sister_250","fine","sister",250,"CIBERSORT",0.1154,0.000865,100
+"fine_sister_250","fine","sister",250,"lsei, DECALS",0.046895,0.00305,100
+"fine_sister_250","fine","sister",250,"MEAD",0.022704,0.000882,100
+"fine_sister_250","fine","sister",250,"BayesPrism",0.019148,0.000704,100
+"fine_sister_250","fine","sister",250,"WLS",0.013402,0.000464,100
+"fine_sister_250","fine","sister",250,"GLS",0.012918,0.00042,100
+"fine_sister_4000","fine","sister",4000,"RNA-Sieve",0.0035899,0.000111,100
+"fine_sister_4000","fine","sister",4000,"ReDeconv",0.0033015,9.22e-05,100
+"fine_sister_4000","fine","sister",4000,"MuSiC",0.010854,0.00016,100
+"fine_sister_4000","fine","sister",4000,"DICEPro",0.12594,0.00122,100
+"fine_sister_4000","fine","sister",4000,"DeCovarT",0.0028083,8.95e-05,100
+"fine_sister_4000","fine","sister",4000,"lsei, DECALS",0.019799,0.00087,100
+"fine_sister_4000","fine","sister",4000,"NNLS",0.017091,0.000546,100
+"fine_sister_4000","fine","sister",4000,"DeMixSC",0.0040921,0.000128,100
+"fine_sister_4000","fine","sister",4000,"BayesPrism",0.0053179,0.000222,100
+"fine_sister_4000","fine","sister",4000,"DWLS",0.0041806,0.000135,100
+"fine_sister_4000","fine","sister",4000,"MEAD",0.014567,0.000183,100
+"fine_sister_4000","fine","sister",4000,"SCDC",0.10526,0.00156,100
+"fine_sister_4000","fine","sister",4000,"CIBERSORT",0.1094,0.000507,100
+"fine_sister_4000","fine","sister",4000,"Diagonal likelihood",0.0033081,9.29e-05,100
+"fine_sister_4000","fine","sister",4000,"GLS",0.002951,8.99e-05,100
+"fine_sister_4000","fine","sister",4000,"RLM",0.0063698,0.000252,100
+"fine_sister_4000","fine","sister",4000,"WLS",0.0033796,8.84e-05,100

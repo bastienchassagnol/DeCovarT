@@ -1,5 +1,5 @@
 % Supplementary figure, advanced simulation (article/decovart-appendix.tex,
-% Appendix C): the hierarchical advanced simulation, four cell types in two lineages, single-cell law (vignettes/R2-advanced-simulation.qmd),
+% Appendix C): the hierarchical advanced simulation, four cell types in two lineages, single-cell law (vignettes/R3-advanced-simulation.qmd),
 % on one portrait A4 page. Arrows in panel a mean data flow.
 %
 %   a    simulation framework: generative model with the lineage tree (centred
@@ -12,7 +12,7 @@
 %   c    one row per contrast, from the one the means resolve (parents) to the
 %        one the covariance carries (CT1 - CT2): a gauge of the covariance
 %        share, the purified profiles (MclustDR plane), the Monte Carlo
-%        estimates of seven methods and the mean 95% intervals of DeCovarT
+%        estimates of six methods and the mean 95% intervals of DeCovarT
 %        (LR inversion, bootstrap, Wald)
 %   d    RMSE relative to DeCovarT over the 36 EEV scenarios
 %   e    RMSE of the child contrasts against their Cramer-Rao SD
@@ -182,7 +182,7 @@
   {4 compositions C1--C4\\ $\times$ $G\in\{40,80,160\}$ genes\\ $\times$ $n\in\{250,1000,4000\}$ cells\\ $=36$ scenarios};
 \node[box, text width=15mm] (S) at (137,276.5) {$N=1000$ bulks\\ per scenario};
 \node[box, text width=21mm, font=\bfseries\sixpt] (M) at (162,276.5)
-  {\textcolor{mlsei}{lsei}, \textcolor{mdwls}{DWLS},\\ \textcolor{msieve}{RNA-Sieve},\\ \textcolor{mredeconv}{ReDeconv},\\ \textcolor{mmead}{MEAD}, \textcolor{mgls}{GLS},\\ \textcolor{mdecovart}{DeCovarT}};
+  {\textcolor{mlsei}{lsei}, \textcolor{mdwls}{DWLS},\\ \textcolor{msieve}{RNA-Sieve},\\ \textcolor{mredeconv}{ReDeconv},\\ \textcolor{mgls}{GLS},\\ \textcolor{mdecovart}{DeCovarT}};
 \node[box, text width=19mm, minimum height=11mm] (P) at (196.5,284.5) {\textbf{performance}\\ RMSE, bias};
 \node[box, text width=19mm, minimum height=11mm] (I) at (196.5,268.5) {\textbf{inference}\\ coverage, width};
 \draw[edge] (G) -- (D);

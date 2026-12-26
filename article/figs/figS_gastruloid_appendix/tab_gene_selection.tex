@@ -1,0 +1,23 @@
+% Written by article/scripts/E_gene_selection_table.R; do not edit.
+\begin{tabular}{@{}lr*{10}{r}@{}}
+    \toprule
+    & Genes of the own selection & \multicolumn{5}{c}{Mean of the three times} & \multicolumn{5}{c}{96\,h}\\
+    \cmidrule(lr){3-7}\cmidrule(l){8-12}
+    Method & 48 / 72 / 96\,h & Own & Omnibus & Variable & \(\ge.01\) & \(\ge.05\) & Own & Omnibus & Variable & \(\ge.01\) & \(\ge.05\)\\
+    \midrule
+    \texttt{DeCovarT} & -- & -- & \textbf{.036} & .287 & .071 & .382 & -- & \textbf{.040} & .045 & .142 & .331\\
+    \texttt{DeMixSC} & -- & -- & .044 & \textbf{.041} & .057 & .333 & -- & .065 & .051 & \textbf{.035} & .241\\
+    WLS & -- & -- & .059 & \textbf{.056} & .126 & .349 & -- & .120 & \textbf{.094} & .127 & .143\\
+    \texttt{RNA-Sieve} & 6,734 / 7,037 / 8,779 & .126 & \textbf{.059} & .086 & .085 & .398 & .180 & \textbf{.119} & .205 & .158 & .355\\
+    \texttt{DWLS} & 419 / 143 / 773 & .106 & \textbf{.072} & .085 & .082 & .247 & .273 & \textbf{.143} & .185 & .180 & .275\\
+    \texttt{BayesPrism} & 16,725 / 15,292 / 15,755 & .108 & \textbf{.077} & .086 & .083 & .257 & .247 & \textbf{.158} & .188 & .197 & .294\\
+    \texttt{ReDeconv} & 223 / 267 / 491 & .123 & \textbf{.084} & .143 & .102 & .178 & .302 & \textbf{.105} & .181 & .159 & .313\\
+    GLS & -- & -- & \textbf{.086} & .095 & .119 & .337 & -- & .195 & .215 & .141 & \textbf{.115}\\
+    Robust regression & -- & -- & .112 & .193 & \textbf{.073} & .246 & -- & .184 & .203 & \textbf{.169} & .415\\
+    \texttt{SCDC} & 18,432 / 17,678 / 17,973 & .194 & .182 & .207 & \textbf{.138} & .185 & .344 & \textbf{.315} & .358 & .338 & .423\\
+    \texttt{CIBERSORT} & 238 / 522 / 1,000 & .263 & .227 & .159 & \textbf{.094} & .334 & \textbf{.068} & .211 & .099 & .103 & .403\\
+    \texttt{lsei}, \texttt{DECALS} & -- & -- & .246 & .370 & \textbf{.183} & .323 & -- & .479 & .479 & .479 & \textbf{.469}\\
+    \texttt{DICEPro} & -- & -- & .268 & .219 & \textbf{.135} & .159 & -- & .244 & .145 & \textbf{.117} & .319\\
+    NNLS & -- & -- & .272 & .316 & \textbf{.185} & .218 & -- & .479 & .478 & .479 & \textbf{.450}\\
+    \bottomrule
+\end{tabular}

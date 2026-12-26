@@ -3,7 +3,7 @@
 # dependencies = ["sympy==1.14.0"]
 # ///
 """V69: Gaussian latent factors and the cell-size axes
-(article/decovart-appendix.tex, Appendix E.3).
+(article/decovart-appendix.tex, Appendix F.3).
 
 V69a: mixing keeps the factor form. With loadings Gamma_j (G x q) and diagonal
 Psi_j, sum_j p_j (Gamma_j Gamma_j' + Psi_j) = Gamma(p) Gamma(p)' + Psi(p),

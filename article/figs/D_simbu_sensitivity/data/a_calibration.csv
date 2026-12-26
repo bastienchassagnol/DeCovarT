@@ -1,0 +1,401 @@
+"resolution","partition","fold","method","stage","factor","coverage","width"
+"broad",1,1,"BayesPrism","before",67.5,0.04167,0.003416
+"broad",1,1,"BayesPrism","after",67.5,0.9917,0.1839
+"fine",1,1,"BayesPrism","before",68.56,0.05,0.003942
+"fine",1,1,"BayesPrism","after",68.56,0.9917,0.1847
+"broad",2,1,"BayesPrism","before",89.09,0.1083,0.00357
+"broad",2,1,"BayesPrism","after",89.09,0.9917,0.2401
+"fine",2,1,"BayesPrism","before",81.88,0.05,0.003417
+"fine",2,1,"BayesPrism","after",81.88,0.9458,0.1861
+"broad",3,1,"BayesPrism","before",37.7,0.05,0.003306
+"broad",3,1,"BayesPrism","after",37.7,0.9583,0.1079
+"fine",3,1,"BayesPrism","before",53.63,0.07083,0.003847
+"fine",3,1,"BayesPrism","after",53.63,0.9708,0.1449
+"broad",4,1,"BayesPrism","before",57.67,0.06667,0.003623
+"broad",4,1,"BayesPrism","after",57.67,1,0.1662
+"fine",4,1,"BayesPrism","before",67.33,0.07083,0.003971
+"fine",4,1,"BayesPrism","after",67.33,1,0.179
+"broad",5,1,"BayesPrism","before",57.81,0.1083,0.003442
+"broad",5,1,"BayesPrism","after",57.81,0.9833,0.1598
+"fine",5,1,"BayesPrism","before",32.03,0.05417,0.003637
+"fine",5,1,"BayesPrism","after",32.03,0.9167,0.09096
+"broad",1,2,"BayesPrism","before",29.53,0.01667,0.003854
+"broad",1,2,"BayesPrism","after",29.53,0.7917,0.1054
+"fine",1,2,"BayesPrism","before",49.32,0.07083,0.004095
+"fine",1,2,"BayesPrism","after",49.32,0.9583,0.1441
+"broad",2,2,"BayesPrism","before",61.89,0.01667,0.003339
+"broad",2,2,"BayesPrism","after",61.89,0.8833,0.1639
+"fine",2,2,"BayesPrism","before",51.51,0.05417,0.003338
+"fine",2,2,"BayesPrism","after",51.51,0.9292,0.1253
+"broad",3,2,"BayesPrism","before",56.81,0.05833,0.003484
+"broad",3,2,"BayesPrism","after",56.81,0.9667,0.1627
+"fine",3,2,"BayesPrism","before",43.01,0.05,0.003916
+"fine",3,2,"BayesPrism","after",43.01,0.9458,0.1231
+"broad",4,2,"BayesPrism","before",34.21,0.05833,0.003206
+"broad",4,2,"BayesPrism","after",34.21,0.95,0.09884
+"fine",4,2,"BayesPrism","before",52.62,0.06667,0.003105
+"fine",4,2,"BayesPrism","after",52.62,0.9417,0.1204
+"broad",5,2,"BayesPrism","before",81.94,0.05,0.00348
+"broad",5,2,"BayesPrism","after",81.94,0.9917,0.2188
+"fine",5,2,"BayesPrism","before",61.93,0.05,0.003225
+"fine",5,2,"BayesPrism","after",61.93,0.9333,0.1438
+"broad",1,3,"BayesPrism","before",53.69,0.09167,0.003427
+"broad",1,3,"BayesPrism","after",53.69,0.975,0.1487
+"fine",1,3,"BayesPrism","before",47.4,0.05417,0.004127
+"fine",1,3,"BayesPrism","after",47.4,0.9125,0.1398
+"broad",2,3,"BayesPrism","before",68.97,0.05,0.003437
+"broad",2,3,"BayesPrism","after",68.97,0.9917,0.1817
+"fine",2,3,"BayesPrism","before",56.41,0.03333,0.003705
+"fine",2,3,"BayesPrism","after",56.41,0.9458,0.1447
+"broad",3,3,"BayesPrism","before",40.29,0.06667,0.00359
+"broad",3,3,"BayesPrism","after",40.29,0.8917,0.1229
+"fine",3,3,"BayesPrism","before",42.19,0.09167,0.004027
+"fine",3,3,"BayesPrism","after",42.19,0.9167,0.1244
+"broad",4,3,"BayesPrism","before",113.7,0.08333,0.003296
+"broad",4,3,"BayesPrism","after",113.7,1,0.2686
+"fine",4,3,"BayesPrism","before",97.33,0.03333,0.003877
+"fine",4,3,"BayesPrism","after",97.33,0.9875,0.2424
+"broad",5,3,"BayesPrism","before",26.61,0.04167,0.003266
+"broad",5,3,"BayesPrism","after",26.61,0.9083,0.08007
+"fine",5,3,"BayesPrism","before",107,0.0875,0.003735
+"fine",5,3,"BayesPrism","after",107,1,0.2488
+"broad",1,4,"BayesPrism","before",76.51,0.1167,0.00319
+"broad",1,4,"BayesPrism","after",76.51,0.975,0.1868
+"fine",1,4,"BayesPrism","before",62.91,0.05833,0.003185
+"fine",1,4,"BayesPrism","after",62.91,0.9375,0.1382
+"broad",2,4,"BayesPrism","before",32.97,0.04167,0.003529
+"broad",2,4,"BayesPrism","after",32.97,0.9333,0.1044
+"fine",2,4,"BayesPrism","before",41.49,0.05,0.003975
+"fine",2,4,"BayesPrism","after",41.49,0.9292,0.1237
+"broad",3,4,"BayesPrism","before",87.12,0.05,0.003554
+"broad",3,4,"BayesPrism","after",87.12,1,0.2357
+"fine",3,4,"BayesPrism","before",59.92,0.05833,0.003805
+"fine",3,4,"BayesPrism","after",59.92,0.9542,0.1575
+"broad",4,4,"BayesPrism","before",42,0.1083,0.00385
+"broad",4,4,"BayesPrism","after",42,0.9333,0.1368
+"fine",4,4,"BayesPrism","before",36.17,0.03333,0.003699
+"fine",4,4,"BayesPrism","after",36.17,0.9208,0.1019
+"broad",5,4,"BayesPrism","before",37.71,0.125,0.003679
+"broad",5,4,"BayesPrism","after",37.71,1,0.1231
+"fine",5,4,"BayesPrism","before",68.07,0.05,0.003719
+"fine",5,4,"BayesPrism","after",68.07,0.9375,0.1749
+"broad",1,1,"DeCovarT","before",4.146,0.675,0.04342
+"broad",1,1,"DeCovarT","after",4.146,0.9083,0.164
+"fine",1,1,"DeCovarT","before",2.966,0.6667,0.04259
+"fine",1,1,"DeCovarT","after",2.966,0.9625,0.1104
+"broad",2,1,"DeCovarT","before",5.011,0.5,0.04232
+"broad",2,1,"DeCovarT","after",5.011,0.9083,0.188
+"fine",2,1,"DeCovarT","before",3.285,0.65,0.04119
+"fine",2,1,"DeCovarT","after",3.285,0.9667,0.1144
+"broad",3,1,"DeCovarT","before",12.68,0.5167,0.03599
+"broad",3,1,"DeCovarT","after",12.68,0.9583,0.3244
+"fine",3,1,"DeCovarT","before",6.31,0.5833,0.03656
+"fine",3,1,"DeCovarT","after",6.31,0.9583,0.1722
+"broad",4,1,"DeCovarT","before",7.14,0.5333,0.04036
+"broad",4,1,"DeCovarT","after",7.14,0.9583,0.2349
+"fine",4,1,"DeCovarT","before",7.724,0.675,0.03989
+"fine",4,1,"DeCovarT","after",7.724,1,0.2183
+"broad",5,1,"DeCovarT","before",10.13,0.575,0.04041
+"broad",5,1,"DeCovarT","after",10.13,0.975,0.3028
+"fine",5,1,"DeCovarT","before",5.665,0.6125,0.03928
+"fine",5,1,"DeCovarT","after",5.665,0.9917,0.1679
+"broad",1,2,"DeCovarT","before",9.416,0.5583,0.04383
+"broad",1,2,"DeCovarT","after",9.416,0.9833,0.3064
+"fine",1,2,"DeCovarT","before",5.214,0.6875,0.03991
+"fine",1,2,"DeCovarT","after",5.214,1,0.1616
+"broad",2,2,"DeCovarT","before",4.398,0.45,0.03636
+"broad",2,2,"DeCovarT","after",4.398,0.975,0.1495
+"fine",2,2,"DeCovarT","before",2.153,0.5917,0.03713
+"fine",2,2,"DeCovarT","after",2.153,0.8542,0.0743
+"broad",3,2,"DeCovarT","before",6.871,0.5417,0.03967
+"broad",3,2,"DeCovarT","after",6.871,0.9667,0.2237
+"fine",3,2,"DeCovarT","before",6.603,0.675,0.03921
+"fine",3,2,"DeCovarT","after",6.603,0.9958,0.1901
+"broad",4,2,"DeCovarT","before",8.092,0.525,0.03708
+"broad",4,2,"DeCovarT","after",8.092,0.9917,0.2411
+"fine",4,2,"DeCovarT","before",4.58,0.6083,0.03587
+"fine",4,2,"DeCovarT","after",4.58,0.9375,0.1301
+"broad",5,2,"DeCovarT","before",5.066,0.5083,0.03868
+"broad",5,2,"DeCovarT","after",5.066,0.9083,0.1783
+"fine",5,2,"DeCovarT","before",4.104,0.575,0.03844
+"fine",5,2,"DeCovarT","after",4.104,0.925,0.1277
+"broad",1,3,"DeCovarT","before",5.679,0.5167,0.03292
+"broad",1,3,"DeCovarT","after",5.679,0.7917,0.1666
+"fine",1,3,"DeCovarT","before",4.769,0.6,0.03386
+"fine",1,3,"DeCovarT","after",4.769,0.8125,0.1252
+"broad",2,3,"DeCovarT","before",18.18,0.5083,0.03327
+"broad",2,3,"DeCovarT","after",18.18,1,0.4042
+"fine",2,3,"DeCovarT","before",6.393,0.6333,0.03556
+"fine",2,3,"DeCovarT","after",6.393,0.975,0.1675
+"broad",3,3,"DeCovarT","before",8.567,0.5417,0.03646
+"broad",3,3,"DeCovarT","after",8.567,0.975,0.2428
+"fine",3,3,"DeCovarT","before",4.59,0.6583,0.03872
+"fine",3,3,"DeCovarT","after",4.59,0.9667,0.1392
+"broad",4,3,"DeCovarT","before",15.15,0.4583,0.0338
+"broad",4,3,"DeCovarT","after",15.15,1,0.3532
+"fine",4,3,"DeCovarT","before",3.455,0.7958,0.04092
+"fine",4,3,"DeCovarT","after",3.455,0.9792,0.1196
+"broad",5,3,"DeCovarT","before",7.168,0.5083,0.03403
+"broad",5,3,"DeCovarT","after",7.168,0.9083,0.2053
+"fine",5,3,"DeCovarT","before",5.014,0.7917,0.03888
+"fine",5,3,"DeCovarT","after",5.014,0.9917,0.1538
+"broad",1,4,"DeCovarT","before",12.08,0.3833,0.03954
+"broad",1,4,"DeCovarT","after",12.08,0.9,0.3369
+"fine",1,4,"DeCovarT","before",10.03,0.55,0.0394
+"fine",1,4,"DeCovarT","after",10.03,0.9917,0.2735
+"broad",2,4,"DeCovarT","before",10.32,0.5083,0.03541
+"broad",2,4,"DeCovarT","after",10.32,0.8667,0.2737
+"fine",2,4,"DeCovarT","before",5.176,0.725,0.04157
+"fine",2,4,"DeCovarT","after",5.176,0.975,0.1673
+"broad",3,4,"DeCovarT","before",5.069,0.4167,0.04048
+"broad",3,4,"DeCovarT","after",5.069,0.9083,0.1833
+"fine",3,4,"DeCovarT","before",2.984,0.525,0.0387
+"fine",3,4,"DeCovarT","after",2.984,0.8,0.1003
+"broad",4,4,"DeCovarT","before",10.39,0.45,0.03381
+"broad",4,4,"DeCovarT","after",10.39,0.8833,0.2629
+"fine",4,4,"DeCovarT","before",4.943,0.4958,0.03192
+"fine",4,4,"DeCovarT","after",4.943,0.8875,0.1234
+"broad",5,4,"DeCovarT","before",4.247,0.6167,0.03677
+"broad",5,4,"DeCovarT","after",4.247,0.8583,0.1466
+"fine",5,4,"DeCovarT","before",4.943,0.675,0.03958
+"fine",5,4,"DeCovarT","after",4.943,0.9167,0.1496
+"broad",1,1,"DeCovarT, intensity from the calibration patients","before",2.741,0.675,0.03749
+"broad",1,1,"DeCovarT, intensity from the calibration patients","after",2.741,0.8917,0.09916
+"fine",1,1,"DeCovarT, intensity from the calibration patients","before",2.515,0.6708,0.04043
+"fine",1,1,"DeCovarT, intensity from the calibration patients","after",2.515,0.975,0.09189
+"broad",2,1,"DeCovarT, intensity from the calibration patients","before",3.112,0.575,0.03506
+"broad",2,1,"DeCovarT, intensity from the calibration patients","after",3.112,0.8667,0.1038
+"fine",2,1,"DeCovarT, intensity from the calibration patients","before",2.017,0.6958,0.03765
+"fine",2,1,"DeCovarT, intensity from the calibration patients","after",2.017,0.9208,0.06994
+"broad",3,1,"DeCovarT, intensity from the calibration patients","before",2.417,0.6,0.02283
+"broad",3,1,"DeCovarT, intensity from the calibration patients","after",2.417,0.8167,0.0546
+"fine",3,1,"DeCovarT, intensity from the calibration patients","before",2.805,0.6208,0.03419
+"fine",3,1,"DeCovarT, intensity from the calibration patients","after",2.805,0.9042,0.08585
+"broad",4,1,"DeCovarT, intensity from the calibration patients","before",2.341,0.675,0.02914
+"broad",4,1,"DeCovarT, intensity from the calibration patients","after",2.341,0.925,0.06691
+"fine",4,1,"DeCovarT, intensity from the calibration patients","before",2.425,0.7542,0.04094
+"fine",4,1,"DeCovarT, intensity from the calibration patients","after",2.425,0.9792,0.0884
+"broad",5,1,"DeCovarT, intensity from the calibration patients","before",3.083,0.6917,0.02921
+"broad",5,1,"DeCovarT, intensity from the calibration patients","after",3.083,0.9833,0.08508
+"fine",5,1,"DeCovarT, intensity from the calibration patients","before",2.219,0.5292,0.03478
+"fine",5,1,"DeCovarT, intensity from the calibration patients","after",2.219,0.9458,0.07061
+"broad",1,2,"DeCovarT, intensity from the calibration patients","before",2.442,0.4583,0.02479
+"broad",1,2,"DeCovarT, intensity from the calibration patients","after",2.442,0.85,0.06012
+"fine",1,2,"DeCovarT, intensity from the calibration patients","before",2.498,0.7042,0.03799
+"fine",1,2,"DeCovarT, intensity from the calibration patients","after",2.498,0.9583,0.08523
+"broad",2,2,"DeCovarT, intensity from the calibration patients","before",2.464,0.4833,0.02751
+"broad",2,2,"DeCovarT, intensity from the calibration patients","after",2.464,0.9583,0.06723
+"fine",2,2,"DeCovarT, intensity from the calibration patients","before",2.257,0.6167,0.03511
+"fine",2,2,"DeCovarT, intensity from the calibration patients","after",2.257,0.9333,0.07314
+"broad",3,2,"DeCovarT, intensity from the calibration patients","before",3.175,0.6083,0.02359
+"broad",3,2,"DeCovarT, intensity from the calibration patients","after",3.175,0.9917,0.07384
+"fine",3,2,"DeCovarT, intensity from the calibration patients","before",2.325,0.7208,0.03677
+"fine",3,2,"DeCovarT, intensity from the calibration patients","after",2.325,0.9708,0.07596
+"broad",4,2,"DeCovarT, intensity from the calibration patients","before",3.037,0.475,0.02087
+"broad",4,2,"DeCovarT, intensity from the calibration patients","after",3.037,0.8417,0.06232
+"fine",4,2,"DeCovarT, intensity from the calibration patients","before",2.339,0.6542,0.03074
+"fine",4,2,"DeCovarT, intensity from the calibration patients","after",2.339,0.9125,0.06573
+"broad",5,2,"DeCovarT, intensity from the calibration patients","before",3.245,0.6,0.02847
+"broad",5,2,"DeCovarT, intensity from the calibration patients","after",3.245,1,0.08808
+"fine",5,2,"DeCovarT, intensity from the calibration patients","before",3.517,0.6958,0.03516
+"fine",5,2,"DeCovarT, intensity from the calibration patients","after",3.517,0.9708,0.1025
+"broad",1,3,"DeCovarT, intensity from the calibration patients","before",4.423,0.5167,0.02663
+"broad",1,3,"DeCovarT, intensity from the calibration patients","after",4.423,0.9583,0.1061
+"fine",1,3,"DeCovarT, intensity from the calibration patients","before",1.917,0.6542,0.03461
+"fine",1,3,"DeCovarT, intensity from the calibration patients","after",1.917,0.8958,0.06162
+"broad",2,3,"DeCovarT, intensity from the calibration patients","before",4.273,0.4833,0.02143
+"broad",2,3,"DeCovarT, intensity from the calibration patients","after",4.273,0.9833,0.08762
+"fine",2,3,"DeCovarT, intensity from the calibration patients","before",3.062,0.6125,0.0346
+"fine",2,3,"DeCovarT, intensity from the calibration patients","after",3.062,0.9542,0.0891
+"broad",3,3,"DeCovarT, intensity from the calibration patients","before",3.972,0.55,0.02607
+"broad",3,3,"DeCovarT, intensity from the calibration patients","after",3.972,0.925,0.09761
+"fine",3,3,"DeCovarT, intensity from the calibration patients","before",2.452,0.7542,0.03924
+"fine",3,3,"DeCovarT, intensity from the calibration patients","after",2.452,0.9625,0.0866
+"broad",4,3,"DeCovarT, intensity from the calibration patients","before",3.519,0.5167,0.03034
+"broad",4,3,"DeCovarT, intensity from the calibration patients","after",3.519,0.9917,0.1029
+"fine",4,3,"DeCovarT, intensity from the calibration patients","before",3.023,0.7583,0.03751
+"fine",4,3,"DeCovarT, intensity from the calibration patients","after",3.023,0.9833,0.09982
+"broad",5,3,"DeCovarT, intensity from the calibration patients","before",3.255,0.4,0.02053
+"broad",5,3,"DeCovarT, intensity from the calibration patients","after",3.255,0.9333,0.06605
+"fine",5,3,"DeCovarT, intensity from the calibration patients","before",2.768,0.7042,0.03192
+"fine",5,3,"DeCovarT, intensity from the calibration patients","after",2.768,0.9833,0.07799
+"broad",1,4,"DeCovarT, intensity from the calibration patients","before",4.869,0.7,0.03223
+"broad",1,4,"DeCovarT, intensity from the calibration patients","after",4.869,1,0.1399
+"fine",1,4,"DeCovarT, intensity from the calibration patients","before",3.773,0.5958,0.03798
+"fine",1,4,"DeCovarT, intensity from the calibration patients","after",3.773,0.9958,0.1196
+"broad",2,4,"DeCovarT, intensity from the calibration patients","before",2.674,0.5417,0.02756
+"broad",2,4,"DeCovarT, intensity from the calibration patients","after",2.674,0.925,0.07104
+"fine",2,4,"DeCovarT, intensity from the calibration patients","before",2.988,0.7375,0.04184
+"fine",2,4,"DeCovarT, intensity from the calibration patients","after",2.988,0.9833,0.1071
+"broad",3,4,"DeCovarT, intensity from the calibration patients","before",3.757,0.4583,0.03559
+"broad",3,4,"DeCovarT, intensity from the calibration patients","after",3.757,0.8917,0.1264
+"fine",3,4,"DeCovarT, intensity from the calibration patients","before",1.715,0.5542,0.04013
+"fine",3,4,"DeCovarT, intensity from the calibration patients","after",1.715,0.7667,0.06504
+"broad",4,4,"DeCovarT, intensity from the calibration patients","before",4.463,0.375,0.02572
+"broad",4,4,"DeCovarT, intensity from the calibration patients","after",4.463,0.95,0.1081
+"fine",4,4,"DeCovarT, intensity from the calibration patients","before",2.114,0.5667,0.03289
+"fine",4,4,"DeCovarT, intensity from the calibration patients","after",2.114,0.9125,0.06515
+"broad",5,4,"DeCovarT, intensity from the calibration patients","before",2.347,0.575,0.02908
+"broad",5,4,"DeCovarT, intensity from the calibration patients","after",2.347,0.9167,0.06786
+"fine",5,4,"DeCovarT, intensity from the calibration patients","before",2.713,0.7292,0.04031
+"fine",5,4,"DeCovarT, intensity from the calibration patients","after",2.713,0.95,0.09502
+"broad",1,1,"MEAD","before",5.776,0.6833,0.4123
+"broad",1,1,"MEAD","after",5.776,0.9583,0.4683
+"fine",1,1,"MEAD","before",2.05,0.875,0.4062
+"fine",1,1,"MEAD","after",2.05,0.9625,0.4989
+"broad",2,1,"MEAD","before",8.472,0.425,0.3024
+"broad",2,1,"MEAD","after",8.472,0.9083,0.3724
+"fine",2,1,"MEAD","before",2.608,0.7042,0.2635
+"fine",2,1,"MEAD","after",2.608,0.9208,0.3625
+"broad",3,1,"MEAD","before",2.956,0.4667,0.1858
+"broad",3,1,"MEAD","after",2.956,0.7667,0.2479
+"fine",3,1,"MEAD","before",4.267,0.75,0.2486
+"fine",3,1,"MEAD","after",4.267,0.9667,0.4433
+"broad",4,1,"MEAD","before",6.066,0.4833,0.2032
+"broad",4,1,"MEAD","after",6.066,0.95,0.2884
+"fine",4,1,"MEAD","before",3.001,0.9542,0.4054
+"fine",4,1,"MEAD","after",3.001,1,0.6062
+"broad",5,1,"MEAD","before",9.761,0.7167,0.4654
+"broad",5,1,"MEAD","after",9.761,0.9667,0.5678
+"fine",5,1,"MEAD","before",2.172,0.8167,0.337
+"fine",5,1,"MEAD","after",2.172,0.9292,0.4363
+"broad",1,2,"MEAD","before",9.523,0.675,0.2259
+"broad",1,2,"MEAD","after",9.523,0.9833,0.4113
+"fine",1,2,"MEAD","before",1.964,0.8958,0.2879
+"fine",1,2,"MEAD","after",1.964,0.9667,0.3703
+"broad",2,2,"MEAD","before",2.959,0.4833,0.168
+"broad",2,2,"MEAD","after",2.959,0.875,0.211
+"fine",2,2,"MEAD","before",3.255,0.7667,0.1723
+"fine",2,2,"MEAD","after",3.255,0.9417,0.2956
+"broad",3,2,"MEAD","before",6.278,0.4,0.2614
+"broad",3,2,"MEAD","after",6.278,0.8583,0.3147
+"fine",3,2,"MEAD","before",3.628,0.675,0.324
+"fine",3,2,"MEAD","after",3.628,0.9667,0.4555
+"broad",4,2,"MEAD","before",10.17,0.55,0.4595
+"broad",4,2,"MEAD","after",10.17,0.975,0.5375
+"fine",4,2,"MEAD","before",3.46,0.6375,0.2031
+"fine",4,2,"MEAD","after",3.46,0.9333,0.3078
+"broad",5,2,"MEAD","before",9.218,0.625,0.2379
+"broad",5,2,"MEAD","after",9.218,0.9833,0.374
+"fine",5,2,"MEAD","before",4.441,0.7542,0.3135
+"fine",5,2,"MEAD","after",4.441,0.9458,0.4602
+"broad",1,3,"MEAD","before",6.905,0.4,0.1535
+"broad",1,3,"MEAD","after",6.905,0.9083,0.2516
+"fine",1,3,"MEAD","before",2.26,0.7292,0.2922
+"fine",1,3,"MEAD","after",2.26,0.8625,0.3474
+"broad",2,3,"MEAD","before",13.55,0.5917,0.3173
+"broad",2,3,"MEAD","after",13.55,1,0.5516
+"fine",2,3,"MEAD","before",1.87,0.8208,0.4002
+"fine",2,3,"MEAD","after",1.87,0.9375,0.5078
+"broad",3,3,"MEAD","before",4.751,0.5,0.2327
+"broad",3,3,"MEAD","after",4.751,0.8917,0.3146
+"fine",3,3,"MEAD","before",1.515,0.8292,0.2438
+"fine",3,3,"MEAD","after",1.515,0.8917,0.2956
+"broad",4,3,"MEAD","before",4.048,0.4417,0.1384
+"broad",4,3,"MEAD","after",4.048,0.8917,0.2179
+"fine",4,3,"MEAD","before",2.584,0.9,0.3419
+"fine",4,3,"MEAD","after",2.584,0.9917,0.4824
+"broad",5,3,"MEAD","before",7.579,0.375,0.2533
+"broad",5,3,"MEAD","after",7.579,0.9083,0.3176
+"fine",5,3,"MEAD","before",4.226,0.7333,0.3465
+"fine",5,3,"MEAD","after",4.226,0.9375,0.4498
+"broad",1,4,"MEAD","before",14.49,0.4667,0.2421
+"broad",1,4,"MEAD","after",14.49,0.9917,0.4906
+"fine",1,4,"MEAD","before",3.818,0.7542,0.2814
+"fine",1,4,"MEAD","after",3.818,0.9667,0.4189
+"broad",2,4,"MEAD","before",5.947,0.5583,0.2537
+"broad",2,4,"MEAD","after",5.947,0.9417,0.3745
+"fine",2,4,"MEAD","before",2.13,0.75,0.2491
+"fine",2,4,"MEAD","after",2.13,0.9042,0.3347
+"broad",3,4,"MEAD","before",7.621,0.4833,0.1203
+"broad",3,4,"MEAD","after",7.621,0.9167,0.2993
+"fine",3,4,"MEAD","before",1.503,0.9167,0.2772
+"fine",3,4,"MEAD","after",1.503,0.9708,0.3513
+"broad",4,4,"MEAD","before",10.92,0.6833,0.4144
+"broad",4,4,"MEAD","after",10.92,0.9833,0.5255
+"fine",4,4,"MEAD","before",5.109,0.7208,0.2973
+"fine",4,4,"MEAD","after",5.109,0.9667,0.4295
+"broad",5,4,"MEAD","before",4.717,0.6083,0.1226
+"broad",5,4,"MEAD","after",4.717,0.9667,0.2759
+"fine",5,4,"MEAD","before",0.9284,0.9958,0.7249
+"fine",5,4,"MEAD","after",0.9284,0.9833,0.673
+"broad",1,1,"RNA-Sieve","before",2.692,0.8917,0.058
+"broad",1,1,"RNA-Sieve","after",2.692,1,0.1433
+"fine",1,1,"RNA-Sieve","before",4.365,0.8417,0.07753
+"fine",1,1,"RNA-Sieve","after",4.365,0.9875,0.2511
+"broad",2,1,"RNA-Sieve","before",2.91,0.85,0.05581
+"broad",2,1,"RNA-Sieve","after",2.91,0.9083,0.1478
+"fine",2,1,"RNA-Sieve","before",63.27,0.4,0.05903
+"fine",2,1,"RNA-Sieve","after",63.27,1,0.7529
+"broad",3,1,"RNA-Sieve","before",1.308,0.8167,0.05383
+"broad",3,1,"RNA-Sieve","after",1.308,0.8833,0.06964
+"fine",3,1,"RNA-Sieve","before",2.619,0.3042,0.06868
+"fine",3,1,"RNA-Sieve","after",2.619,0.6875,0.1581
+"broad",4,1,"RNA-Sieve","before",0.9056,0.9,0.05969
+"broad",4,1,"RNA-Sieve","after",0.9056,0.8833,0.05405
+"fine",4,1,"RNA-Sieve","before",21.74,0.8625,0.06939
+"fine",4,1,"RNA-Sieve","after",21.74,1,0.6587
+"broad",5,1,"RNA-Sieve","before",1.522,0.9083,0.05764
+"broad",5,1,"RNA-Sieve","after",1.522,0.9667,0.08593
+"fine",5,1,"RNA-Sieve","before",22.69,0.4667,0.0699
+"fine",5,1,"RNA-Sieve","after",22.69,0.9875,0.6331
+"broad",1,2,"RNA-Sieve","before",1.012,0.7583,0.05626
+"broad",1,2,"RNA-Sieve","after",1.012,0.7667,0.0569
+"fine",1,2,"RNA-Sieve","before",62.02,0.8583,0.06975
+"fine",1,2,"RNA-Sieve","after",62.02,1,0.91
+"broad",2,2,"RNA-Sieve","before",1.791,0.6833,0.05058
+"broad",2,2,"RNA-Sieve","after",1.791,0.975,0.08839
+"fine",2,2,"RNA-Sieve","before",3.494,0.7667,0.06047
+"fine",2,2,"RNA-Sieve","after",3.494,0.9875,0.1658
+"broad",3,2,"RNA-Sieve","before",1.46,0.975,0.05177
+"broad",3,2,"RNA-Sieve","after",1.46,1,0.07506
+"fine",3,2,"RNA-Sieve","before",20.71,0.9417,0.06265
+"fine",3,2,"RNA-Sieve","after",20.71,1,0.6244
+"broad",4,2,"RNA-Sieve","before",1.462,0.775,0.05308
+"broad",4,2,"RNA-Sieve","after",1.462,0.8917,0.07622
+"fine",4,2,"RNA-Sieve","before",1.832,0.8333,0.05826
+"fine",4,2,"RNA-Sieve","after",1.832,0.9417,0.09474
+"broad",5,2,"RNA-Sieve","before",1.788,0.875,0.05305
+"broad",5,2,"RNA-Sieve","after",1.788,1,0.09236
+"fine",5,2,"RNA-Sieve","before",58.83,0.8292,0.0629
+"fine",5,2,"RNA-Sieve","after",58.83,1,0.838
+"broad",1,3,"RNA-Sieve","before",2.172,0.8083,0.05213
+"broad",1,3,"RNA-Sieve","after",2.172,0.9833,0.1086
+"fine",1,3,"RNA-Sieve","before",16.33,0.55,0.07882
+"fine",1,3,"RNA-Sieve","after",16.33,0.9625,0.5551
+"broad",2,3,"RNA-Sieve","before",2.904,0.7833,0.04869
+"broad",2,3,"RNA-Sieve","after",2.904,0.9833,0.1322
+"fine",2,3,"RNA-Sieve","before",17.57,0.3792,0.07585
+"fine",2,3,"RNA-Sieve","after",17.57,0.9542,0.5131
+"broad",3,3,"RNA-Sieve","before",2.216,0.6833,0.05094
+"broad",3,3,"RNA-Sieve","after",2.216,0.875,0.1083
+"fine",3,3,"RNA-Sieve","before",24.47,0.3625,0.06548
+"fine",3,3,"RNA-Sieve","after",24.47,0.9833,0.6049
+"broad",4,3,"RNA-Sieve","before",3.294,0.85,0.0509
+"broad",4,3,"RNA-Sieve","after",3.294,1,0.1518
+"fine",4,3,"RNA-Sieve","before",45.13,0.8375,0.07588
+"fine",4,3,"RNA-Sieve","after",45.13,1,0.8681
+"broad",5,3,"RNA-Sieve","before",1.909,0.7667,0.04735
+"broad",5,3,"RNA-Sieve","after",1.909,0.9833,0.08857
+"fine",5,3,"RNA-Sieve","before",40.32,0.9208,0.06593
+"fine",5,3,"RNA-Sieve","after",40.32,1,0.8386
+"broad",1,4,"RNA-Sieve","before",3.395,0.8417,0.05298
+"broad",1,4,"RNA-Sieve","after",3.395,1,0.1582
+"fine",1,4,"RNA-Sieve","before",3.69,0.4667,0.06491
+"fine",1,4,"RNA-Sieve","after",3.69,0.825,0.2015
+"broad",2,4,"RNA-Sieve","before",1.628,0.8167,0.05498
+"broad",2,4,"RNA-Sieve","after",1.628,0.925,0.08736
+"fine",2,4,"RNA-Sieve","before",22.86,0.3708,0.09059
+"fine",2,4,"RNA-Sieve","after",22.86,0.9625,0.6024
+"broad",3,4,"RNA-Sieve","before",2.87,0.5583,0.05756
+"broad",3,4,"RNA-Sieve","after",2.87,0.9333,0.1526
+"fine",3,4,"RNA-Sieve","before",21.81,0.3833,0.08971
+"fine",3,4,"RNA-Sieve","after",21.81,0.9042,0.5944
+"broad",4,4,"RNA-Sieve","before",2.76,0.65,0.05787
+"broad",4,4,"RNA-Sieve","after",2.76,0.9917,0.1476
+"fine",4,4,"RNA-Sieve","before",21.33,0.35,0.07455
+"fine",4,4,"RNA-Sieve","after",21.33,0.8833,0.5335
+"broad",5,4,"RNA-Sieve","before",1.382,0.95,0.05492
+"broad",5,4,"RNA-Sieve","after",1.382,0.9833,0.07504
+"fine",5,4,"RNA-Sieve","before",2.98,0.7917,0.07032
+"fine",5,4,"RNA-Sieve","after",2.98,0.9833,0.1708
